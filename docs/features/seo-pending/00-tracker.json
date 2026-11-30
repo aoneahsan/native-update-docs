@@ -1,0 +1,81 @@
+{
+  "$schema": "seo-pending-tracker",
+  "description": "Resumable tracker of pending SEO/AEO work for this repo, filled from the daily Google Search Console, Bing Webmaster Tools and Yandex Webmaster audit. The first sub-task with status 'pending' or 'in_progress' is the next thing to work on.",
+  "module": "seo-pending",
+  "repo": "aoneahsan/native-update-docs",
+  "createdAt": "2026-11-30",
+  "lastUpdated": "2026-11-30",
+  "priority": "urgent",
+  "sourceIssues": [
+    "aoneahsan/native-update#1",
+    "aoneahsan/native-update-docs#1"
+  ],
+  "masterTracker": "aoneahsan/projects-finalization-record#1",
+  "userDecisions": {
+    "scope": "Production pages only. Owner wants every end-user page crawlable, in the sitemap and indexed, with JSON-LD and llms.txt kept current.",
+    "aiCrawlers": "Keep GPTBot, OAI-SearchBot, ClaudeBot, PerplexityBot, Google-Extended and Bingbot allowed in robots.txt."
+  },
+  "knownRisks": [
+    "Some items may already be fixed by a deploy after the report date: check the live page first, and if it is fixed just mark the sub-task complete with the evidence."
+  ],
+  "phases": [
+    {
+      "id": "phase01",
+      "title": "Tasks (aoneahsan/native-update#1)",
+      "status": "pending",
+      "subTasks": [
+        {
+          "id": "phase01.1",
+          "title": "1. Docs home page not in Google's index (repo: `aoneahsan/native-update-docs`)",
+          "status": "pending",
+          "note": "`https://nativeupdate-docs.aoneahsan.com/` — Crawled - currently not indexed (indexing requested in Search Console on 2026-11-26). 84 docs URLs are discovered but never crawled: Google doesn't think they're worth fetching yet. Strengthen internal links from nativeupdate.aoneahsan.com and the npm/GitHub README into the docs. Source: aoneahsan/native-update#1, reported 2026-11-26.",
+          "awaitingUser": false
+        }
+      ]
+    },
+    {
+      "id": "phase02",
+      "title": "nativeupdate-docs.aoneahsan.com (aoneahsan/native-update-docs#1)",
+      "status": "pending",
+      "subTasks": [
+        {
+          "id": "phase02.1",
+          "title": "1. 84 docs pages Google discovered but never fetched (mostly API/SDK reference). Make sure every reference page is linked from server-rendered HTML, add related-page links at the bottom of each, and link the top 10 reference pages from nativeupdate.aoneahsan.com and the npm/GitHub README.",
+          "status": "pending",
+          "note": "Source: aoneahsan/native-update-docs#1, reported 2026-11-27.",
+          "awaitingUser": false
+        },
+        {
+          "id": "phase02.2",
+          "title": "2. Home page is not indexed (Crawled - currently not indexed: fetched and rejected). Strengthen it first: unique, specific copy above the fold, links in from the product site / docs / aoneahsan.com project page.",
+          "status": "pending",
+          "note": "Source: aoneahsan/native-update-docs#1, reported 2026-11-27.",
+          "awaitingUser": false
+        },
+        {
+          "id": "phase02.3",
+          "title": "3. 14 /compare pages not indexed. Google treats template-like comparison pages as low value. For each one: add verified specifics (price, limits, platforms, a who-should-pick-which section, the date checked, and a link to the competitor's own page), or merge the weak ones into the /compare hub and 3",
+          "status": "pending",
+          "note": "Source: aoneahsan/native-update-docs#1, reported 2026-11-27.",
+          "awaitingUser": false
+        },
+        {
+          "id": "phase02.4",
+          "title": "4. 6 /white-label pages not indexed. They are boilerplate repeated across ~25 products. Add <meta name=\"robots\" content=\"noindex,follow\"> and drop them from sitemap.xml (or move the white-label offer to one hub on aoneahsan.com and 301).",
+          "status": "pending",
+          "note": "Source: aoneahsan/native-update-docs#1, reported 2026-11-27.",
+          "awaitingUser": false
+        },
+        {
+          "id": "phase02.5",
+          "title": "5. 64 other content pages not indexed (full list below). For each: make sure it says something no sister site says, link to it from at least 2 related pages with descriptive anchor text, and keep its lastmod honest.",
+          "status": "pending",
+          "note": "<details><summary>Discovered - currently not indexed (84)</summary> Source: aoneahsan/native-update-docs#1, reported 2026-11-27.",
+          "awaitingUser": false
+        }
+      ]
+    }
+  ],
+  "runHistory": [],
+  "resumeInstructions": "1) git pull. 2) Find the first pending sub-task here. 3) Check the live URL; fix it if still broken. 4) Run the project's typecheck/lint/build, deploy, and re-check the live HTML (view-source, not the rendered DOM). 5) Mark the sub-task complete with a one-line note of what changed, tick the matching checkbox in the source issue and comment there with the evidence. 6) When every sub-task is complete, close the source issue(s). One commit per session."
+}
