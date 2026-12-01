@@ -1,16 +1,16 @@
 ---
 sidebar_position: 1
 title: Installation
-description: Install the native-update Capacitor plugin into a new or existing Capacitor 8 project. Covers npm install, iOS pod install, Android sync, and verification.
+description: Install the native-update Capacitor plugin into a new or existing Capacitor 9 project. Covers npm install, iOS pod install, Android sync, and verification.
 keywords: [native-update install, capacitor plugin install, native-update setup, OTA install]
 last_update:
-  date: 2026-08-05
+  date: 2026-12-01
   author: Native Update team
 ---
 
 # Installation
 
-This guide installs `native-update` into an existing Capacitor 8 project. If you do not yet have a Capacitor project, create one first with the [official Capacitor docs](https://capacitorjs.com/docs/getting-started). The v4 baseline is Node.js 24.16+, Capacitor 8, iOS 14+, and Android API 26+.
+This guide installs `native-update` into an existing Capacitor 9 project. If you do not yet have a Capacitor project, create one first with the [official Capacitor docs](https://capacitorjs.com/docs/getting-started). The v5 baseline is Node.js 24.16+, Capacitor 9, iOS 16+, and Android API 26+.
 
 ## Prerequisites
 
@@ -18,11 +18,11 @@ This guide installs `native-update` into an existing Capacitor 8 project. If you
 |---|---|---|
 | Node.js | 24.16.0 | The package declares and CI verifies this minimum. |
 | Yarn | 4.x (recommended) | This project is locked to Yarn 4.17; package consumers may use their app's package manager. |
-| Capacitor | `@capacitor/core ^8.0.1` | Plugin's peer dependency. v7 and earlier are not supported by v4. |
+| Capacitor | `@capacitor/core ^9.0.0` | Plugin's peer dependency. Earlier majors are not supported by v5. |
 | Xcode | 15+ | Required only for iOS builds. Apple Silicon Macs supported. |
 | Android Studio | Hedgehog (2023.1) or newer | Required only for Android builds. |
 | JDK | 21 | Used by the Android build and CI. |
-| Android | API 26+ | The plugin compiles/targets API 36. |
+| Android | API 26+ | The plugin compiles against API 37; the host app controls its target SDK. |
 
 ## Step 1 — Add the package
 
@@ -133,7 +133,7 @@ Restart your TypeScript server. In VS Code: Cmd+Shift+P → **TypeScript: Restar
 
 ### `peerDependencies` warning on install
 
-`native-update` requires `@capacitor/core ^8.0.1`. If your project is on Capacitor 7 or earlier, upgrade Capacitor first: `npx @capacitor/cli@latest migrate`.
+`native-update` v5 requires `@capacitor/core ^9.0.0`. If your project is on an earlier Capacitor major, upgrade its native shell first: `npx @capacitor/cli@latest migrate`.
 
 ### Bundle size concern
 

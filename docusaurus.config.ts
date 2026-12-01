@@ -407,9 +407,9 @@ const config: Config = {
       additionalLanguages: ['bash', 'json', 'typescript', 'kotlin', 'swift', 'php', 'yaml', 'diff'],
     },
     announcementBar: {
-      id: 'v4-4-1-ota-version-tags',
+      id: 'v5-capacitor-9',
       content:
-        'native-update 4.4.1 numbers each over-the-air build (1.16.1-nu1, -nu2…), so a phone shows which update it runs and what still needs a store release. <a href="/reference/cli/deploy#ota-version-tags">How tags work</a>',
+        'Native Update 5 supports Capacitor 9. Upgrade the native shell before applying a v5 web bundle. <a href="/getting-started/installation">Installation guide</a>',
       backgroundColor: '#0ea5e9',
       textColor: '#ffffff',
       isCloseable: true,

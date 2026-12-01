@@ -4,7 +4,7 @@ title: Bundle integrity and signing
 description: A conceptual explanation of the two-layer integrity model native-update uses for OTA bundles — SHA-256 for transit integrity and RSA-SHA256 signing for source authentication. Covers what each layer protects against, the trust chain, and the threats the model does not address.
 keywords: [bundle integrity, ota bundle signing, sha-256 checksum capacitor, rsa-sha256 signature, native-update trust chain]
 last_update:
-  date: 2026-05-11
+  date: 2026-12-01
   author: Native Update team
 ---
 
@@ -92,7 +92,7 @@ RSA-SHA256 signatures are deterministic. Two signings of the same bundle with th
 
 The signature size penalty is negligible. An RSA-4096 signature is 512 bytes; an RSA-2048 signature is 256 bytes. Either is dwarfed by the bundle ZIP itself (typically multi-megabyte). Signature size only matters for ultra-bandwidth-constrained use cases that don't apply to mobile OTA.
 
-No other signature algorithm is accepted by v4. Use RSA-4096 for new projects or RSA-2048 where signing and verification latency matters more; both use RSASSA-PKCS1-v1_5 with SHA-256.
+No other signature algorithm is accepted by v5. Use RSA-4096 for new projects or RSA-2048 where signing and verification latency matters more; both use RSASSA-PKCS1-v1_5 with SHA-256.
 
 ## What you should walk away with
 

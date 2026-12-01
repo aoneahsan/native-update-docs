@@ -4,7 +4,7 @@ title: Live Update — Methods
 description: Complete reference for all 20 Live Update API methods in native-update. Each entry includes the TypeScript signature, parameters, return value, errors thrown, and a runnable example.
 keywords: [native-update methods, live update api, native-update sync, native-update download, native-update applyUpdate]
 last_update:
-  date: 2026-08-05
+  date: 2026-12-01
   author: Native Update team
 ---
 
@@ -361,7 +361,7 @@ These come from the `UpdateErrorCode` enum and are the ones you are most likely 
 | `CHECKSUM_ERROR` / `VERIFICATION_ERROR` | Checksum mismatch | Re-sign and re-upload from the CLI. Report to your monitoring. |
 | `SIGNATURE_ERROR` | Public key cannot verify the signature | Confirm the public key in [config](./config) matches the private key used by `bundle sign`. |
 | `INSECURE_URL` | HTTP (not HTTPS) bundle or patch URL | Use HTTPS. iOS would block it anyway. |
-| `SIZE_LIMIT_EXCEEDED` | Bundle exceeds `maxBundleSize` or platform cap | Slim the bundle; v4 automatically uses a smaller verified delta when one is available. |
+| `SIZE_LIMIT_EXCEEDED` | Bundle exceeds `maxBundleSize` or platform cap | Slim the bundle; v5 automatically uses a smaller verified delta when one is available. |
 | `STORAGE_ERROR` | Filesystem write failed (full disk, permissions) | Call `delete()` to free space; surface a "low storage" UI to the user. |
 
 ---

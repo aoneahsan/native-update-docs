@@ -4,7 +4,7 @@ title: Live Update — Overview
 description: The Live Update API ships JavaScript bundles to installed Capacitor apps over the air. Read this first before diving into method, type, enum, event, or config reference pages.
 keywords: [native-update live update, capacitor OTA api, live update overview, native-update sync, native-update bundle]
 last_update:
-  date: 2026-08-05
+  date: 2026-12-01
   author: Native Update team
 ---
 
@@ -105,7 +105,7 @@ Each cold start on a new bundle that ends without `notifyAppReady()` counts as a
 
 ### Does it support delta updates?
 
-Yes. v4 can download a verified `NUDELTA/1` copy/literal patch when the backend has one for the device's
+Yes. v5 can download a verified `NUDELTA/1` copy/literal patch when the backend has one for the device's
 current bundle. The client validates the patch checksum, source checksum, operation bounds, target size,
 and final target checksum, then verifies the normal bundle signature. Any patch failure automatically
 falls back to the signed full ZIP. Set `enableDeltaUpdates: false` to force full downloads.

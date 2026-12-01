@@ -4,7 +4,7 @@ title: Android Platform Guide
 description: Everything you need to wire native-update into an Android Capacitor app — required permissions, manifest additions for background updates, WorkManager constraints, Play Core integration, ProGuard rules, signing setup, and Play Console-compliance pitfalls.
 keywords: [native-update android, capacitor android ota, workmanager background update, play core in-app update, proguard rules native update]
 last_update:
-  date: 2026-08-05
+  date: 2026-12-01
   author: Native Update team
 ---
 
@@ -16,9 +16,9 @@ The integration work splits into four areas: SDK + permission setup, manifest ad
 
 ## Capacitor and Android-Gradle versions
 
-The plugin's `android/build.gradle` targets `minSdkVersion 26`, `compileSdkVersion 36`, `targetSdkVersion 36`, Kotlin 2.2.20, and uses Play Core 2.1.0 for in-app updates plus Play Review 2.0.2 for in-app reviews. Your host app's `android/app/build.gradle` should match or exceed these.
+The plugin's `android/build.gradle` sets a minimum SDK of 26 and compiles against SDK 37 with AGP 9.4.1. AGP supplies Kotlin. The plugin uses Play Core 2.1.0 for in-app updates and Play Review 2.0.2 for in-app reviews. Your host app controls its target SDK and should meet its current Play requirements.
 
-v4 supports Capacitor 8 only. Mixing Capacitor majors between your host app and other plugins is the most common source of `Duplicate class` errors at build time — keep `@capacitor/core`, `@capacitor/android`, and `@capacitor/cli` on the same major version.
+v5 supports Capacitor 9 only. Mixing Capacitor majors between your host app and other plugins is a common source of `Duplicate class` errors at build time — keep `@capacitor/core`, `@capacitor/android`, and `@capacitor/cli` on the same major version.
 
 ## Required permissions
 
@@ -163,7 +163,7 @@ Two patterns surface frequently in Play Console rejections when shipping a Capac
 
 ## Edge-to-edge and gesture insets
 
-Android 15 (API 35) enforces edge-to-edge layouts and gesture navigation by default. The plugin's notification flow uses the system notification UI (not in-app), so the plugin itself has no edge-to-edge concerns. Your host app's own UI must handle WindowInsets correctly — see the Capacitor 8 edge-to-edge migration guide in your Capacitor version's docs. This is a host-app responsibility unrelated to `native-update`.
+Android 15 (API 35) enforces edge-to-edge layouts and gesture navigation by default. The plugin's notification flow uses the system notification UI (not in-app), so the plugin itself has no edge-to-edge concerns. Your host app's own UI must handle WindowInsets correctly — see the Capacitor 9 migration guide. This is a host-app responsibility unrelated to `native-update`.
 
 ## Smoke testing on Android
 

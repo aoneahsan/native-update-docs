@@ -4,7 +4,7 @@ title: Quick Start
 description: Ship your first OTA update with native-update in five minutes — install, configure, sync, and listen for download progress events.
 keywords: [native-update quick start, capacitor OTA quick start, first OTA update, capacitor live update tutorial]
 last_update:
-  date: 2026-08-05
+  date: 2026-12-01
   author: Native Update team
 ---
 
@@ -13,7 +13,7 @@ last_update:
 This walkthrough wires the SDK end-to-end against either a local dev server or the hosted SaaS. By the end, your Capacitor app will check for updates on launch, download a bundle, verify its signature, and apply it. Allow about five minutes (most of it is `pod install` and Gradle).
 
 :::info Prerequisites
-You have completed [Installation](./installation). You have a working Capacitor 8 project that runs on at least one device or simulator.
+You have completed [Installation](./installation). You have a working Capacitor 9 project that runs on at least one device or simulator.
 :::
 
 ## What we are building

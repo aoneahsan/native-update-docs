@@ -4,7 +4,7 @@ title: Introduction
 description: native-update is a Capacitor plugin that ships over-the-air JavaScript bundle updates, in-app store update prompts, and native review prompts to mobile apps without rebuilding or resubmitting them.
 keywords: [capacitor, native-update, OTA, live updates, hot reload, app updates, in-app updates, app review, code-push alternative]
 last_update:
-  date: 2026-11-20
+  date: 2026-12-01
   author: Native Update team
 ---
 
@@ -29,7 +29,7 @@ All four areas share one configuration object, one event bus, one logger, and on
 
 ## Who it is for
 
-- **Capacitor app teams** who want CodePush-like OTA on Capacitor 8 — without depending on Microsoft's deprecated AppCenter.
+- **Capacitor app teams** who want CodePush-like OTA on Capacitor 9 — without depending on Microsoft's deprecated AppCenter.
 - **React, Vue, Angular, and vanilla-JS Capacitor apps** — the SDK is framework-agnostic; examples are framework-specific.
 - **Teams that want to run their own update server** — the HTTP contract is fully documented, and the CLI scaffolds a starter server you build on.
 - **Teams that want a hosted service** — the same SDK talks to the hosted [Native Update service](https://nativeupdate.aoneahsan.com) with one config change.
@@ -71,11 +71,11 @@ flowchart LR
 
 ### Is `native-update` an alternative to CodePush?
 
-Yes. CodePush (now in maintenance mode under Microsoft AppCenter) shipped the same model: download a JavaScript bundle, verify it, swap it in. `native-update` ships the same flow on top of Capacitor 8 with a documented HTTP contract you control.
+Yes. CodePush (now in maintenance mode under Microsoft AppCenter) shipped the same model: download a JavaScript bundle, verify it, swap it in. `native-update` ships the same flow on top of Capacitor 9 with a documented HTTP contract you control.
 
 ### Does it work on Capacitor 7 or 6?
 
-The current major (`v4.x`) requires Capacitor 8. The plugin's peer dependency in `package.json` is `@capacitor/core ^8.0.1`. Earlier Capacitor majors are not supported by v4 — older majors of this plugin existed for those, but they receive no further updates.
+The current major (`v5.x`) requires Capacitor 9. The plugin's peer dependency in `package.json` is `@capacitor/core ^9.0.0`. Earlier Capacitor majors are not supported by v5; use the matching earlier Native Update major until your app's native shell can be upgraded.
 
 ### What does it cost?
 
@@ -87,7 +87,7 @@ OTA updates are explicitly permitted under both stores' guidelines as long as yo
 
 ### Can I sign bundles?
 
-Yes — and v4 requires signed updates by default. The CLI ships `keys generate`, `bundle sign`, and `bundle verify` commands. Every signer and verifier uses RSA-SHA256 (RSASSA-PKCS1-v1_5 with SHA-256); RSA 2048 and 4096-bit keys are supported. The on-device verification happens before the bundle is loaded.
+Yes — and v5 requires signed updates by default. The CLI ships `keys generate`, `bundle sign`, and `bundle verify` commands. Every signer and verifier uses RSA-SHA256 (RSASSA-PKCS1-v1_5 with SHA-256); RSA 2048 and 4096-bit keys are supported. The on-device verification happens before the bundle is loaded.
 
 ### How do I roll back a bad update?
 

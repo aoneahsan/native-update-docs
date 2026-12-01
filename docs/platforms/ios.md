@@ -4,7 +4,7 @@ title: iOS Platform Guide
 description: Everything you need to wire native-update into an iOS Capacitor app — Info.plist keys, BGTaskScheduler permitted identifiers, background mode capabilities, ATS exceptions, SKStoreReviewController throttling, keychain usage, App Store Review guideline compliance, privacy manifest entries.
 keywords: [native-update ios, capacitor ios ota, bgtaskscheduler permitted identifiers, skstorereviewcontroller throttling, ios background app refresh native update, app store review guidelines ota]
 last_update:
-  date: 2026-05-11
+  date: 2026-12-01
   author: Native Update team
 ---
 
@@ -16,9 +16,9 @@ The work breaks into five areas: deployment target and Capacitor version, Info.p
 
 ## Deployment target and dependencies
 
-The plugin's `NativeUpdate.podspec` requires `ios.deployment_target = '14.0'`. Your host app's `ios/App/Podfile` should match or exceed this. The plugin works on iOS 14 through iOS 18 — confirmed in CI; later versions follow Apple's normal SDK-compatibility window.
+The plugin's `NativeUpdate.podspec` requires `ios.deployment_target = '16.0'`. Your host app's `ios/App/Podfile` should match or exceed this. Validate the iOS build on a Mac before releasing the upgraded native shell.
 
-The plugin pulls no third-party Swift packages or pods of its own. The Swift Package Manager path (`File → Add Package Dependencies` in Xcode 15+) and the legacy CocoaPods path both work. Capacitor 8 prefers SPM; the plugin supports both. For SPM:
+The plugin pulls no third-party Swift packages or pods of its own. The Swift Package Manager path (`File → Add Package Dependencies` in Xcode 15+) and the legacy CocoaPods path both work. Capacitor 9 prefers SPM; the plugin supports both. For SPM:
 
 ```
 File → Add Package Dependencies → choose the `native-update` package
