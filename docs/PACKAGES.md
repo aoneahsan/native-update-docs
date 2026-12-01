@@ -1,7 +1,6 @@
 # Packages — native-update-docs
 
-**Last Updated:** 2026-11-16 (Node 26.13.1 fleet pass: `.nvmrc` 26.13.1, `engines.node >=26.13.1`; every package already at
-latest stable). Internal record: excluded from the site by `exclude` in `docusaurus.config.ts`. Vulnerable transitive pins that
+**Last Updated:** 2026-12-01 (plugin 5.0.0 docs sync and latest compatible type packages; Node 26.13.1). Internal record: excluded from the site by `exclude` in `docusaurus.config.ts`. Vulnerable transitive pins that
 Docusaurus still carries are tracked in `../native-update/docs/PACKAGES.md`.
 
 | Package | Range | Kind |
@@ -21,8 +20,8 @@ Docusaurus still carries are tracked in `../native-update/docs/PACKAGES.md`.
 | `@docusaurus/module-type-aliases` | ^3.10.2 | devDependencies |
 | `@docusaurus/plugin-content-blog` | ^3.10.2 | devDependencies |
 | `@docusaurus/types` | ^3.10.2 | devDependencies |
-| `@types/node` | ^26.6.6 | devDependencies |
-| `@types/react` | ^19.3.0 | devDependencies |
+| `@types/node` | ^26.6.11 | devDependencies |
+| `@types/react` | ^19.3.3 | devDependencies |
 | `typescript` | ~7.0.2 | devDependencies |
 
 TypeScript is on `~7.0.2`: this site uses no typescript-eslint or Capacitor CLI, the two tools the fleet TypeScript 7 pin

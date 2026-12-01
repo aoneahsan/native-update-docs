@@ -2,7 +2,7 @@
   "name": "native-update-docs",
   "version": "0.1.0",
   "private": true,
-  "description": "Public documentation site for the native-update Capacitor plugin (https://www.npmjs.com/package/native-update). Built with Docusaurus, deployed to GitHub Pages via GitHub Actions.",
+  "description": "Public documentation site for the native-update Capacitor plugin (https://www.npmjs.com/package/native-update). Built with Docusaurus and deployed to GitHub Pages.",
   "author": {
     "name": "Ahsan Mahmood",
     "email": "aoneahsan@gmail.com",
@@ -49,8 +49,8 @@
     "@docusaurus/module-type-aliases": "^3.10.2",
     "@docusaurus/plugin-content-blog": "^3.10.2",
     "@docusaurus/types": "^3.10.2",
-    "@types/node": "^26.6.6",
-    "@types/react": "^19.3.0",
+    "@types/node": "^26.6.11",
+    "@types/react": "^19.3.3",
     "typescript": "~7.0.2"
   },
   "browserslist": {
