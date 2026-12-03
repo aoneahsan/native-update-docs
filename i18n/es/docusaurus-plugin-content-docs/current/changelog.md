@@ -10,6 +10,12 @@ Los cambios importantes de este proyecto se documentan aquí. El formato sigue [
 
 Las entradas marcadas como «borrador de desarrollo» nunca se publicaron en npm. Las fechas de las versiones publicadas siguen el registro de npm; se corrigieron las de 1.0.6, 1.0.7 y 1.4.0.
 
+## [5.0.2] - 2026-12-03
+
+### Corregido
+
+- La CLI usa un escritor ZIP en streaming para crear paquetes, desplegar directorios y generar parches de Flutter; se eliminó la cadena de dependencias vulnerable de `archiver`. Los archivos conservan los directorios vacíos y los nombres Unicode, y rechazan los enlaces simbólicos.
+
 ## [5.0.1] - 2026-12-03
 
 ### Corregido

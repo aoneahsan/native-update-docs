@@ -13,6 +13,12 @@ O formato segue o [Keep a Changelog](https://keepachangelog.com/en/1.0.0/), e o 
 
 As entradas marcadas como “rascunho de desenvolvimento” nunca foram publicadas no npm. As datas dos lançamentos publicados seguem o registro do npm, inclusive as datas corrigidas das versões 1.0.6, 1.0.7 e 1.4.0.
 
+## [5.0.2] - 2026-12-03
+
+### Corrigido
+
+- A CLI usa um gravador ZIP em fluxo para criar pacotes, publicar diretórios e gerar patches do Flutter; a cadeia de dependências vulnerável do `archiver` foi removida. Os arquivos preservam diretórios vazios e nomes Unicode e rejeitam links simbólicos.
+
 ## [5.0.1] - 2026-12-03
 
 ### Corrigido

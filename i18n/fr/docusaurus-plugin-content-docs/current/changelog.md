@@ -10,6 +10,12 @@ Ce fichier retrace les changements notables du projet. Il suit le format [Keep a
 
 Les entrées marquées « brouillon de développement » n’ont jamais été publiées sur npm. Les dates des versions publiées suivent le registre npm ; celles de 1.0.6, 1.0.7 et 1.4.0 ont été corrigées.
 
+## [5.0.2] - 2026-12-03
+
+### Corrections
+
+- La CLI utilise un outil ZIP en flux pour créer les bundles, déployer un dossier et produire les correctifs Flutter. La chaîne de dépendances vulnérable d’`archiver` a été supprimée. Les archives conservent les dossiers vides et les noms Unicode, et refusent les liens symboliques.
+
 ## [5.0.1] - 2026-12-03
 
 ### Corrigé

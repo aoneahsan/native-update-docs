@@ -15,13 +15,13 @@ Public Docusaurus documentation for the `native-update` Capacitor plugin. This i
 
 ## Release and deploy
 
-- The product `package.json` is the version source. After a plugin release, run `yarn sync:from-plugin` here and commit its generated version and page changes. Current checked-in `plugin-version.json` follows the published product (5.0.1 on 2026-12-03).
+- The product `package.json` is the version source. After a plugin release, run `yarn sync:from-plugin` here and commit its generated version and page changes. Current checked-in `plugin-version.json` follows the published product (5.0.2 on 2026-12-03).
 - Release notes are the default blog, `blog/` at `/blog`. Posts from the team are a second blog instance, `posts/` at `/posts` (author `team` in `posts/authors.yml`, marker `<!-- truncate -->`, no tags). That instance, its `/posts/rss.xml` and `/posts/atom.xml`, its search entries, its `/feed` and `/sitemap` sections and the Posts links load only once `posts/` holds a post. Commit a post before building: its git date is its sitemap `lastmod`. `/feed.xml` stays the release notes.
 - Run `yarn typecheck` and `yarn build`. Preview the built site with `yarn serve` before pushing visible changes.
 - Deploy is manual: publish the local `build/` to the `gh-pages` branch (GitHub Pages serves it; no Actions). Steps in `DEPLOY.md`. The custom domain is carried by `static/CNAME`; see `DEPLOY.md`. Confirm the live site serves the new build before calling the deploy complete.
 - Do not put secrets in this public repository.
 
-**Last updated:** 2026-12-03. Plugin 5.0.1 source and ten-locale documentation deltas are in the release gate; visual browser checks are deferred at the owner's request.
+**Last updated:** 2026-12-03. Plugin 5.0.2 source and ten-locale documentation deltas are in the release gate; visual browser checks are deferred at the owner's request.
 
 ## Stop-work Git gate
 
