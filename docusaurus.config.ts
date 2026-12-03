@@ -498,14 +498,6 @@ const config: Config = {
       darkTheme: prismThemes.dracula,
       additionalLanguages: ['bash', 'json', 'typescript', 'kotlin', 'swift', 'php', 'yaml', 'diff'],
     },
-    announcementBar: {
-      id: 'v5-capacitor-9',
-      content:
-        'Native Update 5 supports Capacitor 9. Upgrade the native shell before applying a v5 web bundle. <a href="/getting-started/installation">Installation guide</a>',
-      backgroundColor: '#0ea5e9',
-      textColor: '#ffffff',
-      isCloseable: true,
-    },
   } satisfies Preset.ThemeConfig,
 };
 
