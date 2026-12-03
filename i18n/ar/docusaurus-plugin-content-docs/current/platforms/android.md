@@ -4,7 +4,7 @@ title: دليل منصة Android
 description: إعداد Native Update في تطبيق Capacitor على Android، بما يشمل الأذونات وبيان التطبيق وWorkManager وPlay Core وقواعد R8 والتوقيع والتحقق قبل النشر.
 keywords: [Native Update Android, Capacitor OTA, WorkManager, Play Core, ProGuard]
 last_update:
-  date: 2026-12-01
+  date: 2026-12-03
   author: Native Update team
 ---
 
@@ -22,31 +22,17 @@ last_update:
 
 ## الأذونات المطلوبة
 
-يعلن `android/src/main/AndroidManifest.xml` في الإضافة ستة أذونات تُدمج تلقائيًا في بيان التطبيق المضيف. افهم دور كل منها قبل الإجابة عن أسئلة Play Console. الأولان مطلوبان دائمًا، والأربعة التالية تخص التحديثات الخلفية.
+يتضمن بناء Android إشعارات التحديث الخلفي افتراضيًا. يضيف بيان الإضافة الأذونات `INTERNET` و`ACCESS_NETWORK_STATE` و`WAKE_LOCK` و`FOREGROUND_SERVICE` و`POST_NOTIFICATIONS` و`RECEIVE_BOOT_COMPLETED` إلى بيان التطبيق. وابتداءً من Android 13، يتطلب إظهار إشعار التحديث منح إذن الإشعارات أثناء تشغيل التطبيق أيضًا.
 
-`INTERNET` و`ACCESS_NETWORK_STATE` أذونتان عاديتان تُمنحان عند التثبيت من دون نافذة طلب. تتيح الأولى فحوص HTTPS والتنزيلات، وتتيح الثانية للعامل الخلفي فحص الاتصال.
+إذا كان تطبيقك يستخدم تحديثات OTA وتحديثات المتجر والتقييم من الواجهة الأمامية فقط، فأضف السطر التالي إلى `android/gradle.properties` في التطبيق:
 
-تخدم `WAKE_LOCK` مهام WorkManager، و`FOREGROUND_SERVICE` نمط الخدمة الأمامية عند استخدامه. يلزم `POST_NOTIFICATIONS` ابتداءً من Android 13 (API 33) لإظهار إشعار توفر تحديث؛ يفحص العامل التوفر ولا ينزّل الحزمة. ويسمح `RECEIVE_BOOT_COMPLETED` لـ WorkManager بإعادة إنشاء المهام بعد إعادة التشغيل.
-
-إذا لم يستخدم تطبيقك التحديث الخلفي، واكتفيت باستدعاء `sync()` من الواجهة الأمامية، فيمكن إزالة الأذونات الأربعة الأخيرة من بيان التطبيق المضيف باستخدام `tools:node="remove"`. تبقى المزامنة الأمامية عاملة.
-
-```xml
-<!-- android/app/src/main/AndroidManifest.xml — only if NOT using background updates -->
-<uses-permission
-    android:name="android.permission.WAKE_LOCK"
-    tools:node="remove" />
-<uses-permission
-    android:name="android.permission.FOREGROUND_SERVICE"
-    tools:node="remove" />
-<uses-permission
-    android:name="android.permission.POST_NOTIFICATIONS"
-    tools:node="remove" />
-<uses-permission
-    android:name="android.permission.RECEIVE_BOOT_COMPLETED"
-    tools:node="remove" />
+```properties
+nativeUpdateNotificationsEnabled=false
 ```
 
-أضف `xmlns:tools="http://schemas.android.com/tools"` إلى جذر `<manifest>` إن لم يكن موجودًا.
+أعد بناء تطبيق Android بعد تغيير هذه القيمة؛ فلا يستطيع تحديث OTA تغيير الشيفرة الأصلية المجمّعة. يختار هذا الإعداد تنفيذًا لا يحتوي على إشعارات، ويحذف أذونات الخلفية الأربعة من البيان المدمج للإضافة. لم يعد التطبيق بحاجة إلى إدخالات `tools:node="remove"` الخاصة بهذه الأذونات. افحص البيان المدمج النهائي، فقد تضيف مكتبة أخرى أذوناتها على نحو مستقل.
+
+في هذا النمط، تُرجع `enableBackgroundUpdates()` و`scheduleBackgroundCheck()` و`triggerBackgroundCheck()` و`setNotificationPreferences()` خطأً يوضح ضرورة تفعيل دعم الإشعارات. تُظهر `getNotificationPermissions()` أن الإشعارات غير متاحة، وتُرجع `requestNotificationPermissions()` القيمة `false`. لاستعادة التحديثات الخلفية المصحوبة بإشعارات، احذف الإعداد أو اجعله `true`، ثم أعد بناء التطبيق.
 
 ## إضافات البيان للتحديثات الخلفية
 

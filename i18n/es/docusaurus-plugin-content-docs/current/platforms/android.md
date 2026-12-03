@@ -4,7 +4,7 @@ title: "Guía de Android"
 description: "Integración de native-update en una aplicación Capacitor para Android: permisos, manifiesto, WorkManager, Play Core, R8, firma y comprobaciones de publicación."
 keywords: [native-update android, capacitor android ota, workmanager background update, play core in-app update, proguard rules native update]
 last_update:
-  date: 2026-12-01
+  date: 2026-12-03
   author: Native Update team
 ---
 
@@ -20,21 +20,17 @@ La versión 5 admite **solo Capacitor 9**. Mantenga `@capacitor/core`, `@capacit
 
 ## Permisos
 
-El manifiesto del plugin declara seis permisos que se incorporan automáticamente al manifiesto de su aplicación. `INTERNET` permite consultas y descargas HTTPS; `ACCESS_NETWORK_STATE` permite comprobar la conexión. Android concede ambos al instalar, sin preguntar.
+La compilación de Android incluye las notificaciones de las consultas en segundo plano de forma predeterminada. El manifiesto del plugin aporta `INTERNET`, `ACCESS_NETWORK_STATE`, `WAKE_LOCK`, `FOREGROUND_SERVICE`, `POST_NOTIFICATIONS` y `RECEIVE_BOOT_COMPLETED` a su aplicación. Desde Android 13, también debe concederse el permiso en tiempo de ejecución antes de que pueda aparecer un aviso de actualización.
 
-Los otros cuatro corresponden a las consultas en segundo plano: `WAKE_LOCK` ayuda a ejecutar trabajos de `WorkManager`; `FOREGROUND_SERVICE` cubre el modo de servicio en primer plano cuando se usa; `POST_NOTIFICATIONS` permite avisos de actualización desde Android 13 (API 33); `RECEIVE_BOOT_COMPLETED` permite restablecer trabajos programados tras reiniciar. El worker **solo consulta disponibilidad**, no descarga bundles.
+Si su aplicación solo usa OTA en primer plano, actualizaciones de la aplicación y reseñas, añada esta línea al archivo `android/gradle.properties` de la aplicación:
 
-Si no usa Background Update y solo llama a `sync()` en primer plano, puede quitar estos cuatro permisos desde el manifiesto de la aplicación:
-
-```xml
-<!-- android/app/src/main/AndroidManifest.xml — only if NOT using background updates -->
-<uses-permission android:name="android.permission.WAKE_LOCK" tools:node="remove" />
-<uses-permission android:name="android.permission.FOREGROUND_SERVICE" tools:node="remove" />
-<uses-permission android:name="android.permission.POST_NOTIFICATIONS" tools:node="remove" />
-<uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" tools:node="remove" />
+```properties
+nativeUpdateNotificationsEnabled=false
 ```
 
-Si falta, añada `xmlns:tools="http://schemas.android.com/tools"` al elemento `<manifest>`.
+Vuelva a compilar la aplicación Android después de cambiarla: una actualización OTA no puede modificar el modo nativo ya compilado. Esta opción selecciona el código sin notificaciones y elimina los cuatro permisos de segundo plano del manifiesto fusionado del plugin. Ya no necesita las entradas `tools:node="remove"` de su aplicación para esos permisos. Revise el manifiesto fusionado final, pues otra biblioteca podría añadir permisos por su cuenta.
+
+En este modo, `enableBackgroundUpdates()`, `scheduleBackgroundCheck()`, `triggerBackgroundCheck()` y `setNotificationPreferences()` indican que necesitan compatibilidad con notificaciones. `getNotificationPermissions()` informa que no están disponibles y `requestNotificationPermissions()` devuelve `false`. Para recuperar las notificaciones de segundo plano, elimine la propiedad o asígnele `true` y vuelva a compilar.
 
 ## Manifiesto para consultas en segundo plano
 

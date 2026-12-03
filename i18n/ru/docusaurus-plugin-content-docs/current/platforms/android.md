@@ -4,7 +4,7 @@ title: Руководство по Android
 description: Подключение native-update к приложению Capacitor для Android — разрешения, манифест фоновых проверок, WorkManager, Play Core, R8, подпись и проверка перед публикацией.
 keywords: [native-update Android, OTA Capacitor, WorkManager, Play Core, правила ProGuard]
 last_update:
-  date: 2026-12-01
+  date: 2026-12-03
   author: Native Update team
 ---
 
@@ -20,20 +20,17 @@ v5 поддерживает только Capacitor 9. Держите `@capacitor
 
 ## Необходимые разрешения
 
-Манифест плагина `android/src/main/AndroidManifest.xml` добавляет разрешения в итоговый манифест приложения. `INTERNET` нужен для HTTPS-запросов, `ACCESS_NETWORK_STATE` — для проверки соединения. Оба выдаются при установке без запроса пользователю.
+По умолчанию сборка Android включает фоновые уведомления. Манифест плагина добавляет приложению `INTERNET`, `ACCESS_NETWORK_STATE`, `WAKE_LOCK`, `FOREGROUND_SERVICE`, `POST_NOTIFICATIONS` и `RECEIVE_BOOT_COMPLETED`. Начиная с Android 13, для показа уведомления об обновлении также требуется разрешение, выданное во время работы приложения.
 
-`WAKE_LOCK` поддерживает задачи WorkManager; `FOREGROUND_SERVICE` — работу службы при использовании этого режима; `POST_NOTIFICATIONS` с Android 13 (API 33) нужен для уведомления о доступном обновлении. Фоновый обработчик **проверяет наличие** пакета и сам его не скачивает. `RECEIVE_BOOT_COMPLETED` помогает восстановить запланированные задачи после перезагрузки.
+Если приложению нужны только OTA-обновления на переднем плане, обновления из магазина и запросы оценки, добавьте в **его** `android/gradle.properties` строку:
 
-Если фоновые проверки не используются, четыре последних разрешения можно удалить из манифеста приложения через `tools:node="remove"`:
-
-```xml
-<uses-permission android:name="android.permission.WAKE_LOCK" tools:node="remove" />
-<uses-permission android:name="android.permission.FOREGROUND_SERVICE" tools:node="remove" />
-<uses-permission android:name="android.permission.POST_NOTIFICATIONS" tools:node="remove" />
-<uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" tools:node="remove" />
+```properties
+nativeUpdateNotificationsEnabled=false
 ```
 
-При необходимости добавьте `xmlns:tools="http://schemas.android.com/tools"` к корневому `<manifest>`. Проверка `sync()` на переднем плане работает без этих четырёх разрешений.
+После изменения пересоберите Android-приложение: OTA не может сменить скомпилированный нативный режим. В этом режиме Gradle выбирает реализацию без уведомлений, а плагин не добавляет четыре фоновых разрешения в итоговый манифест. Удалять их в манифесте приложения через `tools:node="remove"` больше не нужно. Проверьте итоговый манифест: другая библиотека может добавить те же разрешения самостоятельно.
+
+В этой сборке `enableBackgroundUpdates()`, `scheduleBackgroundCheck()`, `triggerBackgroundCheck()` и `setNotificationPreferences()` сообщают, что нужна поддержка уведомлений. `getNotificationPermissions()` показывает, что разрешение не выдано и запросить его нельзя; `requestNotificationPermissions()` возвращает `false`. Чтобы вернуть фоновые уведомления, удалите параметр или задайте `true` и пересоберите приложение.
 
 ## Манифест для фоновых проверок
 

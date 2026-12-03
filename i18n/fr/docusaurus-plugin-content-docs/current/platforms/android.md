@@ -4,7 +4,7 @@ title: Guide Android
 description: "Intégrer native-update à une application Capacitor Android : permissions, manifeste, WorkManager, Play Core, R8, signatures et vérifications avant publication."
 keywords: [native-update Android, OTA Capacitor, WorkManager, mise à jour Play, règles R8]
 last_update:
-  date: 2026-12-01
+  date: 2026-12-03
   author: Native Update team
 ---
 
@@ -20,31 +20,17 @@ La version 5 ne prend en charge que Capacitor 9. Gardez `@capacitor/core`, `@cap
 
 ## Permissions
 
-Le manifeste du plugin déclare six permissions qui fusionnent avec celui de l’application. Les deux premières sont nécessaires au fonctionnement de base ; les quatre suivantes servent aux mises à jour en arrière-plan.
+Par défaut, la version Android inclut les notifications pour les mises à jour en arrière-plan. Son manifeste ajoute à celui de l’application `INTERNET`, `ACCESS_NETWORK_STATE`, `WAKE_LOCK`, `FOREGROUND_SERVICE`, `POST_NOTIFICATIONS` et `RECEIVE_BOOT_COMPLETED`. À partir d’Android 13, l’affichage d’une notification exige aussi une autorisation accordée pendant l’utilisation de l’application.
 
-`INTERNET` permet les vérifications et téléchargements HTTPS. `ACCESS_NETWORK_STATE` permet à la tâche de fond de consulter la connectivité. Android accorde ces permissions normales à l’installation, sans demande interactive.
+Si votre application utilise uniquement les mises à jour OTA au premier plan, les mises à jour de l’application et les demandes d’avis, ajoutez cette ligne au fichier `android/gradle.properties` de l’application :
 
-`WAKE_LOCK` aide WorkManager. `FOREGROUND_SERVICE` sert au mode service de premier plan lorsqu’il est utilisé. `POST_NOTIFICATIONS` est nécessaire à partir d’Android 13 (API 33) pour afficher une notification de disponibilité ; la tâche ne télécharge pas de bundle. `RECEIVE_BOOT_COMPLETED` permet à WorkManager de rétablir ses tâches après redémarrage.
-
-Si vous n’utilisez pas les mises à jour en arrière-plan, vous pouvez retirer les quatre dernières permissions dans le manifeste hôte :
-
-```xml
-<!-- android/app/src/main/AndroidManifest.xml — sans mises à jour en arrière-plan -->
-<uses-permission
-    android:name="android.permission.WAKE_LOCK"
-    tools:node="remove" />
-<uses-permission
-    android:name="android.permission.FOREGROUND_SERVICE"
-    tools:node="remove" />
-<uses-permission
-    android:name="android.permission.POST_NOTIFICATIONS"
-    tools:node="remove" />
-<uses-permission
-    android:name="android.permission.RECEIVE_BOOT_COMPLETED"
-    tools:node="remove" />
+```properties
+nativeUpdateNotificationsEnabled=false
 ```
 
-Ajoutez `xmlns:tools="http://schemas.android.com/tools"` à l’élément `<manifest>` si nécessaire.
+Reconstruisez l’application Android après ce changement : une mise à jour OTA ne peut pas modifier le code natif déjà compilé. Le plugin sélectionne alors son implémentation sans notifications et retire les quatre permissions liées à l’arrière-plan de son manifeste fusionné. Vous n’avez plus à les retirer dans le manifeste de l’application avec `tools:node="remove"`. Vérifiez tout de même le manifeste fusionné final, car une autre bibliothèque peut ajouter des permissions.
+
+Dans ce mode, `enableBackgroundUpdates()`, `scheduleBackgroundCheck()`, `triggerBackgroundCheck()` et `setNotificationPreferences()` signalent que les notifications doivent être activées. `getNotificationPermissions()` indique que la fonction est indisponible et `requestNotificationPermissions()` renvoie `false`. Pour rétablir les notifications en arrière-plan, supprimez la propriété ou définissez-la sur `true`, puis reconstruisez l’application.
 
 ## Éléments du manifeste pour l’arrière-plan
 

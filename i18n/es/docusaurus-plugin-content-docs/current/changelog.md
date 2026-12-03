@@ -10,6 +10,12 @@ Los cambios importantes de este proyecto se documentan aquí. El formato sigue [
 
 Las entradas marcadas como «borrador de desarrollo» nunca se publicaron en npm. Las fechas de las versiones publicadas siguen el registro de npm; se corrigieron las de 1.0.6, 1.0.7 y 1.4.0.
 
+## [5.0.3] - 2026-12-03
+
+### Corregido
+
+- Las aplicaciones Android pueden establecer `nativeUpdateNotificationsEnabled=false` para compilar OTA en primer plano, actualizaciones de la aplicación y reseñas sin el código de notificaciones ni sus permisos de manifiesto. Las llamadas de actualización en segundo plano indican que necesitan compatibilidad con notificaciones. El modo predeterminado conserva las notificaciones en segundo plano.
+
 ## [5.0.2] - 2026-12-03
 
 ### Corregido

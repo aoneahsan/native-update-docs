@@ -4,7 +4,7 @@ title: Guia da plataforma Android
 description: "Configure o native-update em um aplicativo Capacitor para Android: permissões, manifesto, WorkManager, Play Core, ProGuard, assinatura e requisitos da Play Store."
 keywords: [native-update android, capacitor android ota, workmanager background update, play core in-app update, proguard rules native update]
 last_update:
-  date: 2026-12-01
+  date: 2026-12-03
   author: Native Update team
 ---
 
@@ -22,31 +22,17 @@ A v5 aceita somente Capacitor 9. Misturar versões principais entre aplicativo e
 
 ## Permissões necessárias {#required-permissions}
 
-O `android/src/main/AndroidManifest.xml` do plugin declara seis permissões mescladas automaticamente ao manifesto do aplicativo. Saiba explicar cada uma na Play Console. As duas primeiras são sempre necessárias; as outras quatro dependem do uso de atualizações em segundo plano.
+Por padrão, o plugin compila com notificações em segundo plano. O manifesto dessa configuração acrescenta `INTERNET`, `ACCESS_NETWORK_STATE`, `WAKE_LOCK`, `FOREGROUND_SERVICE`, `POST_NOTIFICATIONS` e `RECEIVE_BOOT_COMPLETED` ao aplicativo. No Android 13 ou posterior, mostrar uma notificação de atualização também exige a concessão da permissão em tempo de execução.
 
-`INTERNET` e `ACCESS_NETWORK_STATE` são concedidas na instalação, sem aviso. A primeira permite consultar e baixar atualizações por HTTPS; a segunda permite ao worker verificar a conexão.
+Se o aplicativo usa apenas OTA em primeiro plano, atualizações pela loja e avaliações, adicione esta linha ao `android/gradle.properties` do aplicativo:
 
-`WAKE_LOCK` dá suporte às tarefas WorkManager. `FOREGROUND_SERVICE` permite o modo de serviço em primeiro plano quando usado. `POST_NOTIFICATIONS` é necessária a partir do Android 13 (API 33) para mostrar notificações de disponibilidade; o worker consulta, mas não baixa pacotes. `RECEIVE_BOOT_COMPLETED` permite ao WorkManager recuperar tarefas agendadas após reiniciar o aparelho.
-
-Se o aplicativo só chama `sync()` em primeiro plano, pode remover as quatro últimas permissões no manifesto do anfitrião com `tools:node="remove"`. A sincronização em primeiro plano continua funcionando.
-
-```xml
-<!-- android/app/src/main/AndroidManifest.xml — only if NOT using background updates -->
-<uses-permission
-    android:name="android.permission.WAKE_LOCK"
-    tools:node="remove" />
-<uses-permission
-    android:name="android.permission.FOREGROUND_SERVICE"
-    tools:node="remove" />
-<uses-permission
-    android:name="android.permission.POST_NOTIFICATIONS"
-    tools:node="remove" />
-<uses-permission
-    android:name="android.permission.RECEIVE_BOOT_COMPLETED"
-    tools:node="remove" />
+```properties
+nativeUpdateNotificationsEnabled=false
 ```
 
-Adicione `xmlns:tools="http://schemas.android.com/tools"` à raiz `<manifest>` se ainda não existir.
+Recompile o aplicativo Android depois de mudar essa opção; uma atualização OTA não altera o código nativo compilado. O plugin passa a usar a implementação sem notificações e remove as quatro permissões de segundo plano do manifesto mesclado. Não é mais necessário adicionar entradas `tools:node="remove"` ao manifesto do aplicativo para essas permissões. Confira o manifesto final: outra biblioteca ainda pode acrescentar permissões por conta própria.
+
+Nesse modo, `enableBackgroundUpdates()`, `scheduleBackgroundCheck()`, `triggerBackgroundCheck()` e `setNotificationPreferences()` retornam um erro informando que o suporte a notificações é necessário. `getNotificationPermissions()` informa que ele está indisponível, e `requestNotificationPermissions()` retorna false. Para voltar a usar notificações em segundo plano, remova a opção ou defina `true` e recompile o aplicativo.
 
 ## Entradas de manifesto para atualizações em segundo plano {#manifest-additions-for-background-updates}
 

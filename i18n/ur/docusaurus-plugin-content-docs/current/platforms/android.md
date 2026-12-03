@@ -4,7 +4,7 @@ title: "Android پلیٹ فارم رہنما"
 description: "Android Capacitor ایپ میں native-update جوڑیں: permissions، background manifest، WorkManager، Play Core، ProGuard، دستخط اور Play Console کی جانچ۔"
 keywords: [native-update android, capacitor android ota, workmanager background update, play core in-app update, proguard rules native update]
 last_update:
-  date: 2026-12-01
+  date: 2026-12-03
   author: Native Update team
 ---
 
@@ -22,31 +22,17 @@ v5 صرف Capacitor 9 معاونت کرتا ہے۔ Host app اور دوسرے pl
 
 ## Permissions
 
-پلگ اِن کا `android/src/main/AndroidManifest.xml` چھ permissions دیتا ہے، جو build پر ایپ کے manifest میں ملتی ہیں۔ Play Console میں ان کے متعلق پوچھا جا سکتا ہے۔ پہلی دو ہمیشہ ضروری، اگلی چار صرف background updates پر درکار ہیں۔
+Android build میں background notifications پہلے سے فعال ہیں۔ اس mode میں پلگ اِن کا manifest ایپ میں `INTERNET`، `ACCESS_NETWORK_STATE`، `WAKE_LOCK`، `FOREGROUND_SERVICE`، `POST_NOTIFICATIONS` اور `RECEIVE_BOOT_COMPLETED` شامل کرتا ہے۔ Android 13 یا اس کے بعد notification دکھانے کے لیے runtime اجازت بھی درکار ہے۔
 
-`INTERNET` سے HTTPS checks اور downloads ہوتے ہیں؛ `ACCESS_NETWORK_STATE` سے worker رابطے کی حالت دیکھتا ہے۔ دونوں عام permissions ہیں اور Android تنصیب پر بغیر prompt دیتا ہے۔
+اگر آپ کی ایپ صرف foreground OTA، ایپ updates اور reviews استعمال کرتی ہے تو اپنی ایپ کی `android/gradle.properties` فائل میں یہ سطر ڈالیں:
 
-`WAKE_LOCK`، WorkManager jobs کے لیے ہے۔ `FOREGROUND_SERVICE` اختیاری foreground service mode کی مدد کرتی ہے۔ Android 13+ پر update-available notification کے لیے `POST_NOTIFICATIONS` چاہیے؛ worker صرف دستیابی دیکھتا ہے، بنڈل نہیں لیتا۔ `RECEIVE_BOOT_COMPLETED` reboot کے بعد WorkManager jobs بحال کرتا ہے۔
-
-Background updates استعمال نہ کریں اور صرف foreground سے `sync()` کال کریں تو آخری چار permissions ایپ کے manifest میں `tools:node="remove"` سے ہٹا سکتے ہیں۔ Foreground sync جاری رہے گا۔
-
-```xml
-<!-- android/app/src/main/AndroidManifest.xml — only if NOT using background updates -->
-<uses-permission
-    android:name="android.permission.WAKE_LOCK"
-    tools:node="remove" />
-<uses-permission
-    android:name="android.permission.FOREGROUND_SERVICE"
-    tools:node="remove" />
-<uses-permission
-    android:name="android.permission.POST_NOTIFICATIONS"
-    tools:node="remove" />
-<uses-permission
-    android:name="android.permission.RECEIVE_BOOT_COMPLETED"
-    tools:node="remove" />
+```properties
+nativeUpdateNotificationsEnabled=false
 ```
 
-`<manifest>` میں `xmlns:tools="http://schemas.android.com/tools"` نہ ہو تو شامل کریں۔
+یہ setting بدلنے کے بعد Android ایپ دوبارہ build کریں؛ OTA سے compiled native mode نہیں بدلا جا سکتا۔ اس mode میں پلگ اِن notification والا Kotlin code شامل نہیں کرتا اور اس کے چار background permissions merged manifest سے نکال دیتا ہے۔ اب ان permissions کے لیے ایپ کے manifest میں الگ `tools:node="remove"` اندراجات کی ضرورت نہیں ہونی چاہیے۔ پھر بھی حتمی merged manifest دیکھیں، کیونکہ کوئی اور library اپنی permissions شامل کر سکتی ہے۔
+
+اس mode میں `enableBackgroundUpdates()`، `scheduleBackgroundCheck()`، `triggerBackgroundCheck()` اور `setNotificationPreferences()` notification support درکار ہونے کی error دیتے ہیں۔ `getNotificationPermissions()` بتاتا ہے کہ اجازت دستیاب نہیں، جبکہ `requestNotificationPermissions()` سے `false` ملتا ہے۔ Background notifications بحال کرنے کے لیے property ہٹا دیں یا اسے `true` کریں، پھر ایپ دوبارہ build کریں۔
 
 ## Background updates کے لیے manifest
 

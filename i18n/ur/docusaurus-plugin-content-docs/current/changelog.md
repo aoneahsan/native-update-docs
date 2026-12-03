@@ -13,6 +13,12 @@ mdx:
 
 "ترقیاتی مسودہ" کی نشان دہی والی اندراجات npm پر کبھی شائع نہیں ہوئیں۔ شائع شدہ ورژنز کی تاریخیں npm registry کے مطابق ہیں؛ 1.0.6، 1.0.7 اور 1.4.0 کی تاریخیں درست کی گئی ہیں۔
 
+## [5.0.3] - 2026-12-03
+
+### اصلاحات
+
+- Android ایپس اب `nativeUpdateNotificationsEnabled=false` کے ساتھ foreground OTA، ایپ updates اور reviews کو notification code اور اس کی manifest permissions کے بغیر build کر سکتی ہیں۔ اس mode میں background update کالز بتاتی ہیں کہ notification support فعال کرنا ضروری ہے۔ پہلے سے موجود ترتیب میں background notifications فعال رہتی ہیں۔
+
 ## [5.0.2] - 2026-12-03
 
 ### اصلاحات

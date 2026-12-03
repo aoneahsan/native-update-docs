@@ -4,7 +4,7 @@ title: Android 向け導入ガイド
 description: Android の Capacitor アプリへ native-update を導入するための権限、マニフェスト、WorkManager、Play Core、R8、署名、Play Console の確認事項。
 keywords: [native-update Android, Capacitor Android OTA, WorkManager, Play Core アプリ内更新, ProGuard]
 last_update:
-  date: 2026-12-01
+  date: 2026-12-03
   author: Native Update team
 ---
 
@@ -22,31 +22,17 @@ v5 は Capacitor 9 のみをサポートします。ホストアプリやほか�
 
 ## 必要な権限
 
-プラグインの `android/src/main/AndroidManifest.xml` は六つの権限を宣言し、ビルド時にホストアプリのマニフェストへ統合されます。Play Console で確認されるため、用途を把握してください。最初の二つは常に必要で、残りの四つはバックグラウンド更新を有効にする場合に使います。
+Android ビルドは、既定でバックグラウンド通知を含みます。そのマニフェストから `INTERNET`、`ACCESS_NETWORK_STATE`、`WAKE_LOCK`、`FOREGROUND_SERVICE`、`POST_NOTIFICATIONS`、`RECEIVE_BOOT_COMPLETED` がアプリに統合されます。Android 13 以降で更新通知を表示するには、実行時の通知許可も必要です。
 
-`INTERNET` と `ACCESS_NETWORK_STATE` は、インストール時に利用者への確認なしで許可される通常権限です。前者は HTTPS による更新確認とダウンロード、後者はバックグラウンドワーカーの通信状態確認に使います。
+フォアグラウンドでの OTA、アプリ内更新、アプリ内レビューだけを使う場合は、アプリ側の `android/gradle.properties` に次の行を追加してください。
 
-`WAKE_LOCK` は WorkManager のジョブ、`FOREGROUND_SERVICE` は使用時のフォアグラウンドサービスを支えます。Android 13（API 33）以降で更新ありの通知を表示するには `POST_NOTIFICATIONS` が必要です。ワーカーが行うのは更新の有無の確認で、バンドルのダウンロードではありません。`RECEIVE_BOOT_COMPLETED` により、再起動後に WorkManager が予約ジョブを復元できます。
-
-バックグラウンド更新を使わず、フォアグラウンドから `sync()` を呼ぶだけなら、ホストアプリのマニフェストで `tools:node="remove"` を使い、後の四つの権限を取り除けます。取り除いてもフォアグラウンドの確認は動きます。
-
-```xml
-<!-- android/app/src/main/AndroidManifest.xml — only if NOT using background updates -->
-<uses-permission
-    android:name="android.permission.WAKE_LOCK"
-    tools:node="remove" />
-<uses-permission
-    android:name="android.permission.FOREGROUND_SERVICE"
-    tools:node="remove" />
-<uses-permission
-    android:name="android.permission.POST_NOTIFICATIONS"
-    tools:node="remove" />
-<uses-permission
-    android:name="android.permission.RECEIVE_BOOT_COMPLETED"
-    tools:node="remove" />
+```properties
+nativeUpdateNotificationsEnabled=false
 ```
 
-`<manifest>` のルートにまだなければ `xmlns:tools="http://schemas.android.com/tools"` を追加してください。
+設定を変えたら Android アプリを再ビルドしてください。OTA ではネイティブのビルドモードを切り替えられません。このモードでは通知用の実装が含まれず、プラグイン由来の四つのバックグラウンド権限も統合後のマニフェストから除かれます。これらの権限を消すために、アプリ側で `tools:node="remove"` を追加する必要はありません。ただし、別のライブラリが同じ権限を追加する場合もあるため、最終的な統合済みマニフェストを確認してください。
+
+このモードで `enableBackgroundUpdates()`、`scheduleBackgroundCheck()`、`triggerBackgroundCheck()`、`setNotificationPreferences()` を呼ぶと、通知の有効化が必要だというエラーを返します。`getNotificationPermissions()` は利用不可と報告し、`requestNotificationPermissions()` は `false` を返します。バックグラウンド通知を使う場合は、設定行を削除するか `true` にして再ビルドしてください。
 
 ## バックグラウンド更新のマニフェスト設定
 

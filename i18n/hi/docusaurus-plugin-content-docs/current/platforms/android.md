@@ -4,7 +4,7 @@ title: Android प्लेटफ़ॉर्म गाइड
 description: Android Capacitor ऐप में native-update जोड़ने के लिए अनुमतियाँ, बैकग्राउंड manifest, WorkManager, Play Core, ProGuard, हस्ताक्षर और Play Console शर्तें समझें।
 keywords: [native-update android, capacitor android ota, workmanager background update, play core in-app update, proguard rules native update]
 last_update:
-  date: 2026-12-01
+  date: 2026-12-03
   author: Native Update team
 ---
 
@@ -22,31 +22,17 @@ v5 केवल Capacitor 9 का समर्थन करता है। ह
 
 ## आवश्यक अनुमतियाँ
 
-प्लगइन का `android/src/main/AndroidManifest.xml` छह अनुमतियाँ घोषित करता है, जो बिल्ड में होस्ट manifest से मिलती हैं। Play Console इनके बारे में पूछ सकता है। पहली दो हमेशा चाहिए; अगली चार केवल बैकग्राउंड अपडेट चालू करने पर।
+Android बिल्ड में बैकग्राउंड सूचनाएँ डिफ़ॉल्ट रूप से शामिल रहती हैं। इस मोड में प्लगइन का manifest ऐप में `INTERNET`, `ACCESS_NETWORK_STATE`, `WAKE_LOCK`, `FOREGROUND_SERVICE`, `POST_NOTIFICATIONS` और `RECEIVE_BOOT_COMPLETED` अनुमतियाँ जोड़ता है। Android 13 या उसके बाद के संस्करण में अपडेट की सूचना दिखाने से पहले रनटाइम अनुमति भी लेनी होती है।
 
-`INTERNET` और `ACCESS_NETWORK_STATE` सामान्य अनुमतियाँ हैं, जो Android इंस्टॉल पर बिना पूछे देता है। पहली से SDK HTTPS जाँच और डाउनलोड करता है, दूसरी से बैकग्राउंड वर्कर नेटवर्क स्थिति देखता है।
+अगर आपका ऐप केवल अग्रभूमि में OTA अपडेट, ऐप अपडेट और समीक्षा इस्तेमाल करता है, तो ऐप की `android/gradle.properties` फ़ाइल में यह पंक्ति जोड़ें:
 
-`WAKE_LOCK` WorkManager जॉब के लिए है। `FOREGROUND_SERVICE` इस्तेमाल होने पर foreground service मोड के लिए है। Android 13 (API 33) से अपडेट-उपलब्ध सूचना दिखाने के लिए `POST_NOTIFICATIONS` चाहिए; वर्कर केवल उपलब्धता जाँचता है, बंडल डाउनलोड नहीं करता। `RECEIVE_BOOT_COMPLETED` से रीबूट के बाद WorkManager निर्धारित जॉब फिर बहाल करता है।
-
-ऐप बैकग्राउंड अपडेट नहीं लेता, केवल अग्रभूमि में `sync()` बुलाता है, तो होस्ट manifest में `tools:node="remove"` से पिछली चार अनुमतियाँ हटा सकते हैं। इनके बिना अग्रभूमि जाँच चलती है।
-
-```xml
-<!-- android/app/src/main/AndroidManifest.xml — only if NOT using background updates -->
-<uses-permission
-    android:name="android.permission.WAKE_LOCK"
-    tools:node="remove" />
-<uses-permission
-    android:name="android.permission.FOREGROUND_SERVICE"
-    tools:node="remove" />
-<uses-permission
-    android:name="android.permission.POST_NOTIFICATIONS"
-    tools:node="remove" />
-<uses-permission
-    android:name="android.permission.RECEIVE_BOOT_COMPLETED"
-    tools:node="remove" />
+```properties
+nativeUpdateNotificationsEnabled=false
 ```
 
-`<manifest>` में `xmlns:tools="http://schemas.android.com/tools"` पहले से न हो तो जोड़ें।
+यह सेटिंग बदलने के बाद Android ऐप फिर से बिल्ड करें; OTA से संकलित नेटिव मोड नहीं बदलता। इस मोड में प्लगइन सूचना भेजने वाला Kotlin कोड नहीं जोड़ता और उसकी चार बैकग्राउंड अनुमतियाँ merged manifest से हटा देता है। इसलिए आम तौर पर ऐप के manifest में उनके लिए `tools:node="remove"` लिखने की ज़रूरत नहीं रहती। अंतिम merged manifest जाँच लें—कोई दूसरी लाइब्रेरी अपनी अनुमतियाँ जोड़ सकती है।
+
+इस मोड में `enableBackgroundUpdates()`, `scheduleBackgroundCheck()`, `triggerBackgroundCheck()` और `setNotificationPreferences()` सूचना समर्थन की आवश्यकता बताते हुए त्रुटि लौटाते हैं। `getNotificationPermissions()` अनुपलब्ध स्थिति लौटाता है और `requestNotificationPermissions()` से `false` मिलता है। बैकग्राउंड सूचनाएँ फिर चालू करने के लिए यह सेटिंग हटाएँ या `true` करें, फिर ऐप दोबारा बिल्ड करें।
 
 ## बैकग्राउंड अपडेट के लिए manifest अंश
 

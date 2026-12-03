@@ -13,6 +13,12 @@ O formato segue o [Keep a Changelog](https://keepachangelog.com/en/1.0.0/), e o 
 
 As entradas marcadas como “rascunho de desenvolvimento” nunca foram publicadas no npm. As datas dos lançamentos publicados seguem o registro do npm, inclusive as datas corrigidas das versões 1.0.6, 1.0.7 e 1.4.0.
 
+## [5.0.3] - 2026-12-03
+
+### Corrigido
+
+- No Android, `nativeUpdateNotificationsEnabled=false` permite compilar OTA em primeiro plano, atualizações pela loja e avaliações sem o código de notificações nem suas permissões no manifesto. As chamadas de atualização em segundo plano informam que o suporte a notificações precisa estar ativo. A configuração padrão continua incluindo notificações em segundo plano.
+
 ## [5.0.2] - 2026-12-03
 
 ### Corrigido

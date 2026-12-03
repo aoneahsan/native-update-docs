@@ -4,7 +4,7 @@ title: Android Platform Guide
 description: Everything you need to wire native-update into an Android Capacitor app — required permissions, manifest additions for background updates, WorkManager constraints, Play Core integration, ProGuard rules, signing setup, and Play Console-compliance pitfalls.
 keywords: [native-update android, capacitor android ota, workmanager background update, play core in-app update, proguard rules native update]
 last_update:
-  date: 2026-12-01
+  date: 2026-12-03
   author: Native Update team
 ---
 
@@ -22,31 +22,17 @@ v5 supports Capacitor 9 only. Mixing Capacitor majors between your host app and 
 
 ## Required permissions
 
-The plugin's `android/src/main/AndroidManifest.xml` declares six permissions that auto-merge into your host app's manifest at build time. You should know what each one does, because the Play Console will ask. The first two are always required; the next four are only required if you enable background updates.
+The Android build includes background notifications by default. Its manifest contributes `INTERNET`, `ACCESS_NETWORK_STATE`, `WAKE_LOCK`, `FOREGROUND_SERVICE`, `POST_NOTIFICATIONS` and `RECEIVE_BOOT_COMPLETED` to the app. Android 13 and later also require a runtime grant before an update notification can appear.
 
-`INTERNET` and `ACCESS_NETWORK_STATE` are normal permissions Android grants at install time without prompting. The first lets the SDK use HTTPS for update checks and downloads; the second lets the background worker check connectivity.
+For an app that uses foreground OTA, app updates and reviews only, add this line to the app’s `android/gradle.properties`:
 
-`WAKE_LOCK` supports WorkManager jobs. `FOREGROUND_SERVICE` supports foreground service mode when used. `POST_NOTIFICATIONS` is required from Android 13 (API 33) to show an update-available notification; the worker checks availability and does not download a bundle. `RECEIVE_BOOT_COMPLETED` lets WorkManager rehydrate scheduled jobs after a reboot.
-
-If your app does not use the background-update feature (you only call `sync()` from the foreground), you can suppress the latter four permissions in your host app's manifest with the `tools:node="remove"` attribute. The plugin still works for foreground sync without them.
-
-```xml
-<!-- android/app/src/main/AndroidManifest.xml — only if NOT using background updates -->
-<uses-permission
-    android:name="android.permission.WAKE_LOCK"
-    tools:node="remove" />
-<uses-permission
-    android:name="android.permission.FOREGROUND_SERVICE"
-    tools:node="remove" />
-<uses-permission
-    android:name="android.permission.POST_NOTIFICATIONS"
-    tools:node="remove" />
-<uses-permission
-    android:name="android.permission.RECEIVE_BOOT_COMPLETED"
-    tools:node="remove" />
+```properties
+nativeUpdateNotificationsEnabled=false
 ```
 
-Add `xmlns:tools="http://schemas.android.com/tools"` to the `<manifest>` root if it is not already there.
+Rebuild the Android app after changing it; an OTA cannot change the compiled native mode. This selects the notification-free source and removes the four background permissions from the plugin’s merged manifest. The app should no longer need its own `tools:node="remove"` entries for those permissions. Check the final merged manifest because another library can still add permissions independently.
+
+In this mode, `enableBackgroundUpdates()`, `scheduleBackgroundCheck()`, `triggerBackgroundCheck()` and `setNotificationPreferences()` report that notification support is required. `getNotificationPermissions()` reports unavailable and `requestNotificationPermissions()` returns false. Remove the property, or set it to `true`, and rebuild to restore notification-capable background updates.
 
 ## Manifest additions for background updates
 

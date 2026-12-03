@@ -10,6 +10,12 @@ Ce fichier retrace les changements notables du projet. Il suit le format [Keep a
 
 Les entrées marquées « brouillon de développement » n’ont jamais été publiées sur npm. Les dates des versions publiées suivent le registre npm ; celles de 1.0.6, 1.0.7 et 1.4.0 ont été corrigées.
 
+## [5.0.3] - 2026-12-03
+
+### Corrections
+
+- Une application Android limitée aux mises à jour au premier plan peut définir `nativeUpdateNotificationsEnabled=false` pour construire le plugin sans code de notification ni permissions associées. Les appels de mise à jour en arrière-plan indiquent alors que les notifications doivent être activées. Le comportement par défaut conserve les notifications en arrière-plan.
+
 ## [5.0.2] - 2026-12-03
 
 ### Corrections

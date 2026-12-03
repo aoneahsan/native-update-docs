@@ -4,7 +4,7 @@ title: Android 平台指南
 description: 在 Android Capacitor 应用中接入 native-update：权限、后台更新所需 Manifest 声明、WorkManager 限制、Play Core、ProGuard、签名及 Play Console 注意事项。
 keywords: [native-update Android, Capacitor Android OTA, WorkManager 后台更新, Play Core 应用内更新, ProGuard]
 last_update:
-  date: 2026-12-01
+  date: 2026-12-03
   author: Native Update team
 ---
 
@@ -22,31 +22,17 @@ v5 仅支持 Capacitor 9。宿主应用和其他插件混用不同的 Capacitor 
 
 ## 必要权限
 
-插件的 `android/src/main/AndroidManifest.xml` 声明了六项权限，构建时会自动合并到宿主应用 Manifest。Play Console 会询问权限用途，因此需要逐项了解。前两项始终需要；后四项仅在启用后台更新时需要。
+Android 构建默认包含后台更新通知。插件的 Manifest 会向应用添加 `INTERNET`、`ACCESS_NETWORK_STATE`、`WAKE_LOCK`、`FOREGROUND_SERVICE`、`POST_NOTIFICATIONS` 和 `RECEIVE_BOOT_COMPLETED`。在 Android 13 及更高版本上，显示更新通知前还需取得运行时权限。
 
-`INTERNET` 和 `ACCESS_NETWORK_STATE` 是 Android 在安装时直接授予、无需弹窗的普通权限。前者用于通过 HTTPS 检查和下载更新，后者让后台任务检查网络连接。
+如果您的应用只在前台执行 OTA、应用更新和应用内评价，请在应用的 `android/gradle.properties` 中添加：
 
-`WAKE_LOCK` 支持 WorkManager 任务。`FOREGROUND_SERVICE` 支持启用前台服务时的运行模式。从 Android 13（API 33）起，显示“有可用更新”通知需要 `POST_NOTIFICATIONS`；后台任务仅检查可用性，不下载更新包。`RECEIVE_BOOT_COMPLETED` 让 WorkManager 在设备重启后恢复定时任务。
-
-如果应用不使用后台更新（只在前台调用 `sync()`），可以在宿主应用 Manifest 中通过 `tools:node="remove"` 移除后四项权限。移除后，前台同步仍可工作。
-
-```xml
-<!-- android/app/src/main/AndroidManifest.xml — only if NOT using background updates -->
-<uses-permission
-    android:name="android.permission.WAKE_LOCK"
-    tools:node="remove" />
-<uses-permission
-    android:name="android.permission.FOREGROUND_SERVICE"
-    tools:node="remove" />
-<uses-permission
-    android:name="android.permission.POST_NOTIFICATIONS"
-    tools:node="remove" />
-<uses-permission
-    android:name="android.permission.RECEIVE_BOOT_COMPLETED"
-    tools:node="remove" />
+```properties
+nativeUpdateNotificationsEnabled=false
 ```
 
-如果 `<manifest>` 根元素尚未声明，请添加 `xmlns:tools="http://schemas.android.com/tools"`。
+修改后须重新构建 Android 应用；OTA 无法切换已经编译进安装包的原生模式。此设置会选用不含通知功能的 Kotlin 实现，并从插件的合并 Manifest 中移除四项后台权限。应用通常不再需要自己用 `tools:node="remove"` 移除这些权限。请仍检查最终合并的 Manifest，因为其他依赖也可能添加权限。
+
+在该模式下，`enableBackgroundUpdates()`、`scheduleBackgroundCheck()`、`triggerBackgroundCheck()` 和 `setNotificationPreferences()` 会报告需要启用通知支持。`getNotificationPermissions()` 返回不可用状态，`requestNotificationPermissions()` 返回 `false`。如需恢复带通知的后台更新，请删除该设置或将其设为 `true`，然后重新构建。
 
 ## 后台更新所需的 Manifest 声明
 
