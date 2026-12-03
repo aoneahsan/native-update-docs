@@ -1,0 +1,31 @@
+---
+title: "Microsoft code-push-server e Native Update"
+sidebar_label: "code-push-server"
+description: "O servidor CodePush independente da Microsoft foi arquivado. Native Update atende a React Native no Android hoje; aplicativos React Native para iOS ainda precisam de outro caminho. Dados com data."
+keywords: [alternativa ao code-push-server, app center codepush encerrado, migração codepush]
+last_update:
+  date: 2026-11-07
+  author: Equipe Native Update
+---
+
+import {CheckedLine, CompareFacts, RivalLink} from '@site/src/components/CompareFacts';
+
+# Microsoft code-push-server e Native Update
+
+<CheckedLine slug="code-push-server" />
+
+A Microsoft encerrou o App Center CodePush hospedado em 31 de março de 2025 e arquivou o servidor independente em 20 de maio de 2025. Ele ainda funciona e é gratuito, mas o repositório é somente leitura.
+
+## Se seu aplicativo usa React Native
+
+O [SDK React Native](/frameworks/react-native) do Native Update atende a aplicativos Android em React Native 0.80 ou superior com a New Architecture. Ele ainda não atualiza aplicativos React Native no iOS. Se uma versão precisa atender às duas plataformas, mantenha uma solução para iOS enquanto avalia a migração no Android. A [lista de comparações](/compare) mostra o suporte a plataformas declarado por outros serviços.
+
+## Se seu aplicativo usa Capacitor ou Cordova
+
+Esta é uma migração de fato, com um guia próprio: [Migrar do CodePush](/how-to/migrate-from-codepush) relaciona as chamadas do CodePush e explica como operar os dois lado a lado durante a transição.
+
+## Dados consultados na data indicada
+
+O repositório não informou assinatura verificada no dispositivo, reversão automática ou manual, lançamentos graduais por percentual, canais, atualizações delta, fluxo de atualização pela loja, solicitação de avaliação, verificações em segundo plano, CLI com API HTTP de gerenciamento ou suporte a Capacitor, Flutter e aplicativos nativos. Por isso, essas linhas não aparecem na tabela.
+
+<CompareFacts slug="code-push-server" hideNotStated />

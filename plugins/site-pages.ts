@@ -343,28 +343,36 @@ export function rootFeed({
 export function withLastmod<Item extends { readonly url: string; readonly lastmod?: string | null }>(
   items: readonly Item[],
   blogPath: string,
-  postsPath?: string
+  postsPath?: string,
+  provisionalDates?: ReadonlyMap<string, string>,
+  locales: readonly string[] = ['en']
 ): Item[] {
-  const dated = items.flatMap((item) =>
-    item.lastmod ? [{ path: new URL(item.url).pathname, lastmod: item.lastmod }] : []
-  );
+  const dated = items.flatMap((item) => {
+    const pathname = new URL(item.url).pathname;
+    const lastmod = item.lastmod ?? provisionalDates?.get(pathname);
+    return lastmod ? [{ path: pathname, lastmod }] : [];
+  });
   const newest = (inside: (pathname: string) => boolean): string | undefined =>
     dated
       .filter((entry) => inside(entry.path))
       .reduce<string | undefined>((max, entry) => (max === undefined || entry.lastmod > max ? entry.lastmod : max), undefined);
-  const isPost = (pathname: string): boolean => pathname.startsWith(`${blogPath}/`);
-  const isPostsPost = (pathname: string): boolean => postsPath !== undefined && pathname.startsWith(`${postsPath}/`);
-
   return items.map((item) => {
     if (item.lastmod) return item;
     const pathname = new URL(item.url).pathname;
-    let lastmod: string | undefined;
-    if (pathname === '/sitemap') lastmod = newest(() => true);
+    const locale = locales.find((code) => code !== 'en' && (pathname === `/${code}` || pathname.startsWith(`/${code}/`)));
+    const localized = (route: string): string => locale ? `/${locale}${route}` : route;
+    const localBlogPath = localized(blogPath);
+    const localPostsPath = postsPath ? localized(postsPath) : undefined;
+    const isPost = (other: string): boolean => other.startsWith(`${localBlogPath}/`);
+    const isPostsPost = (other: string): boolean => localPostsPath !== undefined && other.startsWith(`${localPostsPath}/`);
+    let lastmod: string | undefined = provisionalDates?.get(pathname);
+    if (lastmod) return { ...item, lastmod };
+    if (pathname === localized('/sitemap')) lastmod = newest((other) => !locale || other.startsWith(`/${locale}/`));
     // `/apps` lists the released surfaces; it changes when their proof date does.
-    else if (pathname === '/apps') lastmod = APPS_LASTMOD;
-    else if (pathname === '/feed') lastmod = newest((other) => isPost(other) || isPostsPost(other));
-    else if (pathname === blogPath || isPost(pathname)) lastmod = newest(isPost);
-    else if (pathname === postsPath || isPostsPost(pathname)) lastmod = newest(isPostsPost);
+    else if (pathname === localized('/apps')) lastmod = APPS_LASTMOD;
+    else if (pathname === localized('/feed')) lastmod = newest((other) => isPost(other) || isPostsPost(other));
+    else if (pathname === localBlogPath || isPost(pathname)) lastmod = newest(isPost);
+    else if (pathname === localPostsPath || isPostsPost(pathname)) lastmod = newest(isPostsPost);
     else lastmod = newest((other) => other.startsWith(`${pathname}/`));
     if (lastmod === undefined) {
       throw new Error(`site-pages: ${item.url} has no lastmod, and no page it lists has one.`);

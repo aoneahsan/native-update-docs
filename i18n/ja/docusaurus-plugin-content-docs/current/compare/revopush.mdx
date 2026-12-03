@@ -1,0 +1,29 @@
+---
+title: "RevopushとNative Update"
+sidebar_label: "Revopush"
+description: "RevopushはApp Centerから移行するReact NativeアプリにCodePushのSDK呼び出しを残せます。Native UpdateのReact Native SDKはAndroidで異なるAPIを使います。移行ガイドへのリンクも掲載。"
+keywords: [Revopushの代替, CodePush React Native]
+last_update:
+  date: 2026-11-20
+  author: Native Update team
+---
+
+import {CheckedLine, CompareFacts, RivalLink} from '@site/src/components/CompareFacts';
+
+# RevopushとNative Update
+
+<CheckedLine slug="revopush" />
+
+RevopushはCodePush互換のサービスです。Microsoftが終了したApp Centerから移るReact Nativeアプリでは、Expoプロジェクトも含め、同じSDK呼び出しを残せます。Native UpdateのSDKには独自のAPIがあるため、これらの呼び出しをそのまま使うことはできません。
+
+## App Centerから移行する場合
+
+AndroidのReact Nativeアプリでいくつかの呼び出しを変更できるなら、[React Native SDK](/frameworks/react-native)へ移れます。起動時に署名付きバンドルを読み込み、起動確認が2回取れなければロールバックし、Play更新とレビューのフローにも対応します。CodePushの呼び出しを維持する必要がある場合、または現在iOS更新が必要な場合はRevopushを選んでください。
+
+App Centerから移すアプリがCapacitorまたはCordovaの場合は別です。[CodePushからの移行](/how-to/migrate-from-codepush)で各呼び出しの対応を確認し、旧プラグインを外すまで両方を併用できます。
+
+## 確認日付きの事実
+
+Revopushのページには、自動ロールバック、チャネル、差分更新、アプリ内ストア更新、レビューの案内、バックグラウンド確認、CLIとHTTP管理API、Capacitor・Flutter・ネイティブアプリへの対応の記載がありませんでした。そのため、これらの行は掲載していません。
+
+<CompareFacts slug="revopush" hideNotStated />

@@ -1,0 +1,14 @@
+{
+  "title": {
+    "message": "Native Update releases",
+    "description": "The title for the blog used in SEO"
+  },
+  "description": {
+    "message": "Release notes for each published version of native-update, newest first.",
+    "description": "The description for the blog used in SEO"
+  },
+  "sidebar.title": {
+    "message": "Recent releases",
+    "description": "The label for the left sidebar"
+  }
+}

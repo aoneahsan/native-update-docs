@@ -1,5 +1,6 @@
 import React, { type ReactNode } from 'react';
 import { translate } from '@docusaurus/Translate';
+import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
 import data from '@site/src/data/competitors.json';
 import styles from './styles.module.css';
 
@@ -47,11 +48,33 @@ function words() {
   };
 }
 
-const money = (amount: number, currency: string) =>
-  new Intl.NumberFormat('en-US', { style: 'currency', currency, minimumFractionDigits: Number.isInteger(amount) ? 0 : 2, maximumFractionDigits: 2 }).format(amount);
+function featureLabels(): Readonly<Record<string, string>> {
+  return {
+    'ota-updates': translate({ id: 'docs.compare.feature.ota', message: 'Over-the-air web bundle updates' }),
+    'signed-bundles': translate({ id: 'docs.compare.feature.signing', message: 'Signed bundles, verified on the device' }),
+    'auto-rollback': translate({ id: 'docs.compare.feature.auto_rollback', message: 'Automatic rollback when a bundle fails to start' }),
+    'manual-rollback': translate({ id: 'docs.compare.feature.manual_rollback', message: 'Roll back from the dashboard or CLI' }),
+    'percentage-rollout': translate({ id: 'docs.compare.feature.rollout', message: 'Rollout to a percentage of devices' }),
+    channels: translate({ id: 'docs.compare.feature.channels', message: 'Channels (development, staging, production)' }),
+    'delta-updates': translate({ id: 'docs.compare.feature.delta', message: 'Delta updates' }),
+    'own-server': translate({ id: 'docs.compare.feature.own_server', message: 'Your own server or self-hosting' }),
+    'store-update-prompt': translate({ id: 'docs.compare.feature.store_update', message: 'In-app store update flow' }),
+    'in-app-review': translate({ id: 'docs.compare.feature.review', message: 'In-app review prompt' }),
+    'background-checks': translate({ id: 'docs.compare.feature.background', message: 'Background update checks' }),
+    'cli-and-api': translate({ id: 'docs.compare.feature.cli_api', message: 'CLI plus HTTP management API' }),
+    capacitor: translate({ id: 'docs.compare.feature.capacitor', message: 'Capacitor apps' }),
+    'react-native': translate({ id: 'docs.compare.feature.react_native', message: 'React Native apps' }),
+    flutter: translate({ id: 'docs.compare.feature.flutter', message: 'Flutter apps' }),
+    'native-android-ios': translate({ id: 'docs.compare.feature.native', message: 'Native Android and iOS apps' }),
+    'free-plan': translate({ id: 'docs.compare.feature.free_plan', message: 'Free plan' }),
+  };
+}
 
-const shortDate = (iso: string) =>
-  new Intl.DateTimeFormat('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' }).format(new Date(`${iso}T00:00:00Z`));
+const money = (amount: number, currency: string, locale: string) =>
+  new Intl.NumberFormat(locale, { style: 'currency', currency, minimumFractionDigits: Number.isInteger(amount) ? 0 : 2, maximumFractionDigits: 2 }).format(amount);
+
+const shortDate = (iso: string, locale: string) =>
+  new Intl.DateTimeFormat(locale, { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' }).format(new Date(`${iso}T00:00:00Z`));
 
 /** A link to a third party's page, there so a reader can check us: new tab, `noopener noreferrer nofollow`. */
 export function RivalLink({ href, children }: { href: string; children: ReactNode }) {
@@ -70,11 +93,12 @@ function find(slug: string): Rival {
 
 /** The date and the rival's own link, for the top of a page. */
 export function CheckedLine({ slug }: { slug: string }) {
+  const { i18n: { currentLocale } } = useDocusaurusContext();
   const rival = find(slug);
   const w = words();
   return (
     <p className={styles.checked}>
-      <time dateTime={rival.lastChecked}>{w.checked(shortDate(rival.lastChecked))}</time>
+      <time dateTime={rival.lastChecked}>{w.checked(shortDate(rival.lastChecked, currentLocale))}</time>
       {' · '}
       <RivalLink href={rival.officialUrl}>{rival.name}</RivalLink>
     </p>
@@ -86,11 +110,13 @@ export function CheckedLine({ slug }: { slug: string }) {
  * `hideNotStated` drops the rows the rival's pages did not state; the page then says once which those were.
  */
 export function CompareFacts({ slug, hideNotStated = false }: { slug: string; hideNotStated?: boolean }) {
+  const { i18n: { currentLocale } } = useDocusaurusContext();
   const rival = find(slug);
   const w = words();
+  const labels = featureLabels();
   const priceText = (price: Price) => {
     if (price.amount === null) return w.none;
-    const amount = money(price.amount, price.currency);
+    const amount = money(price.amount, price.currency, currentLocale);
     if (price.amount === 0) return amount;
     return price.period === 'once' ? w.once(amount) : w.perMonth(amount);
   };
@@ -107,11 +133,11 @@ export function CompareFacts({ slug, hideNotStated = false }: { slug: string; hi
           </tr>
         </thead>
         <tbody>
-          {rival.prices.map((price) => (
+          {rival.prices.map((price, index) => (
             <tr key={price.plan}>
               <td>{price.plan}</td>
               <td>{priceText(price)}</td>
-              <td>{price.note}</td>
+              <td>{price.note ? translate({ id: `docs.compare.note.${rival.slug}.${index}`, message: price.note }) : null}</td>
               <td>
                 <RivalLink href={price.source}>{w.source}</RivalLink>
               </td>
@@ -130,8 +156,8 @@ export function CompareFacts({ slug, hideNotStated = false }: { slug: string; hi
         </thead>
         <tbody>
           {ourPlans.map((plan) => {
-            const amount = money((plan.price_month_cents ?? 0) / 100, plan.currency);
-            const count = (value: number) => new Intl.NumberFormat('en-US').format(value);
+            const amount = money((plan.price_month_cents ?? 0) / 100, plan.currency, currentLocale);
+            const count = (value: number) => new Intl.NumberFormat(currentLocale).format(value);
             return (
               <tr key={plan.key}>
                 <td>{plan.name}</td>
@@ -159,7 +185,7 @@ export function CompareFacts({ slug, hideNotStated = false }: { slug: string; hi
             if (hideNotStated && theirs.status === 'not-stated') return null;
             return (
               <tr key={feature.key}>
-                <td>{feature.label}</td>
+                <td>{labels[feature.key] ?? feature.label}</td>
                 <td>
                   {w.status[theirs.status as Status]}
                   {theirs.source ? (
@@ -176,7 +202,7 @@ export function CompareFacts({ slug, hideNotStated = false }: { slug: string; hi
         </tbody>
       </table>
       <p className={styles.checked}>
-        <time dateTime={rival.lastChecked}>{w.checked(shortDate(rival.lastChecked))}</time>
+        <time dateTime={rival.lastChecked}>{w.checked(shortDate(rival.lastChecked, currentLocale))}</time>
       </p>
     </div>
   );

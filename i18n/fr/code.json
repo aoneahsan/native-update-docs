@@ -1,0 +1,939 @@
+{
+  "apps.title": {
+    "message": "Obtenir Native Update"
+  },
+  "apps.description": {
+    "message": "Retrouvez Native Update sur npm, dans le tableau de bord et dans cette documentation."
+  },
+  "apps.lead": {
+    "message": "Installez le plugin depuis npm, publiez vos versions depuis le tableau de bord et gardez la documentation à portée de main."
+  },
+  "apps.npm.text": {
+    "message": "Le plugin Capacitor : mises à jour OTA signées, mises à jour intégrées de Play et demandes d’avis dans votre application."
+  },
+  "apps.npm.cta": {
+    "message": "Voir sur npm"
+  },
+  "apps.web.name": {
+    "message": "Tableau de bord Native Update"
+  },
+  "apps.web.title": {
+    "message": "Le tableau de bord"
+  },
+  "apps.web.text": {
+    "message": "Vos applications, canaux, bundles et versions, ainsi que vos offres et vos clés."
+  },
+  "apps.web.cta": {
+    "message": "Ouvrir le tableau de bord"
+  },
+  "apps.docs.name": {
+    "message": "Documentation"
+  },
+  "apps.docs.title": {
+    "message": "Cette documentation"
+  },
+  "apps.docs.text": {
+    "message": "Guide de démarrage, référence du SDK et CLI."
+  },
+  "apps.current": {
+    "message": "Vous la consultez"
+  },
+  "home.feature.ota.title": {
+    "message": "Mises à jour OTA des bundles"
+  },
+  "home.feature.ota.body": {
+    "message": "Livrez les changements JavaScript et les ressources admissibles aux applications Capacitor installées grâce à des bundles signés. Canaux, retour arrière et contrôles d’intégrité sont inclus."
+  },
+  "home.feature.store.title": {
+    "message": "Mises à jour intégrées depuis les stores"
+  },
+  "home.feature.store.body": {
+    "message": "Réunit les mises à jour intégrées de Google Play et la vérification des versions dans l’App Store iOS. Sur Android, lancez le parcours immédiat ou flexible ; sur iOS, ouvrez l’App Store."
+  },
+  "home.feature.review.title": {
+    "message": "Demandes d’avis intégrées"
+  },
+  "home.feature.review.body": {
+    "message": "Demandez la fenêtre d’avis native après une tâche terminée. Le plugin applique un délai local entre les demandes ; le store décide si la fenêtre apparaît."
+  },
+  "home.feature.background.title": {
+    "message": "Vérifications de mise à jour en arrière-plan"
+  },
+  "home.feature.background.body": {
+    "message": "WorkManager sur Android et Background App Refresh sur iOS peuvent vérifier la disponibilité aux moments choisis par le système. Le téléchargement et l’installation restent dans le parcours au premier plan."
+  },
+  "home.feature.signing.title": {
+    "message": "Intégrité et signature des bundles"
+  },
+  "home.feature.signing.body": {
+    "message": "Sommes SHA-256 ou SHA-512 et signatures RSA-SHA256. Vérification par clé publique sur l’appareil, épinglage de certificat facultatif et CLI de signature."
+  },
+  "home.feature.hosted.title": {
+    "message": "Service hébergé ou serveur personnel"
+  },
+  "home.feature.hosted.body": {
+    "message": "Utilisez le service Native Update hébergé, avec son tableau de bord, ses déploiements progressifs et ses statistiques, ou reliez le plugin à un serveur qui respecte le contrat HTTP documenté."
+  },
+  "home.brand": {
+    "message": "Documentation Native Update"
+  },
+  "home.tagline": {
+    "message": "Mises à jour OTA, mises à jour intégrées des stores et demandes d’avis pour les applications Capacitor, React Native, Flutter et Android."
+  },
+  "home.quickStart": {
+    "message": "Démarrage rapide — 5 min"
+  },
+  "home.installation": {
+    "message": "Installation"
+  },
+  "home.npm": {
+    "message": "Voir sur npm"
+  },
+  "home.dashboard": {
+    "message": "Tableau de bord Native Update"
+  },
+  "home.allApps": {
+    "message": "Toutes les plateformes →"
+  },
+  "home.builtBy": {
+    "message": "Créé et entretenu par l’équipe Native Update —"
+  },
+  "home.about": {
+    "message": "À propos de Native Update"
+  },
+  "home.contact": {
+    "message": "Contact"
+  },
+  "home.meta.title": {
+    "message": "Documentation Native Update — Mises à jour OTA et intégrées pour Capacitor, React Native, Flutter et Android"
+  },
+  "home.meta.description": {
+    "message": "Documentation Native Update : mises à jour OTA, invitations à mettre à jour depuis les stores et demandes d’avis pour Capacitor, ainsi que pour React Native, Flutter et Android natif sur Android."
+  },
+  "docs.compare.checked": {
+    "message": "Vérifié le {date}"
+  },
+  "docs.compare.col.plan": {
+    "message": "Offre"
+  },
+  "docs.compare.col.price": {
+    "message": "Prix"
+  },
+  "docs.compare.col.terms": {
+    "message": "Conditions"
+  },
+  "docs.compare.source": {
+    "message": "Source"
+  },
+  "docs.compare.col.feature": {
+    "message": "Fonctionnalité"
+  },
+  "docs.compare.ours": {
+    "message": "Native Update"
+  },
+  "docs.compare.price.none": {
+    "message": "Prix non indiqué"
+  },
+  "docs.compare.status.yes": {
+    "message": "Oui"
+  },
+  "docs.compare.status.no": {
+    "message": "Non"
+  },
+  "docs.compare.status.partial": {
+    "message": "En partie"
+  },
+  "docs.compare.status.not_stated": {
+    "message": "Non indiqué sur les pages consultées"
+  },
+  "docs.compare.costs": {
+    "message": "Tarifs de {name}"
+  },
+  "docs.compare.costs.ours": {
+    "message": "Tarifs Native Update"
+  },
+  "docs.compare.features": {
+    "message": "Fonctionnalité par fonctionnalité"
+  },
+  "docs.compare.price.month": {
+    "message": "{amount} par mois"
+  },
+  "docs.compare.price.seat": {
+    "message": "{amount} par siège et par mois, avec au moins {min} sièges"
+  },
+  "docs.compare.price.once": {
+    "message": "{amount} en une fois"
+  },
+  "docs.compare.ours.apps": {
+    "message": "{count} applications"
+  },
+  "docs.compare.ours.apps.unlimited": {
+    "message": "Applications illimitées"
+  },
+  "docs.compare.ours.mau": {
+    "message": "{count} utilisateurs actifs par mois"
+  },
+  "docs.compare.ours.mau.member": {
+    "message": "{count} utilisateurs actifs par mois et par membre"
+  },
+  "docs.feed.item.published": {
+    "message": "Publié le {published_date}"
+  },
+  "docs.feed.title": {
+    "message": "Flux"
+  },
+  "docs.feed.meta.description": {
+    "message": "Notes de version Native Update, de la plus récente à la plus ancienne, avec liens RSS et Atom."
+  },
+  "docs.feed.intro": {
+    "message": "Toutes les notes de version Native Update, des plus récentes aux plus anciennes."
+  },
+  "docs.feed.intro_with_posts": {
+    "message": "Les notes de version Native Update, puis les articles de l’équipe, des plus récents aux plus anciens."
+  },
+  "docs.feed.meta.description_with_posts": {
+    "message": "Notes de version Native Update et articles de l’équipe, des plus récents aux plus anciens, avec liens RSS et Atom."
+  },
+  "docs.feed.rss.heading": {
+    "message": "Suivre par RSS"
+  },
+  "docs.feed.rss.body": {
+    "message": "Un lecteur RSS vérifie la liste des nouveaux articles pour vous. Ajoutez-y le lien ci-dessous ; chaque nouvelle version y apparaîtra automatiquement."
+  },
+  "docs.feed.rss.link_label": {
+    "message": "Lien RSS"
+  },
+  "docs.feed.copy": {
+    "message": "Copier le lien"
+  },
+  "docs.feed.copied": {
+    "message": "Copié"
+  },
+  "docs.feed.copy_failed": {
+    "message": "Copie impossible. Sélectionnez le lien et copiez-le manuellement."
+  },
+  "docs.feed.atom.label": {
+    "message": "Flux Atom"
+  },
+  "docs.feed.atom.hint": {
+    "message": "Les mêmes articles au format Atom."
+  },
+  "docs.feed.item.read": {
+    "message": "Lire l’article"
+  },
+  "docs.feed.posts.heading": {
+    "message": "Articles de l’équipe"
+  },
+  "docs.feed.posts.body": {
+    "message": "Chaque article explique une étape de la publication, des plus récents aux plus anciens. Ces articles ont leurs propres flux RSS et Atom."
+  },
+  "docs.feed.posts.rss_label": {
+    "message": "Flux RSS des articles"
+  },
+  "docs.feed.posts.atom_label": {
+    "message": "Flux Atom des articles"
+  },
+  "docs.feed.empty.title": {
+    "message": "Aucun article pour le moment"
+  },
+  "docs.feed.empty.body": {
+    "message": "Le premier article apparaîtra ici et dans votre lecteur RSS dès sa publication."
+  },
+  "docs.sitemap.title": {
+    "message": "Plan du site"
+  },
+  "docs.sitemap.meta.description": {
+    "message": "Toutes les pages de la documentation Native Update, regroupées et consultables : démarrage, références SDK, backend et API publique, guides et notes de version."
+  },
+  "docs.sitemap.intro": {
+    "message": "Toutes les pages de la documentation Native Update, regroupées et consultables."
+  },
+  "docs.sitemap.files.label": {
+    "message": "Fichiers"
+  },
+  "docs.sitemap.file.sitemap_xml.label": {
+    "message": "sitemap.xml"
+  },
+  "docs.sitemap.file.sitemap_xml.hint": {
+    "message": "La même liste au format lu par les moteurs de recherche."
+  },
+  "docs.sitemap.file.feed_xml.label": {
+    "message": "feed.xml"
+  },
+  "docs.sitemap.file.feed_xml.hint": {
+    "message": "Nouvelles notes de version pour votre lecteur RSS."
+  },
+  "docs.sitemap.file.rss.label": {
+    "message": "Flux RSS"
+  },
+  "docs.sitemap.file.rss.hint": {
+    "message": "Les mêmes articles que dans feed.xml, à l’adresse du blog."
+  },
+  "docs.sitemap.file.atom.label": {
+    "message": "Flux Atom"
+  },
+  "docs.sitemap.file.atom.hint": {
+    "message": "Les mêmes articles au format Atom."
+  },
+  "docs.sitemap.file.posts_rss.label": {
+    "message": "Flux RSS des articles"
+  },
+  "docs.sitemap.file.posts_rss.hint": {
+    "message": "Les articles de l’équipe pour votre lecteur RSS."
+  },
+  "docs.sitemap.file.posts_atom.label": {
+    "message": "Flux Atom des articles"
+  },
+  "docs.sitemap.file.posts_atom.hint": {
+    "message": "Les articles de l’équipe au format Atom."
+  },
+  "docs.sitemap.file.llms.label": {
+    "message": "llms.txt"
+  },
+  "docs.sitemap.file.llms.hint": {
+    "message": "Résumé en texte brut de la documentation, avec un lien vers chaque page."
+  },
+  "docs.sitemap.search.label": {
+    "message": "Rechercher des pages"
+  },
+  "docs.sitemap.search.placeholder": {
+    "message": "Essayez « retour arrière » ou « signature »"
+  },
+  "docs.sitemap.search.count": {
+    "message": "1 page|{count} pages"
+  },
+  "docs.sitemap.search.count_query": {
+    "message": "1 page correspond à « {query} »|{count} pages correspondent à « {query} »"
+  },
+  "docs.sitemap.group.docs": {
+    "message": "Documentation"
+  },
+  "docs.sitemap.group.posts": {
+    "message": "Notes de version"
+  },
+  "docs.sitemap.group.team_posts": {
+    "message": "Articles de l’équipe"
+  },
+  "docs.sitemap.empty.title": {
+    "message": "Aucune page ne correspond à « {query} »"
+  },
+  "docs.sitemap.empty.body": {
+    "message": "Essayez un mot plus court ou effacez la recherche pour voir toutes les pages."
+  },
+  "docs.sitemap.empty.action": {
+    "message": "Effacer la recherche"
+  },
+  "theme.ErrorPageContent.title": {
+    "message": "Cette page a rencontré une erreur.",
+    "description": "The title of the fallback page when the page crashed"
+  },
+  "theme.BackToTopButton.buttonAriaLabel": {
+    "message": "Retour au début de la page",
+    "description": "The ARIA label for the back to top button"
+  },
+  "theme.blog.archive.title": {
+    "message": "Archive",
+    "description": "The page & hero title of the blog archive page"
+  },
+  "theme.blog.archive.description": {
+    "message": "Archive",
+    "description": "The page & hero description of the blog archive page"
+  },
+  "theme.blog.paginator.navAriaLabel": {
+    "message": "Pagination de la liste des articles du blog",
+    "description": "The ARIA label for the blog pagination"
+  },
+  "theme.blog.paginator.newerEntries": {
+    "message": "Nouvelles entrées",
+    "description": "The label used to navigate to the newer blog posts page (previous page)"
+  },
+  "theme.blog.paginator.olderEntries": {
+    "message": "Anciennes entrées",
+    "description": "The label used to navigate to the older blog posts page (next page)"
+  },
+  "theme.blog.post.paginator.navAriaLabel": {
+    "message": "Pagination des articles du blog",
+    "description": "The ARIA label for the blog posts pagination"
+  },
+  "theme.blog.post.paginator.newerPost": {
+    "message": "Article plus récent",
+    "description": "The blog post button label to navigate to the newer/previous post"
+  },
+  "theme.blog.post.paginator.olderPost": {
+    "message": "Article plus ancien",
+    "description": "The blog post button label to navigate to the older/next post"
+  },
+  "theme.tags.tagsPageLink": {
+    "message": "Voir tous les tags",
+    "description": "The label of the link targeting the tag list page"
+  },
+  "theme.colorToggle.ariaLabel.mode.system": {
+    "message": "mode système",
+    "description": "The name for the system color mode"
+  },
+  "theme.colorToggle.ariaLabel.mode.light": {
+    "message": "mode clair",
+    "description": "The name for the light color mode"
+  },
+  "theme.colorToggle.ariaLabel.mode.dark": {
+    "message": "mode sombre",
+    "description": "The name for the dark color mode"
+  },
+  "theme.colorToggle.ariaLabel": {
+    "message": "Basculer entre le mode sombre et clair (actuellement {mode})",
+    "description": "The ARIA label for the color mode toggle"
+  },
+  "theme.docs.breadcrumbs.navAriaLabel": {
+    "message": "Fil d’Ariane",
+    "description": "The ARIA label for the breadcrumbs"
+  },
+  "theme.docs.paginator.navAriaLabel": {
+    "message": "Pages de documentation",
+    "description": "The ARIA label for the docs pagination"
+  },
+  "theme.docs.paginator.previous": {
+    "message": "Précédent",
+    "description": "The label used to navigate to the previous doc"
+  },
+  "theme.docs.paginator.next": {
+    "message": "Suivant",
+    "description": "The label used to navigate to the next doc"
+  },
+  "theme.docs.tagDocListPageTitle.nDocsTagged": {
+    "message": "Un document associé|{count} documents associés",
+    "description": "Pluralized label for \"{count} docs tagged\". Use as much plural forms (separated by \"|\") as your language support (see https://www.unicode.org/cldr/cldr-aux/charts/34/supplemental/language_plural_rules.html)"
+  },
+  "theme.docs.tagDocListPageTitle": {
+    "message": "{nDocsTagged} à « {tagName} »",
+    "description": "The title of the page for a docs tag"
+  },
+  "theme.docs.versionBadge.label": {
+    "message": "Version : {versionLabel}"
+  },
+  "theme.docs.versions.unreleasedVersionLabel": {
+    "message": "Documentation de la prochaine version {versionLabel} de {siteTitle}.",
+    "description": "The label used to tell the user that he's browsing an unreleased doc version"
+  },
+  "theme.docs.versions.unmaintainedVersionLabel": {
+    "message": "Documentation de {siteTitle} {versionLabel}, qui n’est plus maintenue activement.",
+    "description": "The label used to tell the user that he's browsing an unmaintained doc version"
+  },
+  "theme.docs.versions.latestVersionSuggestionLabel": {
+    "message": "Pour la documentation actuelle, consultez la {latestVersionLink} ({versionLabel}).",
+    "description": "The label used to tell the user to check the latest version"
+  },
+  "theme.docs.versions.latestVersionLinkLabel": {
+    "message": "dernière version",
+    "description": "The label used for the latest version suggestion link label"
+  },
+  "theme.common.editThisPage": {
+    "message": "Modifier cette page",
+    "description": "The link label to edit the current page"
+  },
+  "theme.common.headingLinkTitle": {
+    "message": "Lien direct vers {heading}",
+    "description": "Title for link to heading"
+  },
+  "theme.lastUpdated.atDate": {
+    "message": " le {date}",
+    "description": "The words used to describe on which date a page has been last updated"
+  },
+  "theme.lastUpdated.byUser": {
+    "message": " par {user}",
+    "description": "The words used to describe by who the page has been last updated"
+  },
+  "theme.lastUpdated.lastUpdatedAtBy": {
+    "message": "Dernière mise à jour{atDate}{byUser}",
+    "description": "The sentence used to display when a page has been last updated, and by who"
+  },
+  "theme.navbar.mobileVersionsDropdown.label": {
+    "message": "Versions",
+    "description": "The label for the navbar versions dropdown on mobile view"
+  },
+  "theme.NotFound.title": {
+    "message": "Page introuvable",
+    "description": "The title of the 404 page"
+  },
+  "theme.tags.tagsListLabel": {
+    "message": "Étiquettes :",
+    "description": "The label alongside a tag list"
+  },
+  "theme.admonition.caution": {
+    "message": "prudence",
+    "description": "The default label used for the Caution admonition (:::caution)"
+  },
+  "theme.admonition.danger": {
+    "message": "danger",
+    "description": "The default label used for the Danger admonition (:::danger)"
+  },
+  "theme.admonition.info": {
+    "message": "information",
+    "description": "The default label used for the Info admonition (:::info)"
+  },
+  "theme.admonition.note": {
+    "message": "remarque",
+    "description": "The default label used for the Note admonition (:::note)"
+  },
+  "theme.admonition.tip": {
+    "message": "conseil",
+    "description": "The default label used for the Tip admonition (:::tip)"
+  },
+  "theme.admonition.warning": {
+    "message": "avertissement",
+    "description": "The default label used for the Warning admonition (:::warning)"
+  },
+  "theme.AnnouncementBar.closeButtonAriaLabel": {
+    "message": "Fermer",
+    "description": "The ARIA label for close button of announcement bar"
+  },
+  "theme.blog.sidebar.navAriaLabel": {
+    "message": "Articles récents",
+    "description": "The ARIA label for recent posts in the blog sidebar"
+  },
+  "theme.DocSidebarItem.expandCategoryAriaLabel": {
+    "message": "Développer la catégorie « {label} » de la barre latérale",
+    "description": "The ARIA label to expand the sidebar category"
+  },
+  "theme.DocSidebarItem.collapseCategoryAriaLabel": {
+    "message": "Réduire la catégorie « {label} » de la barre latérale",
+    "description": "The ARIA label to collapse the sidebar category"
+  },
+  "theme.IconExternalLink.ariaLabel": {
+    "message": "(s’ouvre dans un nouvel onglet)",
+    "description": "The ARIA label for the external link icon"
+  },
+  "theme.NavBar.navAriaLabel": {
+    "message": "Navigation principale",
+    "description": "The ARIA label for the main navigation"
+  },
+  "theme.navbar.mobileLanguageDropdown.label": {
+    "message": "Langues",
+    "description": "The label for the mobile language switcher dropdown"
+  },
+  "theme.NotFound.p1": {
+    "message": "La page demandée est introuvable.",
+    "description": "The first paragraph of the 404 page"
+  },
+  "theme.NotFound.p2": {
+    "message": "Si vous avez suivi un lien, signalez à son auteur qu’il ne fonctionne plus.",
+    "description": "The 2nd paragraph of the 404 page"
+  },
+  "theme.TOCCollapsible.toggleButtonLabel": {
+    "message": "Sur cette page",
+    "description": "The label used by the button on the collapsible TOC component"
+  },
+  "theme.blog.post.readMore": {
+    "message": "Lire la suite",
+    "description": "The label used in blog post item excerpts to link to full blog posts"
+  },
+  "theme.blog.post.readMoreLabel": {
+    "message": "En savoir plus sur {title}",
+    "description": "The ARIA label for the link to full blog posts from excerpts"
+  },
+  "theme.blog.post.readingTime.plurals": {
+    "message": "Une minute de lecture|{readingTime} minutes de lecture",
+    "description": "Pluralized label for \"{readingTime} min read\". Use as much plural forms (separated by \"|\") as your language support (see https://www.unicode.org/cldr/cldr-aux/charts/34/supplemental/language_plural_rules.html)"
+  },
+  "theme.CodeBlock.copy": {
+    "message": "Copier",
+    "description": "The copy button label on code blocks"
+  },
+  "theme.CodeBlock.copied": {
+    "message": "Copié",
+    "description": "The copied button label on code blocks"
+  },
+  "theme.CodeBlock.copyButtonAriaLabel": {
+    "message": "Copier le code",
+    "description": "The ARIA label for copy code blocks button"
+  },
+  "theme.CodeBlock.wordWrapToggle": {
+    "message": "Activer/désactiver le retour à la ligne",
+    "description": "The title attribute for toggle word wrapping button of code block lines"
+  },
+  "theme.docs.breadcrumbs.home": {
+    "message": "Accueil",
+    "description": "The ARIA label for the home page in the breadcrumbs"
+  },
+  "theme.docs.sidebar.collapseButtonTitle": {
+    "message": "Réduire le menu latéral",
+    "description": "The title attribute for collapse button of doc sidebar"
+  },
+  "theme.docs.sidebar.collapseButtonAriaLabel": {
+    "message": "Réduire le menu latéral",
+    "description": "The title attribute for collapse button of doc sidebar"
+  },
+  "theme.docs.sidebar.navAriaLabel": {
+    "message": "Navigation de la documentation",
+    "description": "The ARIA label for the sidebar navigation"
+  },
+  "theme.docs.sidebar.closeSidebarButtonAriaLabel": {
+    "message": "Fermer la barre de navigation",
+    "description": "The ARIA label for close button of mobile sidebar"
+  },
+  "theme.navbar.mobileSidebarSecondaryMenu.backButtonLabel": {
+    "message": "← Retour au menu principal",
+    "description": "The label of the back button to return to main menu, inside the mobile navbar sidebar secondary menu (notably used to display the docs sidebar)"
+  },
+  "theme.docs.sidebar.toggleSidebarButtonAriaLabel": {
+    "message": "Afficher ou masquer la navigation",
+    "description": "The ARIA label for hamburger menu button of mobile navigation"
+  },
+  "theme.navbar.mobileDropdown.collapseButton.expandAriaLabel": {
+    "message": "Développer le menu",
+    "description": "The ARIA label of the button to expand the mobile dropdown navbar item"
+  },
+  "theme.navbar.mobileDropdown.collapseButton.collapseAriaLabel": {
+    "message": "Réduire le menu",
+    "description": "The ARIA label of the button to collapse the mobile dropdown navbar item"
+  },
+  "theme.docs.sidebar.expandButtonTitle": {
+    "message": "Développer la navigation",
+    "description": "The ARIA label and title attribute for expand button of doc sidebar"
+  },
+  "theme.docs.sidebar.expandButtonAriaLabel": {
+    "message": "Développer la navigation",
+    "description": "The ARIA label and title attribute for expand button of doc sidebar"
+  },
+  "theme.SearchBar.noResultsText": {
+    "message": "Aucun résultat"
+  },
+  "theme.SearchBar.seeAllOutsideContext": {
+    "message": "Voir tous les résultats hors de « {context} »"
+  },
+  "theme.SearchBar.searchInContext": {
+    "message": "Voir tous les résultats dans « {context} »"
+  },
+  "theme.SearchBar.seeAll": {
+    "message": "Voir tous les résultats"
+  },
+  "theme.SearchBar.label": {
+    "message": "Rechercher",
+    "description": "The ARIA label and placeholder for search button"
+  },
+  "theme.SearchPage.existingResultsTitle": {
+    "message": "Résultats pour « {query} »",
+    "description": "The search page title for non-empty query"
+  },
+  "theme.SearchPage.emptyResultsTitle": {
+    "message": "Rechercher dans la documentation",
+    "description": "The search page title for empty query"
+  },
+  "theme.SearchPage.searchContext.everywhere": {
+    "message": "Partout"
+  },
+  "theme.SearchPage.documentsFound.plurals": {
+    "message": "1 document trouvé|{count} documents trouvés",
+    "description": "Pluralized label for \"{count} documents found\". Use as much plural forms (separated by \"|\") as your language support (see https://www.unicode.org/cldr/cldr-aux/charts/34/supplemental/language_plural_rules.html)"
+  },
+  "theme.SearchPage.noResultsText": {
+    "message": "Aucun document trouvé",
+    "description": "The paragraph for empty search result"
+  },
+  "theme.blog.post.plurals": {
+    "message": "Un article|{count} articles",
+    "description": "Pluralized label for \"{count} posts\". Use as much plural forms (separated by \"|\") as your language support (see https://www.unicode.org/cldr/cldr-aux/charts/34/supplemental/language_plural_rules.html)"
+  },
+  "theme.blog.tagTitle": {
+    "message": "{nPosts} associés à « {tagName} »",
+    "description": "The title of the page for a blog tag"
+  },
+  "theme.blog.author.pageTitle": {
+    "message": "{authorName} — {nPosts}",
+    "description": "The title of the page for a blog author"
+  },
+  "theme.blog.authorsList.pageTitle": {
+    "message": "Auteurs",
+    "description": "The title of the authors page"
+  },
+  "theme.blog.authorsList.viewAll": {
+    "message": "Voir tous les auteurs",
+    "description": "The label of the link targeting the blog authors page"
+  },
+  "theme.blog.author.noPosts": {
+    "message": "Cet auteur n’a encore publié aucun article.",
+    "description": "The text for authors with 0 blog post"
+  },
+  "theme.contentVisibility.unlistedBanner.title": {
+    "message": "Page non répertoriée",
+    "description": "The unlisted content banner title"
+  },
+  "theme.contentVisibility.unlistedBanner.message": {
+    "message": "Cette page n’est pas répertoriée. Les moteurs de recherche ne l’indexent pas ; seules les personnes disposant du lien direct peuvent y accéder.",
+    "description": "The unlisted content banner message"
+  },
+  "theme.contentVisibility.draftBanner.title": {
+    "message": "Brouillon",
+    "description": "The draft content banner title"
+  },
+  "theme.contentVisibility.draftBanner.message": {
+    "message": "Cette page est un brouillon. Elle n’est visible qu’en développement et ne figure pas dans la version de production.",
+    "description": "The draft content banner message"
+  },
+  "theme.docs.DocCard.categoryDescription.plurals": {
+    "message": "1 élément|{count} éléments",
+    "description": "The default description for a category card in the generated index about how many items this category includes"
+  },
+  "theme.ErrorPageContent.tryAgain": {
+    "message": "Réessayer",
+    "description": "The label of the button to try again rendering when the React error boundary captures an error"
+  },
+  "theme.common.skipToMainContent": {
+    "message": "Aller au contenu principal",
+    "description": "The skip to content label used for accessibility, allowing to rapidly navigate to main content with keyboard tab/enter navigation"
+  },
+  "theme.tags.tagsPageTitle": {
+    "message": "Étiquettes",
+    "description": "The title of the tag list page"
+  },
+  "docs.compare.feature.ota": {
+    "message": "Mises à jour OTA des bundles web"
+  },
+  "docs.compare.feature.signing": {
+    "message": "Bundles signés et vérifiés sur l’appareil"
+  },
+  "docs.compare.feature.auto_rollback": {
+    "message": "Retour automatique si un bundle ne démarre pas"
+  },
+  "docs.compare.feature.manual_rollback": {
+    "message": "Retour arrière depuis le tableau de bord ou la CLI"
+  },
+  "docs.compare.feature.rollout": {
+    "message": "Déploiement sur un pourcentage d’appareils"
+  },
+  "docs.compare.feature.channels": {
+    "message": "Canaux (développement, staging, production)"
+  },
+  "docs.compare.feature.delta": {
+    "message": "Mises à jour différentielles"
+  },
+  "docs.compare.feature.own_server": {
+    "message": "Votre propre serveur ou autohébergement"
+  },
+  "docs.compare.feature.store_update": {
+    "message": "Mise à jour intégrée depuis le store"
+  },
+  "docs.compare.feature.review": {
+    "message": "Demande d’avis dans l’application"
+  },
+  "docs.compare.feature.background": {
+    "message": "Vérifications de mise à jour en arrière-plan"
+  },
+  "docs.compare.feature.cli_api": {
+    "message": "CLI et API HTTP de gestion"
+  },
+  "docs.compare.feature.capacitor": {
+    "message": "Applications Capacitor"
+  },
+  "docs.compare.feature.react_native": {
+    "message": "Applications React Native"
+  },
+  "docs.compare.feature.flutter": {
+    "message": "Applications Flutter"
+  },
+  "docs.compare.feature.native": {
+    "message": "Applications Android et iOS natives"
+  },
+  "docs.compare.feature.free_plan": {
+    "message": "Offre gratuite"
+  },
+  "docs.compare.note.capgo.0": {
+    "message": "146 $ facturés à l’année ; 2 000 utilisateurs actifs mensuels, 100 Gio par mois",
+    "description": "Pricing terms for Capgo, plan Solo; from the dated comparison source"
+  },
+  "docs.compare.note.capgo.1": {
+    "message": "396 $ facturés à l’année ; 10 000 utilisateurs actifs mensuels",
+    "description": "Pricing terms for Capgo, plan Maker; from the dated comparison source"
+  },
+  "docs.compare.note.capgo.2": {
+    "message": "998 $ facturés à l’année ; 100 000 utilisateurs actifs mensuels",
+    "description": "Pricing terms for Capgo, plan Team; from the dated comparison source"
+  },
+  "docs.compare.note.capgo.3": {
+    "message": "à partir de 249 $ par mois ; plus de 1 000 000 d’utilisateurs actifs mensuels",
+    "description": "Pricing terms for Capgo, plan Enterprise; from the dated comparison source"
+  },
+  "docs.compare.note.capgo.4": {
+    "message": "5 $ de crédits prépayés valables 12 mois ; sans abonnement",
+    "description": "Pricing terms for Capgo, plan Pay as you go; from the dated comparison source"
+  },
+  "docs.compare.note.capawesome-cloud.0": {
+    "message": "90 $ par an ; 1 000 utilisateurs actifs mensuels, 100 Go de transfert",
+    "description": "Pricing terms for Capawesome Cloud Live Updates, plan Starter; from the dated comparison source"
+  },
+  "docs.compare.note.capawesome-cloud.1": {
+    "message": "290 $ par an ; 10 000 utilisateurs actifs mensuels, 1 To",
+    "description": "Pricing terms for Capawesome Cloud Live Updates, plan Professional; from the dated comparison source"
+  },
+  "docs.compare.note.capawesome-cloud.2": {
+    "message": "790 $ par an ; 50 000 utilisateurs actifs mensuels, 3 To",
+    "description": "Pricing terms for Capawesome Cloud Live Updates, plan Team; from the dated comparison source"
+  },
+  "docs.compare.note.capawesome-cloud.3": {
+    "message": "2 490 $ par an ; 250 000 utilisateurs actifs mensuels, 10 To",
+    "description": "Pricing terms for Capawesome Cloud Live Updates, plan Business; from the dated comparison source"
+  },
+  "docs.compare.note.capawesome-cloud.4": {
+    "message": "Prix sur devis uniquement",
+    "description": "Pricing terms for Capawesome Cloud Live Updates, plan Enterprise; from the dated comparison source"
+  },
+  "docs.compare.note.ionic-appflow.0": {
+    "message": "Prix sur devis uniquement ; ventes aux nouveaux clients arrêtées le 11 février 2025, accès maintenu pour les clients existants jusqu’au 31 décembre 2027",
+    "description": "Pricing terms for Ionic Appflow, plan All plans; from the dated comparison source"
+  },
+  "docs.compare.note.expo-eas-update.0": {
+    "message": "1 000 utilisateurs actifs mensuels inclus",
+    "description": "Pricing terms for Expo EAS Update, plan Free; from the dated comparison source"
+  },
+  "docs.compare.note.expo-eas-update.1": {
+    "message": "plus la consommation ; 3 000 utilisateurs actifs mensuels inclus, puis 0,005 $ par utilisateur avec tarifs dégressifs",
+    "description": "Pricing terms for Expo EAS Update, plan Starter; from the dated comparison source"
+  },
+  "docs.compare.note.expo-eas-update.2": {
+    "message": "plus la consommation ; 50 000 utilisateurs actifs mensuels inclus",
+    "description": "Pricing terms for Expo EAS Update, plan Production; from the dated comparison source"
+  },
+  "docs.compare.note.expo-eas-update.3": {
+    "message": "Prix sur devis uniquement",
+    "description": "Pricing terms for Expo EAS Update, plan Enterprise; from the dated comparison source"
+  },
+  "docs.compare.note.shorebird.0": {
+    "message": "5 000 installations de correctifs par mois",
+    "description": "Pricing terms for Shorebird, plan Hobby; from the dated comparison source"
+  },
+  "docs.compare.note.shorebird.1": {
+    "message": "240 $ facturés à l’année ; 50 000 installations de correctifs par mois, puis 1 $ par tranche de 2 500",
+    "description": "Pricing terms for Shorebird, plan Pro; from the dated comparison source"
+  },
+  "docs.compare.note.shorebird.2": {
+    "message": "4 800 $ facturés à l’année ; 1 000 000 d’installations de correctifs par mois",
+    "description": "Pricing terms for Shorebird, plan Business; from the dated comparison source"
+  },
+  "docs.compare.note.shorebird.3": {
+    "message": "Prix sur devis uniquement",
+    "description": "Pricing terms for Shorebird, plan Enterprise; from the dated comparison source"
+  },
+  "docs.compare.note.revopush.0": {
+    "message": "jusqu’à 1 000 utilisateurs actifs mensuels, 10 Go de trafic sortant",
+    "description": "Pricing terms for Revopush, plan Starter; from the dated comparison source"
+  },
+  "docs.compare.note.revopush.1": {
+    "message": "jusqu’à 50 000 utilisateurs actifs mensuels, 100 Go de trafic sortant ; l’option annuelle annonce 10 % d’économie sans afficher les montants",
+    "description": "Pricing terms for Revopush, plan Startup; from the dated comparison source"
+  },
+  "docs.compare.note.revopush.2": {
+    "message": "jusqu’à 300 000 utilisateurs actifs mensuels",
+    "description": "Pricing terms for Revopush, plan Growing; from the dated comparison source"
+  },
+  "docs.compare.note.revopush.3": {
+    "message": "jusqu’à 500 000 utilisateurs actifs mensuels",
+    "description": "Pricing terms for Revopush, plan Business; from the dated comparison source"
+  },
+  "docs.compare.note.revopush.4": {
+    "message": "jusqu’à 1 000 000 d’utilisateurs actifs mensuels",
+    "description": "Pricing terms for Revopush, plan Professional; from the dated comparison source"
+  },
+  "docs.compare.note.revopush.5": {
+    "message": "Prix sur devis uniquement",
+    "description": "Pricing terms for Revopush, plan Enterprise; from the dated comparison source"
+  },
+  "docs.compare.note.codepushgo.0": {
+    "message": "146 $ facturés à l’année ; 2 000 utilisateurs actifs mensuels ; prix mensuel non indiqué",
+    "description": "Pricing terms for CodePushGo, plan Solo; from the dated comparison source"
+  },
+  "docs.compare.note.codepushgo.1": {
+    "message": "396 $ facturés à l’année ; 10 000 utilisateurs actifs mensuels",
+    "description": "Pricing terms for CodePushGo, plan Maker; from the dated comparison source"
+  },
+  "docs.compare.note.codepushgo.2": {
+    "message": "998 $ facturés à l’année ; 100 000 utilisateurs actifs mensuels",
+    "description": "Pricing terms for CodePushGo, plan Team; from the dated comparison source"
+  },
+  "docs.compare.note.codepushgo.3": {
+    "message": "à partir de 2 490 $, facturés à l’année",
+    "description": "Pricing terms for CodePushGo, plan Enterprise; from the dated comparison source"
+  },
+  "docs.compare.note.cresc.0": {
+    "message": "1 000 requêtes par jour, 3 applications",
+    "description": "Pricing terms for Cresc, plan Free; from the dated comparison source"
+  },
+  "docs.compare.note.cresc.1": {
+    "message": "10 000 requêtes par jour, 5 applications",
+    "description": "Pricing terms for Cresc, plan Standard; from the dated comparison source"
+  },
+  "docs.compare.note.cresc.2": {
+    "message": "100 000 requêtes par jour, 10 applications",
+    "description": "Pricing terms for Cresc, plan Premium; from the dated comparison source"
+  },
+  "docs.compare.note.cresc.3": {
+    "message": "1 000 000 de requêtes par jour, 50 applications",
+    "description": "Pricing terms for Cresc, plan Pro; from the dated comparison source"
+  },
+  "docs.compare.note.cresc.4": {
+    "message": "10 000 000 de requêtes par jour",
+    "description": "Pricing terms for Cresc, plan Max; from the dated comparison source"
+  },
+  "docs.compare.note.cresc.5": {
+    "message": "100 000 000 de requêtes par jour",
+    "description": "Pricing terms for Cresc, plan Ultra; from the dated comparison source"
+  },
+  "docs.compare.note.stallion.0": {
+    "message": "10 000 utilisateurs actifs mensuels, 50 Go de téléchargements par mois",
+    "description": "Pricing terms for Stallion, plan Free; from the dated comparison source"
+  },
+  "docs.compare.note.stallion.1": {
+    "message": "la page affiche 64 $ barrés à côté de 51 $ par mois ; 100 000 utilisateurs actifs mensuels, 2 To de téléchargements par mois",
+    "description": "Pricing terms for Stallion, plan Pro; from the dated comparison source"
+  },
+  "docs.compare.note.stallion.2": {
+    "message": "Prix sur devis uniquement ; plus de 1 000 000 d’utilisateurs actifs mensuels",
+    "description": "Pricing terms for Stallion, plan Enterprise; from the dated comparison source"
+  },
+  "docs.compare.note.stallion.3": {
+    "message": "Prix sur devis uniquement",
+    "description": "Pricing terms for Stallion, plan On-Premise; from the dated comparison source"
+  },
+  "docs.compare.note.codemagic-patch.0": {
+    "message": "les 100 000 premiers utilisateurs actifs mensuels sont gratuits, puis 99 $ par mois pour chaque tranche de 100 000 supplémentaires",
+    "description": "Pricing terms for Codemagic Patch, plan Hosted Patch; from the dated comparison source"
+  },
+  "docs.compare.note.codemagic-patch.1": {
+    "message": "Prix sur devis uniquement ; montant non indiqué sur la page Patch",
+    "description": "Pricing terms for Codemagic Patch, plan Self-hosted; from the dated comparison source"
+  },
+  "docs.compare.note.appcircle-codepush.0": {
+    "message": "Prix sur devis uniquement ; offre Always Free et licence annuelle indiquées, sans montant publié",
+    "description": "Pricing terms for Appcircle CodePush, plan Starter; from the dated comparison source"
+  },
+  "docs.compare.note.appcircle-codepush.1": {
+    "message": "Prix sur devis uniquement",
+    "description": "Pricing terms for Appcircle CodePush, plan Corporate; from the dated comparison source"
+  },
+  "docs.compare.note.appsonair.0": {
+    "message": "10 versions CodePush par mois, 1 000 téléchargements de bundles par mois, 1 application",
+    "description": "Pricing terms for AppsOnAir, plan Free; from the dated comparison source"
+  },
+  "docs.compare.note.appsonair.1": {
+    "message": "Prix sur devis uniquement : plusieurs montants mensuels figurent sur la page pour cette offre ; 500 000 téléchargements de bundles par mois",
+    "description": "Pricing terms for AppsOnAir, plan Pro; from the dated comparison source"
+  },
+  "docs.compare.note.appsonair.2": {
+    "message": "Prix sur devis uniquement : plusieurs montants mensuels figurent sur la page pour cette offre ; 2 000 000 de téléchargements de bundles par mois",
+    "description": "Pricing terms for AppsOnAir, plan Pro Plus; from the dated comparison source"
+  },
+  "docs.compare.note.appsonair.3": {
+    "message": "Prix sur devis uniquement",
+    "description": "Pricing terms for AppsOnAir, plan Enterprise; from the dated comparison source"
+  },
+  "docs.compare.note.hot-updater.0": {
+    "message": "Licence MIT soumise à une condition pour la revente hébergée ; vous réglez vos propres frais cloud",
+    "description": "Pricing terms for Hot Updater, plan Self-hosted; from the dated comparison source"
+  },
+  "docs.compare.note.code-push-server.0": {
+    "message": "MIT ; dépôt archivé le 20 mai 2025 ; App Center CodePush hébergé fermé le 31 mars 2025",
+    "description": "Pricing terms for Microsoft code-push-server, plan Self-hosted; from the dated comparison source"
+  },
+  "docs.compare.note.capawesome-app-update-review.0": {
+    "message": "MIT sur npm ; ces deux packages n’offrent pas de service de mise à jour en direct",
+    "description": "Pricing terms for Capawesome App Update and App Review plugins, plan Plugins; from the dated comparison source"
+  }
+}

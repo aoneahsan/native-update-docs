@@ -1,0 +1,29 @@
+---
+title: "Expo EAS Update et Native Update"
+sidebar_label: "Expo EAS Update"
+description: "EAS Update appartient à la chaîne de travail Expo pour React Native. Notre SDK React Native sert les applications sans Expo sur Android."
+keywords: [alternative EAS Update, mises à jour Expo Capacitor]
+last_update:
+  date: 2026-11-20
+  author: Native Update team
+---
+
+import {CheckedLine, CompareFacts, RivalLink} from '@site/src/components/CompareFacts';
+
+# Expo EAS Update et Native Update
+
+<CheckedLine slug="expo-eas-update" />
+
+EAS Update livre les mises à jour aux applications React Native construites avec `expo-updates`. Ses branches, canaux et retours arrière sont intégrés à la chaîne Expo que vous utilisez déjà. Pour une application Expo, c’est l’outil prévu.
+
+## Les applications Expo restent sur Expo
+
+EAS Update est intégré à `expo-updates`. Nous n’avons pas testé notre SDK dans une application Expo ; un tel projet a donc intérêt à garder cet outil.
+
+Pour une application React Native sans Expo sur Android, le [SDK React Native](/frameworks/react-native) remplace le bundle chargé par un bundle signé de Native Update. Il revient au précédent si le nouveau ne confirme jamais son démarrage et gère les parcours de mise à jour Google Play et d’avis. Les versions sont publiées avec [`deploy`](/reference/cli/deploy) et un pourcentage de déploiement, comme les branches et canaux EAS que vous utilisez déjà. Le volet iOS n’est pas prêt ; une application ayant besoin de mises à jour iOS aujourd’hui doit rester sur EAS Update.
+
+## Données vérifiées à la date indiquée
+
+Les pages d’Expo consultées ne précisaient pas le retour arrière automatique, les correctifs différentiels, les flux de mise à jour en boutique ou d’avis, les vérifications en arrière-plan, une CLI avec API HTTP de gestion, ni la prise en charge de Capacitor, Flutter ou des applications natives. Ces lignes ne figurent donc pas dans le tableau.
+
+<CompareFacts slug="expo-eas-update" hideNotStated />

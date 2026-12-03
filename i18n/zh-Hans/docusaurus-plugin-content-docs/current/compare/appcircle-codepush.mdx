@@ -1,0 +1,29 @@
+---
+title: "Appcircle CodePush 与 Native Update"
+sidebar_label: "Appcircle CodePush"
+description: "Appcircle 将 React Native OTA 更新放在 CI/CD 平台内，也可部署在 Kubernetes 或 OpenShift。Native Update 的 React Native SDK 可在现有构建流程后为 Android 发布更新。"
+keywords: [appcircle codepush alternative, enterprise react native ota]
+last_update:
+  date: 2026-11-20
+  author: Native Update team
+---
+
+import {CheckedLine, CompareFacts, RivalLink} from '@site/src/components/CompareFacts';
+
+# Appcircle CodePush 与 Native Update
+
+<CheckedLine slug="appcircle-codepush" />
+
+Appcircle 在同一平台内构建、分发 React Native 应用并提供 OTA 更新。企业也可以把它部署在 Kubernetes 或 OpenShift 上。分批发布和回滚都与构建流水线放在一起。Native Update 不负责构建应用；我们的 React Native SDK 接在您现有的流水线之后，为 Android 应用发布在线更新。
+
+## 保留构建流水线，只更换更新服务
+
+您可以继续用 Appcircle 构建和分发应用。如果只想更换 Android 在线更新，[React Native SDK](/frameworks/react-native) 可以加载已签名的更新包；构建结束后用 [`deploy`](/reference/cli/deploy) 发布即可。iOS 更新路径尚未就绪，需要 iOS 更新的应用仍应保留 Appcircle。
+
+[OTA 更新如何工作](/concepts/how-ota-updates-work)说明更新包能改什么、不能改什么。
+
+## 已核对的资料
+
+我们核对的 Appcircle 页面没有说明设备验签、自动回滚、差分更新、应用内商店更新、评价提示、后台检查、CLI 与 HTTP 管理 API，或对 Capacitor、Flutter 和原生应用的支持，因此不列出这些项目。
+
+<CompareFacts slug="appcircle-codepush" hideNotStated />

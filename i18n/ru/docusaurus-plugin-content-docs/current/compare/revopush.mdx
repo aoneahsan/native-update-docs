@@ -1,0 +1,29 @@
+---
+title: "Revopush и Native Update"
+sidebar_label: "Revopush"
+description: "Revopush сохраняет вызовы SDK CodePush для приложений React Native после ухода App Center. У нашего SDK React Native на Android другой API; ссылка на руководство по переходу приведена ниже."
+keywords: [альтернатива Revopush, CodePush для React Native]
+last_update:
+  date: 2026-11-20
+  author: Native Update team
+---
+
+import {CheckedLine, CompareFacts, RivalLink} from '@site/src/components/CompareFacts';
+
+# Revopush и Native Update
+
+<CheckedLine slug="revopush" />
+
+Revopush совместим с CodePush. Приложение React Native, уходящее с закрытого Microsoft App Center, может сохранить прежние вызовы SDK, в том числе в проекте Expo. Наш SDK этого не обеспечивает: у него собственный API.
+
+## После App Center
+
+Если приложение React Native на Android может изменить несколько вызовов, переходите на [SDK React Native](/frameworks/react-native): подписанный пакет загружается при запуске, откат происходит после двух неподтверждённых запусков, а обновление через Play и запрос оценки включены. Если нужно сохранить вызовы CodePush или получать обновления iOS уже сегодня, выбирайте Revopush.
+
+Для приложения Capacitor или Cordova путь другой: раздел [«Переход с CodePush»](/how-to/migrate-from-codepush) сопоставляет вызовы CodePush и наши и позволяет запускать оба плагина параллельно, пока старый не понадобится удалить.
+
+## Проверенные факты и даты
+
+На проверенных страницах Revopush не заявлены автоматический откат, каналы, разностные обновления, обновления через магазин из приложения, запрос оценки, фоновые проверки, CLI вместе с HTTP API управления, а также поддержка Capacitor, Flutter или нативных приложений. Поэтому эти строки опущены.
+
+<CompareFacts slug="revopush" hideNotStated />

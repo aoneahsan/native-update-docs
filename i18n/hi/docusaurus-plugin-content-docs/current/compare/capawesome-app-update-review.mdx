@@ -1,0 +1,55 @@
+---
+title: "Capawesome के App Update और App Review प्लगइन से Native Update पर आना"
+sidebar_label: "Capawesome प्लगइन"
+description: "@capawesome/capacitor-app-update और @capawesome/capacitor-app-review की जगह एक पैकेज लगाएँ: मेथड नाम, Play अपडेट प्रक्रिया और स्टोर समीक्षा अनुरोध।"
+keywords: [capawesome app update alternative, capacitor in-app update, capacitor in-app review]
+last_update:
+  date: 2026-12-01
+  author: Native Update team
+---
+
+import {CheckedLine, CompareFacts, RivalLink} from '@site/src/components/CompareFacts';
+
+# Capawesome के अपडेट और समीक्षा प्लगइन से आना
+
+<CheckedLine slug="capawesome-app-update-review" />
+
+`@capawesome/capacitor-app-update` और `@capawesome/capacitor-app-review` दो छोटे, मुफ़्त MIT प्लगइन हैं। हर एक अपना एक काम करता है। आपको केवल यही चाहिए तो इन्हें रखें। बदलाव तब उपयोगी है जब Live Updates भी चाहिए और तीनों काम एक पैकेज से चलाना चाहते हैं।
+
+## 1. प्लगइन जोड़ें
+
+```bash
+yarn add native-update
+npx cap sync
+```
+
+इसे वही चीज़ें चाहिए जो किसी Capacitor 9 प्लगइन को चाहिए ([आवश्यकताएँ](/getting-started/installation))। फिर [ऐप शुरू होते ही इसे एक बार initialize करें](/getting-started/quick-start)।
+
+## 2. Play अपडेट प्रक्रिया बदलें
+
+Native Update की प्रक्रिया [App Update API](/reference/sdk/app-update/methods) में है: `getAppUpdateInfo()`, `performImmediateUpdate()`, `startFlexibleUpdate()`, `completeFlexibleUpdate()` और `openAppStore()`।
+
+```ts
+const info = await NativeUpdate.getAppUpdateInfo();
+```
+
+iOS में ऐप के भीतर अपडेट प्रक्रिया नहीं है। वहाँ क्या होता है, [परिचय](/reference/sdk/app-update/overview) में देखें।
+
+## 3. समीक्षा अनुरोध बदलें
+
+[`canRequestReview()` और `requestReview()`](/reference/sdk/app-review/methods) इस्तेमाल करें। हर लाइब्रेरी में स्टोर तय करता है कि संवाद दिखेगा या नहीं; [सीमाएँ यहाँ दी हैं](/reference/sdk/app-review/overview)।
+
+## 4. दोनों पुराने प्लगइन हटाएँ
+
+```bash
+yarn remove @capawesome/capacitor-app-update @capawesome/capacitor-app-review
+npx cap sync
+```
+
+इससे नेटिव कोड बदलता है, इसलिए स्टोर बिल्ड जारी करना होगा।
+
+## दिनांक सहित तथ्य
+
+इन दो प्लगइन के पेजों पर डिवाइस पर सत्यापित हस्ताक्षर, अपने आप या मैन्युअल रोलबैक, प्रतिशत रोलआउट, चैनल, डेल्टा अपडेट, स्वयं होस्ट करना, बैकग्राउंड जाँच, CLI के साथ HTTP मैनेजमेंट API, या React Native, Flutter और नेटिव ऐप समर्थन नहीं बताया गया। इसलिए वे पंक्तियाँ यहाँ नहीं हैं।
+
+<CompareFacts slug="capawesome-app-update-review" hideNotStated />

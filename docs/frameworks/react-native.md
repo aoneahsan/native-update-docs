@@ -82,7 +82,7 @@ npx react-native bundle --platform android --dev false --entry-file index.js \
 node_modules/hermes-compiler/hermesc/linux64-bin/hermesc -O -emit-binary \
   -out out/index.android.bundle.hbc out/index.android.bundle
 mv out/index.android.bundle.hbc out/index.android.bundle
-npx native-update deploy ./out --app com.example.app --version 1.0.1 --min-native 1.0.0 --wait
+npx native-update deploy ./out --app 550e8400-e29b-41d4-a716-446655440000 --version 1.0.1 --min-native 1.0.0 --wait
 ```
 
 Set `--min-native` to the app version the bundle was built against. A JavaScript bundle can only call the native

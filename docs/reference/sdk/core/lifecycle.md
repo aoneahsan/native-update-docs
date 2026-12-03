@@ -23,7 +23,7 @@ import type { PluginInitConfig, UpdateConfig } from 'native-update';
 | [`isInitialized()`](#isinitialized) | Defensive checks; tests; debug screens |
 | [`configure(config)`](#configure) | Alternative first-time configuration shape; locked after initialization |
 | [`reset()`](#reset) | Clear downloaded bundles and configuration, then allow reinitialization |
-| [`cleanup()`](#cleanup) | Release resources before app shutdown / on logout |
+| [`cleanup()`](#cleanup) | Release current resources; exact cleanup differs by platform |
 
 ---
 
@@ -33,29 +33,25 @@ import type { PluginInitConfig, UpdateConfig } from 'native-update';
 initialize(config: PluginInitConfig): Promise<void>
 ```
 
-The first call. Sets up storage, validates config, registers OS task identifiers (if background updates are enabled in the config), and resolves the promise once the plugin is ready.
+The first call. Sets up storage, validates config, and resolves once the plugin is ready. Background scheduling is configured separately with `enableBackgroundUpdates()`.
 
 **Parameters** — see [Core — Config](./config) for every field on `PluginInitConfig`.
 
 **Throws** `INVALID_CONFIG` (required field missing or out of range), `STORAGE_ERROR` (cannot access app sandbox).
 
-**Idempotency** — subsequent calls are ignored while initialized, even when values differ. To change locked
-configuration, call `reset()` and then `initialize()` again.
+**Repeated calls** — Android resolves an identical configuration and rejects changed values after initialization. iOS rejects a second native `initialize()` call until `reset()`. The web implementation returns when already initialized. Call `initialize()` once in the host app's startup path, and use `reset()` before intentionally changing locked settings.
 
 ```typescript
-import { NativeUpdate, UpdateStrategy, ChecksumAlgorithm } from 'native-update';
+import { NativeUpdate, ChecksumAlgorithm } from 'native-update';
 
 await NativeUpdate.initialize({
-  appId: 'com.yourcompany.yourapp',
+  appId: '550e8400-e29b-41d4-a716-446655440000',
   serverUrl: 'https://updates.yourdomain.com',
   apiKey: import.meta.env.VITE_NATIVE_UPDATE_API_KEY,
   channel: 'production',
   publicKey: import.meta.env.VITE_NATIVE_UPDATE_PUBLIC_KEY,
   requireSignature: true,
   checksumAlgorithm: ChecksumAlgorithm.SHA256,
-  updateStrategy: UpdateStrategy.BACKGROUND,
-  autoCheck: true,
-  checkInterval: 3_600_000,                  // ms — note: PluginInitConfig is in ms
   enableLogging: import.meta.env.DEV,
 });
 ```
@@ -93,8 +89,13 @@ initialization; afterward it rejects with `INVALID_CONFIG` because update-server
 immutable for the session.
 
 ```typescript
-// Style A — pass a partial UpdateConfig directly:
-await NativeUpdate.configure({ liveUpdate: { channel: 'beta' } });
+// Style A — pass a complete UpdateConfig directly:
+await NativeUpdate.configure({ liveUpdate: {
+  appId: '550e8400-e29b-41d4-a716-446655440000',
+  serverUrl: 'https://updates.yourdomain.com',
+  apiKey: import.meta.env.VITE_NATIVE_UPDATE_API_KEY,
+  channel: 'beta',
+} });
 
 // Style B — pass a full PluginInitConfig wrapped in { config: ... }:
 await NativeUpdate.configure({ config: { ...everything, channel: 'beta' } });
@@ -129,11 +130,10 @@ await NativeUpdate.reset();
 cleanup(): Promise<void>
 ```
 
-Releases resources held by the plugin — closes file handles, cancels in-flight downloads, removes event listeners registered internally, deregisters the background task. Call:
+Cancels active downloads without marking the plugin uninitialized. The web implementation also removes expired bundles; Android cancels scheduled background work; iOS cancels its active download task. Call it during test teardown or when ending an update session.
 
-- Before app shutdown (typically wired to a `beforeunload` handler on web; rarely needed on mobile).
-- On user logout if you want to fully tear down the plugin between sessions.
 - In test teardown.
+- When your app no longer needs active downloads.
 
 ```typescript
 afterEach(async () => {
@@ -141,7 +141,7 @@ afterEach(async () => {
 });
 ```
 
-`cleanup()` is *destructive* — after it resolves, `isInitialized()` returns `false` and you must `initialize()` again before using any other method.
+Use `reset()` if you need to clear stored bundles and initialize with different trust or server settings.
 
 ---
 
@@ -152,15 +152,17 @@ stateDiagram-v2
     [*] --> Uninitialised
     Uninitialised --> Initialised: initialize(config)
     Initialised --> Initialised: any other plugin call
-    Initialised --> Initialised: configure(updates)
-    Initialised --> Uninitialised: cleanup()
+    Uninitialised --> Initialised: configure(config)
+    Initialised --> Initialised: cleanup()
+    Initialised --> Uninitialised: reset()
 ```
 
 Practical rules:
 
 - Never call any feature method before `initialize()` resolves — you get `NOT_CONFIGURED`.
-- `initialize()` is idempotent; safe to call from multiple bootstrap paths.
-- `cleanup()` requires re-`initialize()` before next use.
+- Keep one host-app initialization path. Repeated native calls have platform-specific behavior as described above.
+- `configure()` is only accepted before initialization.
+- `cleanup()` preserves initialization; `reset()` requires reinitialization.
 
 ---
 

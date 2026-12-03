@@ -12,7 +12,7 @@ last_update:
 
 Every public method on the Live Update interface, grouped by concern. Signatures are copied verbatim from `src/definitions.ts` in the plugin repo and stay in sync with the published `native-update` npm package.
 
-All methods return `Promise<T>` and throw a typed `UpdateError` (see the [Enums](./enums#updateerrorcode) page for the full code list). Examples assume:
+All methods return `Promise<T>`. Inspect a rejection before reading an error code because native bridge rejections and web errors may differ. See [Security — Error Codes](../security/error-codes). Examples assume:
 
 ```typescript
 import { NativeUpdate } from 'native-update';
@@ -28,22 +28,23 @@ import { NativeUpdate } from 'native-update';
 sync(options?: SyncOptions): Promise<SyncResult>
 ```
 
-The high-level "do what's needed" call. Asks the server about the latest bundle on the configured channel, downloads it if newer, verifies it, and either applies it immediately or stages it for the next restart / resume — based on the `updateStrategy` you set in [config](./config).
+Checks the configured channel for a newer bundle. On Android and iOS, `sync()` returns the result without downloading or applying the bundle. The web implementation checks for a waiting service-worker update. For an OTA flow that works consistently across platforms, use `checkForUpdate()`, `downloadUpdate()`, then `applyUpdate()` when the person expects the app to reload.
 
 | Parameter | Type | Default | Description |
 |---|---|---|---|
 | `options.channel` | `string` | configured channel | Override the channel for this sync only. Does not persist. |
-| `options.updateMode` | [`UpdateMode`](./enums#updatemode) | configured `updateStrategy` | Override how the bundle is applied (immediate / on next restart / on next resume). |
+| `options.updateMode` | [`UpdateMode`](./enums#updatemode) | configured `updateStrategy` | Accepted for compatibility; the Android and iOS `sync()` methods do not apply a bundle. |
 
-**Returns** [`SyncResult`](./types#syncresult) with `status` set to one of `UP_TO_DATE`, `UPDATE_AVAILABLE`, `UPDATE_INSTALLED`, or `ERROR`.
+**Returns** [`SyncResult`](./types#syncresult). Android and iOS return `UP_TO_DATE`, `UPDATE_AVAILABLE`, or `ERROR`; do not treat `UPDATE_AVAILABLE` as an installed release.
 
 **Throws** typically `NETWORK_ERROR`, `SERVER_ERROR`, `TIMEOUT_ERROR`. Verification failures surface as a `SyncResult` with `status: ERROR` rather than throwing.
 
 ```typescript
-const result = await NativeUpdate.sync({ channel: 'beta' });
+const result = await NativeUpdate.sync();
 
-if (result.status === 'UPDATE_INSTALLED') {
-  console.log('Active after next restart:', result.version);
+if (result.status === 'UPDATE_AVAILABLE') {
+  const bundle = await NativeUpdate.downloadUpdate();
+  await NativeUpdate.applyUpdate(bundle.bundleId);
 }
 ```
 
@@ -102,7 +103,7 @@ Low-level download with full control. You provide the URL, version, checksum, an
 | `options.url` | `string` | yes | HTTPS URL of the bundle. |
 | `options.version` | `string` | yes | Semver string, used to identify the bundle. |
 | `options.checksum` | `string` | yes | Hex digest using the configured `checksumAlgorithm`. |
-| `options.signature` | `string` | when `requireSignature: true` | Base64 signature over the checksum. |
+| `options.signature` | `string` | when `requireSignature: true` | Base64 signature for the signed bundle bytes. |
 | `options.signatureAlgorithm` | `'RSA-SHA256'` | no | Explicit algorithm discriminator; no other value is accepted. |
 | `options.delta` | `DeltaUpdateInfo` | no | Verified patch metadata; failures automatically fall back to `options.url`. |
 | `options.maxRetries` | `number` | no | Override default retry count for this download. |
@@ -245,7 +246,7 @@ Roll back to the bundle that shipped with the App Store / Play Store binary. Use
 notifyAppReady(): Promise<void>
 ```
 
-**The single most important method to remember.** Call this after your app's first meaningful render (router resolved, splash screen dismissed). It signals "I booted successfully on this bundle". If you do not call it, the next launch reverts to the previous bundle as a safety mechanism.
+**The single most important method to remember.** Call this after your app's first meaningful render (router resolved, splash screen dismissed). It signals "I booted successfully on this bundle". Two unconfirmed cold starts can trigger rollback to the previous verified bundle.
 
 Idempotent — safe to call on every launch.
 
@@ -357,7 +358,7 @@ These come from the `UpdateErrorCode` enum and are the ones you are most likely 
 |---|---|---|
 | `NETWORK_ERROR` | `serverUrl` unreachable, no internet, captive portal | Retry with backoff; fail open to "no update". |
 | `SERVER_ERROR` | 5xx from the update server | Retry; alert on persistent failure. |
-| `TIMEOUT_ERROR` | Default download timeout exceeded | Increase `timeout` in `DownloadOptions` or move to `BACKGROUND` strategy. |
+| `TIMEOUT_ERROR` | Download timeout exceeded | Check server and network timing; increase `timeout` in `DownloadOptions` if a legitimate large bundle needs it. |
 | `CHECKSUM_ERROR` / `VERIFICATION_ERROR` | Checksum mismatch | Re-sign and re-upload from the CLI. Report to your monitoring. |
 | `SIGNATURE_ERROR` | Public key cannot verify the signature | Confirm the public key in [config](./config) matches the private key used by `bundle sign`. |
 | `INSECURE_URL` | HTTP (not HTTPS) bundle or patch URL | Use HTTPS. iOS would block it anyway. |

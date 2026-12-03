@@ -1,157 +1,51 @@
 ---
 sidebar_position: 5
 title: App Update — Config
-description: Field-by-field reference for AppUpdateConfig — every option that controls App Update behaviour at initialise time.
+description: How App Update settings reach the Android, iOS, and web implementations in v5.
 keywords: [AppUpdateConfig, native-update config, appStoreId, packageName, in-app update config]
 last_update:
-  date: 2026-05-10
+  date: 2026-12-02
   author: Native Update team
 ---
 
 # App Update — Config
 
-`AppUpdateConfig` is the configuration block for the App Update feature. Pass it under `appUpdate` when calling `NativeUpdate.initialize()`.
+`AppUpdateConfig` is the `appUpdate` section of `UpdateConfig`. Pass that shape to `NativeUpdate.configure()` **before** calling another SDK method. The native Android and iOS bridges receive the nested section. The web implementation converts it to a flat initialization object and keeps only `appStoreId` and `packageName`.
 
 ```typescript
-import type { AppUpdateConfig } from 'native-update';
+import { NativeUpdate } from 'native-update';
+
+await NativeUpdate.configure({
+  appUpdate: {
+    appStoreId: '1234567890',
+    packageName: 'com.example.app',
+  },
+});
 ```
 
----
+`NativeUpdate.initialize()` accepts a different type, `PluginInitConfig`, with top-level `appStoreId` and `packageName`. It does not accept a typed `appUpdate` section. On native platforms, the App Update sub-plugin is configured only from the nested section passed through `configure()`; do not assume the flat identifiers alter native store behavior. Reconfiguration after initialization requires `reset()`.
 
-## Full type
+## What each field does
 
-```typescript
-interface AppUpdateConfig {
-  minimumVersion?: string;
-  updatePriority?: number;
-  appStoreId?: string;
-  packageName?: string;
-  storeUrl?: {
-    android?: string;
-    ios?: string;
-  };
-  checkOnAppStart?: boolean;
-  allowDowngrade?: boolean;
-}
-```
+| Field | Android | iOS | Web |
+|---|---|---|---|
+| `appStoreId` | No effect on Play's in-app update check. | The native store opener reads `AppStoreId` from Info.plist or an explicit `openAppStore({ appId })`; the nested field is not read there. The version check looks up the installed bundle identifier. | Forwarded by `configure()` to flat initialization; the current web app-update manager does not use it for version checks. |
+| `packageName` | The native store opener defaults to the installed package and accepts `openAppStore({ appId })`; Play checks the installed app. | No effect. | Forwarded by `configure()` to flat initialization; the current web app-update manager does not use it for version checks. |
+| `minimumVersion` | Not used by the Play check. | If the installed version is below this value, `getAppUpdateInfo()` reports priority 5. It does not make an unavailable App Store release available. | Not forwarded by `configure()`. |
+| `updatePriority` | Play supplies priority; this value is not used. | Not used; priority 5 can come from `minimumVersion`. | Not forwarded by `configure()`. |
+| `storeUrl.ios` | Not used. | The native store opener can extract an App Store ID from this URL. | Not forwarded by `configure()`. |
+| `storeUrl.android` | Not used by the native store opener. | Not used. | Not forwarded by `configure()`. |
+| `checkOnAppStart` | Not implemented as an automatic check. | Not implemented as an automatic check. | Not forwarded by `configure()`. |
+| `allowDowngrade` | Not used by Play's update check. | Not used by the App Store lookup. | Not forwarded by `configure()`. |
 
----
+The Android bridge stores the nested configuration, but Google Play decides whether an update exists and which update flows and priority are allowed. The iOS bridge checks Apple's catalogue by the installed app's bundle identifier.
 
-## Field reference
+## Apply a release policy in the host app
 
-### `minimumVersion`
+Call `getAppUpdateInfo()` explicitly at app start or resume. If your product requires a newer binary, enforce that rule in the host app and offer `performImmediateUpdate()` where Play allows it, or `openAppStore({ appId })` for the correct store destination. The fields above do not create a required-update gate on their own.
 
-| | |
-|---|---|
-| Type | `string` |
-| Required | no |
-| Default | — |
+See [App Update methods](./methods) and [update strategies](../../../concepts/update-strategies-compared).
 
-A semver string. When set, [`getAppUpdateInfo()`](./methods#getappupdateinfo) reports `updateAvailable: true` whenever the installed version is below this floor — even if Play / App Store have not yet flagged a newer release. Use this for cross-platform "minimum version gate" logic that does not rely on Android-only Play priorities.
+## Maintained by
 
-```typescript
-minimumVersion: '1.2.0'
-```
-
----
-
-### `updatePriority`
-
-| | |
-|---|---|
-| Type | `number` (0–5) |
-| Required | no |
-| Default | `0` |
-
-Local override for Play's priority. Useful on iOS where the platform does not return a priority. The plugin uses this value to populate `AppUpdateInfo.updatePriority` when the platform did not.
-
----
-
-### `appStoreId`
-
-| | |
-|---|---|
-| Type | `string` |
-| Required | yes for iOS |
-| Default | — |
-
-Numeric App Store ID. Found in App Store Connect under your app's "App Information" → "Apple ID". Format: `'1234567890'` (digits only, as a string).
-
-Used by [`openAppStore()`](./methods#openappstore) on iOS and the iTunes lookup call inside [`getAppUpdateInfo()`](./methods#getappupdateinfo).
-
----
-
-### `packageName`
-
-| | |
-|---|---|
-| Type | `string` |
-| Required | yes for Android |
-| Default | derived from Capacitor `appId` |
-
-Java-style package name. Defaults to your Capacitor `appId` (`com.yourcompany.yourapp`) — only set this if your store package name differs from your `appId` (rare).
-
-Used by [`openAppStore()`](./methods#openappstore) on Android.
-
----
-
-### `storeUrl`
-
-| | |
-|---|---|
-| Type | `{ android?: string; ios?: string }` |
-| Required | no |
-| Default | constructed from `appStoreId` / `packageName` |
-
-Override the URLs that [`openAppStore()`](./methods#openappstore) opens. Use this if you want to deep-link to a specific tab on your store listing, or send web users to a custom landing page instead of the store.
-
-```typescript
-storeUrl: {
-  ios: 'https://apps.apple.com/us/app/yourapp/id1234567890?mt=8',
-  android: 'https://play.google.com/store/apps/details?id=com.yourcompany.yourapp&hl=en',
-}
-```
-
----
-
-### `checkOnAppStart`
-
-| | |
-|---|---|
-| Type | `boolean` |
-| Required | no |
-| Default | `false` |
-
-When `true`, the SDK calls `getAppUpdateInfo()` automatically on app start and emits the [`appUpdateAvailable`](./events#appupdateavailable) event if an update is found. Saves you from writing the boilerplate.
-
----
-
-### `allowDowngrade`
-
-| | |
-|---|---|
-| Type | `boolean` |
-| Required | no |
-| Default | `false` |
-
-When `false` (default), the SDK refuses to report an "update available" if the store version is **lower** than the installed version. This guards against rare Play / iTunes lookup glitches that returned old metadata. Set to `true` only if you have a deliberate downgrade scenario (testing builds, beta channels) and understand the risk.
-
----
-
-## Recommended production config
-
-```typescript
-const appUpdate: AppUpdateConfig = {
-  appStoreId: '1234567890',                    // iOS App Store ID
-  packageName: 'com.yourcompany.yourapp',      // Android package name
-  minimumVersion: '1.0.0',                     // bump this for "force-update" gates
-  checkOnAppStart: true,                       // auto-fire appUpdateAvailable on boot
-  allowDowngrade: false,                       // never; let store metadata be authoritative
-};
-```
-
----
-
-<div className="nu-author-card">
-Config reference verified against <code>src/definitions.ts</code> in the plugin repo as of <strong>2026-05-10</strong>. Documented by the Native Update team.
-</div>
+The [Native Update team](/about) maintains `native-update` and this page.

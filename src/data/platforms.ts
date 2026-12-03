@@ -24,12 +24,6 @@ export const PLATFORMS: readonly Platform[] = [
   {id: 'docs', name: 'Documentation', href: 'https://nativeupdate-docs.aoneahsan.com', title: 'These docs', text: 'A quick start, the SDK reference, and the CLI.', cta: 'Read the docs', verified: '2026-11-20'},
 ];
 
-export const APPS_PAGE = {
-  title: 'Get Native Update',
-  description: 'Every place Native Update is released: the npm package, the dashboard and these docs.',
-  lead: 'Install the plugin from npm, ship releases from the dashboard, and keep these docs a tab away.',
-} as const;
-
 /** This site is the docs surface. */
 export const CURRENT_SURFACE: PlatformId = 'docs';
 export const OTHER_PLATFORMS: readonly Platform[] = PLATFORMS.filter((platform) => platform.id !== CURRENT_SURFACE);

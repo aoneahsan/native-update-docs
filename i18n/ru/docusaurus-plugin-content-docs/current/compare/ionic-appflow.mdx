@@ -1,0 +1,62 @@
+---
+title: "Переход с Ionic Appflow на Native Update"
+sidebar_label: "Ionic Appflow"
+description: "Ionic прекратила продажи Appflow новым клиентам; доступ закончится 31 декабря 2027 года. Как перенести быстрые обновления приложения Capacitor на native-update и что он не заменяет."
+keywords: [альтернатива Appflow, переход с Ionic Appflow, закрытие Appflow, быстрые обновления Capacitor]
+last_update:
+  date: 2026-12-01
+  author: Native Update team
+---
+
+import {CheckedLine, CompareFacts, RivalLink} from '@site/src/components/CompareFacts';
+
+# Переход с Ionic Appflow
+
+<CheckedLine slug="ionic-appflow" />
+
+Ionic прекратила продавать Appflow новым клиентам в феврале 2025 года. По её заявлению, существующие клиенты сохранят доступ <RivalLink href="https://ionic.io/blog/important-announcement-the-future-of-ionics-commercial-products">до 31 декабря 2027 года</RivalLink>. Время есть: переходите с обычным релизом, без спешки.
+
+Native Update заменяет быстрые обновления Appflow, но не облачные сборки. Продолжайте собирать нативное приложение в своём CI или на своём компьютере.
+
+Если приложение Appflow использует React Native, [SDK React Native для Native Update](/frameworks/react-native) может доставлять быстрые обновления Android на React Native 0.80 или новее с New Architecture. Путь обновления iOS ещё не готов, поэтому для приложения на обеих платформах сохраните поставщика обновлений iOS. Дальнейшие шаги относятся к приложениям Capacitor.
+
+## 1. Установите плагин и создайте ключ подписи
+
+```bash
+yarn add native-update
+npx cap sync
+npx native-update keys generate --type rsa --size 4096
+```
+
+Требуется Capacitor 9; остальные требования указаны на [странице установки](/getting-started/installation). Когда плагин будет в приложении, зарегистрируйте его в [панели управления](https://nativeupdate.aoneahsan.com/login).
+
+## 2. Удалите код быстрого обновления Appflow
+
+Замените код Appflow при запуске настройкой из [«Быстрого старта»](/getting-started/quick-start). Пакеты должны быть подписаны; [устройство проверяет подпись](/concepts/bundle-integrity-and-signing) до запуска пакета.
+
+```ts
+await NativeUpdate.notifyAppReady();
+const update = await NativeUpdate.checkForUpdate();
+if (update.available) {
+  const bundle = await NativeUpdate.downloadUpdate();
+  await NativeUpdate.set({ ...bundle, applyOn: 'next-start' });
+}
+```
+
+## 3. Сопоставьте среды
+
+Test, QA и production становятся [каналами](/how-to/manage-channels). Процент охвата задаётся для каждого релиза.
+
+## 4. Перенесите выпуск релиза в CI
+
+```bash
+npx native-update deploy ./dist --app 550e8400-e29b-41d4-a716-446655440000 --rollout 5 --wait
+```
+
+Полный конвейер показан в [руководстве по CI](/how-to/ci-cd-github-actions). Удалите прежний плагин одной сборкой для магазина и оставьте Appflow работающим, пока эта сборка распространяется.
+
+## Проверенные факты и даты
+
+На проверенных страницах Appflow не заявлены подпись с проверкой на устройстве, автоматический откат, развёртывание по проценту, разностные обновления, собственный сервер, обновления через магазин из приложения, запрос оценки, фоновые проверки, поддержка Flutter или нативных приложений и бесплатный тариф. Поэтому эти строки опущены.
+
+<CompareFacts slug="ionic-appflow" hideNotStated />

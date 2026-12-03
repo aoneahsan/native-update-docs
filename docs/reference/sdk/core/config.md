@@ -10,13 +10,13 @@ last_update:
 
 # Core — Config (`PluginInitConfig`)
 
-`PluginInitConfig` is the configuration object passed to [`NativeUpdate.initialize()`](./lifecycle#initialize). It is the largest config in the plugin — 24 fields spanning server connectivity, security, live-update behaviour, app-update behaviour, and review fallback. Every field except `appId` is optional, but several are effectively required for a production setup (`serverUrl`, `apiKey`, `publicKey`).
+`PluginInitConfig` is the flat configuration object passed to [`NativeUpdate.initialize()`](./lifecycle#initialize). Its fields span server connectivity, security, live updates, app updates, and review fallback. The TypeScript fields are optional, but a working hosted update flow needs `appId`, `serverUrl`, `apiKey`, and a signing `publicKey`.
 
 ```typescript
 import type { PluginInitConfig } from 'native-update';
 ```
 
-For feature-area-specific configs (`LiveUpdateConfig`, `AppUpdateConfig`, `AppReviewConfig`, `BackgroundUpdateConfig`, `SecurityConfig`), see their dedicated reference pages — they are usually composed inside this top-level config.
+For feature-area-specific configs (`LiveUpdateConfig`, `AppUpdateConfig`, `AppReviewConfig`, `BackgroundUpdateConfig`, `SecurityConfig`), see their dedicated reference pages. `initialize()` accepts flat `PluginInitConfig` fields; `configure()` can convert a separate `UpdateConfig` shape before initialization.
 
 ---
 
@@ -30,7 +30,7 @@ For feature-area-specific configs (`LiveUpdateConfig`, `AppUpdateConfig`, `AppRe
 | Required | **yes** |
 | Default | — |
 
-Capacitor app ID (matches `capacitor.config.ts` → `appId`). The server uses this to scope which bundles a device is allowed to download.
+The UUID issued for the app by the Native Update backend. This identifies the app whose bundles the device may download. It is separate from the native package ID in `capacitor.config.ts`.
 
 ### `serverUrl`
 
@@ -50,7 +50,7 @@ HTTPS origin of your update server. Plain HTTP is rejected at startup.
 | Required | no |
 | Default | falls back to `serverUrl` |
 
-Override for the API base URL when it differs from the bundle-download URL (rare; useful when bundles are served from a separate CDN).
+Legacy alias for the update server URL. Use `serverUrl` for the current SDK. Bundle download URLs come from the update response and are checked against `allowedHosts` when configured.
 
 ### `apiKey`
 
@@ -80,7 +80,7 @@ Allow-list of hostnames for bundle and delta-patch downloads. Non-empty values a
 
 ## Live update behaviour
 
-These shorthand fields apply to live-update flows. They duplicate fields on [`LiveUpdateConfig`](../live-update/config) for ergonomic single-config initialisation. When both are set, the values inside the dedicated `liveUpdate` block (when present) take precedence.
+These flat fields configure the Live Update flow when passed to `initialize()`. The separate [`LiveUpdateConfig`](../live-update/config) shape can be supplied through `configure({ liveUpdate: ... })` before initialization.
 
 ### `channel`
 
@@ -100,7 +100,7 @@ Release channel the device tracks.
 | Required | no |
 | Default | `false` |
 
-Enable automatic update checking on a fixed interval (set by `checkInterval`).
+Compatibility flag. The native `sync()` method does not schedule a repeating check. Call `checkForUpdate()` from app launch or resume when you need a foreground result.
 
 ### `autoUpdate`
 
@@ -110,7 +110,7 @@ Enable automatic update checking on a fixed interval (set by `checkInterval`).
 | Required | no |
 | Default | `false` |
 
-When `true`, `sync()` automatically downloads updates instead of returning `UPDATE_AVAILABLE`.
+This legacy option is retained in the configuration shape. Android and iOS `sync()` return a check result without downloading; use `downloadUpdate()` and `applyUpdate()` for a cross-platform installation flow.
 
 ### `updateStrategy`
 
@@ -120,7 +120,7 @@ When `true`, `sync()` automatically downloads updates instead of returning `UPDA
 | Required | no |
 | Default | `'background'` |
 
-How a `READY` bundle is applied. See [`UpdateStrategy`](../live-update/enums#updatestrategy).
+Compatibility setting. The native `sync()` method only checks availability; your app explicitly downloads and applies a selected bundle.
 
 ### `requireSignature`
 
@@ -158,10 +158,10 @@ Public key used to verify bundle signatures.
 |---|---|
 | Type | `number` (**milliseconds**) |
 | Required | no |
-| Default | `0` |
+| Default | `86400000` (24 hours in the shared config) |
 
-:::warning Units differ across configs
-`PluginInitConfig.checkInterval` is in **milliseconds**. `LiveUpdateConfig.checkInterval` and `BackgroundUpdateConfig.checkInterval` are both in **seconds**. The discrepancy is historical; mind the units.
+:::warning Check scheduling
+`PluginInitConfig.checkInterval` and `LiveUpdateConfig.checkInterval` use milliseconds in the shared configuration. Neither schedules native Live Update checks. `BackgroundUpdateConfig.checkInterval` is a separate scheduler setting; see its reference for platform behaviour. Call `checkForUpdate()` at app start or resume for a predictable foreground check.
 :::
 
 ---
@@ -298,7 +298,7 @@ Same as `filesystem` but for `@capacitor/preferences` (used for plugin state per
 | Required | yes for iOS App Update / App Review |
 | Default | — |
 
-Numeric App Store ID for the iOS binary. See [`AppUpdateConfig.appStoreId`](../app-update/config#appstoreid).
+Numeric App Store ID for the iOS binary. See [`AppUpdateConfig.appStoreId`](../app-update/config).
 
 ### `packageName`
 
@@ -306,9 +306,9 @@ Numeric App Store ID for the iOS binary. See [`AppUpdateConfig.appStoreId`](../a
 |---|---|
 | Type | `string` |
 | Required | yes for Android App Update / App Review |
-| Default | derived from `appId` |
+| Default | none; set it to your Android package name for store flows |
 
-Java-style package name. See [`AppUpdateConfig.packageName`](../app-update/config#packagename).
+Java-style package name. See [`AppUpdateConfig.packageName`](../app-update/config).
 
 ### `webReviewUrl`
 
@@ -345,13 +345,12 @@ enableLogging: import.meta.env.DEV
 ```typescript
 import {
   NativeUpdate,
-  UpdateStrategy,
   ChecksumAlgorithm,
 } from 'native-update';
 
 await NativeUpdate.initialize({
   // Identity
-  appId: 'com.yourcompany.yourapp',
+  appId: '550e8400-e29b-41d4-a716-446655440000',
   appStoreId: '1234567890',
   packageName: 'com.yourcompany.yourapp',
 
@@ -362,10 +361,7 @@ await NativeUpdate.initialize({
   allowedHosts: ['updates.yourdomain.com'],
 
   // Live update
-  autoCheck: true,
   autoUpdate: false,
-  updateStrategy: UpdateStrategy.BACKGROUND,
-  checkInterval: 3_600_000,                          // ms (1 h)
   publicKey: import.meta.env.VITE_NATIVE_UPDATE_PUBLIC_KEY,
   requireSignature: true,
   checksumAlgorithm: ChecksumAlgorithm.SHA256,
@@ -382,7 +378,13 @@ await NativeUpdate.initialize({
     enforceHttps: true,
     certificatePinning: {
       enabled: true,
-      pins: [{ hostname: 'updates.yourdomain.com', sha256: ['ActivePin', 'BackupPin'] }],
+      pins: [{
+        hostname: 'updates.yourdomain.com',
+        sha256: [
+          import.meta.env.VITE_UPDATE_ACTIVE_SPKI_PIN,
+          import.meta.env.VITE_UPDATE_BACKUP_SPKI_PIN,
+        ], // Each value: sha256/<base64 SPKI hash>
+      }],
     },
     logSecurityEvents: true,
   },

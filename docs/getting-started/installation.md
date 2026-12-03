@@ -17,7 +17,7 @@ This guide installs `native-update` into an existing Capacitor 9 project. If you
 | Requirement | Minimum | Notes |
 |---|---|---|
 | Node.js | 24.16.0 | The package declares and CI verifies this minimum. |
-| Yarn | 4.x (recommended) | This project is locked to Yarn 4.17; package consumers may use their app's package manager. |
+| Yarn | 4.x (recommended) | This repository uses Yarn 4.18.1; package consumers may use their app's package manager. |
 | Capacitor | `@capacitor/core ^9.0.0` | Plugin's peer dependency. Earlier majors are not supported by v5. |
 | Xcode | 15+ | Required only for iOS builds. Apple Silicon Macs supported. |
 | Android Studio | Hedgehog (2023.1) or newer | Required only for Android builds. |
@@ -47,7 +47,7 @@ npx cap sync
 
 This single command:
 
-- Copies the plugin's `manifest-additions.xml` into your Android `AndroidManifest.xml`
+- Registers the plugin's Android module so its own manifest can merge into the app build
 - Adds the plugin to your `android/app/capacitor.build.gradle`
 - Adds the pod entry to `ios/App/Podfile`
 - Runs `pod install` on iOS (if Xcode is installed)
@@ -64,17 +64,17 @@ cd ios/App && open App.xcworkspace
 
 The pod is now in your project. You do not normally need to touch `Info.plist` for the live-update feature, but **background updates** require these capabilities and Info.plist keys (covered in detail in the [iOS platform guide](/platforms/ios)):
 
-- Capability: **Background Modes** → **Background fetch** and **Background processing**
+- Host capability in Xcode: **Background Modes** → **Background fetch**. The plugin runtime registers `BGAppRefreshTask` through `BGTaskScheduler`; it does not use the legacy app delegate fetch callback or `BGProcessingTask`.
 - Info.plist: `BGTaskSchedulerPermittedIdentifiers` array containing your plugin's task identifier
 
 ## Step 4 — Android-specific setup
 
-`npx cap sync` injects the merged manifest entries automatically. The plugin uses:
+`npx cap sync` registers the plugin module; inspect the merged manifest after an Android build. If you enable background notifications with action buttons, review the receiver entry in `android/manifest-additions.xml` for your host app. The plugin declares:
 
 - `INTERNET` (always granted)
 - `ACCESS_NETWORK_STATE` (for network-aware background updates)
 - `POST_NOTIFICATIONS` (Android 13+, only if you enable background-update notifications)
-- `FOREGROUND_SERVICE` and `FOREGROUND_SERVICE_DATA_SYNC` (only if you opt into background downloads)
+- `FOREGROUND_SERVICE` is declared by the plugin manifest. The current background workers check availability and do not download bundles or start a foreground service; review the merged host manifest against your app's actual behavior.
 
 Inspect the merged manifest at `android/app/build/intermediates/merged_manifests/*/AndroidManifest.xml` after a build to confirm. The detailed permission audit is in the [Android platform guide](/platforms/android).
 
@@ -107,8 +107,7 @@ A successful install logs `[native-update] initialized? false` (false because yo
 The CLI is shipped inside the `native-update` package and is invokable via `npx native-update <command>` immediately after step 1. If you want a global binary:
 
 ```bash
-yarn global add native-update
-# or: npm install -g native-update
+npm install -g native-update
 
 native-update --help
 ```
@@ -137,7 +136,7 @@ Restart your TypeScript server. In VS Code: Cmd+Shift+P → **TypeScript: Restar
 
 ### Bundle size concern
 
-The package is small (under 60 KB minified) and tree-shakeable. Importing only what you use is enough — there is no separate "lite" build.
+Inspect the size of the version you install in your app's production build. The package has no separate "lite" build.
 
 ---
 

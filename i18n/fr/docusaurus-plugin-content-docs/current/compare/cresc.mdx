@@ -1,0 +1,29 @@
+---
+title: "Cresc et Native Update"
+sidebar_label: "Cresc"
+description: "Cresc facture les mises à jour OTA React Native selon les vérifications quotidiennes, à prix mensuel fixe. Notre SDK React Native compte les utilisateurs actifs mensuels."
+keywords: [alternative Cresc, OTA React Native]
+last_update:
+  date: 2026-11-20
+  author: Native Update team
+---
+
+import {CheckedLine, CompareFacts, RivalLink} from '@site/src/components/CompareFacts';
+
+# Cresc et Native Update
+
+<CheckedLine slug="cresc" />
+
+Cresc facture un prix mensuel fixe selon le nombre de vérifications de mises à jour par jour, et non selon les utilisateurs actifs mensuels : c’est un modèle différent du nôtre. Le service s’adresse à React Native et inclut la bande passante CDN dans chaque formule.
+
+## Deux modes de facturation
+
+Une application React Native sur Android peut utiliser Native Update avec le [SDK React Native](/frameworks/react-native). La prise en charge iOS n’est pas prête ; gardez Cresc si votre application a besoin de mises à jour iOS aujourd’hui.
+
+La différence principale concerne la facturation. Cresc compte les vérifications quotidiennes ; nous comptons les utilisateurs actifs mensuels selon l’offre, indiqués dans [Offres et limites](/backend/plans-and-limits). Lisez cette page avant de comparer : un nombre de vérifications par jour ne se convertit pas directement en utilisateurs actifs.
+
+## Données vérifiées à la date indiquée
+
+Les pages de Cresc consultées ne précisaient pas la signature vérifiée sur l’appareil, le retour arrière automatique ou manuel, les déploiements par pourcentage, les canaux, les correctifs différentiels, l’auto-hébergement, les flux de mise à jour en boutique ou d’avis, les vérifications en arrière-plan, une CLI avec API HTTP de gestion, ni la prise en charge de Capacitor, Flutter ou des applications natives. Ces lignes ne figurent donc pas dans le tableau.
+
+<CompareFacts slug="cresc" hideNotStated />

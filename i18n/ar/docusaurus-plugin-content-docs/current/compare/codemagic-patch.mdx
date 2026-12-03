@@ -1,0 +1,29 @@
+---
+title: "Codemagic Patch وNative Update"
+sidebar_label: "Codemagic Patch"
+description: "يوفّر Codemagic Patch تحديثات OTA لتطبيقات React Native عبر خدمة بناء Codemagic، مستضافة أو على خادمك. يضيف SDK لدينا خطوة إصدار بعد أي بناء على Android. الأسعار مؤرخة."
+keywords: [بديل codemagic patch, تحديثات react native ota ذاتية الاستضافة]
+last_update:
+  date: 2026-11-20
+  author: Native Update team
+---
+
+import {CheckedLine, CompareFacts, RivalLink} from '@site/src/components/CompareFacts';
+
+# Codemagic Patch وNative Update
+
+<CheckedLine slug="codemagic-patch" />
+
+يوفّر Codemagic Patch تحديثات OTA لتطبيقات React Native، بما فيها تطبيقات Expo، من الفريق الذي يقدّم خدمة بناء Codemagic. تتوفر نسخة مستضافة، مع أول 100 ألف مستخدم نشط شهريًا مجانًا، أو تثبيت Docker Compose تديره بنفسك.
+
+## بعد بناء التطبيق على Codemagic
+
+واصل بناء التطبيق على Codemagic. لا يعتمد [SDK الخاص بـReact Native](/frameworks/react-native) لدينا على مكان بناء التطبيق الأصلي؛ بل يضيف بعد البناء خطوة إصدار بأمر [`deploy`](/reference/cli/deploy)، ثم يحمّل الحزمة الموقّعة على Android. إذا كان تطبيقك يستخدم Expo أو يحتاج إلى تحديثات iOS الآن، فابقَ مع Patch: لم نختبر Expo بعد، وجانب iOS من SDK لدينا غير جاهز.
+
+يوضّح [دليل التكامل المستمر](/how-to/ci-cd-github-actions) موضع خطوة الإصدار بعد البناء.
+
+## الحقائق وتاريخ التحقق
+
+لم تذكر صفحات Codemagic التحقق من التوقيع على الجهاز، أو التراجع التلقائي، أو التحديثات الجزئية، أو تحديثات المتجر داخل التطبيق، أو طلب التقييم، أو الفحص في الخلفية، أو دعم Capacitor وFlutter والتطبيقات الأصلية. لذلك لم نضمّن صفوفًا لهذه البنود.
+
+<CompareFacts slug="codemagic-patch" hideNotStated />

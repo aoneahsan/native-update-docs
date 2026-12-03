@@ -87,7 +87,7 @@ A list answers at most 50 items at a time, with a cursor for the next page. Chan
 
 ## What an AI app never reaches {#never}
 
-- Billing, your plan, the team, your email or two-step sign-in.
+- Billing settings, payment methods, the team, your email or two-step sign-in.
 - Access tokens, app keys, signing keys, webhook secrets and recovery codes. A new app key is shown only in the dashboard.
 - Apps you reach through a team, and anyone else's account.
 - A delete without your yes.

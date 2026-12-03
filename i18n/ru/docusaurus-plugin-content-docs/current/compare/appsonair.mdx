@@ -1,0 +1,29 @@
+---
+title: "AppsOnAir и Native Update"
+sidebar_label: "AppsOnAir"
+description: "AppsOnAir работает с нативными, Flutter и React Native приложениями: сборки, обязательные обновления и push. Наши SDK охватывают те же стеки на Android, но не распространяют сборки и не отправляют push. Датированные сведения."
+keywords: [альтернатива AppsOnAir, обновления Flutter и React Native]
+last_update:
+  date: 2026-11-20
+  author: Native Update team
+---
+
+import {CheckedLine, CompareFacts, RivalLink} from '@site/src/components/CompareFacts';
+
+# AppsOnAir и Native Update
+
+<CheckedLine slug="appsonair" />
+
+AppsOnAir — набор инструментов для нативных, Flutter и React Native приложений. Помимо релизов в стиле CodePush, он распространяет тестовые сборки, принудительно обновляет критические версии и отправляет push-уведомления. Такого набора функций у нас нет.
+
+## Если вы уже используете AppsOnAir
+
+На Android для каждого вашего стека есть пакет: [SDK React Native](/frameworks/react-native), [SDK Flutter](/frameworks/flutter) и [нативный SDK Android](/frameworks/native-android). Они выполняют быстрые обновления, вызывают системный процесс обновления Google Play и запрашивают оценку. Мы не распространяем тестовые сборки и не отправляем push; iOS-часть SDK ещё не готова. Если приложению нужны эти функции, оставайтесь на AppsOnAir.
+
+Для приложения Capacitor [первое обновление](/tutorials/first-ota-update) описано по шагам от установки до подписанного пакета на устройстве.
+
+## Проверенные факты и даты
+
+На проверенных страницах AppsOnAir не заявлены подпись с проверкой на устройстве, автоматический или ручной откат, развёртывание по проценту, каналы, разностные обновления, собственный сервер, запрос оценки, фоновые проверки и поддержка Capacitor. Поэтому эти строки опущены.
+
+<CompareFacts slug="appsonair" hideNotStated />

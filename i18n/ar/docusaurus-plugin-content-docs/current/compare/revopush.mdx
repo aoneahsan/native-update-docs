@@ -1,0 +1,29 @@
+---
+title: "Revopush وNative Update"
+sidebar_label: "Revopush"
+description: "يحافظ Revopush على استدعاءات CodePush في تطبيقات React Native المغادرة لخدمة App Center. يستخدم SDK لدينا واجهة مختلفة على Android؛ ودليل الانتقال من CodePush متاح."
+keywords: [بديل revopush, codepush react native]
+last_update:
+  date: 2026-11-20
+  author: Native Update team
+---
+
+import {CheckedLine, CompareFacts, RivalLink} from '@site/src/components/CompareFacts';
+
+# Revopush وNative Update
+
+<CheckedLine slug="revopush" />
+
+يتوافق Revopush مع CodePush، لذلك يستطيع تطبيق React Native المغادر لـApp Center المتوقف الاحتفاظ باستدعاءات SDK نفسها، بما في ذلك مشاريع Expo. لا نوفر هذا التوافق؛ فلـSDK لدينا API خاص به.
+
+## الانتقال من App Center
+
+إذا كان تطبيق React Native يعمل على Android ويمكنك تغيير بعض الاستدعاءات، يتيح [SDK لـReact Native](/frameworks/react-native) تحميل حزمة موقّعة عند البدء، والتراجع بعد محاولتي تشغيل دون تأكيد، وتدفقي تحديث Play والتقييم. إذا كان لا بد من الإبقاء على استدعاءات CodePush، أو تحتاج إلى تحديثات iOS الآن، فاختر Revopush.
+
+أما إذا كان تطبيقك على App Center مبنيًا بـCapacitor أو Cordova، فالمسار مختلف: يطابق [دليل الانتقال من CodePush](/how-to/migrate-from-codepush) الاستدعاءات مع استدعاءاتنا، ويشغّل الإضافتين معًا حتى تتمكن من إزالة القديمة.
+
+## الحقائق وتاريخ التحقق
+
+لم تذكر صفحات Revopush التراجع التلقائي، أو القنوات، أو التحديثات الجزئية، أو تحديث المتجر داخل التطبيق، أو طلب التقييم، أو الفحص في الخلفية، أو CLI مع API إدارة عبر HTTP، أو دعم Capacitor وFlutter والتطبيقات الأصلية. لذلك لم نضمّن صفوفًا لهذه البنود.
+
+<CompareFacts slug="revopush" hideNotStated />

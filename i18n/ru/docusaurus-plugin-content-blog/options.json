@@ -1,0 +1,14 @@
+{
+  "title": {
+    "message": "Релизы Native Update",
+    "description": "The title for the blog used in SEO"
+  },
+  "description": {
+    "message": "Заметки о каждой опубликованной версии native-update, начиная с новой.",
+    "description": "The description for the blog used in SEO"
+  },
+  "sidebar.title": {
+    "message": "Последние релизы",
+    "description": "The label for the left sidebar"
+  }
+}

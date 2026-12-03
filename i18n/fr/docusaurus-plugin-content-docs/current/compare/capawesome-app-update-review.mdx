@@ -1,0 +1,55 @@
+---
+title: "Passer des plugins App Update et App Review de Capawesome à Native Update"
+sidebar_label: "Plugins Capawesome"
+description: "Remplacez @capawesome/capacitor-app-update et @capawesome/capacitor-app-review par un seul paquet : méthodes, mise à jour Google Play et demande d’avis."
+keywords: [alternative Capawesome App Update, mise à jour intégrée Capacitor, avis intégré Capacitor]
+last_update:
+  date: 2026-12-01
+  author: Native Update team
+---
+
+import {CheckedLine, CompareFacts, RivalLink} from '@site/src/components/CompareFacts';
+
+# Passer des plugins de mise à jour et d’avis de Capawesome
+
+<CheckedLine slug="capawesome-app-update-review" />
+
+`@capawesome/capacitor-app-update` et `@capawesome/capacitor-app-review` sont deux petits plugins MIT gratuits, chacun consacré à une fonction. S’ils répondent à tous vos besoins, gardez-les. Le changement devient utile si vous souhaitez aussi les mises à jour en direct et préférez piloter les trois fonctions depuis un seul paquet.
+
+## 1. Ajouter le plugin
+
+```bash
+yarn add native-update
+npx cap sync
+```
+
+Il demande les mêmes prérequis que tout plugin Capacitor 9 ([installation](/getting-started/installation)). [Initialisez-le une fois au démarrage](/getting-started/quick-start).
+
+## 2. Remplacer le parcours Google Play
+
+Le parcours Native Update se trouve dans l’[API App Update](/reference/sdk/app-update/methods) : `getAppUpdateInfo()`, `performImmediateUpdate()`, `startFlexibleUpdate()`, `completeFlexibleUpdate()` et `openAppStore()`.
+
+```ts
+const info = await NativeUpdate.getAppUpdateInfo();
+```
+
+iOS ne propose pas de mise à jour intégrée du même type ; la [présentation](/reference/sdk/app-update/overview) décrit son comportement.
+
+## 3. Remplacer la demande d’avis
+
+Utilisez [`canRequestReview()` et `requestReview()`](/reference/sdk/app-review/methods). La boutique décide elle-même si la fenêtre apparaît, quelle que soit la bibliothèque utilisée. Les [limites sont décrites ici](/reference/sdk/app-review/overview).
+
+## 4. Retirer les deux plugins
+
+```bash
+yarn remove @capawesome/capacitor-app-update @capawesome/capacitor-app-review
+npx cap sync
+```
+
+Cela modifie le code natif et nécessite une nouvelle version publiée en boutique.
+
+## Données vérifiées à la date indiquée
+
+Les pages de ces deux plugins ne précisaient pas la signature vérifiée sur l’appareil, le retour arrière automatique ou manuel, les déploiements par pourcentage, les canaux, les correctifs différentiels, l’auto-hébergement, les vérifications en arrière-plan, une CLI avec API HTTP de gestion, ni la prise en charge de React Native, Flutter ou des applications natives. Ces lignes ne figurent donc pas dans le tableau.
+
+<CompareFacts slug="capawesome-app-update-review" hideNotStated />

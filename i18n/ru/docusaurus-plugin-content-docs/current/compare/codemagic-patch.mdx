@@ -1,0 +1,29 @@
+---
+title: "Codemagic Patch и Native Update"
+sidebar_label: "Codemagic Patch"
+description: "Codemagic Patch доставляет OTA-обновления React Native из службы сборки Codemagic, с облачным или собственным сервером. Наш SDK React Native добавляет выпуск релиза после любой сборки на Android. Цены с датой проверки."
+keywords: [альтернатива Codemagic Patch, React Native OTA на своём сервере]
+last_update:
+  date: 2026-11-20
+  author: Native Update team
+---
+
+import {CheckedLine, CompareFacts, RivalLink} from '@site/src/components/CompareFacts';
+
+# Codemagic Patch и Native Update
+
+<CheckedLine slug="codemagic-patch" />
+
+Codemagic Patch доставляет OTA-обновления React Native, включая приложения Expo. Его создала команда службы сборки Codemagic. Доступен облачный вариант с первыми 100 000 активных пользователей за месяц бесплатно и самостоятельная установка через Docker Compose.
+
+## После сборки Codemagic
+
+Сборку можно оставить на Codemagic. [SDK React Native](/frameworks/react-native) не зависит от места нативной сборки: после неё добавляется шаг выпуска через [`deploy`](/reference/cli/deploy), и Android загружает подписанный пакет. Приложениям Expo и тем, кому сейчас нужны обновления iOS, следует остаться на Patch: Expo мы не проверяли, а iOS-часть SDK не готова.
+
+[Руководство по CI](/how-to/ci-cd-github-actions) показывает, где разместить этот шаг после сборки.
+
+## Проверенные факты и даты
+
+На проверенных страницах Codemagic не заявлены подпись с проверкой на устройстве, автоматический откат, разностные обновления, обновления через магазин из приложения, запрос оценки, фоновые проверки, а также поддержка Capacitor, Flutter или нативных приложений. Поэтому эти строки опущены.
+
+<CompareFacts slug="codemagic-patch" hideNotStated />

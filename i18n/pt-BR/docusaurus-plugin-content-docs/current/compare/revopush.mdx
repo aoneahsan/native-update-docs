@@ -1,0 +1,29 @@
+---
+title: "Revopush e Native Update"
+sidebar_label: "Revopush"
+description: "Revopush preserva as chamadas do SDK CodePush em apps React Native que saem do App Center. Nosso SDK tem outra API no Android; o guia de migração está aqui."
+keywords: [alternativa ao revopush, codepush react native]
+last_update:
+  date: 2026-11-20
+  author: Native Update team
+---
+
+import {CheckedLine, CompareFacts, RivalLink} from '@site/src/components/CompareFacts';
+
+# Revopush e Native Update
+
+<CheckedLine slug="revopush" />
+
+O Revopush é compatível com CodePush. Assim, um app React Native que saiu do App Center descontinuado pela Microsoft pode manter as mesmas chamadas de SDK, inclusive em projetos Expo. Nosso SDK usa outra API e não preserva essas chamadas.
+
+## Saindo do App Center
+
+Para um app React Native no Android que pode alterar algumas chamadas, o [SDK React Native](/frameworks/react-native) carrega um bundle assinado ao iniciar, reverte após duas inicializações sem confirmação e oferece os fluxos de atualização e avaliação do Play. Se o app precisa manter as chamadas CodePush ou atualizar no iOS agora, o Revopush atende melhor a esses requisitos.
+
+Se o app que saiu do App Center era Capacitor ou Cordova, o caminho é outro. [Migrar do CodePush](/how-to/migrate-from-codepush) relaciona as chamadas antigas às nossas e mostra uma transição em que os dois plugins são testados antes de retirar o anterior.
+
+## Dados com data de verificação
+
+As páginas do Revopush não declaravam reversão automática, canais, atualizações delta, fluxo de atualização pela loja dentro do app, pedido de avaliação, verificações em segundo plano, CLI e API HTTP de gerenciamento nem suporte a Capacitor, Flutter ou apps nativos. Essas linhas ficam fora da tabela.
+
+<CompareFacts slug="revopush" hideNotStated />

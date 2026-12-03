@@ -27,31 +27,31 @@ import {
 
 ## `UpdateStrategy`
 
-The strategy used when a new bundle becomes ready. Set globally in [`LiveUpdateConfig`](./config#updatestrategy) or per-call via [`SyncOptions.updateMode`](./types#syncoptions).
+The configuration type retains these strategy values, but Android and iOS `sync()` only check for updates. These values do not automatically download or apply a native bundle. Choose the installation moment with `applyUpdate()` or `set({ ...bundle, applyOn: 'next-start' })` after an explicit download.
 
 | Member | Wire value | Behaviour |
 |---|---|---|
-| `IMMEDIATE` | `'immediate'` | Reload the web view as soon as the bundle is `READY`. Best for critical hotfixes; user sees a brief reload. |
-| `BACKGROUND` | `'background'` | Apply on next app resume. Best for most apps — invisible to the user. |
-| `MANUAL` | `'manual'` | Stay `READY`; your code calls `applyUpdate()` when it wants to switch. Best when you want a "Restart now to apply update" UI. |
+| `IMMEDIATE` | `'immediate'` | Accepted configuration value; does not make native `sync()` install. |
+| `BACKGROUND` | `'background'` | Accepted configuration value; does not apply a native bundle on resume by itself. |
+| `MANUAL` | `'manual'` | Accepted configuration value; the native app still uses explicit download and apply calls. |
 
 ---
 
 ## `UpdateMode`
 
-Per-call override for how a bundle is applied. Used by [`SyncOptions.updateMode`](./types#syncoptions). Same wire values as `InstallMode`; the two enums exist separately for clarity at the call site.
+Used by [`SyncOptions.updateMode`](./types#syncoptions) for compatibility. Android and iOS `sync()` do not apply a bundle for any of these values.
 
 | Member | Wire value | Behaviour |
 |---|---|---|
-| `IMMEDIATE` | `'immediate'` | Apply now (web view reload). |
-| `ON_NEXT_RESTART` | `'on_next_restart'` | Apply on next cold start. |
-| `ON_NEXT_RESUME` | `'on_next_resume'` | Apply when the app is next foregrounded. |
+| `IMMEDIATE` | `'immediate'` | Does not make native `sync()` apply; call `applyUpdate()` after download. |
+| `ON_NEXT_RESTART` | `'on_next_restart'` | Does not stage through native `sync()`; call `set({ ...bundle, applyOn: 'next-start' })`. |
+| `ON_NEXT_RESUME` | `'on_next_resume'` | Does not schedule native apply; implement an app resume handler if needed. |
 
 ---
 
 ## `ChecksumAlgorithm`
 
-The hash algorithm used to verify bundle integrity. Configure via [`LiveUpdateConfig.checksumAlgorithm`](./config#checksumalgorithm). The same algorithm must be used by your CLI signing step.
+The hash algorithm used to verify bundle integrity. Configure via [`LiveUpdateConfig.checksumAlgorithm`](./config#checksumalgorithm) and keep it consistent with the bundle metadata. Bundle signatures are a separate RSA-SHA256 check over the raw ZIP bytes.
 
 | Member | Wire value | Notes |
 |---|---|---|
@@ -67,8 +67,8 @@ Returned in [`SyncResult.status`](./types#syncresult). Branch on this in your sy
 | Member | Wire value | Meaning |
 |---|---|---|
 | `UP_TO_DATE` | `'UP_TO_DATE'` | Server says no newer bundle on the channel. |
-| `UPDATE_AVAILABLE` | `'UPDATE_AVAILABLE'` | An update exists but was not auto-downloaded (e.g. `autoUpdate: false`). |
-| `UPDATE_INSTALLED` | `'UPDATE_INSTALLED'` | A new bundle was downloaded, verified, and is now staged or applied. |
+| `UPDATE_AVAILABLE` | `'UPDATE_AVAILABLE'` | An update exists. Android and iOS `sync()` return this without downloading it. |
+| `UPDATE_INSTALLED` | `'UPDATE_INSTALLED'` | A new bundle was downloaded and applied by a platform flow that supports it; Android and iOS `sync()` do not return this status. |
 | `ERROR` | `'ERROR'` | The sync failed; `result.error` carries the typed `UpdateError`. |
 
 ---
@@ -81,7 +81,7 @@ Lifecycle state of a bundle on the device. Available on [`BundleInfo.status`](./
 |---|---|---|
 | `PENDING` | `'PENDING'` | Server told us about it but the download has not started. |
 | `DOWNLOADING` | `'DOWNLOADING'` | Bytes are being fetched. |
-| `READY` | `'READY'` | Downloaded and verified. Will be applied per the active strategy. |
+| `READY` | `'READY'` | Downloaded and verified. Your app decides when to apply it. |
 | `ACTIVE` | `'ACTIVE'` | The web view is currently running this bundle. Exactly one bundle is `ACTIVE` at any time. |
 | `FAILED` | `'FAILED'` | Verification failed, the download was cancelled, or the bundle was rolled back. |
 
@@ -113,7 +113,7 @@ Lifecycle state of a bundle on the device. Available on [`BundleInfo.status`](./
 |---|---|---|
 | `VERIFICATION_ERROR` | `'VERIFICATION_ERROR'` | Generic verification failure (umbrella for the next two). |
 | `CHECKSUM_ERROR` | `'CHECKSUM_ERROR'` | Computed checksum did not match expected. |
-| `SIGNATURE_ERROR` | `'SIGNATURE_ERROR'` | Public key did not verify the signature over the checksum. |
+| `SIGNATURE_ERROR` | `'SIGNATURE_ERROR'` | Public key did not verify the RSA-SHA256 signature over the raw ZIP bytes. |
 | `INSECURE_URL` | `'INSECURE_URL'` | HTTP (not HTTPS) URL passed to a download method. |
 | `INVALID_CERTIFICATE` | `'INVALID_CERTIFICATE'` | TLS certificate failed pinning or chain validation. |
 | `PATH_TRAVERSAL` | `'PATH_TRAVERSAL'` | The bundle ZIP contained an entry that resolves outside the install dir (e.g. `../../etc/passwd`). |

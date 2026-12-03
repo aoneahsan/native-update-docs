@@ -1,7 +1,7 @@
 ---
 sidebar_position: 2
 title: init — Scaffold native-update config
-description: native-update init scaffolds a native-update.config.js file by prompting for app ID, server URL, default channel, and auto-update. Optional --example flag writes a working integration snippet.
+description: native-update init scaffolds a native-update.config.js file by prompting for app ID, server URL, app API key, and default channel. Optional --example flag writes a working integration snippet.
 keywords: [native-update init, capacitor ota config, native-update.config.js, native-update setup]
 last_update:
   date: 2026-05-11
@@ -22,8 +22,8 @@ npx native-update init [options]
 
 | Flag | Default | Description |
 |---|---|---|
-| `--example` | `false` | Also create `native-update-example.js` with a working `NativeUpdate.checkForUpdate() / downloadUpdate() / installOnNextRestart()` snippet. |
-| `--backend <type>` | `custom` | Hint for the "Next steps" prompt at the end. Accepted: `custom`, `express`, `firebase`. When not `custom`, the CLI suggests running `backend create <type>` next. |
+| `--example` | `false` | Also create `native-update-example.js` with a working check, download and stage sequence. |
+| `--backend <type>` | `custom` | Hint for the "Next steps" prompt at the end. Use `custom`, `express`, `firebase` or `vercel`. When not `custom`, the CLI suggests running `backend create <type>` next. |
 | `-h, --help` | — | Print help and exit. |
 
 ## Interactive prompts
@@ -32,10 +32,10 @@ The command always prompts for these four values — there is no non-interactive
 
 | Prompt | Type | Validation / default | Notes |
 |---|---|---|---|
-| **App ID** | text | Required, non-empty | Conventionally a reverse-DNS string like `com.example.app`. Lands in `config.appId`. |
-| **Update server URL** | text | Defaults to `https://your-update-server.com` | Lands in `config.serverUrl`. Replace with your real backend before shipping. |
+| **App ID** | text | Required, non-empty | Use the hosted app's `app_id` UUID from the dashboard, such as `550e8400-e29b-41d4-a716-446655440000`. Lands in `config.appId`. The CLI checks only that it is non-empty; an incorrect ID fails when the app checks for updates. |
+| **Update server URL** | text | Defaults to `https://nativeupdatebe.aoneahsan.com/api` | Lands in `config.serverUrl`. Use your own HTTPS backend if self-hosting. |
+| **App API key** | text | Required, non-empty | Lands in `config.apiKey`. Copy the app's key from the dashboard and restrict it to your client. |
 | **Default update channel** | select | `production` / `staging` / `development` | Lands in `config.channel`. The channel the device will sync against by default. |
-| **Enable automatic updates?** | confirm | Default `true` | Lands in `config.autoUpdate`. Controls whether the SDK runs `sync()` automatically on app start. |
 
 ## Examples
 
@@ -53,7 +53,7 @@ You will be prompted for the four values above, and the command will write `./na
 npx native-update init --example
 ```
 
-Writes both `native-update.config.js` and `native-update-example.js`. The example file shows the canonical sequence: configure → check → download → install on next restart.
+Writes both `native-update.config.js` and `native-update-example.js`. The example file shows the canonical sequence: initialize → confirm the current boot → check → download → stage for the next cold start.
 
 ### Initialise targeting an Express backend
 
@@ -69,23 +69,17 @@ A successful `init` run writes `native-update.config.js` like this (values subst
 
 ```js
 export default {
-  appId: 'com.example.app',
-  serverUrl: 'https://your-update-server.com',
+  appId: '550e8400-e29b-41d4-a716-446655440000',
+  serverUrl: 'https://nativeupdatebe.aoneahsan.com/api',
+  apiKey: 'nu_app_example',
   channel: 'production',
-  autoUpdate: true,
 
   // Security
   publicKey: `-----BEGIN PUBLIC KEY-----
 YOUR_PUBLIC_KEY_HERE
 -----END PUBLIC KEY-----`,
 
-  // Update behavior
-  updateStrategy: 'immediate', // immediate, on-app-start, on-app-resume
-  checkInterval: 60 * 60 * 1000, // 1 hour
-
-  onUpdateAvailable: (update) => { console.log('Update available:', update.version); },
-  onUpdateDownloaded: (update) => { console.log('Update downloaded:', update.version); },
-  onUpdateFailed: (error) => { console.error('Update failed:', error); },
+  requireSignature: true,
 };
 ```
 

@@ -33,7 +33,7 @@ import type {
 
 ## `SyncOptions`
 
-Optional argument to [`sync()`](./methods#syncoptions). Both fields override the persistent config for the duration of the call.
+Optional argument to [`sync()`](./methods#syncoptions). `channel` selects the channel for this check; `updateMode` is accepted for compatibility but does not cause Android or iOS `sync()` to install a bundle.
 
 | Field | Type | Required | Description |
 |---|---|---|---|
@@ -60,7 +60,7 @@ Return value of [`sync()`](./methods#syncoptions). The `status` field is the pri
 
 ```typescript
 const result: SyncResult = await NativeUpdate.sync();
-// { status: 'UPDATE_INSTALLED', version: '1.2.4', mandatory: false }
+// On Android and iOS: { status: 'UPDATE_AVAILABLE', version: '1.2.4', mandatory: false }
 ```
 
 ---
@@ -74,7 +74,7 @@ Required argument to [`download()`](./methods#downloadoptions). Use this when yo
 | `url` | `string` | yes | HTTPS URL of the bundle file. HTTP is rejected. |
 | `version` | `string` | yes | Semver string identifying the bundle. |
 | `checksum` | `string` | yes | Hex digest using the configured `checksumAlgorithm`. |
-| `signature` | `string` | when `requireSignature: true` | Base64 signature over the checksum. |
+| `signature` | `string` | when `requireSignature: true` | Base64 signature over the signed bundle bytes. |
 | `maxRetries` | `number` | no | Override the default retry count for this call. |
 | `timeout` | `number` | no | Override the default timeout (ms). |
 

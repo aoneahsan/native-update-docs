@@ -1,0 +1,62 @@
+---
+title: "Migrar de Ionic Appflow a Native Update"
+sidebar_label: "Ionic Appflow"
+description: "Ionic dejó de vender Appflow a nuevos clientes y el acceso termina el 31 de diciembre de 2027. Cómo migrar las actualizaciones en vivo de Capacitor y qué funciones no sustituye Native Update."
+keywords: [alternativa a Appflow, migración de Ionic Appflow, fin de Appflow, actualizaciones Capacitor]
+last_update:
+  date: 2026-12-01
+  author: Equipo de Native Update
+---
+
+import {CheckedLine, CompareFacts, RivalLink} from '@site/src/components/CompareFacts';
+
+# Migrar desde Ionic Appflow
+
+<CheckedLine slug="ionic-appflow" />
+
+Ionic dejó de vender Appflow a nuevos clientes en febrero de 2025 e indica que los clientes actuales conservarán el acceso <RivalLink href="https://ionic.io/blog/important-announcement-the-future-of-ionics-commercial-products">hasta el 31 de diciembre de 2027</RivalLink>. Hay tiempo: puede migrar durante una publicación normal, sin prisas.
+
+Native Update sustituye las actualizaciones en vivo de Appflow, pero no sus compilaciones en la nube. Sigue compilando la aplicación nativa en su CI o en su equipo.
+
+Si su aplicación en Appflow usa React Native, el [SDK de React Native de Native Update](/frameworks/react-native) puede gestionar actualizaciones en vivo en Android con React Native 0.80 o posterior y la Nueva Arquitectura. Su vía de actualización en iOS aún no está lista; conserva un proveedor de iOS si necesita ambas plataformas. Los pasos siguientes son para aplicaciones Capacitor.
+
+## 1. Instala el plugin y crea una clave de firma
+
+```bash
+yarn add native-update
+npx cap sync
+npx native-update keys generate --type rsa --size 4096
+```
+
+Se requiere Capacitor 9; la [página de instalación](/getting-started/installation) enumera lo demás. Registra la aplicación en [el panel](https://nativeupdate.aoneahsan.com/login) cuando el plugin esté instalado.
+
+## 2. Retira el código de actualizaciones de Appflow
+
+Sustituye el código de Appflow en el arranque por la configuración de la [guía rápida](/getting-started/quick-start). Aquí los paquetes deben estar firmados y [el dispositivo verifica la firma](/concepts/bundle-integrity-and-signing) antes de ejecutarlos.
+
+```ts
+await NativeUpdate.notifyAppReady();
+const update = await NativeUpdate.checkForUpdate();
+if (update.available) {
+  const bundle = await NativeUpdate.downloadUpdate();
+  await NativeUpdate.set({ ...bundle, applyOn: 'next-start' });
+}
+```
+
+## 3. Traslada sus entornos
+
+Pruebas, control de calidad y producción pasan a ser [canales](/how-to/manage-channels). Cada versión tiene su propio porcentaje de despliegue.
+
+## 4. Traslada la publicación a CI
+
+```bash
+npx native-update deploy ./dist --app 550e8400-e29b-41d4-a716-446655440000 --rollout 5 --wait
+```
+
+[La guía de CI](/how-to/ci-cd-github-actions) muestra el proceso completo. Elimina el plugin anterior en una versión de tienda y conserva Appflow mientras esa versión se distribuye.
+
+## Datos con fecha
+
+Las páginas de Appflow no indicaban firma verificada en el dispositivo, reversión automática, despliegues porcentuales, actualizaciones delta, alojamiento propio, actualización de tienda dentro de la aplicación, solicitudes de reseña, comprobaciones en segundo plano, compatibilidad con Flutter o aplicaciones nativas ni un plan gratuito; por eso no incluimos esas filas.
+
+<CompareFacts slug="ionic-appflow" hideNotStated />

@@ -1,0 +1,90 @@
+{
+  "version.label": {
+    "message": "अगला",
+    "description": "The label for version current"
+  },
+  "sidebar.mainSidebar.category.Getting Started": {
+    "message": "शुरुआत करें",
+    "description": "The label for category 'Getting Started' in sidebar 'mainSidebar'"
+  },
+  "sidebar.mainSidebar.category.Dashboard": {
+    "message": "डैशबोर्ड",
+    "description": "The label for category 'Dashboard' in sidebar 'mainSidebar'"
+  },
+  "sidebar.mainSidebar.category.SDK Reference": {
+    "message": "SDK संदर्भ",
+    "description": "The label for category 'SDK Reference' in sidebar 'mainSidebar'"
+  },
+  "sidebar.mainSidebar.category.Live Update (OTA)": {
+    "message": "लाइव अपडेट (OTA)",
+    "description": "The label for category 'Live Update (OTA)' in sidebar 'mainSidebar'"
+  },
+  "sidebar.mainSidebar.category.App Update": {
+    "message": "ऐप अपडेट",
+    "description": "The label for category 'App Update' in sidebar 'mainSidebar'"
+  },
+  "sidebar.mainSidebar.category.App Review": {
+    "message": "ऐप समीक्षा",
+    "description": "The label for category 'App Review' in sidebar 'mainSidebar'"
+  },
+  "sidebar.mainSidebar.category.Background Update": {
+    "message": "पृष्ठभूमि अपडेट",
+    "description": "The label for category 'Background Update' in sidebar 'mainSidebar'"
+  },
+  "sidebar.mainSidebar.category.Security": {
+    "message": "सुरक्षा",
+    "description": "The label for category 'Security' in sidebar 'mainSidebar'"
+  },
+  "sidebar.mainSidebar.category.Core": {
+    "message": "मुख्य भाग",
+    "description": "The label for category 'Core' in sidebar 'mainSidebar'"
+  },
+  "sidebar.mainSidebar.category.CLI Reference": {
+    "message": "CLI संदर्भ",
+    "description": "The label for category 'CLI Reference' in sidebar 'mainSidebar'"
+  },
+  "sidebar.mainSidebar.category.Developers": {
+    "message": "डेवलपर",
+    "description": "The label for category 'Developers' in sidebar 'mainSidebar'"
+  },
+  "sidebar.mainSidebar.category.Public API": {
+    "message": "सार्वजनिक API",
+    "description": "The label for category 'Public API' in sidebar 'mainSidebar'"
+  },
+  "sidebar.mainSidebar.category.Backend": {
+    "message": "सर्वर",
+    "description": "The label for category 'Backend' in sidebar 'mainSidebar'"
+  },
+  "sidebar.mainSidebar.category.Platforms": {
+    "message": "प्लेटफ़ॉर्म",
+    "description": "The label for category 'Platforms' in sidebar 'mainSidebar'"
+  },
+  "sidebar.mainSidebar.category.Other frameworks": {
+    "message": "अन्य फ़्रेमवर्क",
+    "description": "The label for category 'Other frameworks' in sidebar 'mainSidebar'"
+  },
+  "sidebar.mainSidebar.category.Tutorials": {
+    "message": "ट्यूटोरियल",
+    "description": "The label for category 'Tutorials' in sidebar 'mainSidebar'"
+  },
+  "sidebar.mainSidebar.category.How-to guides": {
+    "message": "व्यावहारिक गाइड",
+    "description": "The label for category 'How-to guides' in sidebar 'mainSidebar'"
+  },
+  "sidebar.mainSidebar.category.White-label & licensing": {
+    "message": "White-label और लाइसेंस",
+    "description": "The label for category 'White-label & licensing' in sidebar 'mainSidebar'"
+  },
+  "sidebar.mainSidebar.category.Moving to Native Update": {
+    "message": "Native Update पर जाएँ",
+    "description": "The label for category 'Moving to Native Update' in sidebar 'mainSidebar'"
+  },
+  "sidebar.mainSidebar.category.Concepts": {
+    "message": "अवधारणाएँ",
+    "description": "The label for category 'Concepts' in sidebar 'mainSidebar'"
+  },
+  "sidebar.mainSidebar.category.About": {
+    "message": "परिचय",
+    "description": "The label for category 'About' in sidebar 'mainSidebar'"
+  }
+}

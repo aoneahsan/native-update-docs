@@ -1,0 +1,29 @@
+---
+title: "Expo EAS Update и Native Update"
+sidebar_label: "Expo EAS Update"
+description: "EAS Update встроен в инструменты Expo для React Native. Наш SDK React Native работает с обычными приложениями React Native на Android; приложения Expo пока остаются на Expo. Цены с датой проверки."
+keywords: [альтернатива EAS Update, обновления Expo и Capacitor]
+last_update:
+  date: 2026-11-20
+  author: Native Update team
+---
+
+import {CheckedLine, CompareFacts, RivalLink} from '@site/src/components/CompareFacts';
+
+# Expo EAS Update и Native Update
+
+<CheckedLine slug="expo-eas-update" />
+
+EAS Update выпускает обновления для приложений React Native на `expo-updates`. Его ветки, каналы и откаты встроены в инструменты Expo, которыми вы уже собираете приложение. Для приложения Expo это подходящий инструмент.
+
+## Приложения Expo остаются на Expo
+
+EAS Update встроен в `expo-updates`, а работу нашего SDK в приложениях Expo мы не проверяли. Поэтому проекту Expo лучше оставаться на прежней службе.
+
+Для обычного приложения React Native на Android ситуация иная. [SDK React Native](/frameworks/react-native) заменяет загружаемый приложением пакет подписанным пакетом Native Update, откатывает пакет, который не подтвердил запуск, и вызывает обновление через Play и запрос оценки. Релизы выпускаются командой [`deploy`](/reference/cli/deploy) с процентом охвата — подобно тому, как сейчас работают ветки и каналы EAS. Для iOS SDK пока не готов, поэтому приложению, которому нужны обновления iOS сегодня, стоит остаться там, где оно работает.
+
+## Проверенные факты и даты
+
+На проверенных страницах Expo не заявлены автоматический откат, разностные обновления, обновления через магазин из приложения, запрос оценки, фоновые проверки, CLI вместе с HTTP API управления, а также поддержка Capacitor, Flutter или нативных приложений. Поэтому эти строки опущены.
+
+<CompareFacts slug="expo-eas-update" hideNotStated />

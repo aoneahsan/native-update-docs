@@ -1,0 +1,76 @@
+---
+title: "Migrar do Capgo para o Native Update"
+sidebar_label: "Capgo"
+description: "Substitua o atualizador do Capgo em um app Capacitor pelo native-update: chave de assinatura, configuração, primeira versão assinada e remoção do plugin antigo. Preços e recursos com data."
+keywords: [alternativa ao Capgo, migração do Capgo, migração de atualização em tempo real no Capacitor]
+last_update:
+  date: 2026-12-01
+  author: Native Update team
+---
+
+import {CheckedLine, CompareFacts, RivalLink} from '@site/src/components/CompareFacts';
+
+# Migrar do Capgo
+
+<CheckedLine slug="capgo" />
+
+Capgo e Native Update cumprem a mesma função principal no mesmo lugar: um plugin no seu app Capacitor que busca um pacote web. Por isso, a migração é real e exige uma publicação na loja para ser concluída, já que o plugin contém código nativo. Os dispositivos com a versão antiga continuam se comunicando com o Capgo até serem atualizados.
+
+Se você escolheu o Capgo pela pilha de código aberto, considere permanecer nele. O plugin e o serviço do Native Update não têm código aberto.
+
+## Antes de começar
+
+Você precisa de um projeto Capacitor 9 e Node 24.16 ou mais recente. Confira primeiro os [requisitos](/getting-started/installation), pois o v5 não oferece suporte a versões anteriores do Capacitor.
+
+## 1. Instale o plugin em uma versão de homologação
+
+Teste cada etapa abaixo em homologação antes de aplicá-la ao app de produção.
+
+```bash
+yarn add native-update
+npx cap sync
+```
+
+## 2. Crie o app e uma chave de assinatura
+
+Entre no [painel](https://nativeupdate.aoneahsan.com/login), crie um app informando o identificador real do pacote Capacitor e copie o UUID `app_id` emitido pelo serviço e a chave de API. O UUID do serviço é diferente do identificador do pacote nativo. Depois, [gere um par de chaves](/reference/cli/keys-generate):
+
+```bash
+npx native-update keys generate --type rsa --size 4096
+```
+
+Guarde a chave privada nos segredos do seu CI. A assinatura é obrigatória nesse fluxo. [Esta página explica o que o dispositivo verifica](/concepts/bundle-integrity-and-signing).
+
+## 3. Remova o código de inicialização do Capgo
+
+Remova as chamadas do Capgo do código de inicialização, [inicialize o plugin](/getting-started/quick-start) e confirme a inicialização. Um pacote que nunca é confirmado reverte automaticamente após [duas inicializações a frio com falha](/how-to/roll-back-bundle).
+
+```ts
+import { NativeUpdate } from 'native-update';
+
+await NativeUpdate.notifyAppReady();
+const update = await NativeUpdate.checkForUpdate();
+if (update.available) {
+  const bundle = await NativeUpdate.downloadUpdate();
+  await NativeUpdate.set({ ...bundle, applyOn: 'next-start' });
+}
+```
+
+## 4. Recrie seus canais
+
+Os canais do Capgo não são transferidos. Recrie os que você usa conforme [Gerenciar canais de lançamento](/how-to/manage-channels). A distribuição percentual é definida por versão, não por canal.
+
+## 5. Publique pela loja e depois lance atualizações
+
+Remova o plugin do Capgo, execute `npx cap sync` e publique essa versão pela loja. A partir daí, as atualizações passam pela [CLI](/reference/cli/deploy):
+
+```bash
+export NATIVE_UPDATE_TOKEN=nu_pat_…
+npx native-update deploy ./dist --app 550e8400-e29b-41d4-a716-446655440000 --rollout 5 --wait
+```
+
+Comece com uma porcentagem pequena, acompanhe pelo painel e depois amplie a distribuição. Mantenha sua conta do Capgo até que a versão antiga da loja deixe de ser usada.
+
+## Dados verificados, com data
+
+<CompareFacts slug="capgo" />

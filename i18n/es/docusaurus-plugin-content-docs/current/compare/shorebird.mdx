@@ -1,0 +1,27 @@
+---
+title: "Shorebird y Native Update"
+sidebar_label: "Shorebird"
+description: "Shorebird parchea Dart compilado en todas las plataformas. Native Update distribuye archivos firmados a aplicaciones Flutter en Android y código Dart a instalaciones externas. Precios y datos fechados."
+keywords: [alternativa a Shorebird, Flutter code push, capacitor OTA]
+last_update:
+  date: 2026-11-20
+  author: Equipo de Native Update
+---
+
+import {CheckedLine, CompareFacts, RivalLink} from '@site/src/components/CompareFacts';
+
+# Shorebird y Native Update
+
+<CheckedLine slug="shorebird" />
+
+Shorebird parchea el código Dart compilado de las aplicaciones Flutter, y su plan Hobby gratuito cubre 5000 instalaciones de parches al mes. Un actualizador de paquetes web como el nuestro no puede hacer eso: un paquete Capacitor contiene HTML, CSS y JavaScript, mientras que una versión de Flutter es distinta.
+
+## Dos tareas distintas en Flutter
+
+Shorebird parchea el código Dart de aplicaciones instaladas desde App Store y Google Play. Nosotros no cargamos código descargado en una aplicación procedente de Google Play, y nuestro paquete Flutter todavía no actualiza aplicaciones de iOS. Para esas instalaciones, Shorebird cumple esa función.
+
+El [SDK de Flutter](/frameworks/flutter) hace otras dos cosas. Sustituye los archivos que lee una aplicación Flutter, como imágenes, configuración y textos, en cualquier instalación de Android, con firma y comprobación en cada inicio en frío. Si distribuye la aplicación por su cuenta, mediante un APK directo, una distribución empresarial o un grupo de pruebas, también puede sustituir el código Dart. [`bundle flutter-patch`](/reference/cli/bundle-flutter-patch) convierte un APK de versión en un parche que solo funciona con el motor de Flutter exacto para el que se compiló.
+
+## Datos con fecha
+
+<CompareFacts slug="shorebird" />

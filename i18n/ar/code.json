@@ -1,0 +1,939 @@
+{
+  "apps.title": {
+    "message": "احصل على Native Update"
+  },
+  "apps.description": {
+    "message": "أماكن توفر Native Update: حزمة npm ولوحة التحكم وهذا التوثيق."
+  },
+  "apps.lead": {
+    "message": "ثبّت الإضافة من npm، وأصدر التحديثات من لوحة التحكم، واحتفظ بالتوثيق قريبًا."
+  },
+  "apps.npm.text": {
+    "message": "إضافة Capacitor للتحديثات المباشرة الموقّعة، وتحديثات Play داخل التطبيق، وطلبات التقييم."
+  },
+  "apps.npm.cta": {
+    "message": "عرضها على npm"
+  },
+  "apps.web.name": {
+    "message": "لوحة تحكم Native Update"
+  },
+  "apps.web.title": {
+    "message": "لوحة التحكم"
+  },
+  "apps.web.text": {
+    "message": "تطبيقاتك وقنواتك وحزمك وإصداراتك، إلى جانب الخطط والمفاتيح."
+  },
+  "apps.web.cta": {
+    "message": "فتح لوحة التحكم"
+  },
+  "apps.docs.name": {
+    "message": "التوثيق"
+  },
+  "apps.docs.title": {
+    "message": "هذا التوثيق"
+  },
+  "apps.docs.text": {
+    "message": "دليل بدء سريع، ومرجع SDK، وأوامر CLI."
+  },
+  "apps.current": {
+    "message": "أنت تقرأه الآن"
+  },
+  "home.feature.ota.title": {
+    "message": "تحديثات الحزم المباشرة عبر OTA"
+  },
+  "home.feature.ota.body": {
+    "message": "سلّم تغييرات JavaScript والملفات المؤهلة إلى تطبيقات Capacitor المثبّتة عبر حزم موقّعة. تشمل الخدمة القنوات والتراجع والتحقق من سلامة الحزم."
+  },
+  "home.feature.store.title": {
+    "message": "تحديثات المتجر داخل التطبيق"
+  },
+  "home.feature.store.body": {
+    "message": "افحص توفر إصدار أحدث في المتجر على Android وiOS. يستطيع Android طلب تحديث فوري أو مرن عبر Play؛ أما iOS فيفتح App Store."
+  },
+  "home.feature.review.title": {
+    "message": "طلبات التقييم داخل التطبيق"
+  },
+  "home.feature.review.body": {
+    "message": "اطلب واجهة التقييم الأصلية بعد إكمال مهمة. تطبّق الإضافة فترة انتظار محلية، ويقرر المتجر ما إذا كانت الواجهة ستظهر."
+  },
+  "home.feature.background.title": {
+    "message": "فحوص التحديث في الخلفية"
+  },
+  "home.feature.background.body": {
+    "message": "يستطيع WorkManager على Android وBackground App Refresh على iOS فحص توفر تحديث في أوقات يختارها النظام. يبقى التنزيل والتثبيت ضمن تدفق التطبيق في الواجهة."
+  },
+  "home.feature.signing.title": {
+    "message": "سلامة الحزمة والتوقيع"
+  },
+  "home.feature.signing.body": {
+    "message": "بصمات SHA-256 وSHA-512 وتوقيعات RSA-SHA256. يتحقق الجهاز بالمفتاح العام، مع خيار تثبيت الشهادة وأوامر CLI للتوقيع."
+  },
+  "home.feature.hosted.title": {
+    "message": "خدمة مستضافة أو خادمك"
+  },
+  "home.feature.hosted.body": {
+    "message": "استخدم خدمة Native Update المستضافة مع لوحة التحكم والطرح والتحليلات، أو اربط الإضافة بخادمك الذي يطبّق عقد HTTP الموثّق."
+  },
+  "home.brand": {
+    "message": "توثيق Native Update"
+  },
+  "home.tagline": {
+    "message": "تحديثات OTA وتحديثات المتجر وطلبات التقييم داخل تطبيقات Capacitor وReact Native وFlutter وAndroid."
+  },
+  "home.quickStart": {
+    "message": "بدء سريع — 5 دقائق"
+  },
+  "home.installation": {
+    "message": "التثبيت"
+  },
+  "home.npm": {
+    "message": "عرضها على npm"
+  },
+  "home.dashboard": {
+    "message": "لوحة تحكم Native Update"
+  },
+  "home.allApps": {
+    "message": "كل التطبيقات ←"
+  },
+  "home.builtBy": {
+    "message": "يطوّرها ويصونها فريق Native Update —"
+  },
+  "home.about": {
+    "message": "عن Native Update"
+  },
+  "home.contact": {
+    "message": "اتصل بنا"
+  },
+  "home.meta.title": {
+    "message": "توثيق Native Update — تحديثات OTA والمتجر لتطبيقات Capacitor وReact Native وFlutter وAndroid"
+  },
+  "home.meta.description": {
+    "message": "توثيق Native Update: تحديثات OTA وتحديثات المتجر وطلبات التقييم لتطبيقات Capacitor، ولتطبيقات React Native وFlutter وAndroid الأصلية على Android."
+  },
+  "docs.compare.checked": {
+    "message": "آخر تحقق: {date}"
+  },
+  "docs.compare.col.plan": {
+    "message": "الخطة"
+  },
+  "docs.compare.col.price": {
+    "message": "السعر"
+  },
+  "docs.compare.col.terms": {
+    "message": "الشروط"
+  },
+  "docs.compare.source": {
+    "message": "المصدر"
+  },
+  "docs.compare.col.feature": {
+    "message": "الوظيفة"
+  },
+  "docs.compare.ours": {
+    "message": "Native Update"
+  },
+  "docs.compare.price.none": {
+    "message": "لم يُذكر سعر"
+  },
+  "docs.compare.status.yes": {
+    "message": "نعم"
+  },
+  "docs.compare.status.no": {
+    "message": "لا"
+  },
+  "docs.compare.status.partial": {
+    "message": "جزئيًا"
+  },
+  "docs.compare.status.not_stated": {
+    "message": "لم تذكره الصفحات التي راجعناها"
+  },
+  "docs.compare.costs": {
+    "message": "أسعار {name}"
+  },
+  "docs.compare.costs.ours": {
+    "message": "أسعار Native Update"
+  },
+  "docs.compare.features": {
+    "message": "مقارنة الوظائف"
+  },
+  "docs.compare.price.month": {
+    "message": "{amount} شهريًا"
+  },
+  "docs.compare.price.seat": {
+    "message": "{amount} لكل مستخدم شهريًا، بحد أدنى {min} مستخدمين"
+  },
+  "docs.compare.price.once": {
+    "message": "{amount} مرة واحدة"
+  },
+  "docs.compare.ours.apps": {
+    "message": "{count} تطبيقات"
+  },
+  "docs.compare.ours.apps.unlimited": {
+    "message": "تطبيقات غير محدودة"
+  },
+  "docs.compare.ours.mau": {
+    "message": "{count} مستخدم نشط شهريًا"
+  },
+  "docs.compare.ours.mau.member": {
+    "message": "{count} مستخدم نشط شهريًا لكل عضو"
+  },
+  "docs.feed.item.published": {
+    "message": "نُشر في {published_date}"
+  },
+  "docs.feed.title": {
+    "message": "الخلاصة"
+  },
+  "docs.feed.meta.description": {
+    "message": "ملاحظات إصدارات Native Update، الأحدث أولًا، مع روابط RSS وAtom لقارئ الخلاصات."
+  },
+  "docs.feed.intro": {
+    "message": "جميع منشورات إصدارات Native Update، الأحدث أولًا."
+  },
+  "docs.feed.intro_with_posts": {
+    "message": "جميع منشورات إصدارات Native Update، الأحدث أولًا، ثم منشورات الفريق."
+  },
+  "docs.feed.meta.description_with_posts": {
+    "message": "ملاحظات إصدارات Native Update ومنشورات الفريق، الأحدث أولًا، مع روابط RSS وAtom."
+  },
+  "docs.feed.rss.heading": {
+    "message": "المتابعة عبر RSS"
+  },
+  "docs.feed.rss.body": {
+    "message": "RSS قائمة بسيطة بالمنشورات الجديدة يفحصها قارئ الخلاصات نيابةً عنك. انسخ الرابط أدناه إلى تطبيقك، وسيظهر فيه كل إصدار جديد تلقائيًا."
+  },
+  "docs.feed.rss.link_label": {
+    "message": "رابط RSS"
+  },
+  "docs.feed.copy": {
+    "message": "نسخ الرابط"
+  },
+  "docs.feed.copied": {
+    "message": "نُسخ"
+  },
+  "docs.feed.copy_failed": {
+    "message": "تعذّر النسخ. حدّد الرابط وانسخه يدويًا."
+  },
+  "docs.feed.atom.label": {
+    "message": "خلاصة Atom"
+  },
+  "docs.feed.atom.hint": {
+    "message": "المنشورات نفسها بصيغة Atom."
+  },
+  "docs.feed.item.read": {
+    "message": "قراءة المنشور"
+  },
+  "docs.feed.posts.heading": {
+    "message": "منشورات الفريق"
+  },
+  "docs.feed.posts.body": {
+    "message": "تتناول كل تدوينة خطوة من مسار الإصدار، والأحدث أولًا. ولها روابط RSS وAtom مستقلة."
+  },
+  "docs.feed.posts.rss_label": {
+    "message": "خلاصة RSS للمنشورات"
+  },
+  "docs.feed.posts.atom_label": {
+    "message": "خلاصة Atom للمنشورات"
+  },
+  "docs.feed.empty.title": {
+    "message": "لا توجد منشورات بعد"
+  },
+  "docs.feed.empty.body": {
+    "message": "سيظهر أول منشور هنا وفي قارئ خلاصاتك عند نشره."
+  },
+  "docs.sitemap.title": {
+    "message": "خريطة الموقع"
+  },
+  "docs.sitemap.meta.description": {
+    "message": "جميع صفحات توثيق Native Update في موضع واحد، مجمعة وقابلة للبحث: البدء ومرجع SDK والخادم وواجهة الإدارة العامة والأدلة وملاحظات الإصدارات."
+  },
+  "docs.sitemap.intro": {
+    "message": "جميع صفحات توثيق Native Update، مجمعة وقابلة للبحث."
+  },
+  "docs.sitemap.files.label": {
+    "message": "الملفات"
+  },
+  "docs.sitemap.file.sitemap_xml.label": {
+    "message": "sitemap.xml"
+  },
+  "docs.sitemap.file.sitemap_xml.hint": {
+    "message": "القائمة نفسها بصيغة تقرؤها محركات البحث."
+  },
+  "docs.sitemap.file.feed_xml.label": {
+    "message": "feed.xml"
+  },
+  "docs.sitemap.file.feed_xml.hint": {
+    "message": "منشورات الإصدارات الجديدة لقارئ الخلاصات."
+  },
+  "docs.sitemap.file.rss.label": {
+    "message": "خلاصة RSS"
+  },
+  "docs.sitemap.file.rss.hint": {
+    "message": "المنشورات نفسها الموجودة في feed.xml، على عنوان المدونة."
+  },
+  "docs.sitemap.file.atom.label": {
+    "message": "خلاصة Atom"
+  },
+  "docs.sitemap.file.atom.hint": {
+    "message": "المنشورات نفسها بصيغة Atom."
+  },
+  "docs.sitemap.file.posts_rss.label": {
+    "message": "خلاصة RSS لمنشورات الفريق"
+  },
+  "docs.sitemap.file.posts_rss.hint": {
+    "message": "منشورات الفريق لقارئ الخلاصات."
+  },
+  "docs.sitemap.file.posts_atom.label": {
+    "message": "خلاصة Atom لمنشورات الفريق"
+  },
+  "docs.sitemap.file.posts_atom.hint": {
+    "message": "منشورات الفريق بصيغة Atom."
+  },
+  "docs.sitemap.file.llms.label": {
+    "message": "llms.txt"
+  },
+  "docs.sitemap.file.llms.hint": {
+    "message": "ملخّص نصي للتوثيق مع رابط إلى كل صفحة."
+  },
+  "docs.sitemap.search.label": {
+    "message": "البحث في الصفحات"
+  },
+  "docs.sitemap.search.placeholder": {
+    "message": "جرّب «التراجع» أو «التوقيع»"
+  },
+  "docs.sitemap.search.count": {
+    "message": "لا توجد صفحات|صفحة واحدة|صفحتان|{count} صفحات|{count} صفحة|{count} صفحة"
+  },
+  "docs.sitemap.search.count_query": {
+    "message": "لا توجد صفحات تطابق «{query}»|صفحة واحدة تطابق «{query}»|صفحتان تطابقان «{query}»|{count} صفحات تطابق «{query}»|{count} صفحة تطابق «{query}»|{count} صفحة تطابق «{query}»"
+  },
+  "docs.sitemap.group.docs": {
+    "message": "التوثيق"
+  },
+  "docs.sitemap.group.posts": {
+    "message": "ملاحظات الإصدارات"
+  },
+  "docs.sitemap.group.team_posts": {
+    "message": "منشورات الفريق"
+  },
+  "docs.sitemap.empty.title": {
+    "message": "لا توجد صفحات تطابق «{query}»"
+  },
+  "docs.sitemap.empty.body": {
+    "message": "جرّب كلمة أقصر، أو امسح البحث لرؤية جميع الصفحات."
+  },
+  "docs.sitemap.empty.action": {
+    "message": "مسح البحث"
+  },
+  "theme.ErrorPageContent.title": {
+    "message": "هذه الصفحة لا تستجيب.",
+    "description": "The title of the fallback page when the page crashed"
+  },
+  "theme.BackToTopButton.buttonAriaLabel": {
+    "message": "إنتقل للأعلى",
+    "description": "The ARIA label for the back to top button"
+  },
+  "theme.blog.archive.title": {
+    "message": "أرشيف",
+    "description": "The page & hero title of the blog archive page"
+  },
+  "theme.blog.archive.description": {
+    "message": "أرشيف",
+    "description": "The page & hero description of the blog archive page"
+  },
+  "theme.blog.paginator.navAriaLabel": {
+    "message": "التنقل في صفحة قائمة المدونة",
+    "description": "The ARIA label for the blog pagination"
+  },
+  "theme.blog.paginator.newerEntries": {
+    "message": "أحدث الإدخالات",
+    "description": "The label used to navigate to the newer blog posts page (previous page)"
+  },
+  "theme.blog.paginator.olderEntries": {
+    "message": "أقدم الإدخالات",
+    "description": "The label used to navigate to the older blog posts page (next page)"
+  },
+  "theme.blog.post.paginator.navAriaLabel": {
+    "message": "التنقل في صفحة مقالات المدونة",
+    "description": "The ARIA label for the blog posts pagination"
+  },
+  "theme.blog.post.paginator.newerPost": {
+    "message": "أحدث المقالات",
+    "description": "The blog post button label to navigate to the newer/previous post"
+  },
+  "theme.blog.post.paginator.olderPost": {
+    "message": "أقدم المقالات",
+    "description": "The blog post button label to navigate to the older/next post"
+  },
+  "theme.tags.tagsPageLink": {
+    "message": "عرض كل الوسوم",
+    "description": "The label of the link targeting the tag list page"
+  },
+  "theme.colorToggle.ariaLabel.mode.system": {
+    "message": "وضع النظام",
+    "description": "The name for the system color mode"
+  },
+  "theme.colorToggle.ariaLabel.mode.light": {
+    "message": "الوضع الفاتح",
+    "description": "The name for the light color mode"
+  },
+  "theme.colorToggle.ariaLabel.mode.dark": {
+    "message": "الوضع الداكن",
+    "description": "The name for the dark color mode"
+  },
+  "theme.colorToggle.ariaLabel": {
+    "message": "التبديل بين الوضع الداكن والفاتح (الحالي {mode})",
+    "description": "The ARIA label for the color mode toggle"
+  },
+  "theme.docs.breadcrumbs.navAriaLabel": {
+    "message": "التنقل التفصيلي",
+    "description": "The ARIA label for the breadcrumbs"
+  },
+  "theme.docs.paginator.navAriaLabel": {
+    "message": "صفحة التوثيق",
+    "description": "The ARIA label for the docs pagination"
+  },
+  "theme.docs.paginator.previous": {
+    "message": "السابق",
+    "description": "The label used to navigate to the previous doc"
+  },
+  "theme.docs.paginator.next": {
+    "message": "التالي",
+    "description": "The label used to navigate to the next doc"
+  },
+  "theme.docs.tagDocListPageTitle.nDocsTagged": {
+    "message": "مستند موسوم واحد|{count} مستندات موسومة",
+    "description": "Pluralized label for \"{count} docs tagged\". Use as much plural forms (separated by \"|\") as your language support (see https://www.unicode.org/cldr/cldr-aux/charts/34/supplemental/language_plural_rules.html)"
+  },
+  "theme.docs.tagDocListPageTitle": {
+    "message": "{nDocsTagged} مستند موسوم بـ \"{tagName}\"",
+    "description": "The title of the page for a docs tag"
+  },
+  "theme.docs.versionBadge.label": {
+    "message": "الإصدار: {versionLabel}"
+  },
+  "theme.docs.versions.unreleasedVersionLabel": {
+    "message": "هذه الوثائق لم يتم طرحها بَعـد للإصدار {siteTitle} {versionLabel}.",
+    "description": "The label used to tell the user that he's browsing an unreleased doc version"
+  },
+  "theme.docs.versions.unmaintainedVersionLabel": {
+    "message": "هذه هي وثائق {siteTitle} {versionLabel}، التي لم تعد تتم صيانتها بشكل نشط.",
+    "description": "The label used to tell the user that he's browsing an unmaintained doc version"
+  },
+  "theme.docs.versions.latestVersionSuggestionLabel": {
+    "message": "للحصول على أحدث الوثائق، راجع {latestVersionLink} ({versionLabel}).",
+    "description": "The label used to tell the user to check the latest version"
+  },
+  "theme.docs.versions.latestVersionLinkLabel": {
+    "message": "احدث إصدار",
+    "description": "The label used for the latest version suggestion link label"
+  },
+  "theme.common.editThisPage": {
+    "message": "تعديل هذه الصفحة",
+    "description": "The link label to edit the current page"
+  },
+  "theme.common.headingLinkTitle": {
+    "message": "إرتباط مُبـاشر بالعنوان {heading}",
+    "description": "Title for link to heading"
+  },
+  "theme.lastUpdated.atDate": {
+    "message": " في {date}",
+    "description": "The words used to describe on which date a page has been last updated"
+  },
+  "theme.lastUpdated.byUser": {
+    "message": " بواسطة {user}",
+    "description": "The words used to describe by who the page has been last updated"
+  },
+  "theme.lastUpdated.lastUpdatedAtBy": {
+    "message": "آخر تحديث {atDate}{byUser}",
+    "description": "The sentence used to display when a page has been last updated, and by who"
+  },
+  "theme.navbar.mobileVersionsDropdown.label": {
+    "message": "الإصدارات",
+    "description": "The label for the navbar versions dropdown on mobile view"
+  },
+  "theme.NotFound.title": {
+    "message": "الصفحة غير موجودة",
+    "description": "The title of the 404 page"
+  },
+  "theme.tags.tagsListLabel": {
+    "message": "الوسوم:",
+    "description": "The label alongside a tag list"
+  },
+  "theme.admonition.caution": {
+    "message": "حذر",
+    "description": "The default label used for the Caution admonition (:::caution)"
+  },
+  "theme.admonition.danger": {
+    "message": "خطر",
+    "description": "The default label used for the Danger admonition (:::danger)"
+  },
+  "theme.admonition.info": {
+    "message": "معلومات",
+    "description": "The default label used for the Info admonition (:::info)"
+  },
+  "theme.admonition.note": {
+    "message": "ملاحظة",
+    "description": "The default label used for the Note admonition (:::note)"
+  },
+  "theme.admonition.tip": {
+    "message": "تلميح",
+    "description": "The default label used for the Tip admonition (:::tip)"
+  },
+  "theme.admonition.warning": {
+    "message": "تحذير",
+    "description": "The default label used for the Warning admonition (:::warning)"
+  },
+  "theme.AnnouncementBar.closeButtonAriaLabel": {
+    "message": "إغلاق",
+    "description": "The ARIA label for close button of announcement bar"
+  },
+  "theme.blog.sidebar.navAriaLabel": {
+    "message": "أحدث مُشـاركات المدونة",
+    "description": "The ARIA label for recent posts in the blog sidebar"
+  },
+  "theme.DocSidebarItem.expandCategoryAriaLabel": {
+    "message": "توسيع فئة الشريط الجانبي «{label}»",
+    "description": "The ARIA label to expand the sidebar category"
+  },
+  "theme.DocSidebarItem.collapseCategoryAriaLabel": {
+    "message": "طيّ فئة الشريط الجانبي «{label}»",
+    "description": "The ARIA label to collapse the sidebar category"
+  },
+  "theme.IconExternalLink.ariaLabel": {
+    "message": "(يفتح في علامة تبويب جديدة)",
+    "description": "The ARIA label for the external link icon"
+  },
+  "theme.NavBar.navAriaLabel": {
+    "message": "التنقل الرئيسي",
+    "description": "The ARIA label for the main navigation"
+  },
+  "theme.navbar.mobileLanguageDropdown.label": {
+    "message": "اللُغـات",
+    "description": "The label for the mobile language switcher dropdown"
+  },
+  "theme.NotFound.p1": {
+    "message": "لم نتمكن من العثور على ما كنت تبحث عنه.",
+    "description": "The first paragraph of the 404 page"
+  },
+  "theme.NotFound.p2": {
+    "message": "يُـرجى الإتصال بمالك الموقع الذي ربطك بعنوان URL الأصلي وإخباره بأن الارتباط الخاص به مُعطل.",
+    "description": "The 2nd paragraph of the 404 page"
+  },
+  "theme.TOCCollapsible.toggleButtonLabel": {
+    "message": "مُحتويات هذه الصفحة",
+    "description": "The label used by the button on the collapsible TOC component"
+  },
+  "theme.blog.post.readMore": {
+    "message": "اقرأ المزيد",
+    "description": "The label used in blog post item excerpts to link to full blog posts"
+  },
+  "theme.blog.post.readMoreLabel": {
+    "message": "اقرأ المزيد {title}",
+    "description": "The ARIA label for the link to full blog posts from excerpts"
+  },
+  "theme.blog.post.readingTime.plurals": {
+    "message": "أقل من دقيقة قراءة|دقيقة واحدة قراءة|دقيقتان قراءة|{readingTime} دقائق قراءة|{readingTime} دقيقة قراءة|{readingTime} دقيقة قراءة",
+    "description": "Pluralized label for \"{readingTime} min read\". Use as much plural forms (separated by \"|\") as your language support (see https://www.unicode.org/cldr/cldr-aux/charts/34/supplemental/language_plural_rules.html)"
+  },
+  "theme.CodeBlock.copy": {
+    "message": "نسخ",
+    "description": "The copy button label on code blocks"
+  },
+  "theme.CodeBlock.copied": {
+    "message": "تم النسخ",
+    "description": "The copied button label on code blocks"
+  },
+  "theme.CodeBlock.copyButtonAriaLabel": {
+    "message": "نسخ الرمز إلى الحافظة",
+    "description": "The ARIA label for copy code blocks button"
+  },
+  "theme.CodeBlock.wordWrapToggle": {
+    "message": "تبديل التفاف النص",
+    "description": "The title attribute for toggle word wrapping button of code block lines"
+  },
+  "theme.docs.breadcrumbs.home": {
+    "message": "الرئيسية",
+    "description": "The ARIA label for the home page in the breadcrumbs"
+  },
+  "theme.docs.sidebar.collapseButtonTitle": {
+    "message": "طي الشريط الجانبي",
+    "description": "The title attribute for collapse button of doc sidebar"
+  },
+  "theme.docs.sidebar.collapseButtonAriaLabel": {
+    "message": "طي الشريط الجانبي",
+    "description": "The title attribute for collapse button of doc sidebar"
+  },
+  "theme.docs.sidebar.navAriaLabel": {
+    "message": "الشريط الجانبي للتوثيق",
+    "description": "The ARIA label for the sidebar navigation"
+  },
+  "theme.docs.sidebar.closeSidebarButtonAriaLabel": {
+    "message": "إغلاق شريط التنقل",
+    "description": "The ARIA label for close button of mobile sidebar"
+  },
+  "theme.navbar.mobileSidebarSecondaryMenu.backButtonLabel": {
+    "message": "→ العودة إلى القائمة الرئيسية",
+    "description": "The label of the back button to return to main menu, inside the mobile navbar sidebar secondary menu (notably used to display the docs sidebar)"
+  },
+  "theme.docs.sidebar.toggleSidebarButtonAriaLabel": {
+    "message": "تبديل شريط التنقل",
+    "description": "The ARIA label for hamburger menu button of mobile navigation"
+  },
+  "theme.navbar.mobileDropdown.collapseButton.expandAriaLabel": {
+    "message": "توسيع القائمة",
+    "description": "The ARIA label of the button to expand the mobile dropdown navbar item"
+  },
+  "theme.navbar.mobileDropdown.collapseButton.collapseAriaLabel": {
+    "message": "طيّ القائمة",
+    "description": "The ARIA label of the button to collapse the mobile dropdown navbar item"
+  },
+  "theme.docs.sidebar.expandButtonTitle": {
+    "message": "توسيع الشريط الجانبي",
+    "description": "The ARIA label and title attribute for expand button of doc sidebar"
+  },
+  "theme.docs.sidebar.expandButtonAriaLabel": {
+    "message": "توسيع الشريط الجانبي",
+    "description": "The ARIA label and title attribute for expand button of doc sidebar"
+  },
+  "theme.SearchBar.noResultsText": {
+    "message": "لا توجد نتائج"
+  },
+  "theme.SearchBar.seeAllOutsideContext": {
+    "message": "عرض النتائج خارج \"{context}\""
+  },
+  "theme.SearchBar.searchInContext": {
+    "message": "عرض النتائج ضمن \"{context}\""
+  },
+  "theme.SearchBar.seeAll": {
+    "message": "عرض كل النتائج"
+  },
+  "theme.SearchBar.label": {
+    "message": "بحث...",
+    "description": "The ARIA label and placeholder for search button"
+  },
+  "theme.SearchPage.existingResultsTitle": {
+    "message": "النتائج لـ \"{query}\"",
+    "description": "The search page title for non-empty query"
+  },
+  "theme.SearchPage.emptyResultsTitle": {
+    "message": "ابحث في المستندات",
+    "description": "The search page title for empty query"
+  },
+  "theme.SearchPage.searchContext.everywhere": {
+    "message": "كل الأماكن"
+  },
+  "theme.SearchPage.documentsFound.plurals": {
+    "message": "لا توجد نتائج|نتيجة واحدة|نتيجتان|{count} نتائج|{count} نتيجة|{count} نتيجة",
+    "description": "Pluralized label for \"{count} documents found\". Use as much plural forms (separated by \"|\") as your language support (see https://www.unicode.org/cldr/cldr-aux/charts/34/supplemental/language_plural_rules.html)"
+  },
+  "theme.SearchPage.noResultsText": {
+    "message": "لا توجد نتائج",
+    "description": "The paragraph for empty search result"
+  },
+  "theme.blog.post.plurals": {
+    "message": "لا توجد مقالات|مقالة واحدة|مقالتان|{count} مقالات|{count} مقالة|{count} مقالة",
+    "description": "Pluralized label for \"{count} posts\". Use as much plural forms (separated by \"|\") as your language support (see https://www.unicode.org/cldr/cldr-aux/charts/34/supplemental/language_plural_rules.html)"
+  },
+  "theme.blog.tagTitle": {
+    "message": "{nPosts} موسومة بـ \"{tagName}\"",
+    "description": "The title of the page for a blog tag"
+  },
+  "theme.blog.author.pageTitle": {
+    "message": "{authorName} — {nPosts}",
+    "description": "The title of the page for a blog author"
+  },
+  "theme.blog.authorsList.pageTitle": {
+    "message": "المؤلفون",
+    "description": "The title of the authors page"
+  },
+  "theme.blog.authorsList.viewAll": {
+    "message": "عرض جميع المؤلفين",
+    "description": "The label of the link targeting the blog authors page"
+  },
+  "theme.blog.author.noPosts": {
+    "message": "لم ينشر هذا المؤلف أي مقالات بعد.",
+    "description": "The text for authors with 0 blog post"
+  },
+  "theme.contentVisibility.unlistedBanner.title": {
+    "message": "صفحة غير مدرجة",
+    "description": "The unlisted content banner title"
+  },
+  "theme.contentVisibility.unlistedBanner.message": {
+    "message": "هذه الصفحة غير مدرجة. لن تفهرسها محركات البحث، ولا يصل إليها إلا من لديه رابط مباشر.",
+    "description": "The unlisted content banner message"
+  },
+  "theme.contentVisibility.draftBanner.title": {
+    "message": "صفحة مسودة",
+    "description": "The draft content banner title"
+  },
+  "theme.contentVisibility.draftBanner.message": {
+    "message": "هذه الصفحة مسودة؛ لا تظهر إلا أثناء التطوير وتُستبعد من نسخة الإنتاج.",
+    "description": "The draft content banner message"
+  },
+  "theme.docs.DocCard.categoryDescription.plurals": {
+    "message": "لا توجد مواد|مادة واحدة|مادتان|{count} مواد|{count} مادة|{count} مادة",
+    "description": "The default description for a category card in the generated index about how many items this category includes"
+  },
+  "theme.ErrorPageContent.tryAgain": {
+    "message": "المُحاولة مجددًا",
+    "description": "The label of the button to try again rendering when the React error boundary captures an error"
+  },
+  "theme.common.skipToMainContent": {
+    "message": "إنتقل إلى المحتوى الرئيسي",
+    "description": "The skip to content label used for accessibility, allowing to rapidly navigate to main content with keyboard tab/enter navigation"
+  },
+  "theme.tags.tagsPageTitle": {
+    "message": "الوسوم",
+    "description": "The title of the tag list page"
+  },
+  "docs.compare.feature.ota": {
+    "message": "تحديث حزم الويب عبر الهواء"
+  },
+  "docs.compare.feature.signing": {
+    "message": "حزم موقّعة يتحقق منها الجهاز"
+  },
+  "docs.compare.feature.auto_rollback": {
+    "message": "تراجع تلقائي عند فشل بدء الحزمة"
+  },
+  "docs.compare.feature.manual_rollback": {
+    "message": "تراجع عبر لوحة التحكم أو CLI"
+  },
+  "docs.compare.feature.rollout": {
+    "message": "طرح لنسبة من الأجهزة"
+  },
+  "docs.compare.feature.channels": {
+    "message": "قنوات التطوير والاختبار المرحلي والإنتاج"
+  },
+  "docs.compare.feature.delta": {
+    "message": "تحديثات جزئية"
+  },
+  "docs.compare.feature.own_server": {
+    "message": "خادمك الخاص أو الاستضافة الذاتية"
+  },
+  "docs.compare.feature.store_update": {
+    "message": "تحديث المتجر داخل التطبيق"
+  },
+  "docs.compare.feature.review": {
+    "message": "طلب تقييم داخل التطبيق"
+  },
+  "docs.compare.feature.background": {
+    "message": "فحوص التحديث في الخلفية"
+  },
+  "docs.compare.feature.cli_api": {
+    "message": "CLI وواجهة إدارة عبر HTTP"
+  },
+  "docs.compare.feature.capacitor": {
+    "message": "تطبيقات Capacitor"
+  },
+  "docs.compare.feature.react_native": {
+    "message": "تطبيقات React Native"
+  },
+  "docs.compare.feature.flutter": {
+    "message": "تطبيقات Flutter"
+  },
+  "docs.compare.feature.native": {
+    "message": "تطبيقات Android وiOS الأصلية"
+  },
+  "docs.compare.feature.free_plan": {
+    "message": "خطة مجانية"
+  },
+  "docs.compare.note.capgo.0": {
+    "message": "146$ تُدفع سنويًا؛ 2,000 مستخدم نشط شهريًا، و100 GiB شهريًا",
+    "description": "شروط تسعير Capgo، خطة Solo؛ من مصدر المقارنة المؤرخ"
+  },
+  "docs.compare.note.capgo.1": {
+    "message": "396$ تُدفع سنويًا؛ 10,000 مستخدم نشط شهريًا",
+    "description": "شروط تسعير Capgo، خطة Maker؛ من مصدر المقارنة المؤرخ"
+  },
+  "docs.compare.note.capgo.2": {
+    "message": "998$ تُدفع سنويًا؛ 100,000 مستخدم نشط شهريًا",
+    "description": "شروط تسعير Capgo، خطة Team؛ من مصدر المقارنة المؤرخ"
+  },
+  "docs.compare.note.capgo.3": {
+    "message": "تبدأ من 249$ شهريًا؛ أكثر من 1,000,000 مستخدم نشط شهريًا",
+    "description": "شروط تسعير Capgo، خطة Enterprise؛ من مصدر المقارنة المؤرخ"
+  },
+  "docs.compare.note.capgo.4": {
+    "message": "رصيد مسبق الدفع بقيمة 5$ صالح لمدة 12 شهرًا؛ بلا اشتراك",
+    "description": "شروط تسعير Capgo، خطة Pay as you go؛ من مصدر المقارنة المؤرخ"
+  },
+  "docs.compare.note.capawesome-cloud.0": {
+    "message": "90$ سنويًا؛ 1K مستخدم نشط شهريًا، ونقل 100 GB",
+    "description": "شروط تسعير Capawesome Cloud Live Updates، خطة Starter؛ من مصدر المقارنة المؤرخ"
+  },
+  "docs.compare.note.capawesome-cloud.1": {
+    "message": "290$ سنويًا؛ 10K مستخدم نشط شهريًا، و1 TB",
+    "description": "شروط تسعير Capawesome Cloud Live Updates، خطة Professional؛ من مصدر المقارنة المؤرخ"
+  },
+  "docs.compare.note.capawesome-cloud.2": {
+    "message": "790$ سنويًا؛ 50K مستخدم نشط شهريًا، و3 TB",
+    "description": "شروط تسعير Capawesome Cloud Live Updates، خطة Team؛ من مصدر المقارنة المؤرخ"
+  },
+  "docs.compare.note.capawesome-cloud.3": {
+    "message": "2,490$ سنويًا؛ 250K مستخدم نشط شهريًا، و10 TB",
+    "description": "شروط تسعير Capawesome Cloud Live Updates، خطة Business؛ من مصدر المقارنة المؤرخ"
+  },
+  "docs.compare.note.capawesome-cloud.4": {
+    "message": "السعر عند الطلب فقط",
+    "description": "شروط تسعير Capawesome Cloud Live Updates، خطة Enterprise؛ من مصدر المقارنة المؤرخ"
+  },
+  "docs.compare.note.ionic-appflow.0": {
+    "message": "السعر عند الطلب فقط؛ توقف بيع الخدمة للعملاء الجدد في 2025-02-11، ويستمر وصول العملاء الحاليين حتى 2027-12-31",
+    "description": "شروط تسعير Ionic Appflow، خطة All plans؛ من مصدر المقارنة المؤرخ"
+  },
+  "docs.compare.note.expo-eas-update.0": {
+    "message": "يشمل 1,000 مستخدم نشط شهريًا",
+    "description": "شروط تسعير Expo EAS Update، خطة Free؛ من مصدر المقارنة المؤرخ"
+  },
+  "docs.compare.note.expo-eas-update.1": {
+    "message": "إضافةً إلى تكلفة الاستخدام؛ يشمل 3,000 مستخدم نشط شهريًا، ثم 0.005$ لكل مستخدم نشط شهريًا مع انخفاض السعر حسب الشريحة",
+    "description": "شروط تسعير Expo EAS Update، خطة Starter؛ من مصدر المقارنة المؤرخ"
+  },
+  "docs.compare.note.expo-eas-update.2": {
+    "message": "إضافةً إلى تكلفة الاستخدام؛ يشمل 50,000 مستخدم نشط شهريًا",
+    "description": "شروط تسعير Expo EAS Update، خطة Production؛ من مصدر المقارنة المؤرخ"
+  },
+  "docs.compare.note.expo-eas-update.3": {
+    "message": "السعر عند الطلب فقط",
+    "description": "شروط تسعير Expo EAS Update، خطة Enterprise؛ من مصدر المقارنة المؤرخ"
+  },
+  "docs.compare.note.shorebird.0": {
+    "message": "5,000 تثبيت تصحيح شهريًا",
+    "description": "شروط تسعير Shorebird، خطة Hobby؛ من مصدر المقارنة المؤرخ"
+  },
+  "docs.compare.note.shorebird.1": {
+    "message": "240$ تُدفع سنويًا؛ 50,000 تثبيت تصحيح شهريًا، ثم 1$ لكل 2,500 تثبيت إضافي",
+    "description": "شروط تسعير Shorebird، خطة Pro؛ من مصدر المقارنة المؤرخ"
+  },
+  "docs.compare.note.shorebird.2": {
+    "message": "4,800$ تُدفع سنويًا؛ 1,000,000 تثبيت تصحيح شهريًا",
+    "description": "شروط تسعير Shorebird، خطة Business؛ من مصدر المقارنة المؤرخ"
+  },
+  "docs.compare.note.shorebird.3": {
+    "message": "السعر عند الطلب فقط",
+    "description": "شروط تسعير Shorebird، خطة Enterprise؛ من مصدر المقارنة المؤرخ"
+  },
+  "docs.compare.note.revopush.0": {
+    "message": "حتى 1K مستخدم نشط شهريًا، و10 GB بيانات صادرة",
+    "description": "شروط تسعير Revopush، خطة Starter؛ من مصدر المقارنة المؤرخ"
+  },
+  "docs.compare.note.revopush.1": {
+    "message": "حتى 50K مستخدم نشط شهريًا، و100 GB بيانات صادرة؛ يشير خيار الدفع السنوي إلى توفير 10% من دون عرض المبالغ",
+    "description": "شروط تسعير Revopush، خطة Startup؛ من مصدر المقارنة المؤرخ"
+  },
+  "docs.compare.note.revopush.2": {
+    "message": "حتى 300K مستخدم نشط شهريًا",
+    "description": "شروط تسعير Revopush، خطة Growing؛ من مصدر المقارنة المؤرخ"
+  },
+  "docs.compare.note.revopush.3": {
+    "message": "حتى 500K مستخدم نشط شهريًا",
+    "description": "شروط تسعير Revopush، خطة Business؛ من مصدر المقارنة المؤرخ"
+  },
+  "docs.compare.note.revopush.4": {
+    "message": "حتى 1M مستخدم نشط شهريًا",
+    "description": "شروط تسعير Revopush، خطة Professional؛ من مصدر المقارنة المؤرخ"
+  },
+  "docs.compare.note.revopush.5": {
+    "message": "السعر عند الطلب فقط",
+    "description": "شروط تسعير Revopush، خطة Enterprise؛ من مصدر المقارنة المؤرخ"
+  },
+  "docs.compare.note.codepushgo.0": {
+    "message": "146$ تُدفع سنويًا؛ 2,000 مستخدم نشط شهريًا؛ لا يظهر سعر الدفع الشهري",
+    "description": "شروط تسعير CodePushGo، خطة Solo؛ من مصدر المقارنة المؤرخ"
+  },
+  "docs.compare.note.codepushgo.1": {
+    "message": "396$ تُدفع سنويًا؛ 10,000 مستخدم نشط شهريًا",
+    "description": "شروط تسعير CodePushGo، خطة Maker؛ من مصدر المقارنة المؤرخ"
+  },
+  "docs.compare.note.codepushgo.2": {
+    "message": "998$ تُدفع سنويًا؛ 100,000 مستخدم نشط شهريًا",
+    "description": "شروط تسعير CodePushGo، خطة Team؛ من مصدر المقارنة المؤرخ"
+  },
+  "docs.compare.note.codepushgo.3": {
+    "message": "تبدأ من 2,490$ تُدفع سنويًا",
+    "description": "شروط تسعير CodePushGo، خطة Enterprise؛ من مصدر المقارنة المؤرخ"
+  },
+  "docs.compare.note.cresc.0": {
+    "message": "1K استعلام يوميًا، و3 تطبيقات",
+    "description": "شروط تسعير Cresc، خطة Free؛ من مصدر المقارنة المؤرخ"
+  },
+  "docs.compare.note.cresc.1": {
+    "message": "10K استعلامات يوميًا، و5 تطبيقات",
+    "description": "شروط تسعير Cresc، خطة Standard؛ من مصدر المقارنة المؤرخ"
+  },
+  "docs.compare.note.cresc.2": {
+    "message": "100K استعلام يوميًا، و10 تطبيقات",
+    "description": "شروط تسعير Cresc، خطة Premium؛ من مصدر المقارنة المؤرخ"
+  },
+  "docs.compare.note.cresc.3": {
+    "message": "1M استعلام يوميًا، و50 تطبيقًا",
+    "description": "شروط تسعير Cresc، خطة Pro؛ من مصدر المقارنة المؤرخ"
+  },
+  "docs.compare.note.cresc.4": {
+    "message": "10M استعلامات يوميًا",
+    "description": "شروط تسعير Cresc، خطة Max؛ من مصدر المقارنة المؤرخ"
+  },
+  "docs.compare.note.cresc.5": {
+    "message": "100M استعلام يوميًا",
+    "description": "شروط تسعير Cresc، خطة Ultra؛ من مصدر المقارنة المؤرخ"
+  },
+  "docs.compare.note.stallion.0": {
+    "message": "10,000 مستخدم نشط شهريًا، وتنزيل 50 GB شهريًا",
+    "description": "شروط تسعير Stallion، خطة Free؛ من مصدر المقارنة المؤرخ"
+  },
+  "docs.compare.note.stallion.1": {
+    "message": "تعرض الصفحة 64$ مشطوبة بجانب 51$ شهريًا؛ 100,000 مستخدم نشط شهريًا، وتنزيل 2 TB شهريًا",
+    "description": "شروط تسعير Stallion، خطة Pro؛ من مصدر المقارنة المؤرخ"
+  },
+  "docs.compare.note.stallion.2": {
+    "message": "السعر عند الطلب فقط؛ أكثر من 1,000,000 مستخدم نشط شهريًا",
+    "description": "شروط تسعير Stallion، خطة Enterprise؛ من مصدر المقارنة المؤرخ"
+  },
+  "docs.compare.note.stallion.3": {
+    "message": "السعر عند الطلب فقط",
+    "description": "شروط تسعير Stallion، خطة On-Premise؛ من مصدر المقارنة المؤرخ"
+  },
+  "docs.compare.note.codemagic-patch.0": {
+    "message": "أول 100K مستخدم نشط شهريًا مجانًا، ثم 99$ شهريًا لكل 100K مستخدم نشط شهريًا إضافي",
+    "description": "شروط تسعير Codemagic Patch، خطة Hosted Patch؛ من مصدر المقارنة المؤرخ"
+  },
+  "docs.compare.note.codemagic-patch.1": {
+    "message": "السعر عند الطلب فقط؛ لم يُذكر على صفحة Patch",
+    "description": "شروط تسعير Codemagic Patch، خطة Self-hosted؛ من مصدر المقارنة المؤرخ"
+  },
+  "docs.compare.note.appcircle-codepush.0": {
+    "message": "السعر عند الطلب فقط؛ تُعرض الخطة بوصفها مجانية دائمًا مع ترخيص سنوي، من دون مبالغ منشورة",
+    "description": "شروط تسعير Appcircle CodePush، خطة Starter؛ من مصدر المقارنة المؤرخ"
+  },
+  "docs.compare.note.appcircle-codepush.1": {
+    "message": "السعر عند الطلب فقط",
+    "description": "شروط تسعير Appcircle CodePush، خطة Corporate؛ من مصدر المقارنة المؤرخ"
+  },
+  "docs.compare.note.appsonair.0": {
+    "message": "10 إصدارات CodePush شهريًا، و1,000 تنزيل حزمة شهريًا، وتطبيق واحد",
+    "description": "شروط تسعير AppsOnAir، خطة Free؛ من مصدر المقارنة المؤرخ"
+  },
+  "docs.compare.note.appsonair.1": {
+    "message": "السعر عند الطلب فقط؛ تعرض الصفحة أكثر من مبلغ شهري لهذه الخطة، مع 500,000 تنزيل حزمة شهريًا",
+    "description": "شروط تسعير AppsOnAir، خطة Pro؛ من مصدر المقارنة المؤرخ"
+  },
+  "docs.compare.note.appsonair.2": {
+    "message": "السعر عند الطلب فقط؛ تعرض الصفحة أكثر من مبلغ شهري لهذه الخطة، مع 2,000,000 تنزيل حزمة شهريًا",
+    "description": "شروط تسعير AppsOnAir، خطة Pro Plus؛ من مصدر المقارنة المؤرخ"
+  },
+  "docs.compare.note.appsonair.3": {
+    "message": "السعر عند الطلب فقط",
+    "description": "شروط تسعير AppsOnAir، خطة Enterprise؛ من مصدر المقارنة المؤرخ"
+  },
+  "docs.compare.note.hot-updater.0": {
+    "message": "رخصة MIT مع شرط لإعادة بيع الاستضافة؛ وتدفع تكاليف سحابتك بنفسك",
+    "description": "شروط تسعير Hot Updater، خطة Self-hosted؛ من مصدر المقارنة المؤرخ"
+  },
+  "docs.compare.note.code-push-server.0": {
+    "message": "رخصة MIT؛ أُرشف المستودع في 2025-05-20، وأُوقفت خدمة App Center CodePush المستضافة في 2025-03-31",
+    "description": "شروط تسعير Microsoft code-push-server، خطة Self-hosted؛ من مصدر المقارنة المؤرخ"
+  },
+  "docs.compare.note.capawesome-app-update-review.0": {
+    "message": "رخصة MIT على npm؛ لا تقدم هاتان الحزمتان خدمة تحديث ويب مباشر",
+    "description": "شروط تسعير Capawesome App Update and App Review plugins، خطة Plugins؛ من مصدر المقارنة المؤرخ"
+  }
+}

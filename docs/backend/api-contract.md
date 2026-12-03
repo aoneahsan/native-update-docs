@@ -10,7 +10,7 @@ last_update:
 
 # API Contract
 
-This page is the wire-format reference. It documents every endpoint the SDK calls, the headers it sends, the response shapes it expects, the error envelopes it tolerates, and the field-by-field semantics. Match this contract and any backend works — the hosted service, the Express example, and your own custom server are all interchangeable behind the same `serverUrl`.
+This page describes the v5 device update check and the hosted service's companion routes. A self-hosted backend can implement the same device contract, but the small Express example omits hosted-service controls and its upload route is different from the hosted Management API.
 
 The contract is small but exact: deviating from a field name silently breaks the SDK's parsing, and the SDK does not log helpful errors for malformed responses. Read this page in full before writing or auditing a backend.
 
@@ -22,26 +22,25 @@ Managing releases — uploading a bundle, publishing, promoting, adjusting a rol
 
 ## Conventions
 
-All endpoints are JSON over HTTPS. HTTP-only is fine for local dev, but never in production — the SDK refuses bundle downloads from non-HTTPS URLs on iOS (App Transport Security) and emits a warning on Android.
+Use HTTPS for the device-facing update server and bundle downloads. The SDK rejects non-HTTPS update URLs; the CLI's local inspection server is not a v5 device backend.
 
-The base URL is the `serverUrl` in your `native-update.config.js`. Paths in this document are relative to that base. The hosted SaaS uses `https://nativeupdatebe.aoneahsan.com`; replace with your own.
+The base URL is the `serverUrl` passed to `NativeUpdate.initialize()`. Device paths below are relative to it. For the hosted service, use `https://nativeupdatebe.aoneahsan.com/api`; the SDK appends `/v1/updates/check`. A self-hosted server may use an origin without `/api`, as the Express example does.
 
 Successful responses use `200 OK` even when there is no update — the SDK distinguishes "no update" from "endpoint broken" by the response body's `available` flag, not by HTTP status. Reserve `4xx` and `5xx` for actual failures.
 
-All timestamps are ISO 8601 with timezone (`2026-05-11T12:34:56.000Z`). Don't ship Unix epochs — the SDK parses ISO strings only.
+Use ISO 8601 timestamps with a timezone for optional expiry fields such as `expiresAt`.
 
 ## Authentication
 
-Two auth schemes ride on different paths:
+The app API key and management token have different roles:
 
 | Path prefix | Auth | Use |
 |---|---|---|
-| `/api/v1/*` | `X-API-Key: <key>` header | Mobile-app-side endpoints called by the SDK. |
-| `/api/v1/bundles/{id}/download` | Signed URL query string (no header) | Bundle download. The signed URL is returned by `/api/v1/updates/check`. |
-| `/api/dashboard/*` | `Authorization: Bearer <firebase-id-token>` | Web dashboard endpoints called by the operator's browser. |
-| `/api/admin/*` | `Authorization: Bearer <firebase-id-token>` plus admin claim | Cross-tenant admin operations. |
+| `{serverUrl}/v1/updates/check` | `X-API-Key: <key>` header | Device availability check. |
+| Signed `downloadUrl` from the check response | Signed URL query string | Normal hosted bundle download through the backend. The underlying FilesHub object is public if its direct URL is disclosed. |
+| Hosted Management API | `nu_pat_…` access token | CLI release management; see [Public Management API](/public-api/overview). |
 
-The SDK only talks to `/api/v1/*` and the signed download URL. The dashboard / admin endpoints are out of scope for an SDK-only backend; only implement them if you are also building the dashboard.
+The SDK checks for updates with the app API key and follows the returned download URL. The app key cannot upload or publish bundles. The hosted dashboard and its authentication are outside the device wire contract.
 
 ### API key requirements
 
@@ -74,7 +73,7 @@ The cheap uptime check. No auth. Used by external uptime monitors and post-deplo
 
 All four fields are optional in custom backends — the SDK never reads this endpoint, only your monitoring does. Return whatever helps you debug a wedged deploy.
 
-## Endpoint: `GET /api/v1/updates/check`
+## Endpoint: `GET {serverUrl}/v1/updates/check`
 
 The endpoint the SDK calls on every `sync()` or `checkForUpdate()`. The most important endpoint in the whole contract.
 
@@ -134,7 +133,7 @@ A server you run yourself never needs to send it.
   "available": true,
   "version": "1.4.0",
   "bundleId": "0193abcd-ef01-7000-8000-aaaaaaaaaaaa",
-  "downloadUrl": "https://updates.example.com/api/v1/bundles/42/download?signature=…&expires=…",
+  "downloadUrl": "https://updates.example.com/v1/bundles/42/download?signature=…&expires=…",
   "checksum": "5f3a…b8d1",
   "signature": "AbCdEf…==",
   "signatureAlgorithm": "RSA-SHA256",
@@ -146,7 +145,7 @@ A server you run yourself never needs to send it.
   "delta": {
     "format": "NUDELTA/1",
     "fromVersion": "1.3.0",
-    "patchUrl": "https://updates.example.com/api/v1/delta-patches/7/download?signature=…&expires=…",
+    "patchUrl": "https://updates.example.com/v1/delta-patches/7/download?signature=…&expires=…",
     "patchSize": 241391,
     "patchChecksum": "9f40…2c31",
     "targetChecksum": "5f3a…b8d1"
@@ -160,7 +159,7 @@ Field semantics:
 
 `bundleId` (string, required) — the bundle's UUID. The analytics endpoints key off this. The hosted service generates UUIDv7 — any UUID works, but it must be stable per bundle and unique across all bundles.
 
-`downloadUrl` (string, required) — absolute URL. **Cannot be a relative path.** The SDK opens it directly. Must be short-lived in production; the SDK does not refresh it.
+`downloadUrl` (string, required) — absolute URL. **Cannot be a relative path.** The SDK opens it directly. The hosted backend signs this route with a configurable lifetime, normally 30 minutes; the SDK does not refresh it. A self-hosted backend may implement its own access model. The underlying hosted FilesHub object remains public if its direct URL is disclosed.
 
 `checksum` (string, required for signature verification) — SHA-256 of the bundle ZIP, hex-encoded lowercase. The SDK re-hashes the downloaded ZIP and refuses to apply if the hashes don't match.
 
@@ -170,7 +169,7 @@ Field semantics:
 
 `size` (number, required) — bytes. Drives the download progress callback's percentage.
 
-`mandatory` (boolean, optional) — when `true`, the SDK applies the bundle on the next app launch without prompting the user. Default `false`.
+`mandatory` (boolean, optional) — metadata for the host app's update policy. Native `sync()` only checks availability; the app must decide when to download and apply the bundle. Default `false`.
 
 `releaseNotes` (string, optional) — human-readable string. Free-form; the SDK passes it through to your in-app update prompt as-is.
 
@@ -191,7 +190,7 @@ Error envelope (consistent across all endpoints):
 { "error": { "code": "MISSING_DEVICE_ID", "message": "X-Device-ID header is required" } }
 ```
 
-## Endpoint: `GET /api/v1/bundles/{build}/download`
+## Endpoint: signed `GET /v1/bundles/{build}/download`
 
 Streams the bundle ZIP. Auth is via a signed query string — `signature=`, `expires=`, plus the payload (`app_id`, `checksum`, `device`) baked in at URL generation time.
 

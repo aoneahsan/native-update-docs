@@ -1,0 +1,62 @@
+---
+title: "Capawesome CloudからNative Updateへ移行"
+sidebar_label: "Capawesome Cloud"
+description: "CapacitorアプリをCapawesome Cloud Live Updatesからnative-updateへ移す手順。新しい署名キー、チャネル、1回のストアリリースが必要です。料金と機能の確認日も掲載。"
+keywords: [Capawesome Cloudの代替, Capawesomeライブ更新の移行, Capacitor OTA]
+last_update:
+  date: 2026-11-07
+  author: Native Update team
+---
+
+import {CheckedLine, CompareFacts, RivalLink} from '@site/src/components/CompareFacts';
+
+# Capawesome Cloudから移行
+
+<CheckedLine slug="capawesome-cloud" />
+
+Capawesome CloudもRSAキーペアでバンドルに署名するため、配信の手順は似ています。ただし古いキーは再利用せず、Native Update用に新しく作ってください。それぞれのサービスのバンドルを、それぞれ専用のキーで検証できるようにします。
+
+Capawesomeで独自CDNにバンドルを置いていて、その構成を維持したい場合は、先に[バックエンドの概要](/backend/overview)をご覧ください。Native Updateでは[API契約](/backend/api-contract)に沿って独自サーバーを運用する必要があり、保存先の設定変更より作業が増えます。
+
+## 1. 新しいキーペアとプラグインを用意
+
+```bash
+yarn add native-update
+npx cap sync
+npx native-update keys generate --type rsa --size 4096
+```
+
+対応バージョンは[インストールページ](/getting-started/installation)で確認してください。[ダッシュボード](https://nativeupdate.aoneahsan.com/login)でアプリを追加し、発行されたAPIキーをコピーします。
+
+## 2. Capawesomeのライブ更新コードを置き換える
+
+起動時のCapawesomeライブ更新呼び出しを外し、[クイックスタート](/getting-started/quick-start)に従います。現在のバンドルの起動を確認してから、更新の有無を確認し、利用可能ならダウンロードして次回起動用に準備します。
+
+```ts
+await NativeUpdate.notifyAppReady();
+const update = await NativeUpdate.checkForUpdate();
+if (update.available) {
+  const bundle = await NativeUpdate.downloadUpdate();
+  await NativeUpdate.set({ ...bundle, applyOn: 'next-start' });
+}
+```
+
+ほかのCapawesomeプラグインはそのまま利用できます。App UpdateやApp Reviewも使っている場合は、[こちらのページ](/compare/capawesome-app-update-review)をご覧ください。
+
+## 3. 配信先を作り直す
+
+開発、ステージング、本番、顧客ごとの配信先を[チャネル](/how-to/manage-channels)として作り直します。配信割合はリリースごとに指定します。
+
+## 4. ストア向けビルドを1回公開し、その後CIからOTA更新
+
+古いプラグインを外したストア向けビルドを公開します。その後は次のコマンドで配信します。
+
+```bash
+npx native-update deploy ./dist --app 550e8400-e29b-41d4-a716-446655440000 --rollout 5 --wait
+```
+
+先にCIで[トークンとCLI](/reference/cli/deploy)を設定してください。ロールバックは[リリースとチャネルごと](/how-to/roll-back-bundle)に行います。
+
+## 確認日付きの事実
+
+<CompareFacts slug="capawesome-cloud" />

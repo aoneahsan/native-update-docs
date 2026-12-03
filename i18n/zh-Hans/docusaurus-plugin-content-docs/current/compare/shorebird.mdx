@@ -1,0 +1,27 @@
+---
+title: "Shorebird 与 Native Update"
+sidebar_label: "Shorebird"
+description: "Shorebird 能在各平台修补已编译的 Dart；Native Update 在 Android Flutter 应用中发送已签名资源，也能为侧载构建更新 Dart。"
+keywords: [shorebird alternative, flutter code push, capacitor ota]
+last_update:
+  date: 2026-11-20
+  author: Native Update team
+---
+
+import {CheckedLine, CompareFacts, RivalLink} from '@site/src/components/CompareFacts';
+
+# Shorebird 与 Native Update
+
+<CheckedLine slug="shorebird" />
+
+Shorebird 修补 Flutter 应用中已编译的 Dart。它的免费 Hobby 方案每月包含 5,000 次补丁安装。Capacitor 更新包只有 HTML、CSS 和 JavaScript，不能代替 Flutter 的 Dart 更新；两种服务处理的问题不同。
+
+## Flutter 的两种更新任务
+
+Shorebird 可以修补从 App Store 和 Google Play 安装的 Flutter 应用的 Dart 代码。Native Update 不会在来自 Google Play 的应用中加载下载的 Dart 代码，而且 Flutter 包的 iOS 更新尚未就绪。对于这些安装方式，请使用 Shorebird。
+
+[Flutter SDK](/frameworks/flutter)在 Android 上处理另外两件事：替换应用读取的图片、配置和文案等文件，并在每次冷启动时验证签名；对于您自行分发的应用（直接安装的 APK、企业发布或测试组），它还可以替换 Dart 代码。[ `bundle flutter-patch`](/reference/cli/bundle-flutter-patch)把发布 APK 转为补丁，且仅能在匹配的 Flutter 引擎上运行。
+
+## 已核对的资料
+
+<CompareFacts slug="shorebird" />

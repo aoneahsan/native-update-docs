@@ -1,0 +1,29 @@
+---
+title: "Codemagic Patch 与 Native Update"
+sidebar_label: "Codemagic Patch"
+description: "Codemagic Patch 从 Codemagic 构建服务向 React Native 应用发送 OTA 更新，提供托管和自建方式。Native Update 的 Android SDK 可接在任意构建流程后。"
+keywords: [codemagic patch alternative, react native ota self hosted]
+last_update:
+  date: 2026-11-20
+  author: Native Update team
+---
+
+import {CheckedLine, CompareFacts, RivalLink} from '@site/src/components/CompareFacts';
+
+# Codemagic Patch 与 Native Update
+
+<CheckedLine slug="codemagic-patch" />
+
+Codemagic Patch 由 Codemagic 构建服务的团队提供，向 React Native 应用（包括 Expo 应用）发送 OTA 更新。它有托管版，前 100,000 月活跃用户免费；也可以通过 Docker Compose 自行部署。
+
+## Codemagic 构建之后
+
+您可以继续用 Codemagic 构建。[React Native SDK](/frameworks/react-native)不限制原生应用在哪里构建：构建后加一个 [`deploy`](/reference/cli/deploy) 步骤，就能在 Android 上加载已签名的更新包。Expo 尚未经过我们的测试，SDK 的 iOS 更新也尚未就绪；需要这些能力的应用应继续使用 Patch。
+
+[CI 指南](/how-to/ci-cd-github-actions)说明发布步骤应放在构建流程的哪里。
+
+## 已核对的资料
+
+我们核对的 Codemagic 页面没有说明设备验签、自动回滚、差分更新、应用内商店更新、评价提示、后台检查，或对 Capacitor、Flutter 和原生应用的支持，因此不列出这些项目。
+
+<CompareFacts slug="codemagic-patch" hideNotStated />

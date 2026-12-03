@@ -1,0 +1,29 @@
+---
+title: "CodePushGo وNative Update"
+sidebar_label: "CodePushGo"
+description: "يشفّر CodePushGo حزم React Native عبر قنوات التطوير والتجريب والإنتاج. يوقّع SDK لدينا الحزم بدلًا من تشفيرها على Android. حقائق مؤرخة."
+keywords: [بديل codepushgo, تحديثات react native المباشرة]
+last_update:
+  date: 2026-11-20
+  author: Native Update team
+---
+
+import {CheckedLine, CompareFacts, RivalLink} from '@site/src/components/CompareFacts';
+
+# CodePushGo وNative Update
+
+<CheckedLine slug="codepushgo" />
+
+يبيع CodePushGo تحديثات مباشرة مستضافة لـReact Native، بقنوات للتطوير والتجريب والإنتاج وتسليم مشفّر، بسعر 12 دولارًا شهريًا مع فوترة سنوية. إذا كان تطبيقك يحدّث على Android، فقارنه مع SDK لدينا والخدمات الأخرى في [القائمة](/compare). وإذا كان يحتاج أيضًا إلى تحديثات مباشرة على iOS، فاحتفظ بمزوّد iOS حاليًا.
+
+## التوقيع بدلًا من التشفير
+
+يمكن نقل تطبيق React Native على Android: يحمّل [SDK لـReact Native](/frameworks/react-native) حزمة موقّعة من Native Update، ويحتفظ بالحزمة المضمنة في ملف APK خيارًا احتياطيًا. جانب iOS غير جاهز، لذا يبقى التطبيق الذي يحتاج إلى تحديثات iOS على CodePushGo.
+
+الفرق الذي ينبغي معرفته: يشفّر CodePushGo الحزم كي لا يقرأها سوى تطبيقك. نوقّع الحزم، ويرفض الجهاز الحزمة التي لا يطابق توقيعها أو بصمتها المتوقع؛ يوضح [التوقيع وسلامة الحزمة](/concepts/bundle-integrity-and-signing) حدود هذه الحماية. تتوفر هنا أيضًا قنوات التطوير والاختبار المرحلي والإنتاج.
+
+## الحقائق وتاريخ التحقق
+
+لم تذكر صفحات CodePushGo التراجع التلقائي، أو التحديثات الجزئية، أو الاستضافة الذاتية، أو تحديث المتجر داخل التطبيق، أو طلب التقييم، أو الفحص في الخلفية، أو CLI مع API إدارة عبر HTTP، أو دعم Capacitor وFlutter والتطبيقات الأصلية، أو خطة مجانية. لذلك لم نضمّن صفوفًا لهذه البنود.
+
+<CompareFacts slug="codepushgo" hideNotStated />

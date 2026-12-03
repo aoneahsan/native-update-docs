@@ -1,0 +1,29 @@
+---
+title: "Appcircle CodePush y Native Update"
+sidebar_label: "Appcircle CodePush"
+description: "Appcircle CodePush integra OTA en una plataforma CI/CD de React Native, también en Kubernetes u OpenShift. Nuestro SDK publica versiones tras cualquier proceso de compilación en Android. Datos fechados."
+keywords: [alternativa a Appcircle CodePush, React Native OTA empresarial]
+last_update:
+  date: 2026-11-20
+  author: Equipo de Native Update
+---
+
+import {CheckedLine, CompareFacts, RivalLink} from '@site/src/components/CompareFacts';
+
+# Appcircle CodePush y Native Update
+
+<CheckedLine slug="appcircle-codepush" />
+
+Appcircle integra las actualizaciones OTA de React Native en la misma plataforma que compila y distribuye la aplicación; también puede ejecutarse en Kubernetes u OpenShift dentro de su empresa. Los porcentajes de despliegue y las reversiones están junto al proceso de compilación. Nosotros no compilamos aplicaciones: nuestro SDK de React Native gestiona las actualizaciones en vivo de Android después de su proceso actual.
+
+## Conservar el proceso, cambiar el actualizador
+
+Appcircle compila y distribuye; nosotros no. Si quiere conservar su proceso y cambiar solo las actualizaciones en vivo, puede hacerlo en una aplicación React Native para Android: el [SDK de React Native](/frameworks/react-native) carga un paquete firmado y un paso de [`deploy`](/reference/cli/deploy) lo publica tras la compilación. iOS aún no está listo; una aplicación que necesite actualizaciones allí debe mantener Appcircle.
+
+[Cómo funcionan las actualizaciones OTA](/concepts/how-ota-updates-work) explica qué puede cambiar un paquete y qué no.
+
+## Datos con fecha
+
+Las páginas de Appcircle no indicaban firma verificada en el dispositivo, reversión automática, actualizaciones delta, actualización de tienda dentro de la aplicación, solicitudes de reseña, comprobaciones en segundo plano, CLI y API HTTP de gestión ni compatibilidad con Capacitor, Flutter o aplicaciones nativas; por eso no incluimos esas filas.
+
+<CompareFacts slug="appcircle-codepush" hideNotStated />

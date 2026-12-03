@@ -1,0 +1,62 @@
+---
+title: "Capawesome Cloud से Native Update पर आना"
+sidebar_label: "Capawesome Cloud"
+description: "Capacitor ऐप को Capawesome Cloud Live Updates से native-update पर लाएँ: नई हस्ताक्षर कुंजी, नए चैनल और एक स्टोर रिलीज़। दिनांक सहित प्लान कीमतें और सुविधाएँ।"
+keywords: [capawesome cloud alternative, capawesome live updates migration, capacitor ota]
+last_update:
+  date: 2026-11-07
+  author: Native Update team
+---
+
+import {CheckedLine, CompareFacts, RivalLink} from '@site/src/components/CompareFacts';
+
+# Capawesome Cloud से आना
+
+<CheckedLine slug="capawesome-cloud" />
+
+Capawesome Cloud भी RSA कुंजी जोड़ी से बंडलों पर हस्ताक्षर करता है, इसलिए रिलीज़ प्रक्रिया परिचित लगेगी। पुरानी कुंजी दोबारा न लगाएँ। Native Update के लिए नई जोड़ी बनाएँ, ताकि हर सेवा के बंडल केवल उसी सेवा की कुंजी से सत्यापित हों।
+
+आप Capawesome के माध्यम से अपने CDN पर बंडल होस्ट करते हैं और यही ढाँचा रखना चाहते हैं तो पहले [बैकएंड परिचय](/backend/overview) पढ़ें। Native Update पर इसके लिए [API अनुबंध](/backend/api-contract) के अनुसार अपना सर्वर चलाना होगा; यह केवल स्टोरेज सेटिंग बदलने से अधिक काम है।
+
+## 1. नई कुंजी जोड़ी और प्लगइन
+
+```bash
+yarn add native-update
+npx cap sync
+npx native-update keys generate --type rsa --size 4096
+```
+
+संस्करणों के लिए [इंस्टॉलेशन पेज](/getting-started/installation) देखें। [डैशबोर्ड](https://nativeupdate.aoneahsan.com/login) में ऐप जोड़ें और उसकी API कुंजी कॉपी करें।
+
+## 2. Capawesome का Live Update कोड बदलें
+
+बूट कोड से Capawesome की Live Update कॉल हटाकर [त्वरित शुरुआत](/getting-started/quick-start) अपनाएँ। मौजूदा बंडल की पुष्टि करें, फिर उपलब्ध अपडेट जाँचें, डाउनलोड करें और अगली शुरुआत के लिए तैयार करें:
+
+```ts
+await NativeUpdate.notifyAppReady();
+const update = await NativeUpdate.checkForUpdate();
+if (update.available) {
+  const bundle = await NativeUpdate.downloadUpdate();
+  await NativeUpdate.set({ ...bundle, applyOn: 'next-start' });
+}
+```
+
+आपके अन्य Capawesome प्लगइन वैसे ही रहेंगे। उसके App Update या App Review प्लगइन भी हैं तो [यह पेज](/compare/capawesome-app-update-review) देखें।
+
+## 3. रिलीज़ ट्रैक फिर बनाएँ
+
+डेव, स्टेजिंग, प्रोडक्शन और ग्राहक-विशेष ट्रैक [चैनल](/how-to/manage-channels) बनते हैं। हर रिलीज़ पर दिए प्रतिशत से रोलआउट शुरू होता है।
+
+## 4. एक स्टोर बिल्ड, फिर CI से OTA
+
+पुराना प्लगइन एक स्टोर बिल्ड में हटेगा। उसके बाद:
+
+```bash
+npx native-update deploy ./dist --app 550e8400-e29b-41d4-a716-446655440000 --rollout 5 --wait
+```
+
+पहले CI में [टोकन और CLI](/reference/cli/deploy) तैयार करें। कोई रिलीज़ खराब हो तो [उसकी डिलीवरी रोकें और पहले से इंस्टॉल डिवाइसों को सँभालें](/how-to/roll-back-bundle)।
+
+## दिनांक सहित तथ्य
+
+<CompareFacts slug="capawesome-cloud" />

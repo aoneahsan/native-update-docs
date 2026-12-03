@@ -1,0 +1,29 @@
+---
+title: "CrescとNative Update"
+sidebar_label: "Cresc"
+description: "CrescはReact Native向けOTAを1日あたりの更新確認数で計測し、月額固定料金で提供します。Native UpdateのReact Native SDKは月間アクティブユーザー数を数えます。"
+keywords: [Crescの代替, React Native OTA]
+last_update:
+  date: 2026-11-20
+  author: Native Update team
+---
+
+import {CheckedLine, CompareFacts, RivalLink} from '@site/src/components/CompareFacts';
+
+# CrescとNative Update
+
+<CheckedLine slug="cresc" />
+
+Crescは月間アクティブユーザー数ではなく、1日あたりの更新確認数で計測する月額固定料金です。Native Updateとは料金の数え方が違います。React Nativeに対応し、すべての料金帯にCDNの通信量が含まれます。
+
+## 料金の数え方が違う
+
+AndroidのReact Nativeアプリは[React Native SDK](/frameworks/react-native)でNative Updateを利用できます。iOS対応はまだ完成していないため、現在iOS更新が必要なアプリにはCrescを使い続けてください。
+
+より大きな違いは請求基準です。Crescは1日の更新確認回数、当社はプランごとの月間アクティブユーザー数を数えます。比較前に[プランと上限](/backend/plans-and-limits)をご覧ください。1日の確認回数とアクティブユーザー数は簡単には換算できません。
+
+## 確認日付きの事実
+
+Crescのページには、端末側での署名検証、自動または手動のロールバック、割合を指定した配信、チャネル、差分更新、自己ホスト、アプリ内ストア更新、レビューの案内、バックグラウンド確認、CLIとHTTP管理API、Capacitor・Flutter・ネイティブアプリへの対応の記載がありませんでした。そのため、これらの行は掲載していません。
+
+<CompareFacts slug="cresc" hideNotStated />

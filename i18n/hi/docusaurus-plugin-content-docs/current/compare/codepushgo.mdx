@@ -1,0 +1,29 @@
+---
+title: "CodePushGo और Native Update"
+sidebar_label: "CodePushGo"
+description: "CodePushGo विकास, beta और production चैनल पर React Native बंडल को encrypt करता है। हमारा Android React Native SDK encryption के बजाय हस्ताक्षर उपयोग करता है। दिनांक सहित तथ्य।"
+keywords: [codepushgo alternative, react native live updates]
+last_update:
+  date: 2026-11-20
+  author: Native Update team
+---
+
+import {CheckedLine, CompareFacts, RivalLink} from '@site/src/components/CompareFacts';
+
+# CodePushGo और Native Update
+
+<CheckedLine slug="codepushgo" />
+
+CodePushGo React Native के लिए होस्टेड live update, development, beta और production चैनल तथा encrypted वितरण देता है। सालाना बिल पर मूल्य $12 प्रति माह है। Android पर अपडेट होने वाले React Native ऐप की तुलना हमारे SDK और [पूरी सूची](/compare) से करें। iOS live update भी चाहिए तो अभी iOS सेवा बनाए रखें।
+
+## हस्ताक्षर, encryption नहीं
+
+Android का React Native ऐप [React Native SDK](/frameworks/react-native) से Native Update का हस्ताक्षरित बंडल लोड कर सकता है और APK में आए बंडल को fallback रखता है। iOS अभी तैयार नहीं है; iOS अपडेट के लिए CodePushGo बनाए रखें।
+
+स्थानांतरण से पहले मुख्य अंतर समझें: CodePushGo बंडल encrypt करता है ताकि केवल आपका ऐप उन्हें पढ़ सके। हम हस्ताक्षर करते हैं; डिवाइस बेमेल हस्ताक्षर या चेकसम वाले बंडल को अस्वीकार करता है। [हस्ताक्षर और अखंडता](/concepts/bundle-integrity-and-signing) इसकी सुरक्षा और सीमा बताता है। यहाँ भी development, staging और production चैनल हैं।
+
+## दिनांक सहित तथ्य
+
+CodePushGo के पन्नों पर अपने आप rollback, delta अपडेट, अपना सर्वर, ऐप के भीतर स्टोर अपडेट, समीक्षा अनुरोध, पृष्ठभूमि जाँच, CLI के साथ HTTP प्रबंधन API, Capacitor, Flutter या मूल ऐप समर्थन, या निःशुल्क योजना नहीं बताई गई। इसलिए वे पंक्तियाँ नीचे नहीं हैं।
+
+<CompareFacts slug="codepushgo" hideNotStated />

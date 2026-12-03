@@ -10,7 +10,7 @@ last_update:
 
 # Security — Error Codes
 
-`UpdateErrorCode` is the canonical enum the plugin throws for every typed failure across all four feature areas. Errors come back as `UpdateError` objects:
+`UpdateErrorCode` lists the SDK's named error categories. Some methods return an `UpdateError` object inside a result; others reject. Native bridge rejections and web errors do not always have the same JavaScript shape, so inspect an unknown rejection before reading its `code`.
 
 ```typescript
 interface UpdateError {
@@ -28,16 +28,17 @@ import { NativeUpdate, UpdateErrorCode } from 'native-update';
 try {
   await NativeUpdate.sync();
 } catch (e) {
-  const err = e as { code: UpdateErrorCode; message: string };
-  switch (err.code) {
+  const code = typeof e === 'object' && e !== null && 'code' in e
+    ? e.code : undefined;
+  switch (code) {
     case UpdateErrorCode.NETWORK_ERROR:
       retryLater();
       break;
     case UpdateErrorCode.SIGNATURE_ERROR:
-      reportToSentry(err);
+      reportUpdateFailure(e);
       break;
     default:
-      logUnknown(err);
+      logUnknown(e);
   }
 }
 ```
@@ -50,7 +51,7 @@ try {
 |---|---|---|---|
 | `NETWORK_ERROR` | `'NETWORK_ERROR'` | DNS failure, no internet, captive portal, TLS handshake failure | Retry with exponential backoff. Fail open to "no update available" — do not block the user. |
 | `SERVER_ERROR` | `'SERVER_ERROR'` | Update server returned 5xx | Retry; alert your monitoring on persistent 5xx. |
-| `TIMEOUT_ERROR` | `'TIMEOUT_ERROR'` | Default timeout exceeded | Increase `downloadTimeout` in `PluginInitConfig` or move to `BACKGROUND` strategy so a long download does not block the foreground. |
+| `TIMEOUT_ERROR` | `'TIMEOUT_ERROR'` | A request or download exceeded its timeout | Check server response time and network conditions; adjust `downloadTimeout` if a large bundle needs it. |
 
 ---
 
@@ -60,7 +61,7 @@ try {
 |---|---|---|---|
 | `DOWNLOAD_ERROR` | `'DOWNLOAD_ERROR'` | Generic download failure (TLS aborted, premature close, content-length mismatch) | Retry; if persistent, check server logs for connection-level issues. |
 | `STORAGE_ERROR` | `'STORAGE_ERROR'` | Cannot write to the app sandbox (full disk, permission revoked) | Call `delete()` to free old bundles; surface a "low storage" UI to the user. |
-| `SIZE_LIMIT_EXCEEDED` | `'SIZE_LIMIT_EXCEEDED'` | Bundle exceeds `maxBundleSize` config or platform-imposed cellular cap | Slim the bundle; raise `maxBundleSize` only if you have validated the bundle is honestly that large. |
+| `SIZE_LIMIT_EXCEEDED` | `'SIZE_LIMIT_EXCEEDED'` | Bundle exceeds the configured or native size cap | Slim the bundle; raise `maxBundleSize` only after checking the actual bundle size and device limits. |
 
 ---
 
@@ -72,7 +73,7 @@ These are the codes you should treat as alerts — they often indicate either mi
 |---|---|---|---|
 | `VERIFICATION_ERROR` | `'VERIFICATION_ERROR'` | Umbrella — verification failed but the SDK could not pinpoint which step | Inspect `error.details` for the specific step. |
 | `CHECKSUM_ERROR` | `'CHECKSUM_ERROR'` | Computed checksum did not match expected | The bundle was modified after signing. Re-sign and re-upload. Investigate intermediate caches / proxies. |
-| `SIGNATURE_ERROR` | `'SIGNATURE_ERROR'` | Public key did not verify the signature over the checksum | Confirm the public key in `LiveUpdateConfig.publicKey` matches the private key used by the CLI `bundle sign` step. |
+| `SIGNATURE_ERROR` | `'SIGNATURE_ERROR'` | Public key did not verify the signature of the signed bundle bytes | Confirm the public key supplied at initialization matches the private key used by `bundle sign`. |
 | `INSECURE_URL` | `'INSECURE_URL'` | HTTP (not HTTPS) URL passed to a download method | Use HTTPS. iOS App Transport Security would block plain HTTP anyway. |
 | `INVALID_CERTIFICATE` | `'INVALID_CERTIFICATE'` | TLS certificate failed pinning check or chain validation | Renew + re-pin. See [Certificate pinning](./certificate-pinning). |
 | `PATH_TRAVERSAL` | `'PATH_TRAVERSAL'` | Bundle ZIP contained an entry that resolves outside the install directory (e.g. `../../etc/passwd`) | Treat as adversarial — alert your monitoring. The bundle is rejected before any byte is written. |
@@ -93,7 +94,7 @@ These are the codes you should treat as alerts — they often indicate either mi
 
 | Code | Wire value | When | Remediation |
 |---|---|---|---|
-| `PERMISSION_DENIED` | `'PERMISSION_DENIED'` | OS denied a required permission (notifications, exact alarms, etc.) | Inspect `error.details` for which permission. Render a rationale UI before re-prompting. |
+| `PERMISSION_DENIED` | `'PERMISSION_DENIED'` | OS denied an operation that needs permission | Inspect the method and platform response before requesting permission again. WorkManager periodic checks do not require exact-alarm permission. |
 
 ---
 
@@ -160,7 +161,7 @@ try {
 }
 ```
 
-Both styles work — the `code` field is always populated even on instances of the typed classes.
+The exported error classes are useful on the web side. A native bridge rejection may arrive as a different JavaScript object; guard its shape and log the original failure before branching on a code.
 
 ---
 

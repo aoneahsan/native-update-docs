@@ -26,8 +26,8 @@ The result of [`getAppUpdateInfo()`](./methods#getappupdateinfo). Most fields ar
 |---|---|---|---|
 | `updateAvailable` | `boolean` | yes | `true` if a newer binary version exists in the store. |
 | `currentVersion` | `string` | yes | Version of the currently installed binary, as reported by the platform. |
-| `availableVersion` | `string` | no | Version available in the store (only when `updateAvailable` is `true`). |
-| `updatePriority` | `number` | no | Play priority 0–5. Always populated on Android when an update is available; never populated on iOS / web. See [Update priorities](./overview#update-priorities-android). |
+| `availableVersion` | `string` | no | Android reports Play's available version **code** as a string; iOS reports the App Store version string when available. |
+| `updatePriority` | `number` | no | Android reports Play priority 0–5. iOS can report 5 when the installed version is below a nested `minimumVersion`; otherwise it omits this field. See [configuration](./config). |
 | `immediateUpdateAllowed` | `boolean` | no | Android: `true` if the priority + freshness rules permit `performImmediateUpdate()`. Always `false` on iOS / web. |
 | `flexibleUpdateAllowed` | `boolean` | no | Android: `true` if `startFlexibleUpdate()` is permitted. Always `false` on iOS / web. |
 | `clientVersionStalenessDays` | `number` | no | Days since the user's installed version was the latest. Useful for "your app is N days behind" UI. |
@@ -59,9 +59,10 @@ How to branch on `AppUpdateInfo` to choose the right UX:
 function chooseFlow(info: AppUpdateInfo, platform: 'ios' | 'android' | 'web') {
   if (!info.updateAvailable) return 'none';
   if (platform !== 'android') return 'open-store';                     // iOS / web fallback
-  if (info.updatePriority >= 5 && info.immediateUpdateAllowed) return 'immediate';
-  if (info.updatePriority >= 3 && info.flexibleUpdateAllowed) return 'flexible-modal';
-  if (info.updatePriority >= 1 && info.flexibleUpdateAllowed) return 'flexible-banner';
+  const priority = info.updatePriority ?? 0;
+  if (priority >= 5 && info.immediateUpdateAllowed) return 'immediate';
+  if (priority >= 3 && info.flexibleUpdateAllowed) return 'flexible-modal';
+  if (priority >= 1 && info.flexibleUpdateAllowed) return 'flexible-banner';
   return 'open-store';
 }
 ```
@@ -70,7 +71,7 @@ function chooseFlow(info: AppUpdateInfo, platform: 'ios' | 'android' | 'web') {
 
 ## `OpenAppStoreOptions`
 
-Optional argument to [`openAppStore()`](./methods#openappstore). Used when you want to override the configured `appStoreId` / `packageName` — for example, opening a sister app's store page.
+Optional argument to [`openAppStore()`](./methods#openappstore). Use it to specify the store destination — for example, when opening a sister app's page. Native defaults and configuration vary by platform; see [configuration](./config).
 
 | Field | Type | Required | Description |
 |---|---|---|---|
@@ -81,7 +82,7 @@ const opts: OpenAppStoreOptions = { appId: '1234567890' };
 await NativeUpdate.openAppStore(opts);
 ```
 
-If both stores need different IDs (typical in production), configure them once in `AppUpdateConfig.appStoreId` + `AppUpdateConfig.packageName` in [config](./config) and call `openAppStore()` with no arguments.
+If Android and iOS need different IDs, pass the appropriate `appId` on each platform. Android can omit it when opening the installed app's Play page. iOS can also use an `AppStoreId` value in Info.plist or extract the ID from a configured `storeUrl.ios`.
 
 ---
 

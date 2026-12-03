@@ -1,0 +1,102 @@
+---
+sidebar_position: 2
+title: React Native
+description: Подписанные OTA-обновления JavaScript-пакетов с откатом, обновление через Google Play и запрос оценки для приложений React Native 0.80+ через native-update-react-native.
+keywords: [ota react native, альтернатива code push react native, обновление пакета react native, hermes ota, native-update-react-native]
+last_update:
+  date: 2026-11-20
+  author: Native Update team
+---
+
+# React Native
+
+`native-update-react-native` обновляет JavaScript-пакет приложения React Native по сети. Для него используются те же учётная запись, лицензия и панель управления, что и для плагина Capacitor.
+
+| Пакет | `native-update-react-native` |
+|---|---|
+| Версия | 1.2.0 |
+| React Native | 0.80 или новее, New Architecture (TurboModule) |
+| Android | minSdk 26 |
+| iOS | Пока не поддерживается: пакет подключается только на Android |
+
+## Установка
+
+```bash
+yarn add native-update-react-native
+```
+
+SDK запускается в нативном коде до загрузки React, поэтому пакет, который ломает приложение, всё ещё можно откатить. Направьте хост React к активному OTA-пакету:
+
+```kotlin
+// android/app/src/main/java/.../MainApplication.kt
+class MainApplication : Application(), ReactApplication {
+  override val reactHost: ReactHost by lazy {
+    getDefaultReactHost(
+      context = applicationContext,
+      packageList = PackageList(this).packages,
+      jsBundleFilePath = NativeUpdateReactNative.bundleFile(), // null = the bundle inside the APK
+    )
+  }
+
+  override fun onCreate() {
+    NativeUpdateReactNative.init(
+      this,
+      NativeUpdateConfig.Builder(
+        "https://nativeupdatebe.aoneahsan.com/api",
+        BuildConfig.NU_API_KEY,    // the app's nu_app_ key
+        BuildConfig.NU_PUBLIC_KEY, // verifies every bundle
+      ).build(),
+    )
+    super.onCreate()
+    loadReactNative(this)
+  }
+}
+```
+
+## Использование из JavaScript
+
+```ts
+import * as NativeUpdate from 'native-update-react-native';
+
+// Once the app has rendered and works, on every start:
+await NativeUpdate.notifyAppReady();
+
+const result = await NativeUpdate.checkForUpdate();
+if (result.type === 'available') {
+  await NativeUpdate.download(result.info); // runs from the next cold start
+}
+```
+
+Чтобы применить обновление сейчас, вызовите `download(info, 'now')`, затем `restart()`. Делайте это только тогда, когда человек ожидает перезапуска.
+
+## Публикация пакета
+
+Соберите пакет так же, как для релизной сборки, скомпилируйте в байткод Hermes и отправьте каталог:
+
+```bash
+npx react-native bundle --platform android --dev false --entry-file index.js \
+  --bundle-output out/index.android.bundle --assets-dest out
+node_modules/hermes-compiler/hermesc/linux64-bin/hermesc -O -emit-binary \
+  -out out/index.android.bundle.hbc out/index.android.bundle
+mv out/index.android.bundle.hbc out/index.android.bundle
+npx native-update deploy ./out --app 550e8400-e29b-41d4-a716-446655440000 --version 1.0.1 --min-native 1.0.0 --wait
+```
+
+Задайте `--min-native` равным версии приложения, под которую собран пакет. JavaScript может обращаться только к нативным модулям установленного бинарного файла, поэтому релиз с добавлением или изменением нативного кода нужно выпускать через магазин.
+
+## Гарантии
+
+- **Целостность:** пакет запускается только после совпадения SHA-256 и проверки подписи RSA-SHA256. Обе проверки повторяются при каждом холодном запуске до загрузки React.
+- **Откат:** если новый пакет не достиг `notifyAppReady()` за два холодных запуска, SDK возвращается к предыдущему; этому устройству неисправный пакет больше не предлагается.
+- **Новый бинарный файл:** обновление через магазин выводит из обращения пакеты, созданные для прежней сборки.
+- **Безопасность содержимого:** сервер предлагает приложению React Native только JavaScript-пакеты, но не набор нативных ресурсов.
+- **Разностные загрузки (с 1.2.0):** если на сервере сохранилась текущая версия устройства, оно скачивает небольшой патч `NUDELTA/1`, собирает из текущего пакета новый и проверяет его так же, как полный. При проблеме скачивается полный пакет.
+
+## Обновление и оценка через Play
+
+```ts
+await NativeUpdate.startPlayImmediateUpdate(); // immediate flow only
+if (NativeUpdate.shouldAskForReview({ successes, lastAskedMs, nowMs: Date.now() })) {
+  await NativeUpdate.requestPlayReview();
+}
+```

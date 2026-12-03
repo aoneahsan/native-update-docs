@@ -1,0 +1,29 @@
+---
+title: "Stallion और Native Update"
+sidebar_label: "Stallion"
+description: "Stallion का होस्टेड React Native अपडेट निःशुल्क योजना में 10,000 MAU देता है और अपने परिसर में चल सकता है। हमारा Android SDK अपने आप rollback करता है। दिनांक सहित तुलना।"
+keywords: [stallion alternative, react native ota free]
+last_update:
+  date: 2026-11-20
+  author: Native Update team
+---
+
+import {CheckedLine, CompareFacts, RivalLink} from '@site/src/components/CompareFacts';
+
+# Stallion और Native Update
+
+<CheckedLine slug="stallion" />
+
+Stallion होस्टेड React Native अपडेट देता है। निःशुल्क योजना में 10,000 MAU, rollback logs और होस्टेड सेवा से आगे बढ़ने पर on-premise विकल्प हैं।
+
+## Rollback अपने आप कैसे होता है
+
+Android का React Native ऐप [React Native SDK](/frameworks/react-native) पर आ सकता है। वह हस्ताक्षरित बंडल लोड करता है और Play अपडेट तथा समीक्षा प्रक्रिया भी उसी पैकेज में देता है। iOS अभी तैयार नहीं है; आज iOS अपडेट चाहिए तो Stallion बनाए रखें।
+
+केवल बाद में log पढ़ने से अलग, जिस बंडल से `notifyAppReady()` नहीं बुलाया गया वह दो शुरुआत के बाद अपने आप पिछले सही बंडल पर लौटता है। [बंडल वापस करना](/how-to/roll-back-bundle) में यह प्रक्रिया और हाथ से लौटने का रास्ता है।
+
+## दिनांक सहित तथ्य
+
+Stallion के पन्नों पर डिवाइस पर हस्ताक्षर सत्यापन, अपने आप rollback, चैनल, delta अपडेट, ऐप के भीतर स्टोर अपडेट, समीक्षा अनुरोध, पृष्ठभूमि जाँच, CLI के साथ HTTP प्रबंधन API या Capacitor, Flutter और मूल ऐप समर्थन नहीं बताया गया। इसलिए वे पंक्तियाँ नीचे नहीं हैं।
+
+<CompareFacts slug="stallion" hideNotStated />

@@ -1,0 +1,90 @@
+{
+  "version.label": {
+    "message": "Текущая",
+    "description": "The label for version current"
+  },
+  "sidebar.mainSidebar.category.Getting Started": {
+    "message": "Быстрый старт",
+    "description": "The label for category 'Getting Started' in sidebar 'mainSidebar'"
+  },
+  "sidebar.mainSidebar.category.Dashboard": {
+    "message": "Панель управления",
+    "description": "The label for category 'Dashboard' in sidebar 'mainSidebar'"
+  },
+  "sidebar.mainSidebar.category.SDK Reference": {
+    "message": "Справочник SDK",
+    "description": "The label for category 'SDK Reference' in sidebar 'mainSidebar'"
+  },
+  "sidebar.mainSidebar.category.Live Update (OTA)": {
+    "message": "Быстрые обновления (OTA)",
+    "description": "The label for category 'Live Update (OTA)' in sidebar 'mainSidebar'"
+  },
+  "sidebar.mainSidebar.category.App Update": {
+    "message": "Обновление приложения",
+    "description": "The label for category 'App Update' in sidebar 'mainSidebar'"
+  },
+  "sidebar.mainSidebar.category.App Review": {
+    "message": "Оценка приложения",
+    "description": "The label for category 'App Review' in sidebar 'mainSidebar'"
+  },
+  "sidebar.mainSidebar.category.Background Update": {
+    "message": "Фоновые обновления",
+    "description": "The label for category 'Background Update' in sidebar 'mainSidebar'"
+  },
+  "sidebar.mainSidebar.category.Security": {
+    "message": "Безопасность",
+    "description": "The label for category 'Security' in sidebar 'mainSidebar'"
+  },
+  "sidebar.mainSidebar.category.Core": {
+    "message": "Основа",
+    "description": "The label for category 'Core' in sidebar 'mainSidebar'"
+  },
+  "sidebar.mainSidebar.category.CLI Reference": {
+    "message": "Справочник CLI",
+    "description": "The label for category 'CLI Reference' in sidebar 'mainSidebar'"
+  },
+  "sidebar.mainSidebar.category.Developers": {
+    "message": "Разработчикам",
+    "description": "The label for category 'Developers' in sidebar 'mainSidebar'"
+  },
+  "sidebar.mainSidebar.category.Public API": {
+    "message": "Публичный API",
+    "description": "The label for category 'Public API' in sidebar 'mainSidebar'"
+  },
+  "sidebar.mainSidebar.category.Backend": {
+    "message": "Серверная часть",
+    "description": "The label for category 'Backend' in sidebar 'mainSidebar'"
+  },
+  "sidebar.mainSidebar.category.Platforms": {
+    "message": "Платформы",
+    "description": "The label for category 'Platforms' in sidebar 'mainSidebar'"
+  },
+  "sidebar.mainSidebar.category.Other frameworks": {
+    "message": "Другие фреймворки",
+    "description": "The label for category 'Other frameworks' in sidebar 'mainSidebar'"
+  },
+  "sidebar.mainSidebar.category.Tutorials": {
+    "message": "Учебные руководства",
+    "description": "The label for category 'Tutorials' in sidebar 'mainSidebar'"
+  },
+  "sidebar.mainSidebar.category.How-to guides": {
+    "message": "Практические руководства",
+    "description": "The label for category 'How-to guides' in sidebar 'mainSidebar'"
+  },
+  "sidebar.mainSidebar.category.White-label & licensing": {
+    "message": "Свой бренд и лицензирование",
+    "description": "The label for category 'White-label & licensing' in sidebar 'mainSidebar'"
+  },
+  "sidebar.mainSidebar.category.Moving to Native Update": {
+    "message": "Переход на Native Update",
+    "description": "The label for category 'Moving to Native Update' in sidebar 'mainSidebar'"
+  },
+  "sidebar.mainSidebar.category.Concepts": {
+    "message": "Принципы",
+    "description": "The label for category 'Concepts' in sidebar 'mainSidebar'"
+  },
+  "sidebar.mainSidebar.category.About": {
+    "message": "О продукте",
+    "description": "The label for category 'About' in sidebar 'mainSidebar'"
+  }
+}

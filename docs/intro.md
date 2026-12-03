@@ -1,7 +1,7 @@
 ---
 sidebar_position: 1
 title: Introduction
-description: native-update is a Capacitor plugin that ships over-the-air JavaScript bundle updates, in-app store update prompts, and native review prompts to mobile apps without rebuilding or resubmitting them.
+description: native-update is a Capacitor plugin for over-the-air web bundle updates, store update checks, review prompts, and background update checks.
 keywords: [capacitor, native-update, OTA, live updates, hot reload, app updates, in-app updates, app review, code-push alternative]
 last_update:
   date: 2026-12-01
@@ -10,7 +10,7 @@ last_update:
 
 # Introduction
 
-**`native-update` is a Capacitor plugin that ships over-the-air (OTA) JavaScript bundle updates, in-app store update prompts, and native review prompts to mobile apps — without rebuilding or resubmitting them.** It is a single SDK that wraps the four most-asked-for production update flows for hybrid mobile apps, and it talks to the hosted Native Update service or to your own server that implements the documented HTTP contract.
+**`native-update` is a Capacitor plugin for over-the-air (OTA) web bundle updates, store update checks, native review prompts and background checks.** OTA can deliver compatible web assets without rebuilding the native binary. Native code changes still require a new store release. The SDK can use the hosted Native Update service or your own server implementing the documented HTTP contract.
 
 The package lives on npm at [`native-update`](https://www.npmjs.com/package/native-update) and is built and maintained by the Native Update team. From 4.1.2 it ships under the proprietary Native Update License; earlier versions keep the license they were published with.
 
@@ -25,7 +25,7 @@ Not on Capacitor? The same account, plans and dashboard serve the [React Native 
 | **App review prompts** | Hand-rolled `SKStoreReviewController` + Play Core wrappers | Triggers the native review sheet at the right moment with safe-by-default throttling. |
 | **Background updates** | Hand-rolled WorkManager + BGTaskScheduler scheduling | Battery-aware, network-aware silent update checks with optional notifications. |
 
-All four areas share one configuration object, one event bus, one logger, and one error-code registry. You install one package; you wire one set of native files; you ship four production flows.
+The package exposes these areas through one public API. Some settings and behavior differ between Android, iOS and web; check the relevant platform and [configuration reference](/reference/sdk/core/config) before release.
 
 ## Who it is for
 
@@ -41,7 +41,7 @@ Honesty matters more than marketing. Some explicit non-claims:
 - **Not a full CodePush drop-in.** The HTTP contract is different. There is a [migration guide](/how-to/migrate-from-codepush).
 - **Not the whole system on its own.** This SDK is one half. The other half is a server: the hosted Native Update service, or your own server that implements the documented contract.
 - **Not an installer for native binary updates.** "App update" here means "ask the OS to update the binary via the App Store / Play Store" — not "download and install an APK on the user's behalf."
-- **Not a replacement for App Store / Play Store review.** OTA updates are restricted to JavaScript, HTML, CSS, and bundled assets. Native code changes still require a store submission. This matches Apple's [App Store Review Guideline 4.7](https://developer.apple.com/app-store/review/guidelines/#4.7) and is the same constraint CodePush operates under.
+- **Not a replacement for App Store / Play Store review.** OTA updates are for compatible web assets in the existing app. Native code changes require a store submission. Review each store's current rules for the functionality and content you distribute.
 
 ## Architecture in 60 seconds
 
@@ -56,8 +56,8 @@ flowchart LR
 ```
 
 1. The CLI builds a bundle from your built web app (`dist/`, `build/`, etc.), strips dev junk, signs it with your private key, and uploads it.
-2. Your app calls `NativeUpdate.sync()` periodically (or on resume, or in a background worker) and receives the bundle metadata.
-3. The plugin downloads the bundle over HTTPS, verifies its checksum and signature on-device with your public key, and either applies it immediately, on next restart, or on next resume — your choice.
+2. Your app calls `NativeUpdate.checkForUpdate()` on launch or resume to check for an available bundle. The native background workers can also check availability on an OS schedule, but they do not run your JavaScript flow while the app is closed.
+3. To install an available bundle, call `checkForUpdate()`, then `downloadUpdate()`, then `applyUpdate()`. The plugin downloads it over HTTPS and verifies its checksum and signature on-device with your public key before applying it.
 
 ## Where to go next
 
@@ -83,7 +83,7 @@ The npm package is free to install and use in the apps you build, under the Nati
 
 ### Will Apple / Google approve apps that use this?
 
-OTA updates are explicitly permitted under both stores' guidelines as long as you only ship JavaScript, HTML, CSS, images, fonts, and other web assets — not native binary code. Apple specifically allows this under [App Store Review Guideline 4.7](https://developer.apple.com/app-store/review/guidelines/#4.7); Google has no equivalent restriction. `native-update` is designed within these constraints.
+Store approval is a decision by Apple or Google for each app and release. This SDK is designed to update compatible web assets inside the existing app, but using it does not guarantee approval. Native code and capabilities still need a new store release. Check the [App Store Review Guidelines](https://developer.apple.com/app-store/review/guidelines/) and [Google Play policies](https://play.google.com/about/developer-content-policy/) for your use case.
 
 ### Can I sign bundles?
 
@@ -91,7 +91,7 @@ Yes — and v5 requires signed updates by default. The CLI ships `keys generate`
 
 ### How do I roll back a bad update?
 
-`NativeUpdate.reset()` rolls the device back to the bundle that shipped with the App Store / Play Store binary. From the server side, marking a bundle inactive in the dashboard (or via the API) prevents new downloads — devices that already downloaded it can still be told to reset via a server-driven command in the next sync response.
+`NativeUpdate.reset()` rolls the device back to the bundle that shipped with the App Store / Play Store binary. Marking a bundle inactive in the dashboard or API prevents new downloads. It does not reset devices that already installed the bundle. Those devices need a local `reset()` or a corrective release; a failed-start rollback can also restore the previous working bundle.
 
 ### Where is the source code?
 

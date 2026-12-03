@@ -1,0 +1,90 @@
+{
+  "version.label": {
+    "message": "Atual",
+    "description": "The label for version current"
+  },
+  "sidebar.mainSidebar.category.Getting Started": {
+    "message": "Primeiros passos",
+    "description": "The label for category 'Getting Started' in sidebar 'mainSidebar'"
+  },
+  "sidebar.mainSidebar.category.Dashboard": {
+    "message": "Painel",
+    "description": "The label for category 'Dashboard' in sidebar 'mainSidebar'"
+  },
+  "sidebar.mainSidebar.category.SDK Reference": {
+    "message": "Referência do SDK",
+    "description": "The label for category 'SDK Reference' in sidebar 'mainSidebar'"
+  },
+  "sidebar.mainSidebar.category.Live Update (OTA)": {
+    "message": "Atualização ao vivo (OTA)",
+    "description": "The label for category 'Live Update (OTA)' in sidebar 'mainSidebar'"
+  },
+  "sidebar.mainSidebar.category.App Update": {
+    "message": "Atualização do aplicativo",
+    "description": "The label for category 'App Update' in sidebar 'mainSidebar'"
+  },
+  "sidebar.mainSidebar.category.App Review": {
+    "message": "Avaliação do aplicativo",
+    "description": "The label for category 'App Review' in sidebar 'mainSidebar'"
+  },
+  "sidebar.mainSidebar.category.Background Update": {
+    "message": "Atualização em segundo plano",
+    "description": "The label for category 'Background Update' in sidebar 'mainSidebar'"
+  },
+  "sidebar.mainSidebar.category.Security": {
+    "message": "Segurança",
+    "description": "The label for category 'Security' in sidebar 'mainSidebar'"
+  },
+  "sidebar.mainSidebar.category.Core": {
+    "message": "Núcleo",
+    "description": "The label for category 'Core' in sidebar 'mainSidebar'"
+  },
+  "sidebar.mainSidebar.category.CLI Reference": {
+    "message": "Referência da CLI",
+    "description": "The label for category 'CLI Reference' in sidebar 'mainSidebar'"
+  },
+  "sidebar.mainSidebar.category.Developers": {
+    "message": "Desenvolvedores",
+    "description": "The label for category 'Developers' in sidebar 'mainSidebar'"
+  },
+  "sidebar.mainSidebar.category.Public API": {
+    "message": "API pública",
+    "description": "The label for category 'Public API' in sidebar 'mainSidebar'"
+  },
+  "sidebar.mainSidebar.category.Backend": {
+    "message": "Servidor",
+    "description": "The label for category 'Backend' in sidebar 'mainSidebar'"
+  },
+  "sidebar.mainSidebar.category.Platforms": {
+    "message": "Plataformas",
+    "description": "The label for category 'Platforms' in sidebar 'mainSidebar'"
+  },
+  "sidebar.mainSidebar.category.Other frameworks": {
+    "message": "Outros frameworks",
+    "description": "The label for category 'Other frameworks' in sidebar 'mainSidebar'"
+  },
+  "sidebar.mainSidebar.category.Tutorials": {
+    "message": "Tutoriais",
+    "description": "The label for category 'Tutorials' in sidebar 'mainSidebar'"
+  },
+  "sidebar.mainSidebar.category.How-to guides": {
+    "message": "Guias práticos",
+    "description": "The label for category 'How-to guides' in sidebar 'mainSidebar'"
+  },
+  "sidebar.mainSidebar.category.White-label & licensing": {
+    "message": "Marca própria e licenciamento",
+    "description": "The label for category 'White-label & licensing' in sidebar 'mainSidebar'"
+  },
+  "sidebar.mainSidebar.category.Moving to Native Update": {
+    "message": "Migração para Native Update",
+    "description": "The label for category 'Moving to Native Update' in sidebar 'mainSidebar'"
+  },
+  "sidebar.mainSidebar.category.Concepts": {
+    "message": "Conceitos",
+    "description": "The label for category 'Concepts' in sidebar 'mainSidebar'"
+  },
+  "sidebar.mainSidebar.category.About": {
+    "message": "Sobre",
+    "description": "The label for category 'About' in sidebar 'mainSidebar'"
+  }
+}

@@ -1,0 +1,29 @@
+---
+title: "Appcircle CodePushとNative Update"
+sidebar_label: "Appcircle CodePush"
+description: "Appcircle CodePushはReact Native向けCI/CD基盤内のOTA更新で、KubernetesやOpenShift上でも動きます。Native UpdateのReact Native SDKはAndroidで、既存のビルド後にリリースを配信します。"
+keywords: [Appcircle CodePushの代替, 企業向けReact Native OTA]
+last_update:
+  date: 2026-11-20
+  author: Native Update team
+---
+
+import {CheckedLine, CompareFacts, RivalLink} from '@site/src/components/CompareFacts';
+
+# Appcircle CodePushとNative Update
+
+<CheckedLine slug="appcircle-codepush" />
+
+AppcircleはReact NativeのOTA更新を、アプリのビルドと配布を行う同じ基盤で提供します。社内で運用したい場合はKubernetesやOpenShiftでも動かせます。配信割合とロールバックはビルドパイプラインの隣にあります。当社はアプリをビルドしません。React Native SDKは、既存のビルドパイプラインの後にAndroidのライブ更新を扱います。
+
+## パイプラインを残して更新機能だけ変える
+
+Appcircleはビルドと配布を行いますが、当社は行いません。そのパイプラインを残してライブ更新だけ移したい場合、AndroidのReact Nativeアプリなら可能です。[React Native SDK](/frameworks/react-native)が署名付きバンドルを読み込み、ビルド後の[`deploy`](/reference/cli/deploy)手順で公開します。iOS対応はまだ完成していないため、現在iOS更新が必要なアプリではAppcircleの仕組みを維持してください。
+
+[OTA更新の仕組み](/concepts/how-ota-updates-work)で、バンドルで変更できる範囲を説明しています。
+
+## 確認日付きの事実
+
+Appcircleのページには、端末側での署名検証、自動ロールバック、差分更新、アプリ内ストア更新、レビューの案内、バックグラウンド確認、CLIとHTTP管理API、Capacitor・Flutter・ネイティブアプリへの対応の記載がありませんでした。そのため、これらの行は掲載していません。
+
+<CompareFacts slug="appcircle-codepush" hideNotStated />

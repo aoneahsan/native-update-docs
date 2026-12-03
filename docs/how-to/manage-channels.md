@@ -55,10 +55,10 @@ The SDK's `setChannel()` method moves the device between channels:
 import { NativeUpdate } from 'native-update';
 
 await NativeUpdate.setChannel('beta');
-await NativeUpdate.sync(); // checks against the new channel
+const update = await NativeUpdate.checkForUpdate(); // checks the new channel
 ```
 
-The new channel persists across launches. The next `sync()` returns whatever is on `beta`. If `beta` has no active bundle newer than the device's current bundle, `available: false` — the device stays on its current bundle.
+The new channel persists across launches. `checkForUpdate()` returns the latest eligible bundle on `beta`. If there is no newer active bundle on that channel, `update.available` is `false` and the device stays on its current bundle. Checking does not install an update; download and apply it explicitly when the person expects the app to reload.
 
 ## Step 4 — Build the channel UI
 
@@ -70,11 +70,11 @@ const channels = ['production', 'staging', 'beta', 'canary'];
 
 async function switchChannel(channel: string) {
   await NativeUpdate.setChannel(channel);
-  const result = await NativeUpdate.sync();
-  if (result.status === 'available') {
-    await NativeUpdate.downloadUpdate();
-    alert('Update downloaded — it will apply on next launch.');
-  }
+  const update = await NativeUpdate.checkForUpdate();
+  if (!update.available) return;
+
+  const bundle = await NativeUpdate.downloadUpdate();
+  await NativeUpdate.applyUpdate(bundle.bundleId); // reloads the app
 }
 ```
 
@@ -90,7 +90,7 @@ Promotion = uploading the same artifact to a higher-cadence channel. Two pattern
 
 ## Common pitfalls
 
-**Devices stuck on the wrong channel.** A user opts into `beta`, hates it, opts out — but `setChannel('production')` only takes effect on next launch. The current bundle stays on the device until a newer one ships on the new channel. Force the switch by also calling `NativeUpdate.reset()` after `setChannel()` — this resets to the bundled-with-app bundle and re-syncs.
+**Devices stuck on the wrong channel.** A user opts into `beta` and then opts out. `setChannel('production')` changes the channel immediately, but the current bundle stays active until you apply another one. If there is no eligible production bundle, call `NativeUpdate.reset()` after switching channels to return to the bundle included in the app. Then check for an update on `production`.
 
 **Channel mismatch with API key.** Some backends scope API keys to specific channels (the hosted service does not by default). If yours does, devices using a production-only key fail `check` calls when on the `staging` channel. The fix is one API key per app, scoped to all channels — see [API Contract → API key requirements](/backend/api-contract#api-key-requirements).
 
@@ -105,7 +105,7 @@ adb logcat | grep native-update    # Android
 # or Console.app filter on the iOS device
 
 # You should see:
-# [native-update] sync requesting channel=staging
+# [native-update] update check requesting channel=staging
 # [native-update] update available: 1.4.0-rc.1
 ```
 

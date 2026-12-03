@@ -1,0 +1,76 @@
+---
+title: "从 Capgo 迁移到 Native Update"
+sidebar_label: "Capgo"
+description: "更换 Capacitor 应用中的 Capgo 更新插件：创建签名密钥、配置 Native Update、发布首个已签名版本，再移除旧插件。"
+keywords: [capgo alternative, capgo migration, capacitor live update migration]
+last_update:
+  date: 2026-12-01
+  author: Native Update team
+---
+
+import {CheckedLine, CompareFacts, RivalLink} from '@site/src/components/CompareFacts';
+
+# 从 Capgo 迁移
+
+<CheckedLine slug="capgo" />
+
+Capgo 和 Native Update 都在 Capacitor 应用内使用插件下载 Web 更新包。更换插件会修改原生代码，因此迁移必须经过一次商店版本发布。旧构建上的设备在升级之前仍会连接 Capgo。
+
+如果您选择 Capgo 是因为它的开源技术栈，建议继续使用。Native Update 的插件和服务不是开源软件。
+
+## 开始前
+
+您需要 Capacitor 9 项目和不低于 24.16 的 Node。v5 不支持较旧的 Capacitor 版本，详情见[环境要求](/getting-started/installation)。
+
+## 1. 在预发布构建中安装插件
+
+先在预发布环境完成以下步骤，再处理生产应用。
+
+```bash
+yarn add native-update
+npx cap sync
+```
+
+## 2. 创建应用和签名密钥
+
+登录[控制台](https://nativeupdate.aoneahsan.com/login)，使用原生包标识符创建应用，再复制系统生成的 `app_id` UUID 和 API 密钥。该 UUID 是 SDK 的 `appId`，与 Capacitor 应用 ID 不同。然后[生成密钥对](/reference/cli/keys-generate)：
+
+```bash
+npx native-update keys generate --type rsa --size 4096
+```
+
+私钥放在 CI 的机密存储中。这里必须签名；[签名说明](/concepts/bundle-integrity-and-signing)列出设备会检查的内容。
+
+## 3. 移除 Capgo 启动代码
+
+移除启动过程中的 Capgo 调用，按[快速开始](/getting-started/quick-start)初始化插件并确认启动。更新包如果两次冷启动都未确认，会[自动恢复上一个可用版本](/how-to/roll-back-bundle)。
+
+```ts
+import { NativeUpdate } from 'native-update';
+
+await NativeUpdate.notifyAppReady();
+const update = await NativeUpdate.checkForUpdate();
+if (update.available) {
+  const bundle = await NativeUpdate.downloadUpdate();
+  await NativeUpdate.set({ ...bundle, applyOn: 'next-start' });
+}
+```
+
+## 4. 重建频道
+
+Capgo 频道不会自动迁入。按[管理发布频道](/how-to/manage-channels)重建正在使用的频道。分批比例按发布设置，不按频道设置。
+
+## 5. 通过商店发布，再开始 OTA
+
+移除 Capgo 插件，运行 `npx cap sync`，并把新构建提交到商店。随后可通过 [CLI](/reference/cli/deploy)发布：
+
+```bash
+export NATIVE_UPDATE_TOKEN=nu_pat_…
+npx native-update deploy ./dist --app 550e8400-e29b-41d4-a716-446655440000 --rollout 5 --wait
+```
+
+先向少量设备交付，观察控制台，再逐步扩大。旧商店构建仍在使用期间，请保留 Capgo 账户。
+
+## 已核对的资料
+
+<CompareFacts slug="capgo" />

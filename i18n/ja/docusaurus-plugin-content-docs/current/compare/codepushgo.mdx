@@ -1,0 +1,29 @@
+---
+title: "CodePushGoとNative Update"
+sidebar_label: "CodePushGo"
+description: "CodePushGoは開発、ベータ、本番のチャネルでReact Nativeバンドルを暗号化して配信します。Native UpdateのReact Native SDKはAndroid上で署名を使います。"
+keywords: [CodePushGoの代替, React Nativeライブ更新]
+last_update:
+  date: 2026-11-20
+  author: Native Update team
+---
+
+import {CheckedLine, CompareFacts, RivalLink} from '@site/src/components/CompareFacts';
+
+# CodePushGoとNative Update
+
+<CheckedLine slug="codepushgo" />
+
+CodePushGoはReact Native向けのホスト型ライブ更新を販売しています。開発、ベータ、本番のチャネルと暗号化配信に対応し、年払いの場合は月額$12です。AndroidのReact Nativeアプリを更新するなら、当社のSDKや[比較一覧](/compare)の他サービスと比べてください。iOSのライブ更新も必要なら、現時点ではiOS向けの事業者を維持してください。
+
+## 暗号化ではなく署名
+
+AndroidのReact Nativeアプリなら移行できます。[React Native SDK](/frameworks/react-native)がNative Updateの署名付きバンドルを読み込み、APKに組み込まれたバンドルを代替として残します。iOS対応はまだ完成していないため、現在iOS更新が必要なアプリはCodePushGoを使い続けてください。
+
+移行前に知っておきたい違いがあります。CodePushGoはバンドルを暗号化し、自分のアプリだけが読めるようにします。当社は署名し、署名やチェックサムが一致しなければ端末が拒否します。守れる範囲と守れない範囲は[署名と整合性](/concepts/bundle-integrity-and-signing)をご覧ください。開発、ステージング、本番のチャネルはNative Updateにもあります。
+
+## 確認日付きの事実
+
+CodePushGoのページには、自動ロールバック、差分更新、自己ホスト、アプリ内ストア更新、レビューの案内、バックグラウンド確認、CLIとHTTP管理API、Capacitor・Flutter・ネイティブアプリへの対応、無料プランの記載がありませんでした。そのため、これらの行は掲載していません。
+
+<CompareFacts slug="codepushgo" hideNotStated />

@@ -1,0 +1,90 @@
+{
+  "version.label": {
+    "message": "次のバージョン",
+    "description": "The label for version current"
+  },
+  "sidebar.mainSidebar.category.Getting Started": {
+    "message": "はじめに",
+    "description": "The label for category 'Getting Started' in sidebar 'mainSidebar'"
+  },
+  "sidebar.mainSidebar.category.Dashboard": {
+    "message": "ダッシュボード",
+    "description": "The label for category 'Dashboard' in sidebar 'mainSidebar'"
+  },
+  "sidebar.mainSidebar.category.SDK Reference": {
+    "message": "SDKリファレンス",
+    "description": "The label for category 'SDK Reference' in sidebar 'mainSidebar'"
+  },
+  "sidebar.mainSidebar.category.Live Update (OTA)": {
+    "message": "ライブ更新（OTA）",
+    "description": "The label for category 'Live Update (OTA)' in sidebar 'mainSidebar'"
+  },
+  "sidebar.mainSidebar.category.App Update": {
+    "message": "アプリの更新",
+    "description": "The label for category 'App Update' in sidebar 'mainSidebar'"
+  },
+  "sidebar.mainSidebar.category.App Review": {
+    "message": "アプリ内レビュー",
+    "description": "The label for category 'App Review' in sidebar 'mainSidebar'"
+  },
+  "sidebar.mainSidebar.category.Background Update": {
+    "message": "バックグラウンド更新",
+    "description": "The label for category 'Background Update' in sidebar 'mainSidebar'"
+  },
+  "sidebar.mainSidebar.category.Security": {
+    "message": "セキュリティ",
+    "description": "The label for category 'Security' in sidebar 'mainSidebar'"
+  },
+  "sidebar.mainSidebar.category.Core": {
+    "message": "コア",
+    "description": "The label for category 'Core' in sidebar 'mainSidebar'"
+  },
+  "sidebar.mainSidebar.category.CLI Reference": {
+    "message": "CLIリファレンス",
+    "description": "The label for category 'CLI Reference' in sidebar 'mainSidebar'"
+  },
+  "sidebar.mainSidebar.category.Developers": {
+    "message": "開発者向け",
+    "description": "The label for category 'Developers' in sidebar 'mainSidebar'"
+  },
+  "sidebar.mainSidebar.category.Public API": {
+    "message": "公開API",
+    "description": "The label for category 'Public API' in sidebar 'mainSidebar'"
+  },
+  "sidebar.mainSidebar.category.Backend": {
+    "message": "バックエンド",
+    "description": "The label for category 'Backend' in sidebar 'mainSidebar'"
+  },
+  "sidebar.mainSidebar.category.Platforms": {
+    "message": "プラットフォーム",
+    "description": "The label for category 'Platforms' in sidebar 'mainSidebar'"
+  },
+  "sidebar.mainSidebar.category.Other frameworks": {
+    "message": "その他のフレームワーク",
+    "description": "The label for category 'Other frameworks' in sidebar 'mainSidebar'"
+  },
+  "sidebar.mainSidebar.category.Tutorials": {
+    "message": "チュートリアル",
+    "description": "The label for category 'Tutorials' in sidebar 'mainSidebar'"
+  },
+  "sidebar.mainSidebar.category.How-to guides": {
+    "message": "操作ガイド",
+    "description": "The label for category 'How-to guides' in sidebar 'mainSidebar'"
+  },
+  "sidebar.mainSidebar.category.White-label & licensing": {
+    "message": "ホワイトラベルとライセンス",
+    "description": "The label for category 'White-label & licensing' in sidebar 'mainSidebar'"
+  },
+  "sidebar.mainSidebar.category.Moving to Native Update": {
+    "message": "Native Updateへの移行",
+    "description": "The label for category 'Moving to Native Update' in sidebar 'mainSidebar'"
+  },
+  "sidebar.mainSidebar.category.Concepts": {
+    "message": "仕組み",
+    "description": "The label for category 'Concepts' in sidebar 'mainSidebar'"
+  },
+  "sidebar.mainSidebar.category.About": {
+    "message": "概要",
+    "description": "The label for category 'About' in sidebar 'mainSidebar'"
+  }
+}

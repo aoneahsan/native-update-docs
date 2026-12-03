@@ -29,11 +29,12 @@ Add the exact origins your web app runs on:
 - `http://localhost:5173` — for local development.
 - `http://192.168.1.10:5173` — your dev server as a phone on the LAN sees it.
 
-This is enforced against the browser's `Origin` header, which page JavaScript
-cannot forge — so a web-origin restriction genuinely stops another site from
-reusing your key. Because of this, the `/v1/*` update API is deliberately
-callable straight from the browser (it sends permissive CORS); the real gate is
-this per-key check, not CORS.
+The backend compares the request's `Origin` header with this list. JavaScript
+running on another website cannot set that browser-controlled header to your
+origin, so this limits ordinary browser reuse. A non-browser client can forge
+the header and replay a key exposed in a web build; this restriction is not
+proof of the caller's identity. The `/v1/*` update API is callable from the
+browser with permissive CORS, and the per-key check is applied by the backend.
 
 ### Scheme and port are part of the origin
 
@@ -119,8 +120,9 @@ if (id.platform === 'android') {
 
 ## What restrictions do and do not protect
 
-- **Web origin checks are strong** — browser-enforced and not forgeable by page
-  JS.
+- **Web origin checks limit browser calls from other sites**, but a non-browser
+  client can supply an arbitrary `Origin` header. Treat a shipped app key as a
+  client credential with usage limits, not as a server secret.
 - **Android/iOS identity headers are client-attested, not cryptographic
   attestation** — the same trust model as Google Maps API-key app restrictions.
   They stop casual key reuse and quota abuse, but a determined attacker can

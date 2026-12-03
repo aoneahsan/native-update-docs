@@ -1,0 +1,29 @@
+---
+title: "Appcircle CodePush и Native Update"
+sidebar_label: "Appcircle CodePush"
+description: "Appcircle CodePush — OTA-обновления внутри платформы CI/CD для React Native, которую можно запустить на Kubernetes или OpenShift. Наш SDK React Native выпускает обновления после любого конвейера на Android. Датированные факты."
+keywords: [альтернатива Appcircle CodePush, корпоративные OTA-обновления React Native]
+last_update:
+  date: 2026-11-20
+  author: Native Update team
+---
+
+import {CheckedLine, CompareFacts, RivalLink} from '@site/src/components/CompareFacts';
+
+# Appcircle CodePush и Native Update
+
+<CheckedLine slug="appcircle-codepush" />
+
+Appcircle включает OTA-обновления React Native в платформу, которая собирает и распространяет приложение. При необходимости компания может запустить её внутри своей инфраструктуры на Kubernetes или OpenShift. Проценты охвата и откаты находятся рядом с конвейером сборки. Мы не собираем приложения; наш SDK React Native выпускает быстрые обновления Android после вашего обычного конвейера.
+
+## Оставить конвейер, заменить обновления
+
+Appcircle собирает и распространяет приложения, мы — нет. Если хотите сохранить его конвейер и перенести только быстрые обновления, приложение React Native на Android может это сделать: [SDK React Native](/frameworks/react-native) загружает подписанный пакет, а шаг [`deploy`](/reference/cli/deploy) после сборки публикует его. Для iOS SDK пока не готов, поэтому приложению с обновлениями iOS понадобится оставить Appcircle.
+
+Раздел [«Как работают OTA-обновления»](/concepts/how-ota-updates-work) объясняет, что пакет может изменить, а что нет.
+
+## Проверенные факты и даты
+
+На проверенных страницах Appcircle не заявлены подпись с проверкой на устройстве, автоматический откат, разностные обновления, обновления через магазин из приложения, запрос оценки, фоновые проверки, CLI вместе с HTTP API управления, а также поддержка Capacitor, Flutter или нативных приложений. Поэтому эти строки опущены.
+
+<CompareFacts slug="appcircle-codepush" hideNotStated />

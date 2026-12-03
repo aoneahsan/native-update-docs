@@ -1,7 +1,7 @@
 ---
 sidebar_position: 5
 title: bundle sign — Sign an OTA bundle with your private key
-description: native-update bundle sign produces an RSA-SHA256 signature of an OTA bundle and writes a sidecar .sig JSON file. The signed bundle and signature both upload to your backend; the device-side SDK verifies before applying.
+description: native-update bundle sign creates an RSA-SHA256 signature in a local .sig JSON sidecar. The CLI uploads its signature value with the bundle; the device verifies the signature from update metadata.
 keywords: [native-update bundle sign, rsa sha256 ota signing, capacitor bundle signature, native-update sig sidecar]
 last_update:
   date: 2026-12-01
@@ -10,7 +10,7 @@ last_update:
 
 # `bundle sign` — Sign a bundle with your private key
 
-**`native-update bundle sign <bundlePath> --key <private-key>` produces an RSA-SHA256 signature over a bundle ZIP and writes the signature to a sidecar `.sig` JSON file.** This is the second step of a release (after `bundle create`) and the security guarantee the device-side SDK relies on — a bundle whose signature does not verify against your shipped public key is rejected on the device.
+**`native-update bundle sign <bundlePath> --key <private-key>` produces an RSA-SHA256 signature over a bundle ZIP and writes it to a local `.sig` JSON sidecar.** On deployment, the CLI reads that file and uploads its signature value with the ZIP. The backend records the signature in build metadata; the device verifies the signature supplied by the update-check response against its trusted public key.
 
 The command operates entirely on local files and does **no network I/O**.
 
@@ -78,13 +78,14 @@ The `.sig` file is plain JSON, written next to the (signed-copy) bundle:
 ```json
 {
   "originalBundle": "bundle-1.2.0-1715450096000.zip",
+  "bundleSha256": "lowercase-sha256-of-the-zip",
   "signature": "Base64SignatureBytesHere==",
   "signedAt": "2026-05-11T12:35:40.000Z",
   "algorithm": "RSA-SHA256"
 }
 ```
 
-The signature is RSA-SHA256 over the raw bytes of the bundle ZIP, base64-encoded. The device-side SDK reads the same sidecar, re-hashes the downloaded ZIP, and verifies the signature using the public key compiled into the app.
+The signature is RSA-SHA256 over the raw bytes of the ZIP, base64-encoded. The sidecar also records the ZIP checksum so the CLI can reject a stale or mismatched signature before upload. The device does not read `.sig`: it receives the signature in the update-check response and verifies the downloaded ZIP using a trusted public key supplied by the host app.
 
 ## Common errors
 
@@ -109,15 +110,15 @@ Signed Bundle:
   Signature: /abs/path/update-bundles/bundle-1.2.0-1715450096000.signed.sig
 
 Next steps:
-  1. Upload both files to your update server
-  2. Update your server to serve the signature
+  npx native-update deploy <signed-bundle.zip> --app <your-app> --wait
+  The CLI picks up the sibling .sig and uploads its signature value.
 ```
 
-## Important: ship the `.sig` alongside the bundle
+## Important: provide the signature in build metadata
 
-Your backend must serve **both** files. The hosted Native Update SaaS handles this automatically (upload the signed ZIP and the SaaS keeps the signature record). The minimal Node/Express scaffold expects you to wire this up — see [`backend create`](./backend-create).
+Keep the `.sig` file beside the signed ZIP when running `native-update deploy`; the CLI reads it automatically or accepts an explicit `--signature` path. The hosted upload stores the signature value on the build and returns it in update-check metadata. A custom backend must do the same; it does not need to serve a separate `.sig` file. See [`backend create`](./backend-create) for the scaffold's limits.
 
-If your backend serves the bundle but not the signature, the SDK rejects the bundle and reports `SIGNATURE_VERIFICATION_FAILED` — that is the failure mode by design.
+If signature verification is required but the update metadata lacks a valid signature, the device rejects the bundle.
 
 ## Recommended workflow
 

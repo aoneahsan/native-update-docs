@@ -1,0 +1,29 @@
+---
+title: "Stallion 与 Native Update"
+sidebar_label: "Stallion"
+description: "Stallion 的 React Native 托管更新免费方案覆盖 10,000 月活跃用户，还提供本地部署；Native Update 的 Android SDK 会在启动失败后自动回滚。"
+keywords: [stallion alternative, react native ota free]
+last_update:
+  date: 2026-11-20
+  author: Native Update team
+---
+
+import {CheckedLine, CompareFacts, RivalLink} from '@site/src/components/CompareFacts';
+
+# Stallion 与 Native Update
+
+<CheckedLine slug="stallion" />
+
+Stallion 为 React Native 提供托管更新，免费方案覆盖 10,000 月活跃用户。它记录回滚日志，也提供本地部署选项。
+
+## 更新包如何自行回滚
+
+Android React Native 应用可以使用 [React Native SDK](/frameworks/react-native)：它加载已签名更新包，同一套 SDK 还包含 Play 更新和评价流程。iOS 路径尚未就绪，需要 iOS 更新的应用应继续使用 Stallion。
+
+回滚不必等您事后读日志。更新包若两次启动都没有调用 `notifyAppReady()`，应用会自行恢复上一个可用版本。[回滚更新包](/how-to/roll-back-bundle)说明自动和手动方式。
+
+## 已核对的资料
+
+我们核对的 Stallion 页面没有说明设备验签、自动回滚、频道、差分更新、应用内商店更新、评价提示、后台检查、CLI 与 HTTP 管理 API，或对 Capacitor、Flutter 和原生应用的支持，因此不列出这些项目。
+
+<CompareFacts slug="stallion" hideNotStated />

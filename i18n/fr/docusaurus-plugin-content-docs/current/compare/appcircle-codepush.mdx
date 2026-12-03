@@ -1,0 +1,29 @@
+---
+title: "Appcircle CodePush et Native Update"
+sidebar_label: "Appcircle CodePush"
+description: "Appcircle CodePush intègre les mises à jour OTA à sa plateforme CI/CD React Native, y compris sur Kubernetes ou OpenShift. Notre SDK publie après votre chaîne existante, sur Android."
+keywords: [alternative Appcircle CodePush, OTA React Native entreprise]
+last_update:
+  date: 2026-11-20
+  author: Native Update team
+---
+
+import {CheckedLine, CompareFacts, RivalLink} from '@site/src/components/CompareFacts';
+
+# Appcircle CodePush et Native Update
+
+<CheckedLine slug="appcircle-codepush" />
+
+Appcircle place les mises à jour OTA React Native dans la plateforme qui compile et distribue aussi l’application. Une entreprise peut l’exécuter chez elle sur Kubernetes ou OpenShift. Les pourcentages de diffusion et les retours arrière sont à côté de la chaîne de compilation. Nous ne compilons pas les applications ; notre SDK React Native gère les mises à jour Android après votre compilation existante.
+
+## Conserver la chaîne, changer l’outil de mise à jour
+
+Appcircle compile et distribue les applications ; Native Update ne le fait pas. Si vous conservez cette chaîne et ne déplacez que les mises à jour en direct, une application React Native sur Android peut charger un bundle signé avec le [SDK React Native](/frameworks/react-native), puis le publier avec une étape [`deploy`](/reference/cli/deploy) après compilation. La prise en charge iOS n’est pas prête ; une application qui en dépend conserve le parcours Appcircle correspondant.
+
+Le guide [Fonctionnement des mises à jour OTA](/concepts/how-ota-updates-work) explique ce qu’un bundle peut modifier.
+
+## Données vérifiées à la date indiquée
+
+Les pages d’Appcircle consultées ne précisaient pas la signature vérifiée sur l’appareil, le retour arrière automatique, les correctifs différentiels, les flux de mise à jour en boutique ou d’avis, les vérifications en arrière-plan, une CLI avec API HTTP de gestion, ni la prise en charge de Capacitor, Flutter ou des applications natives. Ces lignes ne figurent donc pas dans le tableau.
+
+<CompareFacts slug="appcircle-codepush" hideNotStated />

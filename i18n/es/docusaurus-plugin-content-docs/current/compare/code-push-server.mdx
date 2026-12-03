@@ -1,0 +1,31 @@
+---
+title: "code-push-server de Microsoft y Native Update"
+sidebar_label: "code-push-server"
+description: "El servidor CodePush independiente de Microsoft está archivado. Native Update admite React Native en Android; las aplicaciones de iOS aún necesitan otra vía. Datos fechados."
+keywords: [alternativa a code-push-server, cierre de App Center CodePush, migración desde CodePush]
+last_update:
+  date: 2026-11-07
+  author: Equipo de Native Update
+---
+
+import {CheckedLine, CompareFacts, RivalLink} from '@site/src/components/CompareFacts';
+
+# code-push-server de Microsoft y Native Update
+
+<CheckedLine slug="code-push-server" />
+
+Microsoft retiró el servicio alojado App Center CodePush el 31 de marzo de 2025 y archivó este servidor independiente el 20 de mayo de 2025. Sigue pudiendo ejecutarse y es gratis, pero su repositorio es de solo lectura.
+
+## Si su aplicación usa React Native
+
+El [SDK de React Native](/frameworks/react-native) de Native Update admite aplicaciones Android con React Native 0.80 o posterior y la Nueva Arquitectura. Todavía no actualiza aplicaciones React Native en iOS. Si necesita ambas plataformas, conserva otra vía de actualización para iOS mientras evalúa la migración de Android. [La lista comparativa](/compare) muestra otros servicios y la compatibilidad que declaran.
+
+## Si su aplicación usa Capacitor o Cordova
+
+Esta migración tiene su propia guía: [Migrar desde CodePush](/how-to/migrate-from-codepush) relaciona cada llamada y explica cómo mantener ambos plugins durante la transición.
+
+## Datos con fecha
+
+El repositorio no indicaba firma verificada en el dispositivo, reversión automática o manual, despliegues porcentuales, canales, actualizaciones delta, actualización de tienda dentro de la aplicación, solicitudes de reseña, comprobaciones en segundo plano, CLI y API HTTP de gestión ni compatibilidad con Capacitor, Flutter o aplicaciones nativas; por eso no incluimos esas filas.
+
+<CompareFacts slug="code-push-server" hideNotStated />

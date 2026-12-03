@@ -1,0 +1,29 @@
+---
+title: "Expo EAS Update e Native Update"
+sidebar_label: "Expo EAS Update"
+description: "EAS Update faz parte das ferramentas Expo para React Native. Nosso SDK React Native atende apps sem Expo no Android. Preços datados."
+keywords: [alternativa ao eas update, expo updates capacitor]
+last_update:
+  date: 2026-11-20
+  author: Native Update team
+---
+
+import {CheckedLine, CompareFacts, RivalLink} from '@site/src/components/CompareFacts';
+
+# Expo EAS Update e Native Update
+
+<CheckedLine slug="expo-eas-update" />
+
+O EAS Update entrega atualizações a apps React Native criados com `expo-updates`. Seus branches, canais e reversões fazem parte do conjunto de ferramentas Expo usado para criar o app. Para quem já usa Expo, ele se encaixa nesse fluxo.
+
+## Apps Expo continuam no Expo
+
+O EAS Update integra `expo-updates`; não testamos nosso SDK em apps Expo. Portanto, um projeto Expo deve manter a solução que já usa.
+
+Para um app React Native sem Expo no Android, o [SDK React Native](/frameworks/react-native) substitui o bundle carregado por outro assinado, reverte um bundle que não confirma a inicialização e oferece os fluxos de atualização e avaliação do Play. As versões são publicadas com [`deploy`](/reference/cli/deploy) e um percentual de distribuição. O SDK iOS ainda não está pronto, então apps que precisam de atualização iOS agora devem manter sua solução atual.
+
+## Dados com data de verificação
+
+As páginas da Expo não declaravam reversão automática, atualizações delta, fluxo de atualização pela loja dentro do app, pedido de avaliação, verificações em segundo plano, CLI e API HTTP de gerenciamento nem suporte a Capacitor, Flutter ou apps nativos. Essas linhas ficam fora da tabela.
+
+<CompareFacts slug="expo-eas-update" hideNotStated />

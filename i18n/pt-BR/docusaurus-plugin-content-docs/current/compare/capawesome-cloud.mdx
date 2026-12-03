@@ -1,0 +1,62 @@
+---
+title: "Migrar do Capawesome Cloud para Native Update"
+sidebar_label: "Capawesome Cloud"
+description: "Migre as atualizações ao vivo de um aplicativo Capacitor do Capawesome Cloud para native-update: nova chave de assinatura, novos canais e uma versão pela loja. Preços e recursos consultados em data indicada."
+keywords: [alternativa capawesome cloud, migração capawesome live updates, capacitor ota]
+last_update:
+  date: 2026-11-07
+  author: Equipe Native Update
+---
+
+import {CheckedLine, CompareFacts, RivalLink} from '@site/src/components/CompareFacts';
+
+# Migrar do Capawesome Cloud
+
+<CheckedLine slug="capawesome-cloud" />
+
+O Capawesome Cloud também assina pacotes com um par de chaves RSA; o processo de publicação será familiar. Não reutilize a chave antiga. Crie outra para Native Update, para que cada serviço aceite somente os pacotes assinados com sua própria chave.
+
+Se você hospeda pacotes no próprio CDN com Capawesome e quer manter esse modelo, leia primeiro a [visão geral do backend](/backend/overview). No Native Update, isso exige um servidor próprio que implemente o [contrato da API](/backend/api-contract), mais trabalho do que configurar armazenamento.
+
+## 1. Crie um par de chaves e instale o plugin
+
+```bash
+yarn add native-update
+npx cap sync
+npx native-update keys generate --type rsa --size 4096
+```
+
+Confira as versões na [página de instalação](/getting-started/installation). No [painel](https://nativeupdate.aoneahsan.com/login), cadastre o aplicativo e copie a chave API fornecida.
+
+## 2. Substitua as chamadas de atualização ao vivo
+
+Remova as chamadas do Capawesome da inicialização e siga o [Início rápido](/getting-started/quick-start). Confirme o pacote atual; depois consulte, baixe e prepare uma atualização disponível:
+
+```ts
+await NativeUpdate.notifyAppReady();
+const update = await NativeUpdate.checkForUpdate();
+if (update.available) {
+  const bundle = await NativeUpdate.downloadUpdate();
+  await NativeUpdate.set({ ...bundle, applyOn: 'next-start' });
+}
+```
+
+Seus outros plugins Capawesome continuam funcionando. Se você usa os plugins App Update ou App Review, consulte o [guia para eles](/compare/capawesome-app-update-review).
+
+## 3. Recrie os caminhos de publicação
+
+Desenvolvimento, homologação, produção e caminhos de clientes tornam-se [canais](/how-to/manage-channels). Cada versão começa no percentual configurado para seu lançamento gradual.
+
+## 4. Publique um binário pela loja e passe a usar OTA no CI
+
+O plugin antigo sai em um novo binário distribuído pela loja. Depois disso:
+
+```bash
+npx native-update deploy ./dist --app 550e8400-e29b-41d4-a716-446655440000 --rollout 5 --wait
+```
+
+Configure primeiro [o token e a CLI](/reference/cli/deploy) no CI. Se uma versão causar problemas, [pare a entrega e cuide dos dispositivos que já a instalaram](/how-to/roll-back-bundle).
+
+## Dados consultados na data indicada
+
+<CompareFacts slug="capawesome-cloud" />

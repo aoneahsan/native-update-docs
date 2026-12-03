@@ -1,0 +1,29 @@
+---
+title: "CodePushGo 与 Native Update"
+sidebar_label: "CodePushGo"
+description: "CodePushGo 为 React Native 更新包提供加密传输和多个频道。Native Update 的 Android SDK 使用签名验证更新包。"
+keywords: [codepushgo alternative, react native live updates]
+last_update:
+  date: 2026-11-20
+  author: Native Update team
+---
+
+import {CheckedLine, CompareFacts, RivalLink} from '@site/src/components/CompareFacts';
+
+# CodePushGo 与 Native Update
+
+<CheckedLine slug="codepushgo" />
+
+CodePushGo 提供托管的 React Native 在线更新，设有开发、测试和生产频道，并加密交付更新包。按年付费时价格为每月 12 美元。如果您的应用只需 Android 更新，可以与我们的 SDK 及[列表中的其他服务](/compare)比较；还需要 iOS 在线更新时，请暂时保留 iOS 服务。
+
+## 签名与加密的区别
+
+Android React Native 应用可以改用 [React Native SDK](/frameworks/react-native)：它从 Native Update 加载已签名的更新包，并以 APK 内置版本作为后备。iOS 路径尚未就绪，需要 iOS 更新的应用应继续使用 CodePushGo。
+
+迁移前要分清两种保护：CodePushGo 加密更新包，使其只能由应用读取。Native Update 为更新包签名；签名或校验和不匹配时，设备拒绝安装。[签名与完整性](/concepts/bundle-integrity-and-signing)说明这种方式的作用和边界。这里也有开发、预发布和生产频道。
+
+## 已核对的资料
+
+我们核对的 CodePushGo 页面没有说明自动回滚、差分更新、自托管、应用内商店更新、评价提示、后台检查、CLI 与 HTTP 管理 API、Capacitor、Flutter 或原生应用支持，也未说明免费方案，因此不列出这些项目。
+
+<CompareFacts slug="codepushgo" hideNotStated />

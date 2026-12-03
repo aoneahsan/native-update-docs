@@ -1,0 +1,14 @@
+{
+  "title": {
+    "message": "Versões do Native Update",
+    "description": "The title for the blog used in SEO"
+  },
+  "description": {
+    "message": "Notas de cada versão publicada de native-update, da mais recente para a mais antiga.",
+    "description": "The description for the blog used in SEO"
+  },
+  "sidebar.title": {
+    "message": "Versões recentes",
+    "description": "The label for the left sidebar"
+  }
+}

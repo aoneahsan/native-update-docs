@@ -1,0 +1,55 @@
+---
+title: "从 Capawesome 的应用更新和评价插件迁移到 Native Update"
+sidebar_label: "Capawesome 插件"
+description: "将 @capawesome/capacitor-app-update 和 @capawesome/capacitor-app-review 换成一个包：对应方法、Play 更新流程和商店评价提示。"
+keywords: [capawesome app update alternative, capacitor in-app update, capacitor in-app review]
+last_update:
+  date: 2026-12-01
+  author: Native Update team
+---
+
+import {CheckedLine, CompareFacts, RivalLink} from '@site/src/components/CompareFacts';
+
+# 从 Capawesome 的更新与评价插件迁移
+
+<CheckedLine slug="capawesome-app-update-review" />
+
+`@capawesome/capacitor-app-update` 与 `@capawesome/capacitor-app-review` 是两个各司其职的免费 MIT 插件。如果您只需要它们已有的功能，继续使用即可。只有同时需要在线更新、希望用一个包管理三种流程时，迁移才有意义。
+
+## 1. 安装插件
+
+```bash
+yarn add native-update
+npx cap sync
+```
+
+它需要满足 Capacitor 9 插件的[环境要求](/getting-started/installation)，然后[在启动时初始化一次](/getting-started/quick-start)。
+
+## 2. 替换 Play 更新流程
+
+[App Update API](/reference/sdk/app-update/methods)提供 `getAppUpdateInfo()`、`performImmediateUpdate()`、`startFlexibleUpdate()`、`completeFlexibleUpdate()` 和 `openAppStore()`。
+
+```ts
+const info = await NativeUpdate.getAppUpdateInfo();
+```
+
+iOS 没有应用内更新流程；[概览](/reference/sdk/app-update/overview)解释该平台的行为。
+
+## 3. 替换评价提示
+
+使用 [`canRequestReview()` 和 `requestReview()`](/reference/sdk/app-review/methods)。无论使用哪个库，是否显示对话框都由商店决定；[限制见此](/reference/sdk/app-review/overview)。
+
+## 4. 移除旧插件
+
+```bash
+yarn remove @capawesome/capacitor-app-update @capawesome/capacitor-app-review
+npx cap sync
+```
+
+这会修改原生代码，因此必须随新的商店构建发布。
+
+## 已核对的资料
+
+我们核对的两个插件页面没有说明设备验签、自动或手动回滚、百分比分批发布、频道、差分更新、自托管、后台检查、CLI 与 HTTP 管理 API，或对 React Native、Flutter 和原生应用的支持，因此不列出这些项目。
+
+<CompareFacts slug="capawesome-app-update-review" hideNotStated />

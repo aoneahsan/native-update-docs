@@ -47,7 +47,7 @@ The CLI sets `chmod 0o600` on the private key automatically. On Windows, the chm
 | `rsa --size 4096` | **Default for production.** Strongest mainstream option. | Signatures are ~512 bytes; signing is slower than RSA-2048. |
 | `rsa --size 2048` | The library default. Fine for most apps. | Slightly faster; weaker margin against future cryptanalysis than 4096. |
 
-When in doubt, use `rsa --size 4096`. The signature size difference (~440 bytes per bundle) is negligible next to a multi-megabyte JS bundle, and RSA support is universal.
+When in doubt, use `rsa --size 4096`. Its signature is 256 bytes larger than an RSA-2048 signature, negligible next to a multi-megabyte JS bundle.
 
 ## Examples
 
@@ -70,10 +70,10 @@ Recommended for any production deployment. Generation takes a few seconds — be
 ### RSA pair in a custom directory
 
 ```bash
-npx native-update keys generate --type rsa --size 4096 --output ./.secrets
+npx native-update keys generate --type rsa --size 4096 --output ~/.secrets/native-update/my-app
 ```
 
-Useful when you store secrets in a non-default folder or want to keep keys outside the default `keys/` path that `init` references.
+Keep the private key outside the repository. Point `bundle sign --key` at that file when building a release.
 
 ## After generation: install the public key
 
@@ -89,11 +89,10 @@ export default {
 };
 ```
 
-…and add the private key to `.gitignore`:
+If you used the default `./keys` path inside your project, add the private key to `.gitignore`:
 
 ```bash
 echo "keys/private-*.pem" >> .gitignore
-echo ".secrets/" >> .gitignore
 ```
 
 Where you store the private key in production is your call — common choices: a secret manager (1Password, Doppler, AWS Secrets Manager), a CI-only environment variable, or an encrypted file decrypted in CI just before `bundle sign` runs.

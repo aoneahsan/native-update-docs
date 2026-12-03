@@ -43,7 +43,7 @@ interface AppReviewConfig {
 | Required | no |
 | Default | `7` |
 
-The smallest gap between first install and the first review prompt. Apple [Human Interface Guidelines](https://developer.apple.com/design/human-interface-guidelines/ratings-and-reviews) recommend not prompting in the first week — this default mirrors that recommendation. Set lower for utility apps with very short engagement cycles, higher for habit / fitness apps where 7 days is too soon.
+The smallest gap between first install and the first review request made by the plugin. The default is seven days. Choose a different value based on your app's own usage pattern; the store still decides whether to display a sheet.
 
 ```typescript
 minimumDaysSinceInstall: 14   // wait two weeks
@@ -59,7 +59,7 @@ minimumDaysSinceInstall: 14   // wait two weeks
 | Required | no |
 | Default | `90` |
 
-The smallest gap between any two prompts. The default of 90 days approximates Apple's silent 3-per-365 cap (365 / 3 ≈ 121, with a margin) — staying under it ensures you never get throttled by iOS without knowing.
+The smallest gap between two plugin requests. The default is 90 days. It does not guarantee that Apple's separate display limit will allow a sheet to appear.
 
 ---
 
@@ -83,10 +83,10 @@ The smallest number of app launches before a prompt can fire. Filters out users 
 | Required | no |
 | Default | `[]` |
 
-Names of custom triggers that must have fired at least once before the prompt is allowed. Use this to gate prompts behind real happiness signals — for example:
+The configuration type accepts trigger names, but the current native review gate does not record or enforce them. Call `requestReview()` after a neutral completed workflow for every eligible user, without filtering by their rating or sentiment. For example:
 
 ```typescript
-customTriggers: ['purchase_complete', 'nps_positive']
+customTriggers: ['completed_workflow']
 ```
 
 Then your code emits each trigger once at the right moment:
@@ -96,7 +96,7 @@ Then your code emits each trigger once at the right moment:
 // app's own analytics or storage layer.
 ```
 
-If `customTriggers` is non-empty, **all** of them must have fired before [`canRequestReview()`](./methods#canrequestreview) returns `canRequest: true`.
+`customTriggers` alone does not make [`canRequestReview()`](./methods#canrequestreview) wait for those events in the current native implementation.
 
 ---
 
@@ -145,7 +145,7 @@ const appReview: AppReviewConfig = {
   minimumDaysSinceInstall: 7,
   minimumDaysSinceLastPrompt: 120,           // a bit more conservative than the default
   minimumLaunchCount: 5,
-  customTriggers: ['onboarding_complete'],   // only after positive engagement
+  // Call after a neutral completed task for each eligible user.
   debugMode: false,
   webReviewUrl: 'https://apps.apple.com/app/id1234567890?action=write-review',
 };
@@ -162,8 +162,8 @@ const appReview: AppReviewConfig = {
 };
 ```
 
-:::warning iOS still throttles in development
-`debugMode: true` only bypasses the **plugin's** throttles. iOS itself still always shows the sheet in dev / TestFlight builds, but in production iOS enforces the 3-per-365 cap regardless of plugin config.
+:::warning iOS controls the review sheet
+`debugMode: true` only bypasses the **plugin's** throttles. Development builds can display the review sheet for testing; TestFlight requests have no effect. In production, the platform decides whether to display it. Do not treat a successful request as proof that the sheet appeared.
 :::
 
 ---

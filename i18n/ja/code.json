@@ -1,0 +1,939 @@
+{
+  "apps.title": {
+    "message": "Native Updateを入手"
+  },
+  "apps.description": {
+    "message": "Native Updateの公開先をご案内します。npmパッケージ、ダッシュボード、そしてこのドキュメントです。"
+  },
+  "apps.lead": {
+    "message": "プラグインをnpmからインストールし、ダッシュボードからリリースを配信できます。このドキュメントもすぐ参照できます。"
+  },
+  "apps.npm.text": {
+    "message": "Capacitorプラグインです。アプリ内で署名付きOTA更新、Playのアプリ内更新、アプリ内レビューを利用できます。"
+  },
+  "apps.npm.cta": {
+    "message": "npmで見る"
+  },
+  "apps.web.name": {
+    "message": "Native Updateダッシュボード"
+  },
+  "apps.web.title": {
+    "message": "ダッシュボード"
+  },
+  "apps.web.text": {
+    "message": "アプリ、チャネル、バンドル、リリース、プラン、キーを管理します。"
+  },
+  "apps.web.cta": {
+    "message": "ダッシュボードを開く"
+  },
+  "apps.docs.name": {
+    "message": "ドキュメント"
+  },
+  "apps.docs.title": {
+    "message": "このドキュメント"
+  },
+  "apps.docs.text": {
+    "message": "クイックスタート、SDKリファレンス、CLIについて確認できます。"
+  },
+  "apps.current": {
+    "message": "現在このページを読んでいます"
+  },
+  "home.feature.ota.title": {
+    "message": "OTAバンドルのライブ更新"
+  },
+  "home.feature.ota.body": {
+    "message": "署名付きバンドルで、配信可能なJavaScriptとアセットの変更をインストール済みのCapacitorアプリへ届けます。チャネル、ロールバック、整合性検証に対応します。"
+  },
+  "home.feature.store.title": {
+    "message": "アプリ内のストア更新"
+  },
+  "home.feature.store.body": {
+    "message": "AndroidとiOSで新しいストア版を確認できます。AndroidではPlayの即時または柔軟な更新を要求でき、iOSではApp Storeを開きます。"
+  },
+  "home.feature.review.title": {
+    "message": "アプリ内レビューの案内"
+  },
+  "home.feature.review.body": {
+    "message": "タスクの完了後にストア標準のレビュー画面を要求できます。プラグインはローカルの間隔を守り、実際に表示するかはストアが決めます。"
+  },
+  "home.feature.background.title": {
+    "message": "バックグラウンドでの更新確認"
+  },
+  "home.feature.background.body": {
+    "message": "AndroidのWorkManagerとiOSのBackground App Refreshは、システムが選ぶタイミングで更新の有無を確認できます。ダウンロードとインストールはフォアグラウンドの処理です。"
+  },
+  "home.feature.signing.title": {
+    "message": "バンドルの整合性と署名"
+  },
+  "home.feature.signing.body": {
+    "message": "SHA-256／SHA-512チェックサムとRSA-SHA256署名に対応します。端末側で公開鍵を使って検証し、必要に応じて証明書ピンニングも利用できます。署名用CLIも含まれます。"
+  },
+  "home.feature.hosted.title": {
+    "message": "ホスト型サービスか独自サーバー"
+  },
+  "home.feature.hosted.body": {
+    "message": "ダッシュボード、段階的配信、分析を備えたNative Updateのホスト型サービスを使えます。公開されたHTTP契約を実装した独自サーバーにプラグインを接続することもできます。"
+  },
+  "home.brand": {
+    "message": "Native Updateドキュメント"
+  },
+  "home.tagline": {
+    "message": "Capacitor、React Native、Flutter、Androidアプリ向けのOTA更新、アプリ内ストア更新、レビュー案内。"
+  },
+  "home.quickStart": {
+    "message": "クイックスタート — 5分"
+  },
+  "home.installation": {
+    "message": "インストール"
+  },
+  "home.npm": {
+    "message": "npmで見る"
+  },
+  "home.dashboard": {
+    "message": "Native Updateダッシュボード"
+  },
+  "home.allApps": {
+    "message": "すべての入手先 →"
+  },
+  "home.builtBy": {
+    "message": "Native Updateチームが開発・保守しています —"
+  },
+  "home.about": {
+    "message": "Native Updateについて"
+  },
+  "home.contact": {
+    "message": "お問い合わせ"
+  },
+  "home.meta.title": {
+    "message": "Native Updateドキュメント — Capacitor・React Native・Flutter・Android向けOTAとアプリ内更新"
+  },
+  "home.meta.description": {
+    "message": "Native Updateのドキュメントです。Capacitor向けのOTA更新、アプリ内ストア更新、レビュー案内と、Android上のReact Native・Flutter・ネイティブAndroidアプリについて説明します。"
+  },
+  "docs.feed.item.published": {
+    "message": "{published_date}に公開"
+  },
+  "docs.feed.title": {
+    "message": "フィード"
+  },
+  "docs.feed.meta.description": {
+    "message": "Native Updateのリリースノートを新しい順に掲載。フィードリーダー用のRSSとAtomリンクもあります。"
+  },
+  "docs.feed.intro": {
+    "message": "Native Updateのリリース記事を新しい順に掲載しています。"
+  },
+  "docs.feed.intro_with_posts": {
+    "message": "Native Updateのリリース記事と、チームの投稿を新しい順に掲載しています。"
+  },
+  "docs.feed.meta.description_with_posts": {
+    "message": "Native Updateのリリースノートとチームの投稿を新しい順に掲載。フィードリーダー用のRSSとAtomリンクもあります。"
+  },
+  "docs.feed.rss.heading": {
+    "message": "RSSで購読"
+  },
+  "docs.feed.rss.body": {
+    "message": "RSSは新しい投稿の一覧です。フィードリーダーに下のリンクを登録すると、新しいリリースが自動で届きます。"
+  },
+  "docs.feed.rss.link_label": {
+    "message": "RSSリンク"
+  },
+  "docs.feed.copy": {
+    "message": "リンクをコピー"
+  },
+  "docs.feed.copied": {
+    "message": "コピーしました"
+  },
+  "docs.feed.copy_failed": {
+    "message": "コピーできませんでした。リンクを選択して手動でコピーしてください。"
+  },
+  "docs.feed.atom.label": {
+    "message": "Atomフィード"
+  },
+  "docs.feed.atom.hint": {
+    "message": "同じ投稿をAtom形式で配信します。"
+  },
+  "docs.feed.item.read": {
+    "message": "記事を読む"
+  },
+  "docs.feed.posts.heading": {
+    "message": "チームからの投稿"
+  },
+  "docs.feed.posts.body": {
+    "message": "リリースまでの道のりを、1記事につき1つの話題で。新しい順に掲載し、専用のRSSとAtomもあります。"
+  },
+  "docs.feed.posts.rss_label": {
+    "message": "チーム投稿のRSS"
+  },
+  "docs.feed.posts.atom_label": {
+    "message": "チーム投稿のAtom"
+  },
+  "docs.feed.empty.title": {
+    "message": "投稿はまだありません"
+  },
+  "docs.feed.empty.body": {
+    "message": "最初の記事が公開されると、ここにもフィードリーダーにも表示されます。"
+  },
+  "docs.compare.checked": {
+    "message": "最終確認日：{date}"
+  },
+  "docs.compare.col.plan": {
+    "message": "プラン"
+  },
+  "docs.compare.col.price": {
+    "message": "料金"
+  },
+  "docs.compare.col.terms": {
+    "message": "条件"
+  },
+  "docs.compare.source": {
+    "message": "出典"
+  },
+  "docs.compare.col.feature": {
+    "message": "機能"
+  },
+  "docs.compare.ours": {
+    "message": "Native Update"
+  },
+  "docs.compare.price.none": {
+    "message": "料金の記載なし"
+  },
+  "docs.compare.status.yes": {
+    "message": "あり"
+  },
+  "docs.compare.status.no": {
+    "message": "なし"
+  },
+  "docs.compare.status.partial": {
+    "message": "一部対応"
+  },
+  "docs.compare.status.not_stated": {
+    "message": "確認したページに記載なし"
+  },
+  "docs.compare.costs": {
+    "message": "{name}の料金"
+  },
+  "docs.compare.costs.ours": {
+    "message": "Native Updateの料金"
+  },
+  "docs.compare.features": {
+    "message": "機能ごとに比較"
+  },
+  "docs.compare.price.month": {
+    "message": "月額{amount}"
+  },
+  "docs.compare.price.seat": {
+    "message": "1席あたり月額{amount}、最低{min}席"
+  },
+  "docs.compare.price.once": {
+    "message": "1回あたり{amount}"
+  },
+  "docs.compare.ours.apps": {
+    "message": "アプリ{count}個"
+  },
+  "docs.compare.ours.apps.unlimited": {
+    "message": "アプリ数は無制限"
+  },
+  "docs.compare.ours.mau": {
+    "message": "月間アクティブユーザー{count}人"
+  },
+  "docs.compare.ours.mau.member": {
+    "message": "メンバー1人あたり月間アクティブユーザー{count}人"
+  },
+  "docs.sitemap.title": {
+    "message": "サイトマップ"
+  },
+  "docs.sitemap.meta.description": {
+    "message": "Native Updateドキュメントの全ページを、入門、SDKとバックエンドのリファレンス、公開管理API、ガイド、リリースノートに分けて検索できます。"
+  },
+  "docs.sitemap.intro": {
+    "message": "Native Updateドキュメントの全ページを分類し、検索できるようにしました。"
+  },
+  "docs.sitemap.files.label": {
+    "message": "ファイル"
+  },
+  "docs.sitemap.file.sitemap_xml.label": {
+    "message": "sitemap.xml"
+  },
+  "docs.sitemap.file.sitemap_xml.hint": {
+    "message": "検索エンジンが読む形式で掲載した同じページ一覧です。"
+  },
+  "docs.sitemap.file.feed_xml.label": {
+    "message": "feed.xml"
+  },
+  "docs.sitemap.file.feed_xml.hint": {
+    "message": "フィードリーダーで受け取れる新しいリリース記事です。"
+  },
+  "docs.sitemap.file.rss.label": {
+    "message": "RSSフィード"
+  },
+  "docs.sitemap.file.rss.hint": {
+    "message": "ブログのURLで配信する、feed.xmlと同じ投稿です。"
+  },
+  "docs.sitemap.file.atom.label": {
+    "message": "Atomフィード"
+  },
+  "docs.sitemap.file.atom.hint": {
+    "message": "同じ投稿をAtom形式で配信します。"
+  },
+  "docs.sitemap.file.posts_rss.label": {
+    "message": "チーム投稿のRSS"
+  },
+  "docs.sitemap.file.posts_rss.hint": {
+    "message": "フィードリーダー向けのチーム投稿です。"
+  },
+  "docs.sitemap.file.posts_atom.label": {
+    "message": "チーム投稿のAtom"
+  },
+  "docs.sitemap.file.posts_atom.hint": {
+    "message": "チーム投稿をAtom形式で配信します。"
+  },
+  "docs.sitemap.file.llms.label": {
+    "message": "llms.txt"
+  },
+  "docs.sitemap.file.llms.hint": {
+    "message": "全ページへのリンクを含む、ドキュメントのテキスト要約です。"
+  },
+  "docs.sitemap.search.label": {
+    "message": "ページを検索"
+  },
+  "docs.sitemap.search.placeholder": {
+    "message": "「rollback」や「signing」を試す"
+  },
+  "docs.sitemap.search.count": {
+    "message": "{count}ページ"
+  },
+  "docs.sitemap.search.count_query": {
+    "message": "「{query}」に一致するページ：{count}件"
+  },
+  "docs.sitemap.group.docs": {
+    "message": "ドキュメント"
+  },
+  "docs.sitemap.group.posts": {
+    "message": "リリースノート"
+  },
+  "docs.sitemap.group.team_posts": {
+    "message": "チームからの投稿"
+  },
+  "docs.sitemap.empty.title": {
+    "message": "「{query}」に一致するページはありません"
+  },
+  "docs.sitemap.empty.body": {
+    "message": "短い言葉で試すか、検索を解除して全ページを表示してください。"
+  },
+  "docs.sitemap.empty.action": {
+    "message": "検索を解除"
+  },
+  "theme.ErrorPageContent.title": {
+    "message": "エラーが発生しました",
+    "description": "The title of the fallback page when the page crashed"
+  },
+  "theme.BackToTopButton.buttonAriaLabel": {
+    "message": "先頭へ戻る",
+    "description": "The ARIA label for the back to top button"
+  },
+  "theme.blog.archive.title": {
+    "message": "アーカイブ",
+    "description": "The page & hero title of the blog archive page"
+  },
+  "theme.blog.archive.description": {
+    "message": "アーカイブ",
+    "description": "The page & hero description of the blog archive page"
+  },
+  "theme.blog.paginator.navAriaLabel": {
+    "message": "ブログ記事一覧のナビゲーション",
+    "description": "The ARIA label for the blog pagination"
+  },
+  "theme.blog.paginator.newerEntries": {
+    "message": "新しい記事",
+    "description": "The label used to navigate to the newer blog posts page (previous page)"
+  },
+  "theme.blog.paginator.olderEntries": {
+    "message": "過去の記事",
+    "description": "The label used to navigate to the older blog posts page (next page)"
+  },
+  "theme.blog.post.paginator.navAriaLabel": {
+    "message": "ブログ記事のナビゲーション",
+    "description": "The ARIA label for the blog posts pagination"
+  },
+  "theme.blog.post.paginator.newerPost": {
+    "message": "新しい記事",
+    "description": "The blog post button label to navigate to the newer/previous post"
+  },
+  "theme.blog.post.paginator.olderPost": {
+    "message": "過去の記事",
+    "description": "The blog post button label to navigate to the older/next post"
+  },
+  "theme.tags.tagsPageLink": {
+    "message": "全てのタグを見る",
+    "description": "The label of the link targeting the tag list page"
+  },
+  "theme.colorToggle.ariaLabel.mode.system": {
+    "message": "システムモード",
+    "description": "The name for the system color mode"
+  },
+  "theme.colorToggle.ariaLabel.mode.light": {
+    "message": "ライトモード",
+    "description": "The name for the light color mode"
+  },
+  "theme.colorToggle.ariaLabel.mode.dark": {
+    "message": "ダークモード",
+    "description": "The name for the dark color mode"
+  },
+  "theme.colorToggle.ariaLabel": {
+    "message": "ダークモードを切り替える(現在は{mode})",
+    "description": "The ARIA label for the color mode toggle"
+  },
+  "theme.docs.breadcrumbs.navAriaLabel": {
+    "message": "パンくずリストのナビゲーション",
+    "description": "The ARIA label for the breadcrumbs"
+  },
+  "theme.docs.paginator.navAriaLabel": {
+    "message": "ドキュメントページ",
+    "description": "The ARIA label for the docs pagination"
+  },
+  "theme.docs.paginator.previous": {
+    "message": "前へ",
+    "description": "The label used to navigate to the previous doc"
+  },
+  "theme.docs.paginator.next": {
+    "message": "次へ",
+    "description": "The label used to navigate to the next doc"
+  },
+  "theme.docs.tagDocListPageTitle.nDocsTagged": {
+    "message": "{count}記事",
+    "description": "Pluralized label for \"{count} docs tagged\". Use as much plural forms (separated by \"|\") as your language support (see https://www.unicode.org/cldr/cldr-aux/charts/34/supplemental/language_plural_rules.html)"
+  },
+  "theme.docs.tagDocListPageTitle": {
+    "message": "「{tagName}」タグのついた{nDocsTagged}",
+    "description": "The title of the page for a docs tag"
+  },
+  "theme.docs.versionBadge.label": {
+    "message": "バージョン: {versionLabel}"
+  },
+  "theme.docs.versions.unreleasedVersionLabel": {
+    "message": "これはリリース前のバージョン{versionLabel}の{siteTitle}のドキュメントです。",
+    "description": "The label used to tell the user that he's browsing an unreleased doc version"
+  },
+  "theme.docs.versions.unmaintainedVersionLabel": {
+    "message": "これはバージョン{versionLabel}の{siteTitle}のドキュメントで現在はメンテナンスされていません",
+    "description": "The label used to tell the user that he's browsing an unmaintained doc version"
+  },
+  "theme.docs.versions.latestVersionSuggestionLabel": {
+    "message": "最新のドキュメントは{latestVersionLink} ({versionLabel}) を見てください",
+    "description": "The label used to tell the user to check the latest version"
+  },
+  "theme.docs.versions.latestVersionLinkLabel": {
+    "message": "最新バージョン",
+    "description": "The label used for the latest version suggestion link label"
+  },
+  "theme.common.editThisPage": {
+    "message": "このページを編集",
+    "description": "The link label to edit the current page"
+  },
+  "theme.common.headingLinkTitle": {
+    "message": "{heading} への直接リンク",
+    "description": "Title for link to heading"
+  },
+  "theme.lastUpdated.atDate": {
+    "message": "{date}に",
+    "description": "The words used to describe on which date a page has been last updated"
+  },
+  "theme.lastUpdated.byUser": {
+    "message": "{user}が",
+    "description": "The words used to describe by who the page has been last updated"
+  },
+  "theme.lastUpdated.lastUpdatedAtBy": {
+    "message": "{atDate}{byUser}最終更新",
+    "description": "The sentence used to display when a page has been last updated, and by who"
+  },
+  "theme.navbar.mobileVersionsDropdown.label": {
+    "message": "他のバージョン",
+    "description": "The label for the navbar versions dropdown on mobile view"
+  },
+  "theme.NotFound.title": {
+    "message": "ページが見つかりません",
+    "description": "The title of the 404 page"
+  },
+  "theme.tags.tagsListLabel": {
+    "message": "タグ:",
+    "description": "The label alongside a tag list"
+  },
+  "theme.admonition.caution": {
+    "message": "注意",
+    "description": "The default label used for the Caution admonition (:::caution)"
+  },
+  "theme.admonition.danger": {
+    "message": "危険",
+    "description": "The default label used for the Danger admonition (:::danger)"
+  },
+  "theme.admonition.info": {
+    "message": "備考",
+    "description": "The default label used for the Info admonition (:::info)"
+  },
+  "theme.admonition.note": {
+    "message": "注記",
+    "description": "The default label used for the Note admonition (:::note)"
+  },
+  "theme.admonition.tip": {
+    "message": "ヒント",
+    "description": "The default label used for the Tip admonition (:::tip)"
+  },
+  "theme.admonition.warning": {
+    "message": "警告",
+    "description": "The default label used for the Warning admonition (:::warning)"
+  },
+  "theme.AnnouncementBar.closeButtonAriaLabel": {
+    "message": "閉じる",
+    "description": "The ARIA label for close button of announcement bar"
+  },
+  "theme.blog.sidebar.navAriaLabel": {
+    "message": "最近のブログ記事のナビゲーション",
+    "description": "The ARIA label for recent posts in the blog sidebar"
+  },
+  "theme.DocSidebarItem.expandCategoryAriaLabel": {
+    "message": "'{label}'の目次を開く",
+    "description": "The ARIA label to expand the sidebar category"
+  },
+  "theme.DocSidebarItem.collapseCategoryAriaLabel": {
+    "message": "'{label}'の目次を隠す",
+    "description": "The ARIA label to collapse the sidebar category"
+  },
+  "theme.IconExternalLink.ariaLabel": {
+    "message": "新しいタブで開きます",
+    "description": "The ARIA label for the external link icon"
+  },
+  "theme.NavBar.navAriaLabel": {
+    "message": "ナビゲーション",
+    "description": "The ARIA label for the main navigation"
+  },
+  "theme.navbar.mobileLanguageDropdown.label": {
+    "message": "他の言語",
+    "description": "The label for the mobile language switcher dropdown"
+  },
+  "theme.NotFound.p1": {
+    "message": "お探しのページが見つかりませんでした",
+    "description": "The first paragraph of the 404 page"
+  },
+  "theme.NotFound.p2": {
+    "message": "このページにリンクしているサイトの所有者にリンクが壊れていることを伝えてください",
+    "description": "The 2nd paragraph of the 404 page"
+  },
+  "theme.TOCCollapsible.toggleButtonLabel": {
+    "message": "このページの見出し",
+    "description": "The label used by the button on the collapsible TOC component"
+  },
+  "theme.blog.post.readMore": {
+    "message": "もっと見る",
+    "description": "The label used in blog post item excerpts to link to full blog posts"
+  },
+  "theme.blog.post.readMoreLabel": {
+    "message": "{title}についてもっと見る",
+    "description": "The ARIA label for the link to full blog posts from excerpts"
+  },
+  "theme.blog.post.readingTime.plurals": {
+    "message": "約{readingTime}分",
+    "description": "Pluralized label for \"{readingTime} min read\". Use as much plural forms (separated by \"|\") as your language support (see https://www.unicode.org/cldr/cldr-aux/charts/34/supplemental/language_plural_rules.html)"
+  },
+  "theme.CodeBlock.copy": {
+    "message": "コピー",
+    "description": "The copy button label on code blocks"
+  },
+  "theme.CodeBlock.copied": {
+    "message": "コピーしました",
+    "description": "The copied button label on code blocks"
+  },
+  "theme.CodeBlock.copyButtonAriaLabel": {
+    "message": "クリップボードにコードをコピー",
+    "description": "The ARIA label for copy code blocks button"
+  },
+  "theme.CodeBlock.wordWrapToggle": {
+    "message": "折り返し",
+    "description": "The title attribute for toggle word wrapping button of code block lines"
+  },
+  "theme.docs.breadcrumbs.home": {
+    "message": "ホームページ",
+    "description": "The ARIA label for the home page in the breadcrumbs"
+  },
+  "theme.docs.sidebar.collapseButtonTitle": {
+    "message": "サイドバーを隠す",
+    "description": "The title attribute for collapse button of doc sidebar"
+  },
+  "theme.docs.sidebar.collapseButtonAriaLabel": {
+    "message": "サイドバーを隠す",
+    "description": "The title attribute for collapse button of doc sidebar"
+  },
+  "theme.docs.sidebar.navAriaLabel": {
+    "message": "ドキュメントのサイドバー",
+    "description": "The ARIA label for the sidebar navigation"
+  },
+  "theme.docs.sidebar.closeSidebarButtonAriaLabel": {
+    "message": "ナビゲーションバーを閉じる",
+    "description": "The ARIA label for close button of mobile sidebar"
+  },
+  "theme.navbar.mobileSidebarSecondaryMenu.backButtonLabel": {
+    "message": "← メインメニューに戻る",
+    "description": "The label of the back button to return to main menu, inside the mobile navbar sidebar secondary menu (notably used to display the docs sidebar)"
+  },
+  "theme.docs.sidebar.toggleSidebarButtonAriaLabel": {
+    "message": "ナビゲーションバーを開く",
+    "description": "The ARIA label for hamburger menu button of mobile navigation"
+  },
+  "theme.navbar.mobileDropdown.collapseButton.expandAriaLabel": {
+    "message": "メニューを展開",
+    "description": "The ARIA label of the button to expand the mobile dropdown navbar item"
+  },
+  "theme.navbar.mobileDropdown.collapseButton.collapseAriaLabel": {
+    "message": "メニューを閉じる",
+    "description": "The ARIA label of the button to collapse the mobile dropdown navbar item"
+  },
+  "theme.docs.sidebar.expandButtonTitle": {
+    "message": "サイドバーを開く",
+    "description": "The ARIA label and title attribute for expand button of doc sidebar"
+  },
+  "theme.docs.sidebar.expandButtonAriaLabel": {
+    "message": "サイドバーを開く",
+    "description": "The ARIA label and title attribute for expand button of doc sidebar"
+  },
+  "theme.SearchBar.noResultsText": {
+    "message": "結果が見つかりません。"
+  },
+  "theme.SearchBar.seeAllOutsideContext": {
+    "message": "「{context}」以外のすべての結果を見る"
+  },
+  "theme.SearchBar.searchInContext": {
+    "message": "「{context}」のすべての結果を見る"
+  },
+  "theme.SearchBar.seeAll": {
+    "message": "すべての結果を見る"
+  },
+  "theme.SearchBar.label": {
+    "message": "検索",
+    "description": "The ARIA label and placeholder for search button"
+  },
+  "theme.SearchPage.existingResultsTitle": {
+    "message": "検索：{query}",
+    "description": "The search page title for non-empty query"
+  },
+  "theme.SearchPage.emptyResultsTitle": {
+    "message": "検索したい語句を入力してください。",
+    "description": "The search page title for empty query"
+  },
+  "theme.SearchPage.searchContext.everywhere": {
+    "message": "すべての場所"
+  },
+  "theme.SearchPage.documentsFound.plurals": {
+    "message": "検索数：{count}件",
+    "description": "Pluralized label for \"{count} documents found\". Use as much plural forms (separated by \"|\") as your language support (see https://www.unicode.org/cldr/cldr-aux/charts/34/supplemental/language_plural_rules.html)"
+  },
+  "theme.SearchPage.noResultsText": {
+    "message": "結果が見つかりません。",
+    "description": "The paragraph for empty search result"
+  },
+  "theme.blog.post.plurals": {
+    "message": "{count}件",
+    "description": "Pluralized label for \"{count} posts\". Use as much plural forms (separated by \"|\") as your language support (see https://www.unicode.org/cldr/cldr-aux/charts/34/supplemental/language_plural_rules.html)"
+  },
+  "theme.blog.tagTitle": {
+    "message": "「{tagName}」タグの記事が{nPosts}件あります",
+    "description": "The title of the page for a blog tag"
+  },
+  "theme.blog.author.pageTitle": {
+    "message": "{authorName} - {nPosts}",
+    "description": "The title of the page for a blog author"
+  },
+  "theme.blog.authorsList.pageTitle": {
+    "message": "著者一覧",
+    "description": "The title of the authors page"
+  },
+  "theme.blog.authorsList.viewAll": {
+    "message": "すべての著者を見る",
+    "description": "The label of the link targeting the blog authors page"
+  },
+  "theme.blog.author.noPosts": {
+    "message": "この著者による投稿はまだありません。",
+    "description": "The text for authors with 0 blog post"
+  },
+  "theme.contentVisibility.unlistedBanner.title": {
+    "message": "非公開のページ",
+    "description": "The unlisted content banner title"
+  },
+  "theme.contentVisibility.unlistedBanner.message": {
+    "message": "このページは非公開です。 検索対象外となり、このページのリンクに直接アクセスできるユーザーのみに公開されます。",
+    "description": "The unlisted content banner message"
+  },
+  "theme.contentVisibility.draftBanner.title": {
+    "message": "下書きのページ",
+    "description": "The draft content banner title"
+  },
+  "theme.contentVisibility.draftBanner.message": {
+    "message": "このページは下書きです。開発環境でのみ表示され、本番環境のビルドには含まれません。",
+    "description": "The draft content banner message"
+  },
+  "theme.docs.DocCard.categoryDescription.plurals": {
+    "message": "{count}項目",
+    "description": "The default description for a category card in the generated index about how many items this category includes"
+  },
+  "theme.ErrorPageContent.tryAgain": {
+    "message": "もう一度試してください",
+    "description": "The label of the button to try again rendering when the React error boundary captures an error"
+  },
+  "theme.common.skipToMainContent": {
+    "message": "メインコンテンツまでスキップ",
+    "description": "The skip to content label used for accessibility, allowing to rapidly navigate to main content with keyboard tab/enter navigation"
+  },
+  "theme.tags.tagsPageTitle": {
+    "message": "タグ",
+    "description": "The title of the tag list page"
+  },
+  "docs.compare.feature.ota": {
+    "message": "WebバンドルのOTA更新"
+  },
+  "docs.compare.feature.signing": {
+    "message": "デバイスで検証する署名付きバンドル"
+  },
+  "docs.compare.feature.auto_rollback": {
+    "message": "バンドルが起動しない場合の自動ロールバック"
+  },
+  "docs.compare.feature.manual_rollback": {
+    "message": "ダッシュボードまたはCLIからのロールバック"
+  },
+  "docs.compare.feature.rollout": {
+    "message": "デバイスの一部への段階的配信"
+  },
+  "docs.compare.feature.channels": {
+    "message": "チャネル（開発、ステージング、本番）"
+  },
+  "docs.compare.feature.delta": {
+    "message": "差分更新"
+  },
+  "docs.compare.feature.own_server": {
+    "message": "独自サーバーまたはセルフホスティング"
+  },
+  "docs.compare.feature.store_update": {
+    "message": "アプリ内からのストア更新フロー"
+  },
+  "docs.compare.feature.review": {
+    "message": "アプリ内レビューの依頼"
+  },
+  "docs.compare.feature.background": {
+    "message": "バックグラウンドでの更新確認"
+  },
+  "docs.compare.feature.cli_api": {
+    "message": "CLIと管理用HTTP API"
+  },
+  "docs.compare.feature.capacitor": {
+    "message": "Capacitorアプリ"
+  },
+  "docs.compare.feature.react_native": {
+    "message": "React Nativeアプリ"
+  },
+  "docs.compare.feature.flutter": {
+    "message": "Flutterアプリ"
+  },
+  "docs.compare.feature.native": {
+    "message": "AndroidとiOSのネイティブアプリ"
+  },
+  "docs.compare.feature.free_plan": {
+    "message": "無料プラン"
+  },
+  "docs.compare.note.capgo.0": {
+    "message": "年払い $146、月間アクティブユーザー 2,000 人、月 100 GiB",
+    "description": "Pricing terms for Capgo, plan Solo; from the dated comparison source"
+  },
+  "docs.compare.note.capgo.1": {
+    "message": "年払い $396、月間アクティブユーザー 10,000 人",
+    "description": "Pricing terms for Capgo, plan Maker; from the dated comparison source"
+  },
+  "docs.compare.note.capgo.2": {
+    "message": "年払い $998、月間アクティブユーザー 100,000 人",
+    "description": "Pricing terms for Capgo, plan Team; from the dated comparison source"
+  },
+  "docs.compare.note.capgo.3": {
+    "message": "月 $249 から、月間アクティブユーザー 1,000,000 人以上",
+    "description": "Pricing terms for Capgo, plan Enterprise; from the dated comparison source"
+  },
+  "docs.compare.note.capgo.4": {
+    "message": "$5 の前払いクレジットは 12 か月有効。サブスクリプションなし",
+    "description": "Pricing terms for Capgo, plan Pay as you go; from the dated comparison source"
+  },
+  "docs.compare.note.capawesome-cloud.0": {
+    "message": "年 $90、月間アクティブユーザー 1,000 人、転送量 100 GB",
+    "description": "Pricing terms for Capawesome Cloud Live Updates, plan Starter; from the dated comparison source"
+  },
+  "docs.compare.note.capawesome-cloud.1": {
+    "message": "年 $290、月間アクティブユーザー 10,000 人、1 TB",
+    "description": "Pricing terms for Capawesome Cloud Live Updates, plan Professional; from the dated comparison source"
+  },
+  "docs.compare.note.capawesome-cloud.2": {
+    "message": "年 $790、月間アクティブユーザー 50,000 人、3 TB",
+    "description": "Pricing terms for Capawesome Cloud Live Updates, plan Team; from the dated comparison source"
+  },
+  "docs.compare.note.capawesome-cloud.3": {
+    "message": "年 $2,490、月間アクティブユーザー 250,000 人、10 TB",
+    "description": "Pricing terms for Capawesome Cloud Live Updates, plan Business; from the dated comparison source"
+  },
+  "docs.compare.note.capawesome-cloud.4": {
+    "message": "価格は見積もりのみ",
+    "description": "Pricing terms for Capawesome Cloud Live Updates, plan Enterprise; from the dated comparison source"
+  },
+  "docs.compare.note.ionic-appflow.0": {
+    "message": "価格は見積もりのみ。新規顧客向け販売は 2025 年 2 月 11 日に終了。既存顧客は 2027 年 12 月 31 日まで利用可能",
+    "description": "Pricing terms for Ionic Appflow, plan All plans; from the dated comparison source"
+  },
+  "docs.compare.note.expo-eas-update.0": {
+    "message": "月間アクティブユーザー 1,000 人を含む",
+    "description": "Pricing terms for Expo EAS Update, plan Free; from the dated comparison source"
+  },
+  "docs.compare.note.expo-eas-update.1": {
+    "message": "従量料金が別途必要。月間アクティブユーザー 3,000 人を含み、超過分は 1 人あたり $0.005 から段階的に単価が下がる",
+    "description": "Pricing terms for Expo EAS Update, plan Starter; from the dated comparison source"
+  },
+  "docs.compare.note.expo-eas-update.2": {
+    "message": "従量料金が別途必要。月間アクティブユーザー 50,000 人を含む",
+    "description": "Pricing terms for Expo EAS Update, plan Production; from the dated comparison source"
+  },
+  "docs.compare.note.expo-eas-update.3": {
+    "message": "価格は見積もりのみ",
+    "description": "Pricing terms for Expo EAS Update, plan Enterprise; from the dated comparison source"
+  },
+  "docs.compare.note.shorebird.0": {
+    "message": "月 5,000 回のパッチインストール",
+    "description": "Pricing terms for Shorebird, plan Hobby; from the dated comparison source"
+  },
+  "docs.compare.note.shorebird.1": {
+    "message": "年払い $240、月 50,000 回のパッチインストール。超過分は 2,500 回につき $1",
+    "description": "Pricing terms for Shorebird, plan Pro; from the dated comparison source"
+  },
+  "docs.compare.note.shorebird.2": {
+    "message": "年払い $4,800、月 1,000,000 回のパッチインストール",
+    "description": "Pricing terms for Shorebird, plan Business; from the dated comparison source"
+  },
+  "docs.compare.note.shorebird.3": {
+    "message": "価格は見積もりのみ",
+    "description": "Pricing terms for Shorebird, plan Enterprise; from the dated comparison source"
+  },
+  "docs.compare.note.revopush.0": {
+    "message": "月間アクティブユーザー最大 1,000 人、送信量 10 GB",
+    "description": "Pricing terms for Revopush, plan Starter; from the dated comparison source"
+  },
+  "docs.compare.note.revopush.1": {
+    "message": "月間アクティブユーザー最大 50,000 人、送信量 100 GB。年払い切替には 10% 割引とあるが、金額は表示されない",
+    "description": "Pricing terms for Revopush, plan Startup; from the dated comparison source"
+  },
+  "docs.compare.note.revopush.2": {
+    "message": "月間アクティブユーザー最大 300,000 人",
+    "description": "Pricing terms for Revopush, plan Growing; from the dated comparison source"
+  },
+  "docs.compare.note.revopush.3": {
+    "message": "月間アクティブユーザー最大 500,000 人",
+    "description": "Pricing terms for Revopush, plan Business; from the dated comparison source"
+  },
+  "docs.compare.note.revopush.4": {
+    "message": "月間アクティブユーザー最大 1,000,000 人",
+    "description": "Pricing terms for Revopush, plan Professional; from the dated comparison source"
+  },
+  "docs.compare.note.revopush.5": {
+    "message": "価格は見積もりのみ",
+    "description": "Pricing terms for Revopush, plan Enterprise; from the dated comparison source"
+  },
+  "docs.compare.note.codepushgo.0": {
+    "message": "年払い $146、月間アクティブユーザー 2,000 人。月払い価格は表示されない",
+    "description": "Pricing terms for CodePushGo, plan Solo; from the dated comparison source"
+  },
+  "docs.compare.note.codepushgo.1": {
+    "message": "年払い $396、月間アクティブユーザー 10,000 人",
+    "description": "Pricing terms for CodePushGo, plan Maker; from the dated comparison source"
+  },
+  "docs.compare.note.codepushgo.2": {
+    "message": "年払い $998、月間アクティブユーザー 100,000 人",
+    "description": "Pricing terms for CodePushGo, plan Team; from the dated comparison source"
+  },
+  "docs.compare.note.codepushgo.3": {
+    "message": "年払い $2,490 から",
+    "description": "Pricing terms for CodePushGo, plan Enterprise; from the dated comparison source"
+  },
+  "docs.compare.note.cresc.0": {
+    "message": "1 日 1,000 回の照会、3 アプリ",
+    "description": "Pricing terms for Cresc, plan Free; from the dated comparison source"
+  },
+  "docs.compare.note.cresc.1": {
+    "message": "1 日 10,000 回の照会、5 アプリ",
+    "description": "Pricing terms for Cresc, plan Standard; from the dated comparison source"
+  },
+  "docs.compare.note.cresc.2": {
+    "message": "1 日 100,000 回の照会、10 アプリ",
+    "description": "Pricing terms for Cresc, plan Premium; from the dated comparison source"
+  },
+  "docs.compare.note.cresc.3": {
+    "message": "1 日 1,000,000 回の照会、50 アプリ",
+    "description": "Pricing terms for Cresc, plan Pro; from the dated comparison source"
+  },
+  "docs.compare.note.cresc.4": {
+    "message": "1 日 10,000,000 回の照会",
+    "description": "Pricing terms for Cresc, plan Max; from the dated comparison source"
+  },
+  "docs.compare.note.cresc.5": {
+    "message": "1 日 100,000,000 回の照会",
+    "description": "Pricing terms for Cresc, plan Ultra; from the dated comparison source"
+  },
+  "docs.compare.note.stallion.0": {
+    "message": "月間アクティブユーザー 10,000 人、月間ダウンロード量 50 GB",
+    "description": "Pricing terms for Stallion, plan Free; from the dated comparison source"
+  },
+  "docs.compare.note.stallion.1": {
+    "message": "ページでは月 $64 に取り消し線があり、隣に月 $51 と表示。月間アクティブユーザー 100,000 人、月間ダウンロード量 2 TB",
+    "description": "Pricing terms for Stallion, plan Pro; from the dated comparison source"
+  },
+  "docs.compare.note.stallion.2": {
+    "message": "価格は見積もりのみ。月間アクティブユーザー 1,000,000 人以上",
+    "description": "Pricing terms for Stallion, plan Enterprise; from the dated comparison source"
+  },
+  "docs.compare.note.stallion.3": {
+    "message": "価格は見積もりのみ",
+    "description": "Pricing terms for Stallion, plan On-Premise; from the dated comparison source"
+  },
+  "docs.compare.note.codemagic-patch.0": {
+    "message": "最初の月間アクティブユーザー 100,000 人は無料。追加 100,000 人ごとに月 $99",
+    "description": "Pricing terms for Codemagic Patch, plan Hosted Patch; from the dated comparison source"
+  },
+  "docs.compare.note.codemagic-patch.1": {
+    "message": "価格は見積もりのみ。Patch ページに金額の記載なし",
+    "description": "Pricing terms for Codemagic Patch, plan Self-hosted; from the dated comparison source"
+  },
+  "docs.compare.note.appcircle-codepush.0": {
+    "message": "価格は見積もりのみ。Always Free と年額ライセンスの記載はあるが、金額は非公開",
+    "description": "Pricing terms for Appcircle CodePush, plan Starter; from the dated comparison source"
+  },
+  "docs.compare.note.appcircle-codepush.1": {
+    "message": "価格は見積もりのみ",
+    "description": "Pricing terms for Appcircle CodePush, plan Corporate; from the dated comparison source"
+  },
+  "docs.compare.note.appsonair.0": {
+    "message": "月 10 回の CodePush リリース、月 1,000 回のバンドルダウンロード、1 アプリ",
+    "description": "Pricing terms for AppsOnAir, plan Free; from the dated comparison source"
+  },
+  "docs.compare.note.appsonair.1": {
+    "message": "価格は見積もりのみ。このプランの月額料金としてページに複数の金額が表示される。月 500,000 回のバンドルダウンロード",
+    "description": "Pricing terms for AppsOnAir, plan Pro; from the dated comparison source"
+  },
+  "docs.compare.note.appsonair.2": {
+    "message": "価格は見積もりのみ。このプランの月額料金としてページに複数の金額が表示される。月 2,000,000 回のバンドルダウンロード",
+    "description": "Pricing terms for AppsOnAir, plan Pro Plus; from the dated comparison source"
+  },
+  "docs.compare.note.appsonair.3": {
+    "message": "価格は見積もりのみ",
+    "description": "Pricing terms for AppsOnAir, plan Enterprise; from the dated comparison source"
+  },
+  "docs.compare.note.hot-updater.0": {
+    "message": "MIT ライセンス。ただしホスト型サービスの再販には条件があり、クラウド費用は自身で負担",
+    "description": "Pricing terms for Hot Updater, plan Self-hosted; from the dated comparison source"
+  },
+  "docs.compare.note.code-push-server.0": {
+    "message": "MIT。リポジトリは 2025 年 5 月 20 日にアーカイブ。ホスト型 App Center CodePush は 2025 年 3 月 31 日に終了",
+    "description": "Pricing terms for Microsoft code-push-server, plan Self-hosted; from the dated comparison source"
+  },
+  "docs.compare.note.capawesome-app-update-review.0": {
+    "message": "npm 上では MIT。この 2 パッケージにライブアップデートサービスはない",
+    "description": "Pricing terms for Capawesome App Update and App Review plugins, plan Plugins; from the dated comparison source"
+  }
+}

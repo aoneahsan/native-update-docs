@@ -10,7 +10,7 @@ last_update:
 
 # Quick Start
 
-This walkthrough wires the SDK end-to-end against either a local dev server or the hosted SaaS. By the end, your Capacitor app will check for updates on launch, download a bundle, verify its signature, and apply it. Allow about five minutes (most of it is `pod install` and Gradle).
+This walkthrough wires the SDK end-to-end against the hosted service or another HTTPS backend that implements the current update contract. By the end, your Capacitor app will check for updates, download a bundle, verify its signature, and apply it.
 
 :::info Prerequisites
 You have completed [Installation](./installation). You have a working Capacitor 9 project that runs on at least one device or simulator.
@@ -31,7 +31,8 @@ sequenceDiagram
     Server-->>SDK: bundle.zip
     SDK->>SDK: verify checksum + signature
     SDK->>App: emit 'updateStateChanged'
-    App->>SDK: notifyAppReady() after first user interaction
+    App->>SDK: applyUpdate(bundleId)
+    App->>SDK: notifyAppReady() after the new bundle boots
 ```
 
 ## Step 1 — Configure the plugin (`~30 sec`)
@@ -39,20 +40,18 @@ sequenceDiagram
 Add this to your app's entry file (`src/main.ts`, `src/main.tsx`, `App.vue`, or wherever you boot your app):
 
 ```typescript title="src/main.ts"
-import { NativeUpdate } from 'native-update';
+import { NativeUpdate, ChecksumAlgorithm } from 'native-update';
 
 async function bootUpdates() {
   await NativeUpdate.initialize({
-    appId: 'com.yourcompany.yourapp',          // your Capacitor appId
+    appId: '550e8400-e29b-41d4-a716-446655440000', // app_id issued by the backend
     serverUrl: 'https://updates.yourdomain.com', // your update server origin
+    apiKey: '<your app API key>',                  // from your dashboard
     channel: 'production',                       // or 'beta', 'staging'
-    autoCheck: true,
     autoUpdate: false,                           // we listen and decide ourselves
-    updateStrategy: 'BACKGROUND',
     publicKey: '<your RSA public key PEM>',
     requireSignature: true,
-    checksumAlgorithm: 'SHA-256',
-    checkInterval: 3600,                         // seconds; here, hourly
+    checksumAlgorithm: ChecksumAlgorithm.SHA256,
     enableLogging: true,
   });
 }
@@ -63,12 +62,12 @@ void bootUpdates();
 Call `initialize()` once at boot. Configuration is locked afterward; call `reset()` before initializing again with different values.
 
 :::tip No server yet?
-You can point `serverUrl` at the hosted [Native Update SaaS](https://nativeupdate.aoneahsan.com) free tier, or expose a local Express server through a trusted HTTPS endpoint. `setUpdateUrl()` is intentionally a deprecated no-op; choose the HTTPS server during initialization.
+For the hosted [Native Update service](https://nativeupdate.aoneahsan.com), set `serverUrl` to `https://nativeupdatebe.aoneahsan.com/api`. The SDK appends `/v1/updates/check`. For a self-hosted backend, use its HTTPS API URL. `setUpdateUrl()` is intentionally a deprecated no-op; choose the server during initialization.
 :::
 
 ## Step 2 — Notify the SDK that boot succeeded (`~30 sec`)
 
-After your app's first meaningful render (router resolved, splash screen dismissed, etc.) tell the SDK that the current bundle is healthy. If you skip this, the SDK will roll back on the next launch — that is the deliberate "if you crashed before you said you were OK, the new bundle was probably the cause" guard.
+After your app's first meaningful render (router resolved, splash screen dismissed, etc.) tell the SDK that the current bundle is healthy. Without confirmation, repeated failed cold starts can trigger an automatic rollback.
 
 ```typescript title="src/App.tsx (or your root component)"
 import { useEffect } from 'react';
@@ -79,27 +78,16 @@ useEffect(() => {
 }, []);
 ```
 
-## Step 3 — Sync and listen (`~1 min`)
+## Step 3 — Check, download and listen (`~1 min`)
 
 ```typescript title="src/main.ts (continued)"
-async function syncOnce() {
-  // 1. Ask the server what's available
-  const result = await NativeUpdate.sync();
+async function installAvailableUpdate() {
+  const update = await NativeUpdate.checkForUpdate();
+  if (!update.available) return;
 
-  switch (result.status) {
-    case 'UP_TO_DATE':
-      console.log('[native-update] no update available');
-      break;
-    case 'UPDATE_AVAILABLE':
-      console.log('[native-update] downloading', result.bundle?.version);
-      break;
-    case 'UPDATE_INSTALLED':
-      console.log('[native-update] installed', result.bundle?.version);
-      break;
-    case 'ERROR':
-      console.error('[native-update] sync error', result.error);
-      break;
-  }
+  // Android's sync() only checks, so use the explicit download and apply path.
+  const bundle = await NativeUpdate.downloadUpdate();
+  await NativeUpdate.applyUpdate(bundle.bundleId);
 }
 
 // Listen to download progress for a UI progress bar
@@ -115,14 +103,10 @@ const stateHandle = await NativeUpdate.addListener(
   'updateStateChanged',
   ({ status, version }) => {
     console.log('[native-update] state', status, version);
-    if (status === 'READY') {
-      // Choose your moment: prompt, restart immediately, or wait for next resume.
-      // NativeUpdate.applyUpdate();  // restart now
-    }
   },
 );
 
-void syncOnce();
+void installAvailableUpdate();
 
 // Don't forget to remove listeners when the app shuts down
 // progressHandle.remove();
@@ -131,44 +115,36 @@ void syncOnce();
 
 ## Step 4 — Apply the update (`~30 sec`)
 
-You have three application strategies. Pick one based on UX preference:
+Choose when to apply a downloaded bundle based on your app's flow:
 
 | Strategy | When the new bundle takes effect | Best for |
 |---|---|---|
-| **`IMMEDIATE`** (call `NativeUpdate.applyUpdate()`) | Right now — app reloads | Critical fixes, off-hours pushes |
-| **`ON_NEXT_RESTART`** (default if `autoUpdate: false`) | Next cold start | Most apps, most of the time |
-| **`ON_NEXT_RESUME`** (set `updateStrategy: 'BACKGROUND'`) | Next time the user backgrounds and foregrounds the app | Apps with long sessions |
+| **Apply now** (`NativeUpdate.applyUpdate(bundle.bundleId)`) | The app switches to the verified bundle now. | A safe moment when the user has no unsaved work. |
+| **Stage for next start** (`NativeUpdate.set({ ...bundle, applyOn: 'next-start' })`) | The verified bundle loads on the next cold start. | Tasks that must finish without a reload. |
 
-Configured globally via `updateStrategy` in `initialize()`, or per-call via `NativeUpdate.applyUpdate({ mode: 'IMMEDIATE' })`.
+The example in step 3 applies now. To stage instead, replace its `applyUpdate()` call with `set({ ...bundle, applyOn: 'next-start' })`. Call `notifyAppReady()` after the new bundle boots.
 
 ## Step 5 — Build a bundle and publish it (`~3 min`)
 
-This step assumes you already have a built web app (`dist/`, `build/`, `www/`, etc.).
+This step assumes you already have a built web app (`dist/`, `build/`, `www/`, etc.). Before the hosted `deploy` command, create a management access token in the dashboard and provide it as `NATIVE_UPDATE_TOKEN` in your shell or CI secret store. This is separate from the app API key used by devices.
 
 ```bash
 # 1. Generate a signing keypair once — keep the private key OUT of git
-npx native-update keys generate --algorithm RSA --bits 2048
+npx native-update keys generate --type rsa --size 4096 --output ~/.secrets/native-update/my-app
 
 # 2. Build a signed bundle from your built web output
-npx native-update bundle create \
-  --source ./dist \
-  --output ./bundles/v1.0.1.zip \
-  --version 1.0.1 \
-  --channel production
+npx native-update bundle create ./dist --version 1.0.1 --channel production
 
-npx native-update bundle sign \
-  --bundle ./bundles/v1.0.1.zip \
-  --key ./private.pem \
-  --algorithm SHA-256
+npx native-update bundle sign ./update-bundles/bundle-1.0.1-*.zip \
+  --key ~/.secrets/native-update/my-app/private-*.pem
 
-# 3. Upload to your server
-#    - If hosted service: upload it in the dashboard at https://nativeupdate.aoneahsan.com/dashboard
-#    - If your own backend: POST the file + signature to your /v1/bundles endpoint
+# 3. Verify the signed copy locally
+npx native-update bundle verify ./update-bundles/bundle-1.0.1-*.signed.zip \
+  --key ~/.secrets/native-update/my-app/public-*.pem
 
-# 4. (Optional) Verify the bundle locally
-npx native-update bundle verify \
-  --bundle ./bundles/v1.0.1.zip \
-  --public-key ./public.pem
+# 4. Publish through the hosted service
+npx native-update deploy ./update-bundles/bundle-1.0.1-*.signed.zip \
+  --app 550e8400-e29b-41d4-a716-446655440000 --version 1.0.1 --channel production --wait
 ```
 
 The full command list is in the [CLI reference](/reference/cli/overview).
@@ -177,7 +153,7 @@ The full command list is in the [CLI reference](/reference/cli/overview).
 
 1. Bump your bundle's `version` in step 5 above (e.g. from `1.0.0` to `1.0.1`).
 2. Re-launch your app.
-3. You should see the download progress logs from step 3.
+3. Run `installAvailableUpdate()` and watch for the download progress logs from step 3.
 4. After `notifyAppReady()` fires on the new bundle, the new version is permanent.
 
 If something does not work, check **[Common errors](#common-errors)** below before opening an issue.
@@ -202,8 +178,8 @@ Every error code, with the exception classes that map to it, is in the [error co
 
 After the above, your app:
 
-- Checks for updates on every launch (and hourly after that)
-- Downloads in the background without blocking the UI
+- Checks for an update when `installAvailableUpdate()` runs
+- Downloads in the foreground flow shown above without blocking the UI
 - Verifies bundles cryptographically before applying them
 - Rolls back automatically if a bundle crashes before `notifyAppReady()` fires
 - Emits events you can wire to a "Restart now to apply update" UI
@@ -211,7 +187,7 @@ After the above, your app:
 What this Quick Start did not cover (but the full docs do):
 
 - **Channel management** — `production` vs `staging` vs `beta` vs custom channels ([how-to](/how-to/manage-channels))
-- **Background updates** — silent updates while the app is closed ([reference](/reference/sdk/background-update/overview))
+- **Background checks** — OS-scheduled availability checks while the app is closed; the current workers do not download or install a bundle ([reference](/reference/sdk/background-update/overview))
 - **In-app store update prompts** — pushing users to the App Store / Play Store ([reference](/reference/sdk/app-update/overview))
 - **In-app review prompts** — showing the native rating sheet at the right moment ([reference](/reference/sdk/app-review/overview))
 - **Production backend** — the hosted service or your own server ([Backend overview](/backend/overview))

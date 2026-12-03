@@ -1,0 +1,76 @@
+---
+title: "الانتقال من Capgo إلى Native Update"
+sidebar_label: "Capgo"
+description: "استبدال أداة تحديث Capgo في تطبيق Capacitor بـnative-update: مفتاح توقيع، وتهيئة واحدة، وأول إصدار موقّع، ثم إزالة الإضافة القديمة. الأسعار والوظائف مؤرخة."
+keywords: [بديل capgo, الانتقال من capgo, الانتقال بتحديثات capacitor المباشرة]
+last_update:
+  date: 2026-12-01
+  author: Native Update team
+---
+
+import {CheckedLine, CompareFacts, RivalLink} from '@site/src/components/CompareFacts';
+
+# الانتقال من Capgo
+
+<CheckedLine slug="capgo" />
+
+يؤدي Capgo وNative Update المهمة الأساسية نفسها داخل تطبيق Capacitor: تجلب الإضافة حزمة ويب. لذلك يتطلب الانتقال إصدارًا عبر المتجر، لأن الإضافة شيفرة أصلية. تواصل الأجهزة التي تعمل بالنسخة القديمة الاتصال بـCapgo إلى أن تُحدّث التطبيق.
+
+إذا اخترت Capgo بسبب بنيته مفتوحة المصدر، فابقَ عليه. إضافة Native Update وخدمته ليستا مفتوحتي المصدر.
+
+## قبل البدء
+
+تحتاج إلى مشروع Capacitor 9 وNode 24.16 أو أحدث. راجع [المتطلبات](/getting-started/installation) أولًا؛ لا يدعم الإصدار 5 نسخ Capacitor الأقدم.
+
+## 1. تثبيت الإضافة في نسخة اختبار مرحلي
+
+جرّب جميع الخطوات التالية في بيئة اختبار مرحلي قبل تطبيقها على نسخة الإنتاج.
+
+```bash
+yarn add native-update
+npx cap sync
+```
+
+## 2. إنشاء التطبيق ومفتاح التوقيع
+
+سجّل الدخول إلى [لوحة التحكم](https://nativeupdate.aoneahsan.com/login)، وأنشئ تطبيقًا بمعرّف Capacitor الحقيقي `appId`، ثم انسخ مفتاح API. بعد ذلك [أنشئ زوج مفاتيح](/reference/cli/keys-generate):
+
+```bash
+npx native-update keys generate --type rsa --size 4096
+```
+
+ضع المفتاح الخاص في أسرار نظام التكامل المستمر. التوقيع مطلوب هنا، وتشرح [هذه الصفحة ما يفحصه الجهاز](/concepts/bundle-integrity-and-signing).
+
+## 3. إزالة استدعاءات Capgo عند بدء التطبيق
+
+أزل استدعاءات Capgo من مسار البدء، ثم [هيّئ الإضافة](/getting-started/quick-start) وأكّد نجاح التشغيل. تتراجع الحزمة التي لا تؤكد بدءها تلقائيًا بعد [محاولتي تشغيل جديدتين فاشلتين](/how-to/roll-back-bundle).
+
+```ts
+import { NativeUpdate } from 'native-update';
+
+await NativeUpdate.notifyAppReady();
+const update = await NativeUpdate.checkForUpdate();
+if (update.available) {
+  const bundle = await NativeUpdate.downloadUpdate();
+  await NativeUpdate.set({ ...bundle, applyOn: 'next-start' });
+}
+```
+
+## 4. إعادة إنشاء القنوات
+
+لا تنتقل قنوات Capgo تلقائيًا. أعد إنشاء القنوات التي تستخدمها وفق [إدارة قنوات الإصدار](/how-to/manage-channels). تحدَّد نسبة الطرح لكل إصدار، لا لكل قناة.
+
+## 5. الإصدار عبر المتجر، ثم نشر الحزم
+
+أزل إضافة Capgo، وشغّل `npx cap sync`، وانشر نسخة التطبيق عبر المتجر. بعد ذلك تصدر التحديثات عبر [CLI](/reference/cli/deploy):
+
+```bash
+export NATIVE_UPDATE_TOKEN=nu_pat_…
+npx native-update deploy ./dist --app 550e8400-e29b-41d4-a716-446655440000 --rollout 5 --wait
+```
+
+ابدأ بنسبة صغيرة، وراقب لوحة التحكم، ثم وسّع الطرح. احتفظ بحساب Capgo حتى يقلّ استخدام النسخة القديمة المنشورة في المتجر.
+
+## الحقائق وتاريخ التحقق
+
+<CompareFacts slug="capgo" />

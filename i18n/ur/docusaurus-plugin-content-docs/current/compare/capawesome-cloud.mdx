@@ -1,0 +1,62 @@
+---
+title: "Capawesome Cloud سے Native Update تک منتقلی"
+sidebar_label: "Capawesome Cloud"
+description: "Capacitor ایپ کو Capawesome Cloud Live Updates سے native-update پر منتقل کریں: نئی دستخطی کلید، نئے چینل، ایک اسٹور ریلیز۔ تاریخ سمیت پلان قیمتیں اور خصوصیات۔"
+keywords: [capawesome cloud alternative, capawesome live updates migration, capacitor ota]
+last_update:
+  date: 2026-11-07
+  author: Native Update team
+---
+
+import {CheckedLine, CompareFacts, RivalLink} from '@site/src/components/CompareFacts';
+
+# Capawesome Cloud سے منتقلی
+
+<CheckedLine slug="capawesome-cloud" />
+
+Capawesome Cloud بھی RSA کلیدوں کے جوڑے سے بنڈلز پر دستخط کرتا ہے، اس لیے ریلیز کا طریقہ مانوس ہوگا۔ پرانی کلید دوبارہ استعمال نہ کریں: Native Update کے لیے نیا جوڑا بنائیں، تاکہ ہر سروس کے بنڈلز صرف اسی کی کلید سے تصدیق ہوں۔
+
+اگر Capawesome کے ذریعے اپنے CDN پر بنڈلز رکھتے ہیں اور یہی ترتیب برقرار رکھنی ہے تو پہلے [بیک اینڈ کا تعارف](/backend/overview) پڑھیں۔ Native Update میں اس کے لیے [API معاہدے](/backend/api-contract) کے مطابق اپنا سرور چلانا ہوگا، جو صرف storage setting بدلنے سے زیادہ کام ہے۔
+
+## 1۔ نئی کلید، پھر پلگ اِن
+
+```bash
+yarn add native-update
+npx cap sync
+npx native-update keys generate --type rsa --size 4096
+```
+
+ورژن کی شرائط [تنصیب کے صفحے](/getting-started/installation) پر دیکھیں۔ [ڈیش بورڈ](https://nativeupdate.aoneahsan.com/login) میں ایپ شامل کریں اور دی گئی API کلید نقل کریں۔
+
+## 2۔ Capawesome کا live update code بدلیں
+
+ایپ کے boot code سے Capawesome کی live update کالز ہٹائیں اور [فوری آغاز](/getting-started/quick-start) کی پیروی کریں۔ موجودہ بنڈل کی تصدیق کریں، پھر نئی اپ ڈیٹ چیک، ڈاؤن لوڈ اور stage کریں:
+
+```ts
+await NativeUpdate.notifyAppReady();
+const update = await NativeUpdate.checkForUpdate();
+if (update.available) {
+  const bundle = await NativeUpdate.downloadUpdate();
+  await NativeUpdate.set({ ...bundle, applyOn: 'next-start' });
+}
+```
+
+آپ کے دوسرے Capawesome پلگ اِنز متاثر نہیں ہوتے۔ App Update یا App Review پلگ اِن بھی استعمال کرتے ہوں تو [ان کا صفحہ](/compare/capawesome-app-update-review) دیکھیں۔
+
+## 3۔ ریلیز کے راستے دوبارہ بنائیں
+
+Dev، staging، production اور صارفین کے لیے الگ راستے [چینل](/how-to/manage-channels) بنتے ہیں۔ ترسیل ہر ریلیز کے مقرر کردہ فیصد سے شروع ہوتی ہے۔
+
+## 4۔ ایک اسٹور build، پھر CI سے OTA
+
+پرانا پلگ اِن ایک اسٹور build میں ہٹا دیں۔ اس کے بعد:
+
+```bash
+npx native-update deploy ./dist --app 550e8400-e29b-41d4-a716-446655440000 --rollout 5 --wait
+```
+
+پہلے CI میں [ٹوکن اور CLI](/reference/cli/deploy) ترتیب دیں۔ خراب ریلیز کی [نئی ترسیل ہر ریلیز اور چینل کے حساب سے روکی جا سکتی ہے](/how-to/roll-back-bundle)؛ پہلے سے نصب ڈیوائسز کو الگ بحالی یا نئی درست ریلیز چاہیے۔
+
+## تاریخ سمیت حقائق
+
+<CompareFacts slug="capawesome-cloud" />

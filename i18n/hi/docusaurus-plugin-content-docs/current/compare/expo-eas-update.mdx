@@ -1,0 +1,29 @@
+---
+title: "Expo EAS Update और Native Update"
+sidebar_label: "Expo EAS Update"
+description: "EAS Update, Expo toolchain में React Native अपडेट देता है। हमारा React Native SDK Android के bare React Native ऐप के लिए है; Expo ऐप Expo पर रहें। दिनांक सहित मूल्य।"
+keywords: [eas update alternative, expo updates capacitor]
+last_update:
+  date: 2026-11-20
+  author: Native Update team
+---
+
+import {CheckedLine, CompareFacts, RivalLink} from '@site/src/components/CompareFacts';
+
+# Expo EAS Update और Native Update
+
+<CheckedLine slug="expo-eas-update" />
+
+EAS Update, `expo-updates` से बने React Native ऐप में अपडेट भेजता है। शाखाएँ, चैनल और rollback उसी Expo toolchain से जुड़े हैं जिससे आप ऐप बनाते हैं। Expo ऐप के लिए वही उपयुक्त साधन है।
+
+## Expo ऐप Expo पर रहें
+
+EAS Update, `expo-updates` में शामिल है। हमने अपने SDK का Expo ऐप में परीक्षण नहीं किया, इसलिए Expo परियोजना को उसी पर रहना चाहिए।
+
+Android का bare React Native ऐप अलग मामला है। [React Native SDK](/frameworks/react-native) लोड होने वाला बंडल Native Update के हस्ताक्षरित बंडल से बदलता है, शुरू होने की पुष्टि न करने वाले बंडल को वापस करता है और Play अपडेट व समीक्षा प्रक्रिया चलाता है। [`deploy`](/reference/cli/deploy) से प्रतिशत चुनकर रिलीज़ भेजें। SDK का iOS भाग अभी तैयार नहीं है; आज iOS अपडेट चाहिए तो मौजूदा सेवा रखें।
+
+## दिनांक सहित तथ्य
+
+Expo के पन्नों पर अपने आप rollback, delta अपडेट, ऐप के भीतर स्टोर अपडेट, समीक्षा अनुरोध, पृष्ठभूमि जाँच, CLI के साथ HTTP प्रबंधन API या Capacitor, Flutter और मूल ऐप समर्थन नहीं बताया गया। इसलिए वे पंक्तियाँ नीचे नहीं हैं।
+
+<CompareFacts slug="expo-eas-update" hideNotStated />

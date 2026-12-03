@@ -1,0 +1,29 @@
+---
+title: "Hot Updater और Native Update"
+sidebar_label: "Hot Updater"
+description: "Hot Updater React Native और Expo अपडेट आपके cloud खाते पर चलाता है। हमारा Android React Native SDK होस्टेड Native Update या आपके अपने सर्वर के साथ चलता है। दिनांक सहित तथ्य।"
+keywords: [hot updater alternative, self hosted react native ota]
+last_update:
+  date: 2026-11-20
+  author: Native Update team
+---
+
+import {CheckedLine, CompareFacts, RivalLink} from '@site/src/components/CompareFacts';
+
+# Hot Updater और Native Update
+
+<CheckedLine slug="hot-updater" />
+
+Hot Updater का अपडेट सर्वर आपके cloud खाते में Supabase, Cloudflare, AWS, Firebase, Vercel या Azure पर चलता है। बीच में सेवा प्रदाता नहीं होता। उपयोगकर्ता अपना cloud बिल देते हैं और संचालन स्वयं करते हैं।
+
+## होस्टेड सेवा या अपना सर्वर
+
+Android का bare React Native ऐप [React Native SDK](/frameworks/react-native) उपयोग कर सकता है। हमने Expo में इसका परीक्षण नहीं किया और iOS भाग तैयार नहीं है; ऐसे ऐप Hot Updater पर रहें।
+
+यदि आपने सर्वर अपने नियंत्रण में रखने के लिए Hot Updater चुना है, यहाँ भी वह विकल्प है। [सर्वर अवलोकन](/backend/overview) अपने सर्वर को हमारे [API अनुबंध](/backend/api-contract) के अनुसार चलाना समझाता है। इसमें वास्तविक काम लगता है; वही पन्ना आवश्यकताओं का विवरण देता है।
+
+## दिनांक सहित तथ्य
+
+Hot Updater के पन्नों पर डिवाइस पर हस्ताक्षर सत्यापन, अपने आप rollback, प्रतिशत वितरण, चैनल, delta अपडेट, ऐप के भीतर स्टोर अपडेट, समीक्षा अनुरोध, पृष्ठभूमि जाँच, CLI के साथ HTTP प्रबंधन API या Capacitor, Flutter और मूल ऐप समर्थन नहीं बताया गया। इसलिए वे पंक्तियाँ नीचे नहीं हैं।
+
+<CompareFacts slug="hot-updater" hideNotStated />

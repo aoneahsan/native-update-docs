@@ -1,0 +1,29 @@
+---
+title: "Appcircle CodePush وNative Update"
+sidebar_label: "Appcircle CodePush"
+description: "يوفّر Appcircle CodePush تحديثات OTA ضمن منصة بناء وتوزيع React Native، ويمكن تشغيلها على Kubernetes أو OpenShift. يصدر SDK لدينا تحديثات Android بعد أي خط بناء. حقائق مؤرخة."
+keywords: [بديل appcircle codepush, تحديثات react native ota للمؤسسات]
+last_update:
+  date: 2026-11-20
+  author: Native Update team
+---
+
+import {CheckedLine, CompareFacts, RivalLink} from '@site/src/components/CompareFacts';
+
+# Appcircle CodePush وNative Update
+
+<CheckedLine slug="appcircle-codepush" />
+
+يضع Appcircle تحديثات OTA لتطبيقات React Native في المنصة التي تبني التطبيق وتوزّعه أيضًا، ويمكن لشركتك تشغيلها داخليًا على Kubernetes أو OpenShift. تظهر نسب الطرح والتراجع بجوار خط البناء. لا نبني التطبيقات؛ يتولى SDK لدينا التحديثات المباشرة على Android بعد خط البناء الذي تستخدمه.
+
+## الاحتفاظ بخط البناء وتغيير أداة التحديث
+
+يمكنك الإبقاء على بناء Appcircle وتوزيعه، ونقل التحديثات المباشرة فقط لتطبيق React Native على Android. يحمّل [SDK لـReact Native](/frameworks/react-native) حزمة موقّعة، وتنشرها خطوة [`deploy`](/reference/cli/deploy) بعد البناء. جانب iOS غير جاهز بعد، لذا يحتفظ التطبيق الذي يحتاج إلى تحديثات iOS بأداة Appcircle.
+
+يشرح [كيف تعمل تحديثات OTA](/concepts/how-ota-updates-work) ما الذي تستطيع الحزمة تغييره وما الذي لا تستطيع.
+
+## الحقائق وتاريخ التحقق
+
+لم تذكر صفحات Appcircle التحقق من التوقيع على الجهاز، أو التراجع التلقائي، أو التحديثات الجزئية، أو تحديث المتجر داخل التطبيق، أو طلب التقييم، أو الفحص في الخلفية، أو CLI مع API إدارة عبر HTTP، أو دعم Capacitor وFlutter والتطبيقات الأصلية. لذلك لم نضمّن صفوفًا لهذه البنود.
+
+<CompareFacts slug="appcircle-codepush" hideNotStated />

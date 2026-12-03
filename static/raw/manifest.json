@@ -3,25 +3,25 @@
     "name": "public-api-overview",
     "path": "/raw/public-api-overview.md",
     "title": "Public API — Overview",
-    "bytes": 5763
+    "bytes": 5719
   },
   {
     "name": "public-api-endpoints",
     "path": "/raw/public-api-endpoints.md",
     "title": "Public API — Endpoints",
-    "bytes": 18472
+    "bytes": 18569
   },
   {
     "name": "public-api-async-jobs",
     "path": "/raw/public-api-async-jobs.md",
     "title": "Public API — Queued jobs",
-    "bytes": 3866
+    "bytes": 3908
   },
   {
     "name": "ai-integration",
     "path": "/raw/ai-integration.md",
     "title": "AI Integration Guide",
-    "bytes": 24013
+    "bytes": 25695
   },
   {
     "name": "developers-index",
@@ -45,7 +45,7 @@
     "name": "developers-assistants",
     "path": "/raw/developers-assistants.md",
     "title": "Connect Claude, ChatGPT, Claude Code or Cursor",
-    "bytes": 6029
+    "bytes": 6044
   },
   {
     "name": "developers-webhooks",
@@ -69,6 +69,6 @@
     "name": "changelog",
     "path": "/raw/changelog.md",
     "title": "Changelog",
-    "bytes": 57749
+    "bytes": 57324
   }
 ]

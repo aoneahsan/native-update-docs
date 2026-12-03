@@ -1,0 +1,27 @@
+---
+title: "Shorebird и Native Update"
+sidebar_label: "Shorebird"
+description: "Shorebird обновляет скомпилированный Dart на каждой платформе. Native Update доставляет подписанные файлы приложениям Flutter на Android и код Dart в сборки, установленные вне магазина. Цены и функции с датой проверки."
+keywords: [альтернатива Shorebird, обновления кода Flutter, OTA Capacitor]
+last_update:
+  date: 2026-11-20
+  author: Native Update team
+---
+
+import {CheckedLine, CompareFacts, RivalLink} from '@site/src/components/CompareFacts';
+
+# Shorebird и Native Update
+
+<CheckedLine slug="shorebird" />
+
+Shorebird обновляет скомпилированный Dart в приложениях Flutter. Бесплатный тариф Hobby включает 5 000 установок патча в месяц. Средство обновления веб-пакетов вроде нашего этого не делает: пакет Capacitor содержит HTML, CSS и JavaScript, а релиз Flutter устроен иначе.
+
+## Две разные задачи Flutter
+
+Shorebird обновляет код Dart в приложениях из App Store и Google Play. Мы не загружаем скачанный код в приложения из Google Play, а наш пакет Flutter пока не обновляет приложения iOS. Для таких установок используйте Shorebird.
+
+[SDK Flutter](/frameworks/flutter) решает две другие задачи. Он заменяет файлы, которые читает приложение Flutter (изображения, конфигурацию, тексты), на любом устройстве Android. Пакет подписывается и проверяется при каждом запуске с нуля. Если приложение распространяется вами напрямую — APK, корпоративный выпуск или тестовая группа — SDK может заменить и код Dart: команда [`bundle flutter-patch`](/reference/cli/bundle-flutter-patch) превращает релизный APK в патч, работающий только с той же версией движка Flutter, для которой он собран.
+
+## Проверенные факты и даты
+
+<CompareFacts slug="shorebird" />

@@ -1,0 +1,38 @@
+{
+  "title": {
+    "message": "Native Update",
+    "description": "The title in the navbar"
+  },
+  "logo.alt": {
+    "message": "Logotipo do Native Update",
+    "description": "The alt text of navbar logo"
+  },
+  "item.label.Docs": {
+    "message": "Documentação",
+    "description": "Navbar item with label Docs"
+  },
+  "item.label.Quick Start": {
+    "message": "Início rápido",
+    "description": "Navbar item with label Quick Start"
+  },
+  "item.label.About": {
+    "message": "Sobre",
+    "description": "Navbar item with label About"
+  },
+  "item.label.Get Native Update": {
+    "message": "Obter o Native Update",
+    "description": "Navbar item with label Get Native Update"
+  },
+  "item.label.npm": {
+    "message": "npm",
+    "description": "Navbar item with label npm"
+  },
+  "item.label.Native Update dashboard": {
+    "message": "Painel do Native Update",
+    "description": "Navbar item with label Native Update dashboard"
+  },
+  "item.label.All apps": {
+    "message": "Todos os aplicativos",
+    "description": "Navbar item with label All apps"
+  }
+}

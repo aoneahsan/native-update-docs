@@ -1,0 +1,29 @@
+---
+title: "AppsOnAirとNative Update"
+sidebar_label: "AppsOnAir"
+description: "AppsOnAirはネイティブ、Flutter、React Native向けにビルド配布、強制更新、プッシュを提供します。Native UpdateはAndroid上で同じ開発環境向けのSDKを提供しますが、ビルド配布やプッシュは扱いません。出典と確認日を掲載。"
+keywords: [AppsOnAirの代替, FlutterとReact Nativeの更新]
+last_update:
+  date: 2026-11-20
+  author: Native Update team
+---
+
+import {CheckedLine, CompareFacts, RivalLink} from '@site/src/components/CompareFacts';
+
+# AppsOnAirとNative Update
+
+<CheckedLine slug="appsonair" />
+
+AppsOnAirはネイティブ、Flutter、React Nativeのアプリを対象とするツール群です。CodePush型のリリースに加え、テスト用ビルドの配布、重要な更新の強制、プッシュ通知も行います。この幅広い用途のすべてにNative Updateが対応するわけではありません。
+
+## 現在AppsOnAirを使っている場合
+
+Androidでは、[React Native SDK](/frameworks/react-native)、[Flutter SDK](/frameworks/flutter)、[AndroidネイティブSDK](/frameworks/native-android)を使えます。ライブ更新、Playのアプリ内更新、レビューの案内に対応します。テスト用ビルドの配布とプッシュ通知は提供せず、各SDKのiOS対応もまだ完成していません。それらが必要なアプリは現在のサービスを使い続けてください。
+
+Capacitorアプリ向けには、インストールから端末上の署名付きバンドルまでをたどる[最初の更新のチュートリアル](/tutorials/first-ota-update)があります。
+
+## 確認日付きの事実
+
+AppsOnAirのページには、端末側での署名検証、自動または手動のロールバック、割合を指定した配信、チャネル、差分更新、自己ホスト、レビューの案内、バックグラウンド確認、Capacitor対応の記載がありませんでした。そのため、これらの行は掲載していません。
+
+<CompareFacts slug="appsonair" hideNotStated />

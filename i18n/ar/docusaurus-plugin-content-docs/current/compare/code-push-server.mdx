@@ -1,0 +1,31 @@
+---
+title: "Microsoft code-push-server وNative Update"
+sidebar_label: "code-push-server"
+description: "أُرشف خادم CodePush المستقل من Microsoft. يدعم Native Update تطبيقات React Native على Android حاليًا؛ وتحتاج تطبيقات iOS إلى مسار آخر. حقائق مؤرخة."
+keywords: [بديل code-push-server, إيقاف app center codepush, الانتقال من codepush]
+last_update:
+  date: 2026-11-07
+  author: Native Update team
+---
+
+import {CheckedLine, CompareFacts, RivalLink} from '@site/src/components/CompareFacts';
+
+# Microsoft code-push-server وNative Update
+
+<CheckedLine slug="code-push-server" />
+
+أوقفت Microsoft خدمة App Center CodePush المستضافة في 31 مارس 2025، وأرشفت هذا الخادم المستقل في 20 مايو 2025. ما زال تشغيله ممكنًا ومجانيًا، لكن مستودعه أصبح للقراءة فقط.
+
+## إذا كان تطبيقك مبنيًا بـReact Native
+
+يدعم [SDK لـReact Native](/frameworks/react-native) من Native Update تطبيقات Android المبنية بـReact Native 0.80 أو أحدث وبالبنية الجديدة. ولا يحدّث تطبيقات React Native على iOS بعد. إذا كان إصدارك يستهدف المنصتين، فاحتفظ بمسار تحديث iOS أثناء تقييم الانتقال على Android. تعرض [قائمة المقارنات](/compare) دعم المنصات الذي تعلنه الخدمات الأخرى.
+
+## إذا كان تطبيقك مبنيًا بـCapacitor أو Cordova
+
+هناك دليل مخصص لهذا الانتقال: يطابق [دليل الانتقال من CodePush](/how-to/migrate-from-codepush) كل استدعاء، ويوضح تشغيل الإضافتين جنبًا إلى جنب.
+
+## الحقائق وتاريخ التحقق
+
+لم يذكر المستودع التحقق من التوقيع على الجهاز، أو التراجع التلقائي أو اليدوي، أو الطرح بالنسبة المئوية، أو القنوات، أو التحديثات الجزئية، أو تحديث المتجر داخل التطبيق، أو طلب التقييم، أو الفحص في الخلفية، أو CLI مع API إدارة عبر HTTP، أو دعم Capacitor وFlutter والتطبيقات الأصلية. لذلك لم نضمّن صفوفًا لهذه البنود.
+
+<CompareFacts slug="code-push-server" hideNotStated />

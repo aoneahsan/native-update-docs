@@ -1,0 +1,62 @@
+---
+title: "الانتقال من Capawesome Cloud إلى Native Update"
+sidebar_label: "Capawesome Cloud"
+description: "نقل تطبيق Capacitor من Capawesome Cloud Live Updates إلى native-update: مفتاح توقيع جديد، وقنوات جديدة، وإصدار واحد عبر المتجر. أسعار الخطط والوظائف مؤرخة."
+keywords: [بديل capawesome cloud, الانتقال من capawesome live updates, capacitor ota]
+last_update:
+  date: 2026-11-07
+  author: Native Update team
+---
+
+import {CheckedLine, CompareFacts, RivalLink} from '@site/src/components/CompareFacts';
+
+# الانتقال من Capawesome Cloud
+
+<CheckedLine slug="capawesome-cloud" />
+
+يوقّع Capawesome Cloud الحزم بزوج مفاتيح RSA أيضًا، لذلك ستبدو خطوات الإصدار مألوفة. لا تُعِد استخدام مفتاحك القديم؛ أنشئ زوجًا جديدًا لـNative Update كي لا يتحقق كلٌّ من الخدمتين إلا من حزمها الخاصة.
+
+إذا كنت تستضيف الحزم على شبكة CDN خاصة بك عبر Capawesome وتريد الحفاظ على هذا الأسلوب، فاقرأ [نظرة عامة على الخادم](/backend/overview) أولًا. يعني ذلك في Native Update تشغيل خادمك وفق [عقد API](/backend/api-contract)، وهو عمل أكبر من تغيير إعداد التخزين.
+
+## 1. زوج مفاتيح جديد، ثم الإضافة
+
+```bash
+yarn add native-update
+npx cap sync
+npx native-update keys generate --type rsa --size 4096
+```
+
+راجع الإصدارات المطلوبة في [صفحة التثبيت](/getting-started/installation). أضف التطبيق من [لوحة التحكم](https://nativeupdate.aoneahsan.com/login)، وانسخ مفتاح API الذي تُصدره لك.
+
+## 2. استبدال شيفرة التحديث المباشر
+
+أزل استدعاءات Capawesome للتحديث المباشر من مسار بدء التطبيق، واتبع [دليل البدء السريع](/getting-started/quick-start). أكّد تشغيل الحزمة الحالية، ثم افحص التحديث المتاح ونزّله وجهّزه:
+
+```ts
+await NativeUpdate.notifyAppReady();
+const update = await NativeUpdate.checkForUpdate();
+if (update.available) {
+  const bundle = await NativeUpdate.downloadUpdate();
+  await NativeUpdate.set({ ...bundle, applyOn: 'next-start' });
+}
+```
+
+لا تتأثر إضافات Capawesome الأخرى. إذا كنت تستخدم إضافتي App Update أو App Review أيضًا، فراجع [دليل الانتقال إليهما](/compare/capawesome-app-update-review).
+
+## 3. إعادة إنشاء مسارات الإصدار
+
+تصبح مسارات التطوير والاختبار المرحلي والإنتاج وأي مسارات مخصصة للعملاء [قنوات](/how-to/manage-channels). تبدأ نسبة الطرح بالقيمة التي تمرّرها لكل إصدار.
+
+## 4. بناء واحد عبر المتجر، ثم إصدارات OTA من التكامل المستمر
+
+أزل الإضافة القديمة في إصدار واحد عبر المتجر. بعد ذلك:
+
+```bash
+npx native-update deploy ./dist --app 550e8400-e29b-41d4-a716-446655440000 --rollout 5 --wait
+```
+
+اضبط [الرمز وأمر CLI](/reference/cli/deploy) في نظام التكامل المستمر أولًا. إذا ظهر خلل في إصدار، [أوقف تسليمه وتعامل مع الأجهزة التي ثبّتته بالفعل](/how-to/roll-back-bundle).
+
+## الحقائق وتاريخ التحقق
+
+<CompareFacts slug="capawesome-cloud" />

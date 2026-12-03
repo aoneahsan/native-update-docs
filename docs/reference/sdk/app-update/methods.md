@@ -28,7 +28,7 @@ getAppUpdateInfo(): Promise<AppUpdateInfo>
 
 The single read-only call. Returns whether an update is available, what flows are allowed for it, and store-managed download progress (when a flexible update is mid-flight).
 
-**Returns** [`AppUpdateInfo`](./types#appupdateinfo) — `updateAvailable`, `currentVersion`, `availableVersion`, `updatePriority`, `immediateUpdateAllowed`, `flexibleUpdateAllowed`, `clientVersionStalenessDays`, `installStatus`, `bytesDownloaded`, `totalBytesToDownload`.
+**Returns** [`AppUpdateInfo`](./types#appupdateinfo) — `updateAvailable`, `currentVersion` and platform-dependent optional fields. Android reports a Play version **code** as `availableVersion`; iOS reports a version string from Apple's catalogue.
 
 **Throws** `NETWORK_ERROR` (no connectivity to the lookup endpoint), `PLATFORM_NOT_SUPPORTED` (e.g. Android device without Play Services).
 
@@ -42,7 +42,7 @@ console.log(`Priority: ${info.updatePriority ?? 'n/a'}`);
 console.log(`Stale for ${info.clientVersionStalenessDays ?? 0} days`);
 ```
 
-Cheap to call. Safe to call at every cold start, on resume, or on a timer. Idempotent.
+Call it on cold start or resume when your app needs a version decision. Avoid a polling timer.
 
 ---
 
@@ -52,9 +52,9 @@ Cheap to call. Safe to call at every cold start, on resume, or on a timer. Idemp
 performImmediateUpdate(): Promise<void>
 ```
 
-Triggers Google Play's **full-screen blocking** update flow. The user sees a Play-branded dialog with "Update" / "Cancel" buttons; choosing "Cancel" exits your app. After successful update, your app relaunches on the new binary.
+On Android, requests Google Play's immediate update flow when Play allows it. On iOS, the native bridge opens the App Store instead. Persist current work before starting a flow that can interrupt the screen.
 
-**Throws** `PLATFORM_NOT_SUPPORTED` on iOS / web, `UPDATE_NOT_AVAILABLE` if no update is staged, `UPDATE_IN_PROGRESS` if a flexible update is already running.
+On web, this is not an app-store binary update path. Check `immediateUpdateAllowed` on Android and handle a platform error when the flow is unavailable.
 
 **Best for**: security patches, breaking server contract changes, data-integrity fixes (priority 5).
 
@@ -65,8 +65,8 @@ if (info.updateAvailable && info.immediateUpdateAllowed && info.updatePriority >
 }
 ```
 
-:::warning Cancellation kills the app
-If the user taps "Cancel", Play exits your app process. Do not save state in the activity that hosts this call without persisting it first.
+:::warning Save current work
+The immediate flow can interrupt the current screen. Persist edits before starting it, and handle cancellation when the user returns.
 :::
 
 ---
@@ -81,7 +81,7 @@ Triggers Google Play's **background download** flow. The user accepts a small Pl
 
 Subscribe to [`appUpdateProgress`](./events#appupdateprogress) for a download progress UI.
 
-**Throws** `PLATFORM_NOT_SUPPORTED` on iOS / web, `UPDATE_NOT_AVAILABLE`, `UPDATE_IN_PROGRESS`.
+On iOS, the native bridge rejects this method because App Store downloads do not use Play's flexible flow. Web behavior is separate from the native store flow; do not use it to update a browser deployment.
 
 **Best for**: non-critical improvements, bug fixes (priority 1–4).
 
@@ -125,23 +125,20 @@ await NativeUpdate.completeFlexibleUpdate();
 openAppStore(options?: OpenAppStoreOptions): Promise<void>
 ```
 
-Cross-platform fallback — opens the store page for your app. Uses `appStoreId` (iOS) or `packageName` (Android) from your [config](./config) by default; pass `options.appId` to override.
+Opens a store destination on native platforms. Android defaults to the installed package name; iOS requires a usable App Store ID from `options.appId`, a configured `storeUrl.ios`, or Info.plist `AppStoreId`. The fields in [config](./config) have platform-specific behavior.
 
 | Parameter | Type | Required | Description |
 |---|---|---|---|
 | `options.appId` | `string` | no | Override the configured app ID. iOS expects the numeric App Store ID; Android expects the Java package name. |
 
-**Throws** `INVALID_CONFIG` (no `appStoreId` / `packageName` configured and no override passed).
+On iOS, the call fails if no App Store ID is available. Android can open the installed app's Play page without an explicit ID.
 
 ```typescript
-// Use configured IDs:
-await NativeUpdate.openAppStore();
-
-// Override (e.g. opening a sister app's store page):
+// Explicit iOS App Store ID, or Android package name:
 await NativeUpdate.openAppStore({ appId: '1234567890' });
 ```
 
-On iOS this opens `itms-apps://itunes.apple.com/app/id<appId>`. On Android it opens `market://details?id=<packageName>` (falling back to the web Play URL if the Play Store app is unavailable). On web it opens `https://apps.apple.com/...` or `https://play.google.com/...` based on `Capacitor.getPlatform()` heuristics — typically web should treat both as outbound links.
+On iOS this opens an `itms-apps://` destination, with an HTTPS App Store fallback. On Android it opens `market://details?id=<packageName>`, with a Play web URL fallback. The web implementation uses its configured web update URL or the current origin; use an app-specific outbound store link in a browser.
 
 ---
 
@@ -150,7 +147,7 @@ On iOS this opens `itms-apps://itunes.apple.com/app/id<appId>`. On Android it op
 | Code | When you see it | What to do |
 |---|---|---|
 | `NETWORK_ERROR` | No connectivity for the lookup call | Cache the last `AppUpdateInfo`; retry on next foreground. |
-| `PLATFORM_NOT_SUPPORTED` | Calling `performImmediateUpdate` / `startFlexibleUpdate` / `completeFlexibleUpdate` on iOS or web | Branch on `Capacitor.getPlatform()`; fall back to `openAppStore()`. |
+| `PLATFORM_NOT_SUPPORTED` | Calling `startFlexibleUpdate` or `completeFlexibleUpdate` on iOS | Branch on `Capacitor.getPlatform()`; use `openAppStore()` for iOS installation. |
 | `UPDATE_NOT_AVAILABLE` | Calling complete / immediate before a download exists | Always gate behind `getAppUpdateInfo()` + `appUpdateReady` event. |
 | `UPDATE_IN_PROGRESS` | Triggering a second flow before the first completes | Inspect `info.installStatus`; wait for `INSTALLED` / `FAILED`. |
 | `UPDATE_CANCELLED` | User declined the Play prompt | Surface a non-blocking banner; respect their choice for the session. |

@@ -1,4 +1,4 @@
-import { existsSync, readdirSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import path from 'node:path';
 import { themes as prismThemes } from 'prism-react-renderer';
 import type { Config, PluginConfig } from '@docusaurus/types';
@@ -9,6 +9,7 @@ import type { Options as BlogPluginOptions } from '@docusaurus/plugin-content-bl
 // the private plugin repo). Never hardcode the version anywhere in this repo.
 import pluginVersion from './plugin-version.json';
 import sitePages, { withLastmod } from './plugins/site-pages';
+import { provisionalLocaleDates } from './plugins/locale-lastmod';
 import { OTHER_PLATFORMS } from './src/data/platforms';
 import { POSTS_DESCRIPTION, POSTS_PATH, POSTS_TITLE } from './src/data/posts';
 
@@ -19,6 +20,90 @@ const BLOG_PATH = '/blog';
 // posts page, feed or Posts link. The release notes stay the default blog instance, in blog/ at /blog.
 const POSTS_DIR = path.join(__dirname, 'posts');
 const HAS_POSTS = existsSync(POSTS_DIR) && readdirSync(POSTS_DIR).some((name) => name.endsWith('.md') || name.endsWith('.mdx'));
+
+const LOCALES = ['en', 'zh-Hans', 'hi', 'es', 'ar', 'fr', 'pt-BR', 'ru', 'ja', 'ur'] as const;
+const PROVISIONAL_LOCALE_DATES = provisionalLocaleDates(__dirname, LOCALES);
+const SOURCE_DOCS = path.join(__dirname, 'docs');
+const SOURCE_BLOG = path.join(__dirname, 'blog');
+const SOURCE_I18N = path.join(__dirname, 'i18n', 'en');
+const comparisonData = JSON.parse(readFileSync(path.join(__dirname, 'src', 'data', 'competitors.json'), 'utf8')) as {
+  competitors: { slug: string; prices: { note?: string }[] }[];
+};
+const englishCode = JSON.parse(readFileSync(path.join(SOURCE_I18N, 'code.json'), 'utf8')) as Record<string, { message: string }>;
+const comparisonNoteIds = new Set<string>();
+for (const rival of comparisonData.competitors) {
+  rival.prices.forEach((price, index) => {
+    if (!price.note) return;
+    const id = `docs.compare.note.${rival.slug}.${index}`;
+    comparisonNoteIds.add(id);
+    if (englishCode[id]?.message !== price.note) {
+      throw new Error(`Comparison note translation source is stale: ${id}`);
+    }
+  });
+}
+for (const id of Object.keys(englishCode).filter((key) => key.startsWith('docs.compare.note.'))) {
+  if (!comparisonNoteIds.has(id)) throw new Error(`Comparison note no longer exists in source data: ${id}`);
+}
+const UI_TRANSLATIONS = [
+  'code.json',
+  'docusaurus-theme-classic/navbar.json',
+  'docusaurus-theme-classic/footer.json',
+  'docusaurus-plugin-content-blog/options.json',
+  'docusaurus-plugin-content-docs/current.json',
+] as const;
+const docFiles = readdirSync(SOURCE_DOCS, { recursive: true, encoding: 'utf8' }).map(String).filter((name) =>
+  /\.mdx?$/.test(name) && name !== 'MANUAL-TASKS.md' && name !== 'PACKAGES.md');
+const blogFiles = readdirSync(SOURCE_BLOG, { recursive: true, encoding: 'utf8' }).map(String).filter((name) => /\.mdx?$/.test(name));
+
+/** Ignore fenced examples, then catch source paragraphs left inside a partial translation. */
+function hasCopiedProse(source: string, translation: string): boolean {
+  const prose = (value: string): string => value
+    .replace(/^---[\s\S]*?---\s*/u, '')
+    .replace(/^[ \t]*(```|~~~)[^\n]*\n[\s\S]*?^[ \t]*\1[^\n]*$/gmu, '')
+    .replace(/\s+/gu, ' ')
+    .trim();
+  const translated = prose(translation);
+  return source
+    .replace(/^---[\s\S]*?---\s*/u, '')
+    .replace(/^[ \t]*(```|~~~)[^\n]*\n[\s\S]*?^[ \t]*\1[^\n]*$/gmu, '')
+    .split(/\n\s*\n/u)
+    .map(prose)
+    .some((paragraph) => paragraph.length >= 120 && /[A-Za-z]{5}/u.test(paragraph) && translated.includes(paragraph));
+}
+
+/** Docusaurus otherwise serves English source pages at untranslated locale URLs. */
+function localeDocsComplete(locale: string): boolean {
+  if (locale === 'en') return true;
+  const folder = path.join(__dirname, 'i18n', locale, 'docusaurus-plugin-content-docs', 'current');
+  const blogFolder = path.join(__dirname, 'i18n', locale, 'docusaurus-plugin-content-blog');
+  const uiRoot = path.join(__dirname, 'i18n', locale);
+  const translated = (source: string, target: string, file: string): boolean => {
+    const translation = path.join(target, file);
+    if (!existsSync(translation)) return false;
+    const sourceText = readFileSync(path.join(source, file), 'utf8');
+    const translatedText = readFileSync(translation, 'utf8');
+    return translatedText.trim() !== sourceText.trim() && !hasCopiedProse(sourceText, translatedText);
+  };
+  const uiComplete = UI_TRANSLATIONS.every((file) => {
+    const sourcePath = path.join(SOURCE_I18N, file);
+    const targetPath = path.join(uiRoot, file);
+    if (!existsSync(sourcePath) || !existsSync(targetPath)) return false;
+    const source = JSON.parse(readFileSync(sourcePath, 'utf8')) as Record<string, {message: string}>;
+    const target = JSON.parse(readFileSync(targetPath, 'utf8')) as Record<string, {message: string}>;
+    return Object.keys(source).length === Object.keys(target).length
+      && Object.keys(source).every((key) => typeof target[key]?.message === 'string' && target[key].message.trim())
+      && (file !== 'code.json' || Object.keys(source).every((key) =>
+        !key.startsWith('docs.compare.note.') || source[key].message !== target[key]?.message))
+      && Object.keys(source).some((key) => source[key].message !== target[key].message);
+  });
+  return uiComplete && docFiles.every((file) => translated(SOURCE_DOCS, folder, file))
+    && blogFiles.every((file) => translated(SOURCE_BLOG, blogFolder, file));
+}
+
+const COMPLETE_LOCALES = LOCALES.filter(localeDocsComplete);
+if (process.env.NU_DOCS_TRANSLATIONS_REQUIRED === '1' && COMPLETE_LOCALES.length !== LOCALES.length) {
+  throw new Error(`Docs translations incomplete: ${LOCALES.filter((locale) => !COMPLETE_LOCALES.includes(locale)).join(', ')}`);
+}
 
 const POSTS_BLOG: PluginConfig = [
   '@docusaurus/plugin-content-blog',
@@ -71,7 +156,7 @@ const config: Config = {
   projectName: 'native-update-docs',
 
   onBrokenLinks: 'throw',
-  onBrokenAnchors: 'warn',
+  onBrokenAnchors: 'throw',
 
   // SEO + AI-citability head tags. Injected into <head> of every page on
   // top of the per-page metadata Docusaurus already emits. The JSON-LD
@@ -117,7 +202,7 @@ const config: Config = {
         url: 'https://nativeupdate-docs.aoneahsan.com',
         description:
           'Documentation for Native Update: the Capacitor plugin, the React Native, Flutter and native Android SDKs, and the hosted service for over-the-air updates, in-app store update checks and review prompts.',
-        inLanguage: 'en-US',
+        inLanguage: COMPLETE_LOCALES,
         publisher: {
           '@type': 'Organization',
           name: 'Native Update',
@@ -171,7 +256,11 @@ const config: Config = {
 
   i18n: {
     defaultLocale: 'en',
-    locales: ['en'],
+    locales: [...LOCALES],
+    localeConfigs: {
+      ar: { direction: 'rtl' },
+      ur: { direction: 'rtl' },
+    },
   },
 
   trailingSlash: false,
@@ -252,22 +341,25 @@ const config: Config = {
           lastmod: 'date',
           changefreq: null,
           priority: null,
-          ignorePatterns: [
-            '/tags/**',
-            `${BLOG_PATH}/tags/**`,
-            `${BLOG_PATH}/archive`,
-            `${BLOG_PATH}/authors/**`,
-            `${POSTS_PATH}/tags`,
-            `${POSTS_PATH}/tags/**`,
-            `${POSTS_PATH}/archive`,
-            `${POSTS_PATH}/authors`,
-            `${POSTS_PATH}/authors/**`,
-            `${POSTS_PATH}/page/**`,
-            '/search',
-          ],
+          ignorePatterns: LOCALES.flatMap((locale) => {
+            const prefix = locale === 'en' ? '' : `/${locale}`;
+            return [
+              '/tags/**',
+              `${BLOG_PATH}/tags/**`,
+              `${BLOG_PATH}/archive`,
+              `${BLOG_PATH}/authors/**`,
+              `${POSTS_PATH}/tags`,
+              `${POSTS_PATH}/tags/**`,
+              `${POSTS_PATH}/archive`,
+              `${POSTS_PATH}/authors`,
+              `${POSTS_PATH}/authors/**`,
+              `${POSTS_PATH}/page/**`,
+              '/search',
+            ].map((route) => `${prefix}${route}`);
+          }),
           // A page git cannot date (a blog list, a category index, /sitemap, /feed) takes the newest date it lists.
           createSitemapItems: async ({ defaultCreateSitemapItems, ...params }) =>
-            withLastmod(await defaultCreateSitemapItems(params), BLOG_PATH, HAS_POSTS ? POSTS_PATH : undefined),
+            withLastmod(await defaultCreateSitemapItems(params), BLOG_PATH, HAS_POSTS ? POSTS_PATH : undefined, PROVISIONAL_LOCALE_DATES, LOCALES),
         },
       } satisfies Preset.Options,
     ],
@@ -303,7 +395,6 @@ const config: Config = {
       { name: 'twitter:site', content: '@aoneahsan' },
       { property: 'og:type', content: 'website' },
       { property: 'og:site_name', content: 'Native Update Docs' },
-      { property: 'og:locale', content: 'en_US' },
       { property: 'og:image:width', content: '1200' },
       { property: 'og:image:height', content: '630' },
     ],
@@ -328,6 +419,7 @@ const config: Config = {
         height: 32,
       },
       items: [
+        { type: 'localeDropdown', position: 'right' },
         {
           type: 'docSidebar',
           sidebarId: 'mainSidebar',

@@ -1,0 +1,29 @@
+---
+title: "Hot Updater y Native Update"
+sidebar_label: "Hot Updater"
+description: "Hot Updater ejecuta las actualizaciones de React Native y Expo en su propia cuenta de nube. Nuestro SDK de React Native puede usar nuestro servicio o su servidor en Android. Datos fechados."
+keywords: [alternativa a Hot Updater, React Native OTA en servidor propio]
+last_update:
+  date: 2026-11-20
+  author: Equipo de Native Update
+---
+
+import {CheckedLine, CompareFacts, RivalLink} from '@site/src/components/CompareFacts';
+
+# Hot Updater y Native Update
+
+<CheckedLine slug="hot-updater" />
+
+Hot Updater ejecuta el backend de actualizaciones en su cuenta de nube, sobre Supabase, Cloudflare, AWS, Firebase, Vercel o Azure, sin un proveedor en la ruta. Sus usuarios pagan su propia infraestructura y la gestionan.
+
+## Servicio alojado o servidor propio
+
+Una aplicación React Native sin Expo en Android puede usar el [SDK de React Native](/frameworks/react-native). No lo hemos probado con Expo y su parte de iOS aún no está lista; esas aplicaciones deben continuar con Hot Updater.
+
+Si eligió Hot Updater para controlar el backend, aquí también puede hacerlo: la [introducción al backend](/backend/overview) explica cómo ejecutar su servidor con nuestro [contrato de API](/backend/api-contract), incluido el trabajo que requiere.
+
+## Datos con fecha
+
+Las páginas de Hot Updater no indicaban firma verificada en el dispositivo, reversión automática, despliegues porcentuales, canales, actualizaciones delta, actualización de tienda dentro de la aplicación, solicitudes de reseña, comprobaciones en segundo plano, CLI y API HTTP de gestión ni compatibilidad con Capacitor, Flutter o aplicaciones nativas; por eso no incluimos esas filas.
+
+<CompareFacts slug="hot-updater" hideNotStated />

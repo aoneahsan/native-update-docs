@@ -1,0 +1,31 @@
+---
+title: "Microsoft code-push-server 与 Native Update"
+sidebar_label: "code-push-server"
+description: "Microsoft 的独立 CodePush 服务器已归档。Native Update 当前支持 Android React Native 应用；iOS 仍需其他更新路径。"
+keywords: [code-push-server alternative, app center codepush retired, codepush migration]
+last_update:
+  date: 2026-11-07
+  author: Native Update team
+---
+
+import {CheckedLine, CompareFacts, RivalLink} from '@site/src/components/CompareFacts';
+
+# Microsoft code-push-server 与 Native Update
+
+<CheckedLine slug="code-push-server" />
+
+Microsoft 于 2025 年 3 月 31 日停止托管 App Center CodePush，并于同年 5 月 20 日归档这个独立服务器。它仍可运行且免费，但代码仓库已经只读。
+
+## 如果您的应用使用 React Native
+
+[React Native SDK](/frameworks/react-native)支持采用 New Architecture、版本不低于 0.80 的 Android React Native 应用。它尚不能更新 iOS React Native 应用。如果您同时需要两个平台，应在评估 Android 迁移时保留 iOS 的更新路径。[服务对比列表](/compare)列出其他供应商公开说明的平台支持。
+
+## 如果您的应用使用 Capacitor 或 Cordova
+
+这是另一种迁移：[从 CodePush 迁移](/how-to/migrate-from-codepush)逐项对应调用，并说明如何在切换期间并行运行两个插件。
+
+## 已核对的资料
+
+我们核对的仓库页面没有说明设备验签、自动或手动回滚、百分比分批发布、频道、差分更新、应用内商店更新、评价提示、后台检查、CLI 与 HTTP 管理 API，或对 Capacitor、Flutter 和原生应用的支持，因此不列出这些项目。
+
+<CompareFacts slug="code-push-server" hideNotStated />

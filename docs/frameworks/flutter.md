@@ -86,7 +86,7 @@ switch (result) {
 
 ```bash
 npx native-update bundle sign ./bundle.zip --key ./private.pem
-npx native-update deploy ./bundle.zip --app com.example.app --version 1.0.1 --payload-type assets --wait
+npx native-update deploy ./bundle.signed.zip --app 550e8400-e29b-41d4-a716-446655440000 --version 1.0.1 --payload-type assets --wait
 ```
 
 ## Dart code updates (sideloaded Android builds)
@@ -114,12 +114,12 @@ To ship new Dart code, build a release APK of it with the same Flutter version a
 
 ```bash
 npx native-update bundle flutter-patch build/app/outputs/flutter-apk/app-release.apk -o patch.zip
-npx native-update deploy patch.zip --app com.example.app --version 1.0.2 --payload-type dart_aot --wait
+npx native-update deploy patch.zip --app 550e8400-e29b-41d4-a716-446655440000 --version 1.0.2 --payload-type dart_aot --wait
 ```
 
 How it behaves:
 
-- **One engine per patch.** [`bundle flutter-patch`](../reference/cli/bundle-flutter-patch.md) records the SHA-256 of
+- **One engine per patch.** [`bundle flutter-patch`](../reference/cli/bundle-flutter-patch) records the SHA-256 of
   the APK's `libflutter.so` in `patch.zip.runtime-keys`. The server offers the patch only to installs running that
   engine and answers `RUNTIME_MISMATCH` to the rest. After a Flutter upgrade, ship a new APK first.
 - **Whole program, not a diff.** A patch is the complete compiled Dart code. Any APK install sets it aside, even one

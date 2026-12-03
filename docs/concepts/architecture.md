@@ -18,15 +18,15 @@ The diagrams use [Mermaid](https://mermaid.js.org/) and render inline if your do
 
 Five components participate. Each has one job; the seams between them are intentional.
 
-The **CLI** runs on developer machines and on CI. It bundles, signs, and verifies. It never runs on a device and never talks to the backend at runtime — its work is purely a build-time prerequisite for everything else.
+The **CLI** runs on developer machines and in CI. It can bundle, sign and verify locally, then use a management access token to deploy through the backend. It never runs on a device.
 
 The **backend** is whichever option you picked: the hosted Native Update service, or your own server speaking the same contract. It owns release metadata (which bundle is current for which channel), authentication (API keys for devices, a signed-in session for the dashboard), and analytics writes.
 
-The **object store** holds the raw bundle ZIPs. The hosted service uses FilesHub; your own server can use any object store, such as S3 or R2, or local disk. The store is always behind a signed-URL gate — devices never get a permanent URL to a bundle.
+The **object store** holds the raw bundle ZIPs. The hosted service uses FilesHub; your own server can use any object store, such as S3 or R2, or local disk. Normal device downloads use a short-lived signed backend route. Hosted FilesHub objects are public, so a disclosed direct object URL is readable outside that route.
 
 The **device SDK** is the JavaScript + native code running inside your Capacitor app. It calls the backend, downloads from the object store, verifies, stages, and applies. The TypeScript layer in `src/web.ts` runs in the WebView; the Kotlin layer in `android/src/main/java/com/aoneahsan/nativeupdate/*.kt` runs on Android; the Swift layer in `ios/Plugin/*.swift` runs on iOS.
 
-The **dashboard** is the web frontend at `website/` that human operators use to upload bundles, manage rollouts, and watch analytics. It hits the same backend as the SDK but through different endpoints (`/api/dashboard/*` instead of `/api/v1/*`) and a different auth scheme (Firebase ID tokens instead of API keys).
+The **dashboard** is the web frontend at `website/` that human operators use to upload bundles, manage rollouts, and watch analytics. It reaches the same backend through `/api/dashboard/*` with Sanctum authentication; device checks use `/api/v1/*` with app API keys.
 
 ## Build-time flow — what happens before a bundle reaches a device
 
@@ -52,24 +52,24 @@ The CI run takes the developer's source, builds the static web bundle (`yarn bui
 
 The artifacts that come out of this flow are three files: the signed bundle ZIP, the `.sig` sidecar, and the metadata JSON. Nothing else needs to leave CI for the deploy step to work.
 
-## Deploy-time flow — what happens when CI publishes a bundle
+## Deploy-time flow — what happens when an authorized release publishes a bundle
 
 ```mermaid
 sequenceDiagram
     autonumber
-    participant CI as CI runner
+    participant CI as Release CLI
     participant BE as Backend API
     participant DB as Database<br/>(builds table)
     participant OS as Object store<br/>(FilesHub/S3/Drive)
     participant DASH as Dashboard
 
-    CI->>BE: POST /api/v1/bundles/upload<br/>{bundle, .sig, metadata, X-API-Key}
-    BE->>BE: Verify signature against<br/>registered public key
+    CI->>BE: Management API upload<br/>{signed bundle, metadata, nu_pat token}
+    BE->>BE: Hash uploaded bytes and validate metadata
     BE->>OS: Stream bundle bytes,<br/>visibility=public
     OS-->>BE: Storage URL + ID
     BE->>DB: INSERT build row<br/>(version, channel, storage_path,<br/>checksum, signature, is_active)
     DB-->>BE: build_id
-    BE-->>CI: 200 {build_id, version}
+    BE-->>CI: Upload job accepted; CLI waits for result
     Note over DASH: Operator opens dashboard
     DASH->>BE: GET /api/dashboard/apps/{id}/builds
     BE->>DB: SELECT builds WHERE app_id = ?
@@ -77,9 +77,9 @@ sequenceDiagram
     BE-->>DASH: Render build list
 ```
 
-The upload step verifies the signature on arrival (catching key drift before bundles reach devices), streams bytes to whatever object store the deployment is configured for, and writes the build row to the database with all the metadata the runtime check endpoint will eventually need.
+The management upload hashes the artifact, validates metadata, stores bytes, and creates a build record. The CLI uses a management access token; a device app API key cannot publish a build. If the caller supplies a signature, the hosted backend records it without verifying it against the caller's public key. The installed app verifies that signature before activation.
 
-Two design choices to notice. First, the object store always gets `visibility: 'public'` — the access control is enforced by the signed-URL gate at the backend, not by storage ACLs. This means a leak of the storage URL space is contained: even with a direct URL to FilesHub, an attacker without a valid signature can't authenticate. Second, the signature verification happens on upload AND on download by the device. Belt-and-braces — uploaders that somehow bypass the on-upload check still face the device-side check.
+Two design choices to notice. First, update artifacts currently use public FilesHub objects. Normal device downloads go through a short-lived signed backend route, which authenticates and records the download. A leaked direct FilesHub object URL would bypass that route; the bundle signature protects integrity, not access to those bytes. Second, the installed app verifies the bundle signature before activation. The backend may sign with its own configured key when no caller signature is supplied, but it cannot verify a caller signature against an app's compile-time public key that it does not hold.
 
 ## Runtime flow — what happens when a device launches
 
@@ -95,32 +95,37 @@ sequenceDiagram
     participant FS as Local filesystem
 
     Note over APP,FS: First launch on installed binary
-    APP->>SDK: NativeUpdate.configure({...})
+    APP->>SDK: NativeUpdate.initialize({...})
     SDK->>FS: Read previously-staged bundle?
     FS-->>SDK: None (first run)
     APP->>SDK: NativeUpdate.notifyAppReady()
-    APP->>SDK: NativeUpdate.sync()
-    SDK->>BE: GET /api/v1/updates/check<br/>{X-API-Key, X-Device-ID, X-Current-Version}
+    APP->>SDK: NativeUpdate.checkForUpdate()
+    SDK->>BE: GET {serverUrl}/v1/updates/check<br/>{X-API-Key, X-Device-ID, X-Current-Version}
     BE-->>SDK: {available, version, bundleId,<br/>downloadUrl, checksum, signature, ...}
-    SDK->>OS: GET <signed downloadUrl>
-    OS-->>SDK: Bundle ZIP bytes (streamed)
+    SDK-->>APP: Update metadata
+    APP->>SDK: NativeUpdate.downloadUpdate()
+    SDK->>BE: GET <signed downloadUrl>
+    BE->>OS: Read stored bundle
+    OS-->>BE: Bundle ZIP bytes
+    BE-->>SDK: Bundle ZIP bytes (streamed)
     SDK->>SDK: SHA-256 check (rejects on mismatch)
-    SDK->>SDK: RSA-SHA256 verify against<br/>compiled-in public key
-    SDK->>FS: Unpack ZIP to staging dir,<br/>write `pending` marker
+    SDK->>SDK: RSA-SHA256 verify when required<br/>against the app's trusted public key
+    SDK->>FS: Verify and store bundle as READY
     SDK->>BE: POST /api/v1/analytics/download<br/>{status: complete}
-    Note over APP,FS: User backgrounds + reopens
-    APP->>SDK: NativeUpdate.configure({...})
+    SDK-->>APP: Verified bundle
+    APP->>SDK: NativeUpdate.set({...bundle, applyOn: 'next-start'})
+    SDK->>FS: Mark bundle for next cold start
+    Note over APP,FS: App process ends; user starts it again
+    APP->>SDK: NativeUpdate.initialize({...})
     SDK->>FS: Read pending bundle path
     FS-->>SDK: /bundles/1.4.0/
-    SDK->>FS: Swap WebView root to /bundles/1.4.0/<br/>clear `pending` marker
+    SDK->>FS: Load staged WebView root<br/>from /bundles/1.4.0/
     APP->>SDK: NativeUpdate.notifyAppReady()
     SDK->>FS: Flip 1.4.0 from `pending` to `verified`
     SDK->>BE: POST /api/v1/analytics/install<br/>{status: complete}
 ```
 
-The whole thing is two launches. The first launch downloads + stages. The second launch (after the user backgrounds and reopens — i.e. a process restart) applies the staged bundle. The `notifyAppReady()` on the second launch is what flips the pending bundle to verified; without it, the next launch rolls back.
-
-The flow assumes the user-facing `updateStrategy` is `on-app-start` (the default). For `immediate`, step 9 (background + reopen) is replaced by a `NativeUpdate.reload()` call mid-session. For `on-app-resume`, step 9 is the foreground-after-background event. For `manual`, step 9 is whatever your code does.
+This example deliberately stages the bundle for the next cold start. The first launch checks, downloads and verifies it. The second launch applies it. `notifyAppReady()` confirms that the new bundle rendered successfully; two cold starts without confirmation trigger rollback. To apply immediately instead, call `applyUpdate(bundle.bundleId)` after download. That reloads the app in the current session.
 
 ## Trust boundaries
 
@@ -158,17 +163,17 @@ flowchart TB
     APP -->|bridge calls| NATIVE
 ```
 
-The boundary between "your control" and "exposed" is the storage layer. Even though FilesHub or S3 is operated by you (you pay for the account), the URLs are publicly resolvable. The mitigation is signed URLs with a short TTL and bundle-level signing — both prevent direct exploitation.
+The boundary between "your control" and "exposed" is the storage layer. Public FilesHub object URLs are directly readable if disclosed. The short-lived signed backend route protects the normal download path, while bundle signing lets the device reject altered bytes. Neither control makes a leaked public object URL private.
 
 The boundary between the network and the device is HTTPS plus optional certificate pinning. Without pinning, a network operator with a valid TLS cert for your domain can MITM. With pinning ([SDK Reference → Security → Certificate Pinning](/reference/sdk/security/certificate-pinning)), the SDK refuses to talk to a server whose cert doesn't match a pinned hash — even a fully valid cert from a different CA gets rejected.
 
-The boundary inside the device — between your WebView code and the Capacitor native layer — is the Capacitor bridge. The native layer is what calls the OS APIs (filesystem, networking, BGTaskScheduler / WorkManager); your JS layer talks to it via plugin method calls. There's no privilege escalation from JS to native beyond what the plugin exposes; that's a property of Capacitor, not specific to `native-update`.
+The boundary inside the device — between your WebView code and the Capacitor native layer — is the Capacitor bridge. The native layer calls the OS APIs for storage and networking. Android uses WorkManager for scheduled availability checks; iOS registers Background App Refresh. Your JS layer talks to native code through plugin methods, so treat the bridge methods as part of the app's trusted code.
 
 ## How the pieces version together
 
 Two things move independently and you should know how:
 
-The **device-side SDK version** is whatever was in the `native-update` npm package at the last app-store-release build. Updating the npm package and running `yarn build` only updates the bundle, not the SDK. The SDK only changes via app-store releases. This is why API-stable behavior matters so much: a bug-fix-only release of the SDK still requires an app-store cycle to reach devices.
+The **native SDK version** is the plugin code compiled into the last installed store binary; changing Kotlin or Swift requires a new binary. JavaScript from a newer npm package can be part of a later web bundle, but it must remain compatible with the native code already installed. A native SDK fix therefore reaches devices through a new binary release.
 
 The **backend version** moves whenever you redeploy (for your own server) or whenever the hosted service rolls out (you don't control this). The wire contract is the union of "what every SDK version expects" — backends never drop fields, only add. New fields the older SDK doesn't read are harmless; missing fields the older SDK expects break it.
 

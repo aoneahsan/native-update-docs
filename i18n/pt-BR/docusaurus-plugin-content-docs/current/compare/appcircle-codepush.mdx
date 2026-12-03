@@ -1,0 +1,29 @@
+---
+title: "Appcircle CodePush e Native Update"
+sidebar_label: "Appcircle CodePush"
+description: "Appcircle CodePush oferece OTA em uma plataforma de CI/CD para React Native, com opção de Kubernetes ou OpenShift. Nosso SDK React Native publica após qualquer pipeline no Android. Dados datados."
+keywords: [alternativa ao appcircle codepush, ota empresarial react native]
+last_update:
+  date: 2026-11-20
+  author: Native Update team
+---
+
+import {CheckedLine, CompareFacts, RivalLink} from '@site/src/components/CompareFacts';
+
+# Appcircle CodePush e Native Update
+
+<CheckedLine slug="appcircle-codepush" />
+
+O Appcircle reúne atualizações OTA para React Native, criação de builds e distribuição na mesma plataforma. Empresas que desejam hospedá-la internamente podem usar Kubernetes ou OpenShift. Percentuais de distribuição e reversões ficam ao lado do pipeline. Nós não criamos builds de aplicativos: nosso SDK React Native cuida das atualizações no Android após o pipeline que você já usa.
+
+## Manter o pipeline e trocar o atualizador
+
+Se você usa o Appcircle para criar e distribuir builds, pode manter essa parte e trocar apenas a entrega de atualizações em um app React Native para Android. O [SDK React Native](/frameworks/react-native) carrega um bundle assinado; uma etapa de [`deploy`](/reference/cli/deploy) após o build o publica. A implementação para iOS ainda não está pronta. Se o app precisa de atualizações iOS, mantenha a solução que já atende essa plataforma.
+
+[Como funcionam as atualizações OTA](/concepts/how-ota-updates-work) explica o que um bundle pode alterar.
+
+## Dados com data de verificação
+
+As páginas do Appcircle não declaravam verificação da assinatura no dispositivo, reversão automática, atualizações delta, fluxo de atualização pela loja dentro do app, pedido de avaliação, verificações em segundo plano, CLI e API HTTP de gerenciamento, nem suporte a Capacitor, Flutter ou apps nativos. Por isso, essas linhas não aparecem na comparação.
+
+<CompareFacts slug="appcircle-codepush" hideNotStated />

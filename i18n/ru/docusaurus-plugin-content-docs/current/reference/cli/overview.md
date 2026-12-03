@@ -1,0 +1,143 @@
+---
+sidebar_position: 1
+title: CLI — обзор
+description: CLI native-update входит в пакет npm и создаёт конфигурацию, ключи, пакеты и серверные заготовки, подписывает и проверяет пакеты, запускает сервер разработки, развёртывает релизы и отслеживает статистику.
+keywords: [cli native-update, cli capacitor, cli для ota-пакетов, команды native-update, cli подписи пакетов]
+last_update:
+  date: 2026-05-11
+  author: Native Update team
+---
+
+# CLI — обзор
+
+**CLI `native-update` — инструмент Node.js из того же пакета npm, что и плагин.** Он создаёт конфигурацию и ключи подписи, упаковывает веб-сборку, подписывает и проверяет пакеты, отправляет релизы на облачный сервер, запускает локальный сервер обновлений, показывает статистику удалённого сервера и создаёт заготовки серверов. SDK работает на устройстве; CLI — на вашей машине и в CI.
+
+Глобальная установка не нужна. CLI находится в поле `bin` пакета `native-update`, поэтому `npx native-update <command>` работает, когда пакет добавлен в `package.json` проекта.
+
+## Когда использовать CLI
+
+| Задача | Команда | Примечание |
+|---|---|---|
+| Создать `native-update.config.js` с вопросами | [`init`](./init) | Интерактивно запрашивает ID приложения, URL сервера, ключ API и канал |
+| Создать пару RSA-ключей подписи | [`keys generate`](./keys-generate) | Записывает `private-*.pem` и `public-*.pem` с временной меткой |
+| Упаковать `./dist` или `./www` в ZIP и JSON-метаданные | [`bundle create`](./bundle-create) | SHA-256, версия, канал и дополнительные данные |
+| Подписать пакет закрытым ключом | [`bundle sign`](./bundle-sign) | RSA-SHA256, отдельный JSON-файл `.sig` |
+| Проверить подпись открытым ключом | [`bundle verify`](./bundle-verify) | При неверной подписи код завершения 1 |
+| Загрузить и выпустить подписанный пакет в облачной службе | [`deploy`](./deploy) | Поддерживает процент охвата и ожидание обработки |
+| Запустить небольшой локальный сервер Express | [`server start`](./server-start) | Только для разработки и проверки работы на устройстве |
+| Следить за статистикой сервера с `/api/stats` | [`monitor`](./monitor) | Запрос каждые 5 секунд, панель в терминале |
+| Создать заготовку Express, Firebase или Vercel | [`backend create`](./backend-create) | **Только заготовка**; см. предостережения на странице команды |
+
+## Установка CLI
+
+CLI входит в пакет npm `native-update`. Есть три варианта:
+
+```bash
+# Recommended: invoke via npx without installing globally
+npx native-update <command>
+
+# Or install the plugin locally and run from node_modules
+yarn add native-update
+yarn native-update <command>
+
+# Or install globally (less common)
+npm install -g native-update
+native-update <command>
+```
+
+`npx native-update --version` выводит версию установленного пакета.
+
+## Общая справка
+
+```bash
+# Top-level help — lists every command with a short description
+npx native-update --help
+
+# Per-command help — every flag, default, and example
+npx native-update bundle create --help
+npx native-update keys generate --help
+```
+
+Короткий `-V` и полный `--version` выводят версию пакета CLI.
+
+## Быстрый рабочий процесс
+
+Чаще всего в проекте команды выполняются так:
+
+```bash
+# 1. One-time: scaffold a config and generate signing keys
+npx native-update init --example
+npx native-update keys generate --type rsa --size 4096
+
+# 2. Per release: build your web app, then bundle, sign, and verify
+yarn build
+npx native-update bundle create ./dist --version 1.4.0 --channel production
+npx native-update bundle sign  ./update-bundles/bundle-1.4.0-*.zip --key ./keys/private-*.pem
+npx native-update bundle verify ./update-bundles/bundle-1.4.0-*.signed.zip --key ./keys/public-*.pem
+```
+
+Затем выполните [`npx native-update deploy`](./deploy) для облачной службы или загрузите подписанный ZIP и `.sig` через выпускной процесс собственного сервера. После публикации работу продолжит SDK на устройстве.
+
+## Коды завершения
+
+Команды соблюдают единый контракт, удобный для скриптов и CI:
+
+| Код | Значение |
+|---|---|
+| `0` | Успех. |
+| `1` | Обработанная ошибка: неверный аргумент, отсутствие файла, ошибка JSON, несовпадение подписи, недоступность сервера и т. п. Перед выходом CLI пишет сообщение в `stderr`. |
+
+В рабочих сценариях CLI не должен выводить стек исключения: ошибки перехватываются и сопровождаются понятным сообщением перед `process.exit(1)`. Стек Node указывает на ошибку CLI, о которой стоит сообщить.
+
+## Формат вывода
+
+- **Строки состояния** имеют цветной значок: `🔨` создание, `🔏` подпись, `🔍` проверка, `🔑` ключи, `🚀` сервер и настройка, `📊` мониторинг.
+- **Успех** завершается зелёной строкой `✅`, часто с подсказкой о дальнейших шагах.
+- **Ошибка** завершается красной строкой `❌` в `stderr`. Команда `<cmd> 2>error.log` сохранит только ошибки.
+- **Долгие команды** (`server start`, `monitor`) показывают заголовок и продолжают работу до `Ctrl+C`, корректно обрабатывая `SIGINT`.
+
+## Где создаются файлы по умолчанию
+
+| Артефакт | Путь | Как изменить |
+|---|---|---|
+| Конфигурация | `./native-update.config.js` | Нельзя |
+| Пример интеграции | `./native-update-example.js`, только с `--example` | Нельзя |
+| Ключи (`private-<ts>.pem`, `public-<ts>.pem`) | `./keys/` | `keys generate --output <dir>` |
+| ZIP и JSON-метаданные | `./update-bundles/` | `bundle create --output <dir>` |
+| Подписанная копия и `.sig` | Рядом с исходным пакетом | `bundle sign --output <path>` |
+| Заготовка сервера | `./native-update-backend/` | `backend create --output <dir>` |
+
+Файлы можно перемещать и переименовывать. SDK на устройстве важно не их расположение на машине сборки, а URL выдачи пакета.
+
+## Чего CLI не делает
+
+- **`deploy` загружает пакеты в облачную службу.** Он принимает пакет и, при необходимости, подпись, затем создаёт релиз. Отдельные `bundle create`, `sign` и `verify` работают локально.
+- **CLI не вызывает SDK на устройстве.** Методы вроде `NativeUpdate.checkForUpdate()` существуют в приложении или браузере; CLI работает в Node.
+- **CLI не меняет `AndroidManifest.xml` и `Info.plist`.** Настройка платформ описана в [руководствах](/platforms/android); `init` создаёт только JS-конфигурацию.
+- **Заготовки `backend create` не готовы к продакшену.** В них есть метки `TODO[SCAFFOLD-IMPLEMENT-BEFORE-DEPLOY]`; см. страницу [`backend create`](./backend-create).
+
+## Частые вопросы
+
+### Нужна ли глобальная установка?
+
+Нет. После добавления `native-update` в зависимости проекта `npx native-update` использует CLI из `node_modules`. Глобальная установка допустима, но не даёт дополнительных функций и может привести к расхождению версий между проектами.
+
+### Можно ли запускать две команды одновременно?
+
+Команды чтения (`bundle verify`, `monitor`) — да. Команды, записывающие в один каталог (`bundle create`, `keys generate`), — нет: имена основаны на времени, и при совпадении миллисекунды возможен конфликт.
+
+### Обращается ли CLI к удалённым серверам сам?
+
+У CLI нет телеметрии, аналитики и автоматической проверки обновлений. Сетевые запросы выполняются явно запущенными командами: `deploy` загружает данные в настроенный облачный API, `monitor --server <url>` опрашивает указанный URL. `bundle create` не использует сеть.
+
+### Какая версия Node нужна?
+
+Node 24.16 или новее, как указано в `engines.node` пакета. CLI использует ESM и `fetch`.
+
+### Где исходный код?
+
+CLI находится в каталоге `cli/` [репозитория `native-update`](https://www.npmjs.com/package/native-update). Каждая команда реализована в `cli/commands/*.js`, а диспетчер на `commander` — в `cli/index.js`.
+
+## Поддержка документации
+
+Эту страницу и `native-update` поддерживает [команда Native Update](/about).

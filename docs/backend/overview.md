@@ -31,7 +31,7 @@ Anything beyond that — dashboard, signing-key rotation, rollout percentage, bi
 
 ## The two options
 
-You have two paths, and they aren't exclusive: many teams use the hosted service in production and a small server of their own for local tests.
+You can use the hosted service in production and a separate HTTPS server for device tests if that server implements the full v5 contract. The CLI inspection server alone does not qualify.
 
 ### Option A — The hosted Native Update service
 
@@ -41,7 +41,7 @@ What you get: the dashboard, signed downloads, analytics, signing-key rotation, 
 
 ### Option B — Your own server that implements the contract
 
-The HTTP contract is small enough that you can write a working backend in a single Express, Hono, Fastify, FastAPI, or Go-net/http file. [Node + Express Minimal Backend](./node-express-minimal) walks through a working ~160-line starter, and the [`backend create`](/reference/cli/backend-create) CLI command scaffolds one. The starter implements the endpoints, persists bundle metadata in a JSON file, and serves uploads with `multer`. It's intentionally simple: no auth, no signing, no rollout, no dashboard.
+The device check route is compact, but a production backend also needs app-scoped authentication, signed delivery, durable storage, rollout selection, and operational controls. [Node + Express reference backend](./node-express-minimal) illustrates the v5 response shape with a local JSON metadata file; it has known production gaps. The [`backend create`](/reference/cli/backend-create) command produces an unfinished scaffold, not a running v5 service.
 
 You'd pick this when you want full control over storage, auth, and observability — for example, when the OTA backend lives inside an existing service that already handles user auth and storage. The trade-off is that every feature beyond the bare contract — signing-key rotation, percentage rollouts, analytics dashboards, admin UI — you build yourself.
 
@@ -52,10 +52,10 @@ The simplest question to ask: "do I want to operate a server?"
 | If you answered… | Pick |
 |---|---|
 | "No, I just want OTA working." | **The hosted service** (Option A). |
-| "Yes, and I want to write the minimum code in my preferred language." | **Your own server**, starting from [`node-express-minimal`](./node-express-minimal) or the [`backend create`](/reference/cli/backend-create) CLI scaffold (Option B). |
-| "I need something quick for my local dev / E2E tests." | **`native-update server start`** (a separate tiny dev server, not a backend) for local, plus either option for production. |
+| "Yes, and I can operate the full device contract securely." | **Your own server**, using the [API contract](./api-contract) and the Express example for reference (Option B). |
+| "I need device integration tests." | **A test channel** on the hosted service or a complete HTTPS self-hosted backend. The CLI `server start` command inspects local bundles only. |
 
-Moving between the two is a single config change in your app (`serverUrl`) — the contract is the same.
+Moving between backends requires checking the app ID, server URL, app API key, signing public key, and release/channel mapping in a new binary. Verify both backend selection and device installation before switching production traffic.
 
 ## What stays the same regardless of backend
 
@@ -63,7 +63,7 @@ Every backend that claims to implement this contract honours the same convention
 
 The update check endpoint returns `{available: false, message: "..."}` when there is nothing to ship, never `404` or `null`. The check returns `200` even when no update is available — clients distinguish "no update" from "endpoint broken" by the response body, not by status. When an update IS available, the response carries `version`, `bundleId`, `downloadUrl`, `checksum`, `signature`, `signatureAlgorithm`, `size`, `mandatory`, `releaseNotes`, `minNativeVersion`, `expiresAt`, plus optional `NUDELTA/1` patch metadata — the full URL always remains available as a fallback.
 
-The download URL must be short-lived and unguessable. The hosted service uses signed URLs with a 30-minute default lifetime; your own implementation should use HMAC-signed query strings or pre-signed S3 URLs. Static `/bundles/<filename>` paths are fine for local dev only, never for production.
+The normal hosted download URL is a backend-signed route with a 30-minute lifetime. The underlying FilesHub object is publicly readable through its direct object URL if that URL is disclosed, so the signed route does not by itself make the object private. For a custom backend, choose storage access rules that match your threat model; a signed backend URL cannot protect an independently public object URL.
 
 Authentication uses an opaque API key passed via the `X-API-Key` header. The hosted service scopes every key to a single app, rate-limits per key (default 600 requests / 15 min), and supports per-key revocation and deprecation. Your own implementation should at minimum scope keys to an app and rotate them.
 

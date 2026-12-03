@@ -1,0 +1,29 @@
+---
+title: "Hot UpdaterとNative Update"
+sidebar_label: "Hot Updater"
+description: "Hot Updaterは利用者自身のクラウドアカウントでReact NativeとExpoの更新を運用します。Native UpdateのReact Native SDKはAndroid上でホスト型または独自サーバーを利用できます。"
+keywords: [Hot Updaterの代替, 自己ホストのReact Native OTA]
+last_update:
+  date: 2026-11-20
+  author: Native Update team
+---
+
+import {CheckedLine, CompareFacts, RivalLink} from '@site/src/components/CompareFacts';
+
+# Hot UpdaterとNative Update
+
+<CheckedLine slug="hot-updater" />
+
+Hot Updaterは、Supabase、Cloudflare、AWS、Firebase、Vercel、Azureなど、利用者自身のクラウドアカウントで更新用バックエンドを運用します。経路上に販売事業者は入りません。利用者がクラウドの料金を支払い、自分で運用します。
+
+## ホスト型か、独自サーバーか
+
+Expoを使わないAndroidのReact Nativeアプリなら[React Native SDK](/frameworks/react-native)を利用できます。Expoアプリでは未検証で、iOS対応もまだ完成していません。それらのアプリにはHot Updaterを使い続けてください。
+
+バックエンドを自分で所有するためにHot Updaterを選んだ場合、Native Updateでも独自サーバーを利用できます。[バックエンドの概要](/backend/overview)に、[API契約](/backend/api-contract)に沿った運用方法があります。必要な作業量もそのページで説明しています。
+
+## 確認日付きの事実
+
+Hot Updaterのページには、端末側での署名検証、自動ロールバック、割合を指定した配信、チャネル、差分更新、アプリ内ストア更新、レビューの案内、バックグラウンド確認、CLIとHTTP管理API、Capacitor・Flutter・ネイティブアプリへの対応の記載がありませんでした。そのため、これらの行は掲載していません。
+
+<CompareFacts slug="hot-updater" hideNotStated />

@@ -1,215 +1,95 @@
 ---
 sidebar_position: 1
-title: Your first OTA update — end to end
-description: A step-by-step walkthrough from a fresh Capacitor project to a verified OTA update applied on a real device. Covers install, signing-key generation, bundle creation, signing, upload, the device-side sync, and verifying the new bundle ran.
-keywords: [native-update tutorial, capacitor ota tutorial, first ota update, native-update getting started, capacitor live update setup]
+title: Your first OTA update
+description: Publish a signed web bundle to a test channel, then check, download, apply, and confirm it on a Capacitor 9 device.
+keywords: [native-update tutorial, Capacitor 9 OTA, first live update]
 last_update:
-  date: 2026-05-11
+  date: 2026-12-02
   author: Native Update team
 ---
 
-# Your first OTA update — end to end
+# Your first OTA update
 
-By the end of this tutorial you will have published a single change to a running app over the air and watched the device pick it up. The path takes ~30 minutes if you already have a Capacitor app, plus another ~30 minutes if you are starting fresh. You will use the hosted Native Update service for the backend — the same flow works against your own server that implements the contract, with one config change.
+This tutorial publishes one web change over the air to a test build. You need a working Capacitor 9 app, an Android or iOS test device, and an account on the [hosted Native Update service](https://nativeupdate.aoneahsan.com). The update server must use HTTPS. Keep this first run on a test channel so you can verify the entire path before releasing to users.
 
-This tutorial is the "happy path." It deliberately glosses over channels, rollouts, key rotation, and CI — each of those gets its own how-to in this section. Read this once, get it working, then come back for the production-grade details.
+## 1. Prepare the app and signing key
 
-## What you will build
-
-A Capacitor app whose web bundle is updatable without a Play Store / App Store release. When you push a JS change, every running device fetches and applies it on next launch — typically within 30 seconds of opening the app.
-
-You need: Node 18+, Yarn or npm, an Android or iOS device (or simulator), a Capacitor 6+ project (the tutorial uses `@capacitor/core@6` or newer), and a free account on [nativeupdate.aoneahsan.com](https://nativeupdate.aoneahsan.com).
-
-## Step 1 — Install the plugin
-
-From your Capacitor app's root:
+Install the plugin and sync the native project:
 
 ```bash
 yarn add native-update
 npx cap sync
 ```
 
-If your project does not have native folders yet, run `npx cap add android` and `npx cap add ios` first. The `sync` command links the plugin into both platforms.
-
-## Step 2 — Generate a signing keypair
-
-Bundles are signed with your private key and verified on-device with the matching public key. The CLI generates a fresh pair locally:
+Generate an RSA keypair outside the repository. The private key signs bundles; the app receives only the public key:
 
 ```bash
-npx native-update keys generate --type rsa --size 4096
+npx native-update keys generate --type rsa --size 4096 --output ~/.secrets/native-update/my-app
 ```
 
-Two PEM files appear under `./keys/`:
+Create an app in the hosted dashboard and copy its backend-issued **app ID UUID** and **app API key** for device checks. The native package identifier in `capacitor.config.ts` is separate. Create a **management access token** for CLI deployment; expose it to the CLI as `NATIVE_UPDATE_TOKEN` through your shell or secret store. Do not commit the private key.
 
-- `private-<timestamp>.pem` — used by your build pipeline to sign bundles. **Never commit.** Add `keys/private-*.pem` to `.gitignore` immediately.
-- `public-<timestamp>.pem` — used by the SDK on device to verify bundles. Safe to commit.
+## 2. Initialize once at app boot
 
-Open the public-key file and copy its contents.
+Pass flat `PluginInitConfig` fields. The hosted server URL includes `/api`; the SDK appends `/v1/updates/check`.
 
-## Step 3 — Scaffold the SDK config
+```typescript
+import { NativeUpdate, ChecksumAlgorithm } from 'native-update';
 
-Create `native-update.config.js` in your project root:
-
-```js
-export default {
-  appId: 'com.example.myapp',
-  serverUrl: 'https://nativeupdatebe.aoneahsan.com',
-  channel: 'production',
-  autoUpdate: true,
-
-  publicKey: `-----BEGIN PUBLIC KEY-----
-PASTE-PUBLIC-KEY-CONTENTS-HERE
------END PUBLIC KEY-----`,
-
-  updateStrategy: 'immediate',
-  checkInterval: 60 * 60 * 1000,
-};
+await NativeUpdate.initialize({
+  appId: '550e8400-e29b-41d4-a716-446655440000', // hosted dashboard app_id
+  serverUrl: 'https://nativeupdatebe.aoneahsan.com/api',
+  apiKey: import.meta.env.VITE_NATIVE_UPDATE_API_KEY,
+  channel: 'test',
+  publicKey: import.meta.env.VITE_NATIVE_UPDATE_PUBLIC_KEY,
+  requireSignature: true,
+  checksumAlgorithm: ChecksumAlgorithm.SHA256,
+});
 ```
 
-Replace `appId` with your real Capacitor app ID (the one in `capacitor.config.ts`). Replace the placeholder with the contents of `public-<timestamp>.pem` from Step 2.
+Supply the PEM text for `VITE_NATIVE_UPDATE_PUBLIC_KEY` in your build environment. The app API key is app-bound and should be restricted to your allowed origins or app identities in the dashboard. See [Restrict an API key](/how-to/restrict-api-keys).
 
-Or run `npx native-update init --example` and answer the prompts for an interactive version of this step.
+Call `notifyAppReady()` after the app has rendered successfully. A newly applied bundle must confirm a healthy boot; repeated unconfirmed cold starts can trigger rollback.
 
-## Step 4 — Wire the SDK into your app's boot code
+## 3. Build, sign, verify, and deploy
 
-In your app's entry file (e.g. `src/main.ts`):
+Build your web app, then run the CLI from the app project:
 
-```ts
-import { NativeUpdate } from 'native-update';
-import config from '../native-update.config.js';
+```bash
+yarn build
+npx native-update bundle create ./dist --version 1.0.1 --channel test
+npx native-update bundle sign ./update-bundles/bundle-1.0.1-*.zip \
+  --key ~/.secrets/native-update/my-app/private-*.pem
+npx native-update bundle verify ./update-bundles/bundle-1.0.1-*.signed.zip \
+  --key ~/.secrets/native-update/my-app/public-*.pem
+npx native-update deploy ./update-bundles/bundle-1.0.1-*.signed.zip \
+  --app 550e8400-e29b-41d4-a716-446655440000 --version 1.0.1 --channel test --wait
+```
 
-async function bootstrapOta() {
-  await NativeUpdate.configure({ config: { liveUpdate: config } });
+The management token authorizes `deploy`; the app API key authorizes device checks. A successful local signature check proves the keys match the archive, but a device test is still required.
 
-  // Tell the SDK the new bundle worked. Skipping this leaves the
-  // bundle in "pending" state and the next bundle never applies.
-  await NativeUpdate.notifyAppReady();
+## 4. Exercise the device path
 
-  // Check for an update and apply it on next launch.
-  const result = await NativeUpdate.sync();
-  console.log('[ota] sync result:', result.status);
+Install the test binary with the `test` channel. At a safe point in your app's UI, run this explicit foreground flow:
+
+```typescript
+const update = await NativeUpdate.checkForUpdate();
+if (update.available) {
+  const bundle = await NativeUpdate.downloadUpdate();
+  await NativeUpdate.applyUpdate(bundle.bundleId);
 }
-
-bootstrapOta().catch((e) => console.error('[ota] boot failed', e));
 ```
 
-The `notifyAppReady()` call is what flips a freshly-applied bundle from "pending" to "verified." Without it the SDK rolls back to the previous bundle on the next launch, assuming the new one crashed.
+On the new bundle's first successful render, call `NativeUpdate.notifyAppReady()`. Check the visible app version and the hosted dashboard's install record. On Android, inspect `adb logcat`; on iOS, inspect the Xcode device logs. `sync()` only checks availability on native platforms and does not replace the download and apply calls above.
 
-## Step 5 — Sign up on the SaaS and create your app
-
-Open [nativeupdate.aoneahsan.com](https://nativeupdate.aoneahsan.com), sign in with Google, and click **Create app**. Use the same `appId` from Step 3 (`com.example.myapp`). The dashboard creates the app row and shows you a new API key — copy it now, you cannot retrieve it later.
-
-Add the API key to `native-update.config.js`:
-
-```js
-export default {
-  // ... previous fields
-  apiKey: 'nu_prod_xxxxxxxxxxxxxxxxxxxxxx',
-};
-```
-
-In the dashboard, navigate to **Signing keys → Add public key** and paste the contents of `public-<timestamp>.pem`. The dashboard stores it so the bundle-upload UI knows which key to expect signatures from.
-
-## Step 6 — Build and bundle your app
-
-Build your web app as normal:
-
-```bash
-yarn build
-```
-
-Then package the output:
-
-```bash
-npx native-update bundle create ./dist --version 1.0.0 --channel production
-```
-
-`./dist` should be your build output — adapt to wherever your bundler emits files. The command writes:
-
-- `./update-bundles/bundle-1.0.0-<epoch>.zip` — the bundle ZIP
-- `./update-bundles/bundle-1.0.0-<epoch>.json` — metadata with SHA-256 checksum, size, channel
-
-## Step 7 — Sign the bundle
-
-Sign with the private key from Step 2:
-
-```bash
-npx native-update bundle sign \
-  ./update-bundles/bundle-1.0.0-*.zip \
-  --key ./keys/private-*.pem
-```
-
-This writes a `.sig` sidecar next to the bundle and a `.signed.zip` copy. Run a sanity check before uploading:
-
-```bash
-npx native-update bundle verify \
-  ./update-bundles/bundle-1.0.0-*.signed.zip \
-  --key ./keys/public-*.pem
-```
-
-`✅ Bundle signature is VALID` means the keypair is consistent. If you see `INVALID`, the public key in your config does not match the private key you signed with — re-check Step 5.
-
-## Step 8 — Upload the bundle
-
-In the dashboard, open your app → **Builds** → **Upload build**. Drop the `.signed.zip` and `.sig` files. Set version `1.0.0`, channel `production`, mark "active." Click upload.
-
-The dashboard validates the signature against the public key you registered in Step 5, then stores the bundle. Within ~10 seconds, the `/api/v1/updates/check` endpoint starts returning your bundle when devices ask.
-
-## Step 9 — Install and verify on a device
-
-Build and run your Capacitor app:
-
-```bash
-npx cap run android   # or: npx cap run ios
-```
-
-Watch the device log:
-
-- Android: `adb logcat | grep native-update`
-- iOS: Console.app filtered on your app name + `native-update`
-
-You should see something like:
-
-```
-[native-update] sync started
-[native-update] update available: 1.0.0
-[native-update] downloading 1843921 bytes
-[native-update] signature verified
-[native-update] bundle marked pending — will apply on next launch
-```
-
-Close the app (swipe up to dismiss; not stop) and reopen it. The SDK now applies the bundle and calls your `notifyAppReady()` from Step 4. Confirm the bundle is verified:
-
-```
-[native-update] applying bundle 1.0.0
-[native-update] notifyAppReady — bundle 1.0.0 marked verified
-```
-
-## Step 10 — Ship your first real update
-
-Change one visible string in your web app — e.g. update a heading from "Welcome" to "Welcome ✨". Run:
-
-```bash
-yarn build
-npx native-update bundle create ./dist --version 1.0.1 --channel production
-npx native-update bundle sign  ./update-bundles/bundle-1.0.1-*.zip --key ./keys/private-*.pem
-```
-
-Upload `1.0.1` to the dashboard as before. On the device, close and reopen the app twice — first to trigger the sync, second to apply the downloaded bundle. The new string renders.
-
-That's it. You just shipped an OTA update.
-
-## What you did not do
-
-This tutorial deliberately skipped: channel management (you only used `production`), rollouts (you shipped to 100% of users instantly), running your own server (you used the hosted service), CI integration (you ran the CLI by hand), signing-key rotation, and rollback. Each one has its own how-to in this section.
+If no update is offered, verify the app ID, channel, API key restriction, native version gate, and that the bundle version is newer than the installed version. If verification fails, confirm the binary's public key matches the private key used by `bundle sign`. Keep the test channel separate from production while resolving the mismatch.
 
 ## Next steps
 
-- [Backend overview](/backend/overview) — the hosted service, or your own server that implements the contract.
-- [Manage release channels](/how-to/manage-channels) — production vs staging vs beta.
-- [Integrate with CI/CD](/how-to/ci-cd-github-actions) — automate steps 6–8 from this tutorial.
-- [Test bundles in development](/how-to/test-bundles-locally) — iterate without uploading to the SaaS.
+- [Quick start](/getting-started/quick-start) for event listeners and apply timing.
+- [Test bundles before release](/how-to/test-bundles-locally) for negative and rollback checks.
+- [Live Update methods](/reference/sdk/live-update/methods) for method signatures.
 
 ## Maintained by
 
-The [Native Update team](/about) maintains `native-update` and this page.
+The [Native Update team](/about) maintains this tutorial.

@@ -1,0 +1,939 @@
+{
+  "apps.title": {
+    "message": "获取 Native Update"
+  },
+  "apps.description": {
+    "message": "Native Update 已发布的入口：npm 软件包、控制台和本文档。"
+  },
+  "apps.lead": {
+    "message": "从 npm 安装插件，在控制台发布版本，并随时查阅本文档。"
+  },
+  "apps.npm.text": {
+    "message": "Capacitor 插件：在应用内提供已签名 OTA 更新、Play 应用内更新和评价提示。"
+  },
+  "apps.npm.cta": {
+    "message": "在 npm 查看"
+  },
+  "apps.web.name": {
+    "message": "Native Update 控制台"
+  },
+  "apps.web.title": {
+    "message": "控制台"
+  },
+  "apps.web.text": {
+    "message": "管理您的应用、频道、更新包、发布版本、方案和密钥。"
+  },
+  "apps.web.cta": {
+    "message": "打开控制台"
+  },
+  "apps.docs.name": {
+    "message": "文档"
+  },
+  "apps.docs.title": {
+    "message": "本文档"
+  },
+  "apps.docs.text": {
+    "message": "快速开始、SDK 参考和 CLI 说明。"
+  },
+  "apps.current": {
+    "message": "您正在阅读"
+  },
+  "home.feature.ota.title": {
+    "message": "在线 OTA 更新包"
+  },
+  "home.feature.ota.body": {
+    "message": "通过已签名更新包，向已安装的 Capacitor 应用交付符合条件的 JavaScript 和资源变更，并提供渠道管理、回滚和完整性检查。"
+  },
+  "home.feature.store.title": {
+    "message": "应用内商店更新"
+  },
+  "home.feature.store.body": {
+    "message": "在 Android 和 iOS 上检测较新的商店版本。Android 可请求 Play 立即更新或灵活更新；iOS 会打开 App Store。"
+  },
+  "home.feature.review.title": {
+    "message": "应用内评价提示"
+  },
+  "home.feature.review.body": {
+    "message": "用户完成一项任务后可请求原生评价界面。插件会执行本地冷却间隔；商店决定是否显示提示。"
+  },
+  "home.feature.background.title": {
+    "message": "后台更新"
+  },
+  "home.feature.background.body": {
+    "message": "Android WorkManager 和 iOS 后台 App 刷新可在系统选定的时间检查更新是否可用；下载和安装仍由前台流程完成。"
+  },
+  "home.feature.signing.title": {
+    "message": "更新包完整性与签名"
+  },
+  "home.feature.signing.body": {
+    "message": "使用 SHA-256 或 SHA-512 校验和及 RSA-SHA256 签名。设备验证公钥签名，可选证书固定，CLI 提供签名命令。"
+  },
+  "home.feature.hosted.title": {
+    "message": "托管服务或自建服务器"
+  },
+  "home.feature.hosted.body": {
+    "message": "使用 Native Update 托管服务及其控制台、分批发布和分析数据，或把插件连接到符合公开 HTTP 契约的自建服务器。"
+  },
+  "home.brand": {
+    "message": "Native Update 文档"
+  },
+  "home.tagline": {
+    "message": "为 Capacitor、React Native、Flutter 和 Android 应用提供 OTA 更新、商店更新和评价提示。"
+  },
+  "home.quickStart": {
+    "message": "快速开始：5 分钟"
+  },
+  "home.installation": {
+    "message": "安装"
+  },
+  "home.npm": {
+    "message": "在 npm 查看"
+  },
+  "home.dashboard": {
+    "message": "Native Update 控制台"
+  },
+  "home.allApps": {
+    "message": "所有入口 →"
+  },
+  "home.builtBy": {
+    "message": "由 Native Update 团队构建和维护 —"
+  },
+  "home.about": {
+    "message": "关于 Native Update"
+  },
+  "home.contact": {
+    "message": "联系"
+  },
+  "home.meta.title": {
+    "message": "Native Update 文档：Capacitor、React Native、Flutter 和 Android 的 OTA 与应用内更新"
+  },
+  "home.meta.description": {
+    "message": "Native Update 文档：Capacitor 应用的 OTA 更新、商店更新和评价提示，以及 React Native、Flutter 和原生 Android 应用在 Android 上的对应功能。"
+  },
+  "docs.compare.checked": {
+    "message": "最近核对：{date}"
+  },
+  "docs.compare.col.plan": {
+    "message": "方案"
+  },
+  "docs.compare.col.price": {
+    "message": "价格"
+  },
+  "docs.compare.col.terms": {
+    "message": "条款"
+  },
+  "docs.compare.source": {
+    "message": "来源"
+  },
+  "docs.compare.col.feature": {
+    "message": "功能"
+  },
+  "docs.compare.ours": {
+    "message": "Native Update"
+  },
+  "docs.compare.price.none": {
+    "message": "未列出价格"
+  },
+  "docs.compare.status.yes": {
+    "message": "是"
+  },
+  "docs.compare.status.no": {
+    "message": "否"
+  },
+  "docs.compare.status.partial": {
+    "message": "部分支持"
+  },
+  "docs.compare.status.not_stated": {
+    "message": "所核对页面未说明"
+  },
+  "docs.compare.costs": {
+    "message": "{name} 的价格"
+  },
+  "docs.compare.costs.ours": {
+    "message": "Native Update 的价格"
+  },
+  "docs.compare.features": {
+    "message": "逐项功能"
+  },
+  "docs.compare.feature.ota": {
+    "message": "通过 OTA 更新 Web 包"
+  },
+  "docs.compare.feature.signing": {
+    "message": "设备验证已签名的更新包"
+  },
+  "docs.compare.feature.auto_rollback": {
+    "message": "更新包启动失败时自动回滚"
+  },
+  "docs.compare.feature.manual_rollback": {
+    "message": "从控制台或 CLI 回滚"
+  },
+  "docs.compare.feature.rollout": {
+    "message": "按设备比例灰度发布"
+  },
+  "docs.compare.feature.channels": {
+    "message": "渠道（开发、预发布、生产）"
+  },
+  "docs.compare.feature.delta": {
+    "message": "差量更新"
+  },
+  "docs.compare.feature.own_server": {
+    "message": "自有服务器或自托管"
+  },
+  "docs.compare.feature.store_update": {
+    "message": "应用内商店更新流程"
+  },
+  "docs.compare.feature.review": {
+    "message": "应用内评价提示"
+  },
+  "docs.compare.feature.background": {
+    "message": "后台更新检测"
+  },
+  "docs.compare.feature.cli_api": {
+    "message": "CLI 与 HTTP 管理 API"
+  },
+  "docs.compare.feature.capacitor": {
+    "message": "Capacitor 应用"
+  },
+  "docs.compare.feature.react_native": {
+    "message": "React Native 应用"
+  },
+  "docs.compare.feature.flutter": {
+    "message": "Flutter 应用"
+  },
+  "docs.compare.feature.native": {
+    "message": "原生 Android 和 iOS 应用"
+  },
+  "docs.compare.feature.free_plan": {
+    "message": "免费方案"
+  },
+  "docs.compare.price.month": {
+    "message": "每月 {amount}"
+  },
+  "docs.compare.price.seat": {
+    "message": "每席位每月 {amount}，至少 {min} 席位"
+  },
+  "docs.compare.price.once": {
+    "message": "一次性 {amount}"
+  },
+  "docs.compare.ours.apps": {
+    "message": "{count} 个应用"
+  },
+  "docs.compare.ours.apps.unlimited": {
+    "message": "应用数量不限"
+  },
+  "docs.compare.ours.mau": {
+    "message": "{count} 位每月活跃用户"
+  },
+  "docs.compare.ours.mau.member": {
+    "message": "每位成员 {count} 位每月活跃用户"
+  },
+  "docs.sitemap.title": {
+    "message": "站点地图"
+  },
+  "docs.sitemap.meta.description": {
+    "message": "在一处按类别查找 Native Update 文档的全部页面：入门、SDK 与后端参考、公共管理 API、指南和发布说明。"
+  },
+  "docs.sitemap.intro": {
+    "message": "按类别查找 Native Update 文档的全部页面。"
+  },
+  "docs.sitemap.files.label": {
+    "message": "文件"
+  },
+  "docs.sitemap.file.sitemap_xml.label": {
+    "message": "sitemap.xml"
+  },
+  "docs.sitemap.file.sitemap_xml.hint": {
+    "message": "相同页面列表，采用搜索引擎读取的格式。"
+  },
+  "docs.sitemap.file.feed_xml.label": {
+    "message": "feed.xml"
+  },
+  "docs.sitemap.file.feed_xml.hint": {
+    "message": "新版发布说明，供订阅阅读器使用。"
+  },
+  "docs.sitemap.file.rss.label": {
+    "message": "RSS 订阅"
+  },
+  "docs.sitemap.file.rss.hint": {
+    "message": "与 feed.xml 相同的文章，位于博客地址。"
+  },
+  "docs.sitemap.file.atom.label": {
+    "message": "Atom 订阅"
+  },
+  "docs.sitemap.file.atom.hint": {
+    "message": "相同文章的 Atom 格式。"
+  },
+  "docs.sitemap.file.posts_rss.label": {
+    "message": "团队文章 RSS 订阅"
+  },
+  "docs.sitemap.file.posts_rss.hint": {
+    "message": "团队文章，供订阅阅读器使用。"
+  },
+  "docs.sitemap.file.posts_atom.label": {
+    "message": "团队文章 Atom 订阅"
+  },
+  "docs.sitemap.file.posts_atom.hint": {
+    "message": "团队文章的 Atom 格式。"
+  },
+  "docs.sitemap.file.llms.label": {
+    "message": "llms.txt"
+  },
+  "docs.sitemap.file.llms.hint": {
+    "message": "纯文本的文档摘要，附每个页面的链接。"
+  },
+  "docs.sitemap.search.label": {
+    "message": "搜索页面"
+  },
+  "docs.sitemap.search.placeholder": {
+    "message": "试试“回滚”或“签名”"
+  },
+  "docs.sitemap.search.count": {
+    "message": "{count} 个页面"
+  },
+  "docs.sitemap.search.count_query": {
+    "message": "与“{query}”匹配的页面：{count} 个"
+  },
+  "docs.sitemap.group.docs": {
+    "message": "文档"
+  },
+  "docs.sitemap.group.posts": {
+    "message": "发布说明"
+  },
+  "docs.sitemap.group.team_posts": {
+    "message": "团队文章"
+  },
+  "docs.sitemap.empty.title": {
+    "message": "没有与“{query}”匹配的页面"
+  },
+  "docs.sitemap.empty.body": {
+    "message": "试试更短的词，或清除搜索以查看全部页面。"
+  },
+  "docs.sitemap.empty.action": {
+    "message": "清除搜索"
+  },
+  "docs.feed.item.published": {
+    "message": "发布于 {published_date}"
+  },
+  "docs.feed.title": {
+    "message": "订阅"
+  },
+  "docs.feed.meta.description": {
+    "message": "按时间倒序阅读 Native Update 发布说明，也可通过 RSS 或 Atom 订阅。"
+  },
+  "docs.feed.intro": {
+    "message": "所有 Native Update 发布说明，最新的在前。"
+  },
+  "docs.feed.intro_with_posts": {
+    "message": "先列出最新发布说明，再列出团队文章。"
+  },
+  "docs.feed.meta.description_with_posts": {
+    "message": "Native Update 发布说明和团队文章，最新的在前，附 RSS 和 Atom 订阅地址。"
+  },
+  "docs.feed.rss.heading": {
+    "message": "通过 RSS 订阅"
+  },
+  "docs.feed.rss.body": {
+    "message": "RSS 是订阅阅读器定期检查的新文章列表。将下方链接加入您的阅读器，新版本说明发布后就会出现。"
+  },
+  "docs.feed.rss.link_label": {
+    "message": "RSS 链接"
+  },
+  "docs.feed.copy": {
+    "message": "复制链接"
+  },
+  "docs.feed.copied": {
+    "message": "已复制"
+  },
+  "docs.feed.copy_failed": {
+    "message": "无法复制。请选中链接后手动复制。"
+  },
+  "docs.feed.atom.label": {
+    "message": "Atom 订阅"
+  },
+  "docs.feed.atom.hint": {
+    "message": "相同文章的 Atom 格式。"
+  },
+  "docs.feed.item.read": {
+    "message": "阅读文章"
+  },
+  "docs.feed.posts.heading": {
+    "message": "团队文章"
+  },
+  "docs.feed.posts.body": {
+    "message": "每篇文章介绍发布流程的一个环节，最新的在前。团队文章有独立的 RSS 和 Atom 链接。"
+  },
+  "docs.feed.posts.rss_label": {
+    "message": "团队文章 RSS 订阅"
+  },
+  "docs.feed.posts.atom_label": {
+    "message": "团队文章 Atom 订阅"
+  },
+  "docs.feed.empty.title": {
+    "message": "暂无文章"
+  },
+  "docs.feed.empty.body": {
+    "message": "首篇文章发布后，会出现在这里和您的订阅阅读器中。"
+  },
+  "theme.ErrorPageContent.title": {
+    "message": "页面已崩溃。",
+    "description": "The title of the fallback page when the page crashed"
+  },
+  "theme.BackToTopButton.buttonAriaLabel": {
+    "message": "回到顶部",
+    "description": "The ARIA label for the back to top button"
+  },
+  "theme.blog.archive.title": {
+    "message": "历史博文",
+    "description": "The page & hero title of the blog archive page"
+  },
+  "theme.blog.archive.description": {
+    "message": "历史博文",
+    "description": "The page & hero description of the blog archive page"
+  },
+  "theme.blog.paginator.navAriaLabel": {
+    "message": "博文列表分页导航",
+    "description": "The ARIA label for the blog pagination"
+  },
+  "theme.blog.paginator.newerEntries": {
+    "message": "较新的博文",
+    "description": "The label used to navigate to the newer blog posts page (previous page)"
+  },
+  "theme.blog.paginator.olderEntries": {
+    "message": "较旧的博文",
+    "description": "The label used to navigate to the older blog posts page (next page)"
+  },
+  "theme.blog.post.paginator.navAriaLabel": {
+    "message": "博文分页导航",
+    "description": "The ARIA label for the blog posts pagination"
+  },
+  "theme.blog.post.paginator.newerPost": {
+    "message": "较新一篇",
+    "description": "The blog post button label to navigate to the newer/previous post"
+  },
+  "theme.blog.post.paginator.olderPost": {
+    "message": "较旧一篇",
+    "description": "The blog post button label to navigate to the older/next post"
+  },
+  "theme.tags.tagsPageLink": {
+    "message": "查看所有标签",
+    "description": "The label of the link targeting the tag list page"
+  },
+  "theme.colorToggle.ariaLabel.mode.system": {
+    "message": "跟随系统",
+    "description": "The name for the system color mode"
+  },
+  "theme.colorToggle.ariaLabel.mode.light": {
+    "message": "浅色模式",
+    "description": "The name for the light color mode"
+  },
+  "theme.colorToggle.ariaLabel.mode.dark": {
+    "message": "暗黑模式",
+    "description": "The name for the dark color mode"
+  },
+  "theme.colorToggle.ariaLabel": {
+    "message": "切换浅色/暗黑模式（当前为{mode}）",
+    "description": "The ARIA label for the color mode toggle"
+  },
+  "theme.docs.breadcrumbs.navAriaLabel": {
+    "message": "页面路径",
+    "description": "The ARIA label for the breadcrumbs"
+  },
+  "theme.docs.paginator.navAriaLabel": {
+    "message": "文件选项卡",
+    "description": "The ARIA label for the docs pagination"
+  },
+  "theme.docs.paginator.previous": {
+    "message": "上一页",
+    "description": "The label used to navigate to the previous doc"
+  },
+  "theme.docs.paginator.next": {
+    "message": "下一页",
+    "description": "The label used to navigate to the next doc"
+  },
+  "theme.docs.tagDocListPageTitle.nDocsTagged": {
+    "message": "{count} 篇文档带有标签",
+    "description": "Pluralized label for \"{count} docs tagged\". Use as much plural forms (separated by \"|\") as your language support (see https://www.unicode.org/cldr/cldr-aux/charts/34/supplemental/language_plural_rules.html)"
+  },
+  "theme.docs.tagDocListPageTitle": {
+    "message": "{nDocsTagged}「{tagName}」",
+    "description": "The title of the page for a docs tag"
+  },
+  "theme.docs.versionBadge.label": {
+    "message": "版本：{versionLabel}"
+  },
+  "theme.docs.versions.unreleasedVersionLabel": {
+    "message": "此为 {siteTitle} {versionLabel} 版尚未发行的文档。",
+    "description": "The label used to tell the user that he's browsing an unreleased doc version"
+  },
+  "theme.docs.versions.unmaintainedVersionLabel": {
+    "message": "此为 {siteTitle} {versionLabel} 版的文档，现已不再积极维护。",
+    "description": "The label used to tell the user that he's browsing an unmaintained doc version"
+  },
+  "theme.docs.versions.latestVersionSuggestionLabel": {
+    "message": "最新的文档请参阅 {latestVersionLink} ({versionLabel})。",
+    "description": "The label used to tell the user to check the latest version"
+  },
+  "theme.docs.versions.latestVersionLinkLabel": {
+    "message": "最新版本",
+    "description": "The label used for the latest version suggestion link label"
+  },
+  "theme.common.editThisPage": {
+    "message": "编辑此页",
+    "description": "The link label to edit the current page"
+  },
+  "theme.common.headingLinkTitle": {
+    "message": "{heading}的直接链接",
+    "description": "Title for link to heading"
+  },
+  "theme.lastUpdated.atDate": {
+    "message": "于 {date} ",
+    "description": "The words used to describe on which date a page has been last updated"
+  },
+  "theme.lastUpdated.byUser": {
+    "message": "由 {user} ",
+    "description": "The words used to describe by who the page has been last updated"
+  },
+  "theme.lastUpdated.lastUpdatedAtBy": {
+    "message": "最后{byUser}{atDate}更新",
+    "description": "The sentence used to display when a page has been last updated, and by who"
+  },
+  "theme.NotFound.title": {
+    "message": "找不到页面",
+    "description": "The title of the 404 page"
+  },
+  "theme.navbar.mobileVersionsDropdown.label": {
+    "message": "选择版本",
+    "description": "The label for the navbar versions dropdown on mobile view"
+  },
+  "theme.tags.tagsListLabel": {
+    "message": "标签：",
+    "description": "The label alongside a tag list"
+  },
+  "theme.admonition.caution": {
+    "message": "警告",
+    "description": "The default label used for the Caution admonition (:::caution)"
+  },
+  "theme.admonition.danger": {
+    "message": "危险",
+    "description": "The default label used for the Danger admonition (:::danger)"
+  },
+  "theme.admonition.info": {
+    "message": "信息",
+    "description": "The default label used for the Info admonition (:::info)"
+  },
+  "theme.admonition.note": {
+    "message": "备注",
+    "description": "The default label used for the Note admonition (:::note)"
+  },
+  "theme.admonition.tip": {
+    "message": "提示",
+    "description": "The default label used for the Tip admonition (:::tip)"
+  },
+  "theme.admonition.warning": {
+    "message": "注意",
+    "description": "The default label used for the Warning admonition (:::warning)"
+  },
+  "theme.AnnouncementBar.closeButtonAriaLabel": {
+    "message": "关闭",
+    "description": "The ARIA label for close button of announcement bar"
+  },
+  "theme.blog.sidebar.navAriaLabel": {
+    "message": "最近博文导航",
+    "description": "The ARIA label for recent posts in the blog sidebar"
+  },
+  "theme.DocSidebarItem.expandCategoryAriaLabel": {
+    "message": "展开侧边栏分类 '{label}'",
+    "description": "The ARIA label to expand the sidebar category"
+  },
+  "theme.DocSidebarItem.collapseCategoryAriaLabel": {
+    "message": "折叠侧边栏分类 '{label}'",
+    "description": "The ARIA label to collapse the sidebar category"
+  },
+  "theme.IconExternalLink.ariaLabel": {
+    "message": "（在新标签页打开）",
+    "description": "The ARIA label for the external link icon"
+  },
+  "theme.NavBar.navAriaLabel": {
+    "message": "主导航",
+    "description": "The ARIA label for the main navigation"
+  },
+  "theme.NotFound.p1": {
+    "message": "我们找不到您要找的页面。",
+    "description": "The first paragraph of the 404 page"
+  },
+  "theme.NotFound.p2": {
+    "message": "请联系原始链接来源网站的所有者，并告知他们链接已损坏。",
+    "description": "The 2nd paragraph of the 404 page"
+  },
+  "theme.navbar.mobileLanguageDropdown.label": {
+    "message": "选择语言",
+    "description": "The label for the mobile language switcher dropdown"
+  },
+  "theme.TOCCollapsible.toggleButtonLabel": {
+    "message": "本页总览",
+    "description": "The label used by the button on the collapsible TOC component"
+  },
+  "theme.blog.post.readMore": {
+    "message": "阅读更多",
+    "description": "The label used in blog post item excerpts to link to full blog posts"
+  },
+  "theme.blog.post.readMoreLabel": {
+    "message": "阅读 {title} 的全文",
+    "description": "The ARIA label for the link to full blog posts from excerpts"
+  },
+  "theme.blog.post.readingTime.plurals": {
+    "message": "阅读需 {readingTime} 分钟",
+    "description": "Pluralized label for \"{readingTime} min read\". Use as much plural forms (separated by \"|\") as your language support (see https://www.unicode.org/cldr/cldr-aux/charts/34/supplemental/language_plural_rules.html)"
+  },
+  "theme.CodeBlock.copy": {
+    "message": "复制",
+    "description": "The copy button label on code blocks"
+  },
+  "theme.CodeBlock.copied": {
+    "message": "复制成功",
+    "description": "The copied button label on code blocks"
+  },
+  "theme.CodeBlock.copyButtonAriaLabel": {
+    "message": "复制代码到剪贴板",
+    "description": "The ARIA label for copy code blocks button"
+  },
+  "theme.CodeBlock.wordWrapToggle": {
+    "message": "切换自动换行",
+    "description": "The title attribute for toggle word wrapping button of code block lines"
+  },
+  "theme.docs.breadcrumbs.home": {
+    "message": "主页面",
+    "description": "The ARIA label for the home page in the breadcrumbs"
+  },
+  "theme.docs.sidebar.collapseButtonTitle": {
+    "message": "收起侧边栏",
+    "description": "The title attribute for collapse button of doc sidebar"
+  },
+  "theme.docs.sidebar.collapseButtonAriaLabel": {
+    "message": "收起侧边栏",
+    "description": "The title attribute for collapse button of doc sidebar"
+  },
+  "theme.docs.sidebar.navAriaLabel": {
+    "message": "文档侧边栏",
+    "description": "The ARIA label for the sidebar navigation"
+  },
+  "theme.docs.sidebar.closeSidebarButtonAriaLabel": {
+    "message": "关闭导航栏",
+    "description": "The ARIA label for close button of mobile sidebar"
+  },
+  "theme.navbar.mobileSidebarSecondaryMenu.backButtonLabel": {
+    "message": "← 回到主菜单",
+    "description": "The label of the back button to return to main menu, inside the mobile navbar sidebar secondary menu (notably used to display the docs sidebar)"
+  },
+  "theme.docs.sidebar.toggleSidebarButtonAriaLabel": {
+    "message": "切换导航栏",
+    "description": "The ARIA label for hamburger menu button of mobile navigation"
+  },
+  "theme.navbar.mobileDropdown.collapseButton.expandAriaLabel": {
+    "message": "展开下拉菜单",
+    "description": "The ARIA label of the button to expand the mobile dropdown navbar item"
+  },
+  "theme.navbar.mobileDropdown.collapseButton.collapseAriaLabel": {
+    "message": "收起下拉菜单",
+    "description": "The ARIA label of the button to collapse the mobile dropdown navbar item"
+  },
+  "theme.docs.sidebar.expandButtonTitle": {
+    "message": "展开侧边栏",
+    "description": "The ARIA label and title attribute for expand button of doc sidebar"
+  },
+  "theme.docs.sidebar.expandButtonAriaLabel": {
+    "message": "展开侧边栏",
+    "description": "The ARIA label and title attribute for expand button of doc sidebar"
+  },
+  "theme.SearchBar.noResultsText": {
+    "message": "没有找到任何文档"
+  },
+  "theme.SearchBar.seeAllOutsideContext": {
+    "message": "查看“{context}”以外的全部结果"
+  },
+  "theme.SearchBar.searchInContext": {
+    "message": "查看“{context}”以内的全部结果"
+  },
+  "theme.SearchBar.seeAll": {
+    "message": "查看全部结果"
+  },
+  "theme.SearchBar.label": {
+    "message": "搜索",
+    "description": "The ARIA label and placeholder for search button"
+  },
+  "theme.SearchPage.existingResultsTitle": {
+    "message": "“{query}”的搜索结果",
+    "description": "The search page title for non-empty query"
+  },
+  "theme.SearchPage.emptyResultsTitle": {
+    "message": "搜索文档",
+    "description": "The search page title for empty query"
+  },
+  "theme.SearchPage.searchContext.everywhere": {
+    "message": "所有"
+  },
+  "theme.SearchPage.documentsFound.plurals": {
+    "message": "共找到 {count} 篇文档",
+    "description": "Pluralized label for \"{count} documents found\". Use as much plural forms (separated by \"|\") as your language support (see https://www.unicode.org/cldr/cldr-aux/charts/34/supplemental/language_plural_rules.html)"
+  },
+  "theme.SearchPage.noResultsText": {
+    "message": "没有找到任何文档",
+    "description": "The paragraph for empty search result"
+  },
+  "theme.blog.post.plurals": {
+    "message": "{count} 篇博文",
+    "description": "Pluralized label for \"{count} posts\". Use as much plural forms (separated by \"|\") as your language support (see https://www.unicode.org/cldr/cldr-aux/charts/34/supplemental/language_plural_rules.html)"
+  },
+  "theme.blog.tagTitle": {
+    "message": "{nPosts} 含有标签「{tagName}」",
+    "description": "The title of the page for a blog tag"
+  },
+  "theme.blog.author.pageTitle": {
+    "message": "{authorName} - {nPosts}",
+    "description": "The title of the page for a blog author"
+  },
+  "theme.blog.authorsList.pageTitle": {
+    "message": "作者",
+    "description": "The title of the authors page"
+  },
+  "theme.blog.authorsList.viewAll": {
+    "message": "查看所有作者",
+    "description": "The label of the link targeting the blog authors page"
+  },
+  "theme.blog.author.noPosts": {
+    "message": "该作者尚未撰写任何文章。",
+    "description": "The text for authors with 0 blog post"
+  },
+  "theme.contentVisibility.unlistedBanner.title": {
+    "message": "未列出页",
+    "description": "The unlisted content banner title"
+  },
+  "theme.contentVisibility.unlistedBanner.message": {
+    "message": "此页面未列出。搜索引擎不会对其索引，只有拥有直接链接的用户才能访问。",
+    "description": "The unlisted content banner message"
+  },
+  "theme.contentVisibility.draftBanner.title": {
+    "message": "草稿页",
+    "description": "The draft content banner title"
+  },
+  "theme.contentVisibility.draftBanner.message": {
+    "message": "此页面是草稿，仅在开发环境中可见，不会包含在正式版本中。",
+    "description": "The draft content banner message"
+  },
+  "theme.docs.DocCard.categoryDescription.plurals": {
+    "message": "{count} 个项目",
+    "description": "The default description for a category card in the generated index about how many items this category includes"
+  },
+  "theme.ErrorPageContent.tryAgain": {
+    "message": "重试",
+    "description": "The label of the button to try again rendering when the React error boundary captures an error"
+  },
+  "theme.common.skipToMainContent": {
+    "message": "跳到主要内容",
+    "description": "The skip to content label used for accessibility, allowing to rapidly navigate to main content with keyboard tab/enter navigation"
+  },
+  "theme.tags.tagsPageTitle": {
+    "message": "标签",
+    "description": "The title of the tag list page"
+  },
+  "docs.compare.note.capgo.0": {
+    "message": "年付 $146；月活跃用户 2,000 人，每月 100 GiB",
+    "description": "Pricing terms for Capgo, plan Solo; from the dated comparison source"
+  },
+  "docs.compare.note.capgo.1": {
+    "message": "年付 $396；月活跃用户 10,000 人",
+    "description": "Pricing terms for Capgo, plan Maker; from the dated comparison source"
+  },
+  "docs.compare.note.capgo.2": {
+    "message": "年付 $998；月活跃用户 100,000 人",
+    "description": "Pricing terms for Capgo, plan Team; from the dated comparison source"
+  },
+  "docs.compare.note.capgo.3": {
+    "message": "每月 $249 起；月活跃用户超过 1,000,000 人",
+    "description": "Pricing terms for Capgo, plan Enterprise; from the dated comparison source"
+  },
+  "docs.compare.note.capgo.4": {
+    "message": "$5 预付额度，有效期 12 个月；无需订阅",
+    "description": "Pricing terms for Capgo, plan Pay as you go; from the dated comparison source"
+  },
+  "docs.compare.note.capawesome-cloud.0": {
+    "message": "每年 $90；月活跃用户 1,000 人，传输量 100 GB",
+    "description": "Pricing terms for Capawesome Cloud Live Updates, plan Starter; from the dated comparison source"
+  },
+  "docs.compare.note.capawesome-cloud.1": {
+    "message": "每年 $290；月活跃用户 10,000 人，1 TB",
+    "description": "Pricing terms for Capawesome Cloud Live Updates, plan Professional; from the dated comparison source"
+  },
+  "docs.compare.note.capawesome-cloud.2": {
+    "message": "每年 $790；月活跃用户 50,000 人，3 TB",
+    "description": "Pricing terms for Capawesome Cloud Live Updates, plan Team; from the dated comparison source"
+  },
+  "docs.compare.note.capawesome-cloud.3": {
+    "message": "每年 $2,490；月活跃用户 250,000 人，10 TB",
+    "description": "Pricing terms for Capawesome Cloud Live Updates, plan Business; from the dated comparison source"
+  },
+  "docs.compare.note.capawesome-cloud.4": {
+    "message": "仅提供询价",
+    "description": "Pricing terms for Capawesome Cloud Live Updates, plan Enterprise; from the dated comparison source"
+  },
+  "docs.compare.note.ionic-appflow.0": {
+    "message": "仅提供询价；2025年2月11日起停止向新客户销售，现有客户可使用至2027年12月31日",
+    "description": "Pricing terms for Ionic Appflow, plan All plans; from the dated comparison source"
+  },
+  "docs.compare.note.expo-eas-update.0": {
+    "message": "包含 1,000 名月活跃用户",
+    "description": "Pricing terms for Expo EAS Update, plan Free; from the dated comparison source"
+  },
+  "docs.compare.note.expo-eas-update.1": {
+    "message": "另计用量；包含 3,000 名月活跃用户，之后每人 $0.005，量大时单价逐级降低",
+    "description": "Pricing terms for Expo EAS Update, plan Starter; from the dated comparison source"
+  },
+  "docs.compare.note.expo-eas-update.2": {
+    "message": "另计用量；包含 50,000 名月活跃用户",
+    "description": "Pricing terms for Expo EAS Update, plan Production; from the dated comparison source"
+  },
+  "docs.compare.note.expo-eas-update.3": {
+    "message": "仅提供询价",
+    "description": "Pricing terms for Expo EAS Update, plan Enterprise; from the dated comparison source"
+  },
+  "docs.compare.note.shorebird.0": {
+    "message": "每月 5,000 次补丁安装",
+    "description": "Pricing terms for Shorebird, plan Hobby; from the dated comparison source"
+  },
+  "docs.compare.note.shorebird.1": {
+    "message": "年付 $240；每月 50,000 次补丁安装，超出部分每 2,500 次收取 $1",
+    "description": "Pricing terms for Shorebird, plan Pro; from the dated comparison source"
+  },
+  "docs.compare.note.shorebird.2": {
+    "message": "年付 $4,800；每月 1,000,000 次补丁安装",
+    "description": "Pricing terms for Shorebird, plan Business; from the dated comparison source"
+  },
+  "docs.compare.note.shorebird.3": {
+    "message": "仅提供询价",
+    "description": "Pricing terms for Shorebird, plan Enterprise; from the dated comparison source"
+  },
+  "docs.compare.note.revopush.0": {
+    "message": "最多 1,000 名月活跃用户，10 GB 出站流量",
+    "description": "Pricing terms for Revopush, plan Starter; from the dated comparison source"
+  },
+  "docs.compare.note.revopush.1": {
+    "message": "最多 50,000 名月活跃用户，100 GB 出站流量；年付选项标注节省 10%，但未显示金额",
+    "description": "Pricing terms for Revopush, plan Startup; from the dated comparison source"
+  },
+  "docs.compare.note.revopush.2": {
+    "message": "最多 300,000 名月活跃用户",
+    "description": "Pricing terms for Revopush, plan Growing; from the dated comparison source"
+  },
+  "docs.compare.note.revopush.3": {
+    "message": "最多 500,000 名月活跃用户",
+    "description": "Pricing terms for Revopush, plan Business; from the dated comparison source"
+  },
+  "docs.compare.note.revopush.4": {
+    "message": "最多 1,000,000 名月活跃用户",
+    "description": "Pricing terms for Revopush, plan Professional; from the dated comparison source"
+  },
+  "docs.compare.note.revopush.5": {
+    "message": "仅提供询价",
+    "description": "Pricing terms for Revopush, plan Enterprise; from the dated comparison source"
+  },
+  "docs.compare.note.codepushgo.0": {
+    "message": "年付 $146；月活跃用户 2,000 人；未显示按月付款价格",
+    "description": "Pricing terms for CodePushGo, plan Solo; from the dated comparison source"
+  },
+  "docs.compare.note.codepushgo.1": {
+    "message": "年付 $396；月活跃用户 10,000 人",
+    "description": "Pricing terms for CodePushGo, plan Maker; from the dated comparison source"
+  },
+  "docs.compare.note.codepushgo.2": {
+    "message": "年付 $998；月活跃用户 100,000 人",
+    "description": "Pricing terms for CodePushGo, plan Team; from the dated comparison source"
+  },
+  "docs.compare.note.codepushgo.3": {
+    "message": "年付 $2,490 起",
+    "description": "Pricing terms for CodePushGo, plan Enterprise; from the dated comparison source"
+  },
+  "docs.compare.note.cresc.0": {
+    "message": "每天 1,000 次查询，3 个应用",
+    "description": "Pricing terms for Cresc, plan Free; from the dated comparison source"
+  },
+  "docs.compare.note.cresc.1": {
+    "message": "每天 10,000 次查询，5 个应用",
+    "description": "Pricing terms for Cresc, plan Standard; from the dated comparison source"
+  },
+  "docs.compare.note.cresc.2": {
+    "message": "每天 100,000 次查询，10 个应用",
+    "description": "Pricing terms for Cresc, plan Premium; from the dated comparison source"
+  },
+  "docs.compare.note.cresc.3": {
+    "message": "每天 1,000,000 次查询，50 个应用",
+    "description": "Pricing terms for Cresc, plan Pro; from the dated comparison source"
+  },
+  "docs.compare.note.cresc.4": {
+    "message": "每天 10,000,000 次查询",
+    "description": "Pricing terms for Cresc, plan Max; from the dated comparison source"
+  },
+  "docs.compare.note.cresc.5": {
+    "message": "每天 100,000,000 次查询",
+    "description": "Pricing terms for Cresc, plan Ultra; from the dated comparison source"
+  },
+  "docs.compare.note.stallion.0": {
+    "message": "月活跃用户 10,000 人，每月下载量 50 GB",
+    "description": "Pricing terms for Stallion, plan Free; from the dated comparison source"
+  },
+  "docs.compare.note.stallion.1": {
+    "message": "页面将 $64 划去，并在旁边显示每月 $51；月活跃用户 100,000 人，每月下载量 2 TB",
+    "description": "Pricing terms for Stallion, plan Pro; from the dated comparison source"
+  },
+  "docs.compare.note.stallion.2": {
+    "message": "仅提供询价；月活跃用户超过 1,000,000 人",
+    "description": "Pricing terms for Stallion, plan Enterprise; from the dated comparison source"
+  },
+  "docs.compare.note.stallion.3": {
+    "message": "仅提供询价",
+    "description": "Pricing terms for Stallion, plan On-Premise; from the dated comparison source"
+  },
+  "docs.compare.note.codemagic-patch.0": {
+    "message": "前 100,000 名月活跃用户免费，之后每增加 100,000 人每月收取 $99",
+    "description": "Pricing terms for Codemagic Patch, plan Hosted Patch; from the dated comparison source"
+  },
+  "docs.compare.note.codemagic-patch.1": {
+    "message": "仅提供询价；Patch 页面未标明金额",
+    "description": "Pricing terms for Codemagic Patch, plan Self-hosted; from the dated comparison source"
+  },
+  "docs.compare.note.appcircle-codepush.0": {
+    "message": "仅提供询价；列有 Always Free 和年度许可，但未公布金额",
+    "description": "Pricing terms for Appcircle CodePush, plan Starter; from the dated comparison source"
+  },
+  "docs.compare.note.appcircle-codepush.1": {
+    "message": "仅提供询价",
+    "description": "Pricing terms for Appcircle CodePush, plan Corporate; from the dated comparison source"
+  },
+  "docs.compare.note.appsonair.0": {
+    "message": "每月 10 次 CodePush 发布、1,000 次更新包下载，1 个应用",
+    "description": "Pricing terms for AppsOnAir, plan Free; from the dated comparison source"
+  },
+  "docs.compare.note.appsonair.1": {
+    "message": "仅提供询价：该方案页面显示多个不同的月付金额；每月 500,000 次更新包下载",
+    "description": "Pricing terms for AppsOnAir, plan Pro; from the dated comparison source"
+  },
+  "docs.compare.note.appsonair.2": {
+    "message": "仅提供询价：该方案页面显示多个不同的月付金额；每月 2,000,000 次更新包下载",
+    "description": "Pricing terms for AppsOnAir, plan Pro Plus; from the dated comparison source"
+  },
+  "docs.compare.note.appsonair.3": {
+    "message": "仅提供询价",
+    "description": "Pricing terms for AppsOnAir, plan Enterprise; from the dated comparison source"
+  },
+  "docs.compare.note.hot-updater.0": {
+    "message": "MIT 许可对托管转售设有条件；云服务费用由您自行承担",
+    "description": "Pricing terms for Hot Updater, plan Self-hosted; from the dated comparison source"
+  },
+  "docs.compare.note.code-push-server.0": {
+    "message": "MIT；代码库于2025年5月20日归档；托管版 App Center CodePush 于2025年3月31日停止服务",
+    "description": "Pricing terms for Microsoft code-push-server, plan Self-hosted; from the dated comparison source"
+  },
+  "docs.compare.note.capawesome-app-update-review.0": {
+    "message": "npm 上采用 MIT 许可；这两个软件包不提供在线更新服务",
+    "description": "Pricing terms for Capawesome App Update and App Review plugins, plan Plugins; from the dated comparison source"
+  }
+}

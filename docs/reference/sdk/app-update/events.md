@@ -10,7 +10,7 @@ last_update:
 
 # App Update — Events
 
-Seven events fire across the App Update lifecycle, all on Android (Play Core's update flow). On iOS and web, App Update is fundamentally synchronous (a single `getAppUpdateInfo()` call followed by `openAppStore()`), so these events do not fire on those platforms.
+The App Update interface declares seven event names. Android emits availability and install events during Play flows. iOS emits `appUpdateAvailable` when its App Store lookup finds a newer version. Web behavior depends on its update implementation; do not use these events as proof that a browser deployment or native binary has installed.
 
 Subscribe with `addListener()`; the returned handle has a `remove()` method.
 
@@ -90,7 +90,7 @@ interface AppUpdateProgressEvent {
 | `bytesDownloaded` | `number` | Bytes received so far. |
 | `totalBytes` | `number` | Total APK size. |
 
-Wire directly into a progress UI without throttling — Play emits ~10–20 events per download.
+Play controls the timing and number of progress events. Update your progress UI when an event arrives; do not assume a fixed frequency.
 
 ---
 
@@ -114,9 +114,9 @@ interface AppUpdateAvailableEvent {
 | `currentVersion` | `string` | Installed version. |
 | `availableVersion` | `string` | New version available. |
 | `updatePriority` | `number` | Play priority 0–5. |
-| `updateSize` | `number` | Bytes (from Play's metadata, when present). |
-| `releaseNotes` | `string[]` | Localised release notes from the Play listing. |
-| `storeUrl` | `string` | Direct deep link to the store page. |
+| `updateSize` | `number` | Optional in the TypeScript event shape; native Play availability events do not currently populate it. |
+| `releaseNotes` | `string[]` | Optional in the TypeScript event shape; native Play availability events do not currently populate it. |
+| `storeUrl` | `string` | Optional in the TypeScript event shape; native Play availability events do not currently populate it. |
 
 ---
 
@@ -132,7 +132,7 @@ interface AppUpdateReadyEvent {
 
 | Field | Type | Description |
 |---|---|---|
-| `message` | `string` | Human-readable message you can surface in a snackbar (localised by the SDK). |
+| `message` | `string` | Human-readable message from the SDK. The current Android message is English; localise your own UI text. |
 
 ```typescript
 await NativeUpdate.addListener('appUpdateReady', ({ message }: AppUpdateReadyEvent) => {

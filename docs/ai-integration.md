@@ -17,10 +17,11 @@ yarn add native-update
 
 ## Core Concepts
 
-Native Update provides three main features:
+Native Update provides four main feature areas:
 1. **Live Updates (OTA)** - Deploy JS/HTML/CSS updates without app store approval
 2. **App Updates** - Native app store update management (Google Play, App Store)
 3. **App Reviews** - In-app review prompts
+4. **Background Update** - Scheduled native availability checks and optional notifications
 
 ## Quick Start
 
@@ -32,7 +33,7 @@ import { NativeUpdate } from 'native-update';
 // Configure the plugin (nested UpdateConfig — one section per feature)
 await NativeUpdate.configure({
   liveUpdate: {
-    appId: 'com.your.app',
+    appId: '550e8400-e29b-41d4-a716-446655440000', // UUID issued by the dashboard; not the native package ID
     // Canonical rule: serverUrl is the backend base; the plugin appends
     // /v1/updates/check. Hosted backend: https://nativeupdatebe.aoneahsan.com/api
     serverUrl: 'https://nativeupdatebe.aoneahsan.com/api',
@@ -42,8 +43,7 @@ await NativeUpdate.configure({
     publicKey: import.meta.env.VITE_NATIVE_UPDATE_PUBLIC_KEY,
     requireSignature: true,
     channel: 'production', // e.g. 'development' | 'staging' | 'production'
-    autoUpdate: true,
-    updateStrategy: 'background', // 'immediate' | 'background' | 'manual'
+    autoUpdate: false, // native sync() checks only; download and apply explicitly
   },
 });
 ```
@@ -53,43 +53,36 @@ await NativeUpdate.configure({
 ```typescript
 import { NativeUpdate } from 'native-update';
 
-// Check and apply updates — sync() reports a status enum
-const result = await NativeUpdate.sync();
-if (result.status === 'UPDATE_INSTALLED') {
-  // sync() already downloaded + staged the bundle
-  await NativeUpdate.reload();
-}
+// Confirm the current bundle after a successful render.
+await NativeUpdate.notifyAppReady();
 
-// Manual update flow
+// Native sync() only checks. Use the explicit cross-platform flow.
 const latest = await NativeUpdate.checkForUpdate();
 if (latest.available) {
   // Fetches the complete signed manifest and uses a compatible NUDELTA/1
   // patch when available, with verified full-bundle fallback.
-  await NativeUpdate.downloadUpdate();
-  await NativeUpdate.applyUpdate();
+  const bundle = await NativeUpdate.downloadUpdate();
+  await NativeUpdate.set({ ...bundle, applyOn: 'next-start' });
 }
-
-// Notify app is stable after update (prevents auto-rollback)
-await NativeUpdate.notifyAppReady();
 ```
 
 ### App Store Updates
 
 ```typescript
 import { NativeUpdate } from 'native-update';
+import { Capacitor } from '@capacitor/core';
 
 // Check for app store updates
 const updateInfo = await NativeUpdate.getAppUpdateInfo();
-if (updateInfo.updateAvailable) {
-  if ((updateInfo.updatePriority ?? 0) >= 4) {
-    // Critical update - force immediate
+if (updateInfo.updateAvailable && Capacitor.getPlatform() === 'android') {
+  if (updateInfo.immediateUpdateAllowed && (updateInfo.updatePriority ?? 0) >= 4) {
     await NativeUpdate.performImmediateUpdate();
-  } else {
-    // Flexible update - download in background
+  } else if (updateInfo.flexibleUpdateAllowed) {
     await NativeUpdate.startFlexibleUpdate();
-    // Later, when ready to install
-    await NativeUpdate.completeFlexibleUpdate();
+    // Call completeFlexibleUpdate() later, after install status is DOWNLOADED.
   }
+} else if (updateInfo.updateAvailable) {
+  await NativeUpdate.openAppStore();
 }
 ```
 
@@ -112,7 +105,7 @@ if (eligibility.canRequest) {
 
 | Method | Description | Returns |
 |--------|-------------|---------|
-| `sync(options?)` | Check and apply updates | `Promise<SyncResult>` |
+| `sync(options?)` | Check for updates on Android and iOS; use explicit download and apply methods | `Promise<SyncResult>` |
 | `download(options)` | Download specific version | `Promise<BundleInfo>` |
 | `set({ ...bundle, applyOn? })` | Make a bundle the app's bundle: `'now'` (default) switches at once, `'next-start'` (4.4.5+) stages it for the next cold start | `Promise<void>` |
 | `reload()` | Reload app with current bundle | `Promise<void>` |
@@ -160,7 +153,7 @@ interface LiveUpdateConfig {
   serverUrl?: string;               // Backend base URL; checks hit {serverUrl}/v1/updates/check (HTTPS required in production)
   apiKey?: string;                  // Sent as X-API-Key on every check (dashboard: Apps → your app → API Keys). Since v3.1.3
   channel?: string;                 // Update channel (default: 'production')
-  autoUpdate?: boolean;             // Auto-check + apply updates
+  autoUpdate?: boolean;             // Compatibility field; native sync() checks only
   updateStrategy?: 'immediate' | 'background' | 'manual';
   publicKey?: string;               // RSA public key for RSA-SHA256 verification
   requireSignature?: boolean;       // Reject unsigned bundles (default: true)
@@ -169,7 +162,7 @@ interface LiveUpdateConfig {
   maxBundleSize?: number;           // Maximum compressed download (default: 100 MiB)
   maxUncompressedBundleSize?: number; // Native extraction cap (default: 500 MiB)
   checksumAlgorithm?: 'SHA-256' | 'SHA-512'; // (default: 'SHA-256')
-  checkInterval?: number;           // Auto-check interval
+  checkInterval?: number;           // Compatibility field in ms; does not schedule native checks
 }
 ```
 
@@ -206,11 +199,13 @@ const stateListener = await NativeUpdate.addListener('updateStateChanged', (even
 
 ## Update Channels
 
-| Channel | Purpose | Auto-Update | Check Interval |
-|---------|---------|-------------|----------------|
-| `development` | Internal testing | Yes | 1 minute |
-| `staging` | QA/Beta testing | Configurable | 1 hour |
-| `production` | Live users | No (consent) | Daily |
+| Channel | Typical use |
+|---------|-------------|
+| `development` | Internal builds and test bundles |
+| `staging` | Release validation |
+| `production` | Live users |
+
+Channel names do not set an automatic check interval or install policy. The native app chooses when to call `checkForUpdate()`, `downloadUpdate()`, and `applyUpdate()`.
 
 ## Backend Requirements
 
@@ -261,10 +256,11 @@ your own backend just to hide it. In the dashboard (**Apps → API Keys →
 Restrictions**) you can lock each key to the clients that may use it:
 
 - **Web** — allowed origins (exact `https://app.example.com` or a
-  `https://*.example.com` wildcard). Enforced against the browser's `Origin`
-  header, so the update API is safe to call directly from your web app. (The
-  `/v1/*` API sends permissive CORS precisely so browsers can call it; the real
-  gate is this per-key check, not CORS.)
+  `https://*.example.com` wildcard). Browsers attach an `Origin` header, so
+  your web app can call the update API directly. A non-browser client can forge
+  that header; an origin restriction limits ordinary browser use but is not
+  proof of a caller's identity. The `/v1/*` API permits CORS; the per-key
+  restriction performs the server-side check.
 - **Android** — allowed apps by package name + signing-cert SHA-256/SHA-1
   (`keytool -list -printcert`; add both your upload key and the Play App
   Signing cert).
@@ -297,7 +293,8 @@ blocked by an Android/iOS restriction — web restrictions work with any version
 The native identity headers are **client-attested** (parity with Google Maps
 API-key app restrictions): they stop cross-site/casual key reuse and quota
 abuse, not a determined attacker replaying headers by hand. Only the web
-`Origin` check is browser-enforced.
+`Origin` header is browser-controlled in browsers, but can be forged outside
+them.
 
 ## CLI Tools
 
@@ -365,13 +362,13 @@ curl -H "Authorization: Bearer $NATIVE_UPDATE_TOKEN" \
 { "data": {
   "name": "GitHub Actions",
   "permissions": ["manage"],
-  "apps": [{ "id": 12, "app_id": "com.example.app", "name": "Example" }]
+  "apps": [{ "id": 12, "app_id": "550e8400-e29b-41d4-a716-446655440000", "name": "Example" }]
 } }
 ```
 
 ### Endpoints
 
-`{app}` accepts the numeric id **or** the string `app_id` (`com.example.app`).
+`{app}` accepts the numeric id **or** the string `app_id` (a server-generated UUID, for example `550e8400-e29b-41d4-a716-446655440000`).
 
 | Method | Path | Does |
 |---|---|---|
@@ -417,7 +414,7 @@ curl -X POST \
   -F "version=1.2.0" \
   -F "channel=production" \
   -F "release_notes=Bug fixes" \
-  https://nativeupdatebe.aoneahsan.com/api/public/v1/apps/com.example.app/builds
+  https://nativeupdatebe.aoneahsan.com/api/public/v1/apps/550e8400-e29b-41d4-a716-446655440000/builds
 ```
 
 ```json
@@ -456,38 +453,38 @@ npx native-update token info                     # who am I, which apps?
 # Apps
 npx native-update apps list
 npx native-update apps create --name "Example" --bundle-id com.example.app --platform both
-npx native-update apps show   com.example.app
-npx native-update apps update com.example.app --name "Example (renamed)"
-npx native-update apps delete com.example.app
+npx native-update apps show   550e8400-e29b-41d4-a716-446655440000
+npx native-update apps update 550e8400-e29b-41d4-a716-446655440000 --name "Example (renamed)"
+npx native-update apps delete 550e8400-e29b-41d4-a716-446655440000
 
 # API keys
-npx native-update apps keys list     com.example.app
-npx native-update apps keys create   com.example.app --name production   # prints the secret once
-npx native-update apps keys show     com.example.app 6
-npx native-update apps keys rotate   com.example.app 6
-npx native-update apps keys reveal   com.example.app 6
-npx native-update apps keys restrict com.example.app 6 --origins https://app.example.com
-npx native-update apps keys revoke   com.example.app 6
-npx native-update apps keys deprecate com.example.app 6
-npx native-update apps keys delete   com.example.app 6
+npx native-update apps keys list     550e8400-e29b-41d4-a716-446655440000
+npx native-update apps keys create   550e8400-e29b-41d4-a716-446655440000 --name production   # prints the secret once
+npx native-update apps keys show     550e8400-e29b-41d4-a716-446655440000 6
+npx native-update apps keys rotate   550e8400-e29b-41d4-a716-446655440000 6
+npx native-update apps keys reveal   550e8400-e29b-41d4-a716-446655440000 6
+npx native-update apps keys restrict 550e8400-e29b-41d4-a716-446655440000 6 --origins https://app.example.com
+npx native-update apps keys revoke   550e8400-e29b-41d4-a716-446655440000 6
+npx native-update apps keys deprecate 550e8400-e29b-41d4-a716-446655440000 6
+npx native-update apps keys delete   550e8400-e29b-41d4-a716-446655440000 6
 
 # Signing key (public key + fingerprint only) and keystore backup
-npx native-update apps signing show   com.example.app
-npx native-update apps signing create com.example.app --name release
-npx native-update apps signing rotate com.example.app
-npx native-update apps keystore upload   com.example.app ./example-release.zip
-npx native-update apps keystore info     com.example.app
-npx native-update apps keystore download com.example.app ./keystore.zip
-npx native-update apps keystore delete   com.example.app
+npx native-update apps signing show   550e8400-e29b-41d4-a716-446655440000
+npx native-update apps signing create 550e8400-e29b-41d4-a716-446655440000 --name release
+npx native-update apps signing rotate 550e8400-e29b-41d4-a716-446655440000
+npx native-update apps keystore upload   550e8400-e29b-41d4-a716-446655440000 ./example-release.zip
+npx native-update apps keystore info     550e8400-e29b-41d4-a716-446655440000
+npx native-update apps keystore download 550e8400-e29b-41d4-a716-446655440000 ./keystore.zip
+npx native-update apps keystore delete   550e8400-e29b-41d4-a716-446655440000
 
 # Builds — deploy: zips the directory, uploads, and (with --wait) blocks until
 # live. Exits non-zero if the release fails, so CI fails too.
-npx native-update deploy ./dist --app com.example.app --version 1.2.0 --wait
+npx native-update deploy ./dist --app 550e8400-e29b-41d4-a716-446655440000 --version 1.2.0 --wait
 
-npx native-update builds list    com.example.app
-npx native-update builds promote com.example.app 42 --to production
-npx native-update builds rollout com.example.app 42 --percent 10
-npx native-update builds status  com.example.app 42 --set paused
+npx native-update builds list    550e8400-e29b-41d4-a716-446655440000
+npx native-update builds promote 550e8400-e29b-41d4-a716-446655440000 42 --to production
+npx native-update builds rollout 550e8400-e29b-41d4-a716-446655440000 42 --percent 10
+npx native-update builds status  550e8400-e29b-41d4-a716-446655440000 42 --set paused
 npx native-update jobs status 01hq2xk8... --wait
 ```
 
@@ -517,17 +514,24 @@ app is missing.
 
 ### Android
 
-No additional setup required. The plugin's own Gradle config already includes
-the Google Play App Update and Play Review libraries (do NOT add the legacy
-`com.google.android.play:core` artifact — it conflicts with them).
+The plugin's Gradle config includes the Google Play App Update and Play Review
+libraries (do not add the legacy `com.google.android.play:core` artifact). For
+background checks, review the merged permissions and worker setup in the
+[Android guide](https://nativeupdate-docs.aoneahsan.com/platforms/android).
 
 ### iOS
 
-No additional setup required. Uses native APIs.
+Store redirects and review prompts use native APIs. Background checks require
+the host app's `BGTaskSchedulerPermittedIdentifiers` entry and Background fetch
+capability; see the [iOS guide](https://nativeupdate-docs.aoneahsan.com/platforms/ios).
 
-### Web (Limited Support)
+### Web
 
-Web platform supports checking for updates only. Actual OTA updates require native platforms.
+The web implementation can check service-worker registrations for updates and
+offers bundle download APIs. Its `applyUpdate()` records a verified bundle and
+reloads the current page; it does not install assets into a native WebView or
+replace the site's deployed files. Keep Android Play and iOS App Store flows on
+the corresponding native platform.
 
 ## Security Best Practices
 
@@ -547,19 +551,19 @@ import { NativeUpdate } from 'native-update';
 
 App.addListener('appStateChange', async ({ isActive }) => {
   if (isActive) {
-    const result = await NativeUpdate.sync();
-    if (result.status === 'UPDATE_INSTALLED') {
-      // Show user prompt to reload (NativeUpdate.reload())
-    }
+    const update = await NativeUpdate.checkForUpdate();
+    if (!update.available) return;
+    const bundle = await NativeUpdate.downloadUpdate();
+    await NativeUpdate.set({ ...bundle, applyOn: 'next-start' });
   }
 });
 ```
 
-### Review After Positive Action
+### Review After a Completed Task
 
 ```typescript
-async function handlePurchaseComplete() {
-  // After successful purchase
+async function handleTaskComplete() {
+  // Call only after the user finishes an ordinary task in your app.
   const eligibility = await NativeUpdate.canRequestReview();
   if (eligibility.canRequest) {
     await NativeUpdate.requestReview();

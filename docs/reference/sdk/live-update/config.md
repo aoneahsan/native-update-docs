@@ -10,7 +10,7 @@ last_update:
 
 # Live Update — Config
 
-`LiveUpdateConfig` is the configuration block passed to `NativeUpdate.initialize()` (under `liveUpdate`, or as part of the top-level `PluginInitConfig` shorthand). Every field except `appId` is optional, but a few — `serverUrl`, `publicKey`, `requireSignature` — are effectively required for a production setup.
+`LiveUpdateConfig` is the Live Update section of the `UpdateConfig` shape accepted by `NativeUpdate.configure({ liveUpdate: ... })` before initialization. `NativeUpdate.initialize()` accepts flat `PluginInitConfig` fields instead. A hosted production update flow needs an app ID, HTTPS server URL, app API key, and signing public key.
 
 ```typescript
 import type { LiveUpdateConfig } from 'native-update';
@@ -55,10 +55,10 @@ interface LiveUpdateConfig {
 | Required | **yes** |
 | Default | — |
 
-The Capacitor app ID (matches `capacitor.config.ts` → `appId`). The server uses this to scope which bundles a device is allowed to download.
+The UUID issued for the app by the Native Update backend. This identifies the app whose bundles the device may download. It is separate from the native package ID in `capacitor.config.ts`.
 
 ```typescript
-appId: 'com.yourcompany.yourapp'
+appId: '550e8400-e29b-41d4-a716-446655440000'
 ```
 
 ---
@@ -116,7 +116,7 @@ The release channel the device tracks. Common values: `production`, `staging`, `
 | Required | no |
 | Default | `false` |
 
-When `true`, [`sync()`](./methods#syncoptions) automatically downloads available updates. When `false`, `sync()` returns `UPDATE_AVAILABLE` and you call [`downloadUpdate()`](./methods#downloadupdateoptions) yourself. Most apps want `false` so the user sees a prompt before bytes start moving on metered connections.
+Kept in the configuration type for compatibility. Android and iOS `sync()` only check for an update, regardless of this value. To install one, call [`checkForUpdate()`](./methods#checkforupdate), [`downloadUpdate()`](./methods#downloadupdateoptions), and [`applyUpdate()`](./methods#applyupdatebundleid) explicitly. Leave this `false` and choose when your app downloads bytes.
 
 ---
 
@@ -128,7 +128,7 @@ When `true`, [`sync()`](./methods#syncoptions) automatically downloads available
 | Required | no |
 | Default | `'background'` |
 
-How a `READY` bundle is applied. See the [enum](./enums#updatestrategy) for tradeoffs. Override per-call via [`SyncOptions.updateMode`](./types#syncoptions).
+Compatibility setting retained in the config type. The current native `sync()` checks availability and does not apply a bundle based on this setting. Choose when to download and call `applyUpdate()` in your foreground flow.
 
 ---
 
@@ -164,7 +164,7 @@ Every downloaded bundle must carry an RSA-SHA256 signature that verifies against
 | Required | no |
 | Default | `'SHA-256'` |
 
-Algorithm used for bundle integrity checks. Must match the algorithm used by your CLI signing step.
+Algorithm used for bundle integrity checks. Keep it consistent with the checksum in the bundle metadata. The RSA-SHA256 signature is a separate check over the raw ZIP bytes.
 
 ---
 
@@ -172,11 +172,11 @@ Algorithm used for bundle integrity checks. Must match the algorithm used by you
 
 | | |
 |---|---|
-| Type | `number` (seconds) |
+| Type | `number` (milliseconds) |
 | Required | no |
-| Default | `0` (no auto-check) |
+| Default | `86400000` (24 hours in the shared config; native Live Update does not schedule checks) |
 
-Interval between automatic background sync calls, in seconds. `0` disables periodic checks (you call `sync()` manually). Common values: `3600` (hourly), `21600` (every 6 hours).
+Compatibility option measured in milliseconds. It does not schedule a Live Update download or a service-worker check. Use an app start or resume event to call `checkForUpdate()`; the separate [Background Update API](/reference/sdk/background-update/overview) has its own scheduler and configuration.
 
 ---
 
@@ -200,7 +200,7 @@ When `false`, sync calls fail on emulators / simulators with `PLATFORM_NOT_SUPPO
 | Required | no |
 | Default | `'immediate'` |
 
-How updates flagged `mandatory: true` by the server are applied. Default forces an immediate reload — the user cannot defer a mandatory update.
+Compatibility setting retained in the config type. The current native `sync()` does not force a reload or apply a mandatory update. Your app must enforce its own mandatory-update flow and explicitly apply a downloaded bundle.
 
 ---
 
@@ -212,7 +212,7 @@ How updates flagged `mandatory: true` by the server are applied. Default forces 
 | Required | no |
 | Default | `'on_next_restart'` |
 
-How updates **not** flagged mandatory are applied. Default waits until the next restart so the user is not interrupted.
+Compatibility setting retained in the config type. The current native `sync()` does not stage or apply an optional update. Your app chooses when to download and apply it.
 
 ---
 
@@ -287,18 +287,14 @@ allowedHosts: ['updates.yourdomain.com', 'cdn.yourdomain.com']
 
 ```typescript
 const liveUpdate: LiveUpdateConfig = {
-  appId: 'com.yourcompany.yourapp',
+  appId: '550e8400-e29b-41d4-a716-446655440000',
   serverUrl: 'https://updates.yourdomain.com',
+  apiKey: import.meta.env.VITE_NATIVE_UPDATE_API_KEY,
   channel: 'production',
   autoUpdate: false,
-  updateStrategy: UpdateStrategy.BACKGROUND,
   publicKey: import.meta.env.VITE_NATIVE_UPDATE_PUBLIC_KEY,
   requireSignature: true,
   checksumAlgorithm: ChecksumAlgorithm.SHA256,
-  checkInterval: 3600,            // hourly auto-check
-  allowEmulator: false,
-  mandatoryInstallMode: InstallMode.IMMEDIATE,
-  optionalInstallMode: InstallMode.ON_NEXT_RESTART,
   maxBundleSize: 100 * 1024 * 1024,
   maxUncompressedBundleSize: 500 * 1024 * 1024,
   enableDeltaUpdates: true,
@@ -310,15 +306,13 @@ const liveUpdate: LiveUpdateConfig = {
 
 ```typescript
 const liveUpdate: LiveUpdateConfig = {
-  appId: 'com.yourcompany.yourapp',
+  appId: '550e8400-e29b-41d4-a716-446655440000',
   serverUrl: 'https://dev-updates.yourdomain.com',
   channel: 'dev',
-  autoUpdate: true,
-  updateStrategy: UpdateStrategy.IMMEDIATE,
+  autoUpdate: false,
   requireSignature: false,
   allowUnsignedDevelopmentUpdates: true,
   allowEmulator: true,
-  checkInterval: 60,                   // every minute for fast iteration
 };
 ```
 

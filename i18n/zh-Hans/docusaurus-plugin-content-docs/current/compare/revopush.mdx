@@ -1,0 +1,29 @@
+---
+title: "Revopush 与 Native Update"
+sidebar_label: "Revopush"
+description: "Revopush 让迁离 App Center 的 React Native 应用保留 CodePush SDK 调用；Native Update 的 Android SDK 使用自己的 API。"
+keywords: [revopush alternative, codepush react native]
+last_update:
+  date: 2026-11-20
+  author: Native Update team
+---
+
+import {CheckedLine, CompareFacts, RivalLink} from '@site/src/components/CompareFacts';
+
+# Revopush 与 Native Update
+
+<CheckedLine slug="revopush" />
+
+Revopush 兼容 CodePush。离开 Microsoft App Center 的 React Native 应用，包括 Expo 项目，可以保留原有 SDK 调用。Native Update 做不到这一点：我们的 SDK 使用不同的 API。
+
+## 从 App Center 迁出
+
+如果 Android React Native 应用可以改动几处调用，[React Native SDK](/frameworks/react-native)会在启动时加载已签名更新包，两次启动未确认后回滚，并提供 Play 更新与评价流程。如果必须保留 CodePush 调用，或现在就需要 iOS 更新，Revopush 更合适。
+
+Capacitor 或 Cordova 应用的迁移另有路径：[从 CodePush 迁移](/how-to/migrate-from-codepush)逐项对应调用，也介绍如何在删除旧插件前并行运行。
+
+## 已核对的资料
+
+我们核对的 Revopush 页面没有说明自动回滚、频道、差分更新、应用内商店更新、评价提示、后台检查、CLI 与 HTTP 管理 API，或对 Capacitor、Flutter 和原生应用的支持，因此不列出这些项目。
+
+<CompareFacts slug="revopush" hideNotStated />

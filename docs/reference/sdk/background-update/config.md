@@ -1,7 +1,7 @@
 ---
 sidebar_position: 3
 title: Background Update — Config
-description: Field-by-field reference for BackgroundUpdateConfig and NotificationPreferences — every option that controls scheduled silent updates and the notifications they post.
+description: Field-by-field reference for BackgroundUpdateConfig and NotificationPreferences — options for scheduled availability checks and notifications.
 keywords: [BackgroundUpdateConfig, NotificationPreferences, BackgroundUpdateType, NotificationPriority, taskIdentifier, requireWifi]
 last_update:
   date: 2026-05-11
@@ -10,7 +10,7 @@ last_update:
 
 # Background Update — Config
 
-`BackgroundUpdateConfig` is the configuration object passed to [`enableBackgroundUpdates()`](./methods#enablebackgroundupdates). `NotificationPreferences` (nested inside) controls what notifications the SDK posts when a background check finds or installs an update.
+`BackgroundUpdateConfig` is the configuration object passed to [`enableBackgroundUpdates()`](./methods#enablebackgroundupdates). `NotificationPreferences` controls notifications when a background check finds an available update.
 
 ```typescript
 import type {
@@ -61,7 +61,7 @@ Master switch. Set `false` to register the config but keep the task disabled (us
 
 | | |
 |---|---|
-| Type | `number` (seconds) |
+| Type | `number` (milliseconds) |
 | Required | **yes** |
 | Default | — |
 
@@ -69,9 +69,9 @@ Requested interval between checks. Both platforms treat this as a target — the
 
 | Use case | Interval |
 |---|---|
-| High-priority apps (banking, comms) | `3_600` (1 h) |
-| Most apps | `21_600` (6 h) |
-| Low-priority apps | `86_400` (24 h) |
+| More frequent checks | `3_600_000` (1 h) |
+| Most apps | `21_600_000` (6 h) |
+| Less frequent checks | `86_400_000` (24 h) |
 
 Sub-15-minute intervals are silently coerced upward on Android (WorkManager hard floor); on iOS the OS may extend any interval.
 
@@ -97,7 +97,7 @@ Which feature areas to check during the background task. At least one entry requ
 | Required | no |
 | Default | `false` |
 
-When `true`, the SDK automatically downloads and stages bundles when a live-update check finds something new. The bundle becomes active on the user's next app launch (or on resume, depending on `updateStrategy`). When `false`, the SDK only emits the [`backgroundUpdateNotification`](./events#backgroundupdatenotification) event and posts a system notification (if configured) — your app handles the download decision when next opened.
+This option is present in the configuration shape, but the current Android and iOS background workers only check for updates. They do not download or stage a Live Update bundle when `autoInstall` is `true`. Your app must download and apply the bundle in its foreground update flow after receiving the result.
 
 App-store updates (Android in-app updates) are **never** auto-installed regardless of this flag, because Play requires a foreground UI prompt before applying.
 
@@ -111,7 +111,7 @@ App-store updates (Android in-app updates) are **never** auto-installed regardle
 | Required | no |
 | Default | `undefined` (no notifications) |
 
-When set, the SDK posts a system notification when an update is found / installed. When `undefined`, background checks run silently and only emit in-process events. See the [field reference below](#notificationpreferences).
+When set, the SDK can post a system notification when an update is found. A background check does not download or install the update. See the [field reference below](#notificationpreferences).
 
 ---
 
@@ -123,7 +123,7 @@ When set, the SDK posts a system notification when an update is found / installe
 | Required | no |
 | Default | `true` |
 
-Android only. When `true`, WorkManager honours Doze and App Standby — the OS may delay or skip background checks to save battery. **Strongly recommend leaving as `true`** — Play Store rejects most apps that ask for the `REQUEST_IGNORE_BATTERY_OPTIMIZATIONS` permission required to bypass this.
+Android only. When `true`, the plugin sets WorkManager's `requiresBatteryNotLow` constraint. When `false`, that constraint is removed. WorkManager still controls when the task runs; this API does not request a battery-optimization exemption.
 
 ---
 
@@ -135,7 +135,7 @@ Android only. When `true`, WorkManager honours Doze and App Standby — the OS m
 | Required | no |
 | Default | `false` |
 
-When `false` (default), background checks only run on unmetered connections (typically Wi-Fi). When `true`, checks may run on cellular. Note: even with `true`, the user's OS-level data-saver setting can still prevent background work on cellular.
+This field is present in the config type, but the current Android worker chooses its network constraint from `requireWifi`; `allowMeteredConnection` does not override it. Set `requireWifi: true` for unmetered checks. With `requireWifi: false`, checks may use cellular. The worker does not download bundles.
 
 ---
 
@@ -145,9 +145,9 @@ When `false` (default), background checks only run on unmetered connections (typ
 |---|---|
 | Type | `number` (0–100) |
 | Required | no |
-| Default | `0` |
+| Default | `20` in the native config |
 
-Skip the check if the device battery is below this percentage. The check is in-process — set this to `20` or higher to be a good citizen. The OS does not enforce this directly; the SDK aborts the task if the threshold is not met.
+This value is accepted by the native configuration, but the current Android and iOS background workers do not compare battery percentage against it. Android uses WorkManager's `requiresBatteryNotLow` constraint when `respectBatteryOptimization` is true.
 
 ---
 
@@ -159,7 +159,7 @@ Skip the check if the device battery is below this percentage. The check is in-p
 | Required | no |
 | Default | `false` |
 
-Requires Wi-Fi (unmetered) connection for the check. Stricter than `allowMeteredConnection: false` — that allows cellular when no Wi-Fi is available; this requires Wi-Fi. Maps to `NetworkType.UNMETERED` on Android.
+Requires an unmetered connection for the check on Android. Maps to `NetworkType.UNMETERED`; `false` maps to `NetworkType.CONNECTED`. The current iOS scheduler does not enforce this setting. It is a constraint for availability checks, not a bundle download.
 
 ---
 
@@ -171,7 +171,7 @@ Requires Wi-Fi (unmetered) connection for the check. Stricter than `allowMetered
 | Required | no |
 | Default | `3` |
 
-Maximum retry attempts within a single background-task run if the check fails (network glitch, server 5xx). Each retry waits `retryDelay` ms.
+Accepted in the config type, but not used by the current native schedulers. Android WorkManager has its own fixed exponential retry policy; iOS reschedules according to BGTaskScheduler.
 
 ---
 
@@ -181,9 +181,9 @@ Maximum retry attempts within a single background-task run if the check fails (n
 |---|---|
 | Type | `number` (milliseconds) |
 | Required | no |
-| Default | `60_000` (1 min) |
+| Default | `5_000` (5 s) in the native config |
 
-Delay between retries within a single task run. Apply exponential backoff yourself by capping `maxRetries` low and letting the next scheduled run handle longer outages.
+Accepted in the config type, but not used by the current native schedulers. Changing it does not alter Android WorkManager's fixed retry policy or iOS BGTaskScheduler timing.
 
 ---
 
@@ -192,15 +192,15 @@ Delay between retries within a single task run. Apply exponential backoff yourse
 | | |
 |---|---|
 | Type | `string` |
-| Required | **yes on iOS** |
-| Default | derived from Capacitor `appId` on Android |
+| Required | no |
+| Default | iOS uses `com.aoneahsan.nativeupdate.background`; Android uses its own fixed work name |
 
-Reverse-DNS identifier for the OS-registered task. **On iOS, this MUST also be added to your `Info.plist`** under `BGTaskSchedulerPermittedIdentifiers`. Mismatched identifiers between config and `Info.plist` mean the OS silently ignores task registrations.
+This field is accepted but not used to choose the native task name in the current SDK. On iOS, add the plugin's fixed identifier, `com.aoneahsan.nativeupdate.background`, to `BGTaskSchedulerPermittedIdentifiers` in the host app's `Info.plist`.
 
 ```xml title="ios/App/App/Info.plist"
 <key>BGTaskSchedulerPermittedIdentifiers</key>
 <array>
-  <string>com.yourcompany.yourapp.background-update</string>
+  <string>com.aoneahsan.nativeupdate.background</string>
 </array>
 ```
 
@@ -211,7 +211,7 @@ Reverse-DNS identifier for the OS-registered task. **On iOS, this MUST also be a
 | Member | Wire value | Behaviour |
 |---|---|---|
 | `APP_UPDATE` | `'app_update'` | Background task calls `getAppUpdateInfo()` only. |
-| `LIVE_UPDATE` | `'live_update'` | Background task calls `sync()` (or downloads when `autoInstall: true`). |
+| `LIVE_UPDATE` | `'live_update'` | Background task checks whether a Live Update is available. |
 | `BOTH` | `'both'` | Both — app update first, then live update. |
 
 Pass as an array. `[BackgroundUpdateType.BOTH]` is shorthand for `[BackgroundUpdateType.APP_UPDATE, BackgroundUpdateType.LIVE_UPDATE]`.
@@ -279,16 +279,11 @@ iOS does not expose channel-level priority; iOS notifications always use the sys
 ```typescript
 const backgroundUpdate: BackgroundUpdateConfig = {
   enabled: true,
-  checkInterval: 21_600,                         // 6h target
+  checkInterval: 21_600_000,                     // 6h target in milliseconds
   updateTypes: [BackgroundUpdateType.BOTH],
-  autoInstall: true,                             // download bundles in advance
+  autoInstall: false,                            // native background workers check only
   respectBatteryOptimization: true,
-  allowMeteredConnection: false,
-  minimumBatteryLevel: 20,
   requireWifi: true,
-  maxRetries: 2,
-  retryDelay: 30_000,
-  taskIdentifier: 'com.yourcompany.yourapp.background-update',
   notificationPreferences: {
     title: 'YourApp update available',
     soundEnabled: false,

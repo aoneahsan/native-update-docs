@@ -1,0 +1,29 @@
+---
+title: "Cresc وNative Update"
+sidebar_label: "Cresc"
+description: "يقيس Cresc تحديثات OTA لتطبيقات React Native بعدد فحوص التحديث اليومية بسعر شهري ثابت. تقيس خطط SDK لدينا عدد المستخدمين النشطين شهريًا بدلًا من ذلك."
+keywords: [بديل cresc, تحديثات react native ota]
+last_update:
+  date: 2026-11-20
+  author: Native Update team
+---
+
+import {CheckedLine, CompareFacts, RivalLink} from '@site/src/components/CompareFacts';
+
+# Cresc وNative Update
+
+<CheckedLine slug="cresc" />
+
+يتقاضى Cresc مبلغًا شهريًا ثابتًا بحسب عدد فحوص التحديث اليومية بدلًا من عدد المستخدمين النشطين شهريًا؛ وهي طريقة مختلفة عن خططنا. يخدم React Native، وتشمل كل خطة عرض نطاق شبكة CDN.
+
+## طريقتان لاحتساب الاستخدام
+
+يمكن لتطبيق React Native على Android استخدام Native Update عبر [SDK لـReact Native](/frameworks/react-native). جانب iOS غير جاهز بعد؛ فاحتفظ بـCresc إذا كان تطبيقك يحتاج إلى تحديثات iOS اليوم.
+
+الفرق الأكبر هو أساس الفوترة. يحسب Cresc فحوص التحديث اليومية، بينما نحسب المستخدمين النشطين شهريًا لكل خطة، كما في [الخطط والحدود](/backend/plans-and-limits). اقرأ الصفحة قبل المقارنة؛ فعدد الفحوص في اليوم لا يُحوَّل مباشرة إلى عدد المستخدمين النشطين.
+
+## الحقائق وتاريخ التحقق
+
+لم تذكر صفحات Cresc التحقق من التوقيع على الجهاز، أو التراجع التلقائي أو اليدوي، أو الطرح بالنسبة المئوية، أو القنوات، أو التحديثات الجزئية، أو الاستضافة الذاتية، أو تحديث المتجر داخل التطبيق، أو طلب التقييم، أو الفحص في الخلفية، أو CLI مع API إدارة عبر HTTP، أو دعم Capacitor وFlutter والتطبيقات الأصلية. لذلك لم نضمّن صفوفًا لهذه البنود.
+
+<CompareFacts slug="cresc" hideNotStated />

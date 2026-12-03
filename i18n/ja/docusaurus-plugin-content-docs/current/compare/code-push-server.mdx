@@ -1,0 +1,31 @@
+---
+title: "Microsoft code-push-serverとNative Update"
+sidebar_label: "code-push-server"
+description: "Microsoftの単独CodePushサーバーはアーカイブされています。Native Updateは現在AndroidのReact Nativeに対応し、iOSには別の更新経路が必要です。確認日付きの事実を掲載。"
+keywords: [code-push-serverの代替, App Center CodePushの終了, CodePushからの移行]
+last_update:
+  date: 2026-11-07
+  author: Native Update team
+---
+
+import {CheckedLine, CompareFacts, RivalLink} from '@site/src/components/CompareFacts';
+
+# Microsoft code-push-serverとNative Update
+
+<CheckedLine slug="code-push-server" />
+
+Microsoftはホスト型App Center CodePushを2025年3月31日に終了し、この単独サーバーを2025年5月20日にアーカイブしました。今も無料で動かせますが、リポジトリは読み取り専用です。
+
+## React Nativeアプリの場合
+
+Native Updateの[React Native SDK](/frameworks/react-native)は、New Architectureを使うReact Native 0.80以上のAndroidアプリに対応します。React NativeのiOSアプリはまだ更新できません。両プラットフォームにリリースする場合は、Androidへの移行を検討する間もiOS向けの更新経路を維持してください。[比較一覧](/compare)で他のサービスが公表する対応プラットフォームを確認できます。
+
+## CapacitorまたはCordovaアプリの場合
+
+移行できます。[CodePushからの移行](/how-to/migrate-from-codepush)では、各CodePush呼び出しの対応と、両方を並行して動かす手順を説明します。
+
+## 確認日付きの事実
+
+このリポジトリには、端末側での署名検証、自動または手動のロールバック、割合を指定した配信、チャネル、差分更新、アプリ内ストア更新、レビューの案内、バックグラウンド確認、CLIとHTTP管理API、Capacitor・Flutter・ネイティブアプリへの対応の記載がありませんでした。そのため、これらの行は掲載していません。
+
+<CompareFacts slug="code-push-server" hideNotStated />

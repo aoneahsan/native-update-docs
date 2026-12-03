@@ -1,0 +1,27 @@
+---
+title: "ShorebirdとNative Update"
+sidebar_label: "Shorebird"
+description: "Shorebirdは全プラットフォームでコンパイル済みDartにパッチを適用します。Native UpdateはAndroidのFlutterアプリへ署名付きファイルを、サイドロード版へDartコードを届けます。"
+keywords: [Shorebirdの代替, Flutterコードプッシュ, Capacitor OTA]
+last_update:
+  date: 2026-11-20
+  author: Native Update team
+---
+
+import {CheckedLine, CompareFacts, RivalLink} from '@site/src/components/CompareFacts';
+
+# ShorebirdとNative Update
+
+<CheckedLine slug="shorebird" />
+
+ShorebirdはFlutterアプリ内のコンパイル済みDartにパッチを適用します。無料のHobbyプランでは、月5,000件までパッチをインストールできます。CapacitorのバンドルはHTML、CSS、JavaScriptであり、Flutterのリリースとは異なります。そのため、当社のようなウェブバンドル更新ツールでは同じことはできません。
+
+## Flutter向けの異なる用途
+
+ShorebirdはApp StoreやGoogle PlayからインストールしたアプリのDartコードにパッチを適用します。当社はGoogle Play由来のアプリでダウンロードしたコードを読み込まず、FlutterパッケージもまだiOSアプリを更新できません。それらのアプリにはShorebirdを選んでください。
+
+[Flutter SDK](/frameworks/flutter)には別の2つの役割があります。まず、Androidアプリが読み込む画像、設定、文言などのファイルを差し替え、コールドスタートごとに署名を確認します。次に、直接配布するAPK、企業内配信、テストグループ向けのアプリではDartコードも差し替えられます。[`bundle flutter-patch`](/reference/cli/bundle-flutter-patch)は、リリースAPKから、そのビルドに使ったFlutterエンジンと完全に一致する場合にのみ動くパッチを作ります。
+
+## 確認日付きの事実
+
+<CompareFacts slug="shorebird" />

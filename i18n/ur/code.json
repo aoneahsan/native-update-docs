@@ -1,0 +1,939 @@
+{
+  "apps.title": {
+    "message": "Native Update حاصل کریں"
+  },
+  "apps.description": {
+    "message": "Native Update کی ہر شائع شدہ جگہ: npm پیکیج، ڈیش بورڈ اور یہ دستاویزات۔"
+  },
+  "apps.lead": {
+    "message": "پلگ اِن npm سے انسٹال کریں، ریلیزز ڈیش بورڈ سے بھیجیں، اور یہ دستاویزات قریب رکھیں۔"
+  },
+  "apps.npm.text": {
+    "message": "Capacitor پلگ اِن: آپ کی ایپ میں دستخط شدہ OTA اپ ڈیٹس، Play کے اندر اپ ڈیٹس اور جائزے کی سہولت۔"
+  },
+  "apps.npm.cta": {
+    "message": "npm پر دیکھیں"
+  },
+  "apps.web.name": {
+    "message": "Native Update ڈیش بورڈ"
+  },
+  "apps.web.title": {
+    "message": "ڈیش بورڈ"
+  },
+  "apps.web.text": {
+    "message": "آپ کی ایپس، چینلز، بنڈلز، ریلیزز، پلانز اور کلیدیں۔"
+  },
+  "apps.web.cta": {
+    "message": "ڈیش بورڈ کھولیں"
+  },
+  "apps.docs.name": {
+    "message": "دستاویزات"
+  },
+  "apps.docs.title": {
+    "message": "یہ دستاویزات"
+  },
+  "apps.docs.text": {
+    "message": "فوری آغاز، SDK کا حوالہ اور CLI۔"
+  },
+  "apps.current": {
+    "message": "آپ یہی پڑھ رہے ہیں"
+  },
+  "home.feature.ota.title": {
+    "message": "لائیو OTA بنڈل اپ ڈیٹس"
+  },
+  "home.feature.ota.body": {
+    "message": "دستخط شدہ بنڈلز کے ذریعے قابلِ اجازت JavaScript اور اثاثوں کی تبدیلیاں نصب شدہ Capacitor ایپس تک پہنچائیں۔ چینلز، واپسی اور سالمیت کی جانچ شامل ہیں۔"
+  },
+  "home.feature.store.title": {
+    "message": "ایپ کے اندر اسٹور اپ ڈیٹس"
+  },
+  "home.feature.store.body": {
+    "message": "Android اور iOS پر اسٹور کا نیا ورژن جانچیں۔ Android میں Play سے فوری یا لچکدار اپ ڈیٹ کی درخواست ہو سکتی ہے؛ iOS پر App Store کھلتا ہے۔"
+  },
+  "home.feature.review.title": {
+    "message": "ایپ کے اندر جائزے کا اشارہ"
+  },
+  "home.feature.review.body": {
+    "message": "کوئی کام مکمل ہونے پر اسٹور کے جائزہ فارم کی درخواست کریں۔ پلگ اِن مقامی وقفہ نافذ کرتا ہے؛ فارم دکھانے کا فیصلہ اسٹور کرتا ہے۔"
+  },
+  "home.feature.background.title": {
+    "message": "پس منظر میں اپ ڈیٹ کی جانچ"
+  },
+  "home.feature.background.body": {
+    "message": "Android پر WorkManager اور iOS پر Background App Refresh نظام کے طے کردہ وقت پر اپ ڈیٹ کی دستیابی جانچ سکتے ہیں۔ ڈاؤن لوڈ اور تنصیب ایپ کے سامنے کھلے ہونے پر ہوتے ہیں۔"
+  },
+  "home.feature.signing.title": {
+    "message": "بنڈل کی سالمیت اور دستخط"
+  },
+  "home.feature.signing.body": {
+    "message": "SHA-256 / SHA-512 چیک سمز اور RSA-SHA256 دستخط۔ ڈیوائس پر عوامی کلید سے تصدیق۔ اختیاری سرٹیفکیٹ پننگ۔ دستخط کے لیے CLI شامل ہے۔"
+  },
+  "home.feature.hosted.title": {
+    "message": "ہوسٹ شدہ سروس یا اپنا سرور"
+  },
+  "home.feature.hosted.body": {
+    "message": "Native Update کی ہوسٹ شدہ سروس، ڈیش بورڈ، رول آؤٹس اور تجزیات کے ساتھ استعمال کریں، یا پلگ اِن کو اپنے ایسے سرور سے جوڑیں جو دستاویزی HTTP معاہدہ نافذ کرتا ہو۔"
+  },
+  "home.brand": {
+    "message": "Native Update دستاویزات"
+  },
+  "home.tagline": {
+    "message": "Capacitor، React Native، Flutter اور Android ایپس کے لیے OTA اپ ڈیٹس، ایپ میں اسٹور اپ ڈیٹس اور جائزے کے اشارے۔"
+  },
+  "home.quickStart": {
+    "message": "فوری آغاز — 5 منٹ"
+  },
+  "home.installation": {
+    "message": "انسٹالیشن"
+  },
+  "home.npm": {
+    "message": "npm پر دیکھیں"
+  },
+  "home.dashboard": {
+    "message": "Native Update ڈیش بورڈ"
+  },
+  "home.allApps": {
+    "message": "تمام ایپس ←"
+  },
+  "home.builtBy": {
+    "message": "Native Update ٹیم نے بنایا اور برقرار رکھا —"
+  },
+  "home.about": {
+    "message": "Native Update کے بارے میں"
+  },
+  "home.contact": {
+    "message": "رابطہ"
+  },
+  "home.meta.title": {
+    "message": "Native Update دستاویزات — Capacitor، React Native، Flutter اور Android کے لیے OTA اور ایپ میں اپ ڈیٹس"
+  },
+  "home.meta.description": {
+    "message": "Native Update کی دستاویزات: Capacitor ایپس کے لیے OTA، اسٹور اپ ڈیٹ اور جائزے کے اشارے؛ React Native، Flutter اور مقامی Android ایپس کے لیے Android سہولت۔"
+  },
+  "docs.compare.checked": {
+    "message": "آخری جانچ {date}"
+  },
+  "docs.compare.col.plan": {
+    "message": "پلان"
+  },
+  "docs.compare.col.price": {
+    "message": "قیمت"
+  },
+  "docs.compare.col.terms": {
+    "message": "شرائط"
+  },
+  "docs.compare.source": {
+    "message": "ماخذ"
+  },
+  "docs.compare.col.feature": {
+    "message": "خصوصیت"
+  },
+  "docs.compare.ours": {
+    "message": "Native Update"
+  },
+  "docs.compare.price.none": {
+    "message": "قیمت درج نہیں"
+  },
+  "docs.compare.status.yes": {
+    "message": "ہاں"
+  },
+  "docs.compare.status.no": {
+    "message": "نہیں"
+  },
+  "docs.compare.status.partial": {
+    "message": "جزوی طور پر"
+  },
+  "docs.compare.status.not_stated": {
+    "message": "جانچے گئے صفحات پر درج نہیں"
+  },
+  "docs.compare.costs": {
+    "message": "{name} کی قیمتیں"
+  },
+  "docs.compare.costs.ours": {
+    "message": "Native Update کی قیمتیں"
+  },
+  "docs.compare.features": {
+    "message": "خصوصیت بہ خصوصیت"
+  },
+  "docs.compare.price.month": {
+    "message": "ماہانہ {amount}"
+  },
+  "docs.compare.price.seat": {
+    "message": "فی نشست ماہانہ {amount}، کم از کم {min} نشستیں"
+  },
+  "docs.compare.price.once": {
+    "message": "ایک بار {amount}"
+  },
+  "docs.compare.ours.apps": {
+    "message": "{count} ایپس"
+  },
+  "docs.compare.ours.apps.unlimited": {
+    "message": "لامحدود ایپس"
+  },
+  "docs.compare.ours.mau": {
+    "message": "{count} ماہانہ فعال صارفین"
+  },
+  "docs.compare.ours.mau.member": {
+    "message": "فی رکن {count} ماہانہ فعال صارفین"
+  },
+  "docs.feed.item.published": {
+    "message": "{published_date} کو شائع ہوا"
+  },
+  "docs.feed.title": {
+    "message": "فیڈ"
+  },
+  "docs.feed.meta.description": {
+    "message": "Native Update کے ریلیز نوٹس، تازہ ترین پہلے، آپ کے فیڈ ریڈر کے لیے RSS اور Atom لنکس کے ساتھ۔"
+  },
+  "docs.feed.intro": {
+    "message": "Native Update کی ہر ریلیز پوسٹ، تازہ ترین پہلے۔"
+  },
+  "docs.feed.intro_with_posts": {
+    "message": "Native Update کی ہر ریلیز پوسٹ، تازہ ترین پہلے، پھر ٹیم کی تحریریں۔"
+  },
+  "docs.feed.meta.description_with_posts": {
+    "message": "Native Update ریلیز نوٹس اور ٹیم کی تحریریں، تازہ ترین پہلے، آپ کے فیڈ ریڈر کے لیے RSS اور Atom لنکس کے ساتھ۔"
+  },
+  "docs.feed.rss.heading": {
+    "message": "RSS سے پڑھیں"
+  },
+  "docs.feed.rss.body": {
+    "message": "RSS نئی تحریروں کی سادہ فہرست ہے جسے فیڈ ریڈر ایپس آپ کے لیے چیک کرتی ہیں۔ نیچے کا لنک اپنی ایپ میں کاپی کریں؛ ہر نئی ریلیز خود وہاں آ جائے گی۔"
+  },
+  "docs.feed.rss.link_label": {
+    "message": "RSS لنک"
+  },
+  "docs.feed.copy": {
+    "message": "لنک کاپی کریں"
+  },
+  "docs.feed.copied": {
+    "message": "کاپی ہو گیا"
+  },
+  "docs.feed.copy_failed": {
+    "message": "کاپی نہیں ہوا۔ لنک منتخب کر کے خود کاپی کریں۔"
+  },
+  "docs.feed.atom.label": {
+    "message": "Atom فیڈ"
+  },
+  "docs.feed.atom.hint": {
+    "message": "وہی تحریریں Atom شکل میں۔"
+  },
+  "docs.feed.item.read": {
+    "message": "تحریر پڑھیں"
+  },
+  "docs.feed.posts.heading": {
+    "message": "ٹیم کی تحریریں"
+  },
+  "docs.feed.posts.body": {
+    "message": "ہر تحریر میں ریلیز کے عمل کا ایک حصہ، تازہ ترین پہلے۔ ان کے اپنے RSS اور Atom لنکس ہیں۔"
+  },
+  "docs.feed.posts.rss_label": {
+    "message": "تحریروں کا RSS فیڈ"
+  },
+  "docs.feed.posts.atom_label": {
+    "message": "تحریروں کا Atom فیڈ"
+  },
+  "docs.feed.empty.title": {
+    "message": "ابھی کوئی تحریر نہیں"
+  },
+  "docs.feed.empty.body": {
+    "message": "پہلی تحریر شائع ہونے پر یہاں اور آپ کے فیڈ ریڈر میں آ جائے گی۔"
+  },
+  "docs.sitemap.title": {
+    "message": "سائٹ کے صفحات"
+  },
+  "docs.sitemap.meta.description": {
+    "message": "Native Update دستاویزات کے تمام صفحات ایک جگہ، گروپس اور تلاش کے ساتھ: آغاز، SDK و backend حوالہ، عوامی Management API، رہنما صفحات اور ریلیز نوٹس۔"
+  },
+  "docs.sitemap.intro": {
+    "message": "Native Update دستاویزات کا ہر صفحہ، گروپس اور تلاش کے ساتھ۔"
+  },
+  "docs.sitemap.files.label": {
+    "message": "فائلیں"
+  },
+  "docs.sitemap.file.sitemap_xml.label": {
+    "message": "sitemap.xml"
+  },
+  "docs.sitemap.file.sitemap_xml.hint": {
+    "message": "وہی فہرست اس شکل میں جسے سرچ انجن پڑھتے ہیں۔"
+  },
+  "docs.sitemap.file.feed_xml.label": {
+    "message": "feed.xml"
+  },
+  "docs.sitemap.file.feed_xml.hint": {
+    "message": "فیڈ ریڈر کے لیے نئی ریلیز پوسٹس۔"
+  },
+  "docs.sitemap.file.rss.label": {
+    "message": "RSS فیڈ"
+  },
+  "docs.sitemap.file.rss.hint": {
+    "message": "feed.xml والی تحریریں، بلاگ کے پتے پر۔"
+  },
+  "docs.sitemap.file.atom.label": {
+    "message": "Atom فیڈ"
+  },
+  "docs.sitemap.file.atom.hint": {
+    "message": "وہی تحریریں Atom شکل میں۔"
+  },
+  "docs.sitemap.file.posts_rss.label": {
+    "message": "تحریروں کا RSS فیڈ"
+  },
+  "docs.sitemap.file.posts_rss.hint": {
+    "message": "فیڈ ریڈر کے لیے ٹیم کی تحریریں۔"
+  },
+  "docs.sitemap.file.posts_atom.label": {
+    "message": "تحریروں کا Atom فیڈ"
+  },
+  "docs.sitemap.file.posts_atom.hint": {
+    "message": "ٹیم کی تحریریں Atom شکل میں۔"
+  },
+  "docs.sitemap.file.llms.label": {
+    "message": "llms.txt"
+  },
+  "docs.sitemap.file.llms.hint": {
+    "message": "دستاویزات کا سادہ متنی خلاصہ، ہر صفحے کے لنک کے ساتھ۔"
+  },
+  "docs.sitemap.search.label": {
+    "message": "صفحات میں تلاش"
+  },
+  "docs.sitemap.search.placeholder": {
+    "message": "مثلاً ’rollback‘ یا ’signing‘"
+  },
+  "docs.sitemap.search.count": {
+    "message": "1 صفحہ|{count} صفحات"
+  },
+  "docs.sitemap.search.count_query": {
+    "message": "1 صفحہ ’{query}‘ سے ملتا ہے|{count} صفحات ’{query}‘ سے ملتے ہیں"
+  },
+  "docs.sitemap.group.docs": {
+    "message": "دستاویزات"
+  },
+  "docs.sitemap.group.posts": {
+    "message": "ریلیز نوٹس"
+  },
+  "docs.sitemap.group.team_posts": {
+    "message": "ٹیم کی تحریریں"
+  },
+  "docs.sitemap.empty.title": {
+    "message": "’{query}‘ سے کوئی صفحہ نہیں ملا"
+  },
+  "docs.sitemap.empty.body": {
+    "message": "مختصر لفظ آزمائیں یا تمام صفحات کے لیے تلاش صاف کریں۔"
+  },
+  "docs.sitemap.empty.action": {
+    "message": "تلاش صاف کریں"
+  },
+  "theme.ErrorPageContent.title": {
+    "message": "یہ صفحہ کریش ہو گیا ہے۔",
+    "description": "The title of the fallback page when the page crashed"
+  },
+  "theme.BackToTopButton.buttonAriaLabel": {
+    "message": "واپس اوپر جائیں",
+    "description": "The ARIA label for the back to top button"
+  },
+  "theme.blog.archive.title": {
+    "message": "آرکائیو",
+    "description": "The page & hero title of the blog archive page"
+  },
+  "theme.blog.archive.description": {
+    "message": "آرکائیو",
+    "description": "The page & hero description of the blog archive page"
+  },
+  "theme.blog.paginator.navAriaLabel": {
+    "message": "بلاگ لسٹ پیج نیویگیشن",
+    "description": "The ARIA label for the blog pagination"
+  },
+  "theme.blog.paginator.newerEntries": {
+    "message": "نئی تحریریں",
+    "description": "The label used to navigate to the newer blog posts page (previous page)"
+  },
+  "theme.blog.paginator.olderEntries": {
+    "message": "پرانی تحریریں",
+    "description": "The label used to navigate to the older blog posts page (next page)"
+  },
+  "theme.blog.post.paginator.navAriaLabel": {
+    "message": "بلاگ پوسٹ پیج نیویگیشن",
+    "description": "The ARIA label for the blog posts pagination"
+  },
+  "theme.blog.post.paginator.newerPost": {
+    "message": "نئی پوسٹ",
+    "description": "The blog post button label to navigate to the newer/previous post"
+  },
+  "theme.blog.post.paginator.olderPost": {
+    "message": "پرانی پوسٹ",
+    "description": "The blog post button label to navigate to the older/next post"
+  },
+  "theme.tags.tagsPageLink": {
+    "message": "تمام ٹیگز دیکھیں",
+    "description": "The label of the link targeting the tag list page"
+  },
+  "theme.colorToggle.ariaLabel.mode.system": {
+    "message": "سسٹم موڈ",
+    "description": "The name for the system color mode"
+  },
+  "theme.colorToggle.ariaLabel.mode.light": {
+    "message": "لائٹ موڈ",
+    "description": "The name for the light color mode"
+  },
+  "theme.colorToggle.ariaLabel.mode.dark": {
+    "message": "ڈارک موڈ",
+    "description": "The name for the dark color mode"
+  },
+  "theme.colorToggle.ariaLabel": {
+    "message": "ڈارک اور لائٹ موڈ کے درمیان تبدیل کریں (فی الحال {mode})",
+    "description": "The ARIA label for the color mode toggle"
+  },
+  "theme.docs.breadcrumbs.navAriaLabel": {
+    "message": "بریڈ کرمبز",
+    "description": "The ARIA label for the breadcrumbs"
+  },
+  "theme.docs.paginator.navAriaLabel": {
+    "message": "ڈاکس کے صفحات",
+    "description": "The ARIA label for the docs pagination"
+  },
+  "theme.docs.paginator.previous": {
+    "message": "پچھلا",
+    "description": "The label used to navigate to the previous doc"
+  },
+  "theme.docs.paginator.next": {
+    "message": "اگلا",
+    "description": "The label used to navigate to the next doc"
+  },
+  "theme.docs.tagDocListPageTitle.nDocsTagged": {
+    "message": "ایک ڈاک ٹیگ کردہ|{count} ڈاکس ٹیگ کردہ",
+    "description": "Pluralized label for \"{count} docs tagged\". Use as much plural forms (separated by \"|\") as your language support (see https://www.unicode.org/cldr/cldr-aux/charts/34/supplemental/language_plural_rules.html)"
+  },
+  "theme.docs.tagDocListPageTitle": {
+    "message": "\"{tagName}\" کے ساتھ {nDocsTagged}",
+    "description": "The title of the page for a docs tag"
+  },
+  "theme.docs.versionBadge.label": {
+    "message": "ورژن: {versionLabel}"
+  },
+  "theme.docs.versions.unreleasedVersionLabel": {
+    "message": "یہ {siteTitle} {versionLabel} ورژن کی غیر جاری شدہ دستاویزات ہیں۔",
+    "description": "The label used to tell the user that he's browsing an unreleased doc version"
+  },
+  "theme.docs.versions.unmaintainedVersionLabel": {
+    "message": "یہ {siteTitle} {versionLabel} کی دستاویزات ہیں، جن کی اب فعال طور پر دیکھ بھال نہیں کی جاتی۔",
+    "description": "The label used to tell the user that he's browsing an unmaintained doc version"
+  },
+  "theme.docs.versions.latestVersionSuggestionLabel": {
+    "message": "تازہ ترین دستاویزات کے لیے، {latestVersionLink} ({versionLabel}) دیکھیں۔",
+    "description": "The label used to tell the user to check the latest version"
+  },
+  "theme.docs.versions.latestVersionLinkLabel": {
+    "message": "تازہ ترین ورژن",
+    "description": "The label used for the latest version suggestion link label"
+  },
+  "theme.common.editThisPage": {
+    "message": "اس صفحے کی تدوین کریں",
+    "description": "The link label to edit the current page"
+  },
+  "theme.common.headingLinkTitle": {
+    "message": "{heading} کا براہ راست لنک",
+    "description": "Title for link to heading"
+  },
+  "theme.lastUpdated.atDate": {
+    "message": " بتاریخ {date}",
+    "description": "The words used to describe on which date a page has been last updated"
+  },
+  "theme.lastUpdated.byUser": {
+    "message": " از {user}",
+    "description": "The words used to describe by who the page has been last updated"
+  },
+  "theme.lastUpdated.lastUpdatedAtBy": {
+    "message": "آخری بار اپ ڈیٹ کیا گیا {atDate}{byUser}",
+    "description": "The sentence used to display when a page has been last updated, and by who"
+  },
+  "theme.NotFound.title": {
+    "message": "صفحہ نہیں ملا",
+    "description": "The title of the 404 page"
+  },
+  "theme.navbar.mobileVersionsDropdown.label": {
+    "message": "ورژنز",
+    "description": "The label for the navbar versions dropdown on mobile view"
+  },
+  "theme.tags.tagsListLabel": {
+    "message": "ٹیگز:",
+    "description": "The label alongside a tag list"
+  },
+  "theme.admonition.caution": {
+    "message": "احتیاط",
+    "description": "The default label used for the Caution admonition (:::caution)"
+  },
+  "theme.admonition.danger": {
+    "message": "خطرہ",
+    "description": "The default label used for the Danger admonition (:::danger)"
+  },
+  "theme.admonition.info": {
+    "message": "معلومات",
+    "description": "The default label used for the Info admonition (:::info)"
+  },
+  "theme.admonition.note": {
+    "message": "نوٹ",
+    "description": "The default label used for the Note admonition (:::note)"
+  },
+  "theme.admonition.tip": {
+    "message": "ٹپ",
+    "description": "The default label used for the Tip admonition (:::tip)"
+  },
+  "theme.admonition.warning": {
+    "message": "انتباہ",
+    "description": "The default label used for the Warning admonition (:::warning)"
+  },
+  "theme.AnnouncementBar.closeButtonAriaLabel": {
+    "message": "بند کریں",
+    "description": "The ARIA label for close button of announcement bar"
+  },
+  "theme.blog.sidebar.navAriaLabel": {
+    "message": "بلاگ کی حالیہ پوسٹس کی نیویگیشن",
+    "description": "The ARIA label for recent posts in the blog sidebar"
+  },
+  "theme.DocSidebarItem.expandCategoryAriaLabel": {
+    "message": "سائڈبار کیٹیگری '{label}' کو پھیلائیں",
+    "description": "The ARIA label to expand the sidebar category"
+  },
+  "theme.DocSidebarItem.collapseCategoryAriaLabel": {
+    "message": "سائڈبار کیٹیگری '{label}' کو سمیٹیں",
+    "description": "The ARIA label to collapse the sidebar category"
+  },
+  "theme.IconExternalLink.ariaLabel": {
+    "message": "(نئی ٹیب میں کھلتا ہے)",
+    "description": "The ARIA label for the external link icon"
+  },
+  "theme.NavBar.navAriaLabel": {
+    "message": "مین",
+    "description": "The ARIA label for the main navigation"
+  },
+  "theme.NotFound.p1": {
+    "message": "ہم وہ تلاش نہیں کر سکے جو آپ ڈھونڈ رہے تھے۔",
+    "description": "The first paragraph of the 404 page"
+  },
+  "theme.NotFound.p2": {
+    "message": "براہ کرم اس سائٹ کے مالک سے رابطہ کریں جس نے آپ کو اصل URL کا لنک دیا تھا اور انہیں بتائیں کہ ان کا لنک کام نہیں کر رہا۔",
+    "description": "The 2nd paragraph of the 404 page"
+  },
+  "theme.navbar.mobileLanguageDropdown.label": {
+    "message": "زبانیں",
+    "description": "The label for the mobile language switcher dropdown"
+  },
+  "theme.TOCCollapsible.toggleButtonLabel": {
+    "message": "اس صفحے پر",
+    "description": "The label used by the button on the collapsible TOC component"
+  },
+  "theme.blog.post.readMore": {
+    "message": "مزید پڑھیں",
+    "description": "The label used in blog post item excerpts to link to full blog posts"
+  },
+  "theme.blog.post.readMoreLabel": {
+    "message": "{title} کے بارے میں مزید پڑھیں",
+    "description": "The ARIA label for the link to full blog posts from excerpts"
+  },
+  "theme.blog.post.readingTime.plurals": {
+    "message": "ایک منٹ کا مطالعہ|{readingTime} منٹ کا مطالعہ",
+    "description": "Pluralized label for \"{readingTime} min read\". Use as much plural forms (separated by \"|\") as your language support (see https://www.unicode.org/cldr/cldr-aux/charts/34/supplemental/language_plural_rules.html)"
+  },
+  "theme.CodeBlock.copy": {
+    "message": "کاپی کریں",
+    "description": "The copy button label on code blocks"
+  },
+  "theme.CodeBlock.copied": {
+    "message": "کاپی کر لیا گیا",
+    "description": "The copied button label on code blocks"
+  },
+  "theme.CodeBlock.copyButtonAriaLabel": {
+    "message": "کوڈ کلپ بورڈ پر کاپی کریں",
+    "description": "The ARIA label for copy code blocks button"
+  },
+  "theme.CodeBlock.wordWrapToggle": {
+    "message": "ورڈ ریپ تبدیل کریں",
+    "description": "The title attribute for toggle word wrapping button of code block lines"
+  },
+  "theme.docs.breadcrumbs.home": {
+    "message": "ہوم پیج",
+    "description": "The ARIA label for the home page in the breadcrumbs"
+  },
+  "theme.docs.sidebar.collapseButtonTitle": {
+    "message": "سائڈبار سمیٹیں",
+    "description": "The title attribute for collapse button of doc sidebar"
+  },
+  "theme.docs.sidebar.collapseButtonAriaLabel": {
+    "message": "سائڈبار سمیٹیں",
+    "description": "The title attribute for collapse button of doc sidebar"
+  },
+  "theme.docs.sidebar.navAriaLabel": {
+    "message": "ڈاکس سائڈبار",
+    "description": "The ARIA label for the sidebar navigation"
+  },
+  "theme.docs.sidebar.closeSidebarButtonAriaLabel": {
+    "message": "نیویگیشن بار بند کریں",
+    "description": "The ARIA label for close button of mobile sidebar"
+  },
+  "theme.navbar.mobileSidebarSecondaryMenu.backButtonLabel": {
+    "message": "← مین مینو پر واپس جائیں",
+    "description": "The label of the back button to return to main menu, inside the mobile navbar sidebar secondary menu (notably used to display the docs sidebar)"
+  },
+  "theme.docs.sidebar.toggleSidebarButtonAriaLabel": {
+    "message": "نیویگیشن بار تبدیل کریں",
+    "description": "The ARIA label for hamburger menu button of mobile navigation"
+  },
+  "theme.navbar.mobileDropdown.collapseButton.expandAriaLabel": {
+    "message": "ڈراپ ڈاؤن پھیلائیں",
+    "description": "The ARIA label of the button to expand the mobile dropdown navbar item"
+  },
+  "theme.navbar.mobileDropdown.collapseButton.collapseAriaLabel": {
+    "message": "ڈراپ ڈاؤن سمیٹیں",
+    "description": "The ARIA label of the button to collapse the mobile dropdown navbar item"
+  },
+  "theme.docs.sidebar.expandButtonTitle": {
+    "message": "سائڈبار پھیلائیں",
+    "description": "The ARIA label and title attribute for expand button of doc sidebar"
+  },
+  "theme.docs.sidebar.expandButtonAriaLabel": {
+    "message": "سائڈبار پھیلائیں",
+    "description": "The ARIA label and title attribute for expand button of doc sidebar"
+  },
+  "theme.SearchBar.noResultsText": {
+    "message": "کوئی نتیجہ نہیں"
+  },
+  "theme.SearchBar.seeAllOutsideContext": {
+    "message": "”{context}“ سے باہر کے تمام نتائج دیکھیں"
+  },
+  "theme.SearchBar.searchInContext": {
+    "message": "”{context}“ کے اندر کے تمام نتائج دیکھیں"
+  },
+  "theme.SearchBar.seeAll": {
+    "message": "تمام نتائج دیکھیں"
+  },
+  "theme.SearchBar.label": {
+    "message": "تلاش",
+    "description": "The ARIA label and placeholder for search button"
+  },
+  "theme.SearchPage.existingResultsTitle": {
+    "message": "”{query}“ کے نتائج",
+    "description": "The search page title for non-empty query"
+  },
+  "theme.SearchPage.emptyResultsTitle": {
+    "message": "دستاویزات میں تلاش",
+    "description": "The search page title for empty query"
+  },
+  "theme.SearchPage.searchContext.everywhere": {
+    "message": "ہر جگہ"
+  },
+  "theme.SearchPage.documentsFound.plurals": {
+    "message": "1 دستاویز ملی|{count} دستاویزات ملیں",
+    "description": "Pluralized label for \"{count} documents found\". Use as much plural forms (separated by \"|\") as your language support (see https://www.unicode.org/cldr/cldr-aux/charts/34/supplemental/language_plural_rules.html)"
+  },
+  "theme.SearchPage.noResultsText": {
+    "message": "کوئی دستاویز نہیں ملی",
+    "description": "The paragraph for empty search result"
+  },
+  "theme.blog.post.plurals": {
+    "message": "ایک پوسٹ|{count} پوسٹس",
+    "description": "Pluralized label for \"{count} posts\". Use as much plural forms (separated by \"|\") as your language support (see https://www.unicode.org/cldr/cldr-aux/charts/34/supplemental/language_plural_rules.html)"
+  },
+  "theme.blog.tagTitle": {
+    "message": "\"{tagName}\" کے ساتھ ٹیگ کردہ {nPosts}",
+    "description": "The title of the page for a blog tag"
+  },
+  "theme.blog.author.pageTitle": {
+    "message": "{authorName} - {nPosts}",
+    "description": "The title of the page for a blog author"
+  },
+  "theme.blog.authorsList.pageTitle": {
+    "message": "مصنفین",
+    "description": "The title of the authors page"
+  },
+  "theme.blog.authorsList.viewAll": {
+    "message": "تمام مصنفین دیکھیں",
+    "description": "The label of the link targeting the blog authors page"
+  },
+  "theme.blog.author.noPosts": {
+    "message": "اس مصنف نے ابھی تک کوئی پوسٹ نہیں لکھی۔",
+    "description": "The text for authors with 0 blog post"
+  },
+  "theme.contentVisibility.unlistedBanner.title": {
+    "message": "غیر فہرست شدہ صفحہ",
+    "description": "The unlisted content banner title"
+  },
+  "theme.contentVisibility.unlistedBanner.message": {
+    "message": "یہ صفحہ غیر فہرست شدہ ہے۔ سرچ انجن اسے انڈیکس نہیں کریں گے، اور صرف وہ صارفین جن کے پاس براہ راست لنک ہے وہ اسے دیکھ سکتے ہیں۔",
+    "description": "The unlisted content banner message"
+  },
+  "theme.contentVisibility.draftBanner.title": {
+    "message": "ڈرافٹ صفحہ",
+    "description": "The draft content banner title"
+  },
+  "theme.contentVisibility.draftBanner.message": {
+    "message": "یہ صفحہ ایک ڈرافٹ ہے۔ یہ صرف ڈیولپمنٹ میں نظر آئے گا اور پروڈکشن بلڈ سے خارج کر دیا جائے گا۔",
+    "description": "The draft content banner message"
+  },
+  "theme.docs.DocCard.categoryDescription.plurals": {
+    "message": "1 آئٹم|{count} آئٹمز",
+    "description": "The default description for a category card in the generated index about how many items this category includes"
+  },
+  "theme.ErrorPageContent.tryAgain": {
+    "message": "دوبارہ کوشش کریں",
+    "description": "The label of the button to try again rendering when the React error boundary captures an error"
+  },
+  "theme.common.skipToMainContent": {
+    "message": "مین مواد پر جائیں",
+    "description": "The skip to content label used for accessibility, allowing to rapidly navigate to main content with keyboard tab/enter navigation"
+  },
+  "theme.tags.tagsPageTitle": {
+    "message": "ٹیگز",
+    "description": "The title of the tag list page"
+  },
+  "docs.compare.feature.ota": {
+    "message": "ویب بنڈل کی OTA اپ ڈیٹس"
+  },
+  "docs.compare.feature.signing": {
+    "message": "ڈیوائس پر تصدیق شدہ دستخط شدہ بنڈلز"
+  },
+  "docs.compare.feature.auto_rollback": {
+    "message": "بنڈل شروع نہ ہو تو خودکار واپسی"
+  },
+  "docs.compare.feature.manual_rollback": {
+    "message": "ڈیش بورڈ یا CLI سے واپسی"
+  },
+  "docs.compare.feature.rollout": {
+    "message": "منتخب فیصد ڈیوائسز تک تدریجی ترسیل"
+  },
+  "docs.compare.feature.channels": {
+    "message": "چینلز (ترقی، آزمائش، پیداوار)"
+  },
+  "docs.compare.feature.delta": {
+    "message": "تبدیلیوں پر مشتمل اپ ڈیٹس"
+  },
+  "docs.compare.feature.own_server": {
+    "message": "اپنا سرور یا خود میزبانی"
+  },
+  "docs.compare.feature.store_update": {
+    "message": "ایپ کے اندر اسٹور اپ ڈیٹ کا عمل"
+  },
+  "docs.compare.feature.review": {
+    "message": "ایپ کے اندر جائزے کی درخواست"
+  },
+  "docs.compare.feature.background": {
+    "message": "پس منظر میں اپ ڈیٹ کی جانچ"
+  },
+  "docs.compare.feature.cli_api": {
+    "message": "CLI اور انتظامی HTTP API"
+  },
+  "docs.compare.feature.capacitor": {
+    "message": "Capacitor ایپس"
+  },
+  "docs.compare.feature.react_native": {
+    "message": "React Native ایپس"
+  },
+  "docs.compare.feature.flutter": {
+    "message": "Flutter ایپس"
+  },
+  "docs.compare.feature.native": {
+    "message": "مقامی Android اور iOS ایپس"
+  },
+  "docs.compare.feature.free_plan": {
+    "message": "مفت منصوبہ"
+  },
+  "docs.compare.note.capgo.0": {
+    "message": "سالانہ بل $146؛ 2,000 ماہانہ فعال صارفین، 100 GiB فی ماہ",
+    "description": "Pricing terms for Capgo, plan Solo; from the dated comparison source"
+  },
+  "docs.compare.note.capgo.1": {
+    "message": "سالانہ بل $396؛ 10,000 ماہانہ فعال صارفین",
+    "description": "Pricing terms for Capgo, plan Maker; from the dated comparison source"
+  },
+  "docs.compare.note.capgo.2": {
+    "message": "سالانہ بل $998؛ 100,000 ماہانہ فعال صارفین",
+    "description": "Pricing terms for Capgo, plan Team; from the dated comparison source"
+  },
+  "docs.compare.note.capgo.3": {
+    "message": "$249 فی ماہ سے؛ 1,000,000 سے زائد ماہانہ فعال صارفین",
+    "description": "Pricing terms for Capgo, plan Enterprise; from the dated comparison source"
+  },
+  "docs.compare.note.capgo.4": {
+    "message": "$5 پیشگی کریڈٹ 12 ماہ تک کارآمد؛ سبسکرپشن نہیں",
+    "description": "Pricing terms for Capgo, plan Pay as you go; from the dated comparison source"
+  },
+  "docs.compare.note.capawesome-cloud.0": {
+    "message": "$90 سالانہ؛ 1,000 ماہانہ فعال صارفین، 100 GB منتقلی",
+    "description": "Pricing terms for Capawesome Cloud Live Updates, plan Starter; from the dated comparison source"
+  },
+  "docs.compare.note.capawesome-cloud.1": {
+    "message": "$290 سالانہ؛ 10,000 ماہانہ فعال صارفین، 1 TB",
+    "description": "Pricing terms for Capawesome Cloud Live Updates, plan Professional; from the dated comparison source"
+  },
+  "docs.compare.note.capawesome-cloud.2": {
+    "message": "$790 سالانہ؛ 50,000 ماہانہ فعال صارفین، 3 TB",
+    "description": "Pricing terms for Capawesome Cloud Live Updates, plan Team; from the dated comparison source"
+  },
+  "docs.compare.note.capawesome-cloud.3": {
+    "message": "$2,490 سالانہ؛ 250,000 ماہانہ فعال صارفین، 10 TB",
+    "description": "Pricing terms for Capawesome Cloud Live Updates, plan Business; from the dated comparison source"
+  },
+  "docs.compare.note.capawesome-cloud.4": {
+    "message": "قیمت صرف درخواست پر",
+    "description": "Pricing terms for Capawesome Cloud Live Updates, plan Enterprise; from the dated comparison source"
+  },
+  "docs.compare.note.ionic-appflow.0": {
+    "message": "قیمت صرف درخواست پر؛ نئے صارفین کو فروخت 11 فروری 2025 کو بند ہوئی، موجودہ صارفین کی رسائی 31 دسمبر 2027 تک برقرار ہے",
+    "description": "Pricing terms for Ionic Appflow, plan All plans; from the dated comparison source"
+  },
+  "docs.compare.note.expo-eas-update.0": {
+    "message": "1,000 ماہانہ فعال صارفین شامل",
+    "description": "Pricing terms for Expo EAS Update, plan Free; from the dated comparison source"
+  },
+  "docs.compare.note.expo-eas-update.1": {
+    "message": "استعمال کی اضافی قیمت؛ 3,000 ماہانہ فعال صارفین شامل، پھر ہر صارف پر $0.005، زیادہ استعمال پر شرح کم ہوتی ہے",
+    "description": "Pricing terms for Expo EAS Update, plan Starter; from the dated comparison source"
+  },
+  "docs.compare.note.expo-eas-update.2": {
+    "message": "استعمال کی اضافی قیمت؛ 50,000 ماہانہ فعال صارفین شامل",
+    "description": "Pricing terms for Expo EAS Update, plan Production; from the dated comparison source"
+  },
+  "docs.compare.note.expo-eas-update.3": {
+    "message": "قیمت صرف درخواست پر",
+    "description": "Pricing terms for Expo EAS Update, plan Enterprise; from the dated comparison source"
+  },
+  "docs.compare.note.shorebird.0": {
+    "message": "ماہانہ 5,000 patch تنصیبات",
+    "description": "Pricing terms for Shorebird, plan Hobby; from the dated comparison source"
+  },
+  "docs.compare.note.shorebird.1": {
+    "message": "سالانہ بل $240؛ ماہانہ 50,000 patch تنصیبات، اضافی 2,500 پر $1",
+    "description": "Pricing terms for Shorebird, plan Pro; from the dated comparison source"
+  },
+  "docs.compare.note.shorebird.2": {
+    "message": "سالانہ بل $4,800؛ ماہانہ 1,000,000 patch تنصیبات",
+    "description": "Pricing terms for Shorebird, plan Business; from the dated comparison source"
+  },
+  "docs.compare.note.shorebird.3": {
+    "message": "قیمت صرف درخواست پر",
+    "description": "Pricing terms for Shorebird, plan Enterprise; from the dated comparison source"
+  },
+  "docs.compare.note.revopush.0": {
+    "message": "1,000 تک ماہانہ فعال صارفین، 10 GB باہر جانے والا ڈیٹا",
+    "description": "Pricing terms for Revopush, plan Starter; from the dated comparison source"
+  },
+  "docs.compare.note.revopush.1": {
+    "message": "50,000 تک ماہانہ فعال صارفین، 100 GB باہر جانے والا ڈیٹا؛ سالانہ ادائیگی پر 10% بچت لکھی ہے مگر رقم نہیں دکھائی گئی",
+    "description": "Pricing terms for Revopush, plan Startup; from the dated comparison source"
+  },
+  "docs.compare.note.revopush.2": {
+    "message": "300,000 تک ماہانہ فعال صارفین",
+    "description": "Pricing terms for Revopush, plan Growing; from the dated comparison source"
+  },
+  "docs.compare.note.revopush.3": {
+    "message": "500,000 تک ماہانہ فعال صارفین",
+    "description": "Pricing terms for Revopush, plan Business; from the dated comparison source"
+  },
+  "docs.compare.note.revopush.4": {
+    "message": "1,000,000 تک ماہانہ فعال صارفین",
+    "description": "Pricing terms for Revopush, plan Professional; from the dated comparison source"
+  },
+  "docs.compare.note.revopush.5": {
+    "message": "قیمت صرف درخواست پر",
+    "description": "Pricing terms for Revopush, plan Enterprise; from the dated comparison source"
+  },
+  "docs.compare.note.codepushgo.0": {
+    "message": "سالانہ بل $146؛ 2,000 ماہانہ فعال صارفین؛ ماہانہ ادائیگی کی قیمت نہیں دکھائی گئی",
+    "description": "Pricing terms for CodePushGo, plan Solo; from the dated comparison source"
+  },
+  "docs.compare.note.codepushgo.1": {
+    "message": "سالانہ بل $396؛ 10,000 ماہانہ فعال صارفین",
+    "description": "Pricing terms for CodePushGo, plan Maker; from the dated comparison source"
+  },
+  "docs.compare.note.codepushgo.2": {
+    "message": "سالانہ بل $998؛ 100,000 ماہانہ فعال صارفین",
+    "description": "Pricing terms for CodePushGo, plan Team; from the dated comparison source"
+  },
+  "docs.compare.note.codepushgo.3": {
+    "message": "$2,490 سے، سالانہ بل کے ساتھ",
+    "description": "Pricing terms for CodePushGo, plan Enterprise; from the dated comparison source"
+  },
+  "docs.compare.note.cresc.0": {
+    "message": "روزانہ 1,000 درخواستیں، 3 ایپس",
+    "description": "Pricing terms for Cresc, plan Free; from the dated comparison source"
+  },
+  "docs.compare.note.cresc.1": {
+    "message": "روزانہ 10,000 درخواستیں، 5 ایپس",
+    "description": "Pricing terms for Cresc, plan Standard; from the dated comparison source"
+  },
+  "docs.compare.note.cresc.2": {
+    "message": "روزانہ 100,000 درخواستیں، 10 ایپس",
+    "description": "Pricing terms for Cresc, plan Premium; from the dated comparison source"
+  },
+  "docs.compare.note.cresc.3": {
+    "message": "روزانہ 1,000,000 درخواستیں، 50 ایپس",
+    "description": "Pricing terms for Cresc, plan Pro; from the dated comparison source"
+  },
+  "docs.compare.note.cresc.4": {
+    "message": "روزانہ 10,000,000 درخواستیں",
+    "description": "Pricing terms for Cresc, plan Max; from the dated comparison source"
+  },
+  "docs.compare.note.cresc.5": {
+    "message": "روزانہ 100,000,000 درخواستیں",
+    "description": "Pricing terms for Cresc, plan Ultra; from the dated comparison source"
+  },
+  "docs.compare.note.stallion.0": {
+    "message": "10,000 ماہانہ فعال صارفین، ماہانہ 50 GB ڈاؤن لوڈ",
+    "description": "Pricing terms for Stallion, plan Free; from the dated comparison source"
+  },
+  "docs.compare.note.stallion.1": {
+    "message": "صفحے پر $64 کاٹی ہوئی قیمت کے ساتھ $51 فی ماہ دکھاتا ہے؛ 100,000 ماہانہ فعال صارفین، ماہانہ 2 TB ڈاؤن لوڈ",
+    "description": "Pricing terms for Stallion, plan Pro; from the dated comparison source"
+  },
+  "docs.compare.note.stallion.2": {
+    "message": "قیمت صرف درخواست پر؛ 1,000,000 سے زائد ماہانہ فعال صارفین",
+    "description": "Pricing terms for Stallion, plan Enterprise; from the dated comparison source"
+  },
+  "docs.compare.note.stallion.3": {
+    "message": "قیمت صرف درخواست پر",
+    "description": "Pricing terms for Stallion, plan On-Premise; from the dated comparison source"
+  },
+  "docs.compare.note.codemagic-patch.0": {
+    "message": "پہلے 100,000 ماہانہ فعال صارفین مفت، پھر ہر اضافی 100,000 پر $99 فی ماہ",
+    "description": "Pricing terms for Codemagic Patch, plan Hosted Patch; from the dated comparison source"
+  },
+  "docs.compare.note.codemagic-patch.1": {
+    "message": "قیمت صرف درخواست پر؛ Patch صفحے پر رقم درج نہیں",
+    "description": "Pricing terms for Codemagic Patch, plan Self-hosted; from the dated comparison source"
+  },
+  "docs.compare.note.appcircle-codepush.0": {
+    "message": "قیمت صرف درخواست پر؛ Always Free اور سالانہ لائسنس درج ہیں، رقم شائع نہیں کی گئی",
+    "description": "Pricing terms for Appcircle CodePush, plan Starter; from the dated comparison source"
+  },
+  "docs.compare.note.appcircle-codepush.1": {
+    "message": "قیمت صرف درخواست پر",
+    "description": "Pricing terms for Appcircle CodePush, plan Corporate; from the dated comparison source"
+  },
+  "docs.compare.note.appsonair.0": {
+    "message": "ماہانہ 10 CodePush ریلیز، ماہانہ 1,000 بنڈل ڈاؤن لوڈ، 1 ایپ",
+    "description": "Pricing terms for AppsOnAir, plan Free; from the dated comparison source"
+  },
+  "docs.compare.note.appsonair.1": {
+    "message": "قیمت صرف درخواست پر: اس پلان کے لیے صفحے پر ایک سے زیادہ ماہانہ رقم درج ہے؛ ماہانہ 500,000 بنڈل ڈاؤن لوڈ",
+    "description": "Pricing terms for AppsOnAir, plan Pro; from the dated comparison source"
+  },
+  "docs.compare.note.appsonair.2": {
+    "message": "قیمت صرف درخواست پر: اس پلان کے لیے صفحے پر ایک سے زیادہ ماہانہ رقم درج ہے؛ ماہانہ 2,000,000 بنڈل ڈاؤن لوڈ",
+    "description": "Pricing terms for AppsOnAir, plan Pro Plus; from the dated comparison source"
+  },
+  "docs.compare.note.appsonair.3": {
+    "message": "قیمت صرف درخواست پر",
+    "description": "Pricing terms for AppsOnAir, plan Enterprise; from the dated comparison source"
+  },
+  "docs.compare.note.hot-updater.0": {
+    "message": "MIT لائسنس میں ہوسٹڈ دوبارہ فروخت کی شرط ہے؛ اپنے کلاؤڈ کا خرچ خود ادا کرنا ہوتا ہے",
+    "description": "Pricing terms for Hot Updater, plan Self-hosted; from the dated comparison source"
+  },
+  "docs.compare.note.code-push-server.0": {
+    "message": "MIT؛ ریپوزٹری 20 مئی 2025 کو محفوظ کی گئی؛ ہوسٹڈ App Center CodePush 31 مارچ 2025 کو بند ہوا",
+    "description": "Pricing terms for Microsoft code-push-server, plan Self-hosted; from the dated comparison source"
+  },
+  "docs.compare.note.capawesome-app-update-review.0": {
+    "message": "npm پر MIT؛ ان دو پیکیجز میں لائیو اپ ڈیٹ سروس نہیں",
+    "description": "Pricing terms for Capawesome App Update and App Review plugins, plan Plugins; from the dated comparison source"
+  }
+}

@@ -1,0 +1,29 @@
+---
+title: "CodePushGo et Native Update"
+sidebar_label: "CodePushGo"
+description: "CodePushGo chiffre les bundles React Native sur les canaux de développement, bêta et production. Notre SDK les signe sur Android."
+keywords: [alternative CodePushGo, mises à jour React Native]
+last_update:
+  date: 2026-11-20
+  author: Native Update team
+---
+
+import {CheckedLine, CompareFacts, RivalLink} from '@site/src/components/CompareFacts';
+
+# CodePushGo et Native Update
+
+<CheckedLine slug="codepushgo" />
+
+CodePushGo vend des mises à jour hébergées pour React Native, avec des canaux de développement, bêta et production et une livraison chiffrée, à 12 $ par mois facturés annuellement. Si votre application React Native se met à jour sur Android, comparez-le à notre SDK et aux autres services de la [liste](/compare). Si elle nécessite aussi des mises à jour iOS en direct, gardez pour l’instant un fournisseur iOS.
+
+## Signé, sans chiffrement
+
+Une application React Native sur Android peut passer au [SDK React Native](/frameworks/react-native), qui charge un bundle signé de Native Update et garde celui intégré dans l’APK comme solution de repli. Le volet iOS n’est pas encore prêt ; une application qui en dépend reste sur CodePushGo.
+
+La différence à connaître avant de migrer : CodePushGo chiffre les bundles pour que seule votre application puisse les lire. Nous les signons ; l’appareil refuse un bundle dont la signature ou la somme de vérification ne correspond pas. Le guide [Signature et intégrité](/concepts/bundle-integrity-and-signing) détaille ce que cela protège, et ce que cela ne protège pas. Des canaux développement, préproduction et production existent aussi ici.
+
+## Données vérifiées à la date indiquée
+
+Les pages de CodePushGo consultées ne précisaient pas le retour arrière automatique, les correctifs différentiels, l’auto-hébergement, les flux de mise à jour en boutique ou d’avis, les vérifications en arrière-plan, une CLI avec API HTTP de gestion, la prise en charge de Capacitor, Flutter ou des applications natives, ni une offre gratuite. Ces lignes ne figurent donc pas dans le tableau.
+
+<CompareFacts slug="codepushgo" hideNotStated />

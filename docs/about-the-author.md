@@ -2,8 +2,8 @@
 sidebar_position: 99
 slug: /about
 title: About Native Update
-description: Native Update is a SaaS product for Capacitor apps, built and maintained by the Native Update team. How to reach us, and how the plugin is licensed.
-keywords: [Native Update, native-update, Capacitor OTA updates, Native Update team, Native Update License]
+description: Native Update delivers signed live updates for Capacitor, React Native, Flutter and native Android apps. Learn how to reach the team and how the SDKs are licensed.
+keywords: [Native Update, native-update, Capacitor OTA updates, React Native OTA, Flutter updates, Native Update License]
 last_update:
   date: 2026-10-26
   author: Native Update team
@@ -11,11 +11,11 @@ last_update:
 
 # About Native Update
 
-Native Update ships a signed fix to every installed copy of your Capacitor app without waiting for store review, and tells you who has it. It's a SaaS product: a hosted service (dashboard, API, CLI) where you upload signed bundles, roll them out by percentage and pick a plan, plus the npm plugin [`native-update`](https://www.npmjs.com/package/native-update) your app installs to receive them.
+Native Update delivers signed live updates to supported apps without waiting for store review for every change. The hosted service provides a dashboard, API and CLI for uploading bundles and releasing them by channel and percentage. Apps receive them through the [Capacitor plugin](https://www.npmjs.com/package/native-update), the [React Native SDK](/frameworks/react-native), the [Flutter SDK](/frameworks/flutter) or the native Android SDK. The Capacitor plugin supports Android and iOS; the other three SDKs support Android today.
 
-Live updates carry web-layer changes; native changes still ship through the store.
+Live updates can carry web or JavaScript bundles, supported assets and Flutter Dart code in eligible sideloaded Android apps. Changes to compiled native code still need a new app binary.
 
-The Native Update team builds and maintains the service, the plugin and this documentation.
+The Native Update team builds and maintains the service, SDKs and this documentation.
 
 ## Reach us
 

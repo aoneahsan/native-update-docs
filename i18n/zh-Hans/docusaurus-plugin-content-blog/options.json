@@ -1,0 +1,14 @@
+{
+  "title": {
+    "message": "Native Update 发布说明",
+    "description": "The title for the blog used in SEO"
+  },
+  "description": {
+    "message": "native-update 各已发布版本的说明，最新的在前。",
+    "description": "The description for the blog used in SEO"
+  },
+  "sidebar.title": {
+    "message": "近期发布",
+    "description": "The label for the left sidebar"
+  }
+}

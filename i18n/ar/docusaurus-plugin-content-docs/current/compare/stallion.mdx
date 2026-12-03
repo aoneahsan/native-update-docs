@@ -1,0 +1,29 @@
+---
+title: "Stallion وNative Update"
+sidebar_label: "Stallion"
+description: "يستضيف Stallion تحديثات React Native بخطة مجانية تشمل 10,000 مستخدم نشط شهريًا وخيار تشغيل محلي. يعمل SDK لدينا على Android مع تراجع تلقائي. أسعار وحقائق مؤرخة."
+keywords: [بديل stallion, تحديثات react native ota المجانية]
+last_update:
+  date: 2026-11-20
+  author: Native Update team
+---
+
+import {CheckedLine, CompareFacts, RivalLink} from '@site/src/components/CompareFacts';
+
+# Stallion وNative Update
+
+<CheckedLine slug="stallion" />
+
+يوفّر Stallion تحديثات مستضافة لتطبيقات React Native، وتشمل خطته المجانية 10,000 مستخدم نشط شهريًا، وسجلات للتراجع، وخيار تشغيل محلي إذا تجاوزت احتياجاتك الخدمة المستضافة.
+
+## كيف يعمل التراجع؟
+
+يمكن نقل تطبيق React Native على Android إلى [SDK لـReact Native](/frameworks/react-native): يحمّل حزمة موقّعة، ويضمّ تدفقي تحديث Play والتقييم في الحزمة نفسها. جانب iOS غير جاهز؛ إذا احتجت إلى تحديثات iOS اليوم فابقَ على Stallion.
+
+التراجع هنا يتجاوز سجلًا تقرؤه لاحقًا. إذا لم تستدعِ الحزمة الجديدة `notifyAppReady()`، يعود التطبيق تلقائيًا إلى آخر حزمة سليمة بعد محاولتي تشغيل. يشرح [التراجع عن حزمة](/how-to/roll-back-bundle) التفاصيل والطريق اليدوي.
+
+## الحقائق وتاريخ التحقق
+
+لم تذكر صفحات Stallion التحقق من التوقيع على الجهاز، أو التراجع التلقائي، أو القنوات، أو التحديثات الجزئية، أو تدفق تحديث المتجر داخل التطبيق، أو طلب التقييم، أو الفحص في الخلفية، أو CLI مع API إدارة عبر HTTP، أو دعم Capacitor وFlutter والتطبيقات الأصلية. لذلك لم نضمّن صفوفًا لهذه البنود.
+
+<CompareFacts slug="stallion" hideNotStated />

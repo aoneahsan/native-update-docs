@@ -25,7 +25,7 @@ import type { ReviewResult, CanRequestReviewResult } from 'native-update';
 canRequestReview(): Promise<CanRequestReviewResult>
 ```
 
-Cheap pre-flight check. Returns whether **all** plugin-side throttles ([config](./config)) currently allow a review prompt. Does **not** call the platform — it cannot know about Apple's silent 3-per-365 cap.
+Cheap pre-flight check. Returns whether the plugin's own throttles ([config](./config)) currently allow a review request. It does not ask the platform whether a sheet would actually appear.
 
 **Returns** [`CanRequestReviewResult`](#canrequestreviewresult).
 
@@ -43,7 +43,6 @@ When `canRequest` is `false`, the `reason` field tells you which gate failed:
 - `'minimumDaysSinceInstall'` — too soon since first install
 - `'minimumDaysSinceLastPrompt'` — too soon since the last prompt
 - `'minimumLaunchCount'` — too few app launches
-- `'customTriggerNotMet'` — your custom trigger has not fired
 - `'platformNotSupported'` — the platform cannot show a native prompt (e.g. desktop web)
 
 ---
@@ -56,15 +55,15 @@ requestReview(): Promise<ReviewResult>
 
 Triggers the native review sheet. Calls `SKStoreReviewController.requestReview` on iOS and `ReviewManager.launchReviewFlow` on Android. The platform decides whether the user actually sees a sheet — neither API exposes that signal.
 
-**Returns** [`ReviewResult`](#reviewresult). The `displayed` field is best-effort: it is `true` when the platform call returned without error, **not** a confirmation that the sheet was visible.
+**Returns** [`ReviewResult`](#reviewresult). On native platforms, `shown` records whether the platform call completed; `displayed` is a compatibility alias. Neither field confirms that the sheet was visible.
 
 **Throws** `REVIEW_NOT_SUPPORTED` (Play Services missing on Android, jailbroken iOS without StoreKit), `CONDITIONS_NOT_MET` (plugin-side throttle blocked the call — same reasons `canRequestReview()` returns `false`).
 
 ```typescript
 try {
   const result = await NativeUpdate.requestReview();
-  if (result.displayed) {
-    console.log('[review] prompt fired (display not guaranteed)');
+  if (result.shown ?? result.displayed) {
+    console.log('[review] platform request completed (display not guaranteed)');
   } else {
     console.log('[review] declined to show:', result.reason);
   }
@@ -76,21 +75,20 @@ try {
 
 ### Recommended call site
 
-After a positive user signal — payment success, onboarding complete, sharing the app, an NPS-9 answer:
+After a neutral milestone that applies to every eligible user, such as completing a task:
 
 ```typescript
 async function maybeAskForReview() {
-  const { canRequest } = await NativeUpdate.canRequestReview();
-  if (!canRequest) return;
+  const availability = await NativeUpdate.canRequestReview();
+  if (!(availability.allowed ?? availability.canRequest)) return;
   await NativeUpdate.requestReview();
 }
 
-// Inside your "checkout success" handler:
-await trackPurchase(...);
-await maybeAskForReview();   // best-effort; never blocks the success UI
+// After a completed task, regardless of the user's rating or sentiment:
+void maybeAskForReview().catch(() => {}); // review never blocks the task UI
 ```
 
-Never `await` a review call inline with critical user flows — wrap it in a fire-and-forget that catches all errors. A failed review attempt should never break a purchase confirmation.
+Do not wait for a review call inside a critical user flow. Catch errors so a failed review request does not block the completed task.
 
 ---
 
@@ -101,6 +99,7 @@ Never `await` a review call inline with critical user flows — wrap it in a fir
 | Field | Type | Required | Description |
 |---|---|---|---|
 | `displayed` | `boolean` | yes | Best-effort. `true` when the platform call returned without error. **Not** a confirmation that the user saw the sheet — neither Apple nor Google exposes that signal. |
+| `shown` | `boolean` | native | Native wire field with the same best-effort meaning; use this first when present. |
 | `error` | `string` | no | Human-readable error if the platform call failed. |
 | `reason` | `string` | no | If `displayed: false`, why. Same set of values as [`CanRequestReviewResult.reason`](#canrequestreviewresult). |
 
@@ -109,6 +108,7 @@ Never `await` a review call inline with critical user flows — wrap it in a fir
 | Field | Type | Required | Description |
 |---|---|---|---|
 | `canRequest` | `boolean` | yes | `true` if all plugin-side throttles currently allow `requestReview()`. |
+| `allowed` | `boolean` | native | Native wire field for the same gate; use this first when present. |
 | `reason` | `string` | no | When `canRequest: false`, identifies which gate failed. |
 
 ---

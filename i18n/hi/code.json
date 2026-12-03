@@ -1,0 +1,939 @@
+{
+  "apps.title": {
+    "message": "Native Update कहाँ उपलब्ध है"
+  },
+  "apps.description": {
+    "message": "Native Update के उपलब्ध स्थान: npm पैकेज, डैशबोर्ड और ये दस्तावेज़।"
+  },
+  "apps.lead": {
+    "message": "npm से प्लगइन इंस्टॉल करें, डैशबोर्ड से रिलीज़ भेजें और इन दस्तावेज़ों को पास रखें।"
+  },
+  "apps.npm.text": {
+    "message": "Capacitor प्लगइन: हस्ताक्षरित OTA अपडेट, ऐप में Play अपडेट और समीक्षा का अनुरोध।"
+  },
+  "apps.npm.cta": {
+    "message": "npm पर देखें"
+  },
+  "apps.web.name": {
+    "message": "Native Update डैशबोर्ड"
+  },
+  "apps.web.title": {
+    "message": "डैशबोर्ड"
+  },
+  "apps.web.text": {
+    "message": "आपके ऐप, चैनल, बंडल, रिलीज़, योजनाएँ और कुंजियाँ।"
+  },
+  "apps.web.cta": {
+    "message": "डैशबोर्ड खोलें"
+  },
+  "apps.docs.name": {
+    "message": "दस्तावेज़"
+  },
+  "apps.docs.title": {
+    "message": "ये दस्तावेज़"
+  },
+  "apps.docs.text": {
+    "message": "त्वरित शुरुआत, SDK संदर्भ और CLI।"
+  },
+  "apps.current": {
+    "message": "आप अभी यही पढ़ रहे हैं"
+  },
+  "home.feature.ota.title": {
+    "message": "लाइव OTA बंडल अपडेट"
+  },
+  "home.feature.ota.body": {
+    "message": "ऐप को स्टोर में दोबारा जमा किए बिना इंस्टॉल किए गए Capacitor ऐप में JavaScript और संसाधन बदलें। चैनल, हस्ताक्षर, पिछले संस्करण पर लौटने की सुविधा और अखंडता जाँच शामिल हैं।"
+  },
+  "home.feature.store.title": {
+    "message": "ऐप के भीतर स्टोर अपडेट"
+  },
+  "home.feature.store.body": {
+    "message": "Android और iOS पर स्टोर का नया संस्करण जाँचें। Android पर Play का तत्काल या लचीला अपडेट माँगा जा सकता है; iOS पर App Store खुलता है।"
+  },
+  "home.feature.review.title": {
+    "message": "ऐप के भीतर समीक्षा का अनुरोध"
+  },
+  "home.feature.review.body": {
+    "message": "कोई काम पूरा होने के बाद मूल समीक्षा शीट का अनुरोध करें। प्लगइन स्थानीय अंतराल लागू करता है; शीट दिखाना स्टोर का निर्णय है।"
+  },
+  "home.feature.background.title": {
+    "message": "पृष्ठभूमि में अपडेट जाँच"
+  },
+  "home.feature.background.body": {
+    "message": "Android पर WorkManager और iOS पर BGTaskScheduler के ज़रिए बैटरी और नेटवर्क की स्थिति के अनुसार अपडेट उपलब्धता जाँचें। नोटिफ़िकेशन और शर्तें चुनी जा सकती हैं।"
+  },
+  "home.feature.signing.title": {
+    "message": "बंडल की अखंडता और हस्ताक्षर"
+  },
+  "home.feature.signing.body": {
+    "message": "SHA-256 / SHA-512 चेकसम और RSA-SHA256 हस्ताक्षर। डिवाइस पर सार्वजनिक कुंजी से सत्यापन। वैकल्पिक सर्टिफ़िकेट पिनिंग और हस्ताक्षर करने वाली CLI शामिल है।"
+  },
+  "home.feature.hosted.title": {
+    "message": "होस्टेड सेवा या अपना सर्वर"
+  },
+  "home.feature.hosted.body": {
+    "message": "Native Update की होस्टेड सेवा, डैशबोर्ड, चरणबद्ध वितरण और विश्लेषण का उपयोग करें; या दस्तावेज़ में दिए HTTP अनुबंध के अनुसार बने अपने सर्वर से प्लगइन जोड़ें।"
+  },
+  "home.brand": {
+    "message": "Native Update दस्तावेज़"
+  },
+  "home.tagline": {
+    "message": "Capacitor, React Native, Flutter और Android ऐप के लिए OTA अपडेट, स्टोर अपडेट और समीक्षा अनुरोध।"
+  },
+  "home.quickStart": {
+    "message": "त्वरित शुरुआत — 5 मिनट"
+  },
+  "home.installation": {
+    "message": "इंस्टॉलेशन"
+  },
+  "home.npm": {
+    "message": "npm पर देखें"
+  },
+  "home.dashboard": {
+    "message": "Native Update डैशबोर्ड"
+  },
+  "home.allApps": {
+    "message": "सभी ऐप →"
+  },
+  "home.builtBy": {
+    "message": "Native Update टीम ने बनाया और बनाए रखा है —"
+  },
+  "home.about": {
+    "message": "Native Update के बारे में"
+  },
+  "home.contact": {
+    "message": "संपर्क"
+  },
+  "home.meta.title": {
+    "message": "Native Update दस्तावेज़ — Capacitor, React Native, Flutter और Android के लिए OTA और ऐप अपडेट"
+  },
+  "home.meta.description": {
+    "message": "Native Update का दस्तावेज़: Capacitor ऐप के लिए OTA, स्टोर अपडेट और समीक्षा अनुरोध; React Native, Flutter और मूल Android ऐप के लिए Android समर्थन।"
+  },
+  "docs.compare.checked": {
+    "message": "आखिरी जाँच {date} को"
+  },
+  "docs.compare.col.plan": {
+    "message": "योजना"
+  },
+  "docs.compare.col.price": {
+    "message": "मूल्य"
+  },
+  "docs.compare.col.terms": {
+    "message": "शर्तें"
+  },
+  "docs.compare.source": {
+    "message": "स्रोत"
+  },
+  "docs.compare.col.feature": {
+    "message": "सुविधा"
+  },
+  "docs.compare.ours": {
+    "message": "Native Update"
+  },
+  "docs.compare.price.none": {
+    "message": "मूल्य नहीं दिया गया"
+  },
+  "docs.compare.status.yes": {
+    "message": "हाँ"
+  },
+  "docs.compare.status.no": {
+    "message": "नहीं"
+  },
+  "docs.compare.status.partial": {
+    "message": "कुछ हद तक"
+  },
+  "docs.compare.status.not_stated": {
+    "message": "जाँचे गए पन्नों पर नहीं बताया गया"
+  },
+  "docs.compare.costs": {
+    "message": "{name} के मूल्य"
+  },
+  "docs.compare.costs.ours": {
+    "message": "Native Update के मूल्य"
+  },
+  "docs.compare.features": {
+    "message": "सुविधाओं की तुलना"
+  },
+  "docs.compare.price.month": {
+    "message": "{amount} प्रति माह"
+  },
+  "docs.compare.price.seat": {
+    "message": "{amount} प्रति सीट प्रति माह, कम से कम {min} सीटें"
+  },
+  "docs.compare.price.once": {
+    "message": "{amount} एक बार"
+  },
+  "docs.compare.ours.apps": {
+    "message": "{count} ऐप"
+  },
+  "docs.compare.ours.apps.unlimited": {
+    "message": "असीमित ऐप"
+  },
+  "docs.compare.ours.mau": {
+    "message": "{count} मासिक सक्रिय उपयोगकर्ता"
+  },
+  "docs.compare.ours.mau.member": {
+    "message": "प्रति सदस्य {count} मासिक सक्रिय उपयोगकर्ता"
+  },
+  "docs.feed.item.published": {
+    "message": "{published_date} को प्रकाशित"
+  },
+  "docs.feed.title": {
+    "message": "फ़ीड"
+  },
+  "docs.feed.meta.description": {
+    "message": "Native Update की रिलीज़ जानकारी, नई से पुरानी; आपके फ़ीड रीडर के लिए RSS और Atom लिंक।"
+  },
+  "docs.feed.intro": {
+    "message": "Native Update की हर रिलीज़ पोस्ट, नई से पुरानी।"
+  },
+  "docs.feed.intro_with_posts": {
+    "message": "पहले Native Update की रिलीज़ पोस्ट और फिर टीम की पोस्ट, नई से पुरानी।"
+  },
+  "docs.feed.meta.description_with_posts": {
+    "message": "Native Update की रिलीज़ और टीम की पोस्ट, नई से पुरानी; फ़ीड रीडर के लिए RSS और Atom लिंक।"
+  },
+  "docs.feed.rss.heading": {
+    "message": "RSS से फ़ॉलो करें"
+  },
+  "docs.feed.rss.body": {
+    "message": "RSS नई पोस्ट की सूची है जिसे फ़ीड रीडर आपके लिए जाँचता है। नीचे का लिंक अपने रीडर में जोड़ें; हर नई रिलीज़ वहाँ अपने आप दिखेगी।"
+  },
+  "docs.feed.rss.link_label": {
+    "message": "RSS लिंक"
+  },
+  "docs.feed.copy": {
+    "message": "लिंक कॉपी करें"
+  },
+  "docs.feed.copied": {
+    "message": "कॉपी हो गया"
+  },
+  "docs.feed.copy_failed": {
+    "message": "कॉपी नहीं हो सका। लिंक चुनकर स्वयं कॉपी करें।"
+  },
+  "docs.feed.atom.label": {
+    "message": "Atom फ़ीड"
+  },
+  "docs.feed.atom.hint": {
+    "message": "वही पोस्ट Atom फ़ॉर्मेट में।"
+  },
+  "docs.feed.item.read": {
+    "message": "पोस्ट पढ़ें"
+  },
+  "docs.feed.posts.heading": {
+    "message": "टीम की पोस्ट"
+  },
+  "docs.feed.posts.body": {
+    "message": "हर पोस्ट में रिलीज़ प्रक्रिया का एक हिस्सा, नई से पुरानी क्रम में। इनके अलग RSS और Atom लिंक हैं।"
+  },
+  "docs.feed.posts.rss_label": {
+    "message": "पोस्ट का RSS फ़ीड"
+  },
+  "docs.feed.posts.atom_label": {
+    "message": "पोस्ट का Atom फ़ीड"
+  },
+  "docs.feed.empty.title": {
+    "message": "अभी कोई पोस्ट नहीं"
+  },
+  "docs.feed.empty.body": {
+    "message": "पहली पोस्ट प्रकाशित होने पर यहाँ और आपके फ़ीड रीडर में दिखेगी।"
+  },
+  "docs.sitemap.title": {
+    "message": "साइटमैप"
+  },
+  "docs.sitemap.meta.description": {
+    "message": "Native Update दस्तावेज़ के सभी पन्ने एक जगह, समूहों में और खोजने योग्य: शुरुआत, SDK और सर्वर संदर्भ, प्रबंधन API, गाइड और रिलीज़ जानकारी।"
+  },
+  "docs.sitemap.intro": {
+    "message": "Native Update दस्तावेज़ के सभी पन्ने, समूहों में और खोजने योग्य।"
+  },
+  "docs.sitemap.files.label": {
+    "message": "फ़ाइलें"
+  },
+  "docs.sitemap.file.sitemap_xml.label": {
+    "message": "sitemap.xml"
+  },
+  "docs.sitemap.file.sitemap_xml.hint": {
+    "message": "यही सूची, खोज इंजन के पढ़ने वाले फ़ॉर्मेट में।"
+  },
+  "docs.sitemap.file.feed_xml.label": {
+    "message": "feed.xml"
+  },
+  "docs.sitemap.file.feed_xml.hint": {
+    "message": "नई रिलीज़ पोस्ट, आपके फ़ीड रीडर के लिए।"
+  },
+  "docs.sitemap.file.rss.label": {
+    "message": "RSS फ़ीड"
+  },
+  "docs.sitemap.file.rss.hint": {
+    "message": "feed.xml वाली पोस्ट, ब्लॉग के पते पर।"
+  },
+  "docs.sitemap.file.atom.label": {
+    "message": "Atom फ़ीड"
+  },
+  "docs.sitemap.file.atom.hint": {
+    "message": "वही पोस्ट Atom फ़ॉर्मेट में।"
+  },
+  "docs.sitemap.file.posts_rss.label": {
+    "message": "पोस्ट का RSS फ़ीड"
+  },
+  "docs.sitemap.file.posts_rss.hint": {
+    "message": "फ़ीड रीडर के लिए टीम की पोस्ट।"
+  },
+  "docs.sitemap.file.posts_atom.label": {
+    "message": "पोस्ट का Atom फ़ीड"
+  },
+  "docs.sitemap.file.posts_atom.hint": {
+    "message": "टीम की पोस्ट Atom फ़ॉर्मेट में।"
+  },
+  "docs.sitemap.file.llms.label": {
+    "message": "llms.txt"
+  },
+  "docs.sitemap.file.llms.hint": {
+    "message": "दस्तावेज़ों का सामान्य पाठ में सार, हर पन्ने के लिंक सहित।"
+  },
+  "docs.sitemap.search.label": {
+    "message": "पन्ने खोजें"
+  },
+  "docs.sitemap.search.placeholder": {
+    "message": "“rollback” या “signing” खोजें"
+  },
+  "docs.sitemap.search.count": {
+    "message": "1 पन्ना|{count} पन्ने"
+  },
+  "docs.sitemap.search.count_query": {
+    "message": "“{query}” से 1 पन्ना मिला|“{query}” से {count} पन्ने मिले"
+  },
+  "docs.sitemap.group.docs": {
+    "message": "दस्तावेज़"
+  },
+  "docs.sitemap.group.posts": {
+    "message": "रिलीज़ जानकारी"
+  },
+  "docs.sitemap.group.team_posts": {
+    "message": "टीम की पोस्ट"
+  },
+  "docs.sitemap.empty.title": {
+    "message": "“{query}” से कोई पन्ना नहीं मिला"
+  },
+  "docs.sitemap.empty.body": {
+    "message": "छोटा शब्द खोजें या सभी पन्ने देखने के लिए खोज साफ़ करें।"
+  },
+  "docs.sitemap.empty.action": {
+    "message": "खोज साफ़ करें"
+  },
+  "theme.ErrorPageContent.title": {
+    "message": "यह पन्ना नहीं खुल सका।",
+    "description": "The title of the fallback page when the page crashed"
+  },
+  "theme.BackToTopButton.buttonAriaLabel": {
+    "message": "पन्ने के ऊपर लौटें",
+    "description": "The ARIA label for the back to top button"
+  },
+  "theme.blog.archive.title": {
+    "message": "संग्रह",
+    "description": "The page & hero title of the blog archive page"
+  },
+  "theme.blog.archive.description": {
+    "message": "संग्रह",
+    "description": "The page & hero description of the blog archive page"
+  },
+  "theme.blog.paginator.navAriaLabel": {
+    "message": "ब्लॉग सूची पेज नेविगेशन",
+    "description": "The ARIA label for the blog pagination"
+  },
+  "theme.blog.paginator.newerEntries": {
+    "message": "नए एंट्रीज़",
+    "description": "The label used to navigate to the newer blog posts page (previous page)"
+  },
+  "theme.blog.paginator.olderEntries": {
+    "message": "पुराने एंट्रीज़",
+    "description": "The label used to navigate to the older blog posts page (next page)"
+  },
+  "theme.blog.post.paginator.navAriaLabel": {
+    "message": "ब्लॉग पोस्ट पेज नेविगेशन",
+    "description": "The ARIA label for the blog posts pagination"
+  },
+  "theme.blog.post.paginator.newerPost": {
+    "message": "नए पोस्ट",
+    "description": "The blog post button label to navigate to the newer/previous post"
+  },
+  "theme.blog.post.paginator.olderPost": {
+    "message": "पुराने पोस्ट",
+    "description": "The blog post button label to navigate to the older/next post"
+  },
+  "theme.tags.tagsPageLink": {
+    "message": "सारे टैग देखें",
+    "description": "The label of the link targeting the tag list page"
+  },
+  "theme.colorToggle.ariaLabel.mode.system": {
+    "message": "सिस्टम मोड",
+    "description": "The name for the system color mode"
+  },
+  "theme.colorToggle.ariaLabel.mode.light": {
+    "message": "हल्का मोड",
+    "description": "The name for the light color mode"
+  },
+  "theme.colorToggle.ariaLabel.mode.dark": {
+    "message": "गहरा मोड",
+    "description": "The name for the dark color mode"
+  },
+  "theme.colorToggle.ariaLabel": {
+    "message": "हल्के और गहरे मोड में बदलें (अभी {mode})",
+    "description": "The ARIA label for the color mode toggle"
+  },
+  "theme.docs.breadcrumbs.navAriaLabel": {
+    "message": "पन्ने का क्रम",
+    "description": "The ARIA label for the breadcrumbs"
+  },
+  "theme.docs.paginator.navAriaLabel": {
+    "message": "डॉक्स पेज",
+    "description": "The ARIA label for the docs pagination"
+  },
+  "theme.docs.paginator.previous": {
+    "message": "पिछ्ला",
+    "description": "The label used to navigate to the previous doc"
+  },
+  "theme.docs.paginator.next": {
+    "message": "अगला",
+    "description": "The label used to navigate to the next doc"
+  },
+  "theme.docs.tagDocListPageTitle.nDocsTagged": {
+    "message": "एक दस्तावेज़ पर टैग|{count} दस्तावेज़ों पर टैग",
+    "description": "Pluralized label for \"{count} docs tagged\". Use as much plural forms (separated by \"|\") as your language support (see https://www.unicode.org/cldr/cldr-aux/charts/34/supplemental/language_plural_rules.html)"
+  },
+  "theme.docs.tagDocListPageTitle": {
+    "message": "“{tagName}” टैग वाले {nDocsTagged}",
+    "description": "The title of the page for a docs tag"
+  },
+  "theme.docs.versionBadge.label": {
+    "message": "संस्करण: {versionLabel}"
+  },
+  "theme.docs.versions.unreleasedVersionLabel": {
+    "message": "यह {siteTitle} {versionLabel} वर्जन के लिए प्रकाशित डॉक्यूमेंटेशन है।",
+    "description": "The label used to tell the user that he's browsing an unreleased doc version"
+  },
+  "theme.docs.versions.unmaintainedVersionLabel": {
+    "message": "यह {siteTitle} {versionLabel} के लिए डॉक्यूमेंटेशन है, जिसे अब सक्रिय रूप से नहीं बनाए रखा गया है।",
+    "description": "The label used to tell the user that he's browsing an unmaintained doc version"
+  },
+  "theme.docs.versions.latestVersionSuggestionLabel": {
+    "message": "अप-टू-डेट डॉक्यूमेंटेशन के लिए {latestVersionLink} ({versionLabel}) देखें।",
+    "description": "The label used to tell the user to check the latest version"
+  },
+  "theme.docs.versions.latestVersionLinkLabel": {
+    "message": "सबसे नया वर्जन",
+    "description": "The label used for the latest version suggestion link label"
+  },
+  "theme.common.editThisPage": {
+    "message": "इस पेज को बदलें",
+    "description": "The link label to edit the current page"
+  },
+  "theme.common.headingLinkTitle": {
+    "message": "{heading} का सीधा लिंक",
+    "description": "Title for link to heading"
+  },
+  "theme.lastUpdated.atDate": {
+    "message": " {date} पर",
+    "description": "The words used to describe on which date a page has been last updated"
+  },
+  "theme.lastUpdated.byUser": {
+    "message": " {user} द्वारा",
+    "description": "The words used to describe by who the page has been last updated"
+  },
+  "theme.lastUpdated.lastUpdatedAtBy": {
+    "message": "आखरी अपडेट{atDate}{byUser}",
+    "description": "The sentence used to display when a page has been last updated, and by who"
+  },
+  "theme.navbar.mobileVersionsDropdown.label": {
+    "message": "संस्करण",
+    "description": "The label for the navbar versions dropdown on mobile view"
+  },
+  "theme.NotFound.title": {
+    "message": "पेज नहीं मिला",
+    "description": "The title of the 404 page"
+  },
+  "theme.tags.tagsListLabel": {
+    "message": "टैग:",
+    "description": "The label alongside a tag list"
+  },
+  "theme.admonition.caution": {
+    "message": "सावधानी",
+    "description": "The default label used for the Caution admonition (:::caution)"
+  },
+  "theme.admonition.danger": {
+    "message": "खतरा",
+    "description": "The default label used for the Danger admonition (:::danger)"
+  },
+  "theme.admonition.info": {
+    "message": "जानकारी",
+    "description": "The default label used for the Info admonition (:::info)"
+  },
+  "theme.admonition.note": {
+    "message": "ध्यान दें",
+    "description": "The default label used for the Note admonition (:::note)"
+  },
+  "theme.admonition.tip": {
+    "message": "tip",
+    "description": "The default label used for the Tip admonition (:::tip)"
+  },
+  "theme.admonition.warning": {
+    "message": "चेतावनी",
+    "description": "The default label used for the Warning admonition (:::warning)"
+  },
+  "theme.AnnouncementBar.closeButtonAriaLabel": {
+    "message": "बंद करे",
+    "description": "The ARIA label for close button of announcement bar"
+  },
+  "theme.blog.sidebar.navAriaLabel": {
+    "message": "नया ब्लॉग पोस्ट नेविगेशन",
+    "description": "The ARIA label for recent posts in the blog sidebar"
+  },
+  "theme.DocSidebarItem.expandCategoryAriaLabel": {
+    "message": "“{label}” श्रेणी फैलाएँ",
+    "description": "The ARIA label to expand the sidebar category"
+  },
+  "theme.DocSidebarItem.collapseCategoryAriaLabel": {
+    "message": "“{label}” श्रेणी समेटें",
+    "description": "The ARIA label to collapse the sidebar category"
+  },
+  "theme.IconExternalLink.ariaLabel": {
+    "message": "(नए टैब में खुलता है)",
+    "description": "The ARIA label for the external link icon"
+  },
+  "theme.NavBar.navAriaLabel": {
+    "message": "मुख्य नेविगेशन",
+    "description": "The ARIA label for the main navigation"
+  },
+  "theme.navbar.mobileLanguageDropdown.label": {
+    "message": "भाषाएँ",
+    "description": "The label for the mobile language switcher dropdown"
+  },
+  "theme.NotFound.p1": {
+    "message": "हमें वह नहीं मिला, जिसकी आपको तलाश थी।",
+    "description": "The first paragraph of the 404 page"
+  },
+  "theme.NotFound.p2": {
+    "message": "कृपया उस साइट के मालिक से संपर्क करें जिसने आपको मूल URL से जोड़ा है और उन्हें बताएं कि उनका लिंक टूट गया है।",
+    "description": "The 2nd paragraph of the 404 page"
+  },
+  "theme.TOCCollapsible.toggleButtonLabel": {
+    "message": "इस पेज पर",
+    "description": "The label used by the button on the collapsible TOC component"
+  },
+  "theme.blog.post.readMore": {
+    "message": "और पढ़ें",
+    "description": "The label used in blog post item excerpts to link to full blog posts"
+  },
+  "theme.blog.post.readMoreLabel": {
+    "message": "{title} के बारे में और पढ़ें",
+    "description": "The ARIA label for the link to full blog posts from excerpts"
+  },
+  "theme.blog.post.readingTime.plurals": {
+    "message": "एक मिनट में पढ़ें|{readingTime} मिनट में पढ़ें",
+    "description": "Pluralized label for \"{readingTime} min read\". Use as much plural forms (separated by \"|\") as your language support (see https://www.unicode.org/cldr/cldr-aux/charts/34/supplemental/language_plural_rules.html)"
+  },
+  "theme.CodeBlock.copy": {
+    "message": "कॉपी",
+    "description": "The copy button label on code blocks"
+  },
+  "theme.CodeBlock.copied": {
+    "message": "कॉपीड",
+    "description": "The copied button label on code blocks"
+  },
+  "theme.CodeBlock.copyButtonAriaLabel": {
+    "message": "क्लिपबोर्ड पर कोड कॉपी करें",
+    "description": "The ARIA label for copy code blocks button"
+  },
+  "theme.CodeBlock.wordWrapToggle": {
+    "message": "लंबी पंक्तियाँ मोड़ें",
+    "description": "The title attribute for toggle word wrapping button of code block lines"
+  },
+  "theme.docs.breadcrumbs.home": {
+    "message": "मुखपृष्ठ",
+    "description": "The ARIA label for the home page in the breadcrumbs"
+  },
+  "theme.docs.sidebar.collapseButtonTitle": {
+    "message": "साइडबार बंद करें",
+    "description": "The title attribute for collapse button of doc sidebar"
+  },
+  "theme.docs.sidebar.collapseButtonAriaLabel": {
+    "message": "साइडबार बंद करें",
+    "description": "The title attribute for collapse button of doc sidebar"
+  },
+  "theme.docs.sidebar.navAriaLabel": {
+    "message": "दस्तावेज़ की साइडबार",
+    "description": "The ARIA label for the sidebar navigation"
+  },
+  "theme.docs.sidebar.closeSidebarButtonAriaLabel": {
+    "message": "नेविगेशन बार बंद करें",
+    "description": "The ARIA label for close button of mobile sidebar"
+  },
+  "theme.navbar.mobileSidebarSecondaryMenu.backButtonLabel": {
+    "message": "← मुख्य मेनू में वापस जाएं",
+    "description": "The label of the back button to return to main menu, inside the mobile navbar sidebar secondary menu (notably used to display the docs sidebar)"
+  },
+  "theme.docs.sidebar.toggleSidebarButtonAriaLabel": {
+    "message": "नेविगेशन बार दिखाएँ या छिपाएँ",
+    "description": "The ARIA label for hamburger menu button of mobile navigation"
+  },
+  "theme.navbar.mobileDropdown.collapseButton.expandAriaLabel": {
+    "message": "मेनू फैलाएँ",
+    "description": "The ARIA label of the button to expand the mobile dropdown navbar item"
+  },
+  "theme.navbar.mobileDropdown.collapseButton.collapseAriaLabel": {
+    "message": "मेनू समेटें",
+    "description": "The ARIA label of the button to collapse the mobile dropdown navbar item"
+  },
+  "theme.docs.sidebar.expandButtonTitle": {
+    "message": "साइडबार खोलें",
+    "description": "The ARIA label and title attribute for expand button of doc sidebar"
+  },
+  "theme.docs.sidebar.expandButtonAriaLabel": {
+    "message": "साइडबार खोलें",
+    "description": "The ARIA label and title attribute for expand button of doc sidebar"
+  },
+  "theme.SearchBar.noResultsText": {
+    "message": "कोई परिणाम नहीं"
+  },
+  "theme.SearchBar.seeAllOutsideContext": {
+    "message": "“{context}” के बाहर सभी परिणाम देखें"
+  },
+  "theme.SearchBar.searchInContext": {
+    "message": "“{context}” में सभी परिणाम देखें"
+  },
+  "theme.SearchBar.seeAll": {
+    "message": "सभी परिणाम देखें"
+  },
+  "theme.SearchBar.label": {
+    "message": "खोजें",
+    "description": "The ARIA label and placeholder for search button"
+  },
+  "theme.SearchPage.existingResultsTitle": {
+    "message": "“{query}” के खोज परिणाम",
+    "description": "The search page title for non-empty query"
+  },
+  "theme.SearchPage.emptyResultsTitle": {
+    "message": "दस्तावेज़ों में खोजें",
+    "description": "The search page title for empty query"
+  },
+  "theme.SearchPage.searchContext.everywhere": {
+    "message": "हर जगह"
+  },
+  "theme.SearchPage.documentsFound.plurals": {
+    "message": "1 दस्तावेज़ मिला|{count} दस्तावेज़ मिले",
+    "description": "Pluralized label for \"{count} documents found\". Use as much plural forms (separated by \"|\") as your language support (see https://www.unicode.org/cldr/cldr-aux/charts/34/supplemental/language_plural_rules.html)"
+  },
+  "theme.SearchPage.noResultsText": {
+    "message": "कोई दस्तावेज़ नहीं मिला",
+    "description": "The paragraph for empty search result"
+  },
+  "theme.blog.post.plurals": {
+    "message": "एक पोस्ट|{count} पोस्ट",
+    "description": "Pluralized label for \"{count} posts\". Use as much plural forms (separated by \"|\") as your language support (see https://www.unicode.org/cldr/cldr-aux/charts/34/supplemental/language_plural_rules.html)"
+  },
+  "theme.blog.tagTitle": {
+    "message": "{nPosts} पोस्ट \"{tagName}\" टैग के साथ",
+    "description": "The title of the page for a blog tag"
+  },
+  "theme.blog.author.pageTitle": {
+    "message": "{authorName} — {nPosts}",
+    "description": "The title of the page for a blog author"
+  },
+  "theme.blog.authorsList.pageTitle": {
+    "message": "लेखक",
+    "description": "The title of the authors page"
+  },
+  "theme.blog.authorsList.viewAll": {
+    "message": "View All Authors",
+    "description": "The label of the link targeting the blog authors page"
+  },
+  "theme.blog.author.noPosts": {
+    "message": "इस लेखक की अभी कोई पोस्ट नहीं है।",
+    "description": "The text for authors with 0 blog post"
+  },
+  "theme.contentVisibility.unlistedBanner.title": {
+    "message": "सूची से बाहर का पन्ना",
+    "description": "The unlisted content banner title"
+  },
+  "theme.contentVisibility.unlistedBanner.message": {
+    "message": "यह पन्ना सूची में नहीं है। खोज इंजन इसे अनुक्रमित नहीं करेंगे; सीधे लिंक वाले लोग ही इसे खोल सकेंगे।",
+    "description": "The unlisted content banner message"
+  },
+  "theme.contentVisibility.draftBanner.title": {
+    "message": "मसौदा पन्ना",
+    "description": "The draft content banner title"
+  },
+  "theme.contentVisibility.draftBanner.message": {
+    "message": "यह पन्ना मसौदा है। यह केवल विकास मोड में दिखेगा और प्रकाशित बिल्ड में शामिल नहीं होगा।",
+    "description": "The draft content banner message"
+  },
+  "theme.docs.DocCard.categoryDescription.plurals": {
+    "message": "1 विषय|{count} विषय",
+    "description": "The default description for a category card in the generated index about how many items this category includes"
+  },
+  "theme.ErrorPageContent.tryAgain": {
+    "message": "फिर कोशिश करें",
+    "description": "The label of the button to try again rendering when the React error boundary captures an error"
+  },
+  "theme.common.skipToMainContent": {
+    "message": "मुख्य कंटेंट तक स्किप करें",
+    "description": "The skip to content label used for accessibility, allowing to rapidly navigate to main content with keyboard tab/enter navigation"
+  },
+  "theme.tags.tagsPageTitle": {
+    "message": "टैग",
+    "description": "The title of the tag list page"
+  },
+  "docs.compare.feature.ota": {
+    "message": "वेब बंडल के OTA अपडेट"
+  },
+  "docs.compare.feature.signing": {
+    "message": "डिवाइस पर सत्यापित हस्ताक्षरित बंडल"
+  },
+  "docs.compare.feature.auto_rollback": {
+    "message": "बंडल शुरू न होने पर अपने आप पुराने संस्करण पर लौटना"
+  },
+  "docs.compare.feature.manual_rollback": {
+    "message": "डैशबोर्ड या CLI से पुराने संस्करण पर लौटना"
+  },
+  "docs.compare.feature.rollout": {
+    "message": "चुने हुए प्रतिशत डिवाइसों तक वितरण"
+  },
+  "docs.compare.feature.channels": {
+    "message": "चैनल (विकास, परीक्षण, उत्पादन)"
+  },
+  "docs.compare.feature.delta": {
+    "message": "केवल बदली फ़ाइलों वाले अपडेट"
+  },
+  "docs.compare.feature.own_server": {
+    "message": "अपना सर्वर या स्वयं होस्टिंग"
+  },
+  "docs.compare.feature.store_update": {
+    "message": "ऐप के भीतर स्टोर अपडेट की प्रक्रिया"
+  },
+  "docs.compare.feature.review": {
+    "message": "ऐप के भीतर समीक्षा का अनुरोध"
+  },
+  "docs.compare.feature.background": {
+    "message": "पृष्ठभूमि में अपडेट की जाँच"
+  },
+  "docs.compare.feature.cli_api": {
+    "message": "CLI और प्रबंधन HTTP API"
+  },
+  "docs.compare.feature.capacitor": {
+    "message": "Capacitor ऐप"
+  },
+  "docs.compare.feature.react_native": {
+    "message": "React Native ऐप"
+  },
+  "docs.compare.feature.flutter": {
+    "message": "Flutter ऐप"
+  },
+  "docs.compare.feature.native": {
+    "message": "नेटिव Android और iOS ऐप"
+  },
+  "docs.compare.feature.free_plan": {
+    "message": "मुफ़्त योजना"
+  },
+  "docs.compare.note.capgo.0": {
+    "message": "$146 का सालाना बिल; 2,000 MAU, 100 GiB/माह",
+    "description": "Pricing terms for Capgo, plan Solo; from the dated comparison source"
+  },
+  "docs.compare.note.capgo.1": {
+    "message": "$396 का सालाना बिल; 10,000 MAU",
+    "description": "Pricing terms for Capgo, plan Maker; from the dated comparison source"
+  },
+  "docs.compare.note.capgo.2": {
+    "message": "$998 का सालाना बिल; 100,000 MAU",
+    "description": "Pricing terms for Capgo, plan Team; from the dated comparison source"
+  },
+  "docs.compare.note.capgo.3": {
+    "message": "$249/माह से शुरू; 1,000,000+ MAU",
+    "description": "Pricing terms for Capgo, plan Enterprise; from the dated comparison source"
+  },
+  "docs.compare.note.capgo.4": {
+    "message": "$5 का प्रीपेड क्रेडिट 12 महीने तक मान्य; सदस्यता नहीं",
+    "description": "Pricing terms for Capgo, plan Pay as you go; from the dated comparison source"
+  },
+  "docs.compare.note.capawesome-cloud.0": {
+    "message": "$90 सालाना; 1K MAU, 100 GB ट्रांसफ़र",
+    "description": "Pricing terms for Capawesome Cloud Live Updates, plan Starter; from the dated comparison source"
+  },
+  "docs.compare.note.capawesome-cloud.1": {
+    "message": "$290 सालाना; 10K MAU, 1 TB",
+    "description": "Pricing terms for Capawesome Cloud Live Updates, plan Professional; from the dated comparison source"
+  },
+  "docs.compare.note.capawesome-cloud.2": {
+    "message": "$790 सालाना; 50K MAU, 3 TB",
+    "description": "Pricing terms for Capawesome Cloud Live Updates, plan Team; from the dated comparison source"
+  },
+  "docs.compare.note.capawesome-cloud.3": {
+    "message": "$2,490 सालाना; 250K MAU, 10 TB",
+    "description": "Pricing terms for Capawesome Cloud Live Updates, plan Business; from the dated comparison source"
+  },
+  "docs.compare.note.capawesome-cloud.4": {
+    "message": "कीमत पूछने पर उपलब्ध",
+    "description": "Pricing terms for Capawesome Cloud Live Updates, plan Enterprise; from the dated comparison source"
+  },
+  "docs.compare.note.ionic-appflow.0": {
+    "message": "कीमत पूछने पर उपलब्ध; नए ग्राहकों को बिक्री 2025-02-11 से बंद, मौजूदा ग्राहकों की पहुँच 2027-12-31 तक बनी रहेगी",
+    "description": "Pricing terms for Ionic Appflow, plan All plans; from the dated comparison source"
+  },
+  "docs.compare.note.expo-eas-update.0": {
+    "message": "1,000 MAU शामिल",
+    "description": "Pricing terms for Expo EAS Update, plan Free; from the dated comparison source"
+  },
+  "docs.compare.note.expo-eas-update.1": {
+    "message": "अतिरिक्त उपयोग का शुल्क; 3,000 MAU शामिल, उसके बाद घटते स्तरों पर $0.005 प्रति MAU",
+    "description": "Pricing terms for Expo EAS Update, plan Starter; from the dated comparison source"
+  },
+  "docs.compare.note.expo-eas-update.2": {
+    "message": "अतिरिक्त उपयोग का शुल्क; 50,000 MAU शामिल",
+    "description": "Pricing terms for Expo EAS Update, plan Production; from the dated comparison source"
+  },
+  "docs.compare.note.expo-eas-update.3": {
+    "message": "कीमत पूछने पर उपलब्ध",
+    "description": "Pricing terms for Expo EAS Update, plan Enterprise; from the dated comparison source"
+  },
+  "docs.compare.note.shorebird.0": {
+    "message": "5,000 पैच इंस्टॉल/माह",
+    "description": "Pricing terms for Shorebird, plan Hobby; from the dated comparison source"
+  },
+  "docs.compare.note.shorebird.1": {
+    "message": "$240 का सालाना बिल; 50,000 पैच इंस्टॉल/माह, सीमा से आगे हर 2,500 पर $1",
+    "description": "Pricing terms for Shorebird, plan Pro; from the dated comparison source"
+  },
+  "docs.compare.note.shorebird.2": {
+    "message": "$4,800 का सालाना बिल; 1,000,000 पैच इंस्टॉल/माह",
+    "description": "Pricing terms for Shorebird, plan Business; from the dated comparison source"
+  },
+  "docs.compare.note.shorebird.3": {
+    "message": "कीमत पूछने पर उपलब्ध",
+    "description": "Pricing terms for Shorebird, plan Enterprise; from the dated comparison source"
+  },
+  "docs.compare.note.revopush.0": {
+    "message": "1K MAU तक, 10 GB आउटगोइंग डेटा",
+    "description": "Pricing terms for Revopush, plan Starter; from the dated comparison source"
+  },
+  "docs.compare.note.revopush.1": {
+    "message": "50K MAU तक, 100 GB आउटगोइंग डेटा; सालाना विकल्प पर 10% बचत बताई गई है, राशि नहीं दिखाई गई",
+    "description": "Pricing terms for Revopush, plan Startup; from the dated comparison source"
+  },
+  "docs.compare.note.revopush.2": {
+    "message": "300K MAU तक",
+    "description": "Pricing terms for Revopush, plan Growing; from the dated comparison source"
+  },
+  "docs.compare.note.revopush.3": {
+    "message": "500K MAU तक",
+    "description": "Pricing terms for Revopush, plan Business; from the dated comparison source"
+  },
+  "docs.compare.note.revopush.4": {
+    "message": "1M MAU तक",
+    "description": "Pricing terms for Revopush, plan Professional; from the dated comparison source"
+  },
+  "docs.compare.note.revopush.5": {
+    "message": "कीमत पूछने पर उपलब्ध",
+    "description": "Pricing terms for Revopush, plan Enterprise; from the dated comparison source"
+  },
+  "docs.compare.note.codepushgo.0": {
+    "message": "सालाना बिल $146; 2,000 MAU; मासिक बिल की कीमत नहीं दिखाई गई",
+    "description": "Pricing terms for CodePushGo, plan Solo; from the dated comparison source"
+  },
+  "docs.compare.note.codepushgo.1": {
+    "message": "सालाना बिल $396; 10,000 MAU",
+    "description": "Pricing terms for CodePushGo, plan Maker; from the dated comparison source"
+  },
+  "docs.compare.note.codepushgo.2": {
+    "message": "सालाना बिल $998; 100,000 MAU",
+    "description": "Pricing terms for CodePushGo, plan Team; from the dated comparison source"
+  },
+  "docs.compare.note.codepushgo.3": {
+    "message": "सालाना बिल $2,490 से शुरू",
+    "description": "Pricing terms for CodePushGo, plan Enterprise; from the dated comparison source"
+  },
+  "docs.compare.note.cresc.0": {
+    "message": "1K क्वेरी/दिन, 3 ऐप",
+    "description": "Pricing terms for Cresc, plan Free; from the dated comparison source"
+  },
+  "docs.compare.note.cresc.1": {
+    "message": "10K क्वेरी/दिन, 5 ऐप",
+    "description": "Pricing terms for Cresc, plan Standard; from the dated comparison source"
+  },
+  "docs.compare.note.cresc.2": {
+    "message": "100K क्वेरी/दिन, 10 ऐप",
+    "description": "Pricing terms for Cresc, plan Premium; from the dated comparison source"
+  },
+  "docs.compare.note.cresc.3": {
+    "message": "1M क्वेरी/दिन, 50 ऐप",
+    "description": "Pricing terms for Cresc, plan Pro; from the dated comparison source"
+  },
+  "docs.compare.note.cresc.4": {
+    "message": "10M क्वेरी/दिन",
+    "description": "Pricing terms for Cresc, plan Max; from the dated comparison source"
+  },
+  "docs.compare.note.cresc.5": {
+    "message": "100M क्वेरी/दिन",
+    "description": "Pricing terms for Cresc, plan Ultra; from the dated comparison source"
+  },
+  "docs.compare.note.stallion.0": {
+    "message": "10,000 MAU, 50 GB डाउनलोड/माह",
+    "description": "Pricing terms for Stallion, plan Free; from the dated comparison source"
+  },
+  "docs.compare.note.stallion.1": {
+    "message": "पेज पर $51/माह के पास $64 कटा हुआ दिखता है; 100,000 MAU, 2 TB डाउनलोड/माह",
+    "description": "Pricing terms for Stallion, plan Pro; from the dated comparison source"
+  },
+  "docs.compare.note.stallion.2": {
+    "message": "कीमत पूछने पर उपलब्ध; 1,000,000+ MAU",
+    "description": "Pricing terms for Stallion, plan Enterprise; from the dated comparison source"
+  },
+  "docs.compare.note.stallion.3": {
+    "message": "कीमत पूछने पर उपलब्ध",
+    "description": "Pricing terms for Stallion, plan On-Premise; from the dated comparison source"
+  },
+  "docs.compare.note.codemagic-patch.0": {
+    "message": "पहले 100K MAU मुफ़्त, फिर प्रत्येक अतिरिक्त 100K MAU पर $99/माह",
+    "description": "Pricing terms for Codemagic Patch, plan Hosted Patch; from the dated comparison source"
+  },
+  "docs.compare.note.codemagic-patch.1": {
+    "message": "कीमत पूछने पर उपलब्ध; Patch पेज पर कीमत नहीं बताई गई",
+    "description": "Pricing terms for Codemagic Patch, plan Self-hosted; from the dated comparison source"
+  },
+  "docs.compare.note.appcircle-codepush.0": {
+    "message": "कीमत पूछने पर उपलब्ध; Always Free और सालाना लाइसेंस का उल्लेख है, राशि प्रकाशित नहीं है",
+    "description": "Pricing terms for Appcircle CodePush, plan Starter; from the dated comparison source"
+  },
+  "docs.compare.note.appcircle-codepush.1": {
+    "message": "कीमत पूछने पर उपलब्ध",
+    "description": "Pricing terms for Appcircle CodePush, plan Corporate; from the dated comparison source"
+  },
+  "docs.compare.note.appsonair.0": {
+    "message": "10 CodePush रिलीज़/माह, 1,000 बंडल डाउनलोड/माह, 1 ऐप",
+    "description": "Pricing terms for AppsOnAir, plan Free; from the dated comparison source"
+  },
+  "docs.compare.note.appsonair.1": {
+    "message": "कीमत पूछने पर उपलब्ध: पेज इस प्लान के लिए एक से अधिक मासिक राशियाँ दिखाता है; 500,000 बंडल डाउनलोड/माह",
+    "description": "Pricing terms for AppsOnAir, plan Pro; from the dated comparison source"
+  },
+  "docs.compare.note.appsonair.2": {
+    "message": "कीमत पूछने पर उपलब्ध: पेज इस प्लान के लिए एक से अधिक मासिक राशियाँ दिखाता है; 2,000,000 बंडल डाउनलोड/माह",
+    "description": "Pricing terms for AppsOnAir, plan Pro Plus; from the dated comparison source"
+  },
+  "docs.compare.note.appsonair.3": {
+    "message": "कीमत पूछने पर उपलब्ध",
+    "description": "Pricing terms for AppsOnAir, plan Enterprise; from the dated comparison source"
+  },
+  "docs.compare.note.hot-updater.0": {
+    "message": "होस्टेड सेवा को फिर बेचने की शर्त वाला MIT लाइसेंस; अपने क्लाउड बिल आप चुकाते हैं",
+    "description": "Pricing terms for Hot Updater, plan Self-hosted; from the dated comparison source"
+  },
+  "docs.compare.note.code-push-server.0": {
+    "message": "MIT; रिपॉज़िटरी 2025-05-20 को आर्काइव हुई; होस्टेड App Center CodePush 2025-03-31 को बंद हुआ",
+    "description": "Pricing terms for Microsoft code-push-server, plan Self-hosted; from the dated comparison source"
+  },
+  "docs.compare.note.capawesome-app-update-review.0": {
+    "message": "npm पर MIT; इन दो पैकेजों में लाइव अपडेट सेवा नहीं है",
+    "description": "Pricing terms for Capawesome App Update and App Review plugins, plan Plugins; from the dated comparison source"
+  }
+}

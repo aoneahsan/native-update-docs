@@ -1,0 +1,29 @@
+---
+title: "StallionとNative Update"
+sidebar_label: "Stallion"
+description: "Stallionは月間アクティブユーザー10,000人まで無料のReact Native更新とオンプレミス運用を提供します。Native UpdateのReact Native SDKはAndroidで自動ロールバックに対応します。出典付きの料金と機能を比較。"
+keywords: [Stallionの代替, React Nativeの無料OTA]
+last_update:
+  date: 2026-11-20
+  author: Native Update team
+---
+
+import {CheckedLine, CompareFacts, RivalLink} from '@site/src/components/CompareFacts';
+
+# StallionとNative Update
+
+<CheckedLine slug="stallion" />
+
+Stallionはホスト型のReact Native更新を提供します。無料プランでは月間アクティブユーザー10,000人まで利用でき、ロールバックのログがあります。ホスト型の規模を超えた場合にはオンプレミス運用も選べます。
+
+## 自動で戻る仕組み
+
+Android上のReact Nativeアプリなら移行できます。[React Native SDK](/frameworks/react-native)が署名付きバンドルを読み込み、Play更新とレビューのフローも同じパッケージに含まれます。iOS対応はまだ完成していません。現在iOSの更新が必要なアプリはStallionを使い続けてください。
+
+ロールバックは、後から読むログとは異なります。`notifyAppReady()`を呼び出さないバンドルは、2回の起動後に自動で前回正常だったバンドルへ戻ります。手動で戻す方法も[バンドルのロールバック](/how-to/roll-back-bundle)で説明しています。
+
+## 確認日付きの事実
+
+Stallionのページには、端末側での署名検証、自動ロールバック、チャネル、差分更新、アプリ内ストア更新、レビューの案内、バックグラウンド確認、CLIとHTTP管理API、Capacitor・Flutter・ネイティブアプリへの対応の記載がありませんでした。そのため、これらの行は掲載していません。
+
+<CompareFacts slug="stallion" hideNotStated />

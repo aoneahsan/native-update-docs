@@ -1,0 +1,29 @@
+---
+title: "Revopush और Native Update"
+sidebar_label: "Revopush"
+description: "App Center छोड़ रहे React Native ऐप के CodePush SDK calls Revopush बनाए रखता है। हमारे Android React Native SDK की API अलग है। CodePush migration guide सहित तुलना।"
+keywords: [revopush alternative, codepush react native]
+last_update:
+  date: 2026-11-20
+  author: Native Update team
+---
+
+import {CheckedLine, CompareFacts, RivalLink} from '@site/src/components/CompareFacts';
+
+# Revopush और Native Update
+
+<CheckedLine slug="revopush" />
+
+Revopush CodePush के साथ संगत सेवा है। Microsoft के बंद App Center से हटने वाला React Native ऐप, Expo सहित, वही SDK calls रख सकता है। हमारा SDK ऐसा नहीं करता; उसकी अपनी API है।
+
+## App Center से आगे
+
+Android के ऐसे React Native ऐप में जो कुछ calls बदल सकता है, [React Native SDK](/frameworks/react-native) हस्ताक्षरित बंडल शुरुआत में लोड करता है, दो अपुष्ट शुरुआत के बाद वापस लौटता है और Play अपडेट व समीक्षा प्रक्रिया देता है। यदि CodePush calls रखना ज़रूरी है या आज iOS अपडेट चाहिए, Revopush चुनें।
+
+App Center से हटाया गया ऐप Capacitor या Cordova था तो मामला अलग है। [CodePush से माइग्रेशन](/how-to/migrate-from-codepush) प्रत्येक call की तुलना करता है और पुराने प्लगइन को हटाने तक दोनों साथ चलाता है।
+
+## दिनांक सहित तथ्य
+
+Revopush के पन्नों पर अपने आप rollback, चैनल, delta अपडेट, ऐप के भीतर स्टोर अपडेट, समीक्षा अनुरोध, पृष्ठभूमि जाँच, CLI के साथ HTTP प्रबंधन API या Capacitor, Flutter और मूल ऐप समर्थन नहीं बताया गया। इसलिए वे पंक्तियाँ नीचे नहीं हैं।
+
+<CompareFacts slug="revopush" hideNotStated />

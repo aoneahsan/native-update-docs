@@ -1,0 +1,27 @@
+---
+title: "Shorebird اور Native Update"
+sidebar_label: "Shorebird"
+description: "Shorebird ہر پلیٹ فارم پر compiled Dart میں patch لگاتا ہے۔ Native Update، Android پر Flutter ایپس کو دستخط شدہ فائلیں اور sideloaded builds کو Dart کوڈ پہنچاتا ہے۔ تاریخ سمیت قیمتیں اور خصوصیات۔"
+keywords: [shorebird alternative, flutter code push, capacitor ota]
+last_update:
+  date: 2026-11-20
+  author: Native Update team
+---
+
+import {CheckedLine, CompareFacts, RivalLink} from '@site/src/components/CompareFacts';
+
+# Shorebird اور Native Update
+
+<CheckedLine slug="shorebird" />
+
+Shorebird، Flutter ایپس کے compiled Dart میں patch لگاتا ہے، اور اس کے مفت Hobby پلان میں ماہانہ 5,000 patch تنصیبات شامل ہیں۔ ہماری طرح ویب بنڈل اپ ڈیٹ کرنے والا یہ کام نہیں کر سکتا، کیونکہ Capacitor بنڈل HTML، CSS اور JavaScript ہوتا ہے جبکہ Flutter ریلیز مختلف ہوتی ہے۔
+
+## Flutter کے دو مختلف کام
+
+Shorebird، App Store اور Google Play سے نصب ایپس کے Dart کوڈ میں patch لگاتا ہے۔ ہم Google Play سے آئی ایپ میں ڈاؤن لوڈ کیا ہوا کوڈ نہیں چلاتے، اور ہمارا Flutter پیکیج ابھی iOS ایپس اپ ڈیٹ نہیں کرتا۔ ایسی تنصیبات کے لیے Shorebird موزوں ہے۔
+
+[Flutter SDK](/frameworks/flutter) دو دوسرے کام کرتا ہے۔ ہر Android تنصیب میں Flutter ایپ کی پڑھی جانے والی فائلیں، مثلاً تصاویر، config اور عبارت، تبدیل کرتا ہے؛ ہر cold start پر دستخط اور سالمیت چیک کرتا ہے۔ آپ خود تقسیم کردہ ایپ (براہِ راست APK، ادارے میں ترسیل، ٹیسٹ گروپ) کے لیے Dart کوڈ بھی تبدیل کر سکتے ہیں: [`bundle flutter-patch`](/reference/cli/bundle-flutter-patch) ریلیز APK کو ایسا patch بناتا ہے جو صرف اسی Flutter engine پر چلتا ہے جس کے لیے اسے بنایا گیا تھا۔
+
+## تاریخ سمیت حقائق
+
+<CompareFacts slug="shorebird" />

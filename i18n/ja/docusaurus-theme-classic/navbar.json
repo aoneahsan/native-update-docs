@@ -1,0 +1,38 @@
+{
+  "title": {
+    "message": "Native Update",
+    "description": "The title in the navbar"
+  },
+  "logo.alt": {
+    "message": "Native Updateのロゴ",
+    "description": "The alt text of navbar logo"
+  },
+  "item.label.Docs": {
+    "message": "ドキュメント",
+    "description": "Navbar item with label Docs"
+  },
+  "item.label.Quick Start": {
+    "message": "クイックスタート",
+    "description": "Navbar item with label Quick Start"
+  },
+  "item.label.About": {
+    "message": "概要",
+    "description": "Navbar item with label About"
+  },
+  "item.label.Get Native Update": {
+    "message": "Native Updateを入手",
+    "description": "Navbar item with label Get Native Update"
+  },
+  "item.label.npm": {
+    "message": "npm",
+    "description": "Navbar item with label npm"
+  },
+  "item.label.Native Update dashboard": {
+    "message": "Native Updateダッシュボード",
+    "description": "Navbar item with label Native Update dashboard"
+  },
+  "item.label.All apps": {
+    "message": "すべての入手先",
+    "description": "Navbar item with label All apps"
+  }
+}

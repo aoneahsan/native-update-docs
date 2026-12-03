@@ -10,7 +10,7 @@ last_update:
 
 # Security — Certificate Pinning
 
-**Certificate pinning binds your app to one (or a small set) of TLS certificates so that even a compromised certificate authority cannot serve a rogue cert for your update domain.** Configure it under `SecurityConfig.certificatePinning` in your `PluginInitConfig`. The SDK refuses to connect to your update server if the presented certificate's SHA-256 fingerprint does not match one of the configured pins.
+**Certificate pinning binds your app to one or more public keys in the server's TLS certificate chain.** Configure it under `SecurityConfig.certificatePinning` in your `PluginInitConfig`. The native SDK compares `sha256/<base64>` SPKI hashes, rather than fingerprints of the complete certificate.
 
 ```typescript
 import type { CertificatePinning, CertificatePin } from 'native-update';
@@ -46,7 +46,7 @@ interface CertificatePin {
 | Field | Type | Required | Description |
 |---|---|---|---|
 | `hostname` | `string` | yes | Exact hostname to pin (no wildcards, no port). Matched against the URL host of every request. |
-| `sha256` | `string[]` | yes | One or more **base64-encoded** SHA-256 fingerprints of the server's leaf or intermediate certificate's public key (SPKI). |
+| `sha256` | `string[]` | yes | One or more SHA-256 SPKI hashes in `sha256/<base64>` format, from a leaf or intermediate certificate in the validated chain. |
 
 **Always pin at least two values per hostname** — the active certificate and a backup. Without a backup, your next certificate renewal breaks your app for everyone on the old binary.
 
@@ -67,9 +67,9 @@ openssl s_client -servername "$HOST" -connect "$HOST:$PORT" </dev/null 2>/dev/nu
   | openssl enc -base64
 ```
 
-Output is a single line — that is your pin string. Repeat for the backup certificate (typically your CA's intermediate, or a second leaf cert held in cold storage).
+Prefix the output with `sha256/` for the config value. Repeat for a backup public key, such as the current intermediate CA or another leaf key you can deploy.
 
-For a multi-cert chain, run against each cert in the chain (`openssl s_client -showcerts`) and pick the one(s) you want to pin. Pinning the **leaf** cert is most restrictive but renews most often. Pinning the **intermediate** is more permissive but survives leaf renewal.
+For a multi-cert chain, run against each cert in the chain (`openssl s_client -showcerts`) and pick the one(s) you want to pin. Pinning the **leaf public key** is most restrictive; renewal only changes the pin if the key changes. Pinning an **intermediate public key** is more permissive and can survive leaf-key rotation.
 
 ---
 
@@ -82,14 +82,8 @@ const certificatePinning: CertificatePinning = {
     {
       hostname: 'updates.yourdomain.com',
       sha256: [
-        'MTIzNDU2Nzg5MGFiY2RlZjEyMzQ1Njc4OTBhYmNkZWYxMjM0NTY3ODkwYWI=', // current leaf
-        'YWJjZGVmMTIzNDU2Nzg5MGFiY2RlZjEyMzQ1Njc4OTBhYmNkZWYxMjM0NTY=', // backup intermediate
-      ],
-    },
-    {
-      hostname: 'cdn.yourdomain.com',
-      sha256: [
-        'YWJjZGVmMTIzNDU2Nzg5MGFiY2RlZjEyMzQ1Njc4OTBhYmNkZWYxMjM0NTY=',
+        import.meta.env.VITE_UPDATE_TLS_PIN_CURRENT,
+        import.meta.env.VITE_UPDATE_TLS_PIN_BACKUP,
       ],
     },
   ],
@@ -113,11 +107,11 @@ When a connection fails the pin check, the SDK throws `INVALID_CERTIFICATE`. Wit
 
 A pinning rollout that goes wrong locks every user out of updates until they install a new binary. Three habits prevent that:
 
-1. **Pin two certificates from day one.** Active leaf + backup intermediate (or two backup leafs you hold in escrow).
-2. **Renew certs before they expire.** The day a pinned cert expires, every device on the old binary stops talking to your server. Calendar this to renew with at least 60 days of headroom.
+1. **Pin two public keys from day one.** Use the active leaf and a backup key, or a stable intermediate and its planned replacement.
+2. **Plan certificate and key rotation.** A renewed leaf can keep the same public key; a changed key needs a matching pin already shipped in the app. Check the full validated chain before removing an old pin.
 3. **Ship pin changes in a versioned binary.** When you rotate a pin, ship the new pin in your next App Store / Play Store release **before** you retire the old certificate. Devices on older binaries continue to work because the old cert is still valid.
 
-The CodePush retrospective from 2017 ([archived AppCenter docs](https://learn.microsoft.com/en-us/appcenter/distribution/codepush/)) and the Square engineering blog post on pinning rollback both call out the same pattern: pinning failures are the most common cause of self-inflicted update outages.
+Pinning makes certificate rotation an app-release concern. Test the backup pin and keep a way to ship a new binary if both pins become invalid.
 
 ---
 
@@ -131,7 +125,7 @@ The CodePush retrospective from 2017 ([archived AppCenter docs](https://learn.mi
 
 ### Can I pin to a Let's Encrypt certificate?
 
-Yes, but expect to update the pin every 90 days when Let's Encrypt renews. Most teams pin to the issuer (Let's Encrypt's `R3` or `R10` intermediate) rather than the leaf for that reason — the intermediate rotates on a multi-year cadence.
+Yes. The pin covers the certificate's public key, not its expiry date. A renewed Let's Encrypt certificate can keep the same key and pin; a new key needs a matching pin already shipped in the app. Some teams pin a validated intermediate instead, accepting broader trust. Check the actual chain and your key-rotation plan before choosing.
 
 ### What if a pin check fails — does my app crash?
 
@@ -143,7 +137,7 @@ The plugin does not implement HPKP report-uri reporting. Use `logSecurityEvents:
 
 ### Does pinning protect bundle integrity?
 
-Pinning protects the *transport* — it makes sure the bytes came from your server unmodified. Bundle integrity (the bytes are what you intended them to be) is enforced separately by the checksum + signature layer. Both are important and they protect different things.
+Pinning restricts which TLS public keys the app accepts for its update connection. It does not prove that a server or storage provider supplied the bundle you intended. The checksum detects changes relative to update metadata; a signature verified against a trusted app key can authenticate the bundle bytes when signature verification is configured.
 
 ### Will pinning break under a network captive portal?
 

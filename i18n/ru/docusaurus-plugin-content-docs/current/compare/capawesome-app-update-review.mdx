@@ -1,0 +1,55 @@
+---
+title: "Переход с плагинов App Update и App Review от Capawesome на Native Update"
+sidebar_label: "Плагины Capawesome"
+description: "Замените @capawesome/capacitor-app-update и @capawesome/capacitor-app-review одним пакетом: имена методов, процесс обновления Google Play и системный запрос оценки."
+keywords: [альтернатива Capawesome App Update, обновление Capacitor в приложении, оценка Capacitor в приложении]
+last_update:
+  date: 2026-12-01
+  author: Native Update team
+---
+
+import {CheckedLine, CompareFacts, RivalLink} from '@site/src/components/CompareFacts';
+
+# Переход с плагинов обновления и оценки Capawesome
+
+<CheckedLine slug="capawesome-app-update-review" />
+
+`@capawesome/capacitor-app-update` и `@capawesome/capacitor-app-review` — два небольших бесплатных плагина с лицензией MIT, каждый для одной задачи. Если большего вам не нужно, оставьте их. Переход имеет смысл, когда вам также нужны быстрые обновления и вы хотите выполнять все три задачи одним пакетом.
+
+## 1. Добавьте плагин
+
+```bash
+yarn add native-update
+npx cap sync
+```
+
+Для него действуют [требования](/getting-started/installation) плагина Capacitor 9. Затем [инициализируйте его один раз при запуске](/getting-started/quick-start).
+
+## 2. Замените обновление через Play
+
+Процесс Native Update описан в [API обновления приложения](/reference/sdk/app-update/methods): `getAppUpdateInfo()`, `performImmediateUpdate()`, `startFlexibleUpdate()`, `completeFlexibleUpdate()` и `openAppStore()`.
+
+```ts
+const info = await NativeUpdate.getAppUpdateInfo();
+```
+
+На iOS нет обновления внутри приложения; [обзор](/reference/sdk/app-update/overview) объясняет, что там происходит.
+
+## 3. Замените запрос оценки
+
+Используйте [`canRequestReview()` и `requestReview()`](/reference/sdk/app-review/methods). На любой библиотеке показ диалога решает магазин. [Ограничения описаны здесь](/reference/sdk/app-review/overview).
+
+## 4. Удалите два прежних плагина
+
+```bash
+yarn remove @capawesome/capacitor-app-update @capawesome/capacitor-app-review
+npx cap sync
+```
+
+Это меняет нативный код, поэтому требуется сборка для магазина.
+
+## Проверенные факты и даты
+
+На проверенных страницах двух плагинов не заявлены подпись с проверкой на устройстве, автоматический или ручной откат, развёртывание по проценту, каналы, разностные обновления, собственный сервер, фоновые проверки, CLI вместе с HTTP API управления и поддержка React Native, Flutter или нативных приложений. Поэтому эти строки опущены.
+
+<CompareFacts slug="capawesome-app-update-review" hideNotStated />

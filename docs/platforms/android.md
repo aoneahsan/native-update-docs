@@ -24,9 +24,9 @@ v5 supports Capacitor 9 only. Mixing Capacitor majors between your host app and 
 
 The plugin's `android/src/main/AndroidManifest.xml` declares six permissions that auto-merge into your host app's manifest at build time. You should know what each one does, because the Play Console will ask. The first two are always required; the next four are only required if you enable background updates.
 
-`INTERNET` and `ACCESS_NETWORK_STATE` are normal permissions Android grants at install time without prompting. The first lets the SDK make HTTP calls to your update server; the second lets it check connectivity before scheduling a download. No Play Console disclosure needed — these are the most common Android permissions and don't surface in the Data Safety form.
+`INTERNET` and `ACCESS_NETWORK_STATE` are normal permissions Android grants at install time without prompting. The first lets the SDK use HTTPS for update checks and downloads; the second lets the background worker check connectivity.
 
-`WAKE_LOCK` lets the WorkManager-driven background-update worker keep the CPU awake during a download. `FOREGROUND_SERVICE` is required from Android 9 (API 28) onwards for any service that needs to run while the app is not visible — WorkManager's foreground service mode falls under this. `POST_NOTIFICATIONS` is required from Android 13 (API 33) onwards to show the "Update downloaded, tap to install" notification. `RECEIVE_BOOT_COMPLETED` lets WorkManager rehydrate scheduled jobs after the device reboots so the background-update schedule survives.
+`WAKE_LOCK` supports WorkManager jobs. `FOREGROUND_SERVICE` supports foreground service mode when used. `POST_NOTIFICATIONS` is required from Android 13 (API 33) to show an update-available notification; the worker checks availability and does not download a bundle. `RECEIVE_BOOT_COMPLETED` lets WorkManager rehydrate scheduled jobs after a reboot.
 
 If your app does not use the background-update feature (you only call `sync()` from the foreground), you can suppress the latter four permissions in your host app's manifest with the `tools:node="remove"` attribute. The plugin still works for foreground sync without them.
 
@@ -77,47 +77,29 @@ The `tools:node="merge"` on the service tells Manifest-Merger to merge attribute
 
 ## WorkManager constraints
 
-`enableBackgroundUpdates()` schedules a `PeriodicWorkRequest` via WorkManager. The plugin uses three constraints driven by the `BackgroundUpdateConfig` you pass at runtime:
+`enableBackgroundUpdates()` schedules a `PeriodicWorkRequest` via WorkManager. The current plugin applies these constraints from `BackgroundUpdateConfig`:
 
-`requireWifi` (default `true`) maps to `NetworkType.UNMETERED` — the worker only fires on Wi-Fi or unmetered cellular. When `false`, it relaxes to `NetworkType.CONNECTED` (any network including metered cellular). Production apps almost always want `true`; data-heavy bundles on metered connections are how you lose your one-star rating.
+`requireWifi` (default `false`) maps to `NetworkType.UNMETERED` when true; when false, the worker uses `NetworkType.CONNECTED`, which may include metered cellular. The current worker checks availability and does not download bundles. Set `requireWifi: true` if your app wants checks only on unmetered connections.
 
-`requireBatteryNotLow` (default `true`) maps to `setRequiresBatteryNotLow(true)`. The worker won't fire when the device is below 15% battery. Background work on a dying battery is the second-most-common cause of one-star reviews.
+`respectBatteryOptimization` (default `true`) maps to WorkManager's `setRequiresBatteryNotLow(true)`. The OS decides what counts as battery not low; the plugin does not enforce a fixed percentage.
 
-`requireCharging` (default `false`) maps to `setRequiresCharging(true)`. Enable for large bundles or aggressive update cadences — the worker waits until the device is plugged in. Disabled by default because most apps prefer fresher updates over politer power use.
+`minimumBatteryLevel` and a charging requirement are not enforced by this worker. Do not rely on either as a delivery gate.
 
 WorkManager itself adds its own gating that you cannot override: Doze Mode and App Standby Buckets defer the worker for hours or days if the device decides the app is unused. The minimum interval for `PeriodicWorkRequest` is 15 minutes — the plugin enforces this minimum even if you pass a shorter `checkInterval`. See [SDK Reference → Background Update → Overview](/reference/sdk/background-update/overview) for the full constraint cascade.
 
 ## Play Core: in-app updates and in-app reviews
 
-The plugin uses Google Play Core 2.1.0 for the App Update API and Play Review 2.0.1 for the In-App Review API. Both are pulled transitively by `npx cap sync` — you do not need to add them to your host app's `build.gradle`. The only requirement is that your APK or AAB ships through the Play Store and is signed by Google Play App Signing. Sideloaded APKs cannot use the App Update API (every call returns `ERROR_API_NOT_AVAILABLE`).
+The plugin uses Google Play App Update 2.1.0 and defaults to Play Review 2.0.2 in `android/build.gradle`; a host build may override the version. Both dependencies come through the plugin. Play-managed in-app update flows require a Play-distributed installation; a sideloaded APK should use a separate update path.
 
-The In-App Review API has Apple-style throttling that Google does not document precisely. Empirically it tops out around three prompts per user per year and rate-limits per app per session. The plugin's `requestReview()` returns silently when the OS chooses not to show the prompt — there is no UI fallback because Google's docs explicitly forbid one ("don't show a custom prompt before calling the API"). See [SDK Reference → App Review → Overview](/reference/sdk/app-review/overview) for the throttling caveats.
+Google controls when the In-App Review sheet appears and does not expose whether it appeared. A successful `requestReview()` result means the platform call completed, not that the person saw a sheet. See [SDK Reference → App Review → Overview](/reference/sdk/app-review/overview) for the plugin's own throttling.
 
-For development testing, install your app from the Play Console's internal testing track. The review prompt and the App Update API both run in a "fake but real" mode against the internal-testing channel, which is the only way to exercise them outside production.
+For a realistic Play In-App Update test, install a Play-distributed test build with a higher available version and exercise the flow on a device. The review API can also be called in development, but a successful call does not prove that Play displayed a review sheet. Test the result handling without assuming a prompt appears.
 
 ## Network security configuration
 
-The plugin downloads bundles over HTTPS. Android 9 (API 28) and above default to disallowing cleartext traffic for the whole app, so HTTP-only update servers won't work even if your code calls `http://`. If you need cleartext for local development (e.g. talking to `npx native-update server start` on your dev machine), add a network security config:
+The plugin requires HTTPS update endpoints and bundle URLs. The CLI `server start` command is a local bundle-inspection server, not a v5 device update backend. An Android cleartext exception does not add the missing v5 update-check route or make HTTP acceptable to the plugin. Use the hosted service or an HTTPS server that implements the [API contract](/backend/api-contract) for device testing.
 
-```xml
-<!-- android/app/src/main/res/xml/network_security_config.xml -->
-<?xml version="1.0" encoding="utf-8"?>
-<network-security-config>
-    <domain-config cleartextTrafficPermitted="true">
-        <domain includeSubdomains="true">10.0.2.2</domain>     <!-- Android emulator → host -->
-        <domain includeSubdomains="true">192.168.1.0/24</domain>  <!-- your LAN -->
-    </domain-config>
-</network-security-config>
-```
-
-```xml
-<!-- android/app/src/main/AndroidManifest.xml — on <application> -->
-<application
-    android:networkSecurityConfig="@xml/network_security_config"
-    ...>
-```
-
-Keep this config to development builds only — production should never permit cleartext. The plugin's certificate-pinning feature (see [SDK Reference → Security → Certificate Pinning](/reference/sdk/security/certificate-pinning)) layers on top of HTTPS and rejects mismatched server certs at the SDK level.
+The plugin's certificate-pinning feature (see [SDK Reference → Security → Certificate Pinning](/reference/sdk/security/certificate-pinning)) can add a configured public-key check on top of HTTPS.
 
 ## ProGuard / R8 rules
 
@@ -151,7 +133,7 @@ android {
 
 Your host app needs to be signed by Google Play App Signing for the In-App Update API to work. The setup happens in the Play Console once per app — enable "Use Play App Signing" when you first upload an AAB to internal testing, and Play handles the signing for you.
 
-For the OTA update itself, the plugin's bundle-signature verification is independent of Android's APK signature. The OTA flow uses an RSA-SHA256 signature over the bundle ZIP (generated by `npx native-update bundle sign`), verified against the public key shipped inside your app's `native-update.config.js`. See [SDK Reference → Security → Overview](/reference/sdk/security/overview) for the three-layer signing model.
+For an OTA update, bundle-signature verification is separate from Android's APK signature. When `requireSignature` is enabled, the SDK verifies the RSA-SHA256 signature from update metadata against the trusted public key supplied at initialization. The CLI can generate a caller signature with `bundle sign`; the backend can also use a server-managed key. The device never reads a local `.sig` sidecar. See [SDK Reference → Security → Overview](/reference/sdk/security/overview).
 
 ## Play Console rejection rules
 
@@ -159,7 +141,7 @@ Two patterns surface frequently in Play Console rejections when shipping a Capac
 
 **Undeclared sensitive permissions.** The plugin's manifest-merged permissions are all non-sensitive (`INTERNET`, `WAKE_LOCK`, etc.) — but other Capacitor plugins frequently inject `CAMERA`, `RECORD_AUDIO`, or `ACCESS_FINE_LOCATION` into the merged manifest even when your app's code never uses them. Inspect the merged manifest at `android/app/build/intermediates/merged_manifests/release/AndroidManifest.xml` before every upload. Sensitive permissions in the merged manifest require a privacy-policy disclosure plus a Data Safety form entry — and a sensible runtime-prompt UX inside the app.
 
-**Foreground service without a notification.** Android 13 (API 33) and above require any foreground service to display a persistent notification. The plugin's WorkManager foreground-service usage shows a "Downloading update..." notification while the worker runs — that's the required notification. Suppressing it (via a custom `NotificationManager` config that hides it) violates Play policy and gets the AAB rejected.
+**Notification declarations.** The background worker checks availability; it does not start a bundle download or show a persistent "Downloading update" foreground-service notification. If you configure update-available notifications, declare and request the notification permission required by your target Android version. Inspect your app's merged manifest and actual notification behavior before submission.
 
 ## Edge-to-edge and gesture insets
 
@@ -177,11 +159,11 @@ npx cap open android          # Open in Android Studio
 
 Run on a device or emulator and confirm:
 
-A `NativeUpdate.sync()` call from your app's startup code returns a result (it can be `available: false` if no update is published — that proves the call reached the bridge). Watch `adb logcat | grep native-update` for the plugin's log output; nothing means the JS never reached the native side.
+A `NativeUpdate.sync()` call from startup returns a `SyncResult` with `status`, such as `UP_TO_DATE` or `UPDATE_AVAILABLE`; it checks availability but does not download or apply an update. Verify the result and inspect device logs for errors if the call fails.
 
-`NativeUpdate.notifyAppReady()` from the same code path completes without error. Skipping this call leaves the SDK in "pending review" state and the next bundle never applies.
+`NativeUpdate.notifyAppReady()` after a successful render confirms the running bundle. Without confirmation, repeated failed cold starts can trigger rollback.
 
-For background updates: call `NativeUpdate.enableBackgroundUpdates()`, force-stop the app, plug in the device, and wait. WorkManager fires the worker after a minimum 15 minutes — `adb logcat | grep BackgroundUpdateWorker` confirms it ran. There is no faster way to force-trigger a `PeriodicWorkRequest`; for development, use `WorkManager.enqueueUniqueWork()` with a `OneTimeWorkRequest` and watch the same logs.
+For background updates: initialize the plugin, call `NativeUpdate.enableBackgroundUpdates(config)`, then call `NativeUpdate.triggerBackgroundCheck()` to enqueue an immediate one-time worker. Its promise acknowledges the enqueue; check the resulting worker log or availability notification separately. Leave the app normally and observe the periodic worker on a device when you need to verify OS scheduling. Force-stopping an app is not a reliable test of periodic work.
 
 ## Next steps
 

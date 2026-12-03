@@ -1,0 +1,55 @@
+---
+title: "Capawesome کے App Update اور App Review پلگ اِنز سے Native Update تک"
+sidebar_label: "Capawesome پلگ اِنز"
+description: "@capawesome/capacitor-app-update اور @capawesome/capacitor-app-review کی جگہ ایک پیکیج استعمال کریں: methods، Play اپ ڈیٹ flow اور اسٹور review prompt۔"
+keywords: [capawesome app update alternative, capacitor in-app update, capacitor in-app review]
+last_update:
+  date: 2026-12-01
+  author: Native Update team
+---
+
+import {CheckedLine, CompareFacts, RivalLink} from '@site/src/components/CompareFacts';
+
+# Capawesome کے اپ ڈیٹ اور ریویو پلگ اِنز سے منتقلی
+
+<CheckedLine slug="capawesome-app-update-review" />
+
+`@capawesome/capacitor-app-update` اور `@capawesome/capacitor-app-review` دو چھوٹے، مفت MIT پلگ اِنز ہیں؛ ہر ایک اپنا ایک کام کرتا ہے۔ اگر آپ کو صرف یہی چاہیے تو انہیں برقرار رکھیں۔ منتقلی تب معنی رکھتی ہے جب لائیو اپ ڈیٹس بھی چاہییں اور تینوں کام ایک پیکیج سے چلانا پسند ہو۔
+
+## 1۔ پلگ اِن شامل کریں
+
+```bash
+yarn add native-update
+npx cap sync
+```
+
+اسے کسی بھی Capacitor 9 پلگ اِن کی [ضروریات](/getting-started/installation) درکار ہیں۔ پھر [ایپ کے آغاز پر ایک بار initialize کریں](/getting-started/quick-start)۔
+
+## 2۔ Play اپ ڈیٹ flow بدلیں
+
+Native Update کا flow [App Update API](/reference/sdk/app-update/methods) میں ہے: `getAppUpdateInfo()`، `performImmediateUpdate()`، `startFlexibleUpdate()`، `completeFlexibleUpdate()` اور `openAppStore()`۔
+
+```ts
+const info = await NativeUpdate.getAppUpdateInfo();
+```
+
+iOS پر in-app update flow نہیں، اس لیے [تعارف](/reference/sdk/app-update/overview) وہاں کے رویے کی وضاحت کرتا ہے۔
+
+## 3۔ ریویو prompt بدلیں
+
+[`canRequestReview()` اور `requestReview()`](/reference/sdk/app-review/methods) استعمال کریں۔ ہر لائبریری میں dialog دکھانے کا فیصلہ اسٹور کرتا ہے؛ [اس کی حدیں یہاں](/reference/sdk/app-review/overview) درج ہیں۔
+
+## 4۔ دونوں پرانے پلگ اِنز ہٹائیں
+
+```bash
+yarn remove @capawesome/capacitor-app-update @capawesome/capacitor-app-review
+npx cap sync
+```
+
+اس سے native code بدلتا ہے، اس لیے یہ تبدیلی اسٹور build میں جاری ہوگی۔
+
+## تاریخ سمیت حقائق
+
+ان پلگ اِنز کے صفحات میں ڈیوائس پر دستخط کی تصدیق، خودکار یا دستی واپسی، فیصد کے حساب سے ترسیل، چینل، delta updates، خود میزبانی، background checks، CLI کے ساتھ HTTP management API یا React Native، Flutter اور مقامی ایپس کی معاونت بیان نہیں ہوئی؛ اس لیے یہ قطاریں شامل نہیں۔
+
+<CompareFacts slug="capawesome-app-update-review" hideNotStated />

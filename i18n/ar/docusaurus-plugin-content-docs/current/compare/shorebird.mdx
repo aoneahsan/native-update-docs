@@ -1,0 +1,27 @@
+---
+title: "Shorebird وNative Update"
+sidebar_label: "Shorebird"
+description: "يرقّع Shorebird شيفرة Dart المجمّعة على جميع المنصات. يسلّم Native Update ملفات موقّعة إلى تطبيقات Flutter على Android، وشيفرة Dart إلى النسخ المثبّتة خارج المتجر. أسعار وحقائق مؤرخة."
+keywords: [بديل shorebird, flutter code push, capacitor ota]
+last_update:
+  date: 2026-11-20
+  author: Native Update team
+---
+
+import {CheckedLine, CompareFacts, RivalLink} from '@site/src/components/CompareFacts';
+
+# Shorebird وNative Update
+
+<CheckedLine slug="shorebird" />
+
+يرقّع Shorebird شيفرة Dart المجمّعة داخل تطبيقات Flutter، وتشمل خطته المجانية Hobby عدد 5,000 تثبيت للترقيعات شهريًا. لا تستطيع أداة تحديث حزم الويب مثل أداتنا فعل ذلك بالطريقة نفسها؛ فحزمة Capacitor تتكون من HTML وCSS وJavaScript، بينما إصدار Flutter مختلف.
+
+## مهمتان مختلفتان لتطبيقات Flutter
+
+يرقّع Shorebird شيفرة Dart للتطبيقات المثبّتة من App Store وGoogle Play. لا نحمّل شيفرة مُنزّلة في تطبيق جاء من Google Play، ولا تحدّث حزمة Flutter لدينا تطبيقات iOS بعد؛ لذلك يبقى Shorebird مناسبًا لتلك التثبيتات.
+
+تؤدي [حزمة Flutter](/frameworks/flutter) مهمتين أخريين. فهي تستبدل الملفات التي يقرأها تطبيق Flutter، مثل الصور والتهيئة والنصوص، في كل تثبيت على Android، مع توقيع وفحص عند كل بدء جديد. وإذا وزّعت التطبيق بنفسك، مثل ملف APK مباشر أو توزيع مؤسسي أو مجموعة اختبار، تستطيع أيضًا استبدال شيفرة Dart: يحوّل [`bundle flutter-patch`](/reference/cli/bundle-flutter-patch) ملف APK للإصدار إلى ترقيع لا يعمل إلا على محرك Flutter المطابق الذي بُني له.
+
+## الحقائق وتاريخ التحقق
+
+<CompareFacts slug="shorebird" />

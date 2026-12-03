@@ -1,0 +1,62 @@
+---
+title: "Переход с Capawesome Cloud на Native Update"
+sidebar_label: "Capawesome Cloud"
+description: "Перенесите приложение Capacitor с Capawesome Cloud Live Updates на native-update: новый ключ подписи, новые каналы и один релиз через магазин. Датированные цены тарифов и функции."
+keywords: [альтернатива Capawesome Cloud, переход с Capawesome Live Updates, OTA Capacitor]
+last_update:
+  date: 2026-11-07
+  author: Native Update team
+---
+
+import {CheckedLine, CompareFacts, RivalLink} from '@site/src/components/CompareFacts';
+
+# Переход с Capawesome Cloud
+
+<CheckedLine slug="capawesome-cloud" />
+
+Capawesome Cloud тоже подписывает пакеты парой ключей RSA, поэтому выпуск будет знакомым. Не используйте старый ключ повторно: создайте новую пару для Native Update, чтобы пакеты каждой службы проверялись только её ключом.
+
+Если вы размещаете пакеты через Capawesome на собственном CDN и хотите сохранить эту схему, сначала прочитайте [обзор серверной части](/backend/overview). В Native Update это означает самостоятельный запуск сервера по [контракту API](/backend/api-contract), а это больше работы, чем настройка хранилища.
+
+## 1. Новая пара ключей и плагин
+
+```bash
+yarn add native-update
+npx cap sync
+npx native-update keys generate --type rsa --size 4096
+```
+
+Проверьте версии на [странице установки](/getting-started/installation). В [панели управления](https://nativeupdate.aoneahsan.com/login) добавьте приложение и скопируйте выданный ключ API.
+
+## 2. Замените код быстрого обновления Capawesome
+
+Уберите вызовы Capawesome из кода запуска и выполните [«Быстрый старт»](/getting-started/quick-start). Подтвердите текущий пакет, затем проверьте наличие обновления, загрузите его и подготовьте к применению:
+
+```ts
+await NativeUpdate.notifyAppReady();
+const update = await NativeUpdate.checkForUpdate();
+if (update.available) {
+  const bundle = await NativeUpdate.downloadUpdate();
+  await NativeUpdate.set({ ...bundle, applyOn: 'next-start' });
+}
+```
+
+Другие плагины Capawesome не затрагиваются. Если вы также используете App Update или App Review, [их переход описан отдельно](/compare/capawesome-app-update-review).
+
+## 3. Создайте свои каналы заново
+
+Каналы разработки, staging, production и клиентские группы становятся [каналами Native Update](/how-to/manage-channels). Начальный процент охвата передаётся при каждом релизе.
+
+## 4. Одна сборка для магазина, затем OTA из CI
+
+Старый плагин удаляется одной сборкой для магазина. После неё:
+
+```bash
+npx native-update deploy ./dist --app 550e8400-e29b-41d4-a716-446655440000 --rollout 5 --wait
+```
+
+Сначала настройте [токен и CLI](/reference/cli/deploy) в CI. Если выпуск окажется неудачным, [остановите его доставку и отдельно разберитесь с устройствами, где он уже установлен](/how-to/roll-back-bundle).
+
+## Проверенные факты и даты
+
+<CompareFacts slug="capawesome-cloud" />

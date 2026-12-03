@@ -1,0 +1,29 @@
+---
+title: "Appcircle CodePush और Native Update"
+sidebar_label: "Appcircle CodePush"
+description: "Appcircle CodePush, React Native की CI/CD प्रणाली में OTA देता है और Kubernetes या OpenShift पर चल सकता है। हमारा Android React Native SDK किसी भी pipeline के बाद रिलीज़ भेजता है। दिनांक सहित तथ्य।"
+keywords: [appcircle codepush alternative, enterprise react native ota]
+last_update:
+  date: 2026-11-20
+  author: Native Update team
+---
+
+import {CheckedLine, CompareFacts, RivalLink} from '@site/src/components/CompareFacts';
+
+# Appcircle CodePush और Native Update
+
+<CheckedLine slug="appcircle-codepush" />
+
+Appcircle React Native के OTA अपडेट उसी प्लेटफ़ॉर्म में रखता है जो ऐप बनाता और बाँटता है। कंपनी चाहे तो उसे Kubernetes या OpenShift पर चला सकती है। वितरण प्रतिशत और पिछले संस्करण पर लौटने के नियंत्रण build pipeline के पास हैं। हम ऐप नहीं बनाते; हमारा React Native SDK मौजूदा pipeline के बाद Android पर live update करता है।
+
+## Pipeline रखें, updater बदलें
+
+Appcircle बिल्ड और वितरण करता है; हम नहीं। केवल live update बदलना हो तो Android का React Native ऐप [React Native SDK](/frameworks/react-native) से हस्ताक्षरित बंडल लोड कर सकता है। बिल्ड के बाद [`deploy`](/reference/cli/deploy) चलाकर उसे प्रकाशित करें। iOS अभी तैयार नहीं है, इसलिए iOS अपडेट चाहिए तो Appcircle बनाए रखें।
+
+[OTA अपडेट कैसे काम करते हैं](/concepts/how-ota-updates-work) बताता है कि बंडल क्या बदल सकता है और क्या नहीं।
+
+## दिनांक सहित तथ्य
+
+Appcircle के पन्नों पर डिवाइस पर हस्ताक्षर सत्यापन, अपने आप rollback, delta अपडेट, ऐप के भीतर स्टोर अपडेट, समीक्षा अनुरोध, पृष्ठभूमि जाँच, CLI के साथ HTTP प्रबंधन API या Capacitor, Flutter और मूल ऐप समर्थन नहीं बताया गया। इसलिए वे पंक्तियाँ नीचे नहीं दिखाई गई हैं।
+
+<CompareFacts slug="appcircle-codepush" hideNotStated />

@@ -200,7 +200,7 @@ curl -X POST \
 | `min_native_version` | no | Minimum native app version |
 | `payload_type` | no | `web_bundle` (default): Capacitor or React Native code. `assets`: files a native Android or Flutter app reads, never code. A device is only offered a build its SDK can apply. |
 | `rollout_percentage` | no | 1–100, default 100 |
-| `mandatory` | no | `true` forces the update on eligible devices. Default `false` |
+| `mandatory` | no | Marks the release as mandatory in device metadata. The host app decides how to enforce that policy; the SDK does not install it automatically. Default `false` |
 | `signature` | no | Base64 detached signature of the bundle bytes, RSA-SHA256 (**4.1.0+**) |
 
 :::tip Signing: two models, and `signature` is the one that keeps your private key

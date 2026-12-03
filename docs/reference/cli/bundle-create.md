@@ -74,7 +74,7 @@ Omitting `--version` makes the CLI read the version from the project's `package.
 
 ## What the bundle contains
 
-The ZIP contains every file from `<webDir>` at the archive root (so `<webDir>/index.html` lands at `index.html` in the archive). Compression is gzip level 9 — maximum compression, slowest pack.
+The ZIP contains every file from `<webDir>` at the archive root (so `<webDir>/index.html` lands at `index.html` in the archive). The ZIP writer uses zlib compression level 9.
 
 The sibling JSON metadata file has this shape (your `--metadata` keys merged in):
 

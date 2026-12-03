@@ -1,0 +1,90 @@
+{
+  "version.label": {
+    "message": "下一版本",
+    "description": "The label for version current"
+  },
+  "sidebar.mainSidebar.category.Getting Started": {
+    "message": "入门",
+    "description": "The label for category 'Getting Started' in sidebar 'mainSidebar'"
+  },
+  "sidebar.mainSidebar.category.Dashboard": {
+    "message": "控制台",
+    "description": "The label for category 'Dashboard' in sidebar 'mainSidebar'"
+  },
+  "sidebar.mainSidebar.category.SDK Reference": {
+    "message": "SDK 参考",
+    "description": "The label for category 'SDK Reference' in sidebar 'mainSidebar'"
+  },
+  "sidebar.mainSidebar.category.Live Update (OTA)": {
+    "message": "在线更新（OTA）",
+    "description": "The label for category 'Live Update (OTA)' in sidebar 'mainSidebar'"
+  },
+  "sidebar.mainSidebar.category.App Update": {
+    "message": "应用更新",
+    "description": "The label for category 'App Update' in sidebar 'mainSidebar'"
+  },
+  "sidebar.mainSidebar.category.App Review": {
+    "message": "应用评价",
+    "description": "The label for category 'App Review' in sidebar 'mainSidebar'"
+  },
+  "sidebar.mainSidebar.category.Background Update": {
+    "message": "后台更新",
+    "description": "The label for category 'Background Update' in sidebar 'mainSidebar'"
+  },
+  "sidebar.mainSidebar.category.Security": {
+    "message": "安全",
+    "description": "The label for category 'Security' in sidebar 'mainSidebar'"
+  },
+  "sidebar.mainSidebar.category.Core": {
+    "message": "核心",
+    "description": "The label for category 'Core' in sidebar 'mainSidebar'"
+  },
+  "sidebar.mainSidebar.category.CLI Reference": {
+    "message": "CLI 参考",
+    "description": "The label for category 'CLI Reference' in sidebar 'mainSidebar'"
+  },
+  "sidebar.mainSidebar.category.Developers": {
+    "message": "开发者",
+    "description": "The label for category 'Developers' in sidebar 'mainSidebar'"
+  },
+  "sidebar.mainSidebar.category.Public API": {
+    "message": "公共 API",
+    "description": "The label for category 'Public API' in sidebar 'mainSidebar'"
+  },
+  "sidebar.mainSidebar.category.Backend": {
+    "message": "后端",
+    "description": "The label for category 'Backend' in sidebar 'mainSidebar'"
+  },
+  "sidebar.mainSidebar.category.Platforms": {
+    "message": "平台",
+    "description": "The label for category 'Platforms' in sidebar 'mainSidebar'"
+  },
+  "sidebar.mainSidebar.category.Other frameworks": {
+    "message": "其他框架",
+    "description": "The label for category 'Other frameworks' in sidebar 'mainSidebar'"
+  },
+  "sidebar.mainSidebar.category.Tutorials": {
+    "message": "教程",
+    "description": "The label for category 'Tutorials' in sidebar 'mainSidebar'"
+  },
+  "sidebar.mainSidebar.category.How-to guides": {
+    "message": "操作指南",
+    "description": "The label for category 'How-to guides' in sidebar 'mainSidebar'"
+  },
+  "sidebar.mainSidebar.category.White-label & licensing": {
+    "message": "白标与许可",
+    "description": "The label for category 'White-label & licensing' in sidebar 'mainSidebar'"
+  },
+  "sidebar.mainSidebar.category.Moving to Native Update": {
+    "message": "迁移到 Native Update",
+    "description": "The label for category 'Moving to Native Update' in sidebar 'mainSidebar'"
+  },
+  "sidebar.mainSidebar.category.Concepts": {
+    "message": "核心概念",
+    "description": "The label for category 'Concepts' in sidebar 'mainSidebar'"
+  },
+  "sidebar.mainSidebar.category.About": {
+    "message": "关于",
+    "description": "The label for category 'About' in sidebar 'mainSidebar'"
+  }
+}

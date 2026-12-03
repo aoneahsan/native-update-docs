@@ -44,25 +44,25 @@ Pass a **directory** and it gets zipped for you, or pass a prebuilt `.zip`.
 
 ```bash
 # The common CI case
-npx native-update deploy ./dist --app com.example.app --version 1.2.0 --wait
+npx native-update deploy ./dist --app 550e8400-e29b-41d4-a716-446655440000 --version 1.2.0 --wait
 
 # Staged rollout with notes
 npx native-update deploy ./dist \
-  --app com.example.app --version 1.2.0 \
+  --app 550e8400-e29b-41d4-a716-446655440000 --version 1.2.0 \
   --channel production --rollout 10 --notes "Bug fixes"
 ```
 
 | Option | Default | Notes |
 |---|---|---|
-| `-a, --app <app>` | required | Numeric id or `app_id` (`com.example.app`) |
+| `-a, --app <app>` | required | Numeric ID or hosted `app_id` UUID from the dashboard (for example `550e8400-e29b-41d4-a716-446655440000`) |
 | `-v, --version <v>` | `./package.json` version | Strict semver; must be newer than the channel head |
 | `-c, --channel <c>` | `production` | `production` · `staging` · `development` |
 | `-n, --notes <text>` | — | Release notes |
 | `-r, --rollout <n>` | 100 | Initial rollout percentage |
 | `--min-native <v>` | — (with `--ota-tag`: `versionName` in `android/app/build.gradle`) | Minimum native app version |
-| `--payload-type <type>` | `web_bundle` | `web_bundle` (Capacitor, React Native) · `assets` (files a native Android or Flutter app reads) · `dart_aot` (a Flutter code patch from [`bundle flutter-patch`](./bundle-flutter-patch.md)) |
+| `--payload-type <type>` | `web_bundle` | `web_bundle` (Capacitor, React Native) · `assets` (files a native Android or Flutter app reads) · `dart_aot` (a Flutter code patch from [`bundle flutter-patch`](./bundle-flutter-patch)) |
 | `--runtime-keys <keys>` | sibling `.runtime-keys` | `dart_aot` only: comma-separated engine hashes the patch runs on |
-| `--signature <file>` | sibling `.sig` | Detached signature from [`bundle sign`](./bundle-sign.md); without one the server signs with the app's stored key |
+| `--signature <file>` | sibling `.sig` | Detached signature from [`bundle sign`](./bundle-sign); without one the server signs with the app's stored key |
 | `-w, --wait` | off | Block until the release is live |
 | `--ota-tag <prefix>` | — | Publish as `<version>-<prefix><N>`; see [OTA version tags](#ota-version-tags) |
 | `--native-version <v>` | `versionName` in `android/app/build.gradle` | The binary version devices run, for `--ota-tag` |
@@ -75,9 +75,9 @@ fix on the same version, and `1.16.2-nu1` once the version moves. An app that sh
 tell its users (and you) that the running build came over the air and is still owed a store release.
 
 ```bash
-npx native-update deploy ./dist --app com.example.app --ota-tag nu --wait
-npx native-update deploy ./dist --app com.example.app --ota-tag nu --dry-run   # prints 1.16.1-nu3
-npx native-update ota-tag --app com.example.app                               # prints the tag only
+npx native-update deploy ./dist --app 550e8400-e29b-41d4-a716-446655440000 --ota-tag nu --wait
+npx native-update deploy ./dist --app 550e8400-e29b-41d4-a716-446655440000 --ota-tag nu --dry-run   # prints 1.16.1-nu3
+npx native-update ota-tag --app 550e8400-e29b-41d4-a716-446655440000                               # prints the tag only
 ```
 
 A tag sorts **below** its own version (`1.16.1-nu3` < `1.16.1`), so the store release of `1.16.1` supersedes every
@@ -97,7 +97,7 @@ polls the job and exits **1** if processing fails.
 ```yaml
 # .github/workflows/release.yml
 - run: yarn build
-- run: npx native-update deploy ./dist --app com.example.app --wait
+- run: npx native-update deploy ./dist --app 550e8400-e29b-41d4-a716-446655440000 --wait
   env:
     NATIVE_UPDATE_TOKEN: ${{ secrets.NATIVE_UPDATE_TOKEN }}
 ```
@@ -118,7 +118,7 @@ E2E CLI token
 
 Apps this token can manage:
   ID  APP ID            NAME
-  12  com.example.app   Example
+  12  550e8400-e29b-41d4-a716-446655440000   Example
 ```
 
 ## `apps list`
@@ -133,20 +133,20 @@ Lists only the apps your token was scoped to.
 
 ```bash
 # List (filterable)
-npx native-update builds list com.example.app --channel production --status active
+npx native-update builds list 550e8400-e29b-41d4-a716-446655440000 --channel production --status active
 
 # Promote between channels (zero-copy)
-npx native-update builds promote com.example.app 42 --to production
+npx native-update builds promote 550e8400-e29b-41d4-a716-446655440000 42 --to production
 
 # Ramp a rollout
-npx native-update builds rollout com.example.app 42 --percent 25
+npx native-update builds rollout 550e8400-e29b-41d4-a716-446655440000 42 --percent 25
 
 # Stop a bad release, or bring it back
-npx native-update builds status com.example.app 42 --set paused
-npx native-update builds status com.example.app 42 --set active
+npx native-update builds status 550e8400-e29b-41d4-a716-446655440000 42 --set paused
+npx native-update builds status 550e8400-e29b-41d4-a716-446655440000 42 --set active
 
 # Delete — needs a token with builds.delete, and --yes
-npx native-update builds delete com.example.app 42 --yes
+npx native-update builds delete 550e8400-e29b-41d4-a716-446655440000 42 --yes
 ```
 
 `delete` refuses without `--yes`, because deleting a build is permanent.

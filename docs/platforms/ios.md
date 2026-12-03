@@ -10,7 +10,7 @@ last_update:
 
 # iOS Platform Guide
 
-`native-update` runs on iOS as a Capacitor plugin written in Swift. The runtime SDK reaches iOS through the standard Capacitor bridge, but every iOS-specific surface — background tasks, store review, App Store update prompts, signing-key storage in Keychain — needs host-app integration that the plugin cannot perform on your behalf. This page is the exhaustive list. Plan ~45 minutes for first-time iOS integration; the surface is smaller than Android but Apple's constraints are stricter.
+`native-update` runs on iOS as a Capacitor plugin written in Swift. The runtime SDK reaches iOS through the Capacitor bridge. Background tasks need host-app capabilities; App Store redirects and review prompts use platform APIs. This page covers the required host configuration and device checks.
 
 The work breaks into five areas: deployment target and Capacitor version, Info.plist additions (BGTaskScheduler identifiers, background modes, ATS), Privacy manifest, App Store Review guideline considerations, and TestFlight / Xcode debugging. The order in this page matches the order to add them to a fresh Capacitor iOS project.
 
@@ -35,7 +35,7 @@ pod install
 
 ## Info.plist additions
 
-Four Info.plist keys must live in your host app's `ios/App/App/Info.plist`. The plugin's framework Info.plist sets these for the plugin bundle itself, but iOS reads the host app's Info.plist for runtime permissions and capabilities — the plugin's version is only relevant during plugin development.
+If you enable background checks, add the task identifier and background app refresh mode to your host app's `ios/App/App/Info.plist`. iOS reads the host app's file for runtime capabilities.
 
 ### BGTaskSchedulerPermittedIdentifiers
 
@@ -45,53 +45,33 @@ The background-update feature uses `BGTaskScheduler` (iOS 13+). iOS only fires b
 <key>BGTaskSchedulerPermittedIdentifiers</key>
 <array>
     <string>com.aoneahsan.nativeupdate.background</string>
-    <string>com.aoneahsan.nativeupdate.processing</string>
 </array>
 ```
 
-The two identifiers map to `BGAppRefreshTask` (short-running, ~30s budget, scheduled by iOS opportunistically) and `BGProcessingTask` (longer, ~minutes, only on charger + Wi-Fi). The plugin uses `BGAppRefreshTask` for the check-and-maybe-download flow and reserves the processing identifier for future heavier workloads.
+The identifiers support iOS background task registration. The current `BGAppRefreshTask` flow checks availability; it does not download or apply a Live Update bundle. iOS chooses when the task runs.
 
 If you change the plugin's identifiers (forking the plugin), update both this key AND the plugin's `BackgroundUpdatePlugin.swift` constants — the strings must match exactly or iOS rejects the registration. Do not change the identifiers unless you understand the consequence (every existing user's scheduled task becomes orphaned and re-schedules on next launch).
 
 ### UIBackgroundModes
 
-The background-update feature also requires the `background-app-refresh` background mode capability. The `background-processing` mode is required if you ever use `BGProcessingTask` (the plugin reserves it but doesn't currently use it for first-class workflows).
+The current background-update feature uses `BGAppRefreshTask` and requires the background app refresh mode. It does not register a `BGProcessingTask`.
 
 ```xml
 <key>UIBackgroundModes</key>
 <array>
     <string>background-app-refresh</string>
-    <string>background-processing</string>
 </array>
 ```
 
-In Xcode's Signing & Capabilities pane, the same setting is "Background Modes" → check "Background fetch" (legacy iOS 12 alias for `background-app-refresh`) and "Background processing". Adding via Xcode's UI writes the same Info.plist key.
+In Xcode's Signing & Capabilities pane, enable the background fetch/app refresh capability for the host app. Confirm the generated `UIBackgroundModes` value in the built app.
 
-A capability you do NOT need for `native-update`: "Remote notifications". The plugin's notifications (Android-only — iOS uses the Apple-managed in-app prompt instead) don't ride on APNs.
+A capability you do not need for this API: "Remote notifications". Its optional iOS update-available notification is a local notification posted after a background check; it does not use APNs. Request local notification permission before relying on it.
 
 ### NSAppTransportSecurity
 
 The plugin's bundle download uses URLSession over HTTPS. Apple's App Transport Security (ATS) is on by default and rejects plain HTTP. The plugin's own Info.plist (for the framework, not the host app) sets all `NSAllowsArbitraryLoads*` flags to `false` explicitly — defense-in-depth in case a host app accidentally permits arbitrary loads.
 
-You DO need an ATS exception if you talk to a local development update server over HTTP. Add an exception only for the specific localhost / LAN domain:
-
-```xml
-<key>NSAppTransportSecurity</key>
-<dict>
-    <key>NSAllowsLocalNetworking</key>
-    <true/>
-    <key>NSExceptionDomains</key>
-    <dict>
-        <key>192.168.1.100</key>
-        <dict>
-            <key>NSExceptionAllowsInsecureHTTPLoads</key>
-            <true/>
-        </dict>
-    </dict>
-</dict>
-```
-
-Never ship ATS exceptions to the App Store unless you have a compelling reason and a privacy review — App Store Review rejects exceptions without a documented technical justification. Keep development exceptions out of release builds by managing Info.plist via separate xcconfigs.
+The CLI `server start` command is a local inspection server, not a v5 device update backend. An ATS exception does not make it compatible with the native SDK. Use the hosted service or an HTTPS backend that implements the [API contract](/backend/api-contract) for device tests.
 
 ### Update prompt copy (optional)
 
@@ -99,9 +79,9 @@ The plugin uses `SKStoreReviewController` for in-app reviews; the system handles
 
 ## Privacy manifest (iOS 17.4+)
 
-As of May 2024, Apple requires every third-party SDK to ship a `PrivacyInfo.xcprivacy` privacy manifest declaring which Required Reason APIs it uses. The plugin's framework ships its own manifest. Your host app needs its own top-level `PrivacyInfo.xcprivacy` declaring the APIs your app uses, including any pulled in transitively by `native-update`.
+Apple requires a privacy manifest that declares use of required-reason APIs. The current Native Update source tree does not include a separate `PrivacyInfo.xcprivacy`; check the built app's privacy report and include the SDK's use in the host app's manifest before App Store submission. See [Apple's privacy manifest documentation](https://developer.apple.com/documentation/bundleresources/privacy-manifest-files).
 
-The plugin uses two Required Reason APIs that you must declare:
+The iOS source uses two required-reason API categories relevant to this example:
 
 `NSPrivacyAccessedAPICategoryUserDefaults` (`UserDefaults`) — the plugin caches non-sensitive state like the last sync timestamp. The reason code is `CA92.1` ("Access info from same app, per documentation").
 
@@ -137,7 +117,7 @@ Your host app's `PrivacyInfo.xcprivacy` (drop into `ios/App/App/`):
 </plist>
 ```
 
-The plugin's own privacy manifest may evolve — re-check the plugin's `ios/PrivacyInfo.xcprivacy` on every upgrade and add any new categories to your host app's manifest. App Store Connect's "Privacy Manifest Issues" upload report flags missing entries.
+Review the app and every included SDK for additional required-reason APIs. Use Xcode's generated privacy report and the App Store Connect upload result to validate the final archive; the host app's complete declaration depends on its other dependencies too.
 
 ## SKStoreReviewController throttling
 
@@ -145,19 +125,19 @@ The plugin's `requestReview()` calls `SKStoreReviewController.requestReview(in:)
 
 The plugin layers its own throttling on top, configurable via `AppReviewConfig`:
 
-`minimumLaunchesBeforeReview` (default 3) — won't prompt until the user has launched the app this many times. Setting to 1 ships a prompt to first-launch users, which Apple's guidelines discourage (review-prompt fatigue).
+`minimumLaunchCount` (default 3) — won't request a review until the app has launched this many times.
 
-`minimumDaysBeforeReview` (default 7) — won't prompt until at least this many days since first launch. Stops "thanks for downloading us 5 minutes ago, please review us" prompts.
+`minimumDaysSinceInstall` (default 7) — won't request a review until this many days after the first launch.
 
-`minimumDaysSinceLastPrompt` (default 90) — won't prompt twice within this many days. Apple's own throttle hard-caps this at 365 days / 3 prompts; the plugin's 90-day default keeps you well inside.
+`minimumDaysSinceLastPrompt` (default 90) — won't send another plugin request within that period. It does not guarantee that the system will display a sheet.
 
-There is no programmatic feedback from iOS whether the prompt actually rendered. The plugin's `requestReview()` returns `{ displayed: true }` on a successful API call regardless — Apple intentionally hides the outcome to discourage prompt-tuning loops. Treat the call as fire-and-forget and don't gate any logic on whether the prompt was shown.
+There is no programmatic feedback from iOS about whether the prompt appeared. A successful native call returns `shown: true` and the compatibility alias `displayed: true`; neither confirms visible UI. Treat the call as best effort.
 
 See [SDK Reference → App Review → Overview](/reference/sdk/app-review/overview) for the configurable knobs and the recommended call-site pattern.
 
 ## App Store Review guideline compliance
 
-App Store Review Guideline 2.5.2 prohibits executing code downloaded from a remote source if it changes app functionality, with one named exception: JavaScript executed by Apple's stock WebView (`WKWebView`) that does not provide app-store-bypass functionality. Capacitor apps run their entire JS layer in `WKWebView`, so `native-update`'s OTA flow — replacing bundled web assets at runtime — is within the exception.
+[App Store Review Guideline 2.5.2](https://developer.apple.com/app-store/review/guidelines/) restricts downloaded code that introduces or changes an app's features or functionality. The use of a `WKWebView` does not grant blanket approval for every OTA payload. Keep the submitted binary functional, limit OTA payloads to changes allowed by the current guideline, and review a planned release against that rule before publishing it.
 
 Two boundaries the plugin respects, that you should not push against:
 
@@ -165,45 +145,37 @@ The plugin only replaces web assets — HTML, CSS, JS, fonts, images. It does NO
 
 The plugin's `min_native_version` field is the canonical way to coordinate JS that depends on new native code. Push a new app-store binary first; once it has a healthy adoption rate, push the OTA bundle with `min_native_version` set to the new binary version. Older binaries skip the bundle automatically.
 
-Reject reasons we've seen in production for Capacitor apps using `native-update`:
+Two review risks to check in the host app:
 
-"App downloads code that changes functionality" — when the reviewer detects an OTA download in a TestFlight test that adds a brand-new top-level feature not present in the binary they reviewed. The fix is to ship the feature in the binary at submission time, then iterate via OTA. Don't ship a stub-app to App Store Review and grow it via OTA.
+**Downloaded code changes functionality.** Ship new native capabilities and material features in the submitted binary. Do not use OTA delivery to turn a minimal submitted shell into a different app.
 
-"App Store Review Guideline 4.2.2" (minimum functionality) — when an app does too little at launch and only "fills in" via OTA. Same fix: ship a complete app, use OTA for bug fixes and iterations.
+**Incomplete submitted app.** Make the installed binary usable before it receives any update. Test the first launch with update checks unavailable.
 
 ## Keychain usage
 
-The plugin's signing-key storage (when you use the SDK's `setSigningKey()` instead of the compile-time `publicKey` config) writes to the iOS Keychain via `kSecClassGenericPassword` with `kSecAttrAccessibleAfterFirstUnlockThisDeviceOnly`. That means:
-
-The key is encrypted at rest by iOS using the device's hardware secure enclave. Even a full filesystem dump from a jailbroken device won't expose the key without the device's user passcode.
-
-The key is bound to the specific device — it won't migrate to a new device via iCloud Keychain or a device-to-device transfer. After a device replacement, the user's app reinstalls fresh and re-fetches the public key from the server (or uses the compile-time key).
-
-The key is bound to the specific app — uninstalling the app deletes the keychain entry; reinstalling the app creates a fresh empty keychain.
-
-This is exactly what you want for OTA signing keys. The plugin uses the same accessibility level for the SDK's internal token cache.
+The signing **public** key is supplied in the app's initialization config. There is no `setSigningKey()` method and the SDK does not fetch a replacement trust key from the update server. A device replacement installs the app binary and receives the public key configured in that binary. Keep the signing **private** key outside the app. Rotating the trusted public key requires a new binary release; see [Rotate signing keys](/how-to/rotate-signing-keys).
 
 ## TestFlight and Xcode debugging
 
 The In-App Review API and the bundle-signature-verification path are the two iOS-specific features that benefit from TestFlight testing:
 
-For In-App Review prompts: install your app from TestFlight (not from Xcode). The system review prompt only renders on App Store / TestFlight builds; Xcode-installed development builds suppress it. Apple's docs spell this out — there is no workaround.
+For In-App Review prompts, test the call in a development build. [Apple's StoreKit documentation](https://developer.apple.com/documentation/storekit/skstorereviewcontroller/requestreview%28%29) says the review view is shown in development mode, while a TestFlight-distributed build does not display it. In production, the platform may suppress a request; the plugin's `shown` result does not prove visible UI.
 
-For bundle signature verification: TestFlight builds use App Store certificates which are different from Xcode's development certs. If you ship a bundle signed by a key that worked in Xcode but fails in TestFlight, the issue is almost always that the bundle's signature is fine — the failure is in your `publicKey` config inside `native-update.config.js` not matching the signing private key. Re-verify with `npx native-update bundle verify`.
+For bundle signature verification, use `npx native-update bundle verify` with the public key configured in the host app. A mismatch between that key and the signing private key will fail regardless of how the app binary was distributed. The SDK does not read `native-update.config.js` by filename; the host app must pass the trusted key during initialization.
 
 Useful Xcode log filters during debugging (Console.app → process: your app name):
 
 `native-update` — every plugin log line is prefixed with this string. Filter Console.app and you see only this plugin's output.
 
-`BGTaskScheduler` — iOS system logs about background-task scheduling. Useful when background updates don't fire — you'll see `notPermitted` (Info.plist missing the identifier), `tooManyPendingTaskRequests` (another task already queued), or `unavailable` (simulator or Low Power Mode).
+`BGTaskScheduler` — iOS system logs about background-task scheduling. If checks do not run, inspect registration and submit errors, then verify the host app's identifier and background mode in its built Info.plist.
 
-`SKStoreReviewController` — iOS system logs about review-prompt suppression. Useful when the prompt doesn't appear despite `requestReview()` succeeding — you'll see the OS-level throttle decision.
+`SKStoreReviewController` — useful when examining review requests, but do not assume system logs reveal whether a particular user saw a sheet.
 
 ## What the plugin does NOT do on iOS
 
-Push-notification-driven updates. The plugin uses local notifications on Android only; on iOS it relies on `BGTaskScheduler` for background work. If you want to push an update via APNs, you build that integration yourself — the plugin doesn't ship APNs handling.
+Push-notification-driven updates. The plugin can post local update-available notifications on Android and iOS after a background check. It does not receive APNs pushes or use a push to start an OTA download. If you need APNs-driven behavior, you must build that integration in the host app.
 
-Forced app-store updates. The App Update API has no iOS equivalent. The plugin's `getAppUpdateInfo()` on iOS compares the installed binary version against the latest App Store version (fetched from iTunes Lookup API) and returns the result; you decide what to show the user. There is no `performImmediateUpdate()` analogue on iOS — that's an Android-only Play Core feature.
+Forced app-store updates. iOS has no Play-style in-app binary install flow. The plugin's `getAppUpdateInfo()` compares the installed binary version with the App Store lookup result; `performImmediateUpdate()` opens the App Store on iOS. The host app decides whether to block access while an older binary is installed.
 
 WatchOS / tvOS / visionOS support. The plugin compiles for iOS only. Capacitor's WatchOS extension support is limited and the plugin has not been tested there. File an issue if you need this.
 
@@ -217,17 +189,17 @@ npx cap open ios              # Open in Xcode
 
 Run on a simulator or device and confirm:
 
-A `NativeUpdate.sync()` call from your app's startup code returns a result — even `available: false` proves the bridge wired up. Xcode's console shows `[native-update]`-prefixed logs.
+A `NativeUpdate.sync()` call from startup returns a `SyncResult` with `status`, such as `UP_TO_DATE` or `UPDATE_AVAILABLE`; native `sync()` checks availability without downloading or applying. Inspect the result and device logs for failures.
 
 `NativeUpdate.notifyAppReady()` from the same code path completes without error. Same gotcha as Android: skipping this leaves the SDK in "pending review" state.
 
-For background tasks, run on a real device (the simulator doesn't fire background tasks reliably). Schedule via `enableBackgroundUpdates()`, lock the device, plug in, and wait. iOS fires tasks opportunistically — anywhere from minutes to hours. Force a fire via Xcode's debugger: `Debug → Simulate Background Fetch` or in the LLDB console:
+For background tasks, use a real device for the final scheduling check. Enable background updates, leave the app, and inspect task registration and availability-check results. iOS chooses when a scheduled task runs. For a debug-only simulation, Xcode can invoke the registered task identifier through LLDB:
 
 ```
 e -l objc -- (void)[[BGTaskScheduler sharedScheduler] _simulateLaunchForTaskWithIdentifier:@"com.aoneahsan.nativeupdate.background"]
 ```
 
-(The private `_simulate*` selectors only work on Xcode-attached debug builds; release builds reject them.)
+(Use this private debugging selector only in an Xcode-attached development build.)
 
 ## Next steps
 

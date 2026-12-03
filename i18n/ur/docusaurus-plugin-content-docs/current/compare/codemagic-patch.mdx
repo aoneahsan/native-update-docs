@@ -1,0 +1,29 @@
+---
+title: "Codemagic Patch اور Native Update"
+sidebar_label: "Codemagic Patch"
+description: "Codemagic Patch، Codemagic build سروس سے React Native کی OTA اپ ڈیٹس دیتا ہے، میزبانی کے ساتھ یا اپنے سرور پر۔ ہمارا React Native SDK Android پر کسی بھی build کے بعد ریلیز پہنچاتا ہے۔ تاریخ سمیت قیمتیں۔"
+keywords: [codemagic patch alternative, react native ota self hosted]
+last_update:
+  date: 2026-11-20
+  author: Native Update team
+---
+
+import {CheckedLine, CompareFacts, RivalLink} from '@site/src/components/CompareFacts';
+
+# Codemagic Patch اور Native Update
+
+<CheckedLine slug="codemagic-patch" />
+
+Codemagic Patch، Codemagic build سروس کی ٹیم کا React Native OTA حل ہے؛ Expo ایپس بھی شامل ہیں۔ یہ ہوسٹڈ صورت میں پہلے 100K ماہانہ فعال صارفین تک مفت ہے، یا Docker Compose کے ذریعے آپ خود چلا سکتے ہیں۔
+
+## Codemagic build کے بعد
+
+Codemagic پر build بناتے رہیں۔ ہمارے [React Native SDK](/frameworks/react-native) کو build کے مقام سے فرق نہیں پڑتا؛ [`deploy`](/reference/cli/deploy) سے بعد کا ریلیز مرحلہ شامل ہوتا ہے اور Android پر دستخط شدہ بنڈل چلتا ہے۔ Expo ایپس اور فی الحال iOS اپ ڈیٹس چاہنے والی ایپس Patch برقرار رکھیں: ہم نے Expo کو ٹیسٹ نہیں کیا اور SDK کا iOS حصہ تیار نہیں۔
+
+[CI کی رہنمائی](/how-to/ci-cd-github-actions) دکھاتی ہے کہ build کے بعد ریلیز کا مرحلہ کہاں آتا ہے۔
+
+## تاریخ سمیت حقائق
+
+Codemagic کے صفحات میں ڈیوائس پر دستخط کی تصدیق، خودکار واپسی، delta updates، ایپ کے اندر اسٹور اپ ڈیٹ، review prompt، background checks یا Capacitor، Flutter اور مقامی ایپس کی معاونت بیان نہیں ہوئی؛ اس لیے یہ قطاریں شامل نہیں۔
+
+<CompareFacts slug="codemagic-patch" hideNotStated />

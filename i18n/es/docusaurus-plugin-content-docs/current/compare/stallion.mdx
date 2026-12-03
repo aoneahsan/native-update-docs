@@ -1,0 +1,29 @@
+---
+title: "Stallion y Native Update"
+sidebar_label: "Stallion"
+description: "Stallion aloja actualizaciones de React Native con 10 000 usuarios activos mensuales gratis y una opción local. Nuestro SDK funciona en Android con reversión automática. Precios y datos fechados."
+keywords: [alternativa a Stallion, React Native OTA gratis]
+last_update:
+  date: 2026-11-20
+  author: Equipo de Native Update
+---
+
+import {CheckedLine, CompareFacts, RivalLink} from '@site/src/components/CompareFacts';
+
+# Stallion y Native Update
+
+<CheckedLine slug="stallion" />
+
+Stallion ofrece actualizaciones alojadas para React Native con 10 000 usuarios activos mensuales en su plan gratuito, registros de reversión y una opción de instalación propia si supera los límites del servicio alojado.
+
+## Reversión en el dispositivo
+
+Una aplicación React Native en Android puede migrar: el [SDK de React Native](/frameworks/react-native) carga un paquete firmado e incluye los flujos de actualización de Google Play y reseñas. En iOS aún no está listo; una aplicación que necesite actualizaciones allí hoy debe seguir con Stallion.
+
+La reversión hace más que registrar un problema a posteriori. Si un paquete no llama a `notifyAppReady()` tras dos inicios, el SDK vuelve por sí solo a la última versión correcta. [Revertir un paquete](/how-to/roll-back-bundle) explica el proceso y la opción manual.
+
+## Datos con fecha
+
+Las páginas de Stallion no indicaban firma verificada en el dispositivo, reversión automática, canales, actualizaciones delta, actualización de tienda dentro de la aplicación, solicitudes de reseña, comprobaciones en segundo plano, CLI y API HTTP de gestión ni compatibilidad con Capacitor, Flutter o aplicaciones nativas; por eso no incluimos esas filas.
+
+<CompareFacts slug="stallion" hideNotStated />

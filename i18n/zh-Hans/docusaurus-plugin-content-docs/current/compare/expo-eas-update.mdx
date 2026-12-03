@@ -1,0 +1,29 @@
+---
+title: "Expo EAS Update 与 Native Update"
+sidebar_label: "Expo EAS Update"
+description: "EAS Update 属于 Expo 的 React Native 工具链；Native Update 的 React Native SDK 目前面向 Android 上的裸 React Native 应用。"
+keywords: [eas update alternative, expo updates capacitor]
+last_update:
+  date: 2026-11-20
+  author: Native Update team
+---
+
+import {CheckedLine, CompareFacts, RivalLink} from '@site/src/components/CompareFacts';
+
+# Expo EAS Update 与 Native Update
+
+<CheckedLine slug="expo-eas-update" />
+
+EAS Update 向使用 `expo-updates` 构建的 React Native 应用发送更新。它的分支、频道和回滚与 Expo 构建工具链相连。如果您的应用运行在 Expo 上，继续使用 EAS Update 更合适。
+
+## Expo 应用继续使用 Expo
+
+我们的 SDK 尚未在 Expo 应用中测试，而 EAS Update 已与 `expo-updates` 集成，因此这里不建议把 Expo 项目迁过来。
+
+裸 React Native Android 应用则可以考虑 [React Native SDK](/frameworks/react-native)。它改用 Native Update 的已签名更新包，在启动未确认时回滚，并提供 Play 更新和评价流程。发布时用 [`deploy`](/reference/cli/deploy) 指定分批比例。iOS 更新路径尚未就绪，需要 iOS 更新的应用应继续使用现有服务。
+
+## 已核对的资料
+
+我们核对的 Expo 页面没有说明自动回滚、差分更新、应用内商店更新、评价提示、后台检查、CLI 与 HTTP 管理 API，或对 Capacitor、Flutter 和原生应用的支持，因此不列出这些项目。
+
+<CompareFacts slug="expo-eas-update" hideNotStated />

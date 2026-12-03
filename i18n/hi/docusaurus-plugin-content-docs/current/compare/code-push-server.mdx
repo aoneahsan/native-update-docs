@@ -1,0 +1,31 @@
+---
+title: "Microsoft code-push-server और Native Update"
+sidebar_label: "code-push-server"
+description: "Microsoft का स्वतंत्र CodePush सर्वर आर्काइव हो चुका है। Native Update आज Android पर React Native का समर्थन करता है; iOS के लिए अभी दूसरा रास्ता चाहिए। दिनांक सहित तथ्य।"
+keywords: [code-push-server alternative, app center codepush retired, codepush migration]
+last_update:
+  date: 2026-11-07
+  author: Native Update team
+---
+
+import {CheckedLine, CompareFacts, RivalLink} from '@site/src/components/CompareFacts';
+
+# Microsoft code-push-server और Native Update
+
+<CheckedLine slug="code-push-server" />
+
+Microsoft ने होस्टेड App Center CodePush को 31 मार्च 2025 को बंद किया और इस स्वतंत्र सर्वर को 20 मई 2025 को आर्काइव किया। यह अब भी चलता है और मुफ़्त है, लेकिन रिपॉज़िटरी केवल पढ़ने के लिए है।
+
+## आपका ऐप React Native पर है
+
+Native Update का [React Native SDK](/frameworks/react-native), New Architecture के साथ React Native 0.80 या नए संस्करण के Android ऐप का समर्थन करता है। यह अभी iOS पर React Native ऐप अपडेट नहीं करता। रिलीज़ दोनों प्लेटफ़ॉर्म पर चाहिए तो Android माइग्रेशन जाँचते समय iOS का अपडेट रास्ता बनाए रखें। [तुलना सूची](/compare) में अन्य सेवाओं का बताया गया प्लेटफ़ॉर्म समर्थन देखें।
+
+## आपका ऐप Capacitor या Cordova पर है
+
+यहाँ से आना संभव है। [CodePush से माइग्रेट करें](/how-to/migrate-from-codepush) गाइड हर CodePush कॉल को मिलाता है और दोनों सेवाएँ साथ चलाने के चरण बताता है।
+
+## दिनांक सहित तथ्य
+
+रिपॉज़िटरी ने डिवाइस पर सत्यापित हस्ताक्षर, अपने आप या मैन्युअल रोलबैक, प्रतिशत रोलआउट, चैनल, डेल्टा अपडेट, ऐप के भीतर स्टोर अपडेट, समीक्षा अनुरोध, बैकग्राउंड जाँच, CLI के साथ HTTP मैनेजमेंट API, या Capacitor, Flutter और नेटिव ऐप समर्थन का उल्लेख नहीं किया। इसलिए वे पंक्तियाँ यहाँ नहीं हैं।
+
+<CompareFacts slug="code-push-server" hideNotStated />

@@ -1,0 +1,29 @@
+---
+title: "CodePushGo и Native Update"
+sidebar_label: "CodePushGo"
+description: "CodePushGo шифрует пакеты React Native в каналах разработки, бета-версии и production. Наш SDK React Native на Android вместо этого подписывает пакеты. Факты с датой проверки."
+keywords: [альтернатива CodePushGo, быстрые обновления React Native]
+last_update:
+  date: 2026-11-20
+  author: Native Update team
+---
+
+import {CheckedLine, CompareFacts, RivalLink} from '@site/src/components/CompareFacts';
+
+# CodePushGo и Native Update
+
+<CheckedLine slug="codepushgo" />
+
+CodePushGo продаёт облачные быстрые обновления React Native с каналами разработки, бета-версии и production и шифрованием доставки за $12 в месяц при оплате за год. Если приложение React Native обновляется на Android, сравните службу с нашим SDK и другими вариантами в [списке](/compare). Если нужны также быстрые обновления iOS, пока сохраните поставщика для iOS.
+
+## Подпись вместо шифрования
+
+Приложение React Native на Android может перейти: [SDK React Native](/frameworks/react-native) загружает подписанный пакет Native Update, а пакет из APK оставляет резервным. Для iOS SDK пока не готов, поэтому приложению, которому нужны обновления iOS, стоит остаться на CodePushGo.
+
+Важное отличие: CodePushGo шифрует пакеты, чтобы прочитать их могло только ваше приложение. Мы подписываем их, а устройство отклоняет пакет с несовпадающей подписью или контрольной суммой. Раздел [«Подпись и целостность»](/concepts/bundle-integrity-and-signing) объясняет, что это защищает, а что нет. Каналы разработки, staging и production здесь тоже есть.
+
+## Проверенные факты и даты
+
+На проверенных страницах CodePushGo не заявлены автоматический откат, разностные обновления, собственный сервер, обновления через магазин из приложения, запрос оценки, фоновые проверки, CLI вместе с HTTP API управления, поддержка Capacitor, Flutter или нативных приложений и бесплатный тариф. Поэтому эти строки опущены.
+
+<CompareFacts slug="codepushgo" hideNotStated />

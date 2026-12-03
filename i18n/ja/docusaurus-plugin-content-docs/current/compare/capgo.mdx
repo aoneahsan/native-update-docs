@@ -1,0 +1,76 @@
+---
+title: "CapgoからNative Updateへ移行"
+sidebar_label: "Capgo"
+description: "CapacitorアプリでCapgoの更新機能をnative-updateへ置き換える手順。署名キーと設定を用意し、最初の署名付きリリースを届けてから古いプラグインを外します。"
+keywords: [Capgoの代替, Capgoからの移行, Capacitorライブ更新の移行]
+last_update:
+  date: 2026-12-01
+  author: Native Update team
+---
+
+import {CheckedLine, CompareFacts, RivalLink} from '@site/src/components/CompareFacts';
+
+# Capgoから移行
+
+<CheckedLine slug="capgo" />
+
+CapgoとNative Updateは、Capacitorアプリ内のプラグインがウェブバンドルを取得するという、同じ中心的な仕事をします。プラグインはネイティブコードなので、移行を終えるにはストア向けリリースが1回必要です。古いビルドの端末は、更新されるまでCapgoと通信し続けます。
+
+Capgoを選んだ理由がオープンソースの構成なら、そのまま使い続けてください。Native Updateのプラグインとサービスはオープンソースではありません。
+
+## 始める前に
+
+Capacitor 9のプロジェクトとNode 24.16以上が必要です。v5は古いCapacitorに対応しないため、先に[要件](/getting-started/installation)を確認してください。
+
+## 1. ステージング用ビルドにプラグインを追加
+
+次の手順を本番アプリに適用する前に、ステージングで試してください。
+
+```bash
+yarn add native-update
+npx cap sync
+```
+
+## 2. アプリと署名キーを作成
+
+[ダッシュボード](https://nativeupdate.aoneahsan.com/login)にログインし、ネイティブのバンドル識別子でアプリを作成して、発行された`app_id`のUUIDとAPIキーをコピーします。このUUIDがSDKの`appId`で、CapacitorのアプリIDとは異なります。次に[キーペアを生成](/reference/cli/keys-generate)します。
+
+```bash
+npx native-update keys generate --type rsa --size 4096
+```
+
+秘密鍵はCIのシークレットに保管します。ここでは署名が必須です。[端末側の検証内容](/concepts/bundle-integrity-and-signing)も確認してください。
+
+## 3. Capgoの起動時コードを外す
+
+起動時のCapgo呼び出しを外し、[プラグインを初期化](/getting-started/quick-start)して起動を確認します。起動確認の取れないバンドルは、[コールドスタートに2回失敗](/how-to/roll-back-bundle)すると自動で元に戻ります。
+
+```ts
+import { NativeUpdate } from 'native-update';
+
+await NativeUpdate.notifyAppReady();
+const update = await NativeUpdate.checkForUpdate();
+if (update.available) {
+  const bundle = await NativeUpdate.downloadUpdate();
+  await NativeUpdate.set({ ...bundle, applyOn: 'next-start' });
+}
+```
+
+## 4. チャネルを作り直す
+
+Capgoのチャネルは引き継がれません。[リリースチャネルの管理](/how-to/manage-channels)に従い、使うチャネルを作り直してください。配信割合はチャネルではなくリリースごとに設定します。
+
+## 5. ストアから公開し、その後リリース
+
+Capgoのプラグインを削除し、`npx cap sync`を実行して、そのビルドをストアで公開します。その後のリリースは[CLI](/reference/cli/deploy)から行います。
+
+```bash
+export NATIVE_UPDATE_TOKEN=nu_pat_…
+npx native-update deploy ./dist --app 550e8400-e29b-41d4-a716-446655440000 --rollout 5 --wait
+```
+
+小さく始め、ダッシュボードで結果を見てから広げてください。古いストア向けビルドが使われなくなるまでCapgoのアカウントを維持します。
+
+## 確認日付きの事実
+
+<CompareFacts slug="capgo" />

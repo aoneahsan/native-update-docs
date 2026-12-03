@@ -1,0 +1,62 @@
+---
+title: "الانتقال من Ionic Appflow إلى Native Update"
+sidebar_label: "Ionic Appflow"
+description: "أوقفت Ionic بيع Appflow للعملاء الجدد، وينتهي الوصول إليه في 31 ديسمبر 2027. يشرح الدليل نقل تحديثات Capacitor المباشرة إلى native-update وما لا يستبدله."
+keywords: [بديل appflow, الانتقال من ionic appflow, نهاية خدمة appflow, تحديثات capacitor المباشرة]
+last_update:
+  date: 2026-12-01
+  author: Native Update team
+---
+
+import {CheckedLine, CompareFacts, RivalLink} from '@site/src/components/CompareFacts';
+
+# الانتقال من Ionic Appflow
+
+<CheckedLine slug="ionic-appflow" />
+
+أوقفت Ionic بيع Appflow للعملاء الجدد في فبراير 2025، وتقول إن العملاء الحاليين سيحتفظون بإمكانية الوصول <RivalLink href="https://ionic.io/blog/important-announcement-the-future-of-ionics-commercial-products">حتى 31 ديسمبر 2027</RivalLink>. لديك وقت للانتقال ضمن إصدار اعتيادي، دون استعجال.
+
+يستبدل Native Update وظيفة التحديثات المباشرة في Appflow، لكنه لا يستبدل خدمة البناء السحابي. استمر في بناء التطبيق الأصلي عبر نظام التكامل المستمر لديك أو على جهازك.
+
+إذا كان تطبيق Appflow مبنيًا بـReact Native، يستطيع [SDK لـReact Native](/frameworks/react-native) من Native Update تنفيذ التحديثات المباشرة على Android بدءًا من React Native 0.80 وباستخدام البنية الجديدة. مسار تحديث iOS غير جاهز؛ احتفظ بمزوّد iOS إذا كان تطبيقك يحتاج إلى المنصتين. الخطوات التالية خاصة بتطبيقات Capacitor.
+
+## 1. التثبيت وإنشاء مفتاح توقيع
+
+```bash
+yarn add native-update
+npx cap sync
+npx native-update keys generate --type rsa --size 4096
+```
+
+يتطلب الأمر Capacitor 9؛ تسرد [صفحة التثبيت](/getting-started/installation) بقية المتطلبات. سجّل التطبيق في [لوحة التحكم](https://nativeupdate.aoneahsan.com/login) بعد إضافة الإضافة.
+
+## 2. إزالة شيفرة تحديث Appflow المباشر
+
+استبدل شيفرة التحديث المباشر من Appflow في مسار بدء التطبيق بإعداد [دليل البدء السريع](/getting-started/quick-start). يجب توقيع الحزم هنا، و[يفحص الجهاز التوقيع](/concepts/bundle-integrity-and-signing) قبل تشغيل أي حزمة.
+
+```ts
+await NativeUpdate.notifyAppReady();
+const update = await NativeUpdate.checkForUpdate();
+if (update.available) {
+  const bundle = await NativeUpdate.downloadUpdate();
+  await NativeUpdate.set({ ...bundle, applyOn: 'next-start' });
+}
+```
+
+## 3. نقل البيئات
+
+تصبح بيئات الاختبار وضمان الجودة والإنتاج [قنوات](/how-to/manage-channels). وتُضبط نسبة الطرح لكل إصدار.
+
+## 4. نقل خطوة الإصدار في نظام التكامل المستمر
+
+```bash
+npx native-update deploy ./dist --app 550e8400-e29b-41d4-a716-446655440000 --rollout 5 --wait
+```
+
+يحتوي [دليل التكامل المستمر](/how-to/ci-cd-github-actions) على خط تنفيذ كامل. أزل الإضافة القديمة في إصدار واحد عبر المتجر، واحتفظ بخدمة Appflow المباشرة حتى ينتشر ذلك الإصدار.
+
+## الحقائق وتاريخ التحقق
+
+لم تذكر صفحات Appflow التحقق من التوقيع على الجهاز، أو التراجع التلقائي، أو الطرح بالنسبة المئوية، أو التحديثات الجزئية، أو الاستضافة الذاتية، أو تحديث المتجر داخل التطبيق، أو طلب التقييم، أو الفحص في الخلفية، أو دعم Flutter والتطبيقات الأصلية، أو خطة مجانية. لذلك لم نضمّن صفوفًا لهذه البنود.
+
+<CompareFacts slug="ionic-appflow" hideNotStated />

@@ -1,0 +1,29 @@
+---
+title: "Expo EAS Update وNative Update"
+sidebar_label: "Expo EAS Update"
+description: "يتكامل EAS Update مع أدوات Expo لتطبيقات React Native. يخدم SDK لدينا تطبيقات React Native المستقلة على Android؛ وتبقى تطبيقات Expo مع Expo. أسعار مؤرخة."
+keywords: [بديل eas update, تحديثات expo capacitor]
+last_update:
+  date: 2026-11-20
+  author: Native Update team
+---
+
+import {CheckedLine, CompareFacts, RivalLink} from '@site/src/components/CompareFacts';
+
+# Expo EAS Update وNative Update
+
+<CheckedLine slug="expo-eas-update" />
+
+ينشر EAS Update تحديثات تطبيقات React Native المبنية بـ`expo-updates`. وترتبط فروعه وقنواته وخيارات التراجع بأدوات Expo التي تبني بها تطبيقك بالفعل. إذا كان تطبيقك على Expo، فهذا هو المسار المناسب له.
+
+## تطبيقات Expo تبقى على Expo
+
+يأتي EAS Update ضمن `expo-updates`، ولم نختبر SDK لدينا في تطبيق Expo؛ لذا من الأفضل أن يبقى مشروع Expo على أداته الحالية.
+
+أما تطبيق React Native المستقل على Android فحاله مختلف. يستبدل [SDK لـReact Native](/frameworks/react-native) الحزمة التي يحمّلها التطبيق بحزمة موقّعة من Native Update، ويتراجع عن الحزمة التي لا تؤكد بدءها، ويشغّل تدفقي تحديث Play والتقييم. تُنشر الإصدارات بأمر [`deploy`](/reference/cli/deploy) ونسبة طرح، على غرار الفروع والقنوات التي تستخدمها مع EAS. جانب iOS غير جاهز، لذا يبقى التطبيق الذي يحتاج إلى تحديثات iOS اليوم على أداته الحالية.
+
+## الحقائق وتاريخ التحقق
+
+لم تذكر صفحات Expo التراجع التلقائي، أو التحديثات الجزئية، أو تحديث المتجر داخل التطبيق، أو طلب التقييم، أو الفحص في الخلفية، أو CLI مع API إدارة عبر HTTP، أو دعم Capacitor وFlutter والتطبيقات الأصلية. لذلك لم نضمّن صفوفًا لهذه البنود.
+
+<CompareFacts slug="expo-eas-update" hideNotStated />

@@ -1,0 +1,14 @@
+{
+  "title": {
+    "message": "Native Updateのリリース",
+    "description": "The title for the blog used in SEO"
+  },
+  "description": {
+    "message": "公開されたnative-updateの各バージョンのリリースノート。新しい順に掲載します。",
+    "description": "The description for the blog used in SEO"
+  },
+  "sidebar.title": {
+    "message": "最近のリリース",
+    "description": "The label for the left sidebar"
+  }
+}

@@ -25,7 +25,7 @@ import type {
 
 ## `downloadProgress`
 
-Fires repeatedly while a bundle is downloading. The event interval is platform-dependent — typically every ~100 ms or every ~1 % progressed, whichever is less frequent — so it is safe to wire directly into a UI progress bar without throttling.
+Fires while a bundle is downloading. The platform controls event timing and count; update your progress UI from the values received without assuming a fixed interval.
 
 ### Payload
 
@@ -47,8 +47,8 @@ interface DownloadProgressEvent {
 
 ### When it fires
 
-- Once per progress tick during any bundle download (`download()`, `downloadUpdate()`, or the auto-download triggered by `sync()`).
-- The final event for a bundle has `percent === 100`. The next signal that the bundle is usable is the `updateStateChanged` event with `status: READY`.
+- Once per progress tick during a bundle download (`download()` or `downloadUpdate()`).
+- Do not treat a progress value, including 100%, as proof that the bundle is verified and ready. Wait for the download call to resolve and check the resulting bundle state before applying it.
 
 ### Example
 
@@ -93,7 +93,7 @@ interface UpdateStateChangedEvent {
 ### Typical state sequence
 
 ```
-PENDING → DOWNLOADING → READY → ACTIVE
+PENDING → DOWNLOADING → READY → ACTIVE (an illustrative successful path; error, cancellation, and platform differences can change the observed sequence)
 ```
 
 A failed verification or cancelled download surfaces as a single transition to `FAILED`.
@@ -103,9 +103,9 @@ A failed verification or cancelled download surfaces as a single transition to `
 | Transition | Triggered by |
 |---|---|
 | `→ PENDING` | Server returned a new version; download has not started. |
-| `→ DOWNLOADING` | Download started (after `download()`, `downloadUpdate()`, or auto-download from `sync()`). |
+| `→ DOWNLOADING` | Download started after `download()` or `downloadUpdate()`. |
 | `→ READY` | Bundle downloaded **and** verified. |
-| `→ ACTIVE` | `applyUpdate()`, `set()` + `reload()`, or the configured strategy applied the bundle. |
+| `→ ACTIVE` | `applyUpdate()`, or a bundle staged with `set()` becoming active on the chosen start. |
 | `→ FAILED` | Verification failed, download cancelled, or auto-rollback triggered because `notifyAppReady()` was not called on the previous boot. |
 
 ### Example — render a "restart to apply" UI
@@ -148,7 +148,7 @@ This removes every listener added via `addListener()` across all event types in 
 
 - **Forgetting `remove()` in React component unmount.** Each render of a component that registers a listener stacks another subscription. Always remove in the `useEffect` cleanup.
 - **Setting state from the listener after unmount.** Wrap the state setter in a "still mounted" check, or use a ref.
-- **Subscribing inside `sync()`'s promise chain.** Listeners must be active **before** `sync()` is called or the early `DOWNLOADING` event can be missed. Subscribe at app boot.
+- **Subscribing after starting a download.** Register listeners before `download()` or `downloadUpdate()` so the first progress event is not missed.
 
 ---
 

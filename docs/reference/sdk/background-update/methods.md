@@ -13,7 +13,7 @@ last_update:
 Every public method on the Background Update interface. Signatures are copied verbatim from `src/definitions.ts` in the plugin repo.
 
 ```typescript
-import { NativeUpdate } from 'native-update';
+import { NativeUpdate, BackgroundUpdateType, NotificationPriority } from 'native-update';
 import type {
   BackgroundUpdateConfig,
   BackgroundUpdateStatus,
@@ -23,7 +23,7 @@ import type {
 } from 'native-update';
 ```
 
-All methods return `Promise<T>`. Errors surface as typed `UpdateError` rejections (see [Security — Error Codes](../security/error-codes) for the full catalogue).
+All methods return `Promise<T>`. Handle rejections and inspect their shape before reading an error code; native bridge rejections and web errors may differ. See [Security — Error Codes](../security/error-codes).
 
 ---
 
@@ -37,20 +37,19 @@ Registers the background-update task with the OS scheduler. Persists `config` so
 
 **Parameters** — see [`BackgroundUpdateConfig`](./config) for every field.
 
-**Throws** `INVALID_CONFIG` (missing `taskIdentifier` on iOS, empty `updateTypes`), `PERMISSION_DENIED` (Android missing `SCHEDULE_EXACT_ALARM` for sub-15-minute intervals).
+Invalid configuration may be rejected by the native platform. WorkManager periodic work is inexact and has a minimum interval; this API does not require `SCHEDULE_EXACT_ALARM` for short requested intervals.
 
 ```typescript
 await NativeUpdate.enableBackgroundUpdates({
   enabled: true,
-  checkInterval: 21_600,
+  checkInterval: 21_600_000,
   updateTypes: [BackgroundUpdateType.BOTH],
   requireWifi: true,
-  taskIdentifier: 'com.yourcompany.yourapp.background-update',
 });
 ```
 
-:::tip Set `taskIdentifier` once and never change it
-The `taskIdentifier` is also registered in your iOS `Info.plist` under `BGTaskSchedulerPermittedIdentifiers`. Changing it later requires a new app version with an updated plist — devices on the old version will silently stop receiving background updates.
+:::tip iOS task identifier
+The current iOS plugin registers `com.aoneahsan.nativeupdate.background`. Add that fixed identifier to the host app's `BGTaskSchedulerPermittedIdentifiers`; the `taskIdentifier` config field does not override it.
 :::
 
 ---
@@ -61,7 +60,7 @@ The `taskIdentifier` is also registered in your iOS `Info.plist` under `BGTaskSc
 disableBackgroundUpdates(): Promise<void>
 ```
 
-Cancels the registered background task. The SDK keeps the persisted config so a future `enableBackgroundUpdates()` call without arguments would behave the same — but the prototype requires a config object, so in practice you re-supply it.
+Cancels the registered background task. Call `enableBackgroundUpdates(config)` with a complete config to resume.
 
 ```typescript
 await NativeUpdate.disableBackgroundUpdates();
@@ -95,7 +94,7 @@ console.log(`Failures: ${status.failureCount}`);
 | `enabled` | `boolean` | Whether the task is currently registered. |
 | `lastCheckTime` | `number?` | Unix ms of the most recent check, regardless of outcome. |
 | `nextCheckTime` | `number?` | Unix ms of the next *scheduled* check (the OS may run earlier or later). |
-| `lastUpdateTime` | `number?` | Unix ms of the most recent check that found and applied an update. |
+| `lastUpdateTime` | `number?` | Unix ms of the most recent check that found an available update; it does not mean a bundle was applied. |
 | `currentTaskId` | `string?` | OS-assigned task ID for the active run (only populated mid-flight). |
 | `isRunning` | `boolean` | `true` if a check is currently in progress. |
 | `checkCount` | `number` | Cumulative count of background checks since first enable. |
@@ -116,13 +115,13 @@ Updates only the interval of an already-enabled background task without re-suppl
 
 | Parameter | Type | Description |
 |---|---|---|
-| `interval` | `number` | Requested interval in **seconds**. The OS may extend this. |
+| `interval` | `number` | Requested interval in **milliseconds**. The OS may extend this. |
 
-**Throws** `NOT_CONFIGURED` if background updates were never enabled.
+The native implementations reschedule the task; they do not require a previous enable call.
 
 ```typescript
 // Switch from "every 6 hours" to "every hour" without changing other config:
-await NativeUpdate.scheduleBackgroundCheck(3600);
+await NativeUpdate.scheduleBackgroundCheck(3_600_000);
 ```
 
 ---
@@ -133,23 +132,18 @@ await NativeUpdate.scheduleBackgroundCheck(3600);
 triggerBackgroundCheck(): Promise<BackgroundCheckResult>
 ```
 
-Runs the same sequence the OS would run, but immediately and in-process. Bypasses OS scheduling entirely — the only gates that still apply are the in-process `requireWifi` and `minimumBatteryLevel` checks.
+Requests an immediate availability check. On Android this enqueues a one-time WorkManager job and resolves before the check finishes; observe worker logs or a later notification for the outcome. On iOS it awaits the check and returns its result. Do not treat the Android promise as a completed check.
 
 **Returns** [`BackgroundCheckResult`](#backgroundcheckresult).
 
 **Throws** `NETWORK_ERROR`, `NOT_CONFIGURED`.
 
 ```typescript
-const result = await NativeUpdate.triggerBackgroundCheck();
-
-if (!result.success && result.error) {
-  console.error(`[bg-check] failed: ${result.error.message}`);
-} else if (result.updatesFound) {
-  console.log('Update found:', result.appUpdate ?? result.liveUpdate);
-}
+await NativeUpdate.triggerBackgroundCheck();
+// On Android, this acknowledges the queued worker. Read its later result separately.
 ```
 
-Wire this to a "Check now" button in your settings UI.
+For a foreground "Check now" button that needs an immediate result on both platforms, call `checkForUpdate()` explicitly.
 
 ### `BackgroundCheckResult` {#backgroundcheckresult}
 

@@ -103,14 +103,14 @@ token can ship a release but never erase history or tear an app down:
 
 Call one of those without the matching permission and it answers
 `403 TOKEN_PERMISSION_DENIED` — `details.required_permission` names the one to
-grant. Finer-grained permissions (push-only, publish-only) are planned.
+grant.
 
 ## Response shape
 
 Success returns a `data` envelope. Lists add Laravel's `meta` and `links`:
 
 ```json
-{ "data": [ { "id": 12, "app_id": "com.example.app", "name": "Example" } ],
+{ "data": [ { "id": 12, "app_id": "550e8400-e29b-41d4-a716-446655440000", "name": "Example" } ],
   "meta": { "current_page": 1, "per_page": 20, "total": 1 } }
 ```
 

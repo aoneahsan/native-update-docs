@@ -10,7 +10,7 @@ last_update:
 
 # CLI — Overview
 
-**The `native-update` CLI is a Node.js command-line tool bundled with the plugin's npm package. It provides the build-time and release-time operations the runtime SDK cannot do itself: scaffolding configuration, generating signing keys, packaging web output into versioned bundles, signing and verifying bundles, running a local update server, polling a deployed backend for stats, and generating backend scaffolds.** It is the second half of the developer toolbox — the SDK runs on the device, the CLI runs on your machine and your CI.
+**The `native-update` CLI is a Node.js command-line tool bundled with the plugin's npm package. It scaffolds configuration, generates signing keys, packages web output, signs and verifies bundles, deploys releases to the hosted backend, runs a local update server, monitors a deployed backend, and generates backend scaffolds.** The SDK runs on the device; the CLI runs on your machine and in CI.
 
 You do not need a global install. The CLI ships in the `native-update` package's `bin` entry, so `npx native-update <command>` works as soon as `native-update` is listed in your project's `package.json`.
 
@@ -18,12 +18,13 @@ You do not need a global install. The CLI ships in the `native-update` package's
 
 | You want to… | Command | Notes |
 |---|---|---|
-| Scaffold a `native-update.config.js` file with prompts | [`init`](./init) | Interactive — asks for app ID, server URL, channel, auto-update |
-| Generate an RSA / EC keypair for bundle signing | [`keys generate`](./keys-generate) | Writes timestamped `private-*.pem` + `public-*.pem` |
+| Scaffold a `native-update.config.js` file with prompts | [`init`](./init) | Interactive — asks for app ID, server URL, app API key, and channel |
+| Generate an RSA keypair for bundle signing | [`keys generate`](./keys-generate) | Writes timestamped `private-*.pem` + `public-*.pem` |
 | Package `./dist` or `./www` into a signed-ready ZIP + metadata JSON | [`bundle create`](./bundle-create) | SHA-256 checksum, version + channel + arbitrary metadata |
 | Sign a bundle with a private key | [`bundle sign`](./bundle-sign) | RSA-SHA256, emits a `.sig` JSON sidecar |
 | Verify a signature with a public key (CI safety net) | [`bundle verify`](./bundle-verify) | Exits 1 if signature is invalid |
-| Run a tiny Express server that serves bundles locally | [`server start`](./server-start) | Dev-only — for testing the device-side flow |
+| Upload and publish a signed bundle to the hosted backend | [`deploy`](./deploy) | Supports rollout percentage and waiting for processing |
+| Run a small Express server that serves generated bundles locally | [`server start`](./server-start) | For inspecting files and metadata; it is not a v5 device update backend |
 | Watch live deployment stats from a backend that serves `/api/stats` | [`monitor`](./monitor) | Polls `/api/stats` every 5 s, terminal dashboard |
 | Generate an Express / Firebase / Vercel backend scaffold | [`backend create`](./backend-create) | **Scaffold, not turn-key** — see warnings on that page |
 
@@ -44,7 +45,7 @@ npm install -g native-update
 native-update <command>
 ```
 
-`npx native-update --version` should print `3.0.0` (or whatever version of `native-update` your project is on).
+`npx native-update --version` prints the installed package version.
 
 ## Global help
 
@@ -75,7 +76,7 @@ npx native-update bundle sign  ./update-bundles/bundle-1.4.0-*.zip --key ./keys/
 npx native-update bundle verify ./update-bundles/bundle-1.4.0-*.signed.zip --key ./keys/public-*.pem
 ```
 
-After step 2, upload both the signed ZIP and the `.sig` sidecar to your backend (or push to the hosted Native Update SaaS). The device-side SDK takes over from there.
+After step 2, run [`npx native-update deploy`](./deploy) for the hosted backend, or upload the signed ZIP and `.sig` sidecar through your own backend's release flow. The device-side SDK takes over after publishing.
 
 ## Exit codes
 
@@ -112,8 +113,8 @@ You can rename or move any of these — the device-side SDK does not care where 
 
 This is the most-asked support question, so it lives in the overview:
 
-- **It does not upload bundles for you.** The CLI produces a ZIP + `.sig` + metadata JSON. Your backend or release pipeline uploads them. The hosted SaaS uses the dashboard or a separate upload script.
-- **It does not call the device-side SDK.** Methods like `NativeUpdate.sync()` only exist on a real device or browser; the CLI runs on Node.
+- **The `deploy` command uploads to the hosted backend.** It accepts a bundle and optional signature, then creates the release. The separate `bundle create`, `sign`, and `verify` commands work locally.
+- **It does not call the device-side SDK.** Methods like `NativeUpdate.checkForUpdate()` only exist on a real device or browser; the CLI runs on Node.
 - **It does not edit your `AndroidManifest.xml` or `Info.plist`.** Platform setup is in the [platform guides](/platforms/android) — `init` only writes the JS-side config.
 - **The `backend create` scaffolds are not production-ready.** They are starting points with `TODO[SCAFFOLD-IMPLEMENT-BEFORE-DEPLOY]` markers — see the [`backend create`](./backend-create) page.
 
@@ -129,11 +130,11 @@ Yes for the read-only ones (`bundle verify`, `monitor`). No for ones that write 
 
 ### Will the CLI ever phone home?
 
-The CLI has no telemetry, no analytics, and no auto-update check. The only outbound network calls are the ones you explicitly make — `monitor --server <url>` polls the URL you provide, and `bundle create` does no network I/O at all.
+The CLI has no telemetry, analytics, or automatic update check. Network calls are made by commands you explicitly run: `deploy` uploads to the configured hosted API and `monitor --server <url>` polls the URL you provide. `bundle create` does no network I/O.
 
 ### What Node version do I need?
 
-Node 18 or higher, matching the plugin's `engines.node` field. The CLI uses ESM and `fetch`, so older versions will fail at parse time.
+Node 24.16 or higher, matching the plugin's `engines.node` field. The CLI uses ESM and `fetch`.
 
 ### Where is the source code?
 

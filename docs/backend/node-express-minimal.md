@@ -1,201 +1,45 @@
 ---
 sidebar_position: 3
-title: Node + Express Minimal Backend
-description: The example-apps/node-express reference is the smallest backend that implements the native-update HTTP contract. ~160 lines of Express + multer, JSON-file metadata, no auth, no signing — meant to be read in one sitting and adapted.
-keywords: [native-update node express, minimal ota backend, capacitor express server, native-update http contract example]
+title: Node and Express reference backend
+description: Read the small Express example's v5 check endpoint and understand what must change before a production deployment.
+keywords: [native-update Express, OTA backend example, update check contract]
 last_update:
-  date: 2026-05-11
+  date: 2026-12-02
   author: Native Update team
 ---
 
-# Node + Express Minimal Backend
+# Node and Express reference backend
 
-The `example-apps/node-express/` directory in the `native-update` repository is the smallest backend that satisfies the SDK's HTTP contract. It is one file (`index.js`, around 160 lines), with no auth, no signing-key handling, no rollout logic, and no database — bundle metadata persists in a JSON file. Read it as a reference for what the contract demands, not as a starting point for production.
-
-If you want a turn-key production backend, use the [hosted service](./overview#option-a--the-hosted-native-update-service). If you want a starting skeleton with TODO markers in your preferred framework, run the [`backend create`](/reference/cli/backend-create) CLI command. The Express example sits between those two — useful for explaining the contract by example, useful in your test environment, not useful in production as written.
+The package repository contains `example-apps/node-express/index.js`, a small server that demonstrates the v5 device check response. It is a reference for the wire format, **not** a production service. It stores metadata in a local JSON file, serves bundle files by ID, and does not provide the hosted service's app isolation, rollout controls, signed download URLs, or operational safeguards.
 
 ## What it implements
 
-Four endpoints, plus a health check. Since v3.1.3 the example implements the **real wire contract** — the same path, headers, and response field names the hosted service uses:
-
-| Method | Path | Maps to SDK call |
+| Method | Path | Role |
 |---|---|---|
-| `GET` | `/api/health` | (operations only) |
-| `GET` | `/v1/updates/check?channel=` (headers: `X-API-Key`, `X-Current-Version`, `X-Device-ID`, `X-Platform`) | `NativeUpdate.sync()` / `checkForUpdate()` / `getLatest()` |
-| `GET` | `/v1/bundles/:id/download` | The download URL returned by the check |
-| `POST` | `/api/bundles/upload` | Your CI / release script |
-| `GET` | `/api/bundles` | Operator-only browse endpoint |
+| `GET` | `/api/health` | Health response |
+| `GET` | `/v1/updates/check?channel=...` | Device availability check with `X-API-Key` |
+| `GET` | `/v1/bundles/:id/download` | Bundle download by ID |
+| `POST` | `/api/bundles/upload` | Admin upload, guarded by `X-Admin-Key` |
+| `GET` | `/api/bundles` | Admin bundle list |
 
-Point the SDK at it with `serverUrl: 'http://localhost:3000'` (the plugin appends `/v1/updates/check`) and `apiKey: 'demo-key'` (override with the `API_KEY` env var; requests without it get `401`).
+The check response supplies `available`, `version`, `bundleId`, `downloadUrl`, `checksum`, `signature`, `signatureAlgorithm`, `size`, `mandatory`, and `releaseNotes`. The SDK requests `GET {serverUrl}/v1/updates/check`, so the app's `serverUrl` is the HTTPS origin that forwards this route to Express. The example requires `PUBLIC_BASE_URL` to start with `https://` for generated download URLs. It is not a local HTTP device backend.
 
-It does **not** implement the SDK's analytics endpoints (`/api/v1/analytics/mau`, `/api/v1/analytics/download`, `/api/v1/analytics/install`). The SDK's analytics writes fail-open — losing them does not break the update flow — so the example skips them. Add them when you need MAU billing or download dashboards.
+## Run it for inspection
 
-## Running it locally
+The example requires `API_KEY`, `ADMIN_KEY`, `SIGNING_PRIVATE_KEY_FILE`, and an HTTPS `PUBLIC_BASE_URL`. Set them through your local environment or a secret store, then run the example in an isolated development environment. Keep its signing private key outside the repository. The example's local listener may be HTTP behind a trusted HTTPS reverse proxy, but the device-facing `serverUrl` and `downloadUrl` must be HTTPS.
 
-```bash
-cd example-apps/node-express
-yarn install        # express, cors, multer
-node index.js
-# → 🚀 Update server running on http://localhost:3000
-```
+The upload route accepts a ZIP and computes its SHA-256 checksum and RSA-SHA256 signature using the configured private key. Its `X-Admin-Key` is separate from the app API key used for device checks. The example does **not** implement the hosted management API used by `native-update deploy`; its upload route is specific to this example.
 
-Point your `native-update.config.js` at `http://localhost:3000` (or your LAN IP for mobile devices on the same Wi-Fi) and the SDK's `sync()` call will reach this server. Mobile devices cannot resolve `localhost` to your dev machine — use the LAN IP printed by `ip addr` on Linux or `ifconfig` on macOS.
+## What must change for production
 
-## How the contract maps to the code
+- Use a real database with transactions and app-scoped authorization instead of a shared JSON file.
+- Hash and scope API keys, rate-limit requests, and authorize each device or app as your threat model requires.
+- Restrict download access; the example's stable bundle-ID URL can be reused by anyone who knows it.
+- Validate uploads, versions, channels, signatures, rollout eligibility, and native compatibility before offering a bundle.
+- Serve through HTTPS with managed certificates, durable object storage, monitoring, and a tested recovery process.
 
-### The update-check endpoint
-
-```js
-app.get('/v1/updates/check', async (req, res) => {
-  if (req.headers['x-api-key'] !== API_KEY) {
-    return res.status(401).json({ error: 'Invalid or missing X-API-Key header' });
-  }
-
-  const channel = req.query.channel || 'production';
-  const currentVersion = req.headers['x-current-version'] || '';
-
-  const metadata = await getMetadata();
-  const latestBundle = metadata.bundles
-    .filter((b) => b.channel === channel && b.active)
-    .sort((a, b) => b.timestamp - a.timestamp)[0];
-
-  if (!latestBundle || !isNewerVersion(latestBundle.version, currentVersion)) {
-    return res.json({ available: false, message: 'No updates available' });
-  }
-
-  res.json({
-    available: true,
-    version: latestBundle.version,
-    bundleId: latestBundle.id,
-    downloadUrl: `http://localhost:${PORT}/v1/bundles/${latestBundle.id}/download`,
-    checksum: latestBundle.checksum,
-    signature: latestBundle.signature || null,
-    size: latestBundle.size,
-    mandatory: false,
-    releaseNotes: latestBundle.releaseNotes || null,
-  });
-});
-```
-
-The contract, as the example now demonstrates:
-
-`available: boolean` — always present, always `200 OK`. Never `404` for "no update". The SDK distinguishes "no update" from "endpoint broken" via this flag.
-
-`X-API-Key` header — required; `401` without it. The example accepts one static key; real backends bind keys to apps.
-
-`version` — the SemVer string identifying the bundle (canonical field name, matching the hosted service). The example only offers versions **greater than** the device's `X-Current-Version` (proper SemVer compare, not string inequality).
-
-`bundleId` — correlates analytics events back to a build.
-
-`downloadUrl` — full absolute URL. The SDK does not concatenate base URLs. Cross-origin URLs are fine; localhost-relative URLs break for mobile devices.
-
-`checksum` — SHA-256 hex, computed at upload time. The SDK verifies it before applying a bundle.
-
-`signature` — base64 signature over the bundle bytes; the example passes through whatever the upload provided (or `null`). **Production deployments should sign bundles.**
-
-`size` — bytes. Drives the SDK's download progress callback.
-
-`mandatory` — when `true`, the SDK applies the update on the next launch without prompting. The example always answers `false`.
-
-`releaseNotes` — human-readable string. Surfaced to your in-app update prompt.
-
-Still missing compared to the hosted service: `minNativeVersion` (binary-version gate) and `expiresAt` with signed download URLs (the hosted service uses a 30-minute signed-URL lifetime; the example serves static IDs forever — **for production, generate signed URLs**). The analytics endpoints are also skipped, as noted above.
-
-### The download endpoint
-
-```js
-app.get('/v1/bundles/:id/download', async (req, res) => {
-  const metadata = await getMetadata();
-  const bundle = metadata.bundles.find((b) => b.id === req.params.id);
-  if (!bundle) return res.status(404).json({ error: 'Bundle not found' });
-
-  const filePath = path.join(bundlesDir, bundle.filename);
-  res.download(filePath);
-});
-```
-
-Three things to upgrade for production:
-
-The lookup is by raw ID, which means anyone who has ever seen any download URL can re-fetch it forever. Production deployments use signed URLs that expire — use HMAC-signed query strings or pre-signed S3 URLs.
-
-`res.download(filePath)` sends `Content-Disposition: attachment` and lets Express handle range requests. Add `Content-Length` and an `X-Bundle-Checksum` header to match the hosted service — the SDK uses both for resumable downloads and integrity logging.
-
-No rate limiting. A leaked URL can be hammered. Add `express-rate-limit` keyed on the download token if you adopt this for anything customer-facing.
-
-### The upload endpoint
-
-```js
-app.post('/api/bundles/upload', upload.single('bundle'), async (req, res) => {
-  const { version, channel = 'production', releaseNotes } = req.body;
-  if (!req.file) return res.status(400).json({ error: 'No file uploaded' });
-
-  const fileBuffer = await fs.readFile(req.file.path);
-  const checksum = createHash('sha256').update(fileBuffer).digest('hex');
-
-  const metadata = await getMetadata();
-  const bundleId = `bundle-${Date.now()}`;
-  const newBundle = {
-    id: bundleId, version, channel,
-    filename: req.file.filename, size: req.file.size,
-    checksum, signature: signature || null,
-    releaseNotes, timestamp: Date.now(), active: true,
-  };
-  metadata.bundles.push(newBundle);
-  await saveMetadata(metadata);
-  res.json({ success: true, bundle: newBundle, message: 'Bundle uploaded successfully' });
-});
-```
-
-This endpoint is for your CI / release script, not for the SDK. It accepts a multipart upload with a `bundle` file and `version` + `channel` + `releaseNotes` fields. It has **no auth at all** — anyone on the network can push a bundle and clients will pick it up on next sync. Add JWT or API-key auth before exposing this to anything beyond your local dev machine.
-
-A typical release script:
-
-```bash
-yarn build
-npx native-update bundle create ./dist --version 1.2.0 --channel production
-npx native-update bundle sign  ./update-bundles/bundle-*.zip --key ./keys/private.pem
-
-curl -X POST http://localhost:3000/api/bundles/upload \
-  -F "bundle=@./update-bundles/bundle-1.2.0-*.signed.zip" \
-  -F "version=1.2.0" \
-  -F "channel=production" \
-  -F 'releaseNotes=Bug fixes for the cart page.'
-```
-
-The example does not record the `.sig` sidecar — if you carry signing through, extend the upload endpoint to accept and persist it alongside the bundle.
-
-## Why JSON-file persistence
-
-`getMetadata()` and `saveMetadata()` read and write `metadata.json` on every request. This is fine for a single-process dev server and breaks immediately on a multi-process deploy or under any concurrency — two simultaneous uploads race the file and the loser's metadata is lost.
-
-Replace with SQLite (one binary file, zero ops overhead, handles concurrent writes via WAL) for ~50 lines of extra code, or with Postgres / MySQL once you outgrow that. 
-
-## Adapting this to other frameworks
-
-The contract is small enough that translating to Hono, Fastify, Koa, FastAPI, Echo, or Gin is a same-day exercise. Three things to carry over:
-
-The response shape from `/api/updates/check` is the contract surface — match the contract's field names (`version`, `bundleId`, `downloadUrl`, `checksum`, `signature`, `size`, `mandatory`, `releaseNotes`, `minNativeVersion`, `expiresAt`) and the SDK will work without modification.
-
-The download endpoint should stream the bundle (not load it into memory) and emit `Content-Type: application/zip` + `Content-Length` + an integrity header. The hosted service uses `X-Bundle-Checksum`; copy that header name.
-
-Authentication on the public SDK endpoints is via the `X-API-Key` header. Hash the key on the server, scope each key to one app, and rate-limit per-key. Never log full API keys.
-
-Everything else — admin dashboard, signing-key rotation, rollout percentages, MAU billing — you add as features of your platform, not as parts of the SDK contract.
-
-## When to graduate beyond this example
-
-Once you find yourself wanting any of these, you have outgrown the JSON-file example:
-
-A second build agent uploading bundles. Two writers means file-locking issues. Move to SQLite or Postgres.
-
-More than one channel with different access patterns. Channel scoping wants real query support, not array `filter` calls.
-
-A staging-vs-production environment split where the same code runs in both. JSON-file persistence breaks horizontal scaling. Move to a real DB.
-
-Multiple customers (multi-tenant). At that point, use the hosted service or design a real multi-tenant server; don't stretch the Express example.
-
-Any auditing / observability requirement. Bare Express has nothing — add `pino` or use a real framework.
+The `mandatory` response field is metadata for the host app's update policy. It does not cause native `sync()` to download or apply a bundle. The app must run its explicit foreground `checkForUpdate()`, `downloadUpdate()`, and `applyUpdate()` flow, then call `notifyAppReady()` after a successful render. For a complete hosted backend, use [Native Update](./overview); for the wire fields, use the [API contract](./api-contract).
 
 ## Maintained by
 
-The [Native Update team](/about) maintains `native-update` and this page.
+The [Native Update team](/about) maintains this reference page.

@@ -22,7 +22,8 @@ The hosted half of Native Update, run under your name:
 - **Your name and colors.** Your logo, product name and colors on the dashboard, its sign-in page and the emails it
   sends.
 - **Your customers' accounts.** They sign in, create apps, upload signed bundles, roll them out by percentage, watch
-  failed starts and roll back, the same way they would on Native Update. Their apps and releases live in your
+  failed starts and stop new delivery when needed, the same way they would on Native Update. Devices already
+  running a release keep it until a fixed update or local reset. Their apps and releases live in your
   deployment.
 - **Hosting and releases.** We host the server, apply each Native Update release to it, and watch it.
 
@@ -34,8 +35,10 @@ The part that sits inside your customers' apps:
 
   ```ts
   await NativeUpdate.initialize({
-    appId: 'their-app-id',
+    appId: '550e8400-e29b-41d4-a716-446655440000',
     serverUrl: 'https://updates.your-company.com/api',
+    apiKey: import.meta.env.VITE_NATIVE_UPDATE_API_KEY,
+    publicKey: import.meta.env.VITE_NATIVE_UPDATE_PUBLIC_KEY,
     requireSignature: true,
     channel: 'production',
   });
@@ -46,7 +49,7 @@ The part that sits inside your customers' apps:
   ```bash
   NATIVE_UPDATE_SERVER=https://updates.your-company.com/api \
   NATIVE_UPDATE_TOKEN=nu_pat_... \
-  npx native-update deploy dist --app their-app-id --wait
+  npx native-update deploy dist --app 550e8400-e29b-41d4-a716-446655440000 --wait
   ```
 
 - We keep publishing the package under its own name. A license doesn't rename it or publish a copy.

@@ -1,0 +1,14 @@
+{
+  "title": {
+    "message": "Native Update की रिलीज़",
+    "description": "The title for the blog used in SEO"
+  },
+  "description": {
+    "message": "native-update के प्रत्येक प्रकाशित संस्करण की जानकारी, नई से पुरानी।",
+    "description": "The description for the blog used in SEO"
+  },
+  "sidebar.title": {
+    "message": "हाल की रिलीज़",
+    "description": "The label for the left sidebar"
+  }
+}

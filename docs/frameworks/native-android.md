@@ -108,7 +108,7 @@ under a screen that is already showing. From Java, every call is `@JvmStatic`; u
 
 ```bash
 npx native-update bundle sign ./bundle.zip --key ./private.pem
-npx native-update deploy ./bundle.zip --app com.example.app --version 1.0.1 --payload-type assets --wait
+npx native-update deploy ./bundle.signed.zip --app 550e8400-e29b-41d4-a716-446655440000 --version 1.0.1 --payload-type assets --wait
 ```
 
 `--payload-type assets` marks the ZIP as files. A Capacitor or React Native app is never offered it, and this

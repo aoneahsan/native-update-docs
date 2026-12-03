@@ -18,7 +18,7 @@ Ionic stopped selling Appflow to new customers in February 2025 and says existin
 
 Native Update replaces Appflow's live updates. It doesn't replace its cloud builds, so keep building your native app in your own CI or on your own machine.
 
-If your Appflow app is React Native, stop here: our only package is the Capacitor plugin, and there's no React Native version yet.
+If your Appflow app is React Native, the [Native Update React Native SDK](/frameworks/react-native) can handle Android live updates on React Native 0.80 or newer with the New Architecture. Its iOS update path is not ready, so keep an iOS provider if your app needs both platforms. The Capacitor migration steps below apply to Capacitor apps.
 
 ## 1. Install, and make a signing key
 
@@ -36,7 +36,11 @@ Replace the Appflow live update code in your boot path with the [Quick Start](/g
 
 ```ts
 await NativeUpdate.notifyAppReady();
-const result = await NativeUpdate.sync();
+const update = await NativeUpdate.checkForUpdate();
+if (update.available) {
+  const bundle = await NativeUpdate.downloadUpdate();
+  await NativeUpdate.set({ ...bundle, applyOn: 'next-start' });
+}
 ```
 
 ## 3. Map your environments
@@ -46,7 +50,7 @@ Test, QA and production become [channels](/how-to/manage-channels). A percentage
 ## 4. Move the release step in CI
 
 ```bash
-npx native-update deploy ./dist --app com.example.app --rollout 5 --wait
+npx native-update deploy ./dist --app 550e8400-e29b-41d4-a716-446655440000 --rollout 5 --wait
 ```
 
 [The CI guide](/how-to/ci-cd-github-actions) has a full pipeline. Remove the old plugin in one store build, and keep Appflow live until that build has spread.

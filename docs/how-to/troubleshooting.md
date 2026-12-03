@@ -19,7 +19,7 @@ Work top-down: most "update not working" reports are a channel or app-id mismatc
    ```typescript
    await NativeUpdate.setChannel('production'); // must equal the dashboard upload channel
    const result = await NativeUpdate.sync();
-   console.log(result.status); // 'UP_TO_DATE' | 'UPDATE_AVAILABLE' | 'UPDATE_INSTALLED' | 'ERROR'
+   console.log(result.status); // native: 'UP_TO_DATE' | 'UPDATE_AVAILABLE' | 'ERROR'
    ```
 
 2. **App id and API key must match the dashboard app.** A key from a different app returns no updates (or 401).
@@ -50,13 +50,13 @@ Work top-down: most "update not working" reports are a channel or app-id mismatc
 
 2. **Checksum mismatch aborts the install by design.** Re-create and re-upload the bundle rather than retrying the same artifact.
 3. **HTTPS is enforced in production** — a plain-`http` `downloadUrl` is rejected. Serve bundles over HTTPS.
-4. **Unstable network:** retry with backoff instead of hammering `sync()`:
+4. **Unstable network:** retry the failed download with backoff instead of repeatedly checking the server:
 
    ```typescript
-   async function syncWithRetry(retries = 3) {
+   async function downloadWithRetry(retries = 3) {
      for (let i = 0; i < retries; i++) {
        try {
-         return await NativeUpdate.sync();
+         return await NativeUpdate.downloadUpdate();
        } catch (error) {
          if (i === retries - 1) throw error;
          await new Promise((r) => setTimeout(r, 1000 * (i + 1)));
@@ -91,7 +91,7 @@ Work top-down: most "update not working" reports are a channel or app-id mismatc
    await NativeUpdate.notifyAppReady();
    ```
 
-2. **Manual recovery:** `await NativeUpdate.reset()` returns the device to the original shipped bundle; `NativeUpdate.list()` + `NativeUpdate.set(bundle)` re-activates a specific downloaded bundle.
+2. **Manual recovery:** `await NativeUpdate.reset()` clears downloaded bundles and initialization state, returning native devices to the shipped bundle. Reinitialize the plugin before another update check. To use a particular downloaded bundle instead, inspect `NativeUpdate.list()` and apply the chosen bundle without resetting first.
 3. Full strategy (automatic + server-side + per-device): [Roll back a bad bundle](/how-to/roll-back-bundle).
 
 ## Dashboard-side checks
@@ -102,15 +102,16 @@ Work top-down: most "update not working" reports are a channel or app-id mismatc
 
 ## Debug logging
 
-Enable verbose SDK logs during development via the `{ config: … }` overload:
+Enable verbose SDK logs during development when you initialize the plugin:
 
 ```typescript
-await NativeUpdate.configure({
-  config: {
-    baseUrl: 'https://nativeupdatebe.aoneahsan.com/api',
-    apiKey: 'nu_app_…',
-    enableLogging: true, // verbose logs in dev builds
-  },
+await NativeUpdate.initialize({
+  appId: '550e8400-e29b-41d4-a716-446655440000',
+  serverUrl: 'https://nativeupdatebe.aoneahsan.com/api',
+  apiKey: 'nu_app_…',
+  publicKey: '<your public key PEM>',
+  requireSignature: true,
+  enableLogging: true, // verbose logs in dev builds
 });
 ```
 
@@ -125,9 +126,9 @@ console.log('security info:', await NativeUpdate.getSecurityInfo());
 
 ## Platform notes
 
-- **iOS review prompts** are limited by Apple to ~3 per year per user, and never show in the Simulator — test `requestReview()` on a device and treat `result.displayed === false` as normal.
+- **iOS review prompts** are subject to Apple's display limits. Test `requestReview()` on a device; `result.shown` (or the compatibility `displayed` field) reports that the request completed, not that a sheet appeared.
 - **Android Play in-app updates** (`getAppUpdateInfo()`, `performImmediateUpdate()`, …) require the app to be installed from the Play Store on a device with Play services.
-- **iOS background updates** need Background App Refresh enabled plus the background capability in Xcode.
+- **iOS background checks** need the host's Background fetch capability in Xcode and the plugin's `BGTaskSchedulerPermittedIdentifiers` entry. The plugin registers a `BGAppRefreshTask` for availability checks; it does not download or install while the app is closed.
 
 ## Still stuck?
 

@@ -1,0 +1,939 @@
+{
+  "apps.title": {
+    "message": "Получить Native Update"
+  },
+  "apps.description": {
+    "message": "Все места, где доступен Native Update: пакет npm, панель управления и эта документация."
+  },
+  "apps.lead": {
+    "message": "Установите плагин из npm, выпускайте релизы через панель управления и держите документацию под рукой."
+  },
+  "apps.npm.text": {
+    "message": "Плагин Capacitor: подписанные OTA-обновления, обновления через Google Play и запросы оценки в вашем приложении."
+  },
+  "apps.npm.cta": {
+    "message": "Открыть в npm"
+  },
+  "apps.web.name": {
+    "message": "Панель управления Native Update"
+  },
+  "apps.web.title": {
+    "message": "Панель управления"
+  },
+  "apps.web.text": {
+    "message": "Ваши приложения, каналы, пакеты, релизы, тарифы и ключи."
+  },
+  "apps.web.cta": {
+    "message": "Открыть панель управления"
+  },
+  "apps.docs.name": {
+    "message": "Документация"
+  },
+  "apps.docs.title": {
+    "message": "Эта документация"
+  },
+  "apps.docs.text": {
+    "message": "Быстрый старт, справочник SDK и CLI."
+  },
+  "apps.current": {
+    "message": "Вы уже читаете её"
+  },
+  "home.feature.ota.title": {
+    "message": "Быстрые OTA-обновления пакетов"
+  },
+  "home.feature.ota.body": {
+    "message": "Доставляйте допустимые изменения JavaScript и ресурсов в установленные приложения Capacitor через подписанные пакеты. Каналы, откат и проверка целостности включены."
+  },
+  "home.feature.store.title": {
+    "message": "Обновления через магазин из приложения"
+  },
+  "home.feature.store.body": {
+    "message": "Проверяйте наличие новой версии в Android и iOS. На Android можно запросить немедленное или гибкое обновление Play; iOS открывает App Store."
+  },
+  "home.feature.review.title": {
+    "message": "Запросы оценки в приложении"
+  },
+  "home.feature.review.body": {
+    "message": "Запрашивайте системный экран оценки после завершённого действия. Плагин выдерживает локальный интервал; магазин решает, показывать ли запрос."
+  },
+  "home.feature.background.title": {
+    "message": "Фоновая проверка обновлений"
+  },
+  "home.feature.background.body": {
+    "message": "WorkManager на Android и Background App Refresh на iOS могут проверять наличие обновлений в выбранное системой время. Загрузка и установка выполняются в активном приложении."
+  },
+  "home.feature.signing.title": {
+    "message": "Целостность и подпись пакета"
+  },
+  "home.feature.signing.body": {
+    "message": "Контрольные суммы SHA-256 и SHA-512, подписи RSA-SHA256 и проверка открытого ключа на устройстве. Можно добавить закрепление сертификата. CLI для подписи включён."
+  },
+  "home.feature.hosted.title": {
+    "message": "Облачная служба или свой сервер"
+  },
+  "home.feature.hosted.body": {
+    "message": "Используйте облачную службу Native Update с панелью управления, поэтапным развёртыванием и аналитикой либо подключите плагин к собственному серверу по описанному HTTP-контракту."
+  },
+  "home.brand": {
+    "message": "Документация Native Update"
+  },
+  "home.tagline": {
+    "message": "OTA-обновления, обновления через магазин и запросы оценки для приложений Capacitor, React Native, Flutter и Android."
+  },
+  "home.quickStart": {
+    "message": "Быстрый старт — 5 минут"
+  },
+  "home.installation": {
+    "message": "Установка"
+  },
+  "home.npm": {
+    "message": "Открыть в npm"
+  },
+  "home.dashboard": {
+    "message": "Панель управления Native Update"
+  },
+  "home.allApps": {
+    "message": "Все приложения →"
+  },
+  "home.builtBy": {
+    "message": "Создано и поддерживается командой Native Update —"
+  },
+  "home.about": {
+    "message": "О Native Update"
+  },
+  "home.contact": {
+    "message": "Контакты"
+  },
+  "home.meta.title": {
+    "message": "Документация Native Update — OTA-обновления и обновления через магазин"
+  },
+  "home.meta.description": {
+    "message": "Документация Native Update: OTA-обновления, запросы на обновление через магазин и оценку в приложениях Capacitor, а также в приложениях React Native, Flutter и нативных Android-приложениях на Android."
+  },
+  "docs.compare.checked": {
+    "message": "Последняя проверка: {date}"
+  },
+  "docs.compare.col.plan": {
+    "message": "Тариф"
+  },
+  "docs.compare.col.price": {
+    "message": "Цена"
+  },
+  "docs.compare.col.terms": {
+    "message": "Условия"
+  },
+  "docs.compare.source": {
+    "message": "Источник"
+  },
+  "docs.compare.col.feature": {
+    "message": "Функция"
+  },
+  "docs.compare.ours": {
+    "message": "Native Update"
+  },
+  "docs.compare.price.none": {
+    "message": "Цена не указана"
+  },
+  "docs.compare.status.yes": {
+    "message": "Да"
+  },
+  "docs.compare.status.no": {
+    "message": "Нет"
+  },
+  "docs.compare.status.partial": {
+    "message": "Частично"
+  },
+  "docs.compare.status.not_stated": {
+    "message": "Не указано на проверенных страницах"
+  },
+  "docs.compare.costs": {
+    "message": "Цены {name}"
+  },
+  "docs.compare.costs.ours": {
+    "message": "Цены Native Update"
+  },
+  "docs.compare.features": {
+    "message": "Сравнение функций"
+  },
+  "docs.compare.price.month": {
+    "message": "{amount} в месяц"
+  },
+  "docs.compare.price.seat": {
+    "message": "{amount} за место в месяц, минимум {min} мест"
+  },
+  "docs.compare.price.once": {
+    "message": "{amount} разово"
+  },
+  "docs.compare.ours.apps": {
+    "message": "Приложений: {count}"
+  },
+  "docs.compare.ours.apps.unlimited": {
+    "message": "Без лимита приложений"
+  },
+  "docs.compare.ours.mau": {
+    "message": "Активных пользователей за месяц: {count}"
+  },
+  "docs.compare.ours.mau.member": {
+    "message": "Активных пользователей за месяц на участника: {count}"
+  },
+  "docs.feed.item.published": {
+    "message": "Опубликовано {published_date}"
+  },
+  "docs.feed.title": {
+    "message": "Лента"
+  },
+  "docs.feed.meta.description": {
+    "message": "Заметки о релизах Native Update от новых к старым, со ссылками RSS и Atom."
+  },
+  "docs.feed.intro": {
+    "message": "Все заметки о релизах Native Update, начиная с новых."
+  },
+  "docs.feed.intro_with_posts": {
+    "message": "Все заметки о релизах Native Update, начиная с новых, затем публикации команды."
+  },
+  "docs.feed.meta.description_with_posts": {
+    "message": "Заметки о релизах и публикации команды Native Update от новых к старым, со ссылками RSS и Atom."
+  },
+  "docs.feed.rss.heading": {
+    "message": "Подписаться через RSS"
+  },
+  "docs.feed.rss.body": {
+    "message": "RSS — список новых публикаций, который проверяет программа для чтения лент. Скопируйте ссылку ниже в такую программу, и каждый новый релиз появится там автоматически."
+  },
+  "docs.feed.rss.link_label": {
+    "message": "Ссылка RSS"
+  },
+  "docs.feed.copy": {
+    "message": "Скопировать ссылку"
+  },
+  "docs.feed.copied": {
+    "message": "Скопировано"
+  },
+  "docs.feed.copy_failed": {
+    "message": "Не удалось скопировать. Выделите ссылку и скопируйте вручную."
+  },
+  "docs.feed.atom.label": {
+    "message": "Лента Atom"
+  },
+  "docs.feed.atom.hint": {
+    "message": "Те же публикации в формате Atom."
+  },
+  "docs.feed.item.read": {
+    "message": "Читать публикацию"
+  },
+  "docs.feed.posts.heading": {
+    "message": "Публикации команды"
+  },
+  "docs.feed.posts.body": {
+    "message": "Каждая публикация посвящена одному этапу выпуска релиза, начиная с новых. Для них есть отдельные ссылки RSS и Atom."
+  },
+  "docs.feed.posts.rss_label": {
+    "message": "RSS публикаций команды"
+  },
+  "docs.feed.posts.atom_label": {
+    "message": "Atom публикаций команды"
+  },
+  "docs.feed.empty.title": {
+    "message": "Публикаций пока нет"
+  },
+  "docs.feed.empty.body": {
+    "message": "Первая публикация появится здесь и в вашей программе для чтения лент после выхода."
+  },
+  "docs.sitemap.title": {
+    "message": "Карта сайта"
+  },
+  "docs.sitemap.meta.description": {
+    "message": "Все страницы документации Native Update: быстрый старт, справочники SDK и сервера, публичный Management API, руководства и заметки о релизах."
+  },
+  "docs.sitemap.intro": {
+    "message": "Все страницы документации Native Update с группировкой и поиском."
+  },
+  "docs.sitemap.files.label": {
+    "message": "Файлы"
+  },
+  "docs.sitemap.file.sitemap_xml.label": {
+    "message": "sitemap.xml"
+  },
+  "docs.sitemap.file.sitemap_xml.hint": {
+    "message": "Тот же список в формате для поисковых систем."
+  },
+  "docs.sitemap.file.feed_xml.label": {
+    "message": "feed.xml"
+  },
+  "docs.sitemap.file.feed_xml.hint": {
+    "message": "Новые заметки о релизах для программы чтения лент."
+  },
+  "docs.sitemap.file.rss.label": {
+    "message": "Лента RSS"
+  },
+  "docs.sitemap.file.rss.hint": {
+    "message": "Те же публикации, что и в feed.xml, по адресу блога."
+  },
+  "docs.sitemap.file.atom.label": {
+    "message": "Лента Atom"
+  },
+  "docs.sitemap.file.atom.hint": {
+    "message": "Те же публикации в формате Atom."
+  },
+  "docs.sitemap.file.posts_rss.label": {
+    "message": "RSS публикаций команды"
+  },
+  "docs.sitemap.file.posts_rss.hint": {
+    "message": "Публикации команды для программы чтения лент."
+  },
+  "docs.sitemap.file.posts_atom.label": {
+    "message": "Atom публикаций команды"
+  },
+  "docs.sitemap.file.posts_atom.hint": {
+    "message": "Публикации команды в формате Atom."
+  },
+  "docs.sitemap.file.llms.label": {
+    "message": "llms.txt"
+  },
+  "docs.sitemap.file.llms.hint": {
+    "message": "Краткое текстовое описание документации со ссылкой на каждую страницу."
+  },
+  "docs.sitemap.search.label": {
+    "message": "Поиск страниц"
+  },
+  "docs.sitemap.search.placeholder": {
+    "message": "Попробуйте «откат» или «подпись»"
+  },
+  "docs.sitemap.search.count": {
+    "message": "1 страница|{count} страницы|{count} страниц"
+  },
+  "docs.sitemap.search.count_query": {
+    "message": "1 страница по запросу «{query}»|{count} страницы по запросу «{query}»|{count} страниц по запросу «{query}»"
+  },
+  "docs.sitemap.group.docs": {
+    "message": "Документация"
+  },
+  "docs.sitemap.group.posts": {
+    "message": "Заметки о релизах"
+  },
+  "docs.sitemap.group.team_posts": {
+    "message": "Публикации команды"
+  },
+  "docs.sitemap.empty.title": {
+    "message": "По запросу «{query}» страниц нет"
+  },
+  "docs.sitemap.empty.body": {
+    "message": "Попробуйте более короткое слово или очистите поиск, чтобы увидеть все страницы."
+  },
+  "docs.sitemap.empty.action": {
+    "message": "Очистить поиск"
+  },
+  "theme.ErrorPageContent.title": {
+    "message": "На странице произошёл сбой.",
+    "description": "The title of the fallback page when the page crashed"
+  },
+  "theme.BackToTopButton.buttonAriaLabel": {
+    "message": "Прокрутка к началу",
+    "description": "The ARIA label for the back to top button"
+  },
+  "theme.blog.archive.title": {
+    "message": "Архив",
+    "description": "The page & hero title of the blog archive page"
+  },
+  "theme.blog.archive.description": {
+    "message": "Архив",
+    "description": "The page & hero description of the blog archive page"
+  },
+  "theme.blog.paginator.navAriaLabel": {
+    "message": "Навигация по странице списка блогов",
+    "description": "The ARIA label for the blog pagination"
+  },
+  "theme.blog.paginator.newerEntries": {
+    "message": "Следующие записи",
+    "description": "The label used to navigate to the newer blog posts page (previous page)"
+  },
+  "theme.blog.paginator.olderEntries": {
+    "message": "Предыдущие записи",
+    "description": "The label used to navigate to the older blog posts page (next page)"
+  },
+  "theme.blog.post.paginator.navAriaLabel": {
+    "message": "Навигация по странице поста блога",
+    "description": "The ARIA label for the blog posts pagination"
+  },
+  "theme.blog.post.paginator.newerPost": {
+    "message": "Следующий пост",
+    "description": "The blog post button label to navigate to the newer/previous post"
+  },
+  "theme.blog.post.paginator.olderPost": {
+    "message": "Предыдущий пост",
+    "description": "The blog post button label to navigate to the older/next post"
+  },
+  "theme.tags.tagsPageLink": {
+    "message": "Посмотреть все теги",
+    "description": "The label of the link targeting the tag list page"
+  },
+  "theme.colorToggle.ariaLabel.mode.system": {
+    "message": "Системная тема",
+    "description": "The name for the system color mode"
+  },
+  "theme.colorToggle.ariaLabel.mode.light": {
+    "message": "Светлая тема",
+    "description": "The name for the light color mode"
+  },
+  "theme.colorToggle.ariaLabel.mode.dark": {
+    "message": "Тёмная тема",
+    "description": "The name for the dark color mode"
+  },
+  "theme.colorToggle.ariaLabel": {
+    "message": "Переключить тему (сейчас: {mode})",
+    "description": "The ARIA label for the color mode toggle"
+  },
+  "theme.docs.breadcrumbs.navAriaLabel": {
+    "message": "Навигационная цепочка текущей страницы",
+    "description": "The ARIA label for the breadcrumbs"
+  },
+  "theme.docs.paginator.navAriaLabel": {
+    "message": "Страница документа",
+    "description": "The ARIA label for the docs pagination"
+  },
+  "theme.docs.paginator.previous": {
+    "message": "Предыдущая страница",
+    "description": "The label used to navigate to the previous doc"
+  },
+  "theme.docs.paginator.next": {
+    "message": "Следующая страница",
+    "description": "The label used to navigate to the next doc"
+  },
+  "theme.docs.tagDocListPageTitle.nDocsTagged": {
+    "message": "Одна страница|{count} страницы|{count} страниц",
+    "description": "Pluralized label for \"{count} docs tagged\". Use as much plural forms (separated by \"|\") as your language support (see https://www.unicode.org/cldr/cldr-aux/charts/34/supplemental/language_plural_rules.html)"
+  },
+  "theme.docs.tagDocListPageTitle": {
+    "message": "{nDocsTagged} с тегом «{tagName}»",
+    "description": "The title of the page for a docs tag"
+  },
+  "theme.docs.versionBadge.label": {
+    "message": "Версия: {versionLabel}"
+  },
+  "theme.docs.versions.unreleasedVersionLabel": {
+    "message": "Это документация для будущей версии {siteTitle} {versionLabel}.",
+    "description": "The label used to tell the user that he's browsing an unreleased doc version"
+  },
+  "theme.docs.versions.unmaintainedVersionLabel": {
+    "message": "Это документация {siteTitle} для версии {versionLabel}, которая уже не поддерживается.",
+    "description": "The label used to tell the user that he's browsing an unmaintained doc version"
+  },
+  "theme.docs.versions.latestVersionSuggestionLabel": {
+    "message": "Актуальная документация находится на странице {latestVersionLink} ({versionLabel}).",
+    "description": "The label used to tell the user to check the latest version"
+  },
+  "theme.docs.versions.latestVersionLinkLabel": {
+    "message": "последней версии",
+    "description": "The label used for the latest version suggestion link label"
+  },
+  "theme.common.editThisPage": {
+    "message": "Отредактировать эту страницу",
+    "description": "The link label to edit the current page"
+  },
+  "theme.common.headingLinkTitle": {
+    "message": "Прямая ссылка на {heading}",
+    "description": "Title for link to heading"
+  },
+  "theme.lastUpdated.atDate": {
+    "message": " {date}",
+    "description": "The words used to describe on which date a page has been last updated"
+  },
+  "theme.lastUpdated.byUser": {
+    "message": " от {user}",
+    "description": "The words used to describe by who the page has been last updated"
+  },
+  "theme.lastUpdated.lastUpdatedAtBy": {
+    "message": "Последнее обновление{atDate}{byUser}",
+    "description": "The sentence used to display when a page has been last updated, and by who"
+  },
+  "theme.navbar.mobileVersionsDropdown.label": {
+    "message": "Версии",
+    "description": "The label for the navbar versions dropdown on mobile view"
+  },
+  "theme.NotFound.title": {
+    "message": "Страница не найдена",
+    "description": "The title of the 404 page"
+  },
+  "theme.tags.tagsListLabel": {
+    "message": "Теги:",
+    "description": "The label alongside a tag list"
+  },
+  "theme.admonition.caution": {
+    "message": "предупреждение",
+    "description": "The default label used for the Caution admonition (:::caution)"
+  },
+  "theme.admonition.danger": {
+    "message": "осторожно",
+    "description": "The default label used for the Danger admonition (:::danger)"
+  },
+  "theme.admonition.info": {
+    "message": "к сведению",
+    "description": "The default label used for the Info admonition (:::info)"
+  },
+  "theme.admonition.note": {
+    "message": "примечание",
+    "description": "The default label used for the Note admonition (:::note)"
+  },
+  "theme.admonition.tip": {
+    "message": "подсказка",
+    "description": "The default label used for the Tip admonition (:::tip)"
+  },
+  "theme.admonition.warning": {
+    "message": "предупреждение",
+    "description": "The default label used for the Warning admonition (:::warning)"
+  },
+  "theme.AnnouncementBar.closeButtonAriaLabel": {
+    "message": "Закрыть",
+    "description": "The ARIA label for close button of announcement bar"
+  },
+  "theme.blog.sidebar.navAriaLabel": {
+    "message": "Навигация по последним постам в блоге",
+    "description": "The ARIA label for recent posts in the blog sidebar"
+  },
+  "theme.DocSidebarItem.expandCategoryAriaLabel": {
+    "message": "Развернуть раздел «{label}»",
+    "description": "The ARIA label to expand the sidebar category"
+  },
+  "theme.DocSidebarItem.collapseCategoryAriaLabel": {
+    "message": "Свернуть раздел «{label}»",
+    "description": "The ARIA label to collapse the sidebar category"
+  },
+  "theme.IconExternalLink.ariaLabel": {
+    "message": "(откроется в новой вкладке)",
+    "description": "The ARIA label for the external link icon"
+  },
+  "theme.NavBar.navAriaLabel": {
+    "message": "Главная навигация",
+    "description": "The ARIA label for the main navigation"
+  },
+  "theme.navbar.mobileLanguageDropdown.label": {
+    "message": "Языки",
+    "description": "The label for the mobile language switcher dropdown"
+  },
+  "theme.NotFound.p1": {
+    "message": "К сожалению, мы не смогли найти запрашиваемую вами страницу.",
+    "description": "The first paragraph of the 404 page"
+  },
+  "theme.NotFound.p2": {
+    "message": "Пожалуйста, обратитесь к владельцу сайта, с которого вы перешли на эту ссылку, чтобы сообщить ему, что ссылка не работает.",
+    "description": "The 2nd paragraph of the 404 page"
+  },
+  "theme.TOCCollapsible.toggleButtonLabel": {
+    "message": "Содержание этой страницы",
+    "description": "The label used by the button on the collapsible TOC component"
+  },
+  "theme.blog.post.readMore": {
+    "message": "Читать дальше",
+    "description": "The label used in blog post item excerpts to link to full blog posts"
+  },
+  "theme.blog.post.readMoreLabel": {
+    "message": "Подробнее о {title}",
+    "description": "The ARIA label for the link to full blog posts from excerpts"
+  },
+  "theme.blog.post.readingTime.plurals": {
+    "message": "{readingTime} минута чтения|{readingTime} минуты чтения|{readingTime} минут чтения",
+    "description": "Pluralized label for \"{readingTime} min read\". Use as much plural forms (separated by \"|\") as your language support (see https://www.unicode.org/cldr/cldr-aux/charts/34/supplemental/language_plural_rules.html)"
+  },
+  "theme.CodeBlock.copy": {
+    "message": "Скопировать",
+    "description": "The copy button label on code blocks"
+  },
+  "theme.CodeBlock.copied": {
+    "message": "Скопировано",
+    "description": "The copied button label on code blocks"
+  },
+  "theme.CodeBlock.copyButtonAriaLabel": {
+    "message": "Скопировать в буфер обмена",
+    "description": "The ARIA label for copy code blocks button"
+  },
+  "theme.CodeBlock.wordWrapToggle": {
+    "message": "Переключить перенос по строкам",
+    "description": "The title attribute for toggle word wrapping button of code block lines"
+  },
+  "theme.docs.breadcrumbs.home": {
+    "message": "Главная страница",
+    "description": "The ARIA label for the home page in the breadcrumbs"
+  },
+  "theme.docs.sidebar.collapseButtonTitle": {
+    "message": "Свернуть боковую панель",
+    "description": "The title attribute for collapse button of doc sidebar"
+  },
+  "theme.docs.sidebar.collapseButtonAriaLabel": {
+    "message": "Свернуть боковую панель",
+    "description": "The title attribute for collapse button of doc sidebar"
+  },
+  "theme.docs.sidebar.navAriaLabel": {
+    "message": "Навигация по документации",
+    "description": "The ARIA label for the sidebar navigation"
+  },
+  "theme.docs.sidebar.closeSidebarButtonAriaLabel": {
+    "message": "Закрыть панель навигации",
+    "description": "The ARIA label for close button of mobile sidebar"
+  },
+  "theme.navbar.mobileSidebarSecondaryMenu.backButtonLabel": {
+    "message": "← Перейти к главному меню",
+    "description": "The label of the back button to return to main menu, inside the mobile navbar sidebar secondary menu (notably used to display the docs sidebar)"
+  },
+  "theme.docs.sidebar.toggleSidebarButtonAriaLabel": {
+    "message": "Переключить навигационную панель",
+    "description": "The ARIA label for hamburger menu button of mobile navigation"
+  },
+  "theme.navbar.mobileDropdown.collapseButton.expandAriaLabel": {
+    "message": "Развернуть меню",
+    "description": "The ARIA label of the button to expand the mobile dropdown navbar item"
+  },
+  "theme.navbar.mobileDropdown.collapseButton.collapseAriaLabel": {
+    "message": "Свернуть меню",
+    "description": "The ARIA label of the button to collapse the mobile dropdown navbar item"
+  },
+  "theme.docs.sidebar.expandButtonTitle": {
+    "message": "Развернуть боковую панель",
+    "description": "The ARIA label and title attribute for expand button of doc sidebar"
+  },
+  "theme.docs.sidebar.expandButtonAriaLabel": {
+    "message": "Развернуть боковую панель",
+    "description": "The ARIA label and title attribute for expand button of doc sidebar"
+  },
+  "theme.SearchBar.noResultsText": {
+    "message": "Ничего не найдено"
+  },
+  "theme.SearchBar.seeAllOutsideContext": {
+    "message": "Показать все результаты вне раздела «{context}»"
+  },
+  "theme.SearchBar.searchInContext": {
+    "message": "Показать все результаты в разделе «{context}»"
+  },
+  "theme.SearchBar.seeAll": {
+    "message": "Показать все результаты"
+  },
+  "theme.SearchBar.label": {
+    "message": "Поиск",
+    "description": "The ARIA label and placeholder for search button"
+  },
+  "theme.SearchPage.existingResultsTitle": {
+    "message": "Результаты поиска по запросу «{query}»",
+    "description": "The search page title for non-empty query"
+  },
+  "theme.SearchPage.emptyResultsTitle": {
+    "message": "Поиск по документации",
+    "description": "The search page title for empty query"
+  },
+  "theme.SearchPage.searchContext.everywhere": {
+    "message": "Везде"
+  },
+  "theme.SearchPage.documentsFound.plurals": {
+    "message": "Найден 1 документ|Найдено {count} документа|Найдено {count} документов",
+    "description": "Pluralized label for \"{count} documents found\". Use as much plural forms (separated by \"|\") as your language support (see https://www.unicode.org/cldr/cldr-aux/charts/34/supplemental/language_plural_rules.html)"
+  },
+  "theme.SearchPage.noResultsText": {
+    "message": "Документы не найдены",
+    "description": "The paragraph for empty search result"
+  },
+  "theme.blog.post.plurals": {
+    "message": "{count} запись|{count} записи|{count} записей",
+    "description": "Pluralized label for \"{count} posts\". Use as much plural forms (separated by \"|\") as your language support (see https://www.unicode.org/cldr/cldr-aux/charts/34/supplemental/language_plural_rules.html)"
+  },
+  "theme.blog.tagTitle": {
+    "message": "{nPosts} с тегом «{tagName}»",
+    "description": "The title of the page for a blog tag"
+  },
+  "theme.blog.author.pageTitle": {
+    "message": "{authorName} — {nPosts}",
+    "description": "The title of the page for a blog author"
+  },
+  "theme.blog.authorsList.pageTitle": {
+    "message": "Авторы",
+    "description": "The title of the authors page"
+  },
+  "theme.blog.authorsList.viewAll": {
+    "message": "Посмотреть всех авторов",
+    "description": "The label of the link targeting the blog authors page"
+  },
+  "theme.blog.author.noPosts": {
+    "message": "У этого автора пока нет публикаций.",
+    "description": "The text for authors with 0 blog post"
+  },
+  "theme.contentVisibility.unlistedBanner.title": {
+    "message": "Страница вне списка",
+    "description": "The unlisted content banner title"
+  },
+  "theme.contentVisibility.unlistedBanner.message": {
+    "message": "Эта страница не указана в списках. Поисковые системы её не индексируют; открыть её можно только по прямой ссылке.",
+    "description": "The unlisted content banner message"
+  },
+  "theme.contentVisibility.draftBanner.title": {
+    "message": "Черновик страницы",
+    "description": "The draft content banner title"
+  },
+  "theme.contentVisibility.draftBanner.message": {
+    "message": "Эта страница находится в черновике. Она видна только при разработке и не включается в рабочую сборку.",
+    "description": "The draft content banner message"
+  },
+  "theme.docs.DocCard.categoryDescription.plurals": {
+    "message": "{count} элемент|{count} элемента|{count} элементов",
+    "description": "The default description for a category card in the generated index about how many items this category includes"
+  },
+  "theme.ErrorPageContent.tryAgain": {
+    "message": "Попробуйте ещё раз",
+    "description": "The label of the button to try again rendering when the React error boundary captures an error"
+  },
+  "theme.common.skipToMainContent": {
+    "message": "Перейти к основному содержимому",
+    "description": "The skip to content label used for accessibility, allowing to rapidly navigate to main content with keyboard tab/enter navigation"
+  },
+  "theme.tags.tagsPageTitle": {
+    "message": "Теги",
+    "description": "The title of the tag list page"
+  },
+  "docs.compare.feature.ota": {
+    "message": "Обновления веб-пакетов по воздуху"
+  },
+  "docs.compare.feature.signing": {
+    "message": "Подписанные пакеты с проверкой на устройстве"
+  },
+  "docs.compare.feature.auto_rollback": {
+    "message": "Автоматический откат при неудачном запуске пакета"
+  },
+  "docs.compare.feature.manual_rollback": {
+    "message": "Откат через панель или CLI"
+  },
+  "docs.compare.feature.rollout": {
+    "message": "Выпуск для части устройств"
+  },
+  "docs.compare.feature.channels": {
+    "message": "Каналы (разработка, тестирование, продакшен)"
+  },
+  "docs.compare.feature.delta": {
+    "message": "Дельта-обновления"
+  },
+  "docs.compare.feature.own_server": {
+    "message": "Собственный сервер или самостоятельный хостинг"
+  },
+  "docs.compare.feature.store_update": {
+    "message": "Обновление через магазин из приложения"
+  },
+  "docs.compare.feature.review": {
+    "message": "Запрос оценки в приложении"
+  },
+  "docs.compare.feature.background": {
+    "message": "Фоновая проверка обновлений"
+  },
+  "docs.compare.feature.cli_api": {
+    "message": "CLI и HTTP API управления"
+  },
+  "docs.compare.feature.capacitor": {
+    "message": "Приложения Capacitor"
+  },
+  "docs.compare.feature.react_native": {
+    "message": "Приложения React Native"
+  },
+  "docs.compare.feature.flutter": {
+    "message": "Приложения Flutter"
+  },
+  "docs.compare.feature.native": {
+    "message": "Нативные приложения Android и iOS"
+  },
+  "docs.compare.feature.free_plan": {
+    "message": "Бесплатный план"
+  },
+  "docs.compare.note.capgo.0": {
+    "message": "$146 при годовой оплате; 2 000 активных пользователей в месяц, 100 ГиБ в месяц",
+    "description": "Pricing terms for Capgo, plan Solo; from the dated comparison source"
+  },
+  "docs.compare.note.capgo.1": {
+    "message": "$396 при годовой оплате; 10 000 активных пользователей в месяц",
+    "description": "Pricing terms for Capgo, plan Maker; from the dated comparison source"
+  },
+  "docs.compare.note.capgo.2": {
+    "message": "$998 при годовой оплате; 100 000 активных пользователей в месяц",
+    "description": "Pricing terms for Capgo, plan Team; from the dated comparison source"
+  },
+  "docs.compare.note.capgo.3": {
+    "message": "от $249 в месяц; более 1 000 000 активных пользователей в месяц",
+    "description": "Pricing terms for Capgo, plan Enterprise; from the dated comparison source"
+  },
+  "docs.compare.note.capgo.4": {
+    "message": "$5 предоплаченных кредитов действуют 12 месяцев; без подписки",
+    "description": "Pricing terms for Capgo, plan Pay as you go; from the dated comparison source"
+  },
+  "docs.compare.note.capawesome-cloud.0": {
+    "message": "$90 в год; 1 000 активных пользователей в месяц, передача 100 ГБ",
+    "description": "Pricing terms for Capawesome Cloud Live Updates, plan Starter; from the dated comparison source"
+  },
+  "docs.compare.note.capawesome-cloud.1": {
+    "message": "$290 в год; 10 000 активных пользователей в месяц, 1 ТБ",
+    "description": "Pricing terms for Capawesome Cloud Live Updates, plan Professional; from the dated comparison source"
+  },
+  "docs.compare.note.capawesome-cloud.2": {
+    "message": "$790 в год; 50 000 активных пользователей в месяц, 3 ТБ",
+    "description": "Pricing terms for Capawesome Cloud Live Updates, plan Team; from the dated comparison source"
+  },
+  "docs.compare.note.capawesome-cloud.3": {
+    "message": "$2 490 в год; 250 000 активных пользователей в месяц, 10 ТБ",
+    "description": "Pricing terms for Capawesome Cloud Live Updates, plan Business; from the dated comparison source"
+  },
+  "docs.compare.note.capawesome-cloud.4": {
+    "message": "Цена предоставляется по запросу",
+    "description": "Pricing terms for Capawesome Cloud Live Updates, plan Enterprise; from the dated comparison source"
+  },
+  "docs.compare.note.ionic-appflow.0": {
+    "message": "Цена предоставляется по запросу; продажи новым клиентам прекращены 11.02.2025, существующие сохраняют доступ до 31.12.2027",
+    "description": "Pricing terms for Ionic Appflow, plan All plans; from the dated comparison source"
+  },
+  "docs.compare.note.expo-eas-update.0": {
+    "message": "Включено 1 000 активных пользователей в месяц",
+    "description": "Pricing terms for Expo EAS Update, plan Free; from the dated comparison source"
+  },
+  "docs.compare.note.expo-eas-update.1": {
+    "message": "плюс оплата использования; включено 3 000 активных пользователей в месяц, затем $0,005 за пользователя с убывающими тарифными ступенями",
+    "description": "Pricing terms for Expo EAS Update, plan Starter; from the dated comparison source"
+  },
+  "docs.compare.note.expo-eas-update.2": {
+    "message": "плюс оплата использования; включено 50 000 активных пользователей в месяц",
+    "description": "Pricing terms for Expo EAS Update, plan Production; from the dated comparison source"
+  },
+  "docs.compare.note.expo-eas-update.3": {
+    "message": "Цена предоставляется по запросу",
+    "description": "Pricing terms for Expo EAS Update, plan Enterprise; from the dated comparison source"
+  },
+  "docs.compare.note.shorebird.0": {
+    "message": "5 000 установок патчей в месяц",
+    "description": "Pricing terms for Shorebird, plan Hobby; from the dated comparison source"
+  },
+  "docs.compare.note.shorebird.1": {
+    "message": "$240 при годовой оплате; 50 000 установок патчей в месяц, $1 за каждые дополнительные 2 500",
+    "description": "Pricing terms for Shorebird, plan Pro; from the dated comparison source"
+  },
+  "docs.compare.note.shorebird.2": {
+    "message": "$4 800 при годовой оплате; 1 000 000 установок патчей в месяц",
+    "description": "Pricing terms for Shorebird, plan Business; from the dated comparison source"
+  },
+  "docs.compare.note.shorebird.3": {
+    "message": "Цена предоставляется по запросу",
+    "description": "Pricing terms for Shorebird, plan Enterprise; from the dated comparison source"
+  },
+  "docs.compare.note.revopush.0": {
+    "message": "до 1 000 активных пользователей в месяц, 10 ГБ исходящего трафика",
+    "description": "Pricing terms for Revopush, plan Starter; from the dated comparison source"
+  },
+  "docs.compare.note.revopush.1": {
+    "message": "до 50 000 активных пользователей в месяц, 100 ГБ исходящего трафика; переключатель годовой оплаты обещает экономию 10 %, но суммы не показаны",
+    "description": "Pricing terms for Revopush, plan Startup; from the dated comparison source"
+  },
+  "docs.compare.note.revopush.2": {
+    "message": "до 300 000 активных пользователей в месяц",
+    "description": "Pricing terms for Revopush, plan Growing; from the dated comparison source"
+  },
+  "docs.compare.note.revopush.3": {
+    "message": "до 500 000 активных пользователей в месяц",
+    "description": "Pricing terms for Revopush, plan Business; from the dated comparison source"
+  },
+  "docs.compare.note.revopush.4": {
+    "message": "до 1 000 000 активных пользователей в месяц",
+    "description": "Pricing terms for Revopush, plan Professional; from the dated comparison source"
+  },
+  "docs.compare.note.revopush.5": {
+    "message": "Цена предоставляется по запросу",
+    "description": "Pricing terms for Revopush, plan Enterprise; from the dated comparison source"
+  },
+  "docs.compare.note.codepushgo.0": {
+    "message": "$146 при годовой оплате; 2 000 активных пользователей в месяц; цена помесячной оплаты не указана",
+    "description": "Pricing terms for CodePushGo, plan Solo; from the dated comparison source"
+  },
+  "docs.compare.note.codepushgo.1": {
+    "message": "$396 при годовой оплате; 10 000 активных пользователей в месяц",
+    "description": "Pricing terms for CodePushGo, plan Maker; from the dated comparison source"
+  },
+  "docs.compare.note.codepushgo.2": {
+    "message": "$998 при годовой оплате; 100 000 активных пользователей в месяц",
+    "description": "Pricing terms for CodePushGo, plan Team; from the dated comparison source"
+  },
+  "docs.compare.note.codepushgo.3": {
+    "message": "от $2 490 при годовой оплате",
+    "description": "Pricing terms for CodePushGo, plan Enterprise; from the dated comparison source"
+  },
+  "docs.compare.note.cresc.0": {
+    "message": "1 000 запросов в день, 3 приложения",
+    "description": "Pricing terms for Cresc, plan Free; from the dated comparison source"
+  },
+  "docs.compare.note.cresc.1": {
+    "message": "10 000 запросов в день, 5 приложений",
+    "description": "Pricing terms for Cresc, plan Standard; from the dated comparison source"
+  },
+  "docs.compare.note.cresc.2": {
+    "message": "100 000 запросов в день, 10 приложений",
+    "description": "Pricing terms for Cresc, plan Premium; from the dated comparison source"
+  },
+  "docs.compare.note.cresc.3": {
+    "message": "1 000 000 запросов в день, 50 приложений",
+    "description": "Pricing terms for Cresc, plan Pro; from the dated comparison source"
+  },
+  "docs.compare.note.cresc.4": {
+    "message": "10 000 000 запросов в день",
+    "description": "Pricing terms for Cresc, plan Max; from the dated comparison source"
+  },
+  "docs.compare.note.cresc.5": {
+    "message": "100 000 000 запросов в день",
+    "description": "Pricing terms for Cresc, plan Ultra; from the dated comparison source"
+  },
+  "docs.compare.note.stallion.0": {
+    "message": "10 000 активных пользователей в месяц, 50 ГБ загрузок в месяц",
+    "description": "Pricing terms for Stallion, plan Free; from the dated comparison source"
+  },
+  "docs.compare.note.stallion.1": {
+    "message": "на странице $64 зачёркнуты рядом с $51 в месяц; 100 000 активных пользователей в месяц, 2 ТБ загрузок в месяц",
+    "description": "Pricing terms for Stallion, plan Pro; from the dated comparison source"
+  },
+  "docs.compare.note.stallion.2": {
+    "message": "Цена предоставляется по запросу; более 1 000 000 активных пользователей в месяц",
+    "description": "Pricing terms for Stallion, plan Enterprise; from the dated comparison source"
+  },
+  "docs.compare.note.stallion.3": {
+    "message": "Цена предоставляется по запросу",
+    "description": "Pricing terms for Stallion, plan On-Premise; from the dated comparison source"
+  },
+  "docs.compare.note.codemagic-patch.0": {
+    "message": "первые 100 000 активных пользователей в месяц бесплатно, затем $99 в месяц за каждые дополнительные 100 000",
+    "description": "Pricing terms for Codemagic Patch, plan Hosted Patch; from the dated comparison source"
+  },
+  "docs.compare.note.codemagic-patch.1": {
+    "message": "Цена предоставляется по запросу; сумма на странице Patch не указана",
+    "description": "Pricing terms for Codemagic Patch, plan Self-hosted; from the dated comparison source"
+  },
+  "docs.compare.note.appcircle-codepush.0": {
+    "message": "Цена предоставляется по запросу; указан план Always Free и годовая лицензия, суммы не опубликованы",
+    "description": "Pricing terms for Appcircle CodePush, plan Starter; from the dated comparison source"
+  },
+  "docs.compare.note.appcircle-codepush.1": {
+    "message": "Цена предоставляется по запросу",
+    "description": "Pricing terms for Appcircle CodePush, plan Corporate; from the dated comparison source"
+  },
+  "docs.compare.note.appsonair.0": {
+    "message": "10 выпусков CodePush в месяц, 1 000 загрузок пакетов в месяц, 1 приложение",
+    "description": "Pricing terms for AppsOnAir, plan Free; from the dated comparison source"
+  },
+  "docs.compare.note.appsonair.1": {
+    "message": "Цена предоставляется по запросу: на странице для плана указано несколько месячных сумм; 500 000 загрузок пакетов в месяц",
+    "description": "Pricing terms for AppsOnAir, plan Pro; from the dated comparison source"
+  },
+  "docs.compare.note.appsonair.2": {
+    "message": "Цена предоставляется по запросу: на странице для плана указано несколько месячных сумм; 2 000 000 загрузок пакетов в месяц",
+    "description": "Pricing terms for AppsOnAir, plan Pro Plus; from the dated comparison source"
+  },
+  "docs.compare.note.appsonair.3": {
+    "message": "Цена предоставляется по запросу",
+    "description": "Pricing terms for AppsOnAir, plan Enterprise; from the dated comparison source"
+  },
+  "docs.compare.note.hot-updater.0": {
+    "message": "Лицензия MIT с условием для перепродажи размещённого сервиса; облачные расходы оплачиваете вы",
+    "description": "Pricing terms for Hot Updater, plan Self-hosted; from the dated comparison source"
+  },
+  "docs.compare.note.code-push-server.0": {
+    "message": "MIT; репозиторий архивирован 20.05.2025; размещённый App Center CodePush закрыт 31.03.2025",
+    "description": "Pricing terms for Microsoft code-push-server, plan Self-hosted; from the dated comparison source"
+  },
+  "docs.compare.note.capawesome-app-update-review.0": {
+    "message": "MIT на npm; эти два пакета не предоставляют сервис живых обновлений",
+    "description": "Pricing terms for Capawesome App Update and App Review plugins, plan Plugins; from the dated comparison source"
+  }
+}

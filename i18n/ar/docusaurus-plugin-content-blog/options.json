@@ -1,0 +1,14 @@
+{
+  "title": {
+    "message": "إصدارات Native Update",
+    "description": "The title for the blog used in SEO"
+  },
+  "description": {
+    "message": "ملاحظات كل إصدار منشور من native-update، الأحدث أولًا.",
+    "description": "The description for the blog used in SEO"
+  },
+  "sidebar.title": {
+    "message": "أحدث الإصدارات",
+    "description": "The label for the left sidebar"
+  }
+}

@@ -1,8 +1,8 @@
 import type { ReactNode } from 'react';
 import clsx from 'clsx';
 import Link from '@docusaurus/Link';
-import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
 import Layout from '@theme/Layout';
+import Translate, {translate} from '@docusaurus/Translate';
 
 import { OTHER_PLATFORMS } from '@site/src/data/platforms';
 import styles from './index.module.css';
@@ -14,64 +14,63 @@ type Feature = {
 
 const FEATURES: Feature[] = [
   {
-    title: 'Live OTA bundle updates',
-    body: 'Push JavaScript and asset changes to installed Capacitor apps without re-submitting to the App Store or Play Store. Channels, signing, rollback, and integrity checks built in.',
+    title: translate({id: 'home.feature.ota.title', message: 'Live OTA bundle updates'}),
+    body: translate({id: 'home.feature.ota.body', message: 'Deliver eligible JavaScript and asset changes to installed Capacitor apps through signed bundles. Channels, rollback and integrity checks are included.'}),
   },
   {
-    title: 'In-app store updates',
-    body: 'Wraps Google Play In-App Updates and the iOS App Store version check. Trigger immediate or flexible update flows from inside your app — same API on both platforms.',
+    title: translate({id: 'home.feature.store.title', message: 'In-app store updates'}),
+    body: translate({id: 'home.feature.store.body', message: 'Check for a newer store version on Android and iOS. Android can request a Play immediate or flexible update; iOS opens the App Store.'}),
   },
   {
-    title: 'In-app review prompts',
-    body: 'Shows the native review sheet (Play In-App Review / SKStoreReviewController) at the right moment, with sensible default throttling so you never burn the user’s once-per-quarter limit.',
+    title: translate({id: 'home.feature.review.title', message: 'In-app review prompts'}),
+    body: translate({id: 'home.feature.review.body', message: 'Request the native review sheet after a completed task. The plugin applies a local cooldown; the store decides whether to show the prompt.'}),
   },
   {
-    title: 'Background updates',
-    body: 'Battery-aware, network-aware silent update checks via WorkManager (Android) and BGTaskScheduler (iOS). Configurable notification preferences and constraints.',
+    title: translate({id: 'home.feature.background.title', message: 'Background update checks'}),
+    body: translate({id: 'home.feature.background.body', message: 'WorkManager on Android and Background App Refresh on iOS can check availability at system-chosen times. Download and installation stay in the foreground flow.'}),
   },
   {
-    title: 'Bundle integrity & signing',
-    body: 'SHA-256 / SHA-512 checksums and RSA-SHA256 signatures. Public-key verification on device. Optional certificate pinning. Signing CLI included.',
+    title: translate({id: 'home.feature.signing.title', message: 'Bundle integrity & signing'}),
+    body: translate({id: 'home.feature.signing.body', message: 'SHA-256 / SHA-512 checksums and RSA-SHA256 signatures. Public-key verification on device. Optional certificate pinning. Signing CLI included.'}),
   },
   {
-    title: 'Hosted service or your own server',
-    body: 'Use the hosted Native Update service, with its dashboard, rollouts and analytics, or point the plugin at your own server that implements the documented HTTP contract.',
+    title: translate({id: 'home.feature.hosted.title', message: 'Hosted service or your own server'}),
+    body: translate({id: 'home.feature.hosted.body', message: 'Use the hosted Native Update service, with its dashboard, rollouts and analytics, or point the plugin at your own server that implements the documented HTTP contract.'}),
   },
 ];
 
 function HomepageHeader(): ReactNode {
-  const { siteConfig } = useDocusaurusContext();
   return (
     <header className={clsx('hero', styles.heroBanner)}>
       <div className="container">
-        <h1 className={styles.heroTitle}>{siteConfig.title}</h1>
-        <p className={styles.heroTagline}>{siteConfig.tagline}</p>
+        <h1 className={styles.heroTitle}>{translate({id: 'home.brand', message: 'Native Update Docs'})}</h1>
+        <p className={styles.heroTagline}>{translate({id: 'home.tagline', message: 'OTA updates, in-app store updates and review prompts for Capacitor, React Native, Flutter and Android apps.'})}</p>
         <div className={styles.buttons}>
           <Link
             className="button button--primary button--lg"
             to="/getting-started/quick-start"
           >
-            Quick Start — 5 min
+            <Translate id="home.quickStart">Quick Start — 5 min</Translate>
           </Link>
           <Link
             className="button button--secondary button--lg"
             to="/getting-started/installation"
           >
-            Installation
+            <Translate id="home.installation">Installation</Translate>
           </Link>
           <Link
             className="button button--outline button--lg"
             href="https://www.npmjs.com/package/native-update"
           >
-            View on npm
+            <Translate id="home.npm">View on npm</Translate>
           </Link>
         </div>
         <p className={styles.also}>
           <code>npm install native-update</code>
           {OTHER_PLATFORMS.filter((platform) => !platform.primary).map((platform) => (
-            <Link key={platform.id} href={platform.href}>{platform.name}</Link>
+            <Link key={platform.id} href={platform.href}>{translate({id: 'home.dashboard', message: 'Native Update dashboard'})}</Link>
           ))}
-          <Link to="/apps">All apps →</Link>
+          <Link to="/apps"><Translate id="home.allApps">All apps →</Translate></Link>
         </p>
       </div>
     </header>
@@ -102,9 +101,9 @@ function AuthorStrip(): ReactNode {
     <section className={styles.authorStrip}>
       <div className="container">
         <p>
-          Built and maintained by the Native Update team —{' '}
-          <Link to="/about">About Native Update</Link> ·{' '}
-          <Link href="https://nativeupdate.aoneahsan.com/contact">Contact</Link> ·{' '}
+          <Translate id="home.builtBy">Built and maintained by the Native Update team —</Translate>{' '}
+          <Link to="/about"><Translate id="home.about">About Native Update</Translate></Link> ·{' '}
+          <Link href="https://nativeupdate.aoneahsan.com/contact"><Translate id="home.contact">Contact</Translate></Link> ·{' '}
           <Link href="https://www.npmjs.com/package/native-update">npm</Link>
         </p>
       </div>
@@ -113,11 +112,10 @@ function AuthorStrip(): ReactNode {
 }
 
 export default function Home(): ReactNode {
-  const { siteConfig } = useDocusaurusContext();
   return (
     <Layout
-      title={`${siteConfig.title} — OTA + In-App Updates for Capacitor, React Native, Flutter and Android`}
-      description="Documentation for Native Update: OTA updates, in-app store update prompts and review prompts for Capacitor apps, and for React Native, Flutter and native Android apps on Android."
+      title={translate({id: 'home.meta.title', message: 'Native Update Docs — OTA + In-App Updates for Capacitor, React Native, Flutter and Android'})}
+      description={translate({id: 'home.meta.description', message: 'Documentation for Native Update: OTA updates, in-app store update prompts and review prompts for Capacitor apps, and for React Native, Flutter and native Android apps on Android.'})}
     >
       <HomepageHeader />
       <main>

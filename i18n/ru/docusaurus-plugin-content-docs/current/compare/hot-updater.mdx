@@ -1,0 +1,29 @@
+---
+title: "Hot Updater и Native Update"
+sidebar_label: "Hot Updater"
+description: "Hot Updater запускает обновления React Native и Expo в вашей облачной учётной записи. Наш SDK React Native на Android может работать с нашим сервером или вашим. Факты с датой проверки."
+keywords: [альтернатива Hot Updater, React Native OTA на своём сервере]
+last_update:
+  date: 2026-11-20
+  author: Native Update team
+---
+
+import {CheckedLine, CompareFacts, RivalLink} from '@site/src/components/CompareFacts';
+
+# Hot Updater и Native Update
+
+<CheckedLine slug="hot-updater" />
+
+Hot Updater запускает сервер обновлений в вашей облачной учётной записи: Supabase, Cloudflare, AWS, Firebase, Vercel или Azure. Между вами и сервером нет поставщика службы. Пользователи оплачивают свой облачный счёт и поддерживают систему сами.
+
+## Облачный или свой сервер
+
+Обычное приложение React Native на Android может использовать [SDK React Native](/frameworks/react-native). Работа с приложениями Expo не проверена, а iOS пока не готова; для таких приложений оставайтесь на Hot Updater.
+
+Если вы выбрали Hot Updater ради собственного сервера, у Native Update есть такой вариант. Раздел [«Серверная часть»](/backend/overview) объясняет самостоятельный запуск по нашему [контракту API](/backend/api-contract) и объём необходимой работы.
+
+## Проверенные факты и даты
+
+На проверенных страницах Hot Updater не заявлены подпись с проверкой на устройстве, автоматический откат, развёртывание по проценту, каналы, разностные обновления, обновления через магазин из приложения, запрос оценки, фоновые проверки, CLI вместе с HTTP API управления, а также поддержка Capacitor, Flutter или нативных приложений. Поэтому эти строки опущены.
+
+<CompareFacts slug="hot-updater" hideNotStated />

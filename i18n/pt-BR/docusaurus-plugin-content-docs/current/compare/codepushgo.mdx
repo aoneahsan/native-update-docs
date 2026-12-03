@@ -1,0 +1,29 @@
+---
+title: "CodePushGo e Native Update"
+sidebar_label: "CodePushGo"
+description: "CodePushGo criptografa bundles React Native em canais de desenvolvimento, beta e produção. Nosso SDK React Native usa assinaturas no Android. Dados datados."
+keywords: [alternativa ao codepushgo, atualizações react native]
+last_update:
+  date: 2026-11-20
+  author: Native Update team
+---
+
+import {CheckedLine, CompareFacts, RivalLink} from '@site/src/components/CompareFacts';
+
+# CodePushGo e Native Update
+
+<CheckedLine slug="codepushgo" />
+
+O CodePushGo vende atualizações hospedadas para React Native, com canais de desenvolvimento, beta e produção e entrega criptografada, por US$ 12 mensais cobrados anualmente. Se seu app React Native atualiza no Android, compare o serviço com nosso SDK e as outras opções [da lista](/compare). Se também precisa de atualizações iOS, mantenha um fornecedor para essa plataforma por enquanto.
+
+## Assinado, não criptografado
+
+Um app React Native no Android pode mudar: o [SDK React Native](/frameworks/react-native) carrega um bundle assinado e mantém como reserva o bundle que veio no APK. O suporte a iOS ainda não está pronto; apps que precisam de atualização iOS podem continuar com o CodePushGo.
+
+Há uma diferença antes da migração. O CodePushGo criptografa os bundles para que só o app os leia. Nós os assinamos; o dispositivo recusa um bundle se a assinatura ou o checksum não corresponder. [Assinatura e integridade](/concepts/bundle-integrity-and-signing) explica o alcance dessa proteção. Aqui também há canais de desenvolvimento, teste e produção.
+
+## Dados com data de verificação
+
+As páginas do CodePushGo não declaravam reversão automática, atualizações delta, hospedagem própria, fluxo de atualização pela loja dentro do app, pedido de avaliação, verificações em segundo plano, CLI e API HTTP de gerenciamento, suporte a Capacitor, Flutter ou apps nativos, nem plano gratuito. Essas linhas ficam fora da tabela.
+
+<CompareFacts slug="codepushgo" hideNotStated />

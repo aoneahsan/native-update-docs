@@ -1,0 +1,76 @@
+---
+title: "Capgo سے Native Update تک منتقلی"
+sidebar_label: "Capgo"
+description: "Capacitor ایپ میں Capgo updater کی جگہ native-update لگائیں: دستخطی کلید، ترتیب، پہلی دستخط شدہ ریلیز، پھر پرانا پلگ اِن ہٹائیں۔ تاریخ سمیت قیمتیں اور خصوصیات۔"
+keywords: [capgo alternative, capgo migration, capacitor live update migration]
+last_update:
+  date: 2026-12-01
+  author: Native Update team
+---
+
+import {CheckedLine, CompareFacts, RivalLink} from '@site/src/components/CompareFacts';
+
+# Capgo سے منتقلی
+
+<CheckedLine slug="capgo" />
+
+Capgo اور Native Update، Capacitor ایپ میں ایک ہی بنیادی کام کرتے ہیں: پلگ اِن ویب بنڈل وصول کرتا ہے۔ اس لیے منتقلی ممکن ہے، مگر مکمل کرنے کے لیے ایک اسٹور ریلیز چاہیے، کیونکہ پلگ اِن native code ہے۔ پرانی build والی ڈیوائسز اپ گریڈ ہونے تک Capgo سے رابطہ کرتی رہیں گی۔
+
+اگر Capgo کا اوپن سورس اسٹیک آپ کے انتخاب کی وجہ ہے تو اسی پر رہیں۔ Native Update کا پلگ اِن اور سروس اوپن سورس نہیں۔
+
+## شروع کرنے سے پہلے
+
+Capacitor 9 پروجیکٹ اور Node 24.16 یا نیا ورژن چاہیے۔ پہلے [ضروریات](/getting-started/installation) دیکھیں؛ v5 پرانے Capacitor ورژن نہیں چلاتا۔
+
+## 1۔ Staging build میں پلگ اِن نصب کریں
+
+production ایپ سے پہلے نیچے کے ہر مرحلے کو staging پر آزمائیں۔
+
+```bash
+yarn add native-update
+npx cap sync
+```
+
+## 2۔ ایپ اور دستخطی کلید بنائیں
+
+[ڈیش بورڈ](https://nativeupdate.aoneahsan.com/login) میں سائن اِن کریں، ایپ اس کے مقامی بنڈل شناخت کنندہ سے بنائیں اور جاری کردہ `app_id` UUID اور API کلید نقل کریں۔ یہ UUID ہی SDK کا `appId` ہے اور Capacitor کے ایپ ID سے مختلف ہے۔ پھر [کلیدوں کا جوڑا بنائیں](/reference/cli/keys-generate):
+
+```bash
+npx native-update keys generate --type rsa --size 4096
+```
+
+نجی کلید CI secrets میں رکھیں۔ یہاں دستخط لازمی ہیں؛ [یہ صفحہ ڈیوائس کی جانچ](/concepts/bundle-integrity-and-signing) بتاتا ہے۔
+
+## 3۔ آغاز کے وقت Capgo کی کالز ہٹائیں
+
+ایپ کے boot code سے Capgo کالز ہٹائیں، پھر [پلگ اِن initialize کریں](/getting-started/quick-start) اور آغاز کی تصدیق کریں۔ جس بنڈل کا آغاز تصدیق نہ ہو وہ [دو ناکام cold starts](/how-to/roll-back-bundle) کے بعد خود واپس بدل جاتا ہے۔
+
+```ts
+import { NativeUpdate } from 'native-update';
+
+await NativeUpdate.notifyAppReady();
+const update = await NativeUpdate.checkForUpdate();
+if (update.available) {
+  const bundle = await NativeUpdate.downloadUpdate();
+  await NativeUpdate.set({ ...bundle, applyOn: 'next-start' });
+}
+```
+
+## 4۔ چینل دوبارہ بنائیں
+
+Capgo کے چینل خود منتقل نہیں ہوتے۔ [ریلیز چینل سنبھالیں](/how-to/manage-channels) کے مطابق ضروری چینل دوبارہ بنائیں۔ ترسیل کا فیصد ہر ریلیز پر مقرر ہوتا ہے، چینل پر نہیں۔
+
+## 5۔ اسٹور build جاری کریں، پھر ریلیز
+
+Capgo پلگ اِن ہٹائیں، `npx cap sync` چلائیں اور build اسٹور سے جاری کریں۔ اس کے بعد ریلیز [CLI](/reference/cli/deploy) سے جاری کریں:
+
+```bash
+export NATIVE_UPDATE_TOKEN=nu_pat_…
+npx native-update deploy ./dist --app 550e8400-e29b-41d4-a716-446655440000 --rollout 5 --wait
+```
+
+کم فیصد سے شروع کریں، ڈیش بورڈ میں نتیجہ دیکھیں، پھر ترسیل بڑھائیں۔ پرانی اسٹور build استعمال کرنے والی ڈیوائسز ختم ہونے تک Capgo اکاؤنٹ برقرار رکھیں۔
+
+## تاریخ سمیت حقائق
+
+<CompareFacts slug="capgo" />

@@ -1,0 +1,90 @@
+{
+  "link.title.Get Native Update": {
+    "message": "Native Update पाएँ",
+    "description": "The title of the footer links column with title=Get Native Update in the footer"
+  },
+  "link.title.Documentation": {
+    "message": "दस्तावेज़",
+    "description": "The title of the footer links column with title=Documentation in the footer"
+  },
+  "link.title.Site": {
+    "message": "वेबसाइट",
+    "description": "The title of the footer links column with title=Site in the footer"
+  },
+  "link.title.Native Update team": {
+    "message": "Native Update टीम",
+    "description": "The title of the footer links column with title=Native Update team in the footer"
+  },
+  "link.item.label.npm": {
+    "message": "npm",
+    "description": "The label of footer link with label=npm linking to https://www.npmjs.com/package/native-update"
+  },
+  "link.item.label.Native Update dashboard": {
+    "message": "Native Update डैशबोर्ड",
+    "description": "The label of footer link with label=Native Update dashboard linking to https://nativeupdate.aoneahsan.com"
+  },
+  "link.item.label.All apps": {
+    "message": "सभी ऐप",
+    "description": "The label of footer link with label=All apps linking to /apps"
+  },
+  "link.item.label.Introduction": {
+    "message": "परिचय",
+    "description": "The label of footer link with label=Introduction linking to /intro"
+  },
+  "link.item.label.Installation": {
+    "message": "इंस्टॉलेशन",
+    "description": "The label of footer link with label=Installation linking to /getting-started/installation"
+  },
+  "link.item.label.Quick Start": {
+    "message": "त्वरित शुरुआत",
+    "description": "The label of footer link with label=Quick Start linking to /getting-started/quick-start"
+  },
+  "link.item.label.Developers": {
+    "message": "डेवलपर",
+    "description": "The label of footer link with label=Developers linking to /developers"
+  },
+  "link.item.label.Two-step sign-in": {
+    "message": "दो चरणों में साइन इन",
+    "description": "The label of footer link with label=Two-step sign-in linking to /developers/two-step-sign-in"
+  },
+  "link.item.label.Releases": {
+    "message": "रिलीज़",
+    "description": "The label of footer link with label=Releases linking to /blog"
+  },
+  "link.item.label.Feed": {
+    "message": "फ़ीड",
+    "description": "The label of footer link with label=Feed linking to /feed"
+  },
+  "link.item.label.Sitemap": {
+    "message": "साइटमैप",
+    "description": "The label of footer link with label=Sitemap linking to /sitemap"
+  },
+  "link.item.label.feed.xml": {
+    "message": "feed.xml",
+    "description": "The label of footer link with label=feed.xml linking to pathname:///feed.xml"
+  },
+  "link.item.label.sitemap.xml": {
+    "message": "sitemap.xml",
+    "description": "The label of footer link with label=sitemap.xml linking to pathname:///sitemap.xml"
+  },
+  "link.item.label.llms.txt": {
+    "message": "llms.txt",
+    "description": "The label of footer link with label=llms.txt linking to pathname:///llms.txt"
+  },
+  "link.item.label.About Native Update": {
+    "message": "Native Update के बारे में",
+    "description": "The label of footer link with label=About Native Update linking to /about"
+  },
+  "link.item.label.Contact": {
+    "message": "संपर्क",
+    "description": "The label of footer link with label=Contact linking to https://nativeupdate.aoneahsan.com/contact"
+  },
+  "link.item.label.Terms of Service": {
+    "message": "सेवा की शर्तें",
+    "description": "The label of footer link with label=Terms of Service linking to https://nativeupdate.aoneahsan.com/terms"
+  },
+  "copyright": {
+    "message": "कॉपीराइट © 2026 Native Update। Docusaurus से बनाया गया।",
+    "description": "The footer copyright"
+  }
+}

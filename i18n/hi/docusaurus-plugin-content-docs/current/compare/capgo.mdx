@@ -1,0 +1,76 @@
+---
+title: "Capgo से Native Update पर आना"
+sidebar_label: "Capgo"
+description: "Capacitor ऐप में Capgo updater की जगह native-update लगाएँ: हस्ताक्षर कुंजी, कॉन्फ़िगरेशन, पहली हस्ताक्षरित रिलीज़, फिर पुराना प्लगइन हटाएँ। दिनांक सहित कीमतें और सुविधाएँ।"
+keywords: [capgo alternative, capgo migration, capacitor live update migration]
+last_update:
+  date: 2026-12-01
+  author: Native Update team
+---
+
+import {CheckedLine, CompareFacts, RivalLink} from '@site/src/components/CompareFacts';
+
+# Capgo से आना
+
+<CheckedLine slug="capgo" />
+
+Capgo और Native Update, Capacitor ऐप में प्लगइन से वेब बंडल लाने का वही मूल काम करते हैं। इसलिए बदलाव संभव है। इसे पूरा करने के लिए एक स्टोर रिलीज़ चाहिए, क्योंकि प्लगइन नेटिव कोड है। पुराने बिल्ड वाले डिवाइस अपडेट होने तक Capgo से जुड़े रहेंगे।
+
+आपने Capgo उसके ओपन सोर्स ढाँचे के लिए चुना है तो वहीं रहें। Native Update का प्लगइन और सेवा ओपन सोर्स नहीं हैं।
+
+## शुरू करने से पहले
+
+Capacitor 9 प्रोजेक्ट और Node 24.16 या नया चाहिए। पहले [आवश्यकताएँ](/getting-started/installation) जाँचें; v5 पुराने Capacitor संस्करणों का समर्थन नहीं करता।
+
+## 1. स्टेजिंग बिल्ड में प्लगइन लगाएँ
+
+प्रोडक्शन ऐप से पहले नीचे के हर चरण को स्टेजिंग में आज़माएँ।
+
+```bash
+yarn add native-update
+npx cap sync
+```
+
+## 2. ऐप और हस्ताक्षर कुंजी बनाएँ
+
+[डैशबोर्ड](https://nativeupdate.aoneahsan.com/login) में साइन-इन करके वास्तविक Capacitor `appId` से ऐप बनाएँ और उसकी API कुंजी कॉपी करें। फिर [कुंजी जोड़ी बनाएँ](/reference/cli/keys-generate):
+
+```bash
+npx native-update keys generate --type rsa --size 4096
+```
+
+निजी कुंजी CI के गुप्त भंडार में रखें। यहाँ हस्ताक्षर आवश्यक हैं; [डिवाइस क्या जाँचता है](/concepts/bundle-integrity-and-signing), इस पेज पर पढ़ें।
+
+## 3. Capgo का बूट कोड हटाएँ
+
+बूट कोड से Capgo कॉल हटाकर [प्लगइन शुरू करें](/getting-started/quick-start) और बूट की पुष्टि करें। जिस बंडल की पुष्टि नहीं होती, वह [दो असफल ठंडी शुरुआतों](/how-to/roll-back-bundle) के बाद अपने आप लौट जाता है।
+
+```ts
+import { NativeUpdate } from 'native-update';
+
+await NativeUpdate.notifyAppReady();
+const update = await NativeUpdate.checkForUpdate();
+if (update.available) {
+  const bundle = await NativeUpdate.downloadUpdate();
+  await NativeUpdate.set({ ...bundle, applyOn: 'next-start' });
+}
+```
+
+## 4. चैनल फिर बनाएँ
+
+Capgo के चैनल अपने आप नहीं आएँगे। [रिलीज़ चैनल सँभालें](/how-to/manage-channels) के अनुसार इस्तेमाल वाले चैनल बनाएँ। प्रतिशत रोलआउट हर रिलीज़ पर होता है, चैनल पर नहीं।
+
+## 5. स्टोर से बिल्ड जारी करें, फिर रिलीज़ दें
+
+Capgo प्लगइन हटाएँ, `npx cap sync` चलाएँ और वह बिल्ड स्टोर से जारी करें। उसके बाद रिलीज़ [CLI](/reference/cli/deploy) से जाएँगी:
+
+```bash
+export NATIVE_UPDATE_TOKEN=nu_pat_…
+npx native-update deploy ./dist --app 550e8400-e29b-41d4-a716-446655440000 --rollout 5 --wait
+```
+
+पहले छोटा रोलआउट करें, डैशबोर्ड देखें, फिर बढ़ाएँ। पुराना स्टोर बिल्ड चलने तक Capgo खाता बनाए रखें।
+
+## दिनांक सहित तथ्य
+
+<CompareFacts slug="capgo" />

@@ -1,0 +1,31 @@
+---
+title: "Microsoft code-push-server et Native Update"
+sidebar_label: "code-push-server"
+description: "Le serveur CodePush autonome de Microsoft est archivé. Native Update prend en charge React Native sur Android ; les applications iOS nécessitent encore un autre parcours."
+keywords: [alternative code-push-server, fin App Center CodePush, migration CodePush]
+last_update:
+  date: 2026-11-07
+  author: Native Update team
+---
+
+import {CheckedLine, CompareFacts, RivalLink} from '@site/src/components/CompareFacts';
+
+# Microsoft code-push-server et Native Update
+
+<CheckedLine slug="code-push-server" />
+
+Microsoft a arrêté App Center CodePush hébergé le 31 mars 2025 et archivé ce serveur autonome le 20 mai 2025. Il fonctionne encore et reste gratuit, mais son dépôt est en lecture seule.
+
+## Si votre application utilise React Native
+
+Le [SDK React Native](/frameworks/react-native) de Native Update prend en charge les applications Android sous React Native 0.80 ou une version ultérieure avec la nouvelle architecture. Il ne met pas encore à jour les applications React Native sur iOS. Si vous publiez sur les deux plateformes, conservez un parcours iOS pendant l’évaluation de la migration Android. La [liste comparative](/compare) indique les plateformes annoncées par les autres services.
+
+## Si votre application utilise Capacitor ou Cordova
+
+La migration dispose de son propre guide : [Migrer depuis CodePush](/how-to/migrate-from-codepush) associe chaque appel CodePush à son équivalent et décrit l’exécution temporaire des deux plugins côte à côte.
+
+## Données vérifiées à la date indiquée
+
+Le dépôt ne précisait pas la signature vérifiée sur l’appareil, le retour arrière automatique ou manuel, les déploiements par pourcentage, les canaux, les correctifs différentiels, les flux de mise à jour en boutique ou d’avis, les vérifications en arrière-plan, une CLI avec API HTTP de gestion, ni la prise en charge de Capacitor, Flutter ou des applications natives. Ces lignes ne figurent donc pas dans le tableau.
+
+<CompareFacts slug="code-push-server" hideNotStated />

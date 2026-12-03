@@ -30,11 +30,15 @@ Check the [installation page](/getting-started/installation) for versions. On [t
 
 ## 2. Replace the Capawesome live update code
 
-Take the Capawesome live update calls out of your boot code and follow the [Quick Start](/getting-started/quick-start). The two calls that matter:
+Take the Capawesome live update calls out of your boot code and follow the [Quick Start](/getting-started/quick-start). Confirm the current bundle, then check, download and stage an available update:
 
 ```ts
 await NativeUpdate.notifyAppReady();
-const result = await NativeUpdate.sync();
+const update = await NativeUpdate.checkForUpdate();
+if (update.available) {
+  const bundle = await NativeUpdate.downloadUpdate();
+  await NativeUpdate.set({ ...bundle, applyOn: 'next-start' });
+}
 ```
 
 Your other Capawesome plugins are unaffected. If you use its App Update or App Review plugins as well, [that page covers those](/compare/capawesome-app-update-review).
@@ -48,10 +52,10 @@ Dev, staging, production and any customer tracks become [channels](/how-to/manag
 The old plugin comes out in one store build. After that:
 
 ```bash
-npx native-update deploy ./dist --app com.example.app --rollout 5 --wait
+npx native-update deploy ./dist --app 550e8400-e29b-41d4-a716-446655440000 --rollout 5 --wait
 ```
 
-Set up [the token and the CLI](/reference/cli/deploy) in CI first. Rollback is [per release, per channel](/how-to/roll-back-bundle).
+Set up [the token and the CLI](/reference/cli/deploy) in CI first. If a release is bad, [stop its delivery and handle devices that already installed it](/how-to/roll-back-bundle).
 
 ## The facts, dated
 

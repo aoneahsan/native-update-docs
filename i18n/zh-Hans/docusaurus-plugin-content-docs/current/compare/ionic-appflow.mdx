@@ -1,0 +1,62 @@
+---
+title: "从 Ionic Appflow 迁移到 Native Update"
+sidebar_label: "Ionic Appflow"
+description: "Ionic 已停止向新客户销售 Appflow，现有客户访问权限将于 2027 年 12 月 31 日结束。了解 Capacitor 在线更新迁移步骤及不能替代的功能。"
+keywords: [appflow alternative, ionic appflow migration, appflow end of life, capacitor live updates]
+last_update:
+  date: 2026-12-01
+  author: Native Update team
+---
+
+import {CheckedLine, CompareFacts, RivalLink} from '@site/src/components/CompareFacts';
+
+# 从 Ionic Appflow 迁移
+
+<CheckedLine slug="ionic-appflow" />
+
+Ionic 于 2025 年 2 月停止向新客户销售 Appflow，并表示现有客户可继续使用<RivalLink href="https://ionic.io/blog/important-announcement-the-future-of-ionics-commercial-products">至 2027 年 12 月 31 日</RivalLink>。您可以安排正常的版本发布，不必仓促切换。
+
+Native Update 可以替代 Appflow 的在线更新，但不能替代它的云构建。原生应用仍需在您自己的 CI 或计算机上构建。
+
+如果 Appflow 项目是 React Native，且版本不低于 0.80、使用 New Architecture，[React Native SDK](/frameworks/react-native)可处理 Android 在线更新。iOS 路径尚未就绪；两个平台都需要更新时，请保留 iOS 服务。下面的步骤适用于 Capacitor 应用。
+
+## 1. 安装并创建签名密钥
+
+```bash
+yarn add native-update
+npx cap sync
+npx native-update keys generate --type rsa --size 4096
+```
+
+必须使用 Capacitor 9；其他要求见[安装指南](/getting-started/installation)。插件加入应用后，在[控制台](https://nativeupdate.aoneahsan.com/login)注册应用。
+
+## 2. 移除 Appflow 在线更新代码
+
+按[快速开始](/getting-started/quick-start)替换启动过程中的 Appflow 更新代码。这里的更新包必须签名；[设备会验证签名](/concepts/bundle-integrity-and-signing)后才运行更新。
+
+```ts
+await NativeUpdate.notifyAppReady();
+const update = await NativeUpdate.checkForUpdate();
+if (update.available) {
+  const bundle = await NativeUpdate.downloadUpdate();
+  await NativeUpdate.set({ ...bundle, applyOn: 'next-start' });
+}
+```
+
+## 3. 对应原有环境
+
+将测试、QA 和生产环境建成[频道](/how-to/manage-channels)。每次发布单独设置分批比例。
+
+## 4. 调整 CI 发布步骤
+
+```bash
+npx native-update deploy ./dist --app 550e8400-e29b-41d4-a716-446655440000 --rollout 5 --wait
+```
+
+[CI 指南](/how-to/ci-cd-github-actions)给出完整流水线。通过一次商店构建移除旧插件，在新构建覆盖旧设备之前保留 Appflow。
+
+## 已核对的资料
+
+我们核对的 Appflow 页面没有说明设备验签、自动回滚、百分比分批发布、差分更新、自托管、应用内商店更新、评价提示、后台检查、Flutter 或原生应用支持，也未说明免费方案，因此不列出这些项目。
+
+<CompareFacts slug="ionic-appflow" hideNotStated />

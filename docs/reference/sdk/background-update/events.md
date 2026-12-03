@@ -1,84 +1,59 @@
 ---
 sidebar_position: 4
 title: Background Update — Events
-description: Event reference for the Background Update API of native-update — backgroundUpdateProgress and backgroundUpdateNotification, with payload shapes and usage patterns.
+description: Events emitted when a scheduled check finishes or an update notification is shown or used.
 keywords: [backgroundUpdateProgress, backgroundUpdateNotification, native-update background events]
 last_update:
-  date: 2026-05-11
+  date: 2026-12-02
   author: Native Update team
 ---
 
 # Background Update — Events
 
-Two events fire while the background task runs. Subscribe with `addListener()`. Listeners must be active **before** the OS fires the task — typically subscribe at app boot, after your `enableBackgroundUpdates()` call.
+The native background workers check availability. They do not download, stage, or apply a Live Update bundle. These events are observations from the native code; a JavaScript listener is only available while the app's WebView and bridge are running. A worker can run while the app is closed, so **do not use an event listener as the only record of a background result**. Check again when the app opens.
 
 ```typescript
 import { NativeUpdate } from 'native-update';
 import type {
   BackgroundUpdateProgressEvent,
   BackgroundUpdateNotificationEvent,
-  PluginListenerHandle,
 } from 'native-update';
 ```
 
----
-
 ## `backgroundUpdateProgress`
 
-Fires across the lifecycle of a background-task run.
+The type includes `checking`, `downloading`, and `installing` statuses, but the current Android and iOS background workers only emit a terminal `completed` or `failed` status. They send `percent: 100` with that event; it is not download progress.
 
 ```typescript
 interface BackgroundUpdateProgressEvent {
-  type: BackgroundUpdateType;          // app_update | live_update | both
+  type: BackgroundUpdateType;
   status: 'checking' | 'downloading' | 'installing' | 'completed' | 'failed';
-  percent?: number;                     // 0–100, only during 'downloading'
-  error?: UpdateError;                  // only when status === 'failed'
+  percent?: number;
+  error?: UpdateError;
 }
 ```
 
-| Field | Type | Description |
-|---|---|---|
-| `type` | [`BackgroundUpdateType`](./config#backgroundupdatetype) | Which feature area is running. With `BOTH`, the SDK fires this event once per area. |
-| `status` | `'checking' \| 'downloading' \| 'installing' \| 'completed' \| 'failed'` | Phase of the task. |
-| `percent` | `number?` | Download progress 0–100. Only populated when `status === 'downloading'`. |
-| `error` | `UpdateError?` | Populated when `status === 'failed'`. |
-
-### Typical sequence
-
-```
-checking → (no update)            → completed
-checking → downloading 0..100     → installing → completed
-checking → downloading 0..100     → failed
-```
-
-### Example
+Subscribe while the app is running if you need diagnostics:
 
 ```typescript
-const handle: PluginListenerHandle = await NativeUpdate.addListener(
+const handle = await NativeUpdate.addListener(
   'backgroundUpdateProgress',
-  ({ type, status, percent, error }: BackgroundUpdateProgressEvent) => {
-    if (status === 'downloading') {
-      console.log(`[bg-update][${type}] ${percent?.toFixed(1)}%`);
-    } else if (status === 'failed') {
-      reportToSentry(`Background update (${type}) failed: ${error?.message}`);
-    } else {
-      console.log(`[bg-update][${type}] ${status}`);
+  ({ type, status }: BackgroundUpdateProgressEvent) => {
+    if (status === 'failed') {
+      showBackgroundCheckFailure(type);
     }
   },
 );
+
+// Remove this listener when its owner is disposed.
+await handle.remove();
 ```
 
-### When does it fire?
-
-This event fires from inside the OS-scheduled task. On iOS, that means your app process is briefly woken to run the task — the listener you registered at app boot has been re-instantiated by the system. On Android with WorkManager, the same applies: your app's webview is not necessarily mounted, but the JavaScript bridge handler runs.
-
-In practice this means: don't rely on UI being visible when this fires. Most apps cache the event payload to local storage (or to memory) and surface it in a banner the next time the user opens the app.
-
----
+The worker may run without a mounted WebView. A listener registered at a previous launch is not recreated inside a closed app. For an immediate foreground result, use `checkForUpdate()`; for scheduled work, use the native notification and inspect status when the app resumes.
 
 ## `backgroundUpdateNotification`
 
-Fires when the SDK posts a system notification (or would have, if you have not configured `notificationPreferences`), and again when the user interacts with that notification.
+The native notification manager emits `shown` when it posts an update-available notification. A notification action may emit `tapped` or `dismissed` when the app bridge is active. The event does not mean a bundle was downloaded.
 
 ```typescript
 interface BackgroundUpdateNotificationEvent {
@@ -89,63 +64,19 @@ interface BackgroundUpdateNotificationEvent {
 }
 ```
 
-| Field | Type | Description |
-|---|---|---|
-| `type` | [`BackgroundUpdateType`](./config#backgroundupdatetype) | Which feature area triggered the notification. |
-| `updateAvailable` | `boolean` | `true` if the check found an update. |
-| `version` | `string?` | The available version (when `updateAvailable: true`). |
-| `action` | `'shown' \| 'tapped' \| 'dismissed'?` | What the user did with the notification. `undefined` for the first event when the notification is first posted. |
-
-### Lifecycle of a single notification
-
-```
-1. Background check finds update
-   → backgroundUpdateNotification { updateAvailable: true, action: undefined }
-   → SDK posts system notification (if configured)
-2. Notification appears on lock screen
-   → backgroundUpdateNotification { action: 'shown' }
-3. User swipes to dismiss
-   → backgroundUpdateNotification { action: 'dismissed' }
-   OR user taps to open
-   → backgroundUpdateNotification { action: 'tapped' }
-   → app foregrounded; consider applying the update
-```
-
-### Example — apply update when user taps the notification
-
 ```typescript
-await NativeUpdate.addListener(
+const handle = await NativeUpdate.addListener(
   'backgroundUpdateNotification',
-  async ({ type, action, updateAvailable }: BackgroundUpdateNotificationEvent) => {
-    if (action === 'tapped' && updateAvailable && type === BackgroundUpdateType.LIVE_UPDATE) {
-      // User saw the notification and tapped — apply the staged bundle now.
-      await NativeUpdate.applyUpdate();
-    }
-    if (action === 'tapped' && type === BackgroundUpdateType.APP_UPDATE) {
-      // User tapped a "new app version" notification — start the in-app flow.
-      const info = await NativeUpdate.getAppUpdateInfo();
-      if (info.flexibleUpdateAllowed) {
-        await NativeUpdate.startFlexibleUpdate();
-      } else {
-        await NativeUpdate.openAppStore();
-      }
+  ({ action, updateAvailable }: BackgroundUpdateNotificationEvent) => {
+    if (action === 'tapped' && updateAvailable) {
+      openUpdateScreen();
     }
   },
 );
 ```
 
----
-
-## Cleanup
-
-```typescript
-await handle.remove();
-// or, to remove every listener across the plugin:
-await NativeUpdate.removeAllListeners();
-```
-
----
+On that screen, check availability again and run your explicit foreground download and apply flow. `applyUpdate()` requires a selected downloaded bundle; calling it without a bundle after a background check is not a valid install flow. The OS can deliver a notification without delivering an event to a closed WebView, so handle app launch and resume independently of this listener.
 
 <div className="nu-author-card">
-Event reference verified against <code>src/definitions.ts</code> in the plugin repo as of <strong>2026-05-11</strong>. Documented by the Native Update team.
+Event shapes are defined in <code>src/definitions.ts</code>; native behavior was checked against the Android and iOS workers on <strong>2026-12-02</strong>.
 </div>

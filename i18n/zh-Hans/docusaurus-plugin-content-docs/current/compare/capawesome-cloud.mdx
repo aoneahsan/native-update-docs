@@ -1,0 +1,62 @@
+---
+title: "从 Capawesome Cloud 迁移到 Native Update"
+sidebar_label: "Capawesome Cloud"
+description: "把 Capacitor 应用的在线更新从 Capawesome Cloud 迁出：新签名密钥、新频道和一次商店版本发布。"
+keywords: [capawesome cloud alternative, capawesome live updates migration, capacitor ota]
+last_update:
+  date: 2026-11-07
+  author: Native Update team
+---
+
+import {CheckedLine, CompareFacts, RivalLink} from '@site/src/components/CompareFacts';
+
+# 从 Capawesome Cloud 迁移
+
+<CheckedLine slug="capawesome-cloud" />
+
+Capawesome Cloud 也用 RSA 密钥对签署更新包，因此发布流程会比较熟悉。但不要复用旧密钥：为 Native Update 创建新密钥对，使两个服务的更新包只能通过各自密钥验证。
+
+如果您通过 Capawesome 把更新包放在自己的 CDN，想保留这种部署方式，请先读[后端概览](/backend/overview)。在 Native Update 中，这意味着您要运行符合 [API 契约](/backend/api-contract)的服务器，工作量不只是更改存储设置。
+
+## 1. 创建新密钥对并安装插件
+
+```bash
+yarn add native-update
+npx cap sync
+npx native-update keys generate --type rsa --size 4096
+```
+
+版本要求见[安装指南](/getting-started/installation)。随后在[控制台](https://nativeupdate.aoneahsan.com/login)添加应用并复制 API 密钥。
+
+## 2. 替换 Capawesome 的在线更新代码
+
+移除启动过程中的 Capawesome 更新调用，按[快速开始](/getting-started/quick-start)配置。先确认当前更新包，再检查、下载并暂存新版本：
+
+```ts
+await NativeUpdate.notifyAppReady();
+const update = await NativeUpdate.checkForUpdate();
+if (update.available) {
+  const bundle = await NativeUpdate.downloadUpdate();
+  await NativeUpdate.set({ ...bundle, applyOn: 'next-start' });
+}
+```
+
+其他 Capawesome 插件不受影响。如果还用了它的 App Update 或 App Review 插件，[另见迁移说明](/compare/capawesome-app-update-review)。
+
+## 3. 重建发布轨道
+
+把开发、预发布、生产及客户专用轨道建成[频道](/how-to/manage-channels)。每次发布都单独设置分批比例。
+
+## 4. 先发商店构建，再从 CI 发布 OTA
+
+通过一次商店构建移除旧插件。此后可运行：
+
+```bash
+npx native-update deploy ./dist --app 550e8400-e29b-41d4-a716-446655440000 --rollout 5 --wait
+```
+
+先在 CI 中配置[令牌和 CLI](/reference/cli/deploy)。若发布有问题，请[停止继续交付，并处理已安装该版本的设备](/how-to/roll-back-bundle)。
+
+## 已核对的资料
+
+<CompareFacts slug="capawesome-cloud" />

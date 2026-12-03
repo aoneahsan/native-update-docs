@@ -25,7 +25,7 @@ Use this page to get the mental model. Follow the linked pages for the full refe
 | You want to… | Live Update fits? | Notes |
 |---|---|---|
 | Push a JS / CSS / asset hotfix without an App Store / Play Store submission | ✅ Yes | The textbook use case. |
-| Push a critical security patch within hours, not days | ✅ Yes | Use `updateStrategy: 'IMMEDIATE'`. |
+| Apply an urgent patch after its download completes | ✅ Yes | Call `applyUpdate()` when the person expects the app to reload. |
 | A/B test new features by channel | ✅ Yes | Use channels (`production`, `staging`, `beta`, …) and `setChannel()`. |
 | Stage a rollout to a percentage of users | ✅ Yes | Wire your backend's rollout response into the sync flow. |
 | Prompt the user to update the App Store binary | ❌ No | That is the App Update API. |
@@ -37,10 +37,10 @@ Use this page to get the mental model. Follow the linked pages for the full refe
 ```mermaid
 stateDiagram-v2
     [*] --> Active: bundle shipped with the binary
-    Active --> Downloading: sync()/download() finds an update
+    Active --> Downloading: downloadUpdate() after an update check
     Downloading --> Ready: checksum + signature verify
     Downloading --> Failed: verification or network error
-    Ready --> Active: applyUpdate() or next restart/resume
+    Ready --> Active: applyUpdate() or a staged next cold start
     Active --> Active: notifyAppReady() locks in the new bundle
     Active --> [*]: reset() rolls back to the original
 ```
@@ -50,14 +50,11 @@ Every bundle on a device is in one of five states (formal definitions on the [En
 ## The lifecycle in plain English
 
 1. **App boots** with the bundle that shipped in the binary (or the most recently activated OTA bundle).
-2. **`sync()` is called** — typically in a startup hook, on resume, or by a background worker. The plugin asks your update server "what's the latest version on this channel for this app?".
-3. If an update is available, the plugin downloads a verified delta patch when possible (otherwise the full ZIP), verifies SHA-256 plus the RSA-SHA256 signature, and stores the bundle as `READY`.
-4. The bundle is **applied** based on the configured `UpdateStrategy`:
-   - `IMMEDIATE` — reload the web view now
-   - `BACKGROUND` — apply on next resume
-   - `MANUAL` — your code calls `applyUpdate()` explicitly
-5. After a successful first render on the new bundle, **your code calls `notifyAppReady()`**. This is the "I did not crash before getting here" signal. If the app crashes or is killed before this call on the new bundle, the next launch automatically rolls back to the previous bundle.
-6. **Rollback** (`reset()`) returns the device to the bundle that shipped with the App Store / Play Store binary. Channel switches, key rotations, or detected bundle corruption can also trigger automatic rollbacks.
+2. **`checkForUpdate()` is called** — typically at launch or resume. The plugin asks the update server for the latest version on this device's channel. On Android and iOS, `sync()` also checks but does not install.
+3. If an update is available, **your code calls `downloadUpdate()`**. The plugin downloads a delta patch when possible (otherwise the full ZIP), verifies SHA-256 and the RSA-SHA256 signature, then stores the bundle as `READY`.
+4. **Your code calls `applyUpdate()`** when the person expects the app to reload. For a later switch, use `set({ ...bundle, applyOn: 'next-start' })` after download instead.
+5. After the new bundle renders successfully, **your code calls `notifyAppReady()`**. If two cold starts finish without that call, the plugin rolls back to the previous bundle.
+6. **Rollback** (`reset()`) returns the device to the bundle that shipped with the App Store / Play Store binary.
 
 ## Method groupings
 
@@ -77,12 +74,12 @@ The 20 methods organise around six concerns:
 Three things are non-negotiable in production:
 
 1. **A signed bundle.** Set `requireSignature: true` in [config](./config) and configure `publicKey`. Unsigned bundles are useful in development only.
-2. **`notifyAppReady()` after first meaningful render.** Without this, every update will roll back on the next launch. This is intentional and matches the same safety contract as CodePush, EAS Update, and Capacitor Live Updates.
+2. **`notifyAppReady()` after first meaningful render.** Without it, the new bundle can be treated as an unsuccessful start and rolled back after repeated failed cold starts.
 3. **HTTPS for `serverUrl`.** Plain HTTP is rejected at startup. iOS App Transport Security would block the request anyway; the plugin gives you the same error on every platform for consistency.
 
 ## What it costs to use
 
-Nothing on the SDK side: the npm package is free to use in the apps you build, under the [Native Update License](/about#license). For the server side you either:
+Nothing on the SDK side: the npm package is free to use in the apps you build, under the [Native Update License](/about). For the server side you either:
 
 - **Use the hosted [Native Update service](https://nativeupdate.aoneahsan.com)** — a Free plan covers small apps; paid plans are on its pricing page.
 - **Run your own server** that implements the [API Contract](/backend/api-contract).
@@ -93,15 +90,15 @@ The SDK has no telemetry hooks that ship to a third party.
 
 ### How big can a bundle be?
 
-Default limit is conservative (`maxBundleSize` in [config](./config)). Apple imposes its own cellular-download cap (~200 MB per request without prompting the user); the plugin honours this on iOS regardless of `maxBundleSize`.
+The default `maxBundleSize` is 100 MB and `maxUncompressedBundleSize` is 500 MB; both can be configured in [Live Update config](./config). Also account for your users' network conditions when deciding what belongs in an OTA release.
 
 ### Can I push native code via Live Update?
 
-No. The plugin only swaps the web layer (JavaScript, HTML, CSS, fonts, images, JSON, and any other assets bundled with the web build). Apple [App Store Review Guideline 4.7](https://developer.apple.com/app-store/review/guidelines/#4.7) explicitly permits this for "scripts, code and interpreters" but only for code that runs in your app's web view. Trying to push compiled native code via OTA is a guideline violation and will get the app rejected.
+No. The plugin only swaps the web layer (JavaScript, HTML, CSS, fonts, images, JSON, and other assets bundled with the web build). A change to compiled Kotlin or Swift code requires a new store binary.
 
 ### How does rollback decide what is "broken"?
 
-Each cold start on a new bundle that ends without `notifyAppReady()` counts as a failed boot; after two in a row, the next cold start treats the bundle as failed and reverts. You can also force a rollback from your server (the [API contract](/backend/api-contract) covers it).
+Each cold start on a new bundle that ends without `notifyAppReady()` counts as a failed boot; after two in a row, the next cold start treats the bundle as failed and reverts. To stop further delivery of a bad release, stop its rollout on the server. Devices that installed it need their own rollback or a corrective release.
 
 ### Does it support delta updates?
 
@@ -116,7 +113,7 @@ The SDK does not enforce a channel name list. Common conventions: `production`, 
 
 ### Can I update on emulators / simulators?
 
-Set `allowEmulator: true` in the [config](./config). It is `false` by default to prevent accidental dev pushes from running on real devices.
+Set `allowEmulator: true` in the [config](./config) when testing in an emulator or simulator. It is `false` by default.
 
 ---
 

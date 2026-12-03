@@ -1,0 +1,55 @@
+---
+title: "من إضافتي App Update وApp Review من Capawesome إلى Native Update"
+sidebar_label: "إضافات Capawesome"
+description: "استبدل @capawesome/capacitor-app-update و@capawesome/capacitor-app-review بحزمة واحدة: أسماء الاستدعاءات، وتدفق تحديث Play، وطلب تقييم المتجر."
+keywords: [بديل capawesome app update, تحديث capacitor داخل التطبيق, تقييم capacitor داخل التطبيق]
+last_update:
+  date: 2026-12-01
+  author: Native Update team
+---
+
+import {CheckedLine, CompareFacts, RivalLink} from '@site/src/components/CompareFacts';
+
+# الانتقال من إضافتي التحديث والتقييم لدى Capawesome
+
+<CheckedLine slug="capawesome-app-update-review" />
+
+`@capawesome/capacitor-app-update` و`@capawesome/capacitor-app-review` إضافتان صغيرتان بترخيص MIT، تؤدي كل منهما وظيفة واحدة مجانًا. إذا كانت هاتان الوظيفتان كل ما تحتاجه، فاحتفظ بهما. يصبح الانتقال مناسبًا عندما تريد أيضًا تحديثات مباشرة وتفضّل تشغيل الوظائف الثلاث من حزمة واحدة.
+
+## 1. إضافة الحزمة
+
+```bash
+yarn add native-update
+npx cap sync
+```
+
+تحتاج الحزمة إلى متطلبات إضافات Capacitor 9 المعتادة؛ راجع [المتطلبات](/getting-started/installation). ثم [هيّئها مرة واحدة عند بدء التطبيق](/getting-started/quick-start).
+
+## 2. استبدال تدفق تحديث Play
+
+يوجد تدفق Native Update في [واجهة App Update](/reference/sdk/app-update/methods): `getAppUpdateInfo()` و`performImmediateUpdate()` و`startFlexibleUpdate()` و`completeFlexibleUpdate()` و`openAppStore()`.
+
+```ts
+const info = await NativeUpdate.getAppUpdateInfo();
+```
+
+لا يوفّر iOS تدفق تحديث داخل التطبيق؛ تشرح [نظرة عامة](/reference/sdk/app-update/overview) ما يحدث هناك.
+
+## 3. استبدال طلب التقييم
+
+استخدم [`canRequestReview()` و`requestReview()`](/reference/sdk/app-review/methods). يقرر المتجر ما إذا كان سيعرض مربع التقييم، أيًّا كانت المكتبة. وترد [الحدود هنا](/reference/sdk/app-review/overview).
+
+## 4. إزالة الإضافتين
+
+```bash
+yarn remove @capawesome/capacitor-app-update @capawesome/capacitor-app-review
+npx cap sync
+```
+
+يغيّر هذا الشيفرة الأصلية للتطبيق، ولذلك يتطلب إصدارًا عبر المتجر.
+
+## الحقائق وتاريخ التحقق
+
+لم تذكر صفحتا الإضافتين التحقق من التوقيع على الجهاز، أو التراجع التلقائي أو اليدوي، أو الطرح بالنسبة المئوية، أو القنوات، أو التحديثات الجزئية، أو الاستضافة الذاتية، أو الفحص في الخلفية، أو CLI مع API إدارة عبر HTTP، أو دعم React Native وFlutter والتطبيقات الأصلية. لذلك لم نضمّن صفوفًا لهذه البنود.
+
+<CompareFacts slug="capawesome-app-update-review" hideNotStated />

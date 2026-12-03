@@ -1,0 +1,29 @@
+---
+title: "Hot Updater وNative Update"
+sidebar_label: "Hot Updater"
+description: "يشغّل Hot Updater تحديثات React Native وExpo على حسابك السحابي. يستطيع SDK لدينا استخدام خادمنا المستضاف أو خادمك على Android. حقائق مؤرخة."
+keywords: [بديل hot updater, استضافة ذاتية لتحديثات react native ota]
+last_update:
+  date: 2026-11-20
+  author: Native Update team
+---
+
+import {CheckedLine, CompareFacts, RivalLink} from '@site/src/components/CompareFacts';
+
+# Hot Updater وNative Update
+
+<CheckedLine slug="hot-updater" />
+
+يشغّل Hot Updater خادم التحديثات في حسابك السحابي، على Supabase أو Cloudflare أو AWS أو Firebase أو Vercel أو Azure، دون مزوّد في مسار التسليم. يتحمّل مستخدموه تكاليف سحابتهم ويشغّلونه بأنفسهم.
+
+## خدمة مستضافة أم خادمك؟
+
+يمكن لتطبيق React Native مستقل على Android استخدام [SDK لـReact Native](/frameworks/react-native). لم نختبر تطبيقات Expo معه، وجانب iOS غير جاهز؛ فلتبقَ تلك التطبيقات على Hot Updater.
+
+إذا اخترت Hot Updater لأنك تريد امتلاك الخادم، يتوفر هذا الخيار هنا أيضًا. يشرح [نظرة عامة على الخادم](/backend/overview) تشغيل خادمك وفق [عقد API](/backend/api-contract)، ويبيّن العمل المطلوب لذلك.
+
+## الحقائق وتاريخ التحقق
+
+لم تذكر صفحات Hot Updater التحقق من التوقيع على الجهاز، أو التراجع التلقائي، أو الطرح بالنسبة المئوية، أو القنوات، أو التحديثات الجزئية، أو تحديث المتجر داخل التطبيق، أو طلب التقييم، أو الفحص في الخلفية، أو CLI مع API إدارة عبر HTTP، أو دعم Capacitor وFlutter والتطبيقات الأصلية. لذلك لم نضمّن صفوفًا لهذه البنود.
+
+<CompareFacts slug="hot-updater" hideNotStated />

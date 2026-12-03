@@ -1,0 +1,29 @@
+---
+title: "AppsOnAir 与 Native Update"
+sidebar_label: "AppsOnAir"
+description: "AppsOnAir 提供原生、Flutter 和 React Native 构建、强制更新与推送。Native Update 的相应 SDK 当前支持 Android 更新，但不提供构建或推送。"
+keywords: [appsonair alternative, flutter react native updates]
+last_update:
+  date: 2026-11-20
+  author: Native Update team
+---
+
+import {CheckedLine, CompareFacts, RivalLink} from '@site/src/components/CompareFacts';
+
+# AppsOnAir 与 Native Update
+
+<CheckedLine slug="appsonair" />
+
+AppsOnAir 面向原生、Flutter 和 React Native 应用。除了类似 CodePush 的发布，它还分发测试构建、处理关键版本的强制更新，并发送推送通知。Native Update 不覆盖这整套服务。
+
+## 如果您正在使用 AppsOnAir
+
+Android 上有对应的 [React Native SDK](/frameworks/react-native)、[Flutter SDK](/frameworks/flutter)和[原生 Android SDK](/frameworks/native-android)。它们提供在线更新、Play 应用内更新流程和评价提示。Native Update 不分发测试构建，也不发送推送；这些 SDK 的 iOS 更新尚未就绪。如果您需要这些能力，应继续使用 AppsOnAir。
+
+对于 Capacitor 应用，[首次更新教程](/tutorials/first-ota-update)从安装插件讲到设备收到已签名更新包。
+
+## 已核对的资料
+
+我们核对的 AppsOnAir 页面没有说明设备验签、自动或手动回滚、百分比分批发布、频道、差分更新、自托管、评价提示、后台检查或 Capacitor 支持，因此不列出这些项目。
+
+<CompareFacts slug="appsonair" hideNotStated />

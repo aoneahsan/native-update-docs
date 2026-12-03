@@ -1,0 +1,38 @@
+{
+  "title": {
+    "message": "Native Update",
+    "description": "The title in the navbar"
+  },
+  "logo.alt": {
+    "message": "Логотип Native Update",
+    "description": "The alt text of navbar logo"
+  },
+  "item.label.Docs": {
+    "message": "Документация",
+    "description": "Navbar item with label Docs"
+  },
+  "item.label.Quick Start": {
+    "message": "Быстрый старт",
+    "description": "Navbar item with label Quick Start"
+  },
+  "item.label.About": {
+    "message": "О продукте",
+    "description": "Navbar item with label About"
+  },
+  "item.label.Get Native Update": {
+    "message": "Получить Native Update",
+    "description": "Navbar item with label Get Native Update"
+  },
+  "item.label.npm": {
+    "message": "npm",
+    "description": "Navbar item with label npm"
+  },
+  "item.label.Native Update dashboard": {
+    "message": "Панель управления Native Update",
+    "description": "Navbar item with label Native Update dashboard"
+  },
+  "item.label.All apps": {
+    "message": "Все приложения",
+    "description": "Navbar item with label All apps"
+  }
+}

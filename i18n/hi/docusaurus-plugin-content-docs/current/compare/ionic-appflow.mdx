@@ -1,0 +1,62 @@
+---
+title: "Ionic Appflow से Native Update पर आना"
+sidebar_label: "Ionic Appflow"
+description: "Ionic ने नए Appflow ग्राहकों को बिक्री रोकी है और पहुँच 31 दिसंबर 2027 को समाप्त होगी। Capacitor ऐप के Live Updates कैसे बदलें और Native Update क्या नहीं बदलता।"
+keywords: [appflow alternative, ionic appflow migration, appflow end of life, capacitor live updates]
+last_update:
+  date: 2026-12-01
+  author: Native Update team
+---
+
+import {CheckedLine, CompareFacts, RivalLink} from '@site/src/components/CompareFacts';
+
+# Ionic Appflow से आना
+
+<CheckedLine slug="ionic-appflow" />
+
+Ionic ने फ़रवरी 2025 में नए ग्राहकों को Appflow बेचना बंद किया। उसके अनुसार मौजूदा ग्राहकों की पहुँच <RivalLink href="https://ionic.io/blog/important-announcement-the-future-of-ionics-commercial-products">31 दिसंबर 2027 तक</RivalLink> रहेगी। आपके पास समय है; जल्दबाज़ी के बजाय सामान्य रिलीज़ के साथ बदलाव करें।
+
+Native Update, Appflow के Live Updates की जगह लेता है। यह उसके क्लाउड बिल्ड की जगह नहीं लेता, इसलिए नेटिव ऐप अपने CI या कंप्यूटर पर बनाते रहें।
+
+आपका Appflow ऐप React Native पर है तो [Native Update React Native SDK](/frameworks/react-native), New Architecture के साथ React Native 0.80 या नए Android ऐप पर Live Updates दे सकता है। iOS का रास्ता तैयार नहीं है; दोनों प्लेटफ़ॉर्म चाहिए तो iOS प्रदाता बनाए रखें। नीचे के Capacitor चरण Capacitor ऐप के लिए हैं।
+
+## 1. इंस्टॉल करें और हस्ताक्षर कुंजी बनाएँ
+
+```bash
+yarn add native-update
+npx cap sync
+npx native-update keys generate --type rsa --size 4096
+```
+
+Capacitor 9 ज़रूरी है; बाकी शर्तें [इंस्टॉलेशन पेज](/getting-started/installation) पर हैं। प्लगइन आने के बाद [डैशबोर्ड](https://nativeupdate.aoneahsan.com/login) में ऐप पंजीकृत करें।
+
+## 2. Appflow का Live Update कोड हटाएँ
+
+बूट कोड में Appflow की जगह [त्वरित शुरुआत](/getting-started/quick-start) अपनाएँ। यहाँ बंडल पर हस्ताक्षर आवश्यक हैं और चलने से पहले [डिवाइस उनका सत्यापन करता है](/concepts/bundle-integrity-and-signing)।
+
+```ts
+await NativeUpdate.notifyAppReady();
+const update = await NativeUpdate.checkForUpdate();
+if (update.available) {
+  const bundle = await NativeUpdate.downloadUpdate();
+  await NativeUpdate.set({ ...bundle, applyOn: 'next-start' });
+}
+```
+
+## 3. वातावरणों को चैनल से मिलाएँ
+
+टेस्ट, QA और प्रोडक्शन [चैनल](/how-to/manage-channels) बनेंगे। हर रिलीज़ का प्रतिशत रोलआउट अलग तय होता है।
+
+## 4. CI का रिलीज़ चरण बदलें
+
+```bash
+npx native-update deploy ./dist --app 550e8400-e29b-41d4-a716-446655440000 --rollout 5 --wait
+```
+
+[CI गाइड](/how-to/ci-cd-github-actions) में पूरी प्रक्रिया है। पुराने प्लगइन को एक स्टोर बिल्ड में हटाएँ और वह बिल्ड व्यापक होने तक Appflow चालू रखें।
+
+## दिनांक सहित तथ्य
+
+Appflow के पेजों पर डिवाइस पर सत्यापित हस्ताक्षर, अपने आप रोलबैक, प्रतिशत रोलआउट, डेल्टा अपडेट, स्वयं होस्ट करना, ऐप के भीतर स्टोर अपडेट, समीक्षा अनुरोध, बैकग्राउंड जाँच, Flutter या नेटिव ऐप समर्थन, या मुफ़्त प्लान नहीं बताया गया। इसलिए वे पंक्तियाँ यहाँ नहीं हैं।
+
+<CompareFacts slug="ionic-appflow" hideNotStated />

@@ -1,0 +1,29 @@
+---
+title: "Codemagic PatchとNative Update"
+sidebar_label: "Codemagic Patch"
+description: "Codemagic PatchはCodemagicのビルドサービスから提供されるReact Native向けOTA更新です。ホスト型と自己運用を選べます。Native UpdateのReact Native SDKはAndroidでビルド後の配信を担当します。"
+keywords: [Codemagic Patchの代替, 自己ホストのReact Native OTA]
+last_update:
+  date: 2026-11-20
+  author: Native Update team
+---
+
+import {CheckedLine, CompareFacts, RivalLink} from '@site/src/components/CompareFacts';
+
+# Codemagic PatchとNative Update
+
+<CheckedLine slug="codemagic-patch" />
+
+Codemagic Patchは、Codemagicのビルドサービスを提供するチームによるReact Native向けOTA更新で、Expoアプリにも対応します。ホスト型は最初の10万人の月間アクティブユーザーまで無料です。Docker Composeで自分で運用する方法もあります。
+
+## Codemagicのビルド後に配信
+
+ビルドには引き続きCodemagicを使えます。当社の[React Native SDK](/frameworks/react-native)はネイティブのビルド場所を問いません。ビルド後に[`deploy`](/reference/cli/deploy)の手順を加え、Androidで署名付きバンドルを読み込みます。Expoアプリや現在iOS更新が必要なアプリはPatchを使い続けてください。当社はExpoを検証しておらず、SDKのiOS対応もまだ完成していません。
+
+[CIガイド](/how-to/ci-cd-github-actions)で、ビルド後に配信手順を置く場所を説明しています。
+
+## 確認日付きの事実
+
+Codemagicのページには、端末側での署名検証、自動ロールバック、差分更新、アプリ内ストア更新、レビューの案内、バックグラウンド確認、Capacitor・Flutter・ネイティブアプリへの対応の記載がありませんでした。そのため、これらの行は掲載していません。
+
+<CompareFacts slug="codemagic-patch" hideNotStated />

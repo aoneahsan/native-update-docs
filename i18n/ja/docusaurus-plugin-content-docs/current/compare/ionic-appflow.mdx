@@ -1,0 +1,62 @@
+---
+title: "Ionic AppflowからNative Updateへ移行"
+sidebar_label: "Ionic Appflow"
+description: "IonicはAppflowの新規販売を停止し、既存利用者のアクセスは2027年12月31日に終了します。Capacitorアプリのライブ更新をnative-updateへ移す方法と、置き換わらない機能を説明します。"
+keywords: [Appflowの代替, Ionic Appflowからの移行, Appflowの終了, Capacitorライブ更新]
+last_update:
+  date: 2026-12-01
+  author: Native Update team
+---
+
+import {CheckedLine, CompareFacts, RivalLink} from '@site/src/components/CompareFacts';
+
+# Ionic Appflowから移行
+
+<CheckedLine slug="ionic-appflow" />
+
+Ionicは2025年2月にAppflowの新規販売を停止しました。既存利用者は<RivalLink href="https://ionic.io/blog/important-announcement-the-future-of-ionics-commercial-products">2027年12月31日までアクセスできます</RivalLink>。移行には時間があります。急がず、通常のリリースに合わせて進めてください。
+
+Native UpdateはAppflowのライブ更新を置き換えます。クラウドビルドは置き換えないため、ネイティブアプリのビルドには自社のCIまたは手元の環境を使ってください。
+
+Appflowを使うReact Nativeアプリなら、[Native UpdateのReact Native SDK](/frameworks/react-native)はNew Architectureを使うReact Native 0.80以上でAndroidのライブ更新に対応します。iOS向けの更新経路はまだ完成していないため、両方のプラットフォームが必要ならiOS向けの事業者を維持してください。以下はCapacitorアプリ向けの移行手順です。
+
+## 1. インストールして署名キーを作成
+
+```bash
+yarn add native-update
+npx cap sync
+npx native-update keys generate --type rsa --size 4096
+```
+
+Capacitor 9が必要です。ほかの要件は[インストールページ](/getting-started/installation)をご覧ください。プラグインを追加したら[ダッシュボード](https://nativeupdate.aoneahsan.com/login)にアプリを登録します。
+
+## 2. Appflowのライブ更新コードを外す
+
+起動時のAppflowライブ更新コードを[クイックスタート](/getting-started/quick-start)の手順に置き換えます。バンドルは署名が必須で、[端末が署名を検証](/concepts/bundle-integrity-and-signing)してから使います。
+
+```ts
+await NativeUpdate.notifyAppReady();
+const update = await NativeUpdate.checkForUpdate();
+if (update.available) {
+  const bundle = await NativeUpdate.downloadUpdate();
+  await NativeUpdate.set({ ...bundle, applyOn: 'next-start' });
+}
+```
+
+## 3. 環境をチャネルに対応付ける
+
+テスト、QA、本番を[チャネル](/how-to/manage-channels)として作ります。配信割合はリリースごとに設定します。
+
+## 4. CIのリリース手順を移す
+
+```bash
+npx native-update deploy ./dist --app 550e8400-e29b-41d4-a716-446655440000 --rollout 5 --wait
+```
+
+[CIガイド](/how-to/ci-cd-github-actions)にはパイプライン全体の例があります。古いプラグインはストア向けビルド1回で外し、そのビルドが広がるまでAppflowを維持してください。
+
+## 確認日付きの事実
+
+Appflowのページには、端末側での署名検証、自動ロールバック、割合を指定した配信、差分更新、自己ホスト、アプリ内ストア更新、レビューの案内、バックグラウンド確認、Flutter・ネイティブアプリへの対応、無料プランの記載がありませんでした。そのため、これらの行は掲載していません。
+
+<CompareFacts slug="ionic-appflow" hideNotStated />

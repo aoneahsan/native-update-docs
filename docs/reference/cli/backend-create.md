@@ -1,7 +1,7 @@
 ---
 sidebar_position: 9
 title: backend create — Scaffold an Express, Firebase, or Vercel backend
-description: native-update backend create generates a starter Express / Firebase Functions / Vercel serverless backend with the HTTP contract the SDK expects. The output is a SCAFFOLD with TODO[SCAFFOLD-IMPLEMENT-BEFORE-DEPLOY] markers — not production-ready.
+description: native-update backend create generates illustrative Express, Firebase Functions, or Vercel files that require implementation before they can serve v5 device updates.
 keywords: [native-update backend create, capacitor ota backend template, native-update express scaffold, native-update firebase functions scaffold, native-update vercel scaffold]
 last_update:
   date: 2026-05-11
@@ -10,9 +10,9 @@ last_update:
 
 # `backend create` — Scaffold an Express, Firebase, or Vercel backend
 
-**`native-update backend create <type>` generates a starter backend project that exposes the HTTP contract the SDK expects.** It is a **scaffold**, not turn-key code: bundle lookup, persistent storage, signature verification, and rollout gating are all left as `TODO[SCAFFOLD-IMPLEMENT-BEFORE-DEPLOY]` markers because the right answer depends on your storage and database choices.
+**`native-update backend create <type>` generates illustrative backend files, not a working v5 update service.** Bundle lookup, persistence, signature validation, authentication, rollout gating, and the current `/v1/updates/check` response require implementation. Generated files carry `TODO[SCAFFOLD-IMPLEMENT-BEFORE-DEPLOY]` markers for those gaps.
 
-If you want a working reference instead of a scaffold, read [Node + Express Minimal Backend](/backend/node-express-minimal), a minimal but working HTTP-contract reference. If you'd rather not run a server, use the hosted Native Update service.
+For a v5 wire-format example, read [Node + Express reference backend](/backend/node-express-minimal). It is a learning example with known production gaps. For a managed service, use hosted Native Update.
 
 ## Synopsis
 
@@ -32,8 +32,8 @@ npx native-update backend create-backend <type> [options]
 | Type | Generates | Best for |
 |---|---|---|
 | `express` | A Node.js + Express 5 server with rate-limiting, CORS, JWT auth, multer uploads. | Running your own server on a VPS, Render, Fly.io, Railway, etc. |
-| `firebase` | Firebase Functions handlers wired into the same contract. | Teams already on Firebase. |
-| `vercel` | Vercel serverless functions wired into the same contract. | Teams already on Vercel; small footprint. |
+| `firebase` | Illustrative Firebase Functions files; requires v5 contract implementation. | Existing Firebase projects. |
+| `vercel` | Illustrative Vercel functions; requires v5 contract implementation. | Existing Vercel projects. |
 
 ## Flags
 
@@ -52,7 +52,7 @@ npx native-update backend create-backend <type> [options]
 npx native-update backend create express --with-admin
 ```
 
-Generates `./native-update-backend/` with `package.json`, `server.js`, route files, and admin scaffold. **Read the warnings before running it in production.**
+Generates `./native-update-backend/` with `package.json`, `server.js`, route files, and an admin scaffold. Do not deploy it until its missing v5 behavior and security controls are implemented and tested.
 
 ### Firebase Functions backend with monitoring
 
@@ -153,12 +153,12 @@ Next steps:
 
 ## When NOT to use this command
 
-- **If you want a working backend in 30 minutes**, do not start here. Clone `example-apps/node-express/`, point it at your storage of choice, and ship that. The scaffold takes longer because every TODO is a decision point.
+- **If you need a working v5 service now**, use hosted Native Update. `example-apps/node-express/` is a wire-format reference, not a deploy-ready replacement.
 - **If you want a hosted backend with no code at all**, sign up for the hosted Native Update service instead.
 
 ## Why is it only a scaffold?
 
-The HTTP contract is small (`GET /api/latest`, `POST /api/bundles`, `GET /api/stats`), but the choices behind it are large: which DB? which object store? which auth model? which rollout policy? Picking defaults for any of them would produce an implementation that fits ~30% of users and frustrates the other 70%. The scaffold leaves those decision points marked and points at the working Express reference so you can copy what fits.
+The current device check is `GET {serverUrl}/v1/updates/check`; the CLI's local `/api/latest` route is only for inspection. A complete service also needs safe upload, signing, download authorization, storage, app isolation, and rollout policy. The generator leaves these decisions to the developer and marks unfinished areas in its output.
 
 ## Maintained by
 

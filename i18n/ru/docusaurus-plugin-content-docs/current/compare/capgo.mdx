@@ -1,0 +1,76 @@
+---
+title: "Переход с Capgo на Native Update"
+sidebar_label: "Capgo"
+description: "Замените обновления Capgo в приложении Capacitor на native-update: ключ подписи, конфигурация, первый подписанный релиз и удаление старого плагина. Цены и функции с датой проверки."
+keywords: [альтернатива Capgo, переход с Capgo, переход обновлений Capacitor]
+last_update:
+  date: 2026-12-01
+  author: Native Update team
+---
+
+import {CheckedLine, CompareFacts, RivalLink} from '@site/src/components/CompareFacts';
+
+# Переход с Capgo
+
+<CheckedLine slug="capgo" />
+
+Capgo и Native Update решают одну задачу одинаковым способом: плагин в приложении Capacitor загружает веб-пакет. Для перехода нужен один выпуск через магазин, потому что плагин содержит нативный код. Устройства со старой сборкой продолжат обращаться к Capgo, пока не обновятся.
+
+Если вы выбрали Capgo из-за открытого исходного кода, оставайтесь на нём. Плагин и служба Native Update не являются открытыми.
+
+## Перед началом
+
+Нужен проект Capacitor 9 и Node 24.16 или новее. Проверьте [требования](/getting-started/installation): старые версии Capacitor не поддерживаются в v5.
+
+## 1. Установите плагин в тестовую сборку
+
+Проверьте все следующие шаги в staging до изменения рабочего приложения.
+
+```bash
+yarn add native-update
+npx cap sync
+```
+
+## 2. Создайте приложение и ключ подписи
+
+Войдите в [панель управления](https://nativeupdate.aoneahsan.com/login), создайте приложение с его нативным идентификатором пакета и скопируйте выданный UUID `app_id` и ключ API. UUID используется как `appId` в SDK и отличается от идентификатора Capacitor. Затем [создайте пару ключей](/reference/cli/keys-generate):
+
+```bash
+npx native-update keys generate --type rsa --size 4096
+```
+
+Закрытый ключ храните в секретах CI. Подпись обязательна; [здесь описаны проверки на устройстве](/concepts/bundle-integrity-and-signing).
+
+## 3. Удалите код запуска Capgo
+
+Уберите вызовы Capgo из кода запуска, затем [инициализируйте плагин](/getting-started/quick-start) и подтвердите успешный запуск. Пакет без подтверждения откатится автоматически после [двух неудачных запусков с нуля](/how-to/roll-back-bundle).
+
+```ts
+import { NativeUpdate } from 'native-update';
+
+await NativeUpdate.notifyAppReady();
+const update = await NativeUpdate.checkForUpdate();
+if (update.available) {
+  const bundle = await NativeUpdate.downloadUpdate();
+  await NativeUpdate.set({ ...bundle, applyOn: 'next-start' });
+}
+```
+
+## 4. Создайте каналы заново
+
+Каналы Capgo не переносятся. Создайте используемые каналы по [руководству](/how-to/manage-channels). Процент охвата задаётся для каждого релиза, а не канала.
+
+## 5. Выпустите сборку через магазин, затем релиз
+
+Удалите плагин Capgo, выполните `npx cap sync` и выпустите эту сборку через магазин. Следующие релизы отправляйте через [CLI](/reference/cli/deploy):
+
+```bash
+export NATIVE_UPDATE_TOKEN=nu_pat_…
+npx native-update deploy ./dist --app 550e8400-e29b-41d4-a716-446655440000 --rollout 5 --wait
+```
+
+Начните с небольшого охвата, следите за панелью управления и затем расширяйте охват. Сохраните учётную запись Capgo, пока устройства со старой сборкой ещё используются.
+
+## Проверенные факты и даты
+
+<CompareFacts slug="capgo" />

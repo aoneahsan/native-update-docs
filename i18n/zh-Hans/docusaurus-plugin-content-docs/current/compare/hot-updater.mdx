@@ -1,0 +1,29 @@
+---
+title: "Hot Updater 与 Native Update"
+sidebar_label: "Hot Updater"
+description: "Hot Updater 在您自己的云账户运行 React Native 和 Expo 更新服务；Native Update 的 Android React Native SDK 可连接托管服务或自建后端。"
+keywords: [hot updater alternative, self hosted react native ota]
+last_update:
+  date: 2026-11-20
+  author: Native Update team
+---
+
+import {CheckedLine, CompareFacts, RivalLink} from '@site/src/components/CompareFacts';
+
+# Hot Updater 与 Native Update
+
+<CheckedLine slug="hot-updater" />
+
+Hot Updater 将更新后端放在您自己的云账户，可选 Supabase、Cloudflare、AWS、Firebase、Vercel 或 Azure。使用者自行运行服务并支付云资源费用，交付链路不经过供应商的托管服务。
+
+## 托管服务，或您自己的服务器
+
+裸 React Native Android 应用可以使用 [React Native SDK](/frameworks/react-native)。Expo 应用尚未测试，iOS 更新路径也未就绪；这两种情况应继续使用 Hot Updater。
+
+如果您选择 Hot Updater 是为了掌控后端，Native Update 也提供自建路径。[后端概览](/backend/overview)介绍如何按照 [API 契约](/backend/api-contract)运行自己的服务器，也列出所需工作。
+
+## 已核对的资料
+
+我们核对的 Hot Updater 页面没有说明设备验签、自动回滚、百分比分批发布、频道、差分更新、应用内商店更新、评价提示、后台检查、CLI 与 HTTP 管理 API，或对 Capacitor、Flutter 和原生应用的支持，因此不列出这些项目。
+
+<CompareFacts slug="hot-updater" hideNotStated />

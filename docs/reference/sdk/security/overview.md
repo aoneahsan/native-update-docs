@@ -24,10 +24,10 @@ The plugin's security posture is layered. Each layer can be configured independe
 | Layer | What it protects | How to configure |
 |---|---|---|
 | **Transport** (HTTPS, certificate pinning) | Network-level attacks — MITM, DNS hijack, malicious Wi-Fi | [`SecurityConfig.enforceHttps`](#enforcehttps), [`SecurityConfig.certificatePinning`](#certificatepinning) |
-| **Bundle integrity** (checksums) | Bit-flips, partial downloads, tampered files at rest | [`LiveUpdateConfig.checksumAlgorithm`](../live-update/config#checksumalgorithm) |
-| **Bundle authenticity** (signatures) | A signed bundle from a server you don't control | [`LiveUpdateConfig.requireSignature`](../live-update/config#requiresignature) + `publicKey` |
+| **Bundle integrity** (checksums) | Differences between downloaded bytes and the checksum in update metadata | [`LiveUpdateConfig.checksumAlgorithm`](../live-update/config#checksumalgorithm) |
+| **Bundle authenticity** (signatures) | Verification against the signing key trusted by the host app | [`LiveUpdateConfig.requireSignature`](../live-update/config#requiresignature) + `publicKey` |
 
-Bundle integrity tells you "the bytes you downloaded are exactly what the server intended". Bundle authenticity tells you "the server that signed those bytes is the one you trust". Skip either layer at your own risk.
+A checksum detects a mismatch with the metadata received from the backend; it does not independently prove who chose those bytes. When signature verification is enabled, a valid signature ties the bundle to the private key matching the host app's trusted public key. A server-managed signing key puts the backend inside that trust boundary.
 
 ## What `getSecurityInfo()` returns
 
@@ -35,7 +35,7 @@ Bundle integrity tells you "the bytes you downloaded are exactly what the server
 getSecurityInfo(): Promise<SecurityInfo>
 ```
 
-Cheap inspection call. Returns the currently active security configuration so you can render a "security posture" diagnostics screen, log it to your monitoring, or assert in tests.
+Inspection call for the plugin's reported security settings. Check your actual initialization settings and a device verification result when assessing an integration; this response alone does not prove every download was verified.
 
 ```typescript
 interface SecurityInfo {
@@ -50,8 +50,8 @@ interface SecurityInfo {
 |---|---|---|
 | `enforceHttps` | `boolean` | `true` if HTTP URLs are rejected. |
 | `certificatePinning` | [`CertificatePinning`](./certificate-pinning) | Pin configuration. `enabled: false` if disabled. |
-| `validateInputs` | `boolean` | `true` if the SDK validates every input from the JavaScript layer (always `true` from v2 onward; the option is kept for API stability). |
-| `secureStorage` | `boolean` | `true` if sensitive config persists via OS-backed encrypted storage (Keychain on iOS, EncryptedSharedPreferences on Android). Always `true` from v2 — the field is read-only. |
+| `validateInputs` | `boolean` | Reports the input-validation setting; `true` is the current default. It is not a guarantee that every caller-supplied value was checked. |
+| `secureStorage` | `boolean` | Reports the native secure-storage capability. Android's helper encrypts values with an AndroidKeyStore AES-GCM key before storing them in private preferences; iOS has a Keychain helper. This does not mean every SDK state value uses that helper. |
 
 ```typescript
 const security = await NativeUpdate.getSecurityInfo();
@@ -101,7 +101,7 @@ security: { enforceHttps: true }
 | Type | [`CertificatePinning`](./certificate-pinning) |
 | Default | `{ enabled: false, pins: [] }` |
 
-When `enabled: true`, the SDK refuses to connect to your update server unless the server's TLS certificate matches one of the SHA-256 fingerprints in `pins`. Mitigates compromised certificate authorities and rogue middleboxes. Setup is non-trivial — see the dedicated [Certificate pinning](./certificate-pinning) page.
+When `enabled: true`, the native SDK compares `sha256/<base64>` hashes of public keys (SPKI) in the validated TLS certificate chain with `pins`. See [Certificate pinning](./certificate-pinning) for extraction and rotation.
 
 ### `validateInputs`
 
@@ -110,7 +110,7 @@ When `enabled: true`, the SDK refuses to connect to your update server unless th
 | Type | `boolean` |
 | Default | `true` |
 
-Always `true` from v2 onward. Setting to `false` is ignored. The SDK always validates inputs at the JS↔native bridge: URL shape, byte-size limits, path traversal in archive entries (`../../../etc/passwd` style), JSON-only payloads.
+The native security manager provides URL and path validation, and bundle handling checks archive entries and size limits. `getSecurityInfo()` currently reports this field as `true`; validate the specific data path you rely on rather than treating that flag as proof that every bridge argument is checked.
 
 ### `secureStorage` *(deprecated)*
 
@@ -119,11 +119,11 @@ Always `true` from v2 onward. Setting to `false` is ignored. The SDK always vali
 | Type | `boolean` |
 | Default | `true` (always) |
 
-Deprecated since v2. Secure storage is always on:
+Deprecated since v2. The setting cannot disable the native secure-storage helper:
 
-- **Android** — `EncryptedSharedPreferences` (Android Keystore-backed).
-- **iOS** — Keychain (Apple Secure Enclave when available).
-- **Web** — sensitive fields are not persisted to localStorage; runtime-only.
+- **Android** — values written through the helper are AES-GCM encrypted with an AndroidKeyStore key, then stored in private `SharedPreferences`.
+- **iOS** — values written through the helper use Keychain; the plugin also stores non-secret bundle state in `UserDefaults`.
+- **Web** — inspect the host app's configuration and storage paths separately; this native capability flag does not describe browser persistence.
 
 Setting this to `false` is ignored.
 
@@ -134,7 +134,7 @@ Setting this to `false` is ignored.
 | Type | `boolean` |
 | Default | `false` |
 
-When `true`, the SDK emits structured logs for every security-relevant event (rejected URLs, signature failures, certificate-pin failures, input-validation rejections). Wire to your existing logger via the `enableLogging` flag in `PluginInitConfig`. Off by default to keep logs quiet in production.
+When enabled, native security managers can emit local diagnostics for supported validation failures. This flag does not send telemetry to your monitoring service, and it does not guarantee an event for every security failure. Keep logs free of API keys and bundle secrets.
 
 ---
 
@@ -143,14 +143,9 @@ When `true`, the SDK emits structured logs for every security-relevant event (re
 ```typescript
 const security: SecurityConfig = {
   enforceHttps: true,
-  certificatePinning: {
-    enabled: true,
-    pins: [
-      { hostname: 'updates.yourdomain.com', sha256: ['Base64SHA256OfYourCert', 'BackupPin'] },
-    ],
-  },
+  certificatePinning: { enabled: false, pins: [] },
   validateInputs: true,         // always; explicitly stated for clarity
-  logSecurityEvents: true,      // capture in your monitoring
+  logSecurityEvents: false,
 };
 ```
 
@@ -170,15 +165,15 @@ liveUpdate: {
 
 | Threat | Mitigation |
 |---|---|
-| MITM on update download | `enforceHttps` + certificate pinning |
-| Compromised CA issues a rogue cert for your update domain | Certificate pinning |
-| Server compromise pushes a malicious bundle to one channel | Bundle signature verification (`requireSignature: true`) |
+| MITM on update download | HTTPS; optional certificate pinning if you can operate pin rotation safely |
+| Compromised CA issues a rogue cert for your update domain | Correctly configured certificate pinning can narrow accepted TLS keys |
+| Server compromise pushes a malicious bundle to one channel | Caller-signed bundle verification can reject it if the signing key stays outside that server; server-managed signing does not provide that separation |
 | Bit-flip / partial download | Checksum verification (always on) |
 | Path traversal in bundle ZIP entry | Always-on archive sanitisation; throws `PATH_TRAVERSAL` |
 | Bundle exceeds disk budget | `maxBundleSize` cap; throws `SIZE_LIMIT_EXCEEDED` |
 | Plain HTTP URL slipped into config | `enforceHttps` rejects with `INSECURE_URL` |
 | Signing key compromised | Key rotation — issue new key, re-sign bundles, ship updated `publicKey` in next binary |
-| Replay of old (vulnerable) bundle | Server-side: refuse to serve a downgrade. Client-side: `LiveUpdateConfig.allowDowngrade` (default `false`) |
+| Replay of old (vulnerable) bundle | Server-side: refuse to serve a downgrade. The web update manager checks the active version and a persisted highest-applied version for the channel; there is no `LiveUpdateConfig.allowDowngrade` switch. |
 
 ## Frequently asked questions
 
@@ -188,11 +183,11 @@ You should not. The defence-in-depth value of signature verification comes from 
 
 ### How do I rotate the signing key without breaking older app versions?
 
-The plugin supports multiple public keys via your backend's signing keys (on the hosted service, the app's signing keys in the dashboard). The flow: ship a new app version with both old and new public keys configured; deprecate the old key on the server after enough users have upgraded; eventually remove the old key from the next binary. Step by step: [rotate signing keys](/how-to/rotate-signing-keys).
+The current app configuration accepts one OTA bundle-signing public key. To rotate it, publish a new binary carrying the new key and keep signing releases for older binaries with their existing key until they have moved to the new binary. The full process is in [Rotate signing keys](/how-to/rotate-signing-keys).
 
 ### Does certificate pinning break my app when the cert is renewed?
 
-Yes — that is the whole point. Always pin **at least two** certificates: the active one and a backup intermediate. Renew the active cert before it expires, and ship the new pin in your next binary. Document this rotation in your release runbook.
+Only when no configured SPKI pin matches the validated chain. A renewed leaf certificate may keep the same public key; an intermediate CA pin may also survive leaf renewal. Ship at least one backup pin in the binary and plan key rotation before retiring the old key.
 
 ### What happens if a user's clock is wildly wrong?
 

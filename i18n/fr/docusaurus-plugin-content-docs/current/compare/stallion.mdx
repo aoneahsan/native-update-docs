@@ -1,0 +1,29 @@
+---
+title: "Stallion et Native Update"
+sidebar_label: "Stallion"
+description: "Stallion héberge les mises à jour React Native avec une offre gratuite de 10 000 utilisateurs actifs mensuels et une option sur site. Notre SDK React Native fonctionne sur Android."
+keywords: [alternative Stallion, OTA React Native gratuit]
+last_update:
+  date: 2026-11-20
+  author: Native Update team
+---
+
+import {CheckedLine, CompareFacts, RivalLink} from '@site/src/components/CompareFacts';
+
+# Stallion et Native Update
+
+<CheckedLine slug="stallion" />
+
+Stallion héberge les mises à jour React Native. Son offre gratuite couvre 10 000 utilisateurs actifs mensuels, avec un journal des retours à la version précédente et une option d’installation sur site si l’offre hébergée ne vous suffit plus.
+
+## Retour à la version précédente
+
+Une application React Native sur Android peut passer à Native Update : le [SDK React Native](/frameworks/react-native) charge un bundle signé, et le même paquet comprend les flux de mise à jour Google Play et d’avis. La prise en charge iOS n’est pas prête ; si votre application doit mettre à jour iOS aujourd’hui, restez sur Stallion.
+
+Notre retour arrière intervient avant qu’un incident ne devienne simplement une ligne de journal. Si un bundle n’appelle pas `notifyAppReady()`, l’application revient d’elle-même au dernier bundle valide après deux démarrages. Le guide [Revenir à un bundle précédent](/how-to/roll-back-bundle) décrit ce mécanisme et la procédure manuelle.
+
+## Données vérifiées à la date indiquée
+
+Les pages de Stallion consultées ne précisaient pas la signature vérifiée sur l’appareil, le retour arrière automatique, les canaux, les mises à jour différentielles, les flux de mise à jour en boutique ou d’avis dans l’application, les vérifications en arrière-plan, une CLI avec API HTTP de gestion, ni la prise en charge de Capacitor, Flutter ou des applications natives. Ces lignes ne figurent donc pas dans le tableau.
+
+<CompareFacts slug="stallion" hideNotStated />

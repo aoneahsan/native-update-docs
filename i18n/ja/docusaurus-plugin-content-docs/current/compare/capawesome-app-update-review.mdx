@@ -1,0 +1,55 @@
+---
+title: "CapawesomeのApp Update・App ReviewプラグインからNative Updateへ"
+sidebar_label: "Capawesomeプラグイン"
+description: "@capawesome/capacitor-app-updateと@capawesome/capacitor-app-reviewを1つのパッケージにまとめる方法。メソッド名、Playの更新フロー、ストアのレビュー画面を確認します。"
+keywords: [Capawesome App Updateの代替, Capacitorのアプリ内更新, Capacitorのアプリ内レビュー]
+last_update:
+  date: 2026-12-01
+  author: Native Update team
+---
+
+import {CheckedLine, CompareFacts, RivalLink} from '@site/src/components/CompareFacts';
+
+# Capawesomeの更新・レビュープラグインから移行
+
+<CheckedLine slug="capawesome-app-update-review" />
+
+`@capawesome/capacitor-app-update`と`@capawesome/capacitor-app-review`は、1つずつの役割を持つ無料の小さなMITライセンスのプラグインです。それだけで足りるなら使い続けてください。ライブ更新も必要で、3つの機能を1つのパッケージで運用したい場合に移行を検討できます。
+
+## 1. プラグインを追加
+
+```bash
+yarn add native-update
+npx cap sync
+```
+
+必要な環境は一般的なCapacitor 9プラグインと同じです（[要件](/getting-started/installation)）。その後、[起動時に一度初期化します](/getting-started/quick-start)。
+
+## 2. Play更新フローを置き換える
+
+Native Updateの更新フローは[App Update API](/reference/sdk/app-update/methods)にあります。`getAppUpdateInfo()`、`performImmediateUpdate()`、`startFlexibleUpdate()`、`completeFlexibleUpdate()`、`openAppStore()`を使います。
+
+```ts
+const info = await NativeUpdate.getAppUpdateInfo();
+```
+
+iOSにはアプリ内更新フローがないため、動作は[概要](/reference/sdk/app-update/overview)で説明しています。
+
+## 3. レビューの案内を置き換える
+
+[`canRequestReview()`と`requestReview()`](/reference/sdk/app-review/methods)を使います。どのライブラリでも、画面を実際に表示するかどうかはストアが決めます。[制限事項](/reference/sdk/app-review/overview)も確認してください。
+
+## 4. 2つのプラグインを削除
+
+```bash
+yarn remove @capawesome/capacitor-app-update @capawesome/capacitor-app-review
+npx cap sync
+```
+
+ネイティブコードが変わるため、ストア向けビルドで公開します。
+
+## 確認日付きの事実
+
+2つのプラグインのページには、端末側での署名検証、自動または手動のロールバック、割合を指定した配信、チャネル、差分更新、自己ホスト、バックグラウンド確認、CLIとHTTP管理API、React Native・Flutter・ネイティブアプリへの対応の記載がありませんでした。そのため、これらの行は掲載していません。
+
+<CompareFacts slug="capawesome-app-update-review" hideNotStated />

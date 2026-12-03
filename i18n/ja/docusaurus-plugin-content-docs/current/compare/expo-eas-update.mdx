@@ -1,0 +1,29 @@
+---
+title: "Expo EAS UpdateとNative Update"
+sidebar_label: "Expo EAS Update"
+description: "EAS UpdateはReact Native向けのExpoツールチェーンに統合されています。Native UpdateのReact Native SDKはAndroidのExpoを使わないアプリ向けです。Expoアプリは引き続きExpoを利用してください。"
+keywords: [EAS Updateの代替, Expo更新とCapacitor]
+last_update:
+  date: 2026-11-20
+  author: Native Update team
+---
+
+import {CheckedLine, CompareFacts, RivalLink} from '@site/src/components/CompareFacts';
+
+# EAS UpdateとNative Update
+
+<CheckedLine slug="expo-eas-update" />
+
+EAS Updateは`expo-updates`で構築したReact Nativeアプリへ更新を届けます。ブランチ、チャネル、ロールバックは、すでに使っているExpoのビルド手順に統合されています。Expoで作ったアプリには適した選択です。
+
+## ExpoアプリはExpoを使い続ける
+
+EAS Updateは`expo-updates`に組み込まれています。当社のSDKはExpoアプリで検証していないため、Expoプロジェクトは現在の仕組みを維持してください。
+
+Expoを使わないAndroidのReact Nativeアプリなら、別の選択肢があります。[React Native SDK](/frameworks/react-native)はアプリが読み込むバンドルをNative Updateの署名付きバンドルに差し替え、起動確認が取れなければ戻します。Play更新とレビューのフローにも対応します。リリースは[`deploy`](/reference/cli/deploy)と配信割合で届けます。これはEASで使っているブランチやチャネルに近い運用です。iOS向けSDKはまだ完成していないため、現在iOS更新が必要なアプリはそのままにしてください。
+
+## 確認日付きの事実
+
+Expoのページには、自動ロールバック、差分更新、アプリ内ストア更新、レビューの案内、バックグラウンド確認、CLIとHTTP管理API、Capacitor・Flutter・ネイティブアプリへの対応の記載がありませんでした。そのため、これらの行は掲載していません。
+
+<CompareFacts slug="expo-eas-update" hideNotStated />

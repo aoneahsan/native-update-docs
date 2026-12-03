@@ -1,0 +1,29 @@
+---
+title: "AppsOnAir et Native Update"
+sidebar_label: "AppsOnAir"
+description: "AppsOnAir couvre les applications natives, Flutter et React Native avec distribution de versions de test, mise à jour obligatoire et push. Nos SDK couvrent ces familles sur Android."
+keywords: [alternative AppsOnAir, mises à jour Flutter React Native]
+last_update:
+  date: 2026-11-20
+  author: Native Update team
+---
+
+import {CheckedLine, CompareFacts, RivalLink} from '@site/src/components/CompareFacts';
+
+# AppsOnAir et Native Update
+
+<CheckedLine slug="appsonair" />
+
+AppsOnAir réunit des outils pour les applications natives, Flutter et React Native. En plus des mises à jour proches de CodePush, il distribue des versions de test, impose les mises à jour critiques et envoie des notifications push. Native Update ne couvre pas toute cette étendue.
+
+## Si vous utilisez déjà AppsOnAir
+
+Sur Android, chaque famille dispose d’un paquet Native Update : le [SDK React Native](/frameworks/react-native), le [SDK Flutter](/frameworks/flutter) et le [SDK Android natif](/frameworks/native-android). Ils gèrent les mises à jour en direct, le parcours de mise à jour intégré à Google Play et la demande d’avis. Nous ne distribuons pas de versions de test et n’envoyons pas de push. Le volet iOS de ces SDK n’est pas prêt ; si votre application dépend de ces fonctions, conservez AppsOnAir.
+
+Pour une application Capacitor, le guide [Première mise à jour](/tutorials/first-ota-update) vous accompagne de l’installation du paquet au bundle signé sur l’appareil.
+
+## Données vérifiées à la date indiquée
+
+Les pages d’AppsOnAir consultées ne précisaient pas la signature vérifiée sur l’appareil, le retour arrière automatique ou manuel, les déploiements par pourcentage, les canaux, les correctifs différentiels, l’auto-hébergement, les demandes d’avis, les vérifications en arrière-plan ni la prise en charge de Capacitor. Ces lignes ne figurent donc pas dans le tableau.
+
+<CompareFacts slug="appsonair" hideNotStated />

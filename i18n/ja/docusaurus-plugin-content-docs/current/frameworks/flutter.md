@@ -1,0 +1,135 @@
+---
+sidebar_position: 3
+title: Flutter
+description: pub.devのnative_updateパッケージを使うFlutterアプリ向け。署名付きアセットのOTA更新とロールバック、サイドロードしたAndroidビルドのDartコード更新、Google Playのアプリ内更新とレビューに対応します。
+keywords: [Flutter OTA, Flutterアセット更新, Flutterコードプッシュ, Flutter Dartコード更新, Flutterアプリ内更新, native_update pub.dev]
+last_update:
+  date: 2026-11-20
+  author: Native Update team
+---
+
+# Flutter
+
+[`native_update`](https://pub.dev/packages/native_update)を使うと、Capacitorプラグインと同じアカウント、ライセンス、ダッシュボードでFlutterアプリを更新できます。
+
+**更新できるもの：** すべてのインストールで、アプリが読み込む画像、JSON設定、文言などをZIPにまとめた*アセットバンドル*です。1.1.0以降は、Google Play以外で配布するアプリのDartコードも更新できます（[後述](#dart-code-updates-sideloaded-android-builds)）。Google Playからインストールしたビルドはコード更新を要求しません。
+
+| パッケージ | `native_update` |
+|---|---|
+| バージョン | 1.2.0 |
+| Android | minSdk 26。全面的に対応 |
+| iOS | 基盤のみ。アプリ内レビューは動作し、アセット更新は現時点で`UNAVAILABLE_ON_IOS`を返します |
+
+## インストール
+
+```yaml
+dependencies:
+  native_update: ^1.2.0
+```
+
+Androidアプリの`minSdk`を26以上に設定してください。INTERNET権限はプラグイン自身が宣言します。
+
+## 起動する
+
+更新されたファイルを画面が読み込む前に、`main()`で`init`を呼び出します。
+
+```dart
+Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  await NativeUpdate.init(const NativeUpdateConfig(
+    serverUrl: 'https://nativeupdatebe.aoneahsan.com/api',
+    apiKey: String.fromEnvironment('NU_API_KEY'),       // the app's nu_app_ key
+    publicKey: String.fromEnvironment('NU_PUBLIC_KEY'), // verifies every bundle
+  ));
+  runApp(const MyApp());
+}
+```
+
+最初の画面が正常に動いたら、起動のたびに呼び出します。
+
+```dart
+await NativeUpdate.notifyAppReady();
+```
+
+## 更新されたファイルを読む
+
+```dart
+final path = await NativeUpdate.file('config/flags.json');
+final flags = path != null
+    ? File(path).readAsStringSync()
+    : await rootBundle.loadString('assets/config/flags.json');
+```
+
+`file()`は更新されたファイルを返します。有効なバンドルにそのファイルがなければ`null`を返すため、その場合はアプリに組み込まれたアセットを使います。
+
+## 更新を確認してダウンロードする
+
+```dart
+final result = await NativeUpdate.checkForUpdate();
+switch (result) {
+  case UpdateAvailable(:final info):
+    await NativeUpdate.download(info); // used from the next cold start
+  case NativeUpdateRequired():
+    // ask for a store update
+  case UpToDate() || UpdateHeld():
+    break;
+}
+```
+
+`download(info, activation: Activation.now)`を使うと、すぐに切り替わります。
+
+## バンドルを公開する
+
+```bash
+npx native-update bundle sign ./bundle.zip --key ./private.pem
+npx native-update deploy ./bundle.zip --app 550e8400-e29b-41d4-a716-446655440000 --version 1.0.1 --payload-type assets --wait
+```
+
+## Dartコード更新（サイドロードしたAndroidビルド） {#dart-code-updates-sideloaded-android-builds}
+
+Playではアプリがコードをダウンロードすることを認めていません。そのため、直接ダウンロードするAPK、企業内配信、テストグループなど、自分で配布するアプリに限ります。Google Playからインストールしたビルドは、設定がオンでもコードパッチを要求・読み込みません。iOSも対象外です。
+
+1. `MainActivity`を`NativeUpdateFlutterActivity`から継承させます。`local_auth`などで`FlutterFragmentActivity`が必要なら`NativeUpdateFlutterFragmentActivity`を使います。Flutterエンジンの起動前に実行するDartコードを選ぶため、不正なパッチによってアプリが起動できなくなることを防げます。
+2. `android/app/src/main/AndroidManifest.xml`の`<application>`内に設定を置きます。
+
+   ```xml
+   <meta-data android:name="com.aoneahsan.native_update.SERVER_URL" android:value="https://nativeupdatebe.aoneahsan.com/api" />
+   <meta-data android:name="com.aoneahsan.native_update.API_KEY" android:value="nu_app_..." />
+   <meta-data android:name="com.aoneahsan.native_update.PUBLIC_KEY" android:value="MIIC..." />
+   <meta-data android:name="com.aoneahsan.native_update.CODE_UPDATES" android:value="true" />
+   ```
+
+3. `main()`では`init(...)`の代わりに`await NativeUpdate.initFromManifest();`を呼び出します。アセットバンドルと同じく、アプリが起動したら`notifyAppReady()`を呼び出します。
+
+新しいDartコードを配信するには、インストール済みアプリと同じFlutterバージョンでリリースAPKをビルドしてから実行します。
+
+```bash
+npx native-update bundle flutter-patch build/app/outputs/flutter-apk/app-release.apk -o patch.zip
+npx native-update deploy patch.zip --app 550e8400-e29b-41d4-a716-446655440000 --version 1.0.2 --payload-type dart_aot --wait
+```
+
+動作の要点は次のとおりです。
+
+- **パッチごとに1つのエンジン。** [`bundle flutter-patch`](../reference/cli/bundle-flutter-patch)はAPKの`libflutter.so`のSHA-256を`patch.zip.runtime-keys`へ記録します。サーバーは同じエンジンを使う端末だけにパッチを提示し、ほかには`RUNTIME_MISMATCH`を返します。Flutterのアップグレード後は先に新しいAPKを公開してください。
+- **差分ではなくプログラム全体。** パッチにはコンパイル済みDartコードがすべて含まれます。どのAPKのインストールでも、`versionCode`と`versionName`が同じ場合も、以前のパッチは使われなくなります。パッチは元になったAPKより長く残りません。
+- **アセットバンドルと同じ検証。** エンジン起動前にSHA-256とRSA-SHA256を検証し、`notifyAppReady()`が呼ばれない起動が2回続くと戻します。失敗したバージョンをその端末に再提示しません。
+- `NativeUpdate.codeUpdatesActive()`で、現在実行中のDartコードがパッチ由来かどうかを確認できます。
+
+## 保証される動作
+
+- **整合性：** SHA-256が一致し、RSA-SHA256署名を検証できたバンドルだけを使います。コールドスタートごとに両方を再確認します。
+- **安全性：** 展開時には、フォルダー外へ出る項目（Zip-Slip）とサイズ上限を超える項目を拒否します。
+- **ロールバック：** 新しいバンドルが2回のコールドスタートの間に`notifyAppReady()`へ到達しなければ元に戻し、その端末には失敗したバンドルを再提示しません。
+- **新しいバイナリ：** ストアまたはサイドロードでの更新後は、古いビルド向けのバンドルを使いません。コード更新がオンなら、どのAPKのインストールでも以前のバンドルを退けます。
+- **差分ダウンロード（1.2.0以降）：** 現在のバージョンがサーバーに残っていれば、小さな`NUDELTA/1`パッチから新しいバンドルを再構築し、完全なダウンロードと同じ検証を行います。問題があれば完全なダウンロードに切り替わります。
+
+## Playのアプリ内更新とレビュー
+
+```dart
+await NativeUpdate.startPlayImmediateUpdate(); // immediate flow only
+if (NativeUpdate.shouldAskForReview(successes: wins, lastAsked: lastAsked, now: DateTime.now())) {
+  await NativeUpdate.requestPlayReview();
+}
+```
+
+Google Play以外からインストールしたビルドには`PlayUpdateOutcome.notPlayInstall`が返ります。その利用者には独自のダウンロードページを案内してください。
