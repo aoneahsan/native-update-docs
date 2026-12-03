@@ -5,6 +5,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 Entries labelled “development draft” were never published to npm. Published release dates below follow the npm registry, including the corrected 1.0.6, 1.0.7 and 1.4.0 dates.
 
+## [5.0.2] - 2026-12-03
+
+### Fixed
+
+- CLI bundle creation, directory deployment and Flutter patch creation use a streaming ZIP writer without the vulnerable `archiver` dependency chain. Archives retain empty directories and Unicode filenames; symbolic links are rejected.
+
 ## [5.0.1] - 2026-12-03
 
 ### Fixed
