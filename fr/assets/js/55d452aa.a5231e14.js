@@ -1,0 +1,1 @@
+"use strict";(globalThis.webpackChunknative_update_docs=globalThis.webpackChunknative_update_docs||[]).push([[9006],{412(e){e.exports=JSON.parse('{"tags":[{"label":"Release","permalink":"/fr/blog/tags/release","description":"Native Update versions published on npm, with their release notes.","count":4}]}')}}]);

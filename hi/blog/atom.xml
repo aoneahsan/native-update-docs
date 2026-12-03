@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="utf-8"?><?xml-stylesheet type="text/xsl" href="atom.xsl"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+    <id>https://nativeupdate-docs.aoneahsan.com/hi/blog</id>
+    <title>Native Update releases</title>
+    <updated>2026-10-21T00:00:00.000Z</updated>
+    <generator>https://github.com/jpmonette/feed</generator>
+    <link rel="alternate" href="https://nativeupdate-docs.aoneahsan.com/hi/blog"/>
+    <subtitle>Release notes for each published version of native-update, newest first.</subtitle>
+    <icon>https://nativeupdate-docs.aoneahsan.com/hi/img/favicon.svg</icon>
+    <rights>Copyright © 2026 Native Update.</rights>
+    <entry>
+        <title type="html"><![CDATA[Native Update 4.1.1]]></title>
+        <id>https://nativeupdate-docs.aoneahsan.com/hi/blog/native-update-4-1-1</id>
+        <link href="https://nativeupdate-docs.aoneahsan.com/hi/blog/native-update-4-1-1"/>
+        <updated>2026-10-21T00:00:00.000Z</updated>
+        <summary type="html"><![CDATA[Native Update 4.1.1 की रिलीज़ जानकारी: Capacitor 8, CLI, बिल्ड, lint और परीक्षण निर्भरताएँ अपडेट हुईं; प्लगइन की सार्वजनिक API नहीं बदली।]]></summary>
+        <content type="html"><![CDATA[<p>Native Update 4.1.1 को 2026-10-21 को npm पर प्रकाशित किया गया। पूरी रिलीज़ जानकारी <a class="" href="https://nativeupdate-docs.aoneahsan.com/hi/changelog">चेंजलॉग</a> में है।</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="411---2026-10-21">[4.1.1] - 2026-10-21<a href="https://nativeupdate-docs.aoneahsan.com/hi/blog/native-update-4-1-1#411---2026-10-21" class="hash-link" aria-label="[4.1.1] - 2026-10-21 का सीधा लिंक" title="[4.1.1] - 2026-10-21 का सीधा लिंक" translate="no">​</a></h2>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="बदलाव">बदलाव<a href="https://nativeupdate-docs.aoneahsan.com/hi/blog/native-update-4-1-1#%E0%A4%AC%E0%A4%A6%E0%A4%B2%E0%A4%BE%E0%A4%B5" class="hash-link" aria-label="बदलाव का सीधा लिंक" title="बदलाव का सीधा लिंक" translate="no">​</a></h3>
+<ul>
+<li class="">समर्थित Capacitor 8, CLI, बिल्ड, lint और परीक्षण निर्भरताएँ अपडेट की गईं। प्लगइन की सार्वजनिक API नहीं बदली। TypeScript को संगत 6.0 शृंखला पर रखा गया।</li>
+<li class="">शामिल CLI की Chalk और Express निर्भरताएँ अपडेट की गईं। उम्मीदवार tarball से ESM और CommonJS, दोनों पैकेज प्रवेश बिंदुओं तथा इंस्टॉल की गई CLI के help कमांड की जाँच की गई।</li>
+</ul>]]></content>
+        <category label="Release" term="Release"/>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[Native Update 4.1.0]]></title>
+        <id>https://nativeupdate-docs.aoneahsan.com/hi/blog/native-update-4-1-0</id>
+        <link href="https://nativeupdate-docs.aoneahsan.com/hi/blog/native-update-4-1-0"/>
+        <updated>2026-09-05T00:00:00.000Z</updated>
+        <summary type="html"><![CDATA[Native Update 4.1.0 की रिलीज़ जानकारी: स्थानीय रूप से हस्ताक्षरित बंडल हस्ताक्षर सहित भेजा जा सकता है; deploy साथ की .sig फ़ाइल पढ़ता है।]]></summary>
+        <content type="html"><![CDATA[<p>Native Update 4.1.0 को 2026-09-05 को npm पर प्रकाशित किया गया। पूरी रिलीज़ जानकारी <a class="" href="https://nativeupdate-docs.aoneahsan.com/hi/changelog">चेंजलॉग</a> में है।</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="410---2026-09-05">[4.1.0] - 2026-09-05<a href="https://nativeupdate-docs.aoneahsan.com/hi/blog/native-update-4-1-0#410---2026-09-05" class="hash-link" aria-label="[4.1.0] - 2026-09-05 का सीधा लिंक" title="[4.1.0] - 2026-09-05 का सीधा लिंक" translate="no">​</a></h2>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="सुधार">सुधार<a href="https://nativeupdate-docs.aoneahsan.com/hi/blog/native-update-4-1-0#%E0%A4%B8%E0%A5%81%E0%A4%A7%E0%A4%BE%E0%A4%B0" class="hash-link" aria-label="सुधार का सीधा लिंक" title="सुधार का सीधा लिंक" translate="no">​</a></h3>
+<ul>
+<li class=""><strong>अब स्थानीय रूप से हस्ताक्षरित बंडल अपलोड किया जा सकता है (ISSUE-08)।</strong> <code>builds.signature</code> फ़ील्ड मौजूद था, मॉडल उसे दिखाता था और <code>/v1/updates/check</code> उसे भेजता भी था। लेकिन अपलोड सत्यापन कोई हस्ताक्षर स्वीकार नहीं करता था और दोनों स्टोर रास्ते इनपुट से उसे सहेजते नहीं थे। इसलिए <code>native-update bundle sign</code> से अलग <code>.sig</code> बनती थी, पर वह सर्वर तक नहीं पहुँचती थी। हर बिल्ड में <code>signature: null</code> रहता था और <code>requireSignature: true</code> वाला ऐप डिवाइस पर डाउनलोड अस्वीकार कर देता था। यह देखने में ऐसा लगता था जैसे अपडेट आया ही नहीं। अब <code>POST /apps/{app}/builds</code> डैशबोर्ड और सार्वजनिक API, दोनों में वैकल्पिक <code>signature</code> स्वीकार करता है, सहेजता है और अपडेट जाँच में भेजता है।</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="जोड़ा-गया">जोड़ा गया<a href="https://nativeupdate-docs.aoneahsan.com/hi/blog/native-update-4-1-0#%E0%A4%9C%E0%A5%8B%E0%A4%A1%E0%A4%BC%E0%A4%BE-%E0%A4%97%E0%A4%AF%E0%A4%BE" class="hash-link" aria-label="जोड़ा गया का सीधा लिंक" title="जोड़ा गया का सीधा लिंक" translate="no">​</a></h3>
+<ul>
+<li class=""><code>native-update deploy --signature &lt;file&gt;</code> और <code>bundle sign</code> की बनाई साथ वाली <code>.sig</code> फ़ाइल अपने आप चुनना। दस्तावेज़ में दी स्थानीय हस्ताक्षर प्रक्रिया अब नया फ़्लैग याद किए बिना पूरी चलती है।</li>
+<li class=""><code>bundle sign</code> अपनी <code>.sig</code> में <code>bundleSha256</code> लिखता है। <code>deploy</code> उस हस्ताक्षर को अपलोड करने से <strong>इनकार करता है</strong> जिसका चेकसम भेजे जा रहे बंडल से मेल नहीं खाता। सर्वर के पास जाँचने के लिए सार्वजनिक कुंजी नहीं है; इस रोक के बिना पुरानी <code>.sig</code> से ऐसी रिलीज़ प्रकाशित हो सकती थी जिसे हर डिवाइस अस्वीकार करता।</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="ध्यान-दें">ध्यान दें<a href="https://nativeupdate-docs.aoneahsan.com/hi/blog/native-update-4-1-0#%E0%A4%A7%E0%A5%8D%E0%A4%AF%E0%A4%BE%E0%A4%A8-%E0%A4%A6%E0%A5%87%E0%A4%82" class="hash-link" aria-label="ध्यान दें का सीधा लिंक" title="ध्यान दें का सीधा लिंक" translate="no">​</a></h3>
+<ul>
+<li class="">कॉलर का दिया हस्ताक्षर सर्वर पर होने वाले हस्ताक्षर से <strong>प्राथमिकता</strong> पाता है; सर्वर उसे चुपचाप नहीं बदलता। उपभोक्ता के बंडल को सर्वर की कुंजी से हस्ताक्षर करने पर ऐसी रिलीज़ बन सकती है जो सर्वर पर सही दिखे, पर डिवाइस पर विफल हो।</li>
+<li class="">सर्वर कॉलर का दिया हस्ताक्षर सत्यापित नहीं करता, क्योंकि उसके पास वह सार्वजनिक कुंजी नहीं होती। सत्यापन बाइनरी में शामिल कुंजी के विरुद्ध डिवाइस पर होता है और असफल होने पर बंडल नहीं चलता।</li>
+</ul>]]></content>
+        <category label="Release" term="Release"/>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[Native Update 4.0.0]]></title>
+        <id>https://nativeupdate-docs.aoneahsan.com/hi/blog/native-update-4-0-0</id>
+        <link href="https://nativeupdate-docs.aoneahsan.com/hi/blog/native-update-4-0-0"/>
+        <updated>2026-08-05T00:00:00.000Z</updated>
+        <summary type="html"><![CDATA[Native Update 4.0.0 की रिलीज़ जानकारी: वास्तविक delta वितरण, Capacitor 8, नए toolchain नियम, RSA-SHA256 हस्ताक्षर और लॉक की गई configuration।]]></summary>
+        <content type="html"><![CDATA[<p>Native Update 4.0.0 को 2026-08-05 को npm पर प्रकाशित किया गया। पूरा इतिहास <a class="" href="https://nativeupdate-docs.aoneahsan.com/hi/changelog">चेंजलॉग</a> में है।</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="400---2026-08-05">[4.0.0] - 2026-08-05<a href="https://nativeupdate-docs.aoneahsan.com/hi/blog/native-update-4-0-0#400---2026-08-05" class="hash-link" aria-label="[4.0.0] - 2026-08-05 का सीधा लिंक" title="[4.0.0] - 2026-08-05 का सीधा लिंक" translate="no">​</a></h2>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="जोड़ा-गया">जोड़ा गया<a href="https://nativeupdate-docs.aoneahsan.com/hi/blog/native-update-4-0-0#%E0%A4%9C%E0%A5%8B%E0%A4%A1%E0%A4%BC%E0%A4%BE-%E0%A4%97%E0%A4%AF%E0%A4%BE" class="hash-link" aria-label="जोड़ा गया का सीधा लिंक" title="जोड़ा गया का सीधा लिंक" translate="no">​</a></h3>
+<ul>
+<li class=""><strong>वास्तविक delta वितरण।</strong> आधिकारिक सर्वर पिछले तीन संगत सक्रिय बिल्ड से निश्चित <code>NUDELTA/1</code> copy/literal पैच बनाता है। वह केवल ऐसे पैच रखता है जो पूरे लक्ष्य archive के 85% से छोटे हों और अपडेट-जाँच उत्तर में उन्हें बताता है। Web, Android और iOS पैच का चेकसम, स्रोत चेकसम, operation सीमाएँ, लक्ष्य आकार और अंतिम लक्ष्य चेकसम जाँचते हैं। कोई भी जाँच विफल हो तो हस्ताक्षरित पूरा बंडल लिया जाता है।</li>
+<li class="">इस रिलीज़ में प्लगइन, वेबसाइट, Laravel सर्वर, Android, iOS, CLI, उदाहरण, निर्भरता जाँच, प्रकाशित artifact और source-map निषेध के लिए GitHub Actions gates सक्रिय थे।</li>
+<li class="">केंद्रित TypeScript delta और Laravel reconstruction तथा signed-download परीक्षण जोड़े गए। सर्वर के 426 परीक्षण (1,253 assertions) और Android प्लगइन के 83 परीक्षण पास हुए।</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="बदलाव">बदलाव<a href="https://nativeupdate-docs.aoneahsan.com/hi/blog/native-update-4-0-0#%E0%A4%AC%E0%A4%A6%E0%A4%B2%E0%A4%BE%E0%A4%B5" class="hash-link" aria-label="बदलाव का सीधा लिंक" title="बदलाव का सीधा लिंक" translate="no">​</a></h3>
+<ul>
+<li class="">Capacitor 8, Node.js 24.16+, Java 21, Android API 26+, compile/target SDK 36, Gradle 8.14.5 और monorepo के हर भाग में समर्थित निर्भरताएँ आवश्यक हुईं।</li>
+<li class="">Wire format और सभी verifiers को सर्वर signer से मेल खाते <code>RSA-SHA256</code> (SHA-256 के साथ RSASSA-PKCS1-v1_5) पर एक किया गया। RSA-PSS/ECDSA fallback के गलत दावे हटाए गए।</li>
+<li class="">आरंभ होने के बाद configuration नहीं बदलती। <code>setUpdateUrl()</code> अप्रचलित no-op है; लॉक की गई सेटिंग बदलने के लिए <code>reset()</code> के बाद नया <code>initialize()</code>/<code>configure()</code> चलाना पड़ता है।</li>
+<li class="">Android संवेदनशील configuration के लिए अब अप्रचलित EncryptedSharedPreferences के बजाय non-exportable Android Keystore AES-256-GCM कुंजी उपयोग करता है। iOS Keychain प्रविष्टियाँ केवल उसी डिवाइस की हैं।</li>
+<li class="">वापस दिखाए जा सकने वाले API/access-token secrets के reveal endpoints केवल POST स्वीकार करते हैं, rate limit और audit लागू करते हैं तथा no-store headers भेजते हैं। Keystore बदलने से पहले ZIP की बनावट जाँची जाती है और पुराने निजी object को हटाने से पहले नया अपलोड किया जाता है।</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="सुधार">सुधार<a href="https://nativeupdate-docs.aoneahsan.com/hi/blog/native-update-4-0-0#%E0%A4%B8%E0%A5%81%E0%A4%A7%E0%A4%BE%E0%A4%B0" class="hash-link" aria-label="सुधार का सीधा लिंक" title="सुधार का सीधा लिंक" translate="no">​</a></h3>
+<ul>
+<li class="">Native bridge के return/argument आकार में अंतर, छूटे हुए iOS bridge methods, दो बार पूरा होने वाले initialization calls, न चलने वाले background helpers, नकली worker उत्तर, download cancellation tracking, boot पर signed ZIP हटना और HTTPS/host/path जाँच में असंगति सुधारी गई।</li>
+<li class="">PayPal subscription योजना में बदलाव अब vendor का समर्थित revise operation चलाता है।</li>
+<li class="">प्रकाशित उदाहरण और marketing snippets अब सही पैकेज नाम, v4 configuration, signed manifest fields, delta-aware download helper और Capacitor 8 API उपयोग करते हैं।</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="सर्वर-deploy-आवश्यक">सर्वर deploy आवश्यक<a href="https://nativeupdate-docs.aoneahsan.com/hi/blog/native-update-4-0-0#%E0%A4%B8%E0%A4%B0%E0%A5%8D%E0%A4%B5%E0%A4%B0-deploy-%E0%A4%86%E0%A4%B5%E0%A4%B6%E0%A5%8D%E0%A4%AF%E0%A4%95" class="hash-link" aria-label="सर्वर deploy आवश्यक का सीधा लिंक" title="सर्वर deploy आवश्यक का सीधा लिंक" translate="no">​</a></h3>
+<ul>
+<li class=""><code>2026_08_05_000001_create_delta_patches_table.php</code> लागू करें, Laravel cache फिर बनाएँ, OPcache के लिए आवश्यकता हो तो PHP-FPM दोबारा शुरू करें और <code>/api/version</code> में <code>2026.08.05.1</code> जाँचें।</li>
+</ul>]]></content>
+        <category label="Release" term="Release"/>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[Native Update 3.4.0]]></title>
+        <id>https://nativeupdate-docs.aoneahsan.com/hi/blog/native-update-3-4-0</id>
+        <link href="https://nativeupdate-docs.aoneahsan.com/hi/blog/native-update-3-4-0"/>
+        <updated>2026-07-23T00:00:00.000Z</updated>
+        <summary type="html"><![CDATA[Native Update 3.4.0 की रिलीज़ जानकारी: सार्वजनिक प्रबंधन API में ऐप का पूरा जीवनचक्र, all_apps टोकन दायरा और नए CLI कमांड।]]></summary>
+        <content type="html"><![CDATA[<p>Native Update 3.4.0 को 2026-07-23 को npm पर प्रकाशित किया गया। पूरा इतिहास <a class="" href="https://nativeupdate-docs.aoneahsan.com/hi/changelog">चेंजलॉग</a> में है।</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="340---2026-07-23">[3.4.0] - 2026-07-23<a href="https://nativeupdate-docs.aoneahsan.com/hi/blog/native-update-3-4-0#340---2026-07-23" class="hash-link" aria-label="[3.4.0] - 2026-07-23 का सीधा लिंक" title="[3.4.0] - 2026-07-23 का सीधा लिंक" translate="no">​</a></h2>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="जोड़ा-गया">जोड़ा गया<a href="https://nativeupdate-docs.aoneahsan.com/hi/blog/native-update-3-4-0#%E0%A4%9C%E0%A5%8B%E0%A4%A1%E0%A4%BC%E0%A4%BE-%E0%A4%97%E0%A4%AF%E0%A4%BE" class="hash-link" aria-label="जोड़ा गया का सीधा लिंक" title="जोड़ा गया का सीधा लिंक" translate="no">​</a></h3>
+<ul>
+<li class=""><strong>सार्वजनिक प्रबंधन API में ऐप का पूरा जीवनचक्र।</strong> अब <code>/api/public/v1</code> केवल बिल्ड ही नहीं, <strong>ऐप</strong> भी बनाता, बदलता और हटाता है। यह ऐप की <strong>API कुंजियाँ</strong> सूचीबद्ध, बनाना, घुमाना, दिखाना, सीमित करना, रद्द करना, अप्रचलित करना और हटाना संभालता है; गोपनीय मान केवल बनाते, घुमाते या फिर दिखाते समय दिखता है। <strong>हस्ताक्षर कुंजी</strong> का सार्वजनिक भाग और फ़िंगरप्रिंट देखा जा सकता है तथा कुंजी बनाई या घुमाई जा सकती है; निजी कुंजी सर्वर से बाहर नहीं जाती। निजी <strong>keystore बैकअप</strong> के लिए 10 MB तक <code>.zip</code> अपलोड और डाउनलोड संभव है। फ़ाइल निजी रहती है और केवल API से लौटती है, सार्वजनिक URL से नहीं। इस तरह CI या एजेंट डैशबोर्ड के बिना ऐप तैयार और चला सकता है। मशीन-पठनीय विनिर्देश <a href="https://nativeupdate-docs.aoneahsan.com/openapi/public-api.json" target="_blank" rel="noopener noreferrer" class="">https://nativeupdate-docs.aoneahsan.com/openapi/public-api.json</a> पर v1.1.0 है। <code>/raw/manifest.json</code> से सूचीबद्ध <code>/raw/*.md</code> Markdown प्रति में frontmatter नहीं है।</li>
+<li class=""><strong><code>all_apps</code> टोकन दायरा।</strong> एक access token अब आपके सभी मौजूदा और आगे बनने वाले ऐप पर लागू हो सकता है। किसी सीमित टोकन से ऐप बनाने पर नया ऐप उस टोकन से अपने आप जुड़ता है। <code>GET /token</code> उत्तर में <code>all_apps</code> बताता है।</li>
+<li class=""><strong>हटाने की दो वैकल्पिक अनुमतियाँ।</strong> <code>builds.delete</code> के साथ <code>apps.delete</code> और <code>keys.delete</code> दी जा सकती हैं; दोनों शुरू में बंद रहती हैं। सही अनुमति के बिना ऐप या कुंजी हटाने पर <code>403 TOKEN_PERMISSION_DENIED</code> मिलता है। Access token खुद केवल डैशबोर्ड से संभाले जाते हैं; API उन्हें बना, घुमा या हटा नहीं सकती।</li>
+<li class=""><strong>बिल्ड नियंत्रण।</strong> अपलोड और संपादन में <code>mandatory</code> चिह्न; अपलोड कार्य पूरा होने से पहले बिल्ड को जबरन <code>active</code> करने से रोकने वाला <code>BUILD_NOT_READY</code>; और प्रतिशत के साथ <code>enabled</code> से चरणबद्ध वितरण रोकना या फिर शुरू करना (<code>0</code> वितरण रोकता है)।</li>
+<li class=""><strong>नए CLI कमांड।</strong> <code>apps create|show|update|delete</code>, <code>apps keys list|create|show|rotate|reveal|revoke|deprecate|restrict|delete</code>, <code>apps signing show|create|rotate</code> और <code>apps keystore upload|info|download|delete</code>। <code>deploy</code> की तरह इनके लिए <code>NATIVE_UPDATE_TOKEN</code> उपयोग होता है।</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="सर्वर">सर्वर<a href="https://nativeupdate-docs.aoneahsan.com/hi/blog/native-update-3-4-0#%E0%A4%B8%E0%A4%B0%E0%A5%8D%E0%A4%B5%E0%A4%B0" class="hash-link" aria-label="सर्वर का सीधा लिंक" title="सर्वर का सीधा लिंक" translate="no">​</a></h3>
+<ul>
+<li class="">सर्वर deploy आवश्यक है: ऐप CRUD, API-कुंजी प्रबंधन, हस्ताक्षर कुंजी और keystore बैकअप की नई सार्वजनिक routes और controllers; keystore बैकअप और <code>all_apps</code> टोकन फ़्लैग की migrations; तथा <code>apps.delete</code> और <code>keys.delete</code> के लिए permission seeder दोबारा चलाना। 423 PHPUnit परीक्षण पास हुए।</li>
+</ul>]]></content>
+        <category label="Release" term="Release"/>
+    </entry>
+</feed>

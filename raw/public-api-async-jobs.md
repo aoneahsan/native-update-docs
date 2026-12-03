@@ -77,7 +77,7 @@ Use `--wait` and let the exit code speak:
 export NATIVE_UPDATE_TOKEN=${{ secrets.NATIVE_UPDATE_TOKEN }}
 
 npx native-update deploy ./dist \
-  --app com.example.app \
+  --app 550e8400-e29b-41d4-a716-446655440000 \
   --version 1.2.0 \
   --wait
 ```
@@ -91,7 +91,7 @@ Rolling your own? Mirror the same shape:
 ```bash
 JOB=$(curl -sf -X POST -H "Authorization: Bearer $NATIVE_UPDATE_TOKEN" \
   -F "file=@./bundle.zip" -F "version=1.2.0" -F "channel=production" \
-  "$NU/apps/com.example.app/builds" | jq -r '.data.job_id')
+  "$NU/apps/550e8400-e29b-41d4-a716-446655440000/builds" | jq -r '.data.job_id')
 
 while :; do
   STATUS=$(curl -sf -H "Authorization: Bearer $NATIVE_UPDATE_TOKEN" \

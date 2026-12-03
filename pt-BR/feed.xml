@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="utf-8"?><?xml-stylesheet type="text/xsl" href="/pt-BR/blog/rss.xsl"?>
+<rss version="2.0" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:atom="http://www.w3.org/2005/Atom">
+    <channel>
+        <atom:link href="https://nativeupdate-docs.aoneahsan.com/pt-BR/feed.xml" rel="self" type="application/rss+xml"/>
+        <title>Native Update releases</title>
+        <link>https://nativeupdate-docs.aoneahsan.com/pt-BR/blog</link>
+        <description>Release notes for each published version of native-update, newest first.</description>
+        <lastBuildDate>Wed, 21 Oct 2026 00:00:00 GMT</lastBuildDate>
+        <docs>https://validator.w3.org/feed/docs/rss2.html</docs>
+        <generator>https://github.com/jpmonette/feed</generator>
+        <language>en-US</language>
+        <copyright>Copyright © 2026 Native Update.</copyright>
+        <item>
+            <title><![CDATA[Native Update 4.1.1]]></title>
+            <link>https://nativeupdate-docs.aoneahsan.com/pt-BR/blog/native-update-4-1-1</link>
+            <guid>https://nativeupdate-docs.aoneahsan.com/pt-BR/blog/native-update-4-1-1</guid>
+            <pubDate>Wed, 21 Oct 2026 00:00:00 GMT</pubDate>
+            <description><![CDATA[Notas da versão Native Update 4.1.1: dependências de Capacitor 8, CLI, compilação, lint e testes atualizadas, sem mudança na API pública do plugin.]]></description>
+            <content:encoded><![CDATA[<p>Native Update 4.1.1 foi publicado no npm em 21 de outubro de 2026. Consulte o histórico completo no <a class="" href="https://nativeupdate-docs.aoneahsan.com/pt-BR/changelog">changelog</a>.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="411---2026-10-21">[4.1.1] - 2026-10-21<a href="https://nativeupdate-docs.aoneahsan.com/pt-BR/blog/native-update-4-1-1#411---2026-10-21" class="hash-link" aria-label="Link direto para [4.1.1] - 2026-10-21" title="Link direto para [4.1.1] - 2026-10-21" translate="no">​</a></h2>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="alterações">Alterações<a href="https://nativeupdate-docs.aoneahsan.com/pt-BR/blog/native-update-4-1-1#altera%C3%A7%C3%B5es" class="hash-link" aria-label="Link direto para Alterações" title="Link direto para Alterações" translate="no">​</a></h3>
+<ul>
+<li class="">Atualizamos as dependências compatíveis de Capacitor 8, CLI, compilação, lint e testes sem mudar a API pública do plugin. O TypeScript permanece na linha 6.0 usada pelo conjunto de projetos.</li>
+<li class="">Atualizamos Chalk e Express da CLI incluída no pacote e verificamos as entradas ESM e CommonJS, além da ajuda da CLI instalada a partir do pacote candidato.</li>
+</ul>]]></content:encoded>
+            <category>Release</category>
+        </item>
+        <item>
+            <title><![CDATA[Native Update 4.1.0]]></title>
+            <link>https://nativeupdate-docs.aoneahsan.com/pt-BR/blog/native-update-4-1-0</link>
+            <guid>https://nativeupdate-docs.aoneahsan.com/pt-BR/blog/native-update-4-1-0</guid>
+            <pubDate>Sat, 05 Sep 2026 00:00:00 GMT</pubDate>
+            <description><![CDATA[Notas da versão Native Update 4.1.0: pacotes assinados localmente podem ser enviados com sua assinatura, e deploy detecta o arquivo .sig ao lado.]]></description>
+            <content:encoded><![CDATA[<p>Native Update 4.1.0 foi publicado no npm em 5 de setembro de 2026. Consulte o histórico completo no <a class="" href="https://nativeupdate-docs.aoneahsan.com/pt-BR/changelog">changelog</a>.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="410---2026-09-05">[4.1.0] - 2026-09-05<a href="https://nativeupdate-docs.aoneahsan.com/pt-BR/blog/native-update-4-1-0#410---2026-09-05" class="hash-link" aria-label="Link direto para [4.1.0] - 2026-09-05" title="Link direto para [4.1.0] - 2026-09-05" translate="no">​</a></h2>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="correção">Correção<a href="https://nativeupdate-docs.aoneahsan.com/pt-BR/blog/native-update-4-1-0#corre%C3%A7%C3%A3o" class="hash-link" aria-label="Link direto para Correção" title="Link direto para Correção" translate="no">​</a></h3>
+<ul>
+<li class=""><strong>Agora é possível enviar um pacote assinado localmente (ISSUE-08).</strong> O campo <code>builds.signature</code> existia, o modelo o expunha e <code>/v1/updates/check</code> já o devolvia. Porém, a validação do envio não aceitava assinatura, e nenhum dos dois caminhos de armazenamento gravava uma recebida. Assim, <code>native-update bundle sign</code> criava um <code>.sig</code> separado que não chegava ao servidor; todos os pacotes ficavam com <code>signature: null</code>, e um aplicativo com <code>requireSignature: true</code> recusava o download <strong>no dispositivo</strong>, como se nenhuma atualização tivesse chegado. <code>POST /apps/{app}/builds</code> agora aceita <code>signature</code> opcional no painel e na API pública, grava o valor e o entrega na consulta de atualização.</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="adições">Adições<a href="https://nativeupdate-docs.aoneahsan.com/pt-BR/blog/native-update-4-1-0#adi%C3%A7%C3%B5es" class="hash-link" aria-label="Link direto para Adições" title="Link direto para Adições" translate="no">​</a></h3>
+<ul>
+<li class=""><code>native-update deploy --signature &lt;file&gt;</code> e <strong>detecção automática do <code>.sig</code> ao lado</strong> criado por <code>bundle sign</code>. O fluxo documentado de assinatura local funciona do início ao fim sem exigir outra opção.</li>
+<li class=""><code>bundle sign</code> grava <code>bundleSha256</code> no <code>.sig</code>, e <code>deploy</code> <strong>recusa</strong> uma assinatura cujo checksum não corresponda ao pacote enviado. O servidor não consegue detectar essa diferença porque não possui a chave pública correspondente; sem essa proteção, um <code>.sig</code> antigo poderia publicar uma versão recusada por todos os dispositivos.</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="observações">Observações<a href="https://nativeupdate-docs.aoneahsan.com/pt-BR/blog/native-update-4-1-0#observa%C3%A7%C3%B5es" class="hash-link" aria-label="Link direto para Observações" title="Link direto para Observações" translate="no">​</a></h3>
+<ul>
+<li class="">Uma assinatura fornecida por quem envia o pacote <strong>prevalece sobre a assinatura no servidor</strong> e não é substituída silenciosamente. Assinar com a chave do servidor o pacote de um cliente produziria uma versão recusada no dispositivo, embora as verificações do servidor parecessem corretas.</li>
+<li class="">O servidor deliberadamente <strong>não</strong> verifica a assinatura fornecida pelo cliente, pois não possui a chave pública. A verificação ocorre no dispositivo, usando a chave incluída no binário, e recusa o pacote em caso de falha.</li>
+</ul>]]></content:encoded>
+            <category>Release</category>
+        </item>
+        <item>
+            <title><![CDATA[Native Update 4.0.0]]></title>
+            <link>https://nativeupdate-docs.aoneahsan.com/pt-BR/blog/native-update-4-0-0</link>
+            <guid>https://nativeupdate-docs.aoneahsan.com/pt-BR/blog/native-update-4-0-0</guid>
+            <pubDate>Wed, 05 Aug 2026 00:00:00 GMT</pubDate>
+            <description><![CDATA[Notas da versão Native Update 4.0.0: entrega delta real, requisitos de Capacitor 8 e das ferramentas, assinaturas RSA-SHA256 e configuração bloqueada.]]></description>
+            <content:encoded><![CDATA[<p>Native Update 4.0.0 foi publicado no npm em 5 de agosto de 2026. Consulte o histórico completo no <a class="" href="https://nativeupdate-docs.aoneahsan.com/pt-BR/changelog">changelog</a>.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="400---2026-08-05">[4.0.0] - 2026-08-05<a href="https://nativeupdate-docs.aoneahsan.com/pt-BR/blog/native-update-4-0-0#400---2026-08-05" class="hash-link" aria-label="Link direto para [4.0.0] - 2026-08-05" title="Link direto para [4.0.0] - 2026-08-05" translate="no">​</a></h2>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="adições">Adições<a href="https://nativeupdate-docs.aoneahsan.com/pt-BR/blog/native-update-4-0-0#adi%C3%A7%C3%B5es" class="hash-link" aria-label="Link direto para Adições" title="Link direto para Adições" translate="no">​</a></h3>
+<ul>
+<li class=""><strong>Entrega delta real.</strong> O backend principal gera patches determinísticos <code>NUDELTA/1</code> de cópia e dados literais a partir das três últimas versões ativas compatíveis. Ele só armazena patches menores que 85% do arquivo completo de destino e os oferece na resposta de consulta existente. Web, Android e iOS verificam checksum do patch, checksum da origem, limites das operações, tamanho do destino e checksum final; qualquer falha leva ao pacote completo assinado.</li>
+<li class="">As verificações por GitHub Actions então ativas cobriam plugin, site, backend Laravel, Android, iOS, CLI, exemplos, dependências, inspeção do pacote publicado e ausência de source maps.</li>
+<li class="">Testes TypeScript específicos para delta e testes Laravel de reconstrução e download assinado; a suíte do backend passou a ter 426 testes aprovados, com 1.253 verificações, além de 83 testes do plugin Android.</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="alterações">Alterações<a href="https://nativeupdate-docs.aoneahsan.com/pt-BR/blog/native-update-4-0-0#altera%C3%A7%C3%B5es" class="hash-link" aria-label="Link direto para Alterações" title="Link direto para Alterações" translate="no">​</a></h3>
+<ul>
+<li class="">Passou a exigir Capacitor 8, Node.js 24.16 ou superior, Java 21, Android API 26 ou superior, SDK de compilação e destino Android 36, Gradle 8.14.5 e dependências compatíveis atualizadas em todas as partes do monorepositório.</li>
+<li class="">O protocolo e todos os verificadores foram padronizados em <code>RSA-SHA256</code> (RSASSA-PKCS1-v1_5 com SHA-256), em conformidade com o assinador do backend. Foram removidas afirmações incorretas de suporte alternativo a RSA-PSS e ECDSA.</li>
+<li class="">A configuração tornou-se imutável após a inicialização. <code>setUpdateUrl()</code> continuou como operação obsoleta sem efeito; para mudar opções bloqueadas, é preciso chamar <code>reset()</code> e depois <code>initialize()</code> ou <code>configure()</code> novamente.</li>
+<li class="">A configuração sensível no Android passou a usar uma chave AES-256-GCM não exportável do Android Keystore no lugar de EncryptedSharedPreferences, que foi descontinuado. As entradas do Keychain no iOS passaram a ficar restritas ao dispositivo.</li>
+<li class="">Rotas que revelam segredos recuperáveis de chaves API e tokens de acesso passaram a aceitar apenas POST, com limite de chamadas, auditoria e cabeçalhos <code>no-store</code>. A substituição do keystore passou a validar a estrutura do ZIP e enviar o novo objeto privado antes de remover o anterior.</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="correções">Correções<a href="https://nativeupdate-docs.aoneahsan.com/pt-BR/blog/native-update-4-0-0#corre%C3%A7%C3%B5es" class="hash-link" aria-label="Link direto para Correções" title="Link direto para Correções" translate="no">​</a></h3>
+<ul>
+<li class="">Foram corrigidos formatos divergentes de argumentos e respostas das pontes nativas, métodos ausentes na ponte iOS, inicializações resolvidas duas vezes, instâncias de auxiliares de segundo plano que não funcionavam, respostas simuladas dos workers, acompanhamento do cancelamento de download, exclusão de ZIPs assinados na abertura e verificações inconsistentes de HTTPS, host e caminho.</li>
+<li class="">Mudanças de plano de assinatura PayPal passaram a usar a operação de revisão suportada pelo fornecedor.</li>
+<li class="">Os exemplos publicados e trechos do site passaram a usar o nome real do pacote, o formato de configuração da versão 4, campos do manifesto assinado, o auxiliar de download com suporte a delta e APIs do Capacitor 8.</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="implantação-do-backend-necessária">Implantação do backend necessária<a href="https://nativeupdate-docs.aoneahsan.com/pt-BR/blog/native-update-4-0-0#implanta%C3%A7%C3%A3o-do-backend-necess%C3%A1ria" class="hash-link" aria-label="Link direto para Implantação do backend necessária" title="Link direto para Implantação do backend necessária" translate="no">​</a></h3>
+<ul>
+<li class="">Aplicar <code>2026_08_05_000001_create_delta_patches_table.php</code>, reconstruir os caches do Laravel, reiniciar PHP-FPM quando necessário por causa do OPcache e verificar que <code>/api/version</code> retorna <code>2026.08.05.1</code>.</li>
+</ul>]]></content:encoded>
+            <category>Release</category>
+        </item>
+        <item>
+            <title><![CDATA[Native Update 3.4.0]]></title>
+            <link>https://nativeupdate-docs.aoneahsan.com/pt-BR/blog/native-update-3-4-0</link>
+            <guid>https://nativeupdate-docs.aoneahsan.com/pt-BR/blog/native-update-3-4-0</guid>
+            <pubDate>Thu, 23 Jul 2026 00:00:00 GMT</pubDate>
+            <description><![CDATA[Notas da versão Native Update 3.4.0: ciclo completo do aplicativo pela API pública de gerenciamento, escopo all_apps e novos comandos CLI.]]></description>
+            <content:encoded><![CDATA[<p>Native Update 3.4.0 foi publicado no npm em 23 de julho de 2026. Consulte o histórico completo no <a class="" href="https://nativeupdate-docs.aoneahsan.com/pt-BR/changelog">changelog</a>.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="340---2026-07-23">[3.4.0] - 2026-07-23<a href="https://nativeupdate-docs.aoneahsan.com/pt-BR/blog/native-update-3-4-0#340---2026-07-23" class="hash-link" aria-label="Link direto para [3.4.0] - 2026-07-23" title="Link direto para [3.4.0] - 2026-07-23" translate="no">​</a></h2>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="adições">Adições<a href="https://nativeupdate-docs.aoneahsan.com/pt-BR/blog/native-update-3-4-0#adi%C3%A7%C3%B5es" class="hash-link" aria-label="Link direto para Adições" title="Link direto para Adições" translate="no">​</a></h3>
+<ul>
+<li class=""><strong>Ciclo completo do aplicativo pela API pública de gerenciamento.</strong> Além dos pacotes, a API <code>/api/public/v1</code> passou a criar, editar e excluir <strong>aplicativos</strong>; gerenciar suas <strong>chaves API</strong> (listar, criar, trocar, revelar, restringir, revogar, marcar como obsoleta e excluir; o segredo só aparece ao criar, trocar ou revelar); gerenciar a <strong>chave de assinatura</strong> (mostrar chave pública e impressão digital, criar e trocar; a chave privada nunca sai do servidor); e guardar uma cópia privada do <strong>keystore</strong> (envio e download de <code>.zip</code> até 10 MB, com acesso privado e retorno somente pela API, nunca por URL pública). CI ou um agente passaram a poder provisionar e operar um aplicativo sem usar o painel. Especificação legível por máquina: <a href="https://nativeupdate-docs.aoneahsan.com/openapi/public-api.json" target="_blank" rel="noopener noreferrer" class="">https://nativeupdate-docs.aoneahsan.com/openapi/public-api.json</a> (então na versão 1.1.0), com uma cópia Markdown sem frontmatter em <code>/raw/*.md</code> e índice em <code>/raw/manifest.json</code>.</li>
+<li class=""><strong>Escopo de token <code>all_apps</code>.</strong> Um token de acesso pode cobrir <strong>todos os aplicativos da sua conta</strong>, atuais e futuros, no lugar de uma lista fixa. Criar um aplicativo com um token de escopo específico vincula automaticamente o novo aplicativo a ele. <code>GET /token</code> informa <code>all_apps</code>.</li>
+<li class=""><strong>Mais duas permissões opcionais de exclusão.</strong> Além de <code>builds.delete</code>, um token pode receber <code>apps.delete</code> e <code>keys.delete</code>, ambas desativadas por padrão. Excluir um aplicativo ou chave sem a permissão correspondente responde <code>403 TOKEN_PERMISSION_DENIED</code>. Os próprios tokens de acesso permanecem gerenciados <strong>somente no painel</strong>; a API não os cria, troca ou exclui.</li>
+<li class=""><strong>Controles de versão:</strong> campo <code>mandatory</code> no envio e edição; proteção <code>BUILD_NOT_READY</code> que impede ativar um pacote antes de terminar seu trabalho de envio; e pausa ou retomada do lançamento gradual por <code>enabled</code>, além do percentual, em que <code>0</code> interrompe a entrega.</li>
+<li class=""><strong>Novos comandos CLI</strong> para toda essa área: <code>apps create|show|update|delete</code>, <code>apps keys list|create|show|rotate|reveal|revoke|deprecate|restrict|delete</code>, <code>apps signing show|create|rotate</code> e <code>apps keystore upload|info|download|delete</code>. A autenticação usa <code>NATIVE_UPDATE_TOKEN</code>, como em <code>deploy</code>.</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="backend">Backend<a href="https://nativeupdate-docs.aoneahsan.com/pt-BR/blog/native-update-3-4-0#backend" class="hash-link" aria-label="Link direto para Backend" title="Link direto para Backend" translate="no">​</a></h3>
+<ul>
+<li class="">A versão exigiu implantação de novos controladores e rotas públicas para operações de aplicativos, chaves API, assinatura e cópia do keystore; migrações para a cópia do keystore e o escopo de token <code>all_apps</code>; e nova execução do seeder de permissões para <code>apps.delete</code> e <code>keys.delete</code>. Passaram 423 testes PHPUnit.</li>
+</ul>]]></content:encoded>
+            <category>Release</category>
+        </item>
+    </channel>
+</rss>

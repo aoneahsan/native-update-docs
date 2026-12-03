@@ -1,0 +1,1 @@
+"use strict";(globalThis.webpackChunknative_update_docs=globalThis.webpackChunknative_update_docs||[]).push([[1903],{1912(a){a.exports=JSON.parse('{"blogBasePath":"/hi/blog","blogTitle":"Native Update \u0915\u0940 \u0930\u093f\u0932\u0940\u091c\u093c","authorsListPath":"/hi/blog/authors"}')}}]);

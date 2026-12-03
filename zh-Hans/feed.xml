@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="utf-8"?><?xml-stylesheet type="text/xsl" href="/zh-Hans/blog/rss.xsl"?>
+<rss version="2.0" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:atom="http://www.w3.org/2005/Atom">
+    <channel>
+        <atom:link href="https://nativeupdate-docs.aoneahsan.com/zh-Hans/feed.xml" rel="self" type="application/rss+xml"/>
+        <title>Native Update releases</title>
+        <link>https://nativeupdate-docs.aoneahsan.com/zh-Hans/blog</link>
+        <description>Release notes for each published version of native-update, newest first.</description>
+        <lastBuildDate>Wed, 21 Oct 2026 00:00:00 GMT</lastBuildDate>
+        <docs>https://validator.w3.org/feed/docs/rss2.html</docs>
+        <generator>https://github.com/jpmonette/feed</generator>
+        <language>en-US</language>
+        <copyright>Copyright © 2026 Native Update.</copyright>
+        <item>
+            <title><![CDATA[Native Update 4.1.1]]></title>
+            <link>https://nativeupdate-docs.aoneahsan.com/zh-Hans/blog/native-update-4-1-1</link>
+            <guid>https://nativeupdate-docs.aoneahsan.com/zh-Hans/blog/native-update-4-1-1</guid>
+            <pubDate>Wed, 21 Oct 2026 00:00:00 GMT</pubDate>
+            <description><![CDATA[Native Update 4.1.1 发布说明：更新 Capacitor 8、CLI、构建、Lint 和测试依赖，公共插件 API 不变。]]></description>
+            <content:encoded><![CDATA[<p>Native Update 4.1.1 于 2026 年 10 月 21 日发布到 npm。完整版本历史见<a class="" href="https://nativeupdate-docs.aoneahsan.com/zh-Hans/changelog">更新记录</a>。</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="411---2026-10-21">[4.1.1] - 2026-10-21<a href="https://nativeupdate-docs.aoneahsan.com/zh-Hans/blog/native-update-4-1-1#411---2026-10-21" class="hash-link" aria-label="[4.1.1] - 2026-10-21的直接链接" title="[4.1.1] - 2026-10-21的直接链接" translate="no">​</a></h2>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="变更">变更<a href="https://nativeupdate-docs.aoneahsan.com/zh-Hans/blog/native-update-4-1-1#%E5%8F%98%E6%9B%B4" class="hash-link" aria-label="变更的直接链接" title="变更的直接链接" translate="no">​</a></h3>
+<ul>
+<li class="">更新受支持的 Capacitor 8、CLI、构建、Lint 和测试依赖，不改变公共插件 API。TypeScript 仍采用产品线认可的 6.0 版本。</li>
+<li class="">更新随包附带的 CLI 所用 Chalk 和 Express 依赖，并从候选 tarball 验证 ESM 与 CommonJS 入口以及已安装 CLI 的帮助命令。</li>
+</ul>]]></content:encoded>
+            <category>Release</category>
+        </item>
+        <item>
+            <title><![CDATA[Native Update 4.1.0]]></title>
+            <link>https://nativeupdate-docs.aoneahsan.com/zh-Hans/blog/native-update-4-1-0</link>
+            <guid>https://nativeupdate-docs.aoneahsan.com/zh-Hans/blog/native-update-4-1-0</guid>
+            <pubDate>Sat, 05 Sep 2026 00:00:00 GMT</pubDate>
+            <description><![CDATA[Native Update 4.1.0 发布说明：可以连同本地签名上传更新包，deploy 会读取相邻的 .sig 文件。]]></description>
+            <content:encoded><![CDATA[<p>Native Update 4.1.0 于 2026 年 9 月 5 日发布到 npm。完整版本历史见<a class="" href="https://nativeupdate-docs.aoneahsan.com/zh-Hans/changelog">更新记录</a>。</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="410---2026-09-05">[4.1.0] - 2026-09-05<a href="https://nativeupdate-docs.aoneahsan.com/zh-Hans/blog/native-update-4-1-0#410---2026-09-05" class="hash-link" aria-label="[4.1.0] - 2026-09-05的直接链接" title="[4.1.0] - 2026-09-05的直接链接" translate="no">​</a></h2>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="修复">修复<a href="https://nativeupdate-docs.aoneahsan.com/zh-Hans/blog/native-update-4-1-0#%E4%BF%AE%E5%A4%8D" class="hash-link" aria-label="修复的直接链接" title="修复的直接链接" translate="no">​</a></h3>
+<ul>
+<li class=""><strong>本地签名的更新包终于可以连同签名上传（ISSUE-08）。</strong> 此前已有 <code>builds.signature</code> 字段，模型会返回它，<code>/v1/updates/check</code> 也会发送它，但上传验证不接受签名，两条存储路径都不读取输入中的签名。因此 <code>native-update bundle sign</code> 生成的独立 <code>.sig</code> 文件无法送到服务器；每个构建都保存为 <code>signature: null</code>。设置了 <code>requireSignature: true</code> 的应用会在<strong>设备端</strong>拒绝下载，表现得像没有收到更新。现在控制台和公共 API 的 <code>POST /apps/{app}/builds</code> 都接受可选的 <code>signature</code>，保存后随更新检查结果发送。</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="新增">新增<a href="https://nativeupdate-docs.aoneahsan.com/zh-Hans/blog/native-update-4-1-0#%E6%96%B0%E5%A2%9E" class="hash-link" aria-label="新增的直接链接" title="新增的直接链接" translate="no">​</a></h3>
+<ul>
+<li class=""><code>native-update deploy --signature &lt;file&gt;</code>，并且会<strong>自动读取同目录的 <code>.sig</code> 文件</strong>，让已记录的本地签名流程无需额外标志即可完整运行。</li>
+<li class=""><code>bundle sign</code> 在 <code>.sig</code> 中记录 <code>bundleSha256</code>。<code>deploy</code> 会<strong>拒绝</strong>上传校验和与待发布更新包不匹配的签名。服务器没有对应公钥，无法发现这种不匹配；缺少这道检查会导致设备全部拒绝一个已发布版本。</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="说明">说明<a href="https://nativeupdate-docs.aoneahsan.com/zh-Hans/blog/native-update-4-1-0#%E8%AF%B4%E6%98%8E" class="hash-link" aria-label="说明的直接链接" title="说明的直接链接" translate="no">​</a></h3>
+<ul>
+<li class="">调用方提供的签名<strong>优先于服务器签名</strong>，不会被悄悄替换。若用服务器密钥替代客户密钥为更新包签名，服务器检查可能正常，设备却会拒绝该版本。</li>
+<li class="">服务器刻意<strong>不验证</strong>调用方提供的签名，因为它没有对应的公钥。设备使用编入应用安装包的公钥验证，失败时拒绝更新。</li>
+</ul>]]></content:encoded>
+            <category>Release</category>
+        </item>
+        <item>
+            <title><![CDATA[Native Update 4.0.0]]></title>
+            <link>https://nativeupdate-docs.aoneahsan.com/zh-Hans/blog/native-update-4-0-0</link>
+            <guid>https://nativeupdate-docs.aoneahsan.com/zh-Hans/blog/native-update-4-0-0</guid>
+            <pubDate>Wed, 05 Aug 2026 00:00:00 GMT</pubDate>
+            <description><![CDATA[Native Update 4.0.0 发布说明：真正的差分交付、Capacitor 8 与新版工具链要求、RSA-SHA256 签名和锁定的配置。]]></description>
+            <content:encoded><![CDATA[<p>Native Update 4.0.0 于 2026 年 8 月 5 日发布到 npm。完整版本历史见<a class="" href="https://nativeupdate-docs.aoneahsan.com/zh-Hans/changelog">更新记录</a>。</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="400---2026-08-05">[4.0.0] - 2026-08-05<a href="https://nativeupdate-docs.aoneahsan.com/zh-Hans/blog/native-update-4-0-0#400---2026-08-05" class="hash-link" aria-label="[4.0.0] - 2026-08-05的直接链接" title="[4.0.0] - 2026-08-05的直接链接" translate="no">​</a></h2>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="新增">新增<a href="https://nativeupdate-docs.aoneahsan.com/zh-Hans/blog/native-update-4-0-0#%E6%96%B0%E5%A2%9E" class="hash-link" aria-label="新增的直接链接" title="新增的直接链接" translate="no">​</a></h3>
+<ul>
+<li class=""><strong>真正的差分交付。</strong> 标准后端从最近三个兼容的有效构建生成确定性的 <code>NUDELTA/1</code> 复制／字面量补丁，只保存小于目标完整归档 85% 的补丁，并在现有更新检查响应中告知设备。Web、Android 和 iOS 会验证补丁校验和、源包校验和、操作边界、目标大小和最终目标校验和；任一检查失败，都回退到已签名的完整更新包。</li>
+<li class="">为插件、网站、Laravel 后端、Android、iOS、CLI、示例、依赖审计、发布产物检查和禁用 source map 策略加入 GitHub Actions 检查。</li>
+<li class="">增加聚焦的 TypeScript 差分测试，以及 Laravel 重建和签名下载测试。后端测试当时为 426 项通过、1,253 次断言，另有 83 项 Android 插件测试。</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="变更">变更<a href="https://nativeupdate-docs.aoneahsan.com/zh-Hans/blog/native-update-4-0-0#%E5%8F%98%E6%9B%B4" class="hash-link" aria-label="变更的直接链接" title="变更的直接链接" translate="no">​</a></h3>
+<ul>
+<li class="">要求 Capacitor 8、Node.js 24.16 以上、Java 21、Android API 26 以上、Android 编译与目标 SDK 36、Gradle 8.14.5，以及 monorepo 各单元受支持的新版依赖。</li>
+<li class="">传输协议与所有验证器统一使用 <code>RSA-SHA256</code>（RSASSA-PKCS1-v1_5 加 SHA-256），与后端签名器一致；删除错误的 RSA-PSS／ECDSA 回退说明。</li>
+<li class="">初始化后配置不可变。<code>setUpdateUrl()</code> 仍保留为已弃用的空操作；更改锁定配置须先 <code>reset()</code>，再调用 <code>initialize()</code> 或 <code>configure()</code>。</li>
+<li class="">Android 敏感配置改用不可导出的 Android Keystore AES-256-GCM 密钥，不再使用已弃用的 EncryptedSharedPreferences；iOS Keychain 条目仅供本设备使用。</li>
+<li class="">可重新显示 API／访问令牌机密的端点只接受 POST，受速率限制并留下审计记录，且发送 no-store 响应头。替换密钥库时先检查 ZIP 结构并上传新的私有对象，再删除旧对象。</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="修复">修复<a href="https://nativeupdate-docs.aoneahsan.com/zh-Hans/blog/native-update-4-0-0#%E4%BF%AE%E5%A4%8D" class="hash-link" aria-label="修复的直接链接" title="修复的直接链接" translate="no">​</a></h3>
+<ul>
+<li class="">修复原生桥接的返回值与参数形状不一致、遗漏的 iOS 桥接方法、初始化重复响应、未实际工作的后台辅助实例、虚假的 worker 响应、下载取消跟踪、启动时误删已签名 ZIP，以及 HTTPS、主机和路径检查不一致。</li>
+<li class="">PayPal 订阅方案变更现在调用供应商支持的 revise 操作。</li>
+<li class="">已发布示例与营销代码片段改用真实包名、v4 配置形状、签名清单字段、支持差分的下载辅助方法和 Capacitor 8 API。</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="后端需要部署">后端需要部署<a href="https://nativeupdate-docs.aoneahsan.com/zh-Hans/blog/native-update-4-0-0#%E5%90%8E%E7%AB%AF%E9%9C%80%E8%A6%81%E9%83%A8%E7%BD%B2" class="hash-link" aria-label="后端需要部署的直接链接" title="后端需要部署的直接链接" translate="no">​</a></h3>
+<ul>
+<li class="">应用 <code>2026_08_05_000001_create_delta_patches_table.php</code> 迁移，重建 Laravel 缓存，必要时为 OPcache 重启 PHP-FPM，并确认 <code>/api/version</code> 返回 <code>2026.08.05.1</code>。</li>
+</ul>]]></content:encoded>
+            <category>Release</category>
+        </item>
+        <item>
+            <title><![CDATA[Native Update 3.4.0]]></title>
+            <link>https://nativeupdate-docs.aoneahsan.com/zh-Hans/blog/native-update-3-4-0</link>
+            <guid>https://nativeupdate-docs.aoneahsan.com/zh-Hans/blog/native-update-3-4-0</guid>
+            <pubDate>Thu, 23 Jul 2026 00:00:00 GMT</pubDate>
+            <description><![CDATA[Native Update 3.4.0 发布说明：公共管理 API 覆盖完整应用生命周期，新增 all_apps 令牌范围和 CLI 命令。]]></description>
+            <content:encoded><![CDATA[<p>Native Update 3.4.0 于 2026 年 7 月 23 日发布到 npm。完整版本历史见<a class="" href="https://nativeupdate-docs.aoneahsan.com/zh-Hans/changelog">更新记录</a>。</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="340---2026-07-23">[3.4.0] - 2026-07-23<a href="https://nativeupdate-docs.aoneahsan.com/zh-Hans/blog/native-update-3-4-0#340---2026-07-23" class="hash-link" aria-label="[3.4.0] - 2026-07-23的直接链接" title="[3.4.0] - 2026-07-23的直接链接" translate="no">​</a></h2>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="新增">新增<a href="https://nativeupdate-docs.aoneahsan.com/zh-Hans/blog/native-update-3-4-0#%E6%96%B0%E5%A2%9E" class="hash-link" aria-label="新增的直接链接" title="新增的直接链接" translate="no">​</a></h3>
+<ul>
+<li class=""><strong>公共管理 API 覆盖完整应用生命周期。</strong> 除构建外，<code>/api/public/v1</code> 现在可创建、编辑和删除<strong>应用</strong>；管理应用的 <strong>API 密钥</strong>（列出、创建、轮换、重新显示、限制、撤销、弃用和删除；机密只在创建、轮换或重新显示时出现）；管理<strong>签名密钥</strong>（查看公钥与指纹、创建、轮换；私钥不离开服务器）；保存私有的<strong>密钥库备份</strong>（上传和下载不超过 10 MB 的 <code>.zip</code>，以私有可见性存储，只经 API 流式返回，不提供公开 URL）。CI 或自动化客户端现在无需控制台即可从头配置并运行应用。机器可读规范：<a href="https://nativeupdate-docs.aoneahsan.com/openapi/public-api.json" target="_blank" rel="noopener noreferrer" class="">https://nativeupdate-docs.aoneahsan.com/openapi/public-api.json</a>（现为 v1.1.0）；去除 frontmatter 的 Markdown 镜像位于 <code>/raw/*.md</code>，由 <code>/raw/manifest.json</code> 索引。</li>
+<li class=""><strong><code>all_apps</code> 令牌范围。</strong> 访问令牌可覆盖<strong>您拥有的全部应用</strong>，包括以后创建的应用，而不必仅使用固定勾选列表。以指定应用范围的令牌创建应用时，新应用会自动加入该令牌的范围。<code>GET /token</code> 会返回 <code>all_apps</code> 状态。</li>
+<li class=""><strong>另外两项主动开启的删除权限。</strong> 除 <code>builds.delete</code> 外，令牌还可获授 <code>apps.delete</code> 和 <code>keys.delete</code>，两者默认关闭。缺少对应权限时，删除应用或密钥返回 <code>403 TOKEN_PERMISSION_DENIED</code>。访问令牌本身仍<strong>只能在控制台</strong>管理；API 不能创建、轮换或删除访问令牌。</li>
+<li class=""><strong>构建控制。</strong> 上传和编辑时可设 <code>mandatory</code>；<code>BUILD_NOT_READY</code> 防止上传任务完成前强制将构建设为 <code>active</code>；除百分比外，还可通过 <code>enabled</code> 暂停或恢复分批交付，设为 <code>0</code> 则停止交付。</li>
+<li class=""><strong>新增 CLI 命令。</strong> 包括 <code>apps create|show|update|delete</code>、<code>apps keys list|create|show|rotate|reveal|revoke|deprecate|restrict|delete</code>、<code>apps signing show|create|rotate</code> 和 <code>apps keystore upload|info|download|delete</code>。和 <code>deploy</code> 一样，使用 <code>NATIVE_UPDATE_TOKEN</code> 认证。</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="后端">后端<a href="https://nativeupdate-docs.aoneahsan.com/zh-Hans/blog/native-update-3-4-0#%E5%90%8E%E7%AB%AF" class="hash-link" aria-label="后端的直接链接" title="后端的直接链接" translate="no">​</a></h3>
+<ul>
+<li class="">部署要求：新增应用增删改查、API 密钥管理、签名密钥与密钥库备份的公共 API 控制器和路由；增加密钥库备份与 <code>all_apps</code> 令牌标志的迁移；重新运行权限种子数据以加入 <code>apps.delete</code> 与 <code>keys.delete</code>。423 项 PHPUnit 测试通过。</li>
+</ul>]]></content:encoded>
+            <category>Release</category>
+        </item>
+    </channel>
+</rss>

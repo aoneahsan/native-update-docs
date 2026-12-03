@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="utf-8"?><?xml-stylesheet type="text/xsl" href="rss.xsl"?>
+<rss version="2.0" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:content="http://purl.org/rss/1.0/modules/content/">
+    <channel>
+        <title>Native Update releases</title>
+        <link>https://nativeupdate-docs.aoneahsan.com/ru/blog</link>
+        <description>Release notes for each published version of native-update, newest first.</description>
+        <lastBuildDate>Wed, 21 Oct 2026 00:00:00 GMT</lastBuildDate>
+        <docs>https://validator.w3.org/feed/docs/rss2.html</docs>
+        <generator>https://github.com/jpmonette/feed</generator>
+        <language>en-US</language>
+        <copyright>Copyright © 2026 Native Update.</copyright>
+        <item>
+            <title><![CDATA[Native Update 4.1.1]]></title>
+            <link>https://nativeupdate-docs.aoneahsan.com/ru/blog/native-update-4-1-1</link>
+            <guid>https://nativeupdate-docs.aoneahsan.com/ru/blog/native-update-4-1-1</guid>
+            <pubDate>Wed, 21 Oct 2026 00:00:00 GMT</pubDate>
+            <description><![CDATA[Заметки о релизе Native Update 4.1.1: обновлены зависимости Capacitor 8, CLI, сборки, линтера и тестов без изменения публичного API плагина.]]></description>
+            <content:encoded><![CDATA[<p>Native Update 4.1.1 опубликован в npm 21 октября 2026 года. Полная история релизов находится в <a class="" href="https://nativeupdate-docs.aoneahsan.com/ru/changelog">журнале изменений</a>.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="411--2026-10-21">[4.1.1] — 2026-10-21<a href="https://nativeupdate-docs.aoneahsan.com/ru/blog/native-update-4-1-1#411--2026-10-21" class="hash-link" aria-label="Прямая ссылка на [4.1.1] — 2026-10-21" title="Прямая ссылка на [4.1.1] — 2026-10-21" translate="no">​</a></h2>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="изменено">Изменено<a href="https://nativeupdate-docs.aoneahsan.com/ru/blog/native-update-4-1-1#%D0%B8%D0%B7%D0%BC%D0%B5%D0%BD%D0%B5%D0%BD%D0%BE" class="hash-link" aria-label="Прямая ссылка на Изменено" title="Прямая ссылка на Изменено" translate="no">​</a></h3>
+<ul>
+<li class="">Обновлены поддерживаемые зависимости Capacitor 8, CLI, сборки, линтера и тестов без изменения публичного API плагина. TypeScript остаётся на совместимой для всех проектов линейке 6.0.</li>
+<li class="">Обновлены зависимости Chalk и Express, входящие в CLI. На архиве кандидата проверены точки входа ESM и CommonJS, а также команда справки установленного CLI.</li>
+</ul>]]></content:encoded>
+            <category>Release</category>
+        </item>
+        <item>
+            <title><![CDATA[Native Update 4.1.0]]></title>
+            <link>https://nativeupdate-docs.aoneahsan.com/ru/blog/native-update-4-1-0</link>
+            <guid>https://nativeupdate-docs.aoneahsan.com/ru/blog/native-update-4-1-0</guid>
+            <pubDate>Sat, 05 Sep 2026 00:00:00 GMT</pubDate>
+            <description><![CDATA[Заметки о релизе Native Update 4.1.0: пакет, подписанный локально, теперь можно загрузить вместе с подписью; deploy сам находит соседний файл .sig.]]></description>
+            <content:encoded><![CDATA[<p>Native Update 4.1.0 опубликован в npm 5 сентября 2026 года. Полная история релизов находится в <a class="" href="https://nativeupdate-docs.aoneahsan.com/ru/changelog">журнале изменений</a>.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="410--2026-09-05">[4.1.0] — 2026-09-05<a href="https://nativeupdate-docs.aoneahsan.com/ru/blog/native-update-4-1-0#410--2026-09-05" class="hash-link" aria-label="Прямая ссылка на [4.1.0] — 2026-09-05" title="Прямая ссылка на [4.1.0] — 2026-09-05" translate="no">​</a></h2>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="исправлено">Исправлено<a href="https://nativeupdate-docs.aoneahsan.com/ru/blog/native-update-4-1-0#%D0%B8%D1%81%D0%BF%D1%80%D0%B0%D0%B2%D0%BB%D0%B5%D0%BD%D0%BE" class="hash-link" aria-label="Прямая ссылка на Исправлено" title="Прямая ссылка на Исправлено" translate="no">​</a></h3>
+<ul>
+<li class=""><strong>Локально подписанный пакет теперь можно загрузить (ISSUE-08).</strong> Поле <code>builds.signature</code> уже существовало, модель его предоставляла, а <code>/v1/updates/check</code> возвращал подпись. Но проверка загрузки её не принимала, и ни один путь сохранения не записывал подпись из запроса. Поэтому <code>native-update bundle sign</code> создавал отдельный файл <code>.sig</code>, который нельзя было передать на сервер. Каждая сборка получала <code>signature: null</code>, а приложение с <code>requireSignature: true</code> отклоняло загрузку <strong>на устройстве</strong>. Это выглядело так, будто обновление не пришло. Теперь <code>POST /apps/{app}/builds</code> принимает необязательное поле <code>signature</code> и в панели управления, и в публичном API, сохраняет его и возвращает при проверке обновления.</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="добавлено">Добавлено<a href="https://nativeupdate-docs.aoneahsan.com/ru/blog/native-update-4-1-0#%D0%B4%D0%BE%D0%B1%D0%B0%D0%B2%D0%BB%D0%B5%D0%BD%D0%BE" class="hash-link" aria-label="Прямая ссылка на Добавлено" title="Прямая ссылка на Добавлено" translate="no">​</a></h3>
+<ul>
+<li class=""><code>native-update deploy --signature &lt;file&gt;</code> и <strong>автоматический поиск соседнего файла <code>.sig</code></strong>, созданного командой <code>bundle sign</code>. Описанный процесс локальной подписи теперь работает от начала до конца без обязательного нового флага.</li>
+<li class=""><code>bundle sign</code> записывает <code>bundleSha256</code> в <code>.sig</code>, а <code>deploy</code> <strong>отказывается</strong> загружать подпись, чья контрольная сумма не соответствует отправляемому пакету. Сервер не может проверить это несоответствие без открытого ключа. Без такой проверки устаревший <code>.sig</code> выпустил бы релиз, который отклонит каждое устройство.</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="примечания">Примечания<a href="https://nativeupdate-docs.aoneahsan.com/ru/blog/native-update-4-1-0#%D0%BF%D1%80%D0%B8%D0%BC%D0%B5%D1%87%D0%B0%D0%BD%D0%B8%D1%8F" class="hash-link" aria-label="Прямая ссылка на Примечания" title="Прямая ссылка на Примечания" translate="no">​</a></h3>
+<ul>
+<li class="">Подпись, переданная вызывающей стороной, <strong>имеет приоритет над подписью сервера</strong> и не заменяется без предупреждения. Иначе сервер мог бы подписать пакет клиента своим ключом, создав релиз, который не проходит проверку на устройстве при успешных серверных проверках.</li>
+<li class="">Сервер намеренно <strong>не проверяет</strong> подпись вызывающей стороны: у него нет соответствующего открытого ключа. Проверка выполняется на устройстве по ключу, включённому в бинарный файл. При ошибке установка отклоняется.</li>
+</ul>]]></content:encoded>
+            <category>Release</category>
+        </item>
+        <item>
+            <title><![CDATA[Native Update 4.0.0]]></title>
+            <link>https://nativeupdate-docs.aoneahsan.com/ru/blog/native-update-4-0-0</link>
+            <guid>https://nativeupdate-docs.aoneahsan.com/ru/blog/native-update-4-0-0</guid>
+            <pubDate>Wed, 05 Aug 2026 00:00:00 GMT</pubDate>
+            <description><![CDATA[Заметки о релизе Native Update 4.0.0: разностная доставка, требования Capacitor 8 и инструментария, подписи RSA-SHA256 и неизменяемая конфигурация.]]></description>
+            <content:encoded><![CDATA[<p>Native Update 4.0.0 опубликован в npm 5 августа 2026 года. Полная история релизов находится в <a class="" href="https://nativeupdate-docs.aoneahsan.com/ru/changelog">журнале изменений</a>.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="400--2026-08-05">[4.0.0] — 2026-08-05<a href="https://nativeupdate-docs.aoneahsan.com/ru/blog/native-update-4-0-0#400--2026-08-05" class="hash-link" aria-label="Прямая ссылка на [4.0.0] — 2026-08-05" title="Прямая ссылка на [4.0.0] — 2026-08-05" translate="no">​</a></h2>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="добавлено">Добавлено<a href="https://nativeupdate-docs.aoneahsan.com/ru/blog/native-update-4-0-0#%D0%B4%D0%BE%D0%B1%D0%B0%D0%B2%D0%BB%D0%B5%D0%BD%D0%BE" class="hash-link" aria-label="Прямая ссылка на Добавлено" title="Прямая ссылка на Добавлено" translate="no">​</a></h3>
+<ul>
+<li class=""><strong>Настоящая разностная доставка.</strong> Основной сервер создаёт детерминированные патчи <code>NUDELTA/1</code> с операциями копирования и вставки для трёх последних совместимых активных сборок. Он хранит только патчи размером меньше 85% полного целевого архива и предлагает их в обычном ответе на проверку обновления. Веб, Android и iOS проверяют контрольную сумму патча и исходника, границы операций, размер результата и его итоговую контрольную сумму. При любой ошибке загружается полный подписанный пакет.</li>
+<li class="">Активные проверки GitHub Actions для плагина, сайта, сервера Laravel, Android, iOS, CLI, примеров, зависимостей, содержимого публикуемого архива и запрета карт исходного кода.</li>
+<li class="">Целевые тесты разностного обновления на TypeScript и тесты восстановления и подписанной загрузки на Laravel. В серверном наборе проходят 426 тестов (1 253 проверки), а в плагине Android — 83 теста.</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="изменено">Изменено<a href="https://nativeupdate-docs.aoneahsan.com/ru/blog/native-update-4-0-0#%D0%B8%D0%B7%D0%BC%D0%B5%D0%BD%D0%B5%D0%BD%D0%BE" class="hash-link" aria-label="Прямая ссылка на Изменено" title="Прямая ссылка на Изменено" translate="no">​</a></h3>
+<ul>
+<li class="">Требуются Capacitor 8, Node.js 24.16+, Java 21, Android API 26+, compile/target SDK 36, Gradle 8.14.5 и актуальные поддерживаемые зависимости во всех частях монорепозитория.</li>
+<li class="">Протокол обмена и все проверки приведены к <code>RSA-SHA256</code> (RSASSA-PKCS1-v1_5 с SHA-256) в соответствии с серверной подписью. Удалены неверные утверждения о резервной поддержке RSA-PSS и ECDSA.</li>
+<li class="">Конфигурация после инициализации неизменяема. <code>setUpdateUrl()</code> остаётся устаревшей командой без действия; для изменения закрытых настроек вызовите <code>reset()</code>, затем заново <code>initialize()</code> или <code>configure()</code>.</li>
+<li class="">Конфиденциальная конфигурация Android теперь использует неэкспортируемый ключ AES-256-GCM из Android Keystore вместо устаревшего EncryptedSharedPreferences. Записи iOS Keychain доступны только на устройстве.</li>
+<li class="">Конечные точки показа восстанавливаемых секретов ключей API и токенов доступа принимают только POST, ограничивают частоту, записываются в журнал аудита и возвращают заголовки no-store. При замене хранилища ключей проверяется структура ZIP; новый закрытый объект загружается до удаления старого.</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="исправлено">Исправлено<a href="https://nativeupdate-docs.aoneahsan.com/ru/blog/native-update-4-0-0#%D0%B8%D1%81%D0%BF%D1%80%D0%B0%D0%B2%D0%BB%D0%B5%D0%BD%D0%BE" class="hash-link" aria-label="Прямая ссылка на Исправлено" title="Прямая ссылка на Исправлено" translate="no">​</a></h3>
+<ul>
+<li class="">Несовпадения формы аргументов и результатов нативного моста, отсутствующие методы моста iOS, двойное разрешение вызовов инициализации, неработающие экземпляры фонового помощника, ложные ответы воркера, отслеживание отмены загрузки, удаление подписанного ZIP при запуске и несогласованные проверки HTTPS, хоста и пути.</li>
+<li class="">Изменение тарифов подписки PayPal теперь вызывает поддерживаемую поставщиком операцию revise.</li>
+<li class="">Опубликованные примеры и фрагменты сайта используют настоящее имя пакета, формат конфигурации v4, поля подписанного манифеста, помощник загрузки с поддержкой разностного обновления и API Capacitor 8.</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="требуется-развёртывание-серверной-части">Требуется развёртывание серверной части<a href="https://nativeupdate-docs.aoneahsan.com/ru/blog/native-update-4-0-0#%D1%82%D1%80%D0%B5%D0%B1%D1%83%D0%B5%D1%82%D1%81%D1%8F-%D1%80%D0%B0%D0%B7%D0%B2%D1%91%D1%80%D1%82%D1%8B%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5-%D1%81%D0%B5%D1%80%D0%B2%D0%B5%D1%80%D0%BD%D0%BE%D0%B9-%D1%87%D0%B0%D1%81%D1%82%D0%B8" class="hash-link" aria-label="Прямая ссылка на Требуется развёртывание серверной части" title="Прямая ссылка на Требуется развёртывание серверной части" translate="no">​</a></h3>
+<ul>
+<li class="">Примените <code>2026_08_05_000001_create_delta_patches_table.php</code>, пересоберите кеш Laravel, при необходимости перезапустите PHP-FPM для OPcache и убедитесь, что <code>/api/version</code> возвращает <code>2026.08.05.1</code>.</li>
+</ul>]]></content:encoded>
+            <category>Release</category>
+        </item>
+        <item>
+            <title><![CDATA[Native Update 3.4.0]]></title>
+            <link>https://nativeupdate-docs.aoneahsan.com/ru/blog/native-update-3-4-0</link>
+            <guid>https://nativeupdate-docs.aoneahsan.com/ru/blog/native-update-3-4-0</guid>
+            <pubDate>Thu, 23 Jul 2026 00:00:00 GMT</pubDate>
+            <description><![CDATA[Заметки о релизе Native Update 3.4.0: полный жизненный цикл приложения через публичный Management API, область токена all_apps и новые команды CLI.]]></description>
+            <content:encoded><![CDATA[<p>Native Update 3.4.0 опубликован в npm 23 июля 2026 года. Полная история релизов находится в <a class="" href="https://nativeupdate-docs.aoneahsan.com/ru/changelog">журнале изменений</a>.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="340--2026-07-23">[3.4.0] — 2026-07-23<a href="https://nativeupdate-docs.aoneahsan.com/ru/blog/native-update-3-4-0#340--2026-07-23" class="hash-link" aria-label="Прямая ссылка на [3.4.0] — 2026-07-23" title="Прямая ссылка на [3.4.0] — 2026-07-23" translate="no">​</a></h2>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="добавлено">Добавлено<a href="https://nativeupdate-docs.aoneahsan.com/ru/blog/native-update-3-4-0#%D0%B4%D0%BE%D0%B1%D0%B0%D0%B2%D0%BB%D0%B5%D0%BD%D0%BE" class="hash-link" aria-label="Прямая ссылка на Добавлено" title="Прямая ссылка на Добавлено" translate="no">​</a></h3>
+<ul>
+<li class=""><strong>Полный жизненный цикл приложения в публичном Management API.</strong> Помимо сборок, API по адресу <code>/api/public/v1</code> теперь создаёт, изменяет и удаляет <strong>приложения</strong>; управляет их <strong>ключами API</strong> (список, создание, смена, просмотр, ограничение, отзыв, пометка устаревшим и удаление; секрет показывается только при создании, смене и просмотре); управляет <strong>ключом подписи</strong> (показ открытого ключа и отпечатка, создание, смена; закрытый ключ не покидает сервер); хранит закрытую <strong>резервную копию хранилища ключей</strong> (загрузка и скачивание <code>.zip</code> размером до 10 МБ; файл хранится закрыто и передаётся только через API, без общедоступного URL). CI или агент теперь может подготовить приложение и управлять им целиком без панели управления. Машиночитаемая спецификация: <a href="https://nativeupdate-docs.aoneahsan.com/openapi/public-api.json" target="_blank" rel="noopener noreferrer" class="">https://nativeupdate-docs.aoneahsan.com/openapi/public-api.json</a> (версия 1.1.0). Её зеркало в Markdown без вводных метаданных находится в <code>/raw/*.md</code>, список файлов — в <code>/raw/manifest.json</code>.</li>
+<li class=""><strong>Область токена <code>all_apps</code>.</strong> Токен доступа теперь может охватывать <strong>все ваши приложения</strong>: существующие и созданные позднее, вместо заранее отмеченного списка. Если токен ограничен конкретными приложениями, созданное через него приложение автоматически добавляется в его область. <code>GET /token</code> возвращает <code>all_apps</code>.</li>
+<li class=""><strong>Два дополнительных разрешения на удаление.</strong> Помимо <code>builds.delete</code>, токену можно выдать <code>apps.delete</code> и <code>keys.delete</code> (оба по умолчанию выключены). При попытке удалить приложение или ключ без нужного разрешения API отвечает <code>403 TOKEN_PERMISSION_DENIED</code>. Сами токены доступа по-прежнему управляются <strong>только через панель управления</strong>: API не создаёт, не меняет и не удаляет их.</li>
+<li class=""><strong>Управление сборками:</strong> флаг <code>mandatory</code> при загрузке и изменении; проверка <code>BUILD_NOT_READY</code>, запрещающая принудительно сделать сборку <code>active</code> до завершения задания загрузки; приостановка и возобновление развёртывания через <code>enabled</code>, наряду с процентом (значение <code>0</code> останавливает доставку).</li>
+<li class=""><strong>Новые команды CLI</strong> для всех операций: <code>apps create|show|update|delete</code>, <code>apps keys list|create|show|rotate|reveal|revoke|deprecate|restrict|delete</code>, <code>apps signing show|create|rotate</code> и <code>apps keystore upload|info|download|delete</code>. Для авторизации используется <code>NATIVE_UPDATE_TOKEN</code>, как и у <code>deploy</code>.</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="серверная-часть">Серверная часть<a href="https://nativeupdate-docs.aoneahsan.com/ru/blog/native-update-3-4-0#%D1%81%D0%B5%D1%80%D0%B2%D0%B5%D1%80%D0%BD%D0%B0%D1%8F-%D1%87%D0%B0%D1%81%D1%82%D1%8C" class="hash-link" aria-label="Прямая ссылка на Серверная часть" title="Прямая ссылка на Серверная часть" translate="no">​</a></h3>
+<ul>
+<li class="">Требуется развёртывание: новые контроллеры и маршруты публичного API для операций с приложениями, ключами API, ключами подписи и резервными копиями; миграции для резервных копий и флага токена <code>all_apps</code>; повторный запуск заполнения разрешений для новых <code>apps.delete</code> и <code>keys.delete</code>. Проходят 423 теста PHPUnit.</li>
+</ul>]]></content:encoded>
+            <category>Release</category>
+        </item>
+    </channel>
+</rss>
