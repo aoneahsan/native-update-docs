@@ -8,6 +8,16 @@ mdx:
 
 Ce fichier retrace les changements notables du projet. Il suit le format [Keep a Changelog](https://keepachangelog.com/en/1.0.0/) et le projet applique le [versionnement sémantique](https://semver.org/spec/v2.0.0.html).
 
+Les entrées marquées « brouillon de développement » n’ont jamais été publiées sur npm. Les dates des versions publiées suivent le registre npm ; celles de 1.0.6, 1.0.7 et 1.4.0 ont été corrigées.
+
+## [5.0.1] - 2026-12-03
+
+### Corrigé
+
+- Android lit `plugins.NativeUpdate` dans la configuration Capacitor embarquée. Un appel ultérieur à `initialize()` remplace les champs correspondants ; une configuration native incomplète attend l’appel JavaScript.
+- Les mises à jour flexibles de Play émettent `appUpdateReady` après le téléchargement. L’installation démarre seulement lorsque l’application appelle `completeFlexibleUpdate()` après le choix de la personne. Cet appel vérifie qu’une mise à jour est téléchargée et signale les échecs.
+- La référence distingue les codes d’erreur émis des six valeurs réservées pour compatibilité et aligne la licence, l’historique des versions et les exemples sur le code livré.
+
 ## [5.0.0] - 2026-12-01
 
 ### Modifié
@@ -400,7 +410,7 @@ Le comportement ESM n’a pas changé.
 
 - Audit de préparation à la production en dix lots, mené du 8 au 11 mai 2026. Tracker `docs/tracking/production-readiness-audit-tracker.json` ; réexécution possible après sept jours, le 18 mai.
 
-## [3.0.0] - 2026-05-04
+## 3.0.0 — brouillon de développement (non publié) — 2026-05-04
 
 ### Retiré (rupture de compatibilité)
 
@@ -500,7 +510,7 @@ Le comportement ESM n’a pas changé.
 - Dépendances : Capacitor 8.x, TypeScript 5.9.3, Vitest 4.0.18, ESLint 9.39.2.
 - Version Node.js exigée : 24.13.0 ou plus récente.
 
-## [1.0.7] - 2025-01-15
+## [1.0.7] - 2025-08-15
 
 ### Corrigé
 
@@ -510,7 +520,7 @@ Le comportement ESM n’a pas changé.
 
 - Version du paquet portée à 1.0.7 et versions de dépendances critiques fixées dans `android/build.gradle` pour éviter des erreurs de résolution.
 
-## [1.0.6] - 2025-01-15
+## [1.0.6] - 2025-08-15
 
 ### Corrigé
 
@@ -526,7 +536,7 @@ Le comportement ESM n’a pas changé.
 
 - `kotlinVersion: 1.9.22`, `playAppUpdateVersion: 2.1.0`, `playReviewVersion: 2.0.1` ; versions de dépendances gérées par variables.
 
-## [1.4.0] - 2025-01-02
+## [1.4.0] - 2026-01-19
 
 ### Ajouté
 
@@ -545,7 +555,7 @@ Le comportement ESM n’a pas changé.
 
 - Dépendances circulaires retirées, compilation TypeScript réparée, tests correctement exclus dans `tsconfig`, et `console.log` remplacés par le journal dédié.
 
-## [0.0.2] - 2024-12-01
+## 0.0.2 — brouillon de développement (non publié)
 
 ### Ajouté
 
@@ -562,7 +572,7 @@ Le comportement ESM n’a pas changé.
 
 - HTTPS imposé pour les téléchargements ; vérification des signatures RSA, des sommes de contrôle et prise en charge de l’épinglage de certificats.
 
-## [0.0.1] - 2024-01-08
+## 0.0.1 — brouillon de développement (non publié)
 
 ### Ajouté
 

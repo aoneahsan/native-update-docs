@@ -11,6 +11,16 @@ Todas as alterações relevantes deste projeto são documentadas neste arquivo.
 
 O formato segue o [Keep a Changelog](https://keepachangelog.com/en/1.0.0/), e o projeto adota o [Versionamento Semântico](https://semver.org/spec/v2.0.0.html).
 
+As entradas marcadas como “rascunho de desenvolvimento” nunca foram publicadas no npm. As datas dos lançamentos publicados seguem o registro do npm, inclusive as datas corrigidas das versões 1.0.6, 1.0.7 e 1.4.0.
+
+## [5.0.1] - 2026-12-03
+
+### Corrigido
+
+- No Android, o plugin lê `plugins.NativeUpdate` da configuração do Capacitor incluída no app. Uma chamada posterior de `initialize()` substitui os campos correspondentes. Se a configuração nativa estiver incompleta, o plugin aguarda a chamada JavaScript.
+- Atualizações flexíveis da Play Store emitem `appUpdateReady` após o download e só instalam quando o app chama `completeFlexibleUpdate()` depois da decisão da pessoa. Essa chamada confirma que a Play Store baixou a atualização e informa falhas.
+- A referência distingue os códigos de erro emitidos de seis valores reservados para compatibilidade. Licença, histórico do pacote e exemplos foram alinhados ao código distribuído.
+
 ## [5.0.0] - 2026-12-01
 
 ### Alterado
@@ -389,7 +399,7 @@ O comportamento em execução para consumidores ESM não mudou.
 ### Concluído
 - **Auditoria de prontidão para produção (dez rodadas)**, iniciada em 2026-05-08 e concluída em 2026-05-11. Registro principal: `docs/tracking/production-readiness-audit-tracker.json`. O processo entrou em intervalo de sete dias; a próxima execução permitida era em 2026-05-18.
 
-## [3.0.0] - 2026-05-04
+## 3.0.0 — rascunho de desenvolvimento (não publicado) — 2026-05-04
 
 ### Removido (INCOMPATÍVEL)
 - **Backend Firestore.** `backendType: 'firestore'` e o campo `firestore: { … }` foram removidos. O plugin passa a se comunicar por HTTP com um único backend (o serviço hospedado Native Update / implementação Laravel de referência em `backend/`). Apps que usavam Firestore precisam mudar para `serverUrl` + `apiKey`; veja [MIGRATION.md](https://unpkg.com/native-update/docs/MIGRATION.md).
@@ -477,7 +487,7 @@ O comportamento em execução para consumidores ESM não mudou.
 - Atualizações de pacotes: Capacitor 8.x, TypeScript 5.9.3, Vitest 4.0.18, ESLint 9.39.2.
 - Versão mínima do Node.js: 24.13.0.
 
-## [1.0.7] - 2025-01-15
+## [1.0.7] - 2025-08-15
 
 ### Corrigido
 - **Problemas críticos de build Android:**
@@ -491,7 +501,7 @@ O comportamento em execução para consumidores ESM não mudou.
 - Versão do pacote atualizada para 1.0.7.
 - Versões de dependências críticas definidas diretamente em `build.gradle` do Android para evitar erros de resolução.
 
-## [1.0.6] - 2025-01-15
+## [1.0.6] - 2025-08-15
 
 ### Corrigido
 - **Problemas de build Android:**
@@ -513,7 +523,7 @@ O comportamento em execução para consumidores ESM não mudou.
 - playReviewVersion: 2.0.1.
 - Todas as dependências passam a usar as variáveis de versão adequadas.
 
-## [1.4.0] - 2025-01-02
+## [1.4.0] - 2026-01-19
 
 ### Adicionado
 
@@ -544,7 +554,7 @@ O comportamento em execução para consumidores ESM não mudou.
 - Arquivos de teste excluídos corretamente no tsconfig.
 - Chamadas `console.log` substituídas por Logger.
 
-## [0.0.2] - 2024-12-01
+## 0.0.2 — rascunho de desenvolvimento (não publicado)
 
 ### Adicionado
 
@@ -568,7 +578,7 @@ O comportamento em execução para consumidores ESM não mudou.
 - Validação de checksum implementada.
 - Suporte à pinagem de certificado adicionado.
 
-## [0.0.1] - 2024-01-08
+## 0.0.1 — rascunho de desenvolvimento (não publicado)
 
 ### Adicionado
 

@@ -4,7 +4,7 @@ title: Atualização do aplicativo — Métodos
 description: Referência dos cinco métodos de atualização do aplicativo no native-update, com assinaturas, parâmetros, erros e exemplos.
 keywords: [getAppUpdateInfo, performImmediateUpdate, startFlexibleUpdate, completeFlexibleUpdate, openAppStore, native-update methods]
 last_update:
-  date: 2026-05-10
+  date: 2026-12-03
   author: Native Update team
 ---
 
@@ -30,7 +30,7 @@ getAppUpdateInfo(): Promise<AppUpdateInfo>
 
 **Retorna** [`AppUpdateInfo`](./types#appupdateinfo), com `updateAvailable`, `currentVersion` e campos opcionais por plataforma. No Android, `availableVersion` é o **código** da versão na Play Store; no iOS, é a string da versão no catálogo da Apple.
 
-**Pode lançar** `NETWORK_ERROR` (sem conexão com o serviço de consulta) ou `PLATFORM_NOT_SUPPORTED` (por exemplo, Android sem Play Services).
+**Pode lançar** `UPDATE_CHECK_FAILED` quando a consulta à Play Store ou à App Store falha. No Android, a ausência de uma atualização da Play Store retorna `updateAvailable: false`.
 
 ```typescript
 const info = await NativeUpdate.getAppUpdateInfo();
@@ -84,17 +84,17 @@ Escute [`appUpdateProgress`](./events#appupdateprogress) para mostrar o andament
 **Indicado para:** melhorias e correções não críticas (prioridades de 1 a 4).
 
 ```typescript
-await NativeUpdate.startFlexibleUpdate();
-
 const handle = await NativeUpdate.addListener('appUpdateProgress', ({ percent }) => {
   setUpdatePercent(percent);
 });
 
 const ready = await NativeUpdate.addListener('appUpdateReady', () => {
-  showSnackbar('Update ready — restart to apply', {
-    action: { label: 'Restart', onClick: () => NativeUpdate.completeFlexibleUpdate() },
+  showSnackbar('Atualização pronta — reinicie para aplicar', {
+    action: { label: 'Reiniciar', onClick: () => NativeUpdate.completeFlexibleUpdate() },
   });
 });
+
+await NativeUpdate.startFlexibleUpdate();
 ```
 
 ---
@@ -107,7 +107,7 @@ completeFlexibleUpdate(): Promise<void>
 
 Conclui uma atualização flexível: instala o APK baixado e reinicia o aplicativo. Chame somente depois do evento [`appUpdateReady`](./events#appupdateready).
 
-**Pode lançar** `PLATFORM_NOT_SUPPORTED` no iOS/web, `UPDATE_NOT_AVAILABLE` se não houver atualização preparada e `INSTALL_ERROR` se a instalação falhar na plataforma.
+**Pode lançar** `PLATFORM_NOT_SUPPORTED` no iOS/web, `UPDATE_NOT_AVAILABLE` se o download da atualização flexível ainda não terminou ou `UPDATE_FAILED` se a Play Store não conseguir concluir a instalação.
 
 ```typescript
 // In response to a user tapping "Restart now":
@@ -144,18 +144,18 @@ No iOS, abre `itms-apps://` com fallback para a URL HTTPS da App Store; no Andro
 
 | Código | Quando ocorre | O que fazer |
 |---|---|---|
-| `NETWORK_ERROR` | Sem conexão para a consulta | Guarde o último `AppUpdateInfo` e tente na próxima volta ao primeiro plano. |
-| `PLATFORM_NOT_SUPPORTED` | `startFlexibleUpdate` ou `completeFlexibleUpdate` no iOS | Verifique `Capacitor.getPlatform()` e use `openAppStore()` para iOS. |
-| `UPDATE_NOT_AVAILABLE` | Conclusão ou fluxo imediato antes de haver download | Condicione a `getAppUpdateInfo()` e `appUpdateReady`. |
-| `UPDATE_IN_PROGRESS` | Segundo fluxo iniciado antes do fim do primeiro | Confira `info.installStatus`; aguarde `INSTALLED` ou `FAILED`. |
-| `UPDATE_CANCELLED` | Pessoa recusou a Play Store | Mostre um aviso discreto e respeite a decisão nesta sessão. |
-| `INSTALL_ERROR` | Instalação pela Play Store falhou | Registre no monitoramento; tente depois ou use `openAppStore()`. |
-| `INVALID_CONFIG` | `openAppStore()` sem ID | Configure `appStoreId` e `packageName` em [configuração](./config). |
+| `UPDATE_CHECK_FAILED` | Falha na consulta à Play Store ou App Store | Tente novamente quando o app voltar ao primeiro plano; mantenha a versão atual utilizável. |
+| `UPDATE_NOT_ALLOWED` | A Play Store não permite o fluxo imediato ou flexível solicitado | Confira o sinalizador correspondente em `getAppUpdateInfo()` antes de iniciar. |
+| `UPDATE_NOT_AVAILABLE` | `completeFlexibleUpdate()` foi chamado antes do fim do download | Aguarde `appUpdateReady`. |
+| `UPDATE_FAILED` | A Play Store não conseguiu iniciar ou concluir a atualização | Registre a falha e ofereça `openAppStore()`. |
+| `PLATFORM_NOT_SUPPORTED` | `startFlexibleUpdate()` ou `completeFlexibleUpdate()` no iOS | Use `openAppStore()` para instalar pelo iOS. |
+| `APP_ID_REQUIRED` | Tentativa de abrir a App Store no iOS sem ID do app | Defina `appStoreId` em [configuração](./config). |
+| `OPEN_STORE_FAILED` | O dispositivo não conseguiu abrir a página da loja | Mostre a URL da loja como alternativa. |
 
-Veja a [referência de códigos de erro](../security/error-codes).
+A [referência de códigos de erro](../security/error-codes) lista o enum público do SDK. As rejeições da ponte nativa também podem usar os códigos desta tabela.
 
 ---
 
 <div className="nu-author-card">
-Métodos conferidos com <code>src/definitions.ts</code> do repositório do plugin em <strong>2026-05-10</strong>. Documentados pela equipe do Native Update.
+Métodos conferidos com a ponte nativa e <code>src/definitions.ts</code> do repositório do plugin em <strong>2026-12-03</strong>. Documentados pela equipe do Native Update.
 </div>

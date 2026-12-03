@@ -4,7 +4,7 @@ title: Core — कॉन्फ़िगरेशन (PluginInitConfig)
 description: ऐप शुरू होने पर NativeUpdate.initialize() को दिए PluginInitConfig के सभी फ़ील्ड — सर्वर, सुरक्षा, Live Update, App Update और समीक्षा।
 keywords: [PluginInitConfig, NativeUpdate.initialize, native-update config, capacitor update config, apiKey, publicKey]
 last_update:
-  date: 2026-08-05
+  date: 2026-12-03
   author: Native Update team
 ---
 
@@ -17,6 +17,8 @@ import type { PluginInitConfig } from 'native-update';
 ```
 
 हर सुविधा के अलग कॉन्फ़िगरेशन (`LiveUpdateConfig`, `AppUpdateConfig`, `AppReviewConfig`, `BackgroundUpdateConfig`, `SecurityConfig`) के लिए उनके संदर्भ पृष्ठ देखें। `initialize()` सपाट `PluginInitConfig` लेता है; पहली बार शुरू होने से पहले `configure()` अलग `UpdateConfig` को बदल सकता है।
+
+Android पर 5.0.1 से प्लगइन `capacitor.config.ts` के `plugins.NativeUpdate` फ़ील्ड भी पढ़ता है। पूरा नेटिव कॉन्फ़िगरेशन ब्लॉक JavaScript चलने से पहले प्लगइन शुरू कर देता है; `initialize()` हर फ़ील्ड का मान अलग से बदल सकता है। यह ब्लॉक ऐप के binary में शामिल होता है, इसलिए ऐप API key को डैशबोर्ड में उसी Android package और signing certificate तक सीमित करें। Web build `initialize()` को दिए मान इस्तेमाल करते हैं।
 
 ---
 
@@ -38,8 +40,8 @@ Production में अनिवार्य `string`; डिफ़ॉल्ट
 
 होस्ट की गई सेवा, या अपनी key जाँचने वाले सर्वर, के लिए अनिवार्य `string`; डिफ़ॉल्ट नहीं। डैशबोर्ड से मिली ऐप की API key। बैकएंड के हर अनुरोध में `X-API-Key` हेडर के रूप में भेजी जाती है।
 
-:::warning सहेजी नहीं जाती
-v2 से प्लगइन session के बीच API key **नहीं** सहेजता। Host ऐप हर `initialize()` कॉल में env या सुरक्षित storage से पढ़कर इसे स्पष्ट रूप से दे।
+:::warning अलग से सहेजी नहीं जाती
+प्लगइन API key को अपनी preferences में **अलग से नहीं** सहेजता। हर वेब शुरुआत पर key दें, या उसे Android Capacitor कॉन्फ़िगरेशन ब्लॉक में रखें। इसे क्लाइंट credential मानें और डैशबोर्ड में प्रतिबंध लगाएँ।
 :::
 
 ### `allowedHosts`
@@ -234,5 +236,5 @@ await NativeUpdate.initialize({
 ---
 
 <div className="nu-author-card">
-कॉन्फ़िगरेशन संदर्भ <strong>2026-05-11</strong> तक प्लगइन रिपॉज़िटरी की <code>src/definitions.ts</code> से सत्यापित है। Native Update टीम ने इसे लिखा है।
+कॉन्फ़िगरेशन संदर्भ <strong>2026-12-03</strong> तक प्लगइन रिपॉज़िटरी की <code>src/definitions.ts</code> से सत्यापित है। Native Update टीम ने इसे लिखा है।
 </div>

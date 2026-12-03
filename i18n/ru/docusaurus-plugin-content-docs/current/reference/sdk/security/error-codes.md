@@ -1,16 +1,16 @@
 ---
 sidebar_position: 2
 title: Безопасность — коды ошибок
-description: Полный каталог UpdateErrorCode в native-update для Live Update, App Update, App Review, фоновых обновлений и безопасности с рекомендациями по устранению.
+description: Коды UpdateErrorCode в native-update, включая используемые SDK коды и значения, оставленные для совместимости в версии 5.x.
 keywords: [UpdateErrorCode, коды ошибок native-update, NETWORK_ERROR, VERIFICATION_ERROR, SIGNATURE_ERROR, ошибки обновления capacitor]
 last_update:
-  date: 2026-05-11
+  date: 2026-12-03
   author: Native Update team
 ---
 
 # Безопасность — коды ошибок
 
-`UpdateErrorCode` перечисляет именованные категории ошибок SDK. Одни методы возвращают объект `UpdateError` в результате, другие отклоняют промис. Ошибки нативного моста и веба не всегда имеют одинаковую структуру JavaScript: перед чтением `code` проверьте неизвестное значение.
+`UpdateErrorCode` перечисляет именованные категории ошибок SDK. Шесть значений сохранены для совместимости, но SDK версии 5.x их не выдаёт; они отмечены ниже. Одни методы возвращают объект `UpdateError` в результате, другие отклоняют промис. Ошибки нативного моста и веба не всегда имеют одинаковую структуру JavaScript: перед чтением `code` проверьте неизвестное значение.
 
 ```typescript
 interface UpdateError {
@@ -94,7 +94,7 @@ try {
 
 | Код | Значение | Когда возникает | Что делать |
 |---|---|---|---|
-| `PERMISSION_DENIED` | `'PERMISSION_DENIED'` | ОС отказала в операции, требующей разрешения | Изучить ответ метода и платформы перед повторным запросом. Для периодических проверок WorkManager разрешение на точный будильник не требуется. |
+| `PERMISSION_DENIED` | `'PERMISSION_DENIED'` | Зарезервирован; SDK версии 5.x его не выдаёт | Проверяйте ошибку платформы напрямую. |
 
 ---
 
@@ -102,9 +102,9 @@ try {
 
 | Код | Значение | Когда возникает | Что делать |
 |---|---|---|---|
-| `UPDATE_NOT_AVAILABLE` | `'UPDATE_NOT_AVAILABLE'` | Вызвано завершение или немедленное обновление без доступной загрузки | Сначала проверить `getAppUpdateInfo()` и дождаться `appUpdateReady`. |
-| `UPDATE_IN_PROGRESS` | `'UPDATE_IN_PROGRESS'` | Запущен второй сценарий до завершения первого | Проверить `info.installStatus` и дождаться `INSTALLED` или `FAILED`. |
-| `UPDATE_CANCELLED` | `'UPDATE_CANCELLED'` | Пользователь отклонил запрос Play | Показать ненавязчивое сообщение и уважать решение до конца сеанса. |
+| `UPDATE_NOT_AVAILABLE` | `'UPDATE_NOT_AVAILABLE'` | `completeFlexibleUpdate()` вызван до завершения загрузки Play или запрошен отсутствующий OTA-пакет | Дождитесь `appUpdateReady` или сначала проверьте наличие нового OTA-пакета. |
+| `UPDATE_IN_PROGRESS` | `'UPDATE_IN_PROGRESS'` | Зарезервирован; SDK версии 5.x его не выдаёт | Проверяйте `info.installStatus`. |
+| `UPDATE_CANCELLED` | `'UPDATE_CANCELLED'` | Зарезервирован; SDK версии 5.x его не выдаёт | Обрабатывайте результат отмены Google Play напрямую. |
 | `PLATFORM_NOT_SUPPORTED` | `'PLATFORM_NOT_SUPPORTED'` | Метод Android вызван на iOS или вебе либо на устройстве без GMS | Проверить `Capacitor.getPlatform()` и флаги `getAppUpdateInfo()`. |
 
 ---
@@ -113,9 +113,9 @@ try {
 
 | Код | Значение | Когда возникает | Что делать |
 |---|---|---|---|
-| `REVIEW_NOT_SUPPORTED` | `'REVIEW_NOT_SUPPORTED'` | Нет Play Services, StoreKit или `webReviewUrl` на вебе | Открыть `webReviewUrl` в браузере. |
-| `QUOTA_EXCEEDED` | `'QUOTA_EXCEEDED'` | Платформа сообщила об исчерпании своей квоты | Не показывать ошибку; позже квота восстановится. |
-| `CONDITIONS_NOT_MET` | `'CONDITIONS_NOT_MET'` | Запрос заблокирован ограничениями плагина, например `minimumDaysSinceInstall` | Не показывать ошибку; соблюдайте ограничение. |
+| `REVIEW_NOT_SUPPORTED` | `'REVIEW_NOT_SUPPORTED'` | Зарезервирован; SDK версии 5.x его не выдаёт | Проверяйте `canRequestReview()` и указанную причину. |
+| `QUOTA_EXCEEDED` | `'QUOTA_EXCEEDED'` | Зарезервирован; SDK версии 5.x его не выдаёт | Проверяйте результат запроса оценки; Play не раскрывает счётчик квоты. |
+| `CONDITIONS_NOT_MET` | `'CONDITIONS_NOT_MET'` | Зарезервирован; SDK версии 5.x его не выдаёт | Проверяйте `canRequestReview()` и указанную причину. |
 
 ---
 
@@ -166,5 +166,5 @@ try {
 ---
 
 <div className="nu-author-card">
-Коды ошибок сверены с <code>src/definitions.ts</code> в репозитории плагина по состоянию на <strong>2026-05-11</strong>. Документация команды Native Update.
+Коды ошибок сверены с <code>src/definitions.ts</code> по состоянию на <strong>3 декабря 2026 г.</strong> Документация команды Native Update.
 </div>

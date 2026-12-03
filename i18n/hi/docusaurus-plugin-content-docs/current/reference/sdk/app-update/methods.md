@@ -4,7 +4,7 @@ title: App Update — तरीके
 description: पाँच App Update तरीकों की सिग्नेचर, परिणाम, प्लेटफ़ॉर्म व्यवहार, त्रुटियाँ और उपयोग उदाहरण।
 keywords: [getAppUpdateInfo, performImmediateUpdate, startFlexibleUpdate, completeFlexibleUpdate, openAppStore, native-update methods]
 last_update:
-  date: 2026-05-10
+  date: 2026-12-03
   author: Native Update team
 ---
 
@@ -24,7 +24,7 @@ import { NativeUpdate } from 'native-update';
 getAppUpdateInfo(): Promise<AppUpdateInfo>
 ```
 
-केवल पढ़ने वाली जाँच। नया बाइनरी संस्करण उपलब्ध है या नहीं, कौन-से Play फ़्लो अनुमत हैं, और flexible डाउनलोड चल रहा हो तो उसकी स्थिति लौटाता है। [`AppUpdateInfo`](./types#appupdateinfo) में `updateAvailable`, `currentVersion` और प्लेटफ़ॉर्म के अनुसार वैकल्पिक फ़ील्ड हैं। Android का `availableVersion` Play का संस्करण **कोड** है; iOS App Store की संस्करण स्ट्रिंग लौटाता है। नेटवर्क पर `NETWORK_ERROR` और Play Services रहित Android जैसे प्लेटफ़ॉर्म पर `PLATFORM_NOT_SUPPORTED` आ सकता है।
+केवल पढ़ने वाली जाँच। नया बाइनरी संस्करण उपलब्ध है या नहीं, कौन-से Play फ़्लो अनुमत हैं, और flexible डाउनलोड चल रहा हो तो उसकी स्थिति लौटाता है। [`AppUpdateInfo`](./types#appupdateinfo) में `updateAvailable`, `currentVersion` और प्लेटफ़ॉर्म के अनुसार वैकल्पिक फ़ील्ड हैं। Android का `availableVersion` Play का संस्करण **कोड** है; iOS App Store की संस्करण स्ट्रिंग लौटाता है। Play या App Store की जाँच विफल होने पर `UPDATE_CHECK_FAILED` मिलता है। Android पर Play अपडेट उपलब्ध न हो तो `updateAvailable: false` लौटता है।
 
 ```typescript
 const info = await NativeUpdate.getAppUpdateInfo();
@@ -63,13 +63,11 @@ if (info.updateAvailable && info.immediateUpdateAllowed && info.updatePriority >
 startFlexibleUpdate(): Promise<void>
 ```
 
-Google Play का पृष्ठभूमि डाउनलोड शुरू करता है। उपयोगकर्ता छोटा Play डायलॉग स्वीकार करता है और ऐप इस्तेमाल करते हुए डाउनलोड चलता है। पूरा होने पर [`appUpdateReady`](./events#appupdateready) आता है; तब [`completeFlexibleUpdate()`](#completeflexibleupdate) चलाएँ। प्रतिशत UI के लिए [`appUpdateProgress`](./events#appupdateprogress) सुनें।
+Google Play का पृष्ठभूमि डाउनलोड शुरू करता है। उपयोगकर्ता छोटा Play डायलॉग स्वीकार करता है और ऐप इस्तेमाल करते हुए डाउनलोड चलता है। पूरा होने पर [`appUpdateReady`](./events#appupdateready) आता है; तब [`completeFlexibleUpdate()`](#completeflexibleupdate) चलाएँ। डाउनलोड शुरू करने से **पहले** `appUpdateReady` और प्रतिशत UI के लिए [`appUpdateProgress`](./events#appupdateprogress) के listener जोड़ें, ताकि शुरुआती या जल्दी आए इवेंट न छूटें।
 
 iOS में यह Play फ़्लो नहीं है, इसलिए नेटिव ब्रिज मना करता है। वेब व्यवहार अलग है; ब्राउज़र साइट अपडेट करने के लिए इसे न लें। Android पर प्राथमिकता 1–4 के गैर-ज़रूरी सुधारों में उपयोगी।
 
 ```typescript
-await NativeUpdate.startFlexibleUpdate();
-
 const handle = await NativeUpdate.addListener('appUpdateProgress', ({ percent }) => {
   setUpdatePercent(percent);
 });
@@ -79,6 +77,8 @@ const ready = await NativeUpdate.addListener('appUpdateReady', () => {
     action: { label: 'Restart', onClick: () => NativeUpdate.completeFlexibleUpdate() },
   });
 });
+
+await NativeUpdate.startFlexibleUpdate();
 ```
 
 ## `completeFlexibleUpdate()` {#completeflexibleupdate}
@@ -87,7 +87,7 @@ const ready = await NativeUpdate.addListener('appUpdateReady', () => {
 completeFlexibleUpdate(): Promise<void>
 ```
 
-डाउनलोड हुआ flexible APK लागू कराकर ऐप दोबारा शुरू करता है। केवल [`appUpdateReady`](./events#appupdateready) के बाद चलाएँ। iOS/वेब पर `PLATFORM_NOT_SUPPORTED`, तैयार डाउनलोड न हो तो `UPDATE_NOT_AVAILABLE`, और Play इंस्टॉल विफल हो तो `INSTALL_ERROR` मिलता है।
+डाउनलोड हुआ flexible APK लागू कराकर ऐप दोबारा शुरू करता है। केवल [`appUpdateReady`](./events#appupdateready) के बाद चलाएँ। iOS/वेब पर `PLATFORM_NOT_SUPPORTED`, तैयार डाउनलोड न हो तो `UPDATE_NOT_AVAILABLE`, और Play इंस्टॉल पूरा न कर सके तो `UPDATE_FAILED` मिलता है।
 
 ```typescript
 // In response to a user tapping "Restart now":
@@ -114,16 +114,16 @@ iOS पहले `itms-apps://`, फिर HTTPS App Store फ़ॉलबैक
 
 | कोड | स्थिति | कदम |
 |---|---|---|
-| `NETWORK_ERROR` | स्टोर जाँच तक पहुँच नहीं | पिछली `AppUpdateInfo` रखें; अगली बार सामने आने पर जाँचें। |
-| `PLATFORM_NOT_SUPPORTED` | iOS पर flexible तरीका | `Capacitor.getPlatform()` से शाखा चुनें; iOS पर `openAppStore()`। |
-| `UPDATE_NOT_AVAILABLE` | डाउनलोड से पहले complete या immediate | `getAppUpdateInfo()` और `appUpdateReady` से जाँचें। |
-| `UPDATE_IN_PROGRESS` | पहला फ़्लो पूरा होने से पहले दूसरा | `info.installStatus` देखें; `INSTALLED` या `FAILED` तक रुकें। |
-| `UPDATE_CANCELLED` | Play डायलॉग अस्वीकार | बिना बाधा वाला बैनर दें; इस सत्र में निर्णय मानें। |
-| `INSTALL_ERROR` | Play इंस्टॉल विफल | निगरानी में दर्ज करें; थोड़ी देर बाद पुनः प्रयास या `openAppStore()`। |
-| `INVALID_CONFIG` | `openAppStore()` को ID नहीं मिली | [कॉन्फ़िगरेशन](./config) में `appStoreId` और `packageName` दें। |
+| `UPDATE_CHECK_FAILED` | Play या App Store में जाँच विफल | अगली बार ऐप सामने आने पर फिर जाँचें; मौजूदा ऐप का उपयोग जारी रहने दें। |
+| `UPDATE_NOT_ALLOWED` | Play ने माँगा गया तत्काल या flexible प्रवाह अनुमति नहीं दिया | शुरू करने से पहले `getAppUpdateInfo()` का संबंधित flag जाँचें। |
+| `UPDATE_NOT_AVAILABLE` | Play का डाउनलोड पूरा होने से पहले `completeFlexibleUpdate()` चला | `appUpdateReady` की प्रतीक्षा करें। |
+| `UPDATE_FAILED` | Play अपडेट शुरू या पूरा नहीं कर सका | त्रुटि दर्ज करें और `openAppStore()` का विकल्प दें। |
+| `PLATFORM_NOT_SUPPORTED` | iOS पर `startFlexibleUpdate()` या `completeFlexibleUpdate()` चलाया | iOS इंस्टॉलेशन के लिए `openAppStore()` इस्तेमाल करें। |
+| `APP_ID_REQUIRED` | App Store ID के बिना iOS App Store खोलने की कोशिश | [कॉन्फ़िगरेशन](./config) में `appStoreId` सेट करें। |
+| `OPEN_STORE_FAILED` | डिवाइस स्टोर पृष्ठ नहीं खोल सका | विकल्प के रूप में स्टोर URL दिखाएँ। |
 
-पूरा सेट [त्रुटि कोड संदर्भ](../security/error-codes) में है।
+[त्रुटि कोड संदर्भ](../security/error-codes) में सार्वजनिक SDK enum दिया गया है। नेटिव bridge की अस्वीकृति इस तालिका के कोड भी इस्तेमाल कर सकती है।
 
 <div className="nu-author-card">
-तरीकों का संदर्भ प्लगइन रिपॉज़िटरी के <code>src/definitions.ts</code> से <strong>2026-05-10</strong> को मिलाया गया था। दस्तावेज़: Native Update team।
+तरीकों का संदर्भ नेटिव ब्रिज और <code>src/definitions.ts</code> से <strong>3 दिसंबर 2026</strong> को मिलाया गया। दस्तावेज़: Native Update team।
 </div>

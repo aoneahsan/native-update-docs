@@ -4,7 +4,7 @@ title: App Update — Méthodes
 description: "Référence des cinq méthodes App Update de native-update : getAppUpdateInfo, performImmediateUpdate, startFlexibleUpdate, completeFlexibleUpdate et openAppStore."
 keywords: [getAppUpdateInfo, performImmediateUpdate, startFlexibleUpdate, completeFlexibleUpdate, openAppStore]
 last_update:
-  date: 2026-05-10
+  date: 2026-12-03
   author: Native Update team
 ---
 
@@ -30,7 +30,7 @@ Cette méthode en lecture seule indique si une mise à jour est disponible, quel
 
 **Renvoie** [`AppUpdateInfo`](./types#appupdateinfo) : `updateAvailable`, `currentVersion` et des champs facultatifs selon la plateforme. Android renvoie un **code** de version Play dans `availableVersion` ; iOS renvoie une chaîne de version du catalogue Apple.
 
-**Peut lancer** `NETWORK_ERROR` si la recherche n’a pas de connexion, ou `PLATFORM_NOT_SUPPORTED` si la plateforme ne prend pas l’appel en charge, par exemple un appareil Android sans Play Services.
+**Peut lancer** `UPDATE_CHECK_FAILED` si la recherche dans Play ou l’App Store échoue. Sur Android, si aucune mise à jour Play n’est proposée, la méthode renvoie `updateAvailable: false`.
 
 ```typescript
 const info = await NativeUpdate.getAppUpdateInfo();
@@ -86,17 +86,17 @@ Sur iOS, le pont natif refuse cette méthode, car l’App Store ne propose pas l
 **Adapté aux** améliorations et corrections non urgentes (priorités 1 à 4).
 
 ```typescript
-await NativeUpdate.startFlexibleUpdate();
-
 const handle = await NativeUpdate.addListener('appUpdateProgress', ({ percent }) => {
   setUpdatePercent(percent);
 });
 
 const ready = await NativeUpdate.addListener('appUpdateReady', () => {
-  showSnackbar('Update ready — restart to apply', {
-    action: { label: 'Restart', onClick: () => NativeUpdate.completeFlexibleUpdate() },
+  showSnackbar('Mise à jour prête — redémarrez pour l’installer', {
+    action: { label: 'Redémarrer', onClick: () => NativeUpdate.completeFlexibleUpdate() },
   });
 });
+
+await NativeUpdate.startFlexibleUpdate();
 ```
 
 ---
@@ -109,7 +109,7 @@ completeFlexibleUpdate(): Promise<void>
 
 Termine une mise à jour flexible : Play installe l’APK téléchargé puis relance l’application. Appelez-la seulement après l’événement [`appUpdateReady`](./events#appupdateready).
 
-**Peut lancer** `PLATFORM_NOT_SUPPORTED` sur iOS ou web, `UPDATE_NOT_AVAILABLE` sans mise à jour flexible prête, ou `INSTALL_ERROR` si l’installation échoue.
+**Peut lancer** `PLATFORM_NOT_SUPPORTED` sur iOS ou web, `UPDATE_NOT_AVAILABLE` si aucune mise à jour flexible n’est téléchargée, ou `UPDATE_FAILED` si Play ne peut pas terminer l’installation.
 
 ```typescript
 // Après une action « Redémarrer maintenant » :
@@ -146,18 +146,18 @@ iOS ouvre une adresse `itms-apps://`, avec repli vers HTTPS. Android ouvre `mark
 
 | Code | Situation | Action |
 |---|---|---|
-| `NETWORK_ERROR` | Recherche sans connexion. | Conservez le dernier `AppUpdateInfo` et réessayez au retour au premier plan. |
-| `PLATFORM_NOT_SUPPORTED` | `startFlexibleUpdate` ou `completeFlexibleUpdate` sur iOS. | Vérifiez `Capacitor.getPlatform()` et utilisez `openAppStore()` sur iOS. |
-| `UPDATE_NOT_AVAILABLE` | Complétion ou mise à jour immédiate sans mise à jour disponible. | Vérifiez `getAppUpdateInfo()` et, pour le mode flexible, attendez `appUpdateReady`. |
-| `UPDATE_IN_PROGRESS` | Un second parcours démarre avant la fin du premier. | Vérifiez `info.installStatus` et attendez `INSTALLED` ou `FAILED`. |
-| `UPDATE_CANCELLED` | La personne refuse l’invitation Play. | Respectez son choix pour la session ; affichez au besoin une bannière discrète. |
-| `INSTALL_ERROR` | L’installation Play échoue. | Consignez l’erreur, réessayez après un délai ou ouvrez la page du store. |
-| `INVALID_CONFIG` | `openAppStore()` sans identifiant utilisable. | Renseignez la [configuration](./config) adaptée à la plateforme. |
+| `UPDATE_CHECK_FAILED` | La recherche sur Play ou l’App Store échoue. | Réessayez au prochain retour au premier plan ; laissez l’application utilisable. |
+| `UPDATE_NOT_ALLOWED` | Play n’autorise pas le parcours immédiat ou flexible demandé. | Vérifiez le champ correspondant de `getAppUpdateInfo()` avant de lancer le parcours. |
+| `UPDATE_NOT_AVAILABLE` | `completeFlexibleUpdate()` est appelé avant la fin du téléchargement par Play. | Attendez `appUpdateReady`. |
+| `UPDATE_FAILED` | Play ne peut pas démarrer ou terminer la mise à jour. | Signalez l’erreur et proposez `openAppStore()`. |
+| `PLATFORM_NOT_SUPPORTED` | `startFlexibleUpdate()` ou `completeFlexibleUpdate()` est appelé sur iOS. | Utilisez `openAppStore()` pour installer la mise à jour sur iOS. |
+| `APP_ID_REQUIRED` | Ouverture de l’App Store sur iOS sans identifiant d’application. | Renseignez `appStoreId` dans la [configuration](./config). |
+| `OPEN_STORE_FAILED` | L’appareil ne peut pas ouvrir la page du store. | Proposez l’URL du store comme solution de repli. |
 
-La [référence des codes d’erreur](../security/error-codes) contient la liste complète.
+La [référence des codes d’erreur](../security/error-codes) énumère les valeurs publiques du SDK. Les rejets du pont natif peuvent aussi utiliser les codes du tableau ci-dessus.
 
 ---
 
 <div className="nu-author-card">
-Référence vérifiée dans <code>src/definitions.ts</code> du dépôt du plugin au <strong>10 mai 2026</strong>. Documentation de l’équipe Native Update.
+Référence vérifiée dans le pont natif et <code>src/definitions.ts</code> au <strong>3 décembre 2026</strong>. Documentation de l’équipe Native Update.
 </div>

@@ -4,7 +4,7 @@ title: App Update — Methods
 description: Reference for all 5 App Update API methods in native-update — getAppUpdateInfo, performImmediateUpdate, startFlexibleUpdate, completeFlexibleUpdate, openAppStore. Each entry includes signature, parameters, errors, and a runnable example.
 keywords: [getAppUpdateInfo, performImmediateUpdate, startFlexibleUpdate, completeFlexibleUpdate, openAppStore, native-update methods]
 last_update:
-  date: 2026-05-10
+  date: 2026-12-03
   author: Native Update team
 ---
 
@@ -30,7 +30,7 @@ The single read-only call. Returns whether an update is available, what flows ar
 
 **Returns** [`AppUpdateInfo`](./types#appupdateinfo) — `updateAvailable`, `currentVersion` and platform-dependent optional fields. Android reports a Play version **code** as `availableVersion`; iOS reports a version string from Apple's catalogue.
 
-**Throws** `NETWORK_ERROR` (no connectivity to the lookup endpoint), `PLATFORM_NOT_SUPPORTED` (e.g. Android device without Play Services).
+**Throws** `UPDATE_CHECK_FAILED` when the Play or App Store lookup fails. An Android device without a Play update available returns `updateAvailable: false`.
 
 ```typescript
 const info = await NativeUpdate.getAppUpdateInfo();
@@ -86,8 +86,6 @@ On iOS, the native bridge rejects this method because App Store downloads do not
 **Best for**: non-critical improvements, bug fixes (priority 1–4).
 
 ```typescript
-await NativeUpdate.startFlexibleUpdate();
-
 const handle = await NativeUpdate.addListener('appUpdateProgress', ({ percent }) => {
   setUpdatePercent(percent);
 });
@@ -97,6 +95,8 @@ const ready = await NativeUpdate.addListener('appUpdateReady', () => {
     action: { label: 'Restart', onClick: () => NativeUpdate.completeFlexibleUpdate() },
   });
 });
+
+await NativeUpdate.startFlexibleUpdate();
 ```
 
 ---
@@ -109,7 +109,7 @@ completeFlexibleUpdate(): Promise<void>
 
 Finishes a flexible update — applies the downloaded APK and relaunches the app. Call this only after the [`appUpdateReady`](./events#appupdateready) event fires.
 
-**Throws** `PLATFORM_NOT_SUPPORTED` on iOS / web, `UPDATE_NOT_AVAILABLE` if no flexible update is staged, `INSTALL_ERROR` on platform-side install failure.
+**Throws** `PLATFORM_NOT_SUPPORTED` on iOS / web, `UPDATE_NOT_AVAILABLE` if no flexible update is downloaded, or `UPDATE_FAILED` if Play cannot complete installation.
 
 ```typescript
 // In response to a user tapping "Restart now":
@@ -146,18 +146,18 @@ On iOS this opens an `itms-apps://` destination, with an HTTPS App Store fallbac
 
 | Code | When you see it | What to do |
 |---|---|---|
-| `NETWORK_ERROR` | No connectivity for the lookup call | Cache the last `AppUpdateInfo`; retry on next foreground. |
-| `PLATFORM_NOT_SUPPORTED` | Calling `startFlexibleUpdate` or `completeFlexibleUpdate` on iOS | Branch on `Capacitor.getPlatform()`; use `openAppStore()` for iOS installation. |
-| `UPDATE_NOT_AVAILABLE` | Calling complete / immediate before a download exists | Always gate behind `getAppUpdateInfo()` + `appUpdateReady` event. |
-| `UPDATE_IN_PROGRESS` | Triggering a second flow before the first completes | Inspect `info.installStatus`; wait for `INSTALLED` / `FAILED`. |
-| `UPDATE_CANCELLED` | User declined the Play prompt | Surface a non-blocking banner; respect their choice for the session. |
-| `INSTALL_ERROR` | Play install step failed | Log to your monitoring; retry after a short delay or fall back to `openAppStore()`. |
-| `INVALID_CONFIG` | `openAppStore()` called without an ID | Configure `appStoreId` and `packageName` in [config](./config). |
+| `UPDATE_CHECK_FAILED` | Play or App Store lookup failed | Retry on the next foreground; keep the current app usable. |
+| `UPDATE_NOT_ALLOWED` | Play does not permit the requested immediate or flexible flow | Check the matching `getAppUpdateInfo()` flag before starting it. |
+| `UPDATE_NOT_AVAILABLE` | `completeFlexibleUpdate()` ran before Play finished downloading | Wait for `appUpdateReady`. |
+| `UPDATE_FAILED` | Play could not start or complete the update | Report the error and offer `openAppStore()`. |
+| `PLATFORM_NOT_SUPPORTED` | Calling `startFlexibleUpdate()` or `completeFlexibleUpdate()` on iOS | Use `openAppStore()` for iOS installation. |
+| `APP_ID_REQUIRED` | Opening the iOS App Store without an app ID | Set `appStoreId` in [config](./config). |
+| `OPEN_STORE_FAILED` | The device could not open its store page | Show the store URL as a fallback. |
 
-The full code list is in the [error code reference](../security/error-codes).
+The [error code reference](../security/error-codes) lists the public SDK enum. Native bridge rejections can also use the codes in this table.
 
 ---
 
 <div className="nu-author-card">
-Method reference verified against <code>src/definitions.ts</code> in the plugin repo as of <strong>2026-05-10</strong>. Documented by the Native Update team.
+Method reference verified against the plugin bridge and <code>src/definitions.ts</code> as of <strong>2026-12-03</strong>. Documented by the Native Update team.
 </div>

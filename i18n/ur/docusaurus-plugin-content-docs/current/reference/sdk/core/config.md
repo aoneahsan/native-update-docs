@@ -4,7 +4,7 @@ title: 'Core — ترتیب (PluginInitConfig)'
 description: 'PluginInitConfig کی ہر فیلڈ کی وضاحت؛ ایپ کے آغاز پر NativeUpdate.initialize() کو دی جانے والی واحد ترتیب، سرور، سلامتی، Live Update، App Update اور review کے اختیارات سمیت۔'
 keywords: [PluginInitConfig, NativeUpdate.initialize, native-update config, capacitor update config, apiKey, publicKey]
 last_update:
-  date: 2026-08-05
+  date: 2026-12-03
   author: Native Update team
 ---
 
@@ -17,6 +17,8 @@ import type { PluginInitConfig } from 'native-update';
 ```
 
 ہر خصوصیت کی الگ ترتیب (`LiveUpdateConfig`، `AppUpdateConfig`، `AppReviewConfig`، `BackgroundUpdateConfig`، `SecurityConfig`) کے لیے اس کے حوالہ جاتی صفحات دیکھیں۔ `initialize()`، براہ راست `PluginInitConfig` کی فیلڈز لیتا ہے؛ آغاز سے پہلے `configure()` الگ `UpdateConfig` ساخت کو تبدیل کر سکتا ہے۔
+
+ورژن 5.0.1 سے Android پلگ اِن `capacitor.config.ts` کے `plugins.NativeUpdate` بلاک کو بھی پڑھتا ہے۔ مکمل مقامی ترتیب JavaScript چلنے سے پہلے پلگ اِن شروع کر دیتی ہے؛ اس کے بعد `initialize()` میں دی گئی قدر متعلقہ فیلڈ کو بدل دیتی ہے۔ یہ بلاک ایپ میں شامل ہوتا ہے، اس لیے ڈیش بورڈ میں ایپ API key کو اسی Android package اور signing certificate تک محدود کریں۔ ویب build میں `initialize()` کی قدریں استعمال ہوتی ہیں۔
 
 ---
 
@@ -62,8 +64,8 @@ Native Update سرور کی جاری کردہ ایپ UUID۔ یہ `capacitor.conf
 
 Native Update dashboard، یا آپ کے اپنے سرور، کی جاری کردہ ایپ سے منسلک API key۔ بیک اینڈ کی ہر درخواست میں `X-API-Key` ہیڈر کے طور پر جاتی ہے۔
 
-:::warning مستقل محفوظ نہیں ہوتی
-v2 سے پلگ اِن API key کو سیشنز کے درمیان **محفوظ نہیں** رکھتا۔ میزبان ایپ ہر `initialize()` پر اسے دوبارہ دے۔ env یا محفوظ اسٹوریج سے پڑھ کر واضح طور پر فراہم کریں۔
+:::warning الگ سے محفوظ نہیں ہوتی
+پلگ اِن API key کو اپنی preferences میں محفوظ نہیں کرتا۔ ہر ویب آغاز پر اسے فراہم کریں، یا Android کے Capacitor config بلاک میں شامل کریں۔ اسے client credential سمجھیں اور ڈیش بورڈ میں اس کی پابندیاں لگائیں۔
 :::
 
 ### `allowedHosts`
@@ -400,5 +402,5 @@ await NativeUpdate.initialize({
 ---
 
 <div className="nu-author-card">
-اس ترتیب کی پلگ اِن ریپو میں <code>src/definitions.ts</code> سے <strong>2026-05-11</strong> کو تصدیق کی گئی تھی۔ Native Update ٹیم کی تحریر۔
+اس ترتیب کی پلگ اِن ریپو میں <code>src/definitions.ts</code> سے <strong>3 دسمبر 2026</strong> کو تصدیق کی گئی۔ Native Update ٹیم کی تحریر۔
 </div>

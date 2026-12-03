@@ -4,7 +4,7 @@ title: "App Update — Methods"
 description: "native-update App Update API کے پانچوں methods، ان کی signatures، parameters، errors اور مثالیں۔"
 keywords: [getAppUpdateInfo, performImmediateUpdate, startFlexibleUpdate, completeFlexibleUpdate, openAppStore, native-update methods]
 last_update:
-  date: 2026-05-10
+  date: 2026-12-03
   author: Native Update team
 ---
 
@@ -26,11 +26,11 @@ import { NativeUpdate } from 'native-update';
 getAppUpdateInfo(): Promise<AppUpdateInfo>
 ```
 
-یہ واحد read-only کال ہے۔ نئی ریلیز کی دستیابی، اس کے جائز flows اور جاری flexible update کی store-managed progress بتاتی ہے۔
+یہ واحد read-only کال ہے۔ یہ بتاتی ہے کہ اسٹور اپ ڈیٹ دستیاب ہے یا نہیں، کون سے flows کی اجازت ہے، اور flexible download جاری ہو تو اس کی پیش رفت کیا ہے۔
 
-**نتیجہ:** [`AppUpdateInfo`](./types#appupdateinfo) — `updateAvailable`، `currentVersion`، `availableVersion`، `updatePriority`، `immediateUpdateAllowed`، `flexibleUpdateAllowed`، `clientVersionStalenessDays`، `installStatus`، `bytesDownloaded`، `totalBytesToDownload`۔
+**نتیجہ:** [`AppUpdateInfo`](./types#appupdateinfo) — `updateAvailable`، `currentVersion` اور پلیٹ فارم کے مطابق اختیاری فیلڈز۔ Android میں `availableVersion`، Play کا ورژن **کوڈ** ہے؛ iOS میں یہ Apple کی فہرست سے ملی ورژن اسٹرنگ ہے۔
 
-**خرابیاں:** `NETWORK_ERROR` (lookup endpoint تک رابطہ نہیں)، `PLATFORM_NOT_SUPPORTED` (مثلاً Play Services کے بغیر Android)۔
+**خرابی:** Play یا App Store کی تلاش ناکام ہو تو `UPDATE_CHECK_FAILED`۔ Android پر Play اپ ڈیٹ نہ ملے تو `updateAvailable: false` لوٹتا ہے۔
 
 ```typescript
 const info = await NativeUpdate.getAppUpdateInfo();
@@ -42,7 +42,7 @@ console.log(`Priority: ${info.updatePriority ?? 'n/a'}`);
 console.log(`Stale for ${info.clientVersionStalenessDays ?? 0} days`);
 ```
 
-کال ہلکی اور idempotent ہے؛ cold start، resume یا timer پر کی جا سکتی ہے۔
+cold start یا resume پر ورژن کا فیصلہ درکار ہو تو یہ کال کریں۔ بار بار چلنے والا timer نہ لگائیں۔
 
 ---
 
@@ -52,9 +52,7 @@ console.log(`Stale for ${info.clientVersionStalenessDays ?? 0} days`);
 performImmediateUpdate(): Promise<void>
 ```
 
-Google Play کا **پوری اسکرین پر روکنے والا** update flow شروع کرتا ہے۔ صارف کو Play کا “Update” / “Cancel” dialog ملتا ہے؛ “Cancel” سے ایپ بند ہوتی ہے۔ کامیاب تنصیب پر ایپ نئی binary سے دوبارہ کھلتی ہے۔
-
-**خرابیاں:** iOS/web پر `PLATFORM_NOT_SUPPORTED`، update نہ ہو تو `UPDATE_NOT_AVAILABLE`، اور flexible update پہلے سے چل رہی ہو تو `UPDATE_IN_PROGRESS`۔
+Android پر Google Play کا فوری اپ ڈیٹ flow شروع کرتا ہے، بشرطیکہ Play اس کی اجازت دے۔ iOS پر پلگ اِن App Store کا صفحہ کھولتا ہے۔ یہ flow موجودہ اسکرین میں خلل ڈال سکتا ہے، اس لیے پہلے جاری کام محفوظ کریں۔ ویب پر یہ binary update کا راستہ نہیں ہے۔ Android پر `immediateUpdateAllowed` چیک کریں۔
 
 **موزوں استعمال:** سیکیورٹی patch، server contract کی اہم تبدیلی یا data integrity درستگی (priority 5)۔
 
@@ -65,8 +63,8 @@ if (info.updateAvailable && info.immediateUpdateAllowed && info.updatePriority >
 }
 ```
 
-:::warning منسوخی ایپ بند کرتی ہے
-صارف “Cancel” دبائے تو Play ایپ process بند کرتا ہے۔ اس کال سے پہلے جاری state مستقل storage میں محفوظ کریں۔
+:::warning جاری کام محفوظ کریں
+فوری اپ ڈیٹ موجودہ اسکرین روک سکتا ہے۔ پہلے کی گئی تبدیلیاں محفوظ کریں اور صارف کی منسوخی کے بعد واپسی سنبھالیں۔
 :::
 
 ---
@@ -79,22 +77,22 @@ startFlexibleUpdate(): Promise<void>
 
 Google Play کا **پس منظر میں download** والا flow شروع کرتا ہے۔ صارف چھوٹا Play dialog قبول کرتا ہے، پھر ایپ استعمال کرتے ہوئے download جاری رہتا ہے۔ مکمل ہونے پر SDK [`appUpdateReady`](./events#appupdateready) event بھیجتا ہے؛ پھر [`completeFlexibleUpdate()`](#completeflexibleupdate) کال کریں۔ Progress UI کے لیے [`appUpdateProgress`](./events#appupdateprogress) سنیں۔
 
-**خرابیاں:** iOS/web پر `PLATFORM_NOT_SUPPORTED`، پھر `UPDATE_NOT_AVAILABLE` یا `UPDATE_IN_PROGRESS`۔
+iOS پر مقامی پل یہ method مسترد کرتا ہے، کیونکہ App Store میں Play والا flexible flow نہیں ہوتا۔ ویب deployment کے لیے اسے استعمال نہ کریں۔
 
 **موزوں استعمال:** غیر فوری بہتری اور درستگیاں (priority 1–4)۔
 
 ```typescript
-await NativeUpdate.startFlexibleUpdate();
-
 const handle = await NativeUpdate.addListener('appUpdateProgress', ({ percent }) => {
   setUpdatePercent(percent);
 });
 
 const ready = await NativeUpdate.addListener('appUpdateReady', () => {
-  showSnackbar('Update ready — restart to apply', {
-    action: { label: 'Restart', onClick: () => NativeUpdate.completeFlexibleUpdate() },
+  showSnackbar('اپ ڈیٹ تیار ہے — لاگو کرنے کے لیے ایپ دوبارہ کھولیں', {
+    action: { label: 'دوبارہ کھولیں', onClick: () => NativeUpdate.completeFlexibleUpdate() },
   });
 });
+
+await NativeUpdate.startFlexibleUpdate();
 ```
 
 ---
@@ -107,12 +105,12 @@ completeFlexibleUpdate(): Promise<void>
 
 مکمل ڈاؤن لوڈ شدہ APK لگا کر ایپ دوبارہ کھولتا ہے۔ صرف [`appUpdateReady`](./events#appupdateready) کے بعد کال کریں۔
 
-**خرابیاں:** iOS/web پر `PLATFORM_NOT_SUPPORTED`، کوئی flexible update تیار نہ ہو تو `UPDATE_NOT_AVAILABLE`، platform تنصیب ناکام ہو تو `INSTALL_ERROR`۔
+**خرابیاں:** iOS/web پر `PLATFORM_NOT_SUPPORTED`، کوئی flexible update ڈاؤن لوڈ نہ ہوئی ہو تو `UPDATE_NOT_AVAILABLE`، اور Play تنصیب مکمل نہ کر سکے تو `UPDATE_FAILED`۔
 
 ```typescript
-// In response to a user tapping "Restart now":
+// "اب دوبارہ کھولیں" دبانے کے بعد:
 await NativeUpdate.completeFlexibleUpdate();
-// Process exits and relaunches.
+// ایپ بند ہو کر دوبارہ کھلتی ہے۔
 ```
 
 ---
@@ -123,23 +121,20 @@ await NativeUpdate.completeFlexibleUpdate();
 openAppStore(options?: OpenAppStoreOptions): Promise<void>
 ```
 
-ہر پلیٹ فارم کا متبادل راستہ: ایپ کا اسٹور صفحہ کھولتا ہے۔ پہلے سے [ترتیب](./config) میں iOS کا `appStoreId` یا Android کا `packageName` لیتا ہے؛ `options.appId` دے کر بدل سکتے ہیں۔
+مقامی پلیٹ فارم پر ایپ کا اسٹور صفحہ کھولتا ہے۔ Android پہلے نصب شدہ ایپ کا package name لیتا ہے۔ iOS کے لیے `options.appId`، [ترتیب](./config) میں `storeUrl.ios`، یا Info.plist میں `AppStoreId` کی قابلِ استعمال قدر درکار ہے۔
 
 | Parameter | Type | ضروری؟ | وضاحت |
 |---|---|---|---|
 | `options.appId` | `string` | نہیں | طے شدہ ID بدلیں؛ iOS کو عددی App Store ID، Android کو Java package name چاہیے۔ |
 
-**خرابی:** ID ترتیب میں یا argument میں نہ ہو تو `INVALID_CONFIG`۔
+مناسب App Store ID نہ ملے تو iOS پر کال ناکام ہوتی ہے؛ Android نصب شدہ ایپ کا Play صفحہ بغیر اضافی ID کے کھول سکتا ہے۔
 
 ```typescript
-// Use configured IDs:
-await NativeUpdate.openAppStore();
-
-// Override (e.g. opening a sister app's store page):
+// iOS App Store ID یا Android package name واضح کریں:
 await NativeUpdate.openAppStore({ appId: '1234567890' });
 ```
 
-iOS پر `itms-apps://itunes.apple.com/app/id<appId>`، Android پر `market://details?id=<packageName>` کھلتا ہے (Play Store ایپ نہ ہو تو ویب Play URL)۔ Web پر platform اندازے سے `https://apps.apple.com/...` یا `https://play.google.com/...` کھلتا ہے؛ عموماً دونوں کو بیرونی links سمجھیں۔
+iOS پر `itms-apps://` صفحہ کھلتا ہے، اور ضرورت پر HTTPS App Store لنک استعمال ہوتا ہے۔ Android پر `market://details?id=<packageName>` کھلتا ہے؛ ضرورت ہو تو Play کا ویب لنک استعمال ہوتا ہے۔ ویب implementation اپنا ترتیب شدہ update URL یا موجودہ origin استعمال کرتی ہے، اس لیے براؤزر میں ایپ کے لیے مخصوص بیرونی اسٹور لنک دیں۔
 
 ---
 
@@ -147,18 +142,18 @@ iOS پر `itms-apps://itunes.apple.com/app/id<appId>`، Android پر `market://d
 
 | Code | کب آتا ہے | کیا کریں |
 |---|---|---|
-| `NETWORK_ERROR` | lookup رابطہ نہیں | آخری `AppUpdateInfo` محفوظ رکھیں؛ اگلی foreground واپسی پر دوبارہ کوشش کریں۔ |
-| `PLATFORM_NOT_SUPPORTED` | iOS/web پر immediate، flexible یا complete کال | `Capacitor.getPlatform()` دیکھیں؛ `openAppStore()` استعمال کریں۔ |
-| `UPDATE_NOT_AVAILABLE` | download تیار ہونے سے پہلے complete یا immediate | `getAppUpdateInfo()` اور `appUpdateReady` کے بعد ہی کال کریں۔ |
-| `UPDATE_IN_PROGRESS` | پہلے flow کے دوران دوسرا شروع | `info.installStatus` دیکھیں؛ `INSTALLED` یا `FAILED` تک رکیں۔ |
-| `UPDATE_CANCELLED` | صارف نے Play prompt مسترد کیا | ہلکا banner دیں؛ اس session میں صارف کا فیصلہ مانیں۔ |
-| `INSTALL_ERROR` | Play تنصیب ناکام | monitoring میں درج کریں؛ کچھ دیر بعد دوبارہ کوشش یا `openAppStore()`۔ |
-| `INVALID_CONFIG` | ID کے بغیر `openAppStore()` | [ترتیب](./config) میں `appStoreId` اور `packageName` دیں۔ |
+| `UPDATE_CHECK_FAILED` | Play یا App Store میں تلاش ناکام ہوئی | اگلی بار ایپ سامنے آنے پر دوبارہ کوشش کریں؛ موجودہ ایپ چلتی رہنے دیں۔ |
+| `UPDATE_NOT_ALLOWED` | Play نے فوری یا flexible flow کی اجازت نہیں دی | شروع کرنے سے پہلے `getAppUpdateInfo()` کی متعلقہ flag چیک کریں۔ |
+| `UPDATE_NOT_AVAILABLE` | `completeFlexibleUpdate()`، Play کا download مکمل ہونے سے پہلے چلی | `appUpdateReady` کا انتظار کریں۔ |
+| `UPDATE_FAILED` | Play اپ ڈیٹ شروع یا مکمل نہ کر سکا | خرابی بتائیں اور `openAppStore()` کا راستہ دیں۔ |
+| `PLATFORM_NOT_SUPPORTED` | iOS پر `startFlexibleUpdate()` یا `completeFlexibleUpdate()` چلی | iOS تنصیب کے لیے `openAppStore()` استعمال کریں۔ |
+| `APP_ID_REQUIRED` | iOS App Store ID کے بغیر اسٹور کھولنا چاہا | [ترتیب](./config) میں `appStoreId` دیں۔ |
+| `OPEN_STORE_FAILED` | ڈیوائس اسٹور صفحہ نہ کھول سکی | اسٹور URL بطور متبادل دکھائیں۔ |
 
-مکمل فہرست [error code حوالہ](../security/error-codes) میں ہے۔
+[error code حوالہ](../security/error-codes) میں SDK کی عوامی enum درج ہے۔ مقامی پل کے رد ہونے والے calls میں اوپر دیے گئے codes بھی آ سکتے ہیں۔
 
 ---
 
 <div className="nu-author-card">
-Methods کا حوالہ <strong>2026-05-10</strong> کو پلگ اِن ریپوزٹری کے <code>src/definitions.ts</code> سے ملایا گیا؛ Native Update ٹیم نے دستاویز کیا۔
+Methods کا حوالہ <strong>3 دسمبر 2026</strong> کو مقامی پل اور <code>src/definitions.ts</code> سے ملایا گیا؛ Native Update ٹیم نے دستاویز کیا۔
 </div>

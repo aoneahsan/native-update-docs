@@ -77,13 +77,20 @@ if (updateInfo.updateAvailable && Capacitor.getPlatform() === 'android') {
   if (updateInfo.immediateUpdateAllowed && (updateInfo.updatePriority ?? 0) >= 4) {
     await NativeUpdate.performImmediateUpdate();
   } else if (updateInfo.flexibleUpdateAllowed) {
+    const ready = await NativeUpdate.addListener('appUpdateReady', () => {
+      showRestartPrompt(async () => {
+        await ready.remove();
+        await NativeUpdate.completeFlexibleUpdate();
+      });
+    });
     await NativeUpdate.startFlexibleUpdate();
-    // Appeler completeFlexibleUpdate() après l’état DOWNLOADED.
   }
 } else if (updateInfo.updateAvailable) {
   await NativeUpdate.openAppStore();
 }
 ```
+
+Sur Android, inscrivez l’écouteur avant de lancer le téléchargement. À l’événement `appUpdateReady`, proposez un redémarrage et appelez `completeFlexibleUpdate()` seulement si la personne l’accepte. Sur iOS, ouvrez la fiche App Store.
 
 ### Avis sur l’application
 

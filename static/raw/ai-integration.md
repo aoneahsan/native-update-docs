@@ -69,8 +69,13 @@ if (updateInfo.updateAvailable && Capacitor.getPlatform() === 'android') {
   if (updateInfo.immediateUpdateAllowed && (updateInfo.updatePriority ?? 0) >= 4) {
     await NativeUpdate.performImmediateUpdate();
   } else if (updateInfo.flexibleUpdateAllowed) {
+    const ready = await NativeUpdate.addListener('appUpdateReady', () => {
+      showRestartPrompt(async () => {
+        await ready.remove();
+        await NativeUpdate.completeFlexibleUpdate();
+      });
+    });
     await NativeUpdate.startFlexibleUpdate();
-    // Call completeFlexibleUpdate() later, after install status is DOWNLOADED.
   }
 } else if (updateInfo.updateAvailable) {
   await NativeUpdate.openAppStore();

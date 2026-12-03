@@ -75,13 +75,20 @@ if (updateInfo.updateAvailable && Capacitor.getPlatform() === 'android') {
   if (updateInfo.immediateUpdateAllowed && (updateInfo.updatePriority ?? 0) >= 4) {
     await NativeUpdate.performImmediateUpdate();
   } else if (updateInfo.flexibleUpdateAllowed) {
+    const ready = await NativeUpdate.addListener('appUpdateReady', () => {
+      showRestartPrompt(async () => {
+        await ready.remove();
+        await NativeUpdate.completeFlexibleUpdate();
+      });
+    });
     await NativeUpdate.startFlexibleUpdate();
-    // Позже вызовите completeFlexibleUpdate(), когда статус станет DOWNLOADED.
   }
 } else if (updateInfo.updateAvailable) {
   await NativeUpdate.openAppStore();
 }
 ```
+
+На Android зарегистрируйте обработчик `appUpdateReady` до начала загрузки. Когда обновление будет готово, предложите перезапустить приложение и вызовите `completeFlexibleUpdate()` только после согласия пользователя. На iOS откройте страницу приложения в App Store.
 
 ### Запрос оценки
 

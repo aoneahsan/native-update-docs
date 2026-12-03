@@ -4,7 +4,7 @@ title: النواة — إعدادات PluginInitConfig
 description: مرجع حقول PluginInitConfig التي تمرر إلى NativeUpdate.initialize() عند بدء التطبيق، بما فيها الخادم والأمان والتحديث والمراجعة.
 keywords: [PluginInitConfig, NativeUpdate.initialize, native-update config, capacitor update config, apiKey, publicKey]
 last_update:
-  date: 2026-08-05
+  date: 2026-12-03
   author: Native Update team
 ---
 
@@ -17,6 +17,8 @@ import type { PluginInitConfig } from 'native-update';
 ```
 
 لإعدادات كل واجهة منفصلة (`LiveUpdateConfig` و`AppUpdateConfig` و`AppReviewConfig` و`BackgroundUpdateConfig` و`SecurityConfig`)، راجع صفحاتها. تقبل `initialize()` حقول `PluginInitConfig` المسطحة؛ ويمكن لـ`configure()` تحويل بنية `UpdateConfig` قبل التهيئة.
+
+بدءًا من الإصدار 5.0.1 على Android، تقرأ الإضافة أيضًا إعدادات `plugins.NativeUpdate` من `capacitor.config.ts`. إذا اكتمل هذا القسم، تُهيَّأ الإضافة قبل تشغيل JavaScript، ويمكن للقيم الممرّرة إلى `initialize()` تجاوز كل حقل على حدة. يُضمَّن هذا القسم في التطبيق؛ لذا قيّد مفتاح API بحزمة Android وشهادة توقيعها من لوحة التحكم. أما نسخة الويب فتستخدم القيم الممرّرة إلى `initialize()`.
 
 ---
 
@@ -62,8 +64,8 @@ UUID الذي يصدره خادم Native Update للتطبيق. يحدد الت�
 
 مفتاح API مرتبط بالتطبيق تصدره لوحة Native Update أو خادمك. يُرسل في ترويس `X-API-Key` لكل طلب إلى الخادم.
 
-:::warning لا يُحفظ بين الجلسات
-منذ v2، لا تحفظ الإضافة مفتاح API بين الجلسات؛ يجب أن يمرره التطبيق المضيف في كل `initialize()`. اقرأه من إعدادات البيئة أو التخزين الآمن وقدّمه صراحة.
+:::warning لا يُحفظ منفصلًا
+لا تخزّن الإضافة مفتاح API في تفضيلاتها. مرّره عند كل تشغيل للويب، أو ضمّنه في قسم إعدادات Capacitor الخاص بإضافة Android. تعامل معه كمفتاح عميل وطبّق قيود التطبيق من لوحة التحكم.
 :::
 
 ### `allowedHosts`
@@ -400,5 +402,5 @@ await NativeUpdate.initialize({
 ---
 
 <div className="nu-author-card">
-تم التحقق من مرجع الإعدادات مقابل <code>src/definitions.ts</code> في مستودع الإضافة بتاريخ <strong>2026-05-11</strong>. وثّقه فريق Native Update.
+تم التحقق من مرجع الإعدادات مقابل <code>src/definitions.ts</code> في مستودع الإضافة بتاريخ <strong>2026-12-03</strong>. وثّقه فريق Native Update.
 </div>

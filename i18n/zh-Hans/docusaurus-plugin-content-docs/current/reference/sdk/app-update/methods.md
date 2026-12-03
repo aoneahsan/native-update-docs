@@ -4,7 +4,7 @@ title: App Update — 方法
 description: getAppUpdateInfo、performImmediateUpdate、startFlexibleUpdate、completeFlexibleUpdate 和 openAppStore 的签名、参数、错误及示例。
 keywords: [getAppUpdateInfo, performImmediateUpdate, startFlexibleUpdate, completeFlexibleUpdate, openAppStore, native-update 方法]
 last_update:
-  date: 2026-05-10
+  date: 2026-12-03
   author: Native Update team
 ---
 
@@ -30,7 +30,7 @@ getAppUpdateInfo(): Promise<AppUpdateInfo>
 
 **返回：**[`AppUpdateInfo`](./types#appupdateinfo)，包括 `updateAvailable`、`currentVersion` 及视平台而定的可选字段。Android 将 Play 版本**代码**作为 `availableVersion`；iOS 返回 Apple 目录中的版本字符串。
 
-**可能抛出：**`NETWORK_ERROR`（无法连接查询端点）、`PLATFORM_NOT_SUPPORTED`（例如 Android 设备缺少 Play 服务）。
+**可能抛出：**`UPDATE_CHECK_FAILED`（Play 或 App Store 查询失败）。Android 上没有可用的 Play 更新时，返回 `updateAvailable: false`。
 
 ```typescript
 const info = await NativeUpdate.getAppUpdateInfo();
@@ -86,8 +86,6 @@ iOS 原生桥接会拒绝此方法，因为 App Store 下载不使用 Play 灵�
 **适用于：**非关键改进和一般缺陷修复（优先级 1–4）。
 
 ```typescript
-await NativeUpdate.startFlexibleUpdate();
-
 const handle = await NativeUpdate.addListener('appUpdateProgress', ({ percent }) => {
   setUpdatePercent(percent);
 });
@@ -97,6 +95,8 @@ const ready = await NativeUpdate.addListener('appUpdateReady', () => {
     action: { label: 'Restart', onClick: () => NativeUpdate.completeFlexibleUpdate() },
   });
 });
+
+await NativeUpdate.startFlexibleUpdate();
 ```
 
 ---
@@ -109,7 +109,7 @@ completeFlexibleUpdate(): Promise<void>
 
 完成灵活更新：安装已下载 APK 并重新启动应用。只应在收到 [`appUpdateReady`](./events#appupdateready) 事件后调用。
 
-**可能抛出：**iOS 或 Web 上的 `PLATFORM_NOT_SUPPORTED`；没有暂存的灵活更新时的 `UPDATE_NOT_AVAILABLE`；平台安装失败时的 `INSTALL_ERROR`。
+**可能抛出：**在 iOS 或 Web 上调用时返回 `PLATFORM_NOT_SUPPORTED`；Play 尚未完成下载时返回 `UPDATE_NOT_AVAILABLE`；Play 无法完成安装时返回 `UPDATE_FAILED`。
 
 ```typescript
 // In response to a user tapping "Restart now":
@@ -146,18 +146,18 @@ iOS 优先打开 `itms-apps://`，失败时使用 HTTPS App Store 链接。Andro
 
 | 代码 | 触发情况 | 处理方式 |
 |---|---|---|
-| `NETWORK_ERROR` | 查询时无法联网 | 缓存最近的 `AppUpdateInfo`，下次进入前台再试。 |
-| `PLATFORM_NOT_SUPPORTED` | 在 iOS 调用 `startFlexibleUpdate` 或 `completeFlexibleUpdate` | 按 `Capacitor.getPlatform()` 分支，iOS 使用 `openAppStore()`。 |
-| `UPDATE_NOT_AVAILABLE` | 下载尚不存在就调用完成或立即更新 | 先检查 `getAppUpdateInfo()` 和 `appUpdateReady`。 |
-| `UPDATE_IN_PROGRESS` | 上一流程未完成时启动第二个 | 检查 `info.installStatus`，等待 `INSTALLED` 或 `FAILED`。 |
-| `UPDATE_CANCELLED` | 用户拒绝 Play 提示 | 显示非阻断提示，并在本次会话尊重其选择。 |
-| `INSTALL_ERROR` | Play 安装步骤失败 | 记录监控事件，短暂等待后重试，或使用 `openAppStore()`。 |
-| `INVALID_CONFIG` | 调用 `openAppStore()` 时没有应用 ID | 在[配置](./config)中设置 `appStoreId` 和 `packageName`。 |
+| `UPDATE_CHECK_FAILED` | Play 或 App Store 查询失败 | 下次进入前台时重试，保持当前应用可用。 |
+| `UPDATE_NOT_ALLOWED` | Play 不允许所请求的立即更新或灵活更新 | 启动前检查 `getAppUpdateInfo()` 对应的允许标志。 |
+| `UPDATE_NOT_AVAILABLE` | Play 尚未完成下载就调用 `completeFlexibleUpdate()` | 等待 `appUpdateReady`。 |
+| `UPDATE_FAILED` | Play 无法启动或完成更新 | 记录错误，并提供 `openAppStore()` 作为替代入口。 |
+| `PLATFORM_NOT_SUPPORTED` | 在 iOS 调用 `startFlexibleUpdate()` 或 `completeFlexibleUpdate()` | 在 iOS 使用 `openAppStore()` 安装。 |
+| `APP_ID_REQUIRED` | 没有应用 ID 就打开 iOS App Store | 在[配置](./config)中设置 `appStoreId`。 |
+| `OPEN_STORE_FAILED` | 设备无法打开应用商店页面 | 提供应用商店 URL 作为替代入口。 |
 
-完整列表见[错误码参考](../security/error-codes)。
+[错误码参考](../security/error-codes)列出公开的 SDK 枚举。原生桥接拒绝调用时，也可能返回本表中的代码。
 
 ---
 
 <div className="nu-author-card">
-方法参考已于 <strong>2026-05-10</strong> 对照插件仓库中的 <code>src/definitions.ts</code> 核查，由 Native Update 团队编写。
+方法参考已于 <strong>2026年12月3日</strong> 对照原生桥接代码和 <code>src/definitions.ts</code> 核查，由 Native Update 团队编写。
 </div>

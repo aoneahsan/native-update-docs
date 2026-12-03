@@ -1,16 +1,16 @@
 ---
 sidebar_position: 2
 title: Security — Error Codes
-description: Complete UpdateErrorCode catalogue for native-update — every code that can be thrown across Live Update, App Update, App Review, Background Update, and Security flows, grouped by domain with recommended remediation.
+description: UpdateErrorCode catalogue for native-update, including codes emitted by the SDK and compatibility values reserved in 5.x.
 keywords: [UpdateErrorCode, native-update error codes, NETWORK_ERROR, VERIFICATION_ERROR, SIGNATURE_ERROR, capacitor update errors]
 last_update:
-  date: 2026-05-11
+  date: 2026-12-03
   author: Native Update team
 ---
 
 # Security — Error Codes
 
-`UpdateErrorCode` lists the SDK's named error categories. Some methods return an `UpdateError` object inside a result; others reject. Native bridge rejections and web errors do not always have the same JavaScript shape, so inspect an unknown rejection before reading its `code`.
+`UpdateErrorCode` lists the SDK's named error categories. Six values remain for compatibility but are not emitted by the 5.x SDK; they are marked below. Some methods return an `UpdateError` object inside a result; others reject. Native bridge rejections and web errors do not always have the same JavaScript shape, so inspect an unknown rejection before reading its `code`.
 
 ```typescript
 interface UpdateError {
@@ -94,7 +94,7 @@ These are the codes you should treat as alerts — they often indicate either mi
 
 | Code | Wire value | When | Remediation |
 |---|---|---|---|
-| `PERMISSION_DENIED` | `'PERMISSION_DENIED'` | OS denied an operation that needs permission | Inspect the method and platform response before requesting permission again. WorkManager periodic checks do not require exact-alarm permission. |
+| `PERMISSION_DENIED` | `'PERMISSION_DENIED'` | Reserved; not emitted by the 5.x SDK | Inspect the platform error directly. |
 
 ---
 
@@ -102,9 +102,9 @@ These are the codes you should treat as alerts — they often indicate either mi
 
 | Code | Wire value | When | Remediation |
 |---|---|---|---|
-| `UPDATE_NOT_AVAILABLE` | `'UPDATE_NOT_AVAILABLE'` | Calling complete / immediate before a download exists | Always gate behind `getAppUpdateInfo()` + `appUpdateReady` event. |
-| `UPDATE_IN_PROGRESS` | `'UPDATE_IN_PROGRESS'` | Triggering a second flow before the first completes | Inspect `info.installStatus`; wait for `INSTALLED` / `FAILED`. |
-| `UPDATE_CANCELLED` | `'UPDATE_CANCELLED'` | User declined the Play prompt | Surface a non-blocking banner; respect their choice for the session. |
+| `UPDATE_NOT_AVAILABLE` | `'UPDATE_NOT_AVAILABLE'` | Calling `completeFlexibleUpdate()` before Play reports a downloaded update, or requesting a bundle when none is available | Wait for `appUpdateReady`, or check for a newer OTA bundle first. |
+| `UPDATE_IN_PROGRESS` | `'UPDATE_IN_PROGRESS'` | Reserved; not emitted by the 5.x SDK | Inspect `info.installStatus` instead. |
+| `UPDATE_CANCELLED` | `'UPDATE_CANCELLED'` | Reserved; not emitted by the 5.x SDK | Handle Play's cancellation result directly. |
 | `PLATFORM_NOT_SUPPORTED` | `'PLATFORM_NOT_SUPPORTED'` | Calling Android-only methods on iOS / web; calling a method on Huawei without GMS | Branch on `Capacitor.getPlatform()` and feature-detect via `getAppUpdateInfo()` flags. |
 
 ---
@@ -113,9 +113,9 @@ These are the codes you should treat as alerts — they often indicate either mi
 
 | Code | Wire value | When | Remediation |
 |---|---|---|---|
-| `REVIEW_NOT_SUPPORTED` | `'REVIEW_NOT_SUPPORTED'` | Play Services missing (Huawei, F-Droid, no-GMS Android), iOS without StoreKit, web without `webReviewUrl` | Fall back to opening `webReviewUrl` in a browser. |
-| `QUOTA_EXCEEDED` | `'QUOTA_EXCEEDED'` | Some platforms surface this when their internal cap is exhausted | Skip silently; quota resets eventually. |
-| `CONDITIONS_NOT_MET` | `'CONDITIONS_NOT_MET'` | Plugin-side throttle blocked the call (`minimumDaysSinceInstall`, etc.) | Skip silently; respect the throttle. |
+| `REVIEW_NOT_SUPPORTED` | `'REVIEW_NOT_SUPPORTED'` | Reserved; not emitted by the 5.x SDK | Check `canRequestReview()` and its reason. |
+| `QUOTA_EXCEEDED` | `'QUOTA_EXCEEDED'` | Reserved; not emitted by the 5.x SDK | Check the review result; Play does not expose a quota count. |
+| `CONDITIONS_NOT_MET` | `'CONDITIONS_NOT_MET'` | Reserved; not emitted by the 5.x SDK | Check `canRequestReview()` and its reason. |
 
 ---
 
@@ -166,5 +166,5 @@ The exported error classes are useful on the web side. A native bridge rejection
 ---
 
 <div className="nu-author-card">
-Error code catalogue verified against <code>src/definitions.ts</code> in the plugin repo as of <strong>2026-05-11</strong>. Documented by the Native Update team.
+Error code catalogue verified against <code>src/definitions.ts</code> in the plugin repo as of <strong>2026-12-03</strong>. Documented by the Native Update team.
 </div>

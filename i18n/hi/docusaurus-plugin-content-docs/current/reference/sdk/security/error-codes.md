@@ -1,16 +1,16 @@
 ---
 sidebar_position: 2
 title: सुरक्षा — त्रुटि कोड
-description: Live Update, App Update, App Review, Background Update और सुरक्षा प्रवाह के UpdateErrorCode, उनके कारण और समाधान।
+description: native-update के UpdateErrorCode की सूची, जिसमें SDK से मिलने वाले कोड और 5.x में संगतता के लिए आरक्षित मान शामिल हैं।
 keywords: [UpdateErrorCode, native-update error codes, NETWORK_ERROR, VERIFICATION_ERROR, SIGNATURE_ERROR, capacitor update errors]
 last_update:
-  date: 2026-05-11
+  date: 2026-12-03
   author: Native Update team
 ---
 
 # सुरक्षा — त्रुटि कोड
 
-`UpdateErrorCode` SDK की नामित त्रुटि श्रेणियाँ बताता है। कुछ विधियाँ परिणाम के भीतर `UpdateError` लौटाती हैं; दूसरी Promise अस्वीकार करती हैं। नेटिव bridge की अस्वीकृति और वेब त्रुटि का JavaScript आकार हमेशा एक जैसा नहीं होता, इसलिए अज्ञात अस्वीकृति का `code` पढ़ने से पहले उसका आकार जाँचें।
+`UpdateErrorCode` SDK की नामित त्रुटि श्रेणियाँ बताता है। छह मान संगतता के लिए मौजूद हैं, लेकिन 5.x SDK उन्हें जारी नहीं करता; वे नीचे चिह्नित हैं। कुछ विधियाँ परिणाम के भीतर `UpdateError` लौटाती हैं; दूसरी Promise अस्वीकार करती हैं। नेटिव bridge की अस्वीकृति और वेब त्रुटि का JavaScript आकार हमेशा एक जैसा नहीं होता, इसलिए अज्ञात अस्वीकृति का `code` पढ़ने से पहले उसका आकार जाँचें।
 
 ```typescript
 interface UpdateError {
@@ -94,7 +94,7 @@ try {
 
 | कोड | भेजा गया मान | कब | समाधान |
 |---|---|---|---|
-| `PERMISSION_DENIED` | `'PERMISSION_DENIED'` | OS ने अनुमति वाला काम अस्वीकार किया | फिर अनुमति माँगने से पहले विधि और प्लेटफ़ॉर्म उत्तर देखें। WorkManager की नियमित जाँच को exact-alarm अनुमति नहीं चाहिए। |
+| `PERMISSION_DENIED` | `'PERMISSION_DENIED'` | आरक्षित; 5.x SDK यह कोड जारी नहीं करता | प्लेटफ़ॉर्म की मूल त्रुटि सीधे देखें। |
 
 ---
 
@@ -102,9 +102,9 @@ try {
 
 | कोड | भेजा गया मान | कब | समाधान |
 |---|---|---|---|
-| `UPDATE_NOT_AVAILABLE` | `'UPDATE_NOT_AVAILABLE'` | डाउनलोड होने से पहले complete/immediate चलाया | पहले `getAppUpdateInfo()` और `appUpdateReady` इवेंट जाँचें। |
-| `UPDATE_IN_PROGRESS` | `'UPDATE_IN_PROGRESS'` | पहला प्रवाह पूरा होने से पहले दूसरा शुरू किया | `info.installStatus` देखें; `INSTALLED`/`FAILED` तक प्रतीक्षा करें। |
-| `UPDATE_CANCELLED` | `'UPDATE_CANCELLED'` | उपयोगकर्ता ने Play अनुरोध अस्वीकार किया | बिना रोकने वाला बैनर दिखाएँ; इस सत्र में उनकी पसंद का सम्मान करें। |
+| `UPDATE_NOT_AVAILABLE` | `'UPDATE_NOT_AVAILABLE'` | Play ने flexible अपडेट डाउनलोड होने की सूचना देने से पहले `completeFlexibleUpdate()` चलाया, या उपलब्ध बंडल के बिना बंडल माँगा | `appUpdateReady` की प्रतीक्षा करें, या पहले नया OTA बंडल जाँचें। |
+| `UPDATE_IN_PROGRESS` | `'UPDATE_IN_PROGRESS'` | आरक्षित; 5.x SDK यह कोड जारी नहीं करता | इसके बजाय `info.installStatus` देखें। |
+| `UPDATE_CANCELLED` | `'UPDATE_CANCELLED'` | आरक्षित; 5.x SDK यह कोड जारी नहीं करता | Play से मिले रद्द होने के परिणाम को सीधे सँभालें। |
 | `PLATFORM_NOT_SUPPORTED` | `'PLATFORM_NOT_SUPPORTED'` | Android विधि iOS/web पर, या GMS के बिना Huawei पर चलाई | `Capacitor.getPlatform()` से अलग रास्ता चुनें और `getAppUpdateInfo()` flags जाँचें। |
 
 ---
@@ -113,9 +113,9 @@ try {
 
 | कोड | भेजा गया मान | कब | समाधान |
 |---|---|---|---|
-| `REVIEW_NOT_SUPPORTED` | `'REVIEW_NOT_SUPPORTED'` | Play Services नहीं, StoreKit रहित iOS या `webReviewUrl` के बिना web | ब्राउज़र में `webReviewUrl` खोलें। |
-| `QUOTA_EXCEEDED` | `'QUOTA_EXCEEDED'` | कुछ प्लेटफ़ॉर्म आंतरिक सीमा पूरी होने पर यह बताते हैं | चुपचाप छोड़ें; सीमा बाद में रीसेट होती है। |
-| `CONDITIONS_NOT_MET` | `'CONDITIONS_NOT_MET'` | प्लगइन की सीमा, जैसे `minimumDaysSinceInstall`, ने कॉल रोकी | चुपचाप छोड़ें और सीमा का सम्मान करें। |
+| `REVIEW_NOT_SUPPORTED` | `'REVIEW_NOT_SUPPORTED'` | आरक्षित; 5.x SDK यह कोड जारी नहीं करता | `canRequestReview()` और उसका कारण देखें। |
+| `QUOTA_EXCEEDED` | `'QUOTA_EXCEEDED'` | आरक्षित; 5.x SDK यह कोड जारी नहीं करता | समीक्षा अनुरोध का परिणाम देखें; Play quota की संख्या नहीं बताता। |
+| `CONDITIONS_NOT_MET` | `'CONDITIONS_NOT_MET'` | आरक्षित; 5.x SDK यह कोड जारी नहीं करता | `canRequestReview()` और उसका कारण देखें। |
 
 ---
 
@@ -166,5 +166,5 @@ try {
 ---
 
 <div className="nu-author-card">
-त्रुटि कोड सूची <strong>2026-05-11</strong> तक प्लगइन रिपॉज़िटरी की <code>src/definitions.ts</code> से सत्यापित है। Native Update टीम ने इसे लिखा है।
+त्रुटि कोड सूची <strong>2026-12-03</strong> तक प्लगइन रिपॉज़िटरी की <code>src/definitions.ts</code> से सत्यापित है। Native Update टीम ने इसे लिखा है।
 </div>

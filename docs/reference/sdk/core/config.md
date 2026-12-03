@@ -4,7 +4,7 @@ title: Core — Config (PluginInitConfig)
 description: Field-by-field reference for PluginInitConfig — the single configuration object passed to NativeUpdate.initialize() at app boot. Covers every flag across server, security, live-update, app-update, and review settings.
 keywords: [PluginInitConfig, NativeUpdate.initialize, native-update config, capacitor update config, apiKey, publicKey]
 last_update:
-  date: 2026-08-05
+  date: 2026-12-03
   author: Native Update team
 ---
 
@@ -17,6 +17,8 @@ import type { PluginInitConfig } from 'native-update';
 ```
 
 For feature-area-specific configs (`LiveUpdateConfig`, `AppUpdateConfig`, `AppReviewConfig`, `BackgroundUpdateConfig`, `SecurityConfig`), see their dedicated reference pages. `initialize()` accepts flat `PluginInitConfig` fields; `configure()` can convert a separate `UpdateConfig` shape before initialization.
+
+On Android from 5.0.1, the plugin also reads `plugins.NativeUpdate` from `capacitor.config.ts`. A complete native block starts the plugin before JavaScript runs; `initialize()` can override its values per field. The block is compiled into the app, so restrict the app API key to that Android package and signing certificate. Web builds use the values passed to `initialize()`.
 
 ---
 
@@ -62,8 +64,8 @@ Legacy alias for the update server URL. Use `serverUrl` for the current SDK. Bun
 
 App-bound API key issued by the Native Update dashboard (or by your own server, if you run one). Sent as the `X-API-Key` header on every request to the backend.
 
-:::warning Not persisted
-As of v2 the plugin does **not** persist the API key across sessions — the host app must pass it on every `initialize()` call. Read it from your env or from secure storage and supply it explicitly.
+:::warning Not persisted separately
+The plugin does **not** store the API key in its own preferences. Pass it on each web boot, or include it in the Android Capacitor config block. Treat it as a client credential and apply dashboard restrictions.
 :::
 
 ### `allowedHosts`
@@ -400,5 +402,5 @@ await NativeUpdate.initialize({
 ---
 
 <div className="nu-author-card">
-Config reference verified against <code>src/definitions.ts</code> in the plugin repo as of <strong>2026-05-11</strong>. Documented by the Native Update team.
+Config reference verified against <code>src/definitions.ts</code> in the plugin repo as of <strong>2026-12-03</strong>. Documented by the Native Update team.
 </div>

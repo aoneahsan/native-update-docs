@@ -8,6 +8,16 @@ mdx:
 
 Los cambios importantes de este proyecto se documentan aquí. El formato sigue [Keep a Changelog](https://keepachangelog.com/en/1.0.0/) y el proyecto aplica [Versionado semántico](https://semver.org/spec/v2.0.0.html).
 
+Las entradas marcadas como «borrador de desarrollo» nunca se publicaron en npm. Las fechas de las versiones publicadas siguen el registro de npm; se corrigieron las de 1.0.6, 1.0.7 y 1.4.0.
+
+## [5.0.1] - 2026-12-03
+
+### Corregido
+
+- Android lee `plugins.NativeUpdate` de la configuración de Capacitor incluida en la aplicación. Una llamada posterior a `initialize()` sustituye los campos correspondientes. Si la configuración nativa está incompleta, el plugin espera la llamada de JavaScript.
+- Las actualizaciones flexibles de Play emiten `appUpdateReady` al terminar la descarga. El plugin solo instala la actualización cuando la aplicación llama a `completeFlexibleUpdate()` después de que la persona decida reiniciar. Esa llamada comprueba que Play tenga una actualización descargada e informa de los fallos.
+- La referencia distingue los códigos de error emitidos de seis valores reservados por compatibilidad. También se ajustaron la licencia, el historial del paquete y los ejemplos al código publicado.
+
 ## [5.0.0] - 2026-12-01
 
 ### Cambios
@@ -393,7 +403,7 @@ Correcciones nativas Android detectadas y comprobadas en un teléfono físico. E
 
 - Terminó la revisión de preparación de diez lotes iniciada el 08-05-2026. El registro principal fue `docs/tracking/production-readiness-audit-tracker.json`; se estableció una pausa de siete días hasta el 18-05-2026.
 
-## [3.0.0] - 2026-05-04
+## Borrador de desarrollo 3.0.0 (no publicado) — 2026-05-04
 
 ### Eliminado (incompatible)
 
@@ -489,7 +499,7 @@ Correcciones nativas Android detectadas y comprobadas en un teléfono físico. E
 - Se actualizaron Capacitor 8.x, TypeScript 5.9.3, Vitest 4.0.18 y ESLint 9.39.2.
 - Node mínimo: 24.13.0.
 
-## [1.0.7] - 2025-01-15
+## [1.0.7] - 2025-08-15
 
 ### Corregido
 
@@ -499,7 +509,7 @@ Correcciones nativas Android detectadas y comprobadas en un teléfono físico. E
 
 - El paquete pasó a 1.0.7 y `android/build.gradle` fijó las versiones de dependencias críticas para evitar problemas de resolución.
 
-## [1.0.6] - 2025-01-15
+## [1.0.6] - 2025-08-15
 
 ### Corregido
 
@@ -513,7 +523,7 @@ Correcciones nativas Android detectadas y comprobadas en un teléfono físico. E
 
 - `kotlinVersion` 1.9.22, `playAppUpdateVersion` 2.1.0, `playReviewVersion` 2.0.1; las dependencias usan variables de versión adecuadas.
 
-## [1.4.0] - 2025-01-02
+## [1.4.0] - 2026-01-19
 
 ### Añadido
 
@@ -544,7 +554,7 @@ Correcciones nativas Android detectadas y comprobadas en un teléfono físico. E
 - Se excluyeron correctamente los archivos de pruebas en tsconfig.
 - Se retiraron llamadas `console.log` en favor del Logger.
 
-## [0.0.2] - 2024-12-01
+## Borrador de desarrollo 0.0.2 (no publicado)
 
 ### Añadido
 
@@ -568,7 +578,7 @@ Correcciones nativas Android detectadas y comprobadas en un teléfono físico. E
 - Se implementó la validación de sumas de comprobación.
 - Se añadió fijación de certificados.
 
-## [0.0.1] - 2024-01-08
+## Borrador de desarrollo 0.0.1 (no publicado)
 
 ### Añadido
 

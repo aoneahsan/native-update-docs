@@ -1,16 +1,16 @@
 ---
 sidebar_position: 2
 title: الأمان — رموز الأخطاء
-description: قائمة UpdateErrorCode الكاملة عبر واجهات التحديث والمراجعة والأمان، مع أسباب الأخطاء وطرق معالجتها.
+description: مرجع رموز UpdateErrorCode في native-update، بما فيها الرموز التي تصدرها الإضافة والقيم المحجوزة للتوافق في الإصدار 5.x.
 keywords: [UpdateErrorCode, native-update error codes, NETWORK_ERROR, VERIFICATION_ERROR, SIGNATURE_ERROR, capacitor update errors]
 last_update:
-  date: 2026-05-11
+  date: 2026-12-03
   author: Native Update team
 ---
 
 # الأمان — رموز الأخطاء
 
-يسرد `UpdateErrorCode` فئات الأخطاء المسماة في SDK. تعيد بعض الدوال `UpdateError` ضمن النتيجة، بينما ترفض دوال أخرى الوعد. لا تتطابق دائمًا بنية أخطاء الجسر الأصلي والويب في JavaScript؛ افحص القيمة المرفوضة غير المعروفة قبل قراءة `code` منها.
+يسرد `UpdateErrorCode` فئات الأخطاء المسماة في SDK. بقيت ست قيم للتوافق، لكن إصدار 5.x لا يصدرها؛ وهي مبيّنة أدناه. تعيد بعض الدوال `UpdateError` ضمن النتيجة، بينما ترفض دوال أخرى الوعد. لا تتطابق دائمًا بنية أخطاء الجسر الأصلي والويب في JavaScript؛ افحص القيمة المرفوضة غير المعروفة قبل قراءة `code` منها.
 
 ```typescript
 interface UpdateError {
@@ -94,7 +94,7 @@ try {
 
 | الرمز | القيمة المنقولة | متى يحدث | المعالجة |
 |---|---|---|---|
-| `PERMISSION_DENIED` | `'PERMISSION_DENIED'` | منع النظام عملية تحتاج إذنًا | افحص الدالة واستجابة المنصة قبل طلب الإذن ثانية. لا تحتاج فحوص WorkManager الدورية إلى إذن المنبه الدقيق. |
+| `PERMISSION_DENIED` | `'PERMISSION_DENIED'` | محجوز للتوافق؛ لا يصدره SDK في الإصدار 5.x | افحص خطأ المنصة مباشرة. |
 
 ---
 
@@ -102,9 +102,9 @@ try {
 
 | الرمز | القيمة المنقولة | متى يحدث | المعالجة |
 |---|---|---|---|
-| `UPDATE_NOT_AVAILABLE` | `'UPDATE_NOT_AVAILABLE'` | استدعاء الإكمال أو التحديث الفوري بلا تنزيل قائم | تحقق أولًا عبر `getAppUpdateInfo()` وحدث `appUpdateReady`. |
-| `UPDATE_IN_PROGRESS` | `'UPDATE_IN_PROGRESS'` | بدء مسار ثان قبل اكتمال الأول | افحص `info.installStatus` وانتظر `INSTALLED` أو`FAILED`. |
-| `UPDATE_CANCELLED` | `'UPDATE_CANCELLED'` | رفض المستخدم مطالبة Play | اعرض رسالة غير حاجبة واحترم اختياره خلال الجلسة. |
+| `UPDATE_NOT_AVAILABLE` | `'UPDATE_NOT_AVAILABLE'` | استدعاء `completeFlexibleUpdate()` قبل اكتمال التنزيل في Play، أو طلب حزمة لا يتوفر لها تحديث | انتظر `appUpdateReady`، أو افحص توفر حزمة OTA أحدث أولًا. |
+| `UPDATE_IN_PROGRESS` | `'UPDATE_IN_PROGRESS'` | محجوز للتوافق؛ لا يصدره SDK في الإصدار 5.x | افحص `info.installStatus` بدلًا منه. |
+| `UPDATE_CANCELLED` | `'UPDATE_CANCELLED'` | محجوز للتوافق؛ لا يصدره SDK في الإصدار 5.x | تعامل مع نتيجة الإلغاء التي يعيدها Play مباشرة. |
 | `PLATFORM_NOT_SUPPORTED` | `'PLATFORM_NOT_SUPPORTED'` | دالة خاصة بـAndroid على iOS أو الويب، أو جهاز بلا GMS | فرّع بحسب `Capacitor.getPlatform()` وتحقق من أعلام `getAppUpdateInfo()`. |
 
 ---
@@ -113,9 +113,9 @@ try {
 
 | الرمز | القيمة المنقولة | متى يحدث | المعالجة |
 |---|---|---|---|
-| `REVIEW_NOT_SUPPORTED` | `'REVIEW_NOT_SUPPORTED'` | غياب Play Services أو StoreKit، أو غياب `webReviewUrl` على الويب | افتح `webReviewUrl` في المتصفح عند توفره. |
-| `QUOTA_EXCEEDED` | `'QUOTA_EXCEEDED'` | تُظهر بعض المنصات نفاد حدها الداخلي | تجاوز الطلب بصمت؛ يتجدد الحد لاحقًا. |
-| `CONDITIONS_NOT_MET` | `'CONDITIONS_NOT_MET'` | منع منظم الطلب داخل الإضافة، مثل `minimumDaysSinceInstall` | تجاوز الطلب بصمت واحترم الضبط. |
+| `REVIEW_NOT_SUPPORTED` | `'REVIEW_NOT_SUPPORTED'` | محجوز للتوافق؛ لا يصدره SDK في الإصدار 5.x | افحص `canRequestReview()` وسبب النتيجة. |
+| `QUOTA_EXCEEDED` | `'QUOTA_EXCEEDED'` | محجوز للتوافق؛ لا يصدره SDK في الإصدار 5.x | افحص نتيجة طلب المراجعة؛ لا يكشف Play عدد الطلبات المتبقية. |
+| `CONDITIONS_NOT_MET` | `'CONDITIONS_NOT_MET'` | محجوز للتوافق؛ لا يصدره SDK في الإصدار 5.x | افحص `canRequestReview()` وسبب النتيجة. |
 
 ---
 
@@ -166,5 +166,5 @@ try {
 ---
 
 <div className="nu-author-card">
-تم التحقق من قائمة الأخطاء مقابل <code>src/definitions.ts</code> في مستودع الإضافة بتاريخ <strong>2026-05-11</strong>. وثّقها فريق Native Update.
+تم التحقق من قائمة الأخطاء مقابل <code>src/definitions.ts</code> في مستودع الإضافة بتاريخ <strong>2026-12-03</strong>. وثّقها فريق Native Update.
 </div>

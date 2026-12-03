@@ -4,7 +4,7 @@ title: تحديث التطبيق — الدوال
 description: مرجع دوال تحديث التطبيق الخمس مع التوقيعات والوسيطات والأخطاء والأمثلة القابلة للتشغيل.
 keywords: [getAppUpdateInfo, performImmediateUpdate, startFlexibleUpdate, completeFlexibleUpdate, openAppStore, native-update methods]
 last_update:
-  date: 2026-05-10
+  date: 2026-12-03
   author: Native Update team
 ---
 
@@ -30,7 +30,7 @@ getAppUpdateInfo(): Promise<AppUpdateInfo>
 
 **النتيجة:** [`AppUpdateInfo`](./types#appupdateinfo) مع `updateAvailable` و`currentVersion` وحقول اختيارية بحسب المنصة. يعيد Android **رمز** إصدار Play في `availableVersion`، بينما يعيد iOS سلسلة إصدار من قائمة Apple.
 
-**الأخطاء:** `NETWORK_ERROR` عند انقطاع الاتصال بنقطة البحث، أو `PLATFORM_NOT_SUPPORTED` مثل جهاز Android بلا Play Services.
+**الأخطاء:** `UPDATE_CHECK_FAILED` عند فشل البحث في Google Play أو App Store. إذا لم يتوفر تحديث عبر Play على Android، تُعاد القيمة `updateAvailable: false`.
 
 ```typescript
 const info = await NativeUpdate.getAppUpdateInfo();
@@ -86,8 +86,6 @@ startFlexibleUpdate(): Promise<void>
 **تناسب:** التحسينات وإصلاحات الأخطاء غير العاجلة ذات الأولوية 1–4.
 
 ```typescript
-await NativeUpdate.startFlexibleUpdate();
-
 const handle = await NativeUpdate.addListener('appUpdateProgress', ({ percent }) => {
   setUpdatePercent(percent);
 });
@@ -97,6 +95,8 @@ const ready = await NativeUpdate.addListener('appUpdateReady', () => {
     action: { label: 'Restart', onClick: () => NativeUpdate.completeFlexibleUpdate() },
   });
 });
+
+await NativeUpdate.startFlexibleUpdate();
 ```
 
 ---
@@ -109,7 +109,7 @@ completeFlexibleUpdate(): Promise<void>
 
 تكمل التحديث المرن بتثبيت APK المنزّل وإعادة فتح التطبيق. لا تستدعها إلا بعد حدث [`appUpdateReady`](./events#appupdateready).
 
-**الأخطاء:** `PLATFORM_NOT_SUPPORTED` على iOS والويب، و`UPDATE_NOT_AVAILABLE` إذا لم يُجهز تحديث مرن، و`INSTALL_ERROR` عند فشل التثبيت في المنصة.
+**الأخطاء:** `PLATFORM_NOT_SUPPORTED` على iOS والويب، و`UPDATE_NOT_AVAILABLE` إذا لم يكتمل تنزيل تحديث مرن، و`UPDATE_FAILED` إذا عجز Google Play عن إتمام التثبيت.
 
 ```typescript
 // In response to a user tapping "Restart now":
@@ -146,18 +146,18 @@ await NativeUpdate.openAppStore({ appId: '1234567890' });
 
 | الرمز | متى يظهر | الإجراء |
 |---|---|---|
-| `NETWORK_ERROR` | لا اتصال بنقطة البحث | احفظ آخر `AppUpdateInfo` مؤقتًا وأعد الفحص عند عودة التطبيق للواجهة. |
-| `PLATFORM_NOT_SUPPORTED` | استدعاء `startFlexibleUpdate` أو `completeFlexibleUpdate` على iOS | افحص `Capacitor.getPlatform()` واستخدم `openAppStore()` لتثبيت iOS. |
-| `UPDATE_NOT_AVAILABLE` | طلب الإكمال أو التحديث الفوري قبل توفر تنزيل | اربط القرار بنتيجة `getAppUpdateInfo()` وحدث `appUpdateReady`. |
-| `UPDATE_IN_PROGRESS` | بدء تدفق ثانٍ قبل اكتمال الأول | افحص `info.installStatus` وانتظر `INSTALLED` أو `FAILED`. |
-| `UPDATE_CANCELLED` | رفض المستخدم نافذة Play | اعرض شريطًا غير حاجز واحترم قراره في هذه الجلسة. |
-| `INSTALL_ERROR` | فشل تثبيت Play | سجله في المراقبة وأعد المحاولة بعد مهلة قصيرة أو افتح `openAppStore()`. |
-| `INVALID_CONFIG` | استدعاء `openAppStore()` بلا معرّف | اضبط `appStoreId` و`packageName` في [الإعدادات](./config). |
+| `UPDATE_CHECK_FAILED` | فشل الاستعلام من Play أو App Store | أعِد المحاولة عند عودة التطبيق إلى الواجهة، وأبقِ نسخته الحالية قابلة للاستخدام. |
+| `UPDATE_NOT_ALLOWED` | لا يسمح Play بنوع التحديث الفوري أو المرن المطلوب | افحص العلم المقابل في `getAppUpdateInfo()` قبل بدء التحديث. |
+| `UPDATE_NOT_AVAILABLE` | استُدعيت `completeFlexibleUpdate()` قبل اكتمال التنزيل في Play | انتظر حدث `appUpdateReady`. |
+| `UPDATE_FAILED` | تعذّر بدء تحديث Play أو إتمامه | سجّل الخطأ وأتِح للمستخدم فتح صفحة المتجر عبر `openAppStore()`. |
+| `PLATFORM_NOT_SUPPORTED` | استدعاء `startFlexibleUpdate()` أو `completeFlexibleUpdate()` على iOS | استخدم `openAppStore()` لتثبيت تحديث iOS. |
+| `APP_ID_REQUIRED` | محاولة فتح App Store على iOS بلا معرّف للتطبيق | اضبط `appStoreId` في [الإعدادات](./config). |
+| `OPEN_STORE_FAILED` | عجز الجهاز عن فتح صفحة التطبيق في المتجر | اعرض رابط المتجر بديلًا. |
 
-القائمة الكاملة في [مرجع رموز الأخطاء](../security/error-codes).
+يسرد [مرجع رموز الأخطاء](../security/error-codes) تعداد SDK العام. وقد تستخدم أخطاء الجسر الأصلي أيضًا الرموز الواردة في هذا الجدول.
 
 ---
 
 <div className="nu-author-card">
-تحقق الفريق من مرجع الدوال مقابل <code>src/definitions.ts</code> في مستودع الإضافة بتاريخ <strong>2026-05-10</strong>. وثقه فريق Native Update.
+تحقق الفريق من مرجع الدوال مقابل الجسر الأصلي و<code>src/definitions.ts</code> بتاريخ <strong>3 ديسمبر 2026</strong>. وثقه فريق Native Update.
 </div>

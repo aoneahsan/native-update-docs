@@ -1,16 +1,16 @@
 ---
 sidebar_position: 2
 title: Security — Códigos de error
-description: Catálogo de UpdateErrorCode para las funciones OTA, de tienda, reseñas, consultas en segundo plano y seguridad, con acciones recomendadas.
+description: Catálogo de UpdateErrorCode para native-update, incluidos los códigos que emite el SDK y los valores reservados por compatibilidad en 5.x.
 keywords: [UpdateErrorCode, native-update error codes, NETWORK_ERROR, VERIFICATION_ERROR, SIGNATURE_ERROR, capacitor update errors]
 last_update:
-  date: 2026-05-11
+  date: 2026-12-03
   author: Native Update team
 ---
 
 # Security — Códigos de error
 
-`UpdateErrorCode` enumera las categorías de error con nombre del SDK. Algunos métodos devuelven un objeto `UpdateError` dentro del resultado; otros rechazan la promesa. Un rechazo del puente nativo y un error web no siempre tienen la misma estructura JavaScript. Compruebe el valor recibido antes de leer `code`.
+`UpdateErrorCode` enumera las categorías de error con nombre del SDK. Seis valores se conservan por compatibilidad, pero el SDK 5.x no los emite; se indican abajo. Algunos métodos devuelven un objeto `UpdateError` dentro del resultado; otros rechazan la promesa. Un rechazo del puente nativo y un error web no siempre tienen la misma estructura JavaScript. Compruebe el valor recibido antes de leer `code`.
 
 ```typescript
 interface UpdateError {
@@ -82,24 +82,24 @@ Estos códigos merecen atención: pueden indicar una configuración incorrecta o
 
 | Código | Valor transmitido | Cuándo aparece | Acción |
 |---|---|---|---|
-| `PERMISSION_DENIED` | `'PERMISSION_DENIED'` | El sistema operativo denegó una operación. | Examine el método y la respuesta de la plataforma antes de volver a solicitar permiso. Las consultas periódicas de WorkManager no requieren permiso de alarma exacta. |
+| `PERMISSION_DENIED` | `'PERMISSION_DENIED'` | Reservado; el SDK 5.x no lo emite. | Examine directamente el error de la plataforma. |
 
 ## Actualizaciones de App Store y Play Store
 
 | Código | Valor transmitido | Cuándo aparece | Acción |
 |---|---|---|---|
-| `UPDATE_NOT_AVAILABLE` | `'UPDATE_NOT_AVAILABLE'` | Se llama a completar o instalar inmediatamente sin una descarga disponible. | Compruebe antes `getAppUpdateInfo()` y el evento `appUpdateReady`. |
-| `UPDATE_IN_PROGRESS` | `'UPDATE_IN_PROGRESS'` | Se inicia otro flujo antes de terminar el anterior. | Revise `info.installStatus`; espere `INSTALLED` o `FAILED`. |
-| `UPDATE_CANCELLED` | `'UPDATE_CANCELLED'` | La persona rechazó la solicitud de Play. | Muestre un aviso que no bloquee y respete su decisión durante la sesión. |
+| `UPDATE_NOT_AVAILABLE` | `'UPDATE_NOT_AVAILABLE'` | Se llama a `completeFlexibleUpdate()` antes de que Play informe de una descarga completa, o se solicita un bundle cuando no hay ninguno disponible. | Espere `appUpdateReady` o compruebe primero si hay un bundle OTA más reciente. |
+| `UPDATE_IN_PROGRESS` | `'UPDATE_IN_PROGRESS'` | Reservado; el SDK 5.x no lo emite. | Examine `info.installStatus` en su lugar. |
+| `UPDATE_CANCELLED` | `'UPDATE_CANCELLED'` | Reservado; el SDK 5.x no lo emite. | Gestione directamente el resultado de cancelación de Play. |
 | `PLATFORM_NOT_SUPPORTED` | `'PLATFORM_NOT_SUPPORTED'` | Se llama a una función exclusiva de Android en iOS o web, o falta GMS. | Distinga plataformas con `Capacitor.getPlatform()` y compruebe las capacidades de `getAppUpdateInfo()`. |
 
 ## Reseñas
 
 | Código | Valor transmitido | Cuándo aparece | Acción |
 |---|---|---|---|
-| `REVIEW_NOT_SUPPORTED` | `'REVIEW_NOT_SUPPORTED'` | Faltan Play Services o StoreKit, o falta `webReviewUrl` en web. | Abra `webReviewUrl` como alternativa. |
-| `QUOTA_EXCEEDED` | `'QUOTA_EXCEEDED'` | Algunas plataformas informan que se agotó su límite interno. | Omita la solicitud; la cuota se restablece más adelante. |
-| `CONDITIONS_NOT_MET` | `'CONDITIONS_NOT_MET'` | Un límite del plugin bloqueó la llamada. | Omita la solicitud y respete el límite. |
+| `REVIEW_NOT_SUPPORTED` | `'REVIEW_NOT_SUPPORTED'` | Reservado; el SDK 5.x no lo emite. | Consulte `canRequestReview()` y el motivo que devuelve. |
+| `QUOTA_EXCEEDED` | `'QUOTA_EXCEEDED'` | Reservado; el SDK 5.x no lo emite. | Consulte el resultado de la reseña; Play no expone un contador de cuota. |
+| `CONDITIONS_NOT_MET` | `'CONDITIONS_NOT_MET'` | Reservado; el SDK 5.x no lo emite. | Consulte `canRequestReview()` y el motivo que devuelve. |
 
 ## Configuración
 
@@ -144,5 +144,5 @@ Un rechazo del puente nativo puede llegar como otro objeto JavaScript. Compruebe
 ---
 
 <div className="nu-author-card">
-Catálogo comprobado con <code>src/definitions.ts</code> del plugin a fecha de <strong>2026-05-11</strong>. Documentación del equipo de Native Update.
+Catálogo comprobado con <code>src/definitions.ts</code> del plugin a fecha de <strong>2026-12-03</strong>. Documentación del equipo de Native Update.
 </div>

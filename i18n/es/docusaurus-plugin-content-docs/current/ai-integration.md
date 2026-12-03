@@ -77,15 +77,20 @@ if (updateInfo.updateAvailable && Capacitor.getPlatform() === 'android') {
   if (updateInfo.immediateUpdateAllowed && (updateInfo.updatePriority ?? 0) >= 4) {
     await NativeUpdate.performImmediateUpdate();
   } else if (updateInfo.flexibleUpdateAllowed) {
+    const ready = await NativeUpdate.addListener('appUpdateReady', () => {
+      showRestartPrompt(async () => {
+        await ready.remove();
+        await NativeUpdate.completeFlexibleUpdate();
+      });
+    });
     await NativeUpdate.startFlexibleUpdate();
-    // Call completeFlexibleUpdate() later, after install status is DOWNLOADED.
   }
 } else if (updateInfo.updateAvailable) {
   await NativeUpdate.openAppStore();
 }
 ```
 
-En Android, Play decide si permite la actualización inmediata o flexible. Complete una actualización flexible cuando el estado de instalación sea `DOWNLOADED`. En iOS, abra la ficha de App Store.
+En Android, Play decide si permite la actualización inmediata o flexible. Registre el listener antes de iniciar la descarga. Cuando llegue `appUpdateReady`, ofrezca reiniciar y llame a `completeFlexibleUpdate()` solo si la persona lo elige. En iOS, abra la ficha de App Store.
 
 ### Reseñas
 

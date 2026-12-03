@@ -1,16 +1,16 @@
 ---
 sidebar_position: 2
 title: Sécurité — Codes d’erreur
-description: "Catalogue des codes UpdateErrorCode de native-update, avec leur signification et les actions conseillées."
+description: "Catalogue des codes UpdateErrorCode de native-update, dont les codes émis par le SDK et les valeurs réservées pour la compatibilité en version 5.x."
 keywords: [UpdateErrorCode, codes erreur native-update, NETWORK_ERROR, VERIFICATION_ERROR, SIGNATURE_ERROR]
 last_update:
-  date: 2026-05-11
+  date: 2026-12-03
   author: Native Update team
 ---
 
 # Sécurité — Codes d’erreur
 
-`UpdateErrorCode` recense les catégories d’erreurs du SDK. Certaines méthodes renvoient un `UpdateError` dans leur résultat ; d’autres rejettent leur promesse. Les rejets du pont natif et les erreurs web peuvent avoir des structures JavaScript différentes : vérifiez celle d’une erreur inconnue avant de lire `code`.
+`UpdateErrorCode` recense les catégories d’erreurs du SDK. Six valeurs restent présentes pour la compatibilité, mais le SDK 5.x ne les émet pas ; elles sont signalées ci-dessous. Certaines méthodes renvoient un `UpdateError` dans leur résultat ; d’autres rejettent leur promesse. Les rejets du pont natif et les erreurs web peuvent avoir des structures JavaScript différentes : vérifiez celle d’une erreur inconnue avant de lire `code`.
 
 ```typescript
 interface UpdateError {
@@ -84,24 +84,24 @@ Ces codes peuvent révéler une mauvaise configuration ou une modification malve
 
 | Code | Valeur | Situation | Action |
 |---|---|---|---|
-| `PERMISSION_DENIED` | `'PERMISSION_DENIED'` | Le système refuse une opération. | Examinez la méthode et la réponse de la plateforme avant de redemander l’accès. Les contrôles WorkManager n’exigent pas d’alarme exacte. |
+| `PERMISSION_DENIED` | `'PERMISSION_DENIED'` | Code réservé ; non émis par le SDK 5.x. | Examinez directement l’erreur de la plateforme. |
 
 ## Erreurs App Update
 
 | Code | Valeur | Situation | Action |
 |---|---|---|---|
-| `UPDATE_NOT_AVAILABLE` | `'UPDATE_NOT_AVAILABLE'` | Mise à jour immédiate ou complétion sans mise à jour disponible. | Vérifiez `getAppUpdateInfo()` et attendez `appUpdateReady` pour le mode flexible. |
-| `UPDATE_IN_PROGRESS` | `'UPDATE_IN_PROGRESS'` | Un deuxième parcours démarre pendant le premier. | Vérifiez `info.installStatus` et attendez `INSTALLED` ou `FAILED`. |
-| `UPDATE_CANCELLED` | `'UPDATE_CANCELLED'` | L’invitation Play est refusée. | Respectez le choix pendant la session ; affichez au besoin une bannière discrète. |
+| `UPDATE_NOT_AVAILABLE` | `'UPDATE_NOT_AVAILABLE'` | `completeFlexibleUpdate()` est appelé avant que Play signale une mise à jour téléchargée, ou un bundle est demandé alors qu’aucun n’est disponible. | Attendez `appUpdateReady` ou recherchez d’abord un bundle OTA plus récent. |
+| `UPDATE_IN_PROGRESS` | `'UPDATE_IN_PROGRESS'` | Code réservé ; non émis par le SDK 5.x. | Examinez plutôt `info.installStatus`. |
+| `UPDATE_CANCELLED` | `'UPDATE_CANCELLED'` | Code réservé ; non émis par le SDK 5.x. | Traitez directement le résultat d’annulation de Play. |
 | `PLATFORM_NOT_SUPPORTED` | `'PLATFORM_NOT_SUPPORTED'` | Méthode réservée à Android appelée sur iOS/web ou fonctionnalité absente sans GMS. | Vérifiez `Capacitor.getPlatform()` et les capacités de `getAppUpdateInfo()`. |
 
 ## Erreurs App Review
 
 | Code | Valeur | Situation | Action |
 |---|---|---|---|
-| `REVIEW_NOT_SUPPORTED` | `'REVIEW_NOT_SUPPORTED'` | Play Services absent, iOS sans StoreKit ou web sans `webReviewUrl`. | Ouvrez `webReviewUrl` dans un navigateur. |
-| `QUOTA_EXCEEDED` | `'QUOTA_EXCEEDED'` | Une plateforme signale son quota interne épuisé. | Ignorez l’échec ; le quota se renouvelle. |
-| `CONDITIONS_NOT_MET` | `'CONDITIONS_NOT_MET'` | Une limite du plugin bloque la demande. | Respectez cette limite. |
+| `REVIEW_NOT_SUPPORTED` | `'REVIEW_NOT_SUPPORTED'` | Code réservé ; non émis par le SDK 5.x. | Vérifiez `canRequestReview()` et le motif retourné. |
+| `QUOTA_EXCEEDED` | `'QUOTA_EXCEEDED'` | Code réservé ; non émis par le SDK 5.x. | Vérifiez le résultat de la demande d’avis ; Play ne fournit aucun décompte du quota. |
+| `CONDITIONS_NOT_MET` | `'CONDITIONS_NOT_MET'` | Code réservé ; non émis par le SDK 5.x. | Vérifiez `canRequestReview()` et le motif retourné. |
 
 ## Erreurs de configuration
 
@@ -146,5 +146,5 @@ Ces classes aident sur le web. Un rejet du pont natif peut arriver sous un autre
 ---
 
 <div className="nu-author-card">
-Catalogue vérifié dans <code>src/definitions.ts</code> du dépôt du plugin au <strong>11 mai 2026</strong>. Documentation de l’équipe Native Update.
+Catalogue vérifié dans <code>src/definitions.ts</code> du dépôt du plugin au <strong>3 décembre 2026</strong>. Documentation de l’équipe Native Update.
 </div>

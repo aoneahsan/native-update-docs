@@ -4,7 +4,7 @@ title: Cœur — configuration (PluginInitConfig)
 description: "Référence champ par champ de PluginInitConfig, l’objet transmis à NativeUpdate.initialize() au démarrage."
 keywords: [PluginInitConfig, NativeUpdate.initialize, configuration native-update, configuration Capacitor, apiKey, publicKey]
 last_update:
-  date: 2026-08-05
+  date: 2026-12-03
   author: Native Update team
 ---
 
@@ -17,6 +17,8 @@ import type { PluginInitConfig } from 'native-update';
 ```
 
 Les configurations propres à chaque fonctionnalité (`LiveUpdateConfig`, `AppUpdateConfig`, `AppReviewConfig`, `BackgroundUpdateConfig`, `SecurityConfig`) ont leurs pages de référence. `initialize()` accepte les champs à plat ; `configure()` peut convertir un `UpdateConfig` distinct avant l’initialisation.
+
+Depuis la version 5.0.1, sur Android, le plugin lit aussi `plugins.NativeUpdate` dans `capacitor.config.ts`. Un bloc natif complet initialise le plugin avant l’exécution du JavaScript. Les valeurs transmises à `initialize()` prennent le dessus champ par champ. Ce bloc est intégré à l’application : limitez la clé API à son package Android et à son certificat de signature dans le tableau de bord. Sur le web, transmettez la configuration à `initialize()`.
 
 ---
 
@@ -62,8 +64,8 @@ Ancien alias de l’URL du serveur. Utilisez `serverUrl` avec le SDK actuel. Les
 
 Clé API liée à l’application, émise par le tableau de bord Native Update ou par votre propre serveur. Elle est envoyée dans l’en-tête `X-API-Key` de chaque requête backend.
 
-:::warning Non conservée
-Depuis la v2, le plugin ne conserve **pas** la clé API entre les sessions. L’application hôte doit la fournir à chaque appel de `initialize()`, depuis son environnement ou un stockage sécurisé.
+:::warning Clé non conservée séparément
+Le plugin ne garde **pas** la clé API dans ses propres préférences. Fournissez-la à chaque démarrage web, ou placez-la dans le bloc `plugins.NativeUpdate` de la configuration Capacitor Android. C’est un identifiant côté client : appliquez les restrictions de l’application dans le tableau de bord.
 :::
 
 ### `allowedHosts`
@@ -400,5 +402,5 @@ await NativeUpdate.initialize({
 ---
 
 <div className="nu-author-card">
-Référence de configuration vérifiée dans <code>src/definitions.ts</code> du dépôt du plugin au <strong>11 mai 2026</strong>. Documentation de l’équipe Native Update.
+Référence de configuration vérifiée dans <code>src/definitions.ts</code> du dépôt du plugin au <strong>3 décembre 2026</strong>. Documentation de l’équipe Native Update.
 </div>

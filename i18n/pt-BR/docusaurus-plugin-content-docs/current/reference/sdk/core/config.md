@@ -4,7 +4,7 @@ title: Core — configuração (PluginInitConfig)
 description: Referência campo a campo de PluginInitConfig, passado a NativeUpdate.initialize() na abertura do aplicativo.
 keywords: [PluginInitConfig, NativeUpdate.initialize, native-update configuração, capacitor update config, apiKey, publicKey]
 last_update:
-  date: 2026-08-05
+  date: 2026-12-03
   author: Native Update team
 ---
 
@@ -17,6 +17,8 @@ import type { PluginInitConfig } from 'native-update';
 ```
 
 As opções específicas de cada área (`LiveUpdateConfig`, `AppUpdateConfig`, `AppReviewConfig`, `BackgroundUpdateConfig`, `SecurityConfig`) estão em suas páginas próprias. `initialize()` aceita `PluginInitConfig` plano; `configure()` converte a estrutura separada `UpdateConfig` antes da inicialização.
+
+A partir da versão 5.0.1, o plugin no Android também lê `plugins.NativeUpdate` de `capacitor.config.ts`. Se o bloco nativo estiver completo, o plugin inicia antes do JavaScript; uma chamada posterior de `initialize()` pode substituir cada campo. Esse bloco é incluído no app compilado. Restrinja a chave de API ao pacote Android e ao certificado de assinatura desse app. Na web, use os valores passados a `initialize()`.
 
 ---
 
@@ -62,8 +64,8 @@ Nome antigo para a URL do servidor. Use `serverUrl` no SDK atual. As URLs de dow
 
 Chave de API vinculada ao aplicativo, emitida pelo painel Native Update ou pelo seu servidor. É enviada como cabeçalho `X-API-Key` em cada requisição ao backend.
 
-:::warning Não é persistida
-Desde v2, o plugin **não** persiste a chave entre sessões. O aplicativo host precisa passá-la em toda chamada de `initialize()`, lendo-a do ambiente ou de armazenamento seguro.
+:::warning Não é persistida separadamente
+O plugin **não** guarda a chave de API em suas preferências. Passe a chave a cada inicialização na web ou inclua-a no bloco de configuração do Capacitor para Android. Trate-a como uma credencial de cliente e aplique as restrições no painel.
 :::
 
 ### `allowedHosts`
@@ -400,5 +402,5 @@ await NativeUpdate.initialize({
 ---
 
 <div className="nu-author-card">
-Referência da configuração conferida com <code>src/definitions.ts</code> no repositório do plugin em <strong>2026-05-11</strong>. Documentação da equipe Native Update.
+Referência da configuração conferida com <code>src/definitions.ts</code> no repositório do plugin em <strong>2026-12-03</strong>. Documentação da equipe Native Update.
 </div>

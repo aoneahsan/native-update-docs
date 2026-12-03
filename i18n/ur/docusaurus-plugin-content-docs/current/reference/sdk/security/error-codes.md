@@ -1,16 +1,16 @@
 ---
 sidebar_position: 2
 title: "سیکیورٹی — Error Codes"
-description: "native-update کے UpdateErrorCode کی مکمل فہرست: Live Update، App Update، App Review، Background Update اور سیکیورٹی خرابیوں کے اسباب اور حل۔"
+description: "native-update کے UpdateErrorCode کی فہرست: SDK کے جاری کردہ codes اور 5.x میں مطابقت کے لیے محفوظ قدریں۔"
 keywords: [UpdateErrorCode, native-update error codes, NETWORK_ERROR, VERIFICATION_ERROR, SIGNATURE_ERROR, capacitor update errors]
 last_update:
-  date: 2026-05-11
+  date: 2026-12-03
   author: Native Update team
 ---
 
 # سیکیورٹی — Error Codes
 
-`UpdateErrorCode`، SDK کی نام زد خرابیوں کی اقسام ہے۔ بعض methods اپنے نتیجے کے اندر `UpdateError` دیتے ہیں، بعض promise reject کرتے ہیں۔ Native bridge rejection اور web error کی JavaScript شکل ہمیشہ یکساں نہیں؛ نامعلوم rejection کا `code` پڑھنے سے پہلے اس کی ساخت دیکھیں۔
+`UpdateErrorCode`، SDK کی نام زد خرابیوں کی اقسام ہے۔ چھ قدریں مطابقت کے لیے موجود ہیں، مگر 5.x SDK انہیں جاری نہیں کرتا؛ نیچے ان کی نشان دہی ہے۔ بعض methods اپنے نتیجے کے اندر `UpdateError` دیتے ہیں، بعض promise reject کرتے ہیں۔ مقامی پل کے رد اور ویب خرابی کی JavaScript شکل ہمیشہ یکساں نہیں؛ نامعلوم رد کا `code` پڑھنے سے پہلے اس کی ساخت دیکھیں۔
 
 ```typescript
 interface UpdateError {
@@ -94,7 +94,7 @@ try {
 
 | Code | Wire value | کب | حل |
 |---|---|---|---|
-| `PERMISSION_DENIED` | `'PERMISSION_DENIED'` | نظام نے اجازت درکار عمل روکا | دوبارہ اجازت مانگنے سے پہلے method اور platform جواب دیکھیں۔ WorkManager کے periodic checks کو exact-alarm اجازت نہیں چاہیے۔ |
+| `PERMISSION_DENIED` | `'PERMISSION_DENIED'` | محفوظ قدر؛ 5.x SDK اسے جاری نہیں کرتا | پلیٹ فارم کی اصل خرابی دیکھیں۔ |
 
 ---
 
@@ -102,9 +102,9 @@ try {
 
 | Code | Wire value | کب | حل |
 |---|---|---|---|
-| `UPDATE_NOT_AVAILABLE` | `'UPDATE_NOT_AVAILABLE'` | تیار download سے پہلے complete یا immediate | `getAppUpdateInfo()` اور `appUpdateReady` کے بعد چلائیں۔ |
-| `UPDATE_IN_PROGRESS` | `'UPDATE_IN_PROGRESS'` | پہلا flow چل رہا ہو اور دوسرا شروع کریں | `info.installStatus` دیکھیں؛ `INSTALLED` یا `FAILED` تک رکیں۔ |
-| `UPDATE_CANCELLED` | `'UPDATE_CANCELLED'` | صارف نے Play prompt منع کیا | غیر روکنے والا banner دیں؛ اس session میں فیصلہ مانیں۔ |
+| `UPDATE_NOT_AVAILABLE` | `'UPDATE_NOT_AVAILABLE'` | Play میں مکمل download سے پہلے `completeFlexibleUpdate()`، یا نیا OTA bundle موجود نہ ہونے کے باوجود اس کی درخواست | `appUpdateReady` کا انتظار کریں، یا پہلے نیا OTA bundle چیک کریں۔ |
+| `UPDATE_IN_PROGRESS` | `'UPDATE_IN_PROGRESS'` | محفوظ قدر؛ 5.x SDK اسے جاری نہیں کرتا | اس کے بجائے `info.installStatus` دیکھیں۔ |
+| `UPDATE_CANCELLED` | `'UPDATE_CANCELLED'` | محفوظ قدر؛ 5.x SDK اسے جاری نہیں کرتا | Play کی منسوخی کا نتیجہ براہ راست سنبھالیں۔ |
 | `PLATFORM_NOT_SUPPORTED` | `'PLATFORM_NOT_SUPPORTED'` | iOS/web پر Android-only method یا GMS کے بغیر Android | `Capacitor.getPlatform()` اور `getAppUpdateInfo()` flags دیکھیں۔ |
 
 ---
@@ -113,9 +113,9 @@ try {
 
 | Code | Wire value | کب | حل |
 |---|---|---|---|
-| `REVIEW_NOT_SUPPORTED` | `'REVIEW_NOT_SUPPORTED'` | Play Services، StoreKit یا web `webReviewUrl` موجود نہیں | Browser میں `webReviewUrl` کھولیں۔ |
-| `QUOTA_EXCEEDED` | `'QUOTA_EXCEEDED'` | Platform کی داخلی حد پوری | خاموشی سے چھوڑیں؛ حد بعد میں بحال ہوتی ہے۔ |
-| `CONDITIONS_NOT_MET` | `'CONDITIONS_NOT_MET'` | Plugin throttle، مثلاً `minimumDaysSinceInstall` | اس پابندی کا احترام کریں۔ |
+| `REVIEW_NOT_SUPPORTED` | `'REVIEW_NOT_SUPPORTED'` | محفوظ قدر؛ 5.x SDK اسے جاری نہیں کرتا | `canRequestReview()` اور اس کی وجہ دیکھیں۔ |
+| `QUOTA_EXCEEDED` | `'QUOTA_EXCEEDED'` | محفوظ قدر؛ 5.x SDK اسے جاری نہیں کرتا | review کا نتیجہ دیکھیں؛ Play کوٹے کی گنتی نہیں بتاتا۔ |
+| `CONDITIONS_NOT_MET` | `'CONDITIONS_NOT_MET'` | محفوظ قدر؛ 5.x SDK اسے جاری نہیں کرتا | `canRequestReview()` اور اس کی وجہ دیکھیں۔ |
 
 ---
 
@@ -166,5 +166,5 @@ Web طرف یہ classes مفید ہیں۔ Native bridge rejection مختلف Jav
 ---
 
 <div className="nu-author-card">
-Error codes کا حوالہ <strong>2026-05-11</strong> کو پلگ اِن ریپوزٹری کے <code>src/definitions.ts</code> سے ملایا گیا؛ Native Update ٹیم نے دستاویز کیا۔
+Error codes کا حوالہ <strong>3 دسمبر 2026</strong> کو پلگ اِن ریپوزٹری کے <code>src/definitions.ts</code> سے ملایا گیا؛ Native Update ٹیم نے دستاویز کیا۔
 </div>

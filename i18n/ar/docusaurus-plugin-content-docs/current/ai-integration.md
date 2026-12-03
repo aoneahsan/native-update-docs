@@ -78,13 +78,20 @@ if (updateInfo.updateAvailable && Capacitor.getPlatform() === 'android') {
   if (updateInfo.immediateUpdateAllowed && (updateInfo.updatePriority ?? 0) >= 4) {
     await NativeUpdate.performImmediateUpdate();
   } else if (updateInfo.flexibleUpdateAllowed) {
+    const ready = await NativeUpdate.addListener('appUpdateReady', () => {
+      showRestartPrompt(async () => {
+        await ready.remove();
+        await NativeUpdate.completeFlexibleUpdate();
+      });
+    });
     await NativeUpdate.startFlexibleUpdate();
-    // Call completeFlexibleUpdate() later, after install status is DOWNLOADED.
   }
 } else if (updateInfo.updateAvailable) {
   await NativeUpdate.openAppStore();
 }
 ```
+
+على Android، سجّل مستمع `appUpdateReady` قبل بدء التنزيل. عند جاهزية التحديث، اعرض خيار إعادة التشغيل، ولا تستدعِ `completeFlexibleUpdate()` إلا بعد موافقة المستخدم. على iOS، افتح صفحة التطبيق في App Store.
 
 ### تقييم التطبيق
 

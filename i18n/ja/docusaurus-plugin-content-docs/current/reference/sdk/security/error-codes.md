@@ -1,16 +1,16 @@
 ---
 sidebar_position: 2
 title: セキュリティ — エラーコード
-description: Live Update、アプリ更新、レビュー、バックグラウンド更新、セキュリティで使う UpdateErrorCode と対処方法。
+description: native-update の UpdateErrorCode。SDK が実際に返すコードと、5.x で互換性のために残る値を区別します。
 keywords: [UpdateErrorCode, native-update エラーコード, NETWORK_ERROR, VERIFICATION_ERROR, SIGNATURE_ERROR]
 last_update:
-  date: 2026-05-11
+  date: 2026-12-03
   author: Native Update team
 ---
 
 # セキュリティ — エラーコード
 
-`UpdateErrorCode` は SDK が名前を付けたエラーの分類です。結果の中に `UpdateError` オブジェクトを返すメソッドもあれば、Promise を拒否するメソッドもあります。ネイティブブリッジの拒否と Web のエラーは JavaScript 上の形が常に同じとは限りません。未知の拒否値から `code` を読む前に形を確認してください。
+`UpdateErrorCode` は SDK が名前を付けたエラーの分類です。6 つの値は互換性のために残っていますが、5.x の SDK は返しません。該当する行にその旨を記しています。結果の中に `UpdateError` オブジェクトを返すメソッドもあれば、Promise を拒否するメソッドもあります。ネイティブブリッジの拒否と Web のエラーは JavaScript 上の形が常に同じとは限りません。未知の拒否値から `code` を読む前に形を確認してください。
 
 ```typescript
 interface UpdateError {
@@ -94,7 +94,7 @@ try {
 
 | コード | 送信値 | 発生する場面 | 対処 |
 |---|---|---|---|
-| `PERMISSION_DENIED` | `'PERMISSION_DENIED'` | OS が権限を必要とする操作を拒否した。 | 再度許可を求める前に、メソッドとプラットフォームの応答を確認してください。WorkManager の定期確認には正確なアラームの権限は不要です。 |
+| `PERMISSION_DENIED` | `'PERMISSION_DENIED'` | 互換性のために予約済み。5.x の SDK は返しません。 | プラットフォームのエラーを直接確認します。 |
 
 ---
 
@@ -102,9 +102,9 @@ try {
 
 | コード | 送信値 | 発生する場面 | 対処 |
 |---|---|---|---|
-| `UPDATE_NOT_AVAILABLE` | `'UPDATE_NOT_AVAILABLE'` | 更新がない状態で完了処理や即時更新を呼んだ。 | `getAppUpdateInfo()` と `appUpdateReady` で事前確認します。 |
-| `UPDATE_IN_PROGRESS` | `'UPDATE_IN_PROGRESS'` | 前のフローが終わる前に次を開始した。 | `info.installStatus` を見て完了を待ちます。 |
-| `UPDATE_CANCELLED` | `'UPDATE_CANCELLED'` | 利用者が Play の確認を断った。 | そのセッションでは選択を尊重し、必要なら控えめに案内します。 |
+| `UPDATE_NOT_AVAILABLE` | `'UPDATE_NOT_AVAILABLE'` | Play がダウンロード済みの更新を報告する前に `completeFlexibleUpdate()` を呼んだ、または利用可能なバンドルがない状態で要求した。 | `appUpdateReady` を待つか、先に新しい OTA バンドルの有無を確認します。 |
+| `UPDATE_IN_PROGRESS` | `'UPDATE_IN_PROGRESS'` | 互換性のために予約済み。5.x の SDK は返しません。 | 代わりに `info.installStatus` を確認します。 |
+| `UPDATE_CANCELLED` | `'UPDATE_CANCELLED'` | 互換性のために予約済み。5.x の SDK は返しません。 | Play のキャンセル結果を直接処理します。 |
 | `PLATFORM_NOT_SUPPORTED` | `'PLATFORM_NOT_SUPPORTED'` | iOS / Web で Android 専用メソッドを呼んだ、または GMS のない端末で利用できないメソッドを呼んだ。 | `Capacitor.getPlatform()` と `getAppUpdateInfo()` のフラグで分岐します。 |
 
 ---
@@ -113,9 +113,9 @@ try {
 
 | コード | 送信値 | 発生する場面 | 対処 |
 |---|---|---|---|
-| `REVIEW_NOT_SUPPORTED` | `'REVIEW_NOT_SUPPORTED'` | Play Services や StoreKit がない、または Web で `webReviewUrl` がない。 | ブラウザーで `webReviewUrl` を開く経路を使います。 |
-| `QUOTA_EXCEEDED` | `'QUOTA_EXCEEDED'` | プラットフォームが内部の上限超過を返した。 | 静かに見送り、次の機会を待ちます。 |
-| `CONDITIONS_NOT_MET` | `'CONDITIONS_NOT_MET'` | `minimumDaysSinceInstall` など、プラグイン側の条件を満たさない。 | 条件を尊重し、その場では依頼しません。 |
+| `REVIEW_NOT_SUPPORTED` | `'REVIEW_NOT_SUPPORTED'` | 互換性のために予約済み。5.x の SDK は返しません。 | `canRequestReview()` とその理由を確認します。 |
+| `QUOTA_EXCEEDED` | `'QUOTA_EXCEEDED'` | 互換性のために予約済み。5.x の SDK は返しません。 | レビュー結果を確認します。Play は上限回数を公開しません。 |
+| `CONDITIONS_NOT_MET` | `'CONDITIONS_NOT_MET'` | 互換性のために予約済み。5.x の SDK は返しません。 | `canRequestReview()` とその理由を確認します。 |
 
 ---
 
@@ -166,5 +166,5 @@ try {
 ---
 
 <div className="nu-author-card">
-このエラーコード一覧はプラグインリポジトリの <code>src/definitions.ts</code> と <strong>2026-05-11</strong> 時点で照合されています。Native Update チームが管理しています。
+このエラーコード一覧はプラグインリポジトリの <code>src/definitions.ts</code> と <strong>2026-12-03</strong> 時点で照合されています。Native Update チームが管理しています。
 </div>

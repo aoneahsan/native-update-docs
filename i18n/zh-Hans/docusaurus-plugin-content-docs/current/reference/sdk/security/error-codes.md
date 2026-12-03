@@ -1,16 +1,16 @@
 ---
 sidebar_position: 2
 title: 安全性 — 错误代码
-description: native-update 的完整 UpdateErrorCode 列表，涵盖 Live Update、App Update、App Review、Background Update 和安全流程，并按领域提供处理建议。
+description: native-update 的 UpdateErrorCode 参考，区分 SDK 实际返回的代码与 5.x 中保留的兼容代码。
 keywords: [UpdateErrorCode, native-update 错误代码, NETWORK_ERROR, VERIFICATION_ERROR, SIGNATURE_ERROR, Capacitor 更新错误]
 last_update:
-  date: 2026-05-11
+  date: 2026-12-03
   author: Native Update team
 ---
 
 # 安全性 — 错误代码
 
-`UpdateErrorCode` 列出了 SDK 定义的错误类别。有些方法会在结果中返回 `UpdateError` 对象，有些则会拒绝 Promise。原生桥接错误与 Web 错误的 JavaScript 对象结构不一定相同，因此读取 `code` 前应先检查未知错误的结构。
+`UpdateErrorCode` 列出了 SDK 定义的错误类别。其中 6 个代码为兼容旧版本而保留，5.x SDK 不会返回；下表已标明。有些方法会在结果中返回 `UpdateError` 对象，有些则会拒绝 Promise。原生桥接错误与 Web 错误的 JavaScript 对象结构不一定相同，因此读取 `code` 前应先检查未知错误的结构。
 
 ```typescript
 interface UpdateError {
@@ -94,7 +94,7 @@ try {
 
 | 代码 | 传输值 | 发生条件 | 处理建议 |
 |---|---|---|---|
-| `PERMISSION_DENIED` | `'PERMISSION_DENIED'` | 操作系统拒绝需要权限的操作 | 再次请求权限前，先检查方法及平台响应。WorkManager 定期检查不需要精确闹钟权限。 |
+| `PERMISSION_DENIED` | `'PERMISSION_DENIED'` | 为兼容旧版本而保留；5.x SDK 不会返回 | 直接检查平台返回的错误。 |
 
 ---
 
@@ -102,9 +102,9 @@ try {
 
 | 代码 | 传输值 | 发生条件 | 处理建议 |
 |---|---|---|---|
-| `UPDATE_NOT_AVAILABLE` | `'UPDATE_NOT_AVAILABLE'` | 尚未下载更新就调用完成或立即更新操作 | 先检查 `getAppUpdateInfo()` 并等待 `appUpdateReady` 事件。 |
-| `UPDATE_IN_PROGRESS` | `'UPDATE_IN_PROGRESS'` | 上一个流程尚未完成，又触发第二个流程 | 查看 `info.installStatus`，等待 `INSTALLED` 或 `FAILED`。 |
-| `UPDATE_CANCELLED` | `'UPDATE_CANCELLED'` | 用户拒绝 Play 更新提示 | 显示非阻断提示，并在本次使用期间尊重用户的选择。 |
+| `UPDATE_NOT_AVAILABLE` | `'UPDATE_NOT_AVAILABLE'` | Play 尚未报告下载完成就调用 `completeFlexibleUpdate()`，或在没有可用更新包时请求下载 | 等待 `appUpdateReady`，或先检查是否有新的 OTA 更新包。 |
+| `UPDATE_IN_PROGRESS` | `'UPDATE_IN_PROGRESS'` | 为兼容旧版本而保留；5.x SDK 不会返回 | 改为检查 `info.installStatus`。 |
+| `UPDATE_CANCELLED` | `'UPDATE_CANCELLED'` | 为兼容旧版本而保留；5.x SDK 不会返回 | 直接处理 Play 的取消结果。 |
 | `PLATFORM_NOT_SUPPORTED` | `'PLATFORM_NOT_SUPPORTED'` | 在 iOS 或 Web 上调用 Android 专用方法；或在没有 GMS 的华为设备上调用相关方法 | 根据 `Capacitor.getPlatform()` 分支，并通过 `getAppUpdateInfo()` 标志检测功能。 |
 
 ---
@@ -113,9 +113,9 @@ try {
 
 | 代码 | 传输值 | 发生条件 | 处理建议 |
 |---|---|---|---|
-| `REVIEW_NOT_SUPPORTED` | `'REVIEW_NOT_SUPPORTED'` | 缺少 Play Services、iOS 没有 StoreKit，或 Web 未配置 `webReviewUrl` | 改为在浏览器中打开 `webReviewUrl`。 |
-| `QUOTA_EXCEEDED` | `'QUOTA_EXCEEDED'` | 某些平台在内部配额耗尽时返回 | 静默跳过；配额最终会重置。 |
-| `CONDITIONS_NOT_MET` | `'CONDITIONS_NOT_MET'` | 插件自身的节流条件阻止调用，如 `minimumDaysSinceInstall` | 静默跳过并遵守节流条件。 |
+| `REVIEW_NOT_SUPPORTED` | `'REVIEW_NOT_SUPPORTED'` | 为兼容旧版本而保留；5.x SDK 不会返回 | 检查 `canRequestReview()` 及其原因。 |
+| `QUOTA_EXCEEDED` | `'QUOTA_EXCEEDED'` | 为兼容旧版本而保留；5.x SDK 不会返回 | 检查评价调用结果；Play 不提供配额计数。 |
+| `CONDITIONS_NOT_MET` | `'CONDITIONS_NOT_MET'` | 为兼容旧版本而保留；5.x SDK 不会返回 | 检查 `canRequestReview()` 及其原因。 |
 
 ---
 
@@ -166,5 +166,5 @@ try {
 ---
 
 <div className="nu-author-card">
-错误代码目录依据插件仓库截至 <strong>2026-05-11</strong> 的 <code>src/definitions.ts</code> 核对。由 Native Update 团队编写。
+错误代码目录依据插件仓库截至 <strong>2026-12-03</strong> 的 <code>src/definitions.ts</code> 核对。由 Native Update 团队编写。
 </div>

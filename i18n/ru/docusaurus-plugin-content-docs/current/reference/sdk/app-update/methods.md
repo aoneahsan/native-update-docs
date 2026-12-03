@@ -4,13 +4,13 @@ title: App Update — методы
 description: Справочник методов App Update в native-update — getAppUpdateInfo, performImmediateUpdate, startFlexibleUpdate, completeFlexibleUpdate и openAppStore.
 keywords: [getAppUpdateInfo, performImmediateUpdate, startFlexibleUpdate, completeFlexibleUpdate, openAppStore, методы native-update]
 last_update:
-  date: 2026-05-10
+  date: 2026-12-03
   author: Native Update team
 ---
 
 # App Update — методы
 
-Ниже перечислены общедоступные методы App Update. Сигнатуры сверены с `src/definitions.ts`. Все методы возвращают `Promise<T>` и при ошибке отклоняются с типизированным `UpdateError`.
+Ниже перечислены общедоступные методы App Update. Сигнатуры сверены с `src/definitions.ts`. Все методы возвращают `Promise<T>`. Коды ошибок нативного моста приведены в [таблице ниже](#common-errors); структура отклонённого промиса зависит от платформы.
 
 ```typescript
 import { NativeUpdate } from 'native-update';
@@ -24,7 +24,7 @@ getAppUpdateInfo(): Promise<AppUpdateInfo>
 
 Только читает данные: доступна ли новая версия, какие сценарии разрешены и сколько данных уже скачано при гибком обновлении. Возвращает [`AppUpdateInfo`](./types#appupdateinfo) с полями `updateAvailable`, `currentVersion`, `availableVersion`, `updatePriority`, `immediateUpdateAllowed`, `flexibleUpdateAllowed`, `clientVersionStalenessDays`, `installStatus`, `bytesDownloaded`, `totalBytesToDownload`.
 
-Возможные ошибки: `NETWORK_ERROR` при недоступности источника сведений, `PLATFORM_NOT_SUPPORTED`, например на Android без Play Services.
+При сбое запроса к Google Play или App Store возникает `UPDATE_CHECK_FAILED`. Если Play не предлагает обновление на Android, метод возвращает `updateAvailable: false`.
 
 ```typescript
 const info = await NativeUpdate.getAppUpdateInfo();
@@ -34,7 +34,7 @@ console.log(`Priority: ${info.updatePriority ?? 'n/a'}`);
 console.log(`Stale for ${info.clientVersionStalenessDays ?? 0} days`);
 ```
 
-Вызов недорогой и идемпотентный. Его можно выполнять при холодном запуске или возврате в приложение.
+Вызывайте метод при холодном запуске или возврате в приложение, когда нужно принять решение о версии. Не запускайте опрос по таймеру.
 
 ## `performImmediateUpdate()` {#performimmediateupdate}
 
@@ -42,9 +42,9 @@ console.log(`Stale for ${info.clientVersionStalenessDays ?? 0} days`);
 performImmediateUpdate(): Promise<void>
 ```
 
-Запускает **полноэкранное блокирующее** обновление Google Play. Пользователь видит окно Play с кнопками обновления и отмены. При отмене Play закрывает приложение. После установки оно запускается уже с новым бинарным файлом. Используйте для исправлений безопасности, несовместимости серверного контракта и целостности данных с приоритетом 5.
+На Android запускает немедленное обновление через Google Play, если Play разрешает этот сценарий. На iOS нативный мост открывает App Store. Перед вызовом сохраните текущую работу: процесс может прервать экран. Для важных исправлений проверяйте флаг `immediateUpdateAllowed` и приоритет 5.
 
-Ошибки: `PLATFORM_NOT_SUPPORTED` на iOS и вебе; `UPDATE_NOT_AVAILABLE`, если обновления нет; `UPDATE_IN_PROGRESS`, если уже идёт гибкое обновление.
+В вебе этот метод не обновляет бинарный файл приложения. На Android, если сценарий недоступен, проверьте `immediateUpdateAllowed` и обработайте отказ платформы.
 
 ```typescript
 const info = await NativeUpdate.getAppUpdateInfo();
@@ -53,8 +53,8 @@ if (info.updateAvailable && info.immediateUpdateAllowed && (info.updatePriority 
 }
 ```
 
-:::warning Отмена закрывает приложение
-До вызова сохраните важное состояние: нажатие «Отмена» завершает процесс приложения.
+:::warning Сохраните текущую работу
+Немедленное обновление может прервать экран. Сохраните изменения до запуска и обработайте отмену, когда пользователь вернётся.
 :::
 
 ## `startFlexibleUpdate()` {#startflexibleupdate}
@@ -63,13 +63,11 @@ if (info.updateAvailable && info.immediateUpdateAllowed && (info.updatePriority 
 startFlexibleUpdate(): Promise<void>
 ```
 
-Запускает фоновую загрузку Google Play. После согласия пользователя приложение остаётся доступным. По окончании SDK выдаёт [`appUpdateReady`](./events#appupdateready), после чего вызовите [`completeFlexibleUpdate()`](#completeflexibleupdate). Для шкалы загрузки подпишитесь на [`appUpdateProgress`](./events#appupdateprogress). Подходит для некритичных улучшений и исправлений с приоритетом 1–4.
+Запускает фоновую загрузку через Google Play. После подтверждения в диалоге Play пользователь может продолжать работу. Когда загрузка завершится, SDK отправит событие [`appUpdateReady`](./events#appupdateready). Предложите перезапуск и вызовите [`completeFlexibleUpdate()`](#completeflexibleupdate) после согласия пользователя. Для шкалы загрузки подпишитесь на [`appUpdateProgress`](./events#appupdateprogress). Подходит для некритичных исправлений с приоритетом 1–4.
 
-Ошибки: `PLATFORM_NOT_SUPPORTED` на iOS и вебе, `UPDATE_NOT_AVAILABLE`, `UPDATE_IN_PROGRESS`.
+На iOS нативный мост отклоняет этот метод: App Store не поддерживает гибкий сценарий Play. Веб-развёртывание обновляется отдельно; этот метод для него не используйте.
 
 ```typescript
-await NativeUpdate.startFlexibleUpdate();
-
 const handle = await NativeUpdate.addListener('appUpdateProgress', ({ percent }) => {
   setUpdatePercent(percent);
 });
@@ -79,6 +77,8 @@ const ready = await NativeUpdate.addListener('appUpdateReady', () => {
     action: { label: 'Перезапустить', onClick: () => NativeUpdate.completeFlexibleUpdate() },
   });
 });
+
+await NativeUpdate.startFlexibleUpdate();
 ```
 
 ## `completeFlexibleUpdate()` {#completeflexibleupdate}
@@ -87,7 +87,7 @@ const ready = await NativeUpdate.addListener('appUpdateReady', () => {
 completeFlexibleUpdate(): Promise<void>
 ```
 
-Устанавливает скачанный APK и перезапускает приложение. Вызывайте после события [`appUpdateReady`](./events#appupdateready), обычно по действию пользователя. Ошибки: `PLATFORM_NOT_SUPPORTED`, `UPDATE_NOT_AVAILABLE`, `INSTALL_ERROR`.
+Устанавливает скачанное гибкое обновление и перезапускает приложение. Вызывайте только после события [`appUpdateReady`](./events#appupdateready) и решения пользователя. На iOS и в вебе возвращается `PLATFORM_NOT_SUPPORTED`; без готовой загрузки — `UPDATE_NOT_AVAILABLE`; при сбое установки через Play — `UPDATE_FAILED`.
 
 ```typescript
 await NativeUpdate.completeFlexibleUpdate();
@@ -99,31 +99,31 @@ await NativeUpdate.completeFlexibleUpdate();
 openAppStore(options?: OpenAppStoreOptions): Promise<void>
 ```
 
-Открывает страницу приложения в магазине на любой платформе. По умолчанию берёт `appStoreId` для iOS или `packageName` для Android из [конфигурации](./config). Необязательное `options.appId: string` переопределяет ID: числовой App Store ID на iOS, имя Java-пакета на Android. Без ID выдаёт `INVALID_CONFIG`.
+Открывает страницу приложения в магазине. Android по умолчанию использует ID установленного пакета. На iOS нужен числовой App Store ID из `options.appId`, настроенного `storeUrl.ios` или `AppStoreId` в Info.plist. Необязательное `options.appId: string` переопределяет ID: числовой App Store ID на iOS или имя Java-пакета на Android. Без ID на iOS возвращается `APP_ID_REQUIRED`.
 
 ```typescript
 await NativeUpdate.openAppStore();
 await NativeUpdate.openAppStore({ appId: '1234567890' });
 ```
 
-На iOS открывается `itms-apps://itunes.apple.com/app/id<appId>`, на Android — `market://details?id=<packageName>` с переходом к веб-странице Play при отсутствии приложения магазина. На вебе используются ссылки `https://apps.apple.com/...` или `https://play.google.com/...` по эвристике `Capacitor.getPlatform()`; для веб-интерфейса обычно лучше показывать их как внешние ссылки.
+На iOS открывается адрес `itms-apps://` с резервной HTTPS-ссылкой на App Store. На Android используется `market://details?id=<packageName>` с резервной веб-страницей Play. В вебе реализация берёт настроенный URL обновления или текущий origin; для внешней ссылки на магазин задайте адрес своего приложения.
 
-## Частые ошибки
+## Частые ошибки {#common-errors}
 
 | Код | Причина | Действие |
 |---|---|---|
-| `NETWORK_ERROR` | Недоступен источник сведений об обновлении. | Повторите при следующем возврате в приложение. |
-| `PLATFORM_NOT_SUPPORTED` | Нативный сценарий вызван на iOS или вебе. | Проверяйте платформу и используйте `openAppStore()`. |
-| `UPDATE_NOT_AVAILABLE` | Сценарий вызван без готового обновления. | Проверяйте `getAppUpdateInfo()` и событие `appUpdateReady`. |
-| `UPDATE_IN_PROGRESS` | Первый сценарий ещё не завершён. | Смотрите `info.installStatus`; дождитесь `INSTALLED` или `FAILED`. |
-| `UPDATE_CANCELLED` | Пользователь отклонил запрос Play. | Уважайте решение в текущем сеансе; можно показать ненавязчивое сообщение. |
-| `INSTALL_ERROR` | Play не смог установить обновление. | Запишите ошибку, повторите позже или откройте магазин. |
-| `INVALID_CONFIG` | Для `openAppStore()` не задан ID. | Укажите `appStoreId` и `packageName` в [конфигурации](./config). |
+| `UPDATE_CHECK_FAILED` | Сбой запроса к Play или App Store. | Повторите при следующем возврате в приложение; не блокируйте текущую работу. |
+| `UPDATE_NOT_ALLOWED` | Play не разрешил немедленный или гибкий сценарий. | Сначала проверьте соответствующий флаг `getAppUpdateInfo()`. |
+| `UPDATE_NOT_AVAILABLE` | `completeFlexibleUpdate()` вызван до завершения загрузки. | Дождитесь `appUpdateReady`. |
+| `UPDATE_FAILED` | Play не смог запустить или завершить обновление. | Сообщите о сбое и предложите `openAppStore()`. |
+| `PLATFORM_NOT_SUPPORTED` | Гибкий сценарий вызван на iOS. | Для установки через iOS используйте `openAppStore()`. |
+| `APP_ID_REQUIRED` | Для перехода в App Store на iOS не указан ID. | Задайте `appStoreId` в [конфигурации](./config). |
+| `OPEN_STORE_FAILED` | Устройству не удалось открыть страницу магазина. | Предложите прямую ссылку на магазин. |
 
-Полный список — в [справочнике кодов ошибок](../security/error-codes).
+[Справочник кодов ошибок](../security/error-codes) содержит перечисление SDK. Нативный мост может отклонять промисы и кодами из таблицы выше.
 
 ---
 
 <div className="nu-author-card">
-Справочник сверён с <code>src/definitions.ts</code> в репозитории плагина по состоянию на <strong>2026-05-10</strong>. Документация команды Native Update.
+Справочник сверён с нативным мостом и <code>src/definitions.ts</code> по состоянию на <strong>3 декабря 2026 г.</strong> Документация команды Native Update.
 </div>

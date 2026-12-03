@@ -8,6 +8,16 @@ mdx:
 
 इस फ़ाइल में प्रोजेक्ट के प्रमुख बदलाव दर्ज हैं। इसका प्रारूप [Keep a Changelog](https://keepachangelog.com/en/1.0.0/) पर आधारित है और संस्करण [Semantic Versioning](https://semver.org/spec/v2.0.0.html) का पालन करते हैं।
 
+“विकास मसौदा” चिह्नित प्रविष्टियाँ npm पर कभी प्रकाशित नहीं हुईं। प्रकाशित रिलीज़ की तारीखें npm रजिस्ट्री के अनुसार हैं; 1.0.6, 1.0.7 और 1.4.0 की तारीखें सुधारी गई हैं।
+
+## [5.0.1] - 2026-12-03
+
+### सुधार
+
+- Android अब ऐप में शामिल Capacitor के `plugins.NativeUpdate` कॉन्फ़िगरेशन को पढ़ता है। बाद में `initialize()` से दिए गए फ़ील्ड उस कॉन्फ़िगरेशन से ऊपर रहेंगे। अधूरा नेटिव कॉन्फ़िगरेशन JavaScript कॉल का इंतज़ार करता है।
+- Play का flexible अपडेट डाउनलोड पूरा होने पर `appUpdateReady` भेजता है। व्यक्ति के विकल्प चुनने के बाद ऐप `completeFlexibleUpdate()` चलाए, तभी इंस्टॉल शुरू होता है। यह कॉल तैयार डाउनलोड की जाँच करती है और विफलता बताती है।
+- संदर्भ अब इस्तेमाल होने वाले error code और अनुकूलता के लिए रखे गए छह code अलग दिखाता है। लाइसेंस, रिलीज़ इतिहास और उदाहरण प्रकाशित कोड से मिलाए गए हैं।
+
 ## [5.0.0] - 2026-12-01
 
 ### बदलाव
@@ -404,7 +414,7 @@ ESM उपभोक्ताओं का runtime व्यवहार नह�
 
 - 2026-05-08 का 10-batch production-readiness audit 2026-05-11 को पूरा हुआ। आधिकारिक tracker `docs/tracking/production-readiness-audit-tracker.json`; 7 दिन cooldown, अगली समीक्षा 2026-05-18।
 
-## [3.0.0] - 2026-05-04
+## 3.0.0 — विकास मसौदा (प्रकाशित नहीं) — 2026-05-04
 
 ### हटाया (BREAKING)
 
@@ -504,7 +514,7 @@ ESM उपभोक्ताओं का runtime व्यवहार नह�
 - Package versions: Capacitor 8.x, TypeScript 5.9.3, Vitest 4.0.18, ESLint 9.39.2।
 - Node.js न्यूनतम >=24.13.0।
 
-## [1.0.7] - 2025-01-15
+## [1.0.7] - 2025-08-15
 
 ### सुधार
 
@@ -519,7 +529,7 @@ ESM उपभोक्ताओं का runtime व्यवहार नह�
 
 - Package version 1.0.7 किया; Android `build.gradle` की महत्वपूर्ण निर्भरताओं के versions स्पष्ट रखे।
 
-## [1.0.6] - 2025-01-15
+## [1.0.6] - 2025-08-15
 
 ### सुधार
 
@@ -542,7 +552,7 @@ ESM उपभोक्ताओं का runtime व्यवहार नह�
 - `playReviewVersion`: 2.0.1।
 - सभी dependencies उचित version variables उपयोग करती हैं।
 
-## [1.4.0] - 2025-01-02
+## [1.4.0] - 2026-01-19
 
 ### जोड़ा
 
@@ -563,7 +573,7 @@ ESM उपभोक्ताओं का runtime व्यवहार नह�
 - Circular dependencies और TypeScript compilation errors हटे।
 - `tsconfig` में test files ठीक से बाहर कीं; `console.log` की जगह Logger।
 
-## [0.0.2] - 2024-12-01
+## 0.0.2 — विकास मसौदा (प्रकाशित नहीं)
 
 ### जोड़ा
 
@@ -579,7 +589,7 @@ ESM उपभोक्ताओं का runtime व्यवहार नह�
 
 - सभी update downloads के लिए HTTPS अनिवार्य; RSA signature verification, checksum validation और certificate pinning support जोड़ा।
 
-## [0.0.1] - 2024-01-08
+## 0.0.1 — विकास मसौदा (प्रकाशित नहीं)
 
 ### जोड़ा
 

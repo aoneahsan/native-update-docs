@@ -4,7 +4,7 @@ title: 核心 — 配置（PluginInitConfig）
 description: PluginInitConfig 逐字段参考，介绍应用启动时传给 NativeUpdate.initialize() 的服务器、安全、Live Update、App Update 和评价设置。
 keywords: [PluginInitConfig, NativeUpdate.initialize, native-update 配置, Capacitor 更新配置, apiKey, publicKey]
 last_update:
-  date: 2026-08-05
+  date: 2026-12-03
   author: Native Update team
 ---
 
@@ -17,6 +17,8 @@ import type { PluginInitConfig } from 'native-update';
 ```
 
 各功能专用配置（`LiveUpdateConfig`、`AppUpdateConfig`、`AppReviewConfig`、`BackgroundUpdateConfig`、`SecurityConfig`）见对应参考页面。`initialize()` 接收扁平的 `PluginInitConfig` 字段；初始化前，`configure()` 可转换单独的 `UpdateConfig` 结构。
+
+从 5.0.1 起，Android 插件也会读取 `capacitor.config.ts` 中的 `plugins.NativeUpdate`。原生配置块包含所需字段时，插件可在 JavaScript 运行前启动；之后传给 `initialize()` 的值会逐字段覆盖配置块中的值。配置块会编入应用，因此请在控制台将应用 API 密钥限制为对应的 Android 包名和签名证书。Web 构建仍使用传给 `initialize()` 的配置。
 
 ---
 
@@ -62,8 +64,8 @@ Native Update 后端为应用签发的 UUID。它标识设备可下载哪个应�
 
 由 Native Update 控制台或自建服务器签发、绑定应用的 API 密钥。每次向后端发起请求时，都会通过 `X-API-Key` 请求头发送。
 
-:::warning 不会持久保存
-自 v2 起，插件**不会**跨会话保存 API 密钥。宿主应用每次调用 `initialize()` 时都必须从环境配置或安全存储读取，并明确传入密钥。
+:::warning 不会单独持久保存
+插件**不会**将 API 密钥存入自身的偏好设置。每次启动 Web 应用时都需传入密钥；Android 应用也可以将其写入 Capacitor 原生配置块。密钥属于客户端凭据，请在控制台设置应用限制。
 :::
 
 ### `allowedHosts`
@@ -400,5 +402,5 @@ await NativeUpdate.initialize({
 ---
 
 <div className="nu-author-card">
-本配置参考依据插件仓库截至 <strong>2026-05-11</strong> 的 <code>src/definitions.ts</code> 核对。由 Native Update 团队编写。
+本配置参考依据插件仓库截至 <strong>2026-12-03</strong> 的 <code>src/definitions.ts</code> 核对。由 Native Update 团队编写。
 </div>

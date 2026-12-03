@@ -4,7 +4,7 @@ title: コア — 設定（PluginInitConfig）
 description: アプリ起動時の NativeUpdate.initialize() に渡す PluginInitConfig の全フィールドと、サーバー、セキュリティ、更新、レビューの設定を説明します。
 keywords: [PluginInitConfig, NativeUpdate.initialize, native-update 設定, Capacitor OTA, apiKey, publicKey]
 last_update:
-  date: 2026-08-05
+  date: 2026-12-03
   author: Native Update team
 ---
 
@@ -17,6 +17,8 @@ import type { PluginInitConfig } from 'native-update';
 ```
 
 機能別の `LiveUpdateConfig`、`AppUpdateConfig`、`AppReviewConfig`、`BackgroundUpdateConfig`、`SecurityConfig` はそれぞれのリファレンスを参照してください。`initialize()` はフラットなフィールドを受け取り、`configure()` は初期化前に別形式の `UpdateConfig` を変換できます。
+
+Android 版 5.0.1 以降は、`capacitor.config.ts` の `plugins.NativeUpdate` も読み込みます。ネイティブ設定が必要項目を満たしていれば、JavaScript の実行前にプラグインを初期化します。その後の `initialize()` は、指定したフィールドだけを上書きします。この設定はアプリに組み込まれるため、アプリ API キーは Android のパッケージ名と署名証明書に制限してください。Web 版は `initialize()` に渡した値を使います。
 
 ---
 
@@ -54,8 +56,8 @@ Native Update サーバーが発行するアプリの UUID です。`capacitor.c
 
 Native Update ダッシュボード、または自前のサーバーが発行するアプリに紐付いた API キーです。バックエンドへのリクエストでは `X-API-Key` ヘッダーで送ります。
 
-:::warning 保存されません
-v2 以降、プラグインは API キーをセッション間で保存しません。ホストアプリは `initialize()` のたびにキーを渡します。環境設定または安全な保存領域から読み取って明示的に指定してください。
+:::warning 別途保存されません
+プラグインは API キーを自身の設定領域に保存しません。Web 版では起動のたびに渡すか、Android 版では Capacitor の設定に含めてください。クライアント用の認証情報として扱い、ダッシュボードで利用先を制限してください。
 :::
 
 ### `allowedHosts`
@@ -344,5 +346,5 @@ await NativeUpdate.initialize({
 ---
 
 <div className="nu-author-card">
-この設定リファレンスはプラグインリポジトリの <code>src/definitions.ts</code> と <strong>2026-05-11</strong> 時点で照合されています。Native Update チームが管理しています。
+この設定リファレンスはプラグインリポジトリの <code>src/definitions.ts</code> と <strong>2026-12-03</strong> 時点で照合されています。Native Update チームが管理しています。
 </div>

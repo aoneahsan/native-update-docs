@@ -4,7 +4,7 @@ title: アプリ更新 — メソッド
 description: getAppUpdateInfo、performImmediateUpdate、startFlexibleUpdate、completeFlexibleUpdate、openAppStore のシグネチャ、引数、エラー、使用例。
 keywords: [getAppUpdateInfo, performImmediateUpdate, startFlexibleUpdate, completeFlexibleUpdate, openAppStore, native-update メソッド]
 last_update:
-  date: 2026-05-10
+  date: 2026-12-03
   author: Native Update team
 ---
 
@@ -28,9 +28,9 @@ getAppUpdateInfo(): Promise<AppUpdateInfo>
 
 読み取り専用のメソッドです。更新の有無、使用できる更新方法、フレキシブル更新中であればストア側のダウンロード進捗を返します。
 
-**戻り値** — [`AppUpdateInfo`](./types#appupdateinfo)。`updateAvailable`、`currentVersion`、`availableVersion`、`updatePriority`、`immediateUpdateAllowed`、`flexibleUpdateAllowed`、`clientVersionStalenessDays`、`installStatus`、`bytesDownloaded`、`totalBytesToDownload` を含みます。
+**戻り値** — [`AppUpdateInfo`](./types#appupdateinfo)。`updateAvailable`、`currentVersion` と、プラットフォームに応じた任意のフィールドを含みます。Android の `availableVersion` は Play のバージョン**コード**、iOS では Apple のカタログに載るバージョン文字列です。
 
-**エラー** — 検索先への接続がない場合は `NETWORK_ERROR`、Play Services のない Android 端末などでは `PLATFORM_NOT_SUPPORTED`。
+**エラー** — Play または App Store への照会に失敗した場合は `UPDATE_CHECK_FAILED`。Android で Play に更新がなければ、`updateAvailable: false` を返します。
 
 ```typescript
 const info = await NativeUpdate.getAppUpdateInfo();
@@ -42,7 +42,7 @@ console.log(`Priority: ${info.updatePriority ?? 'n/a'}`);
 console.log(`Stale for ${info.clientVersionStalenessDays ?? 0} days`);
 ```
 
-起動時や復帰時に呼べます。同じ結果に対して繰り返し呼んでも問題ありません。
+アプリがバージョンの判定を必要とするときに、起動時または復帰時に呼んでください。タイマーによる定期的な照会は避けてください。
 
 ---
 
@@ -86,8 +86,6 @@ Google Play の**バックグラウンドダウンロード**を開始します�
 **用途** — 緊急性の低い改善や不具合修正（優先度 1～4）。
 
 ```typescript
-await NativeUpdate.startFlexibleUpdate();
-
 const handle = await NativeUpdate.addListener('appUpdateProgress', ({ percent }) => {
   setUpdatePercent(percent);
 });
@@ -97,6 +95,8 @@ const ready = await NativeUpdate.addListener('appUpdateReady', () => {
     action: { label: 'Restart', onClick: () => NativeUpdate.completeFlexibleUpdate() },
   });
 });
+
+await NativeUpdate.startFlexibleUpdate();
 ```
 
 ---
@@ -109,7 +109,7 @@ completeFlexibleUpdate(): Promise<void>
 
 取得済み APK を適用して、アプリを再起動します。[`appUpdateReady`](./events#appupdateready) が発生してから呼んでください。
 
-**エラー** — iOS / Web では `PLATFORM_NOT_SUPPORTED`、準備済みのフレキシブル更新がなければ `UPDATE_NOT_AVAILABLE`、プラットフォーム側のインストール失敗時には `INSTALL_ERROR`。
+**エラー** — iOS / Web では `PLATFORM_NOT_SUPPORTED`、ダウンロード済みのフレキシブル更新がなければ `UPDATE_NOT_AVAILABLE`、Play がインストールを完了できなければ `UPDATE_FAILED`。
 
 ```typescript
 // In response to a user tapping "Restart now":
@@ -149,18 +149,18 @@ iOS では `itms-apps://itunes.apple.com/app/id<appId>`、Android では `market
 
 | コード | 発生する場面 | 対処 |
 |---|---|---|
-| `NETWORK_ERROR` | 検索時に接続できない。 | 前回の `AppUpdateInfo` を保存し、次にフォアグラウンドへ戻ったとき再試行します。 |
-| `PLATFORM_NOT_SUPPORTED` | iOS / Web で即時・フレキシブル更新を呼んだ。 | `Capacitor.getPlatform()` で分岐し、`openAppStore()` を使います。 |
-| `UPDATE_NOT_AVAILABLE` | 更新がない状態で完了処理や即時更新を呼んだ。 | `getAppUpdateInfo()` と `appUpdateReady` で事前に確認します。 |
-| `UPDATE_IN_PROGRESS` | 前のフローの完了前に別のフローを開始した。 | `info.installStatus` を確認して待ちます。 |
-| `UPDATE_CANCELLED` | 利用者が Play の確認を断った。 | そのセッションでは選択を尊重し、必要なら控えめな案内を表示します。 |
-| `INSTALL_ERROR` | Play のインストールに失敗した。 | 監視システムに記録し、後で再試行するか `openAppStore()` を使います。 |
-| `INVALID_CONFIG` | ID のない状態で `openAppStore()` を呼んだ。 | [設定](./config)に `appStoreId` と `packageName` を指定します。 |
+| `UPDATE_CHECK_FAILED` | Play または App Store で更新を確認できなかった。 | 次にアプリが前面へ戻ったとき再試行します。現在のアプリは引き続き使えるようにします。 |
+| `UPDATE_NOT_ALLOWED` | Play が指定した即時更新またはフレキシブル更新を許可していない。 | 開始前に `getAppUpdateInfo()` の該当フラグを確認します。 |
+| `UPDATE_NOT_AVAILABLE` | Play のダウンロード完了前に `completeFlexibleUpdate()` を呼んだ。 | `appUpdateReady` を待ちます。 |
+| `UPDATE_FAILED` | Play が更新を開始または完了できなかった。 | エラーを記録し、`openAppStore()` を案内します。 |
+| `PLATFORM_NOT_SUPPORTED` | iOS で `startFlexibleUpdate()` または `completeFlexibleUpdate()` を呼んだ。 | iOS でのインストールには `openAppStore()` を使います。 |
+| `APP_ID_REQUIRED` | アプリ ID の指定なしで iOS の App Store を開いた。 | [設定](./config)に `appStoreId` を指定します。 |
+| `OPEN_STORE_FAILED` | 端末でストアページを開けなかった。 | ストアの URL を代替手段として表示します。 |
 
-すべてのコードは[エラーコードのリファレンス](../security/error-codes)を参照してください。
+[エラーコードのリファレンス](../security/error-codes)には公開 SDK の列挙値を載せています。ネイティブブリッジの拒否には、この表のコードも使われます。
 
 ---
 
 <div className="nu-author-card">
-このメソッドリファレンスはプラグインリポジトリの <code>src/definitions.ts</code> と <strong>2026-05-10</strong> 時点で照合されています。Native Update チームが管理しています。
+このメソッドリファレンスはプラグインリポジトリの <code>src/definitions.ts</code> と <strong>2026-12-03</strong> 時点で照合されています。Native Update チームが管理しています。
 </div>

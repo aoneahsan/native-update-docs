@@ -4,7 +4,7 @@ title: "Core — конфигурация PluginInitConfig"
 description: "Все поля PluginInitConfig, передаваемого в NativeUpdate.initialize() при запуске приложения: сервер, подписи, Live Update, магазин и оценки."
 keywords: [PluginInitConfig, NativeUpdate.initialize, настройка native-update, apiKey, publicKey]
 last_update:
-  date: 2026-08-05
+  date: 2026-12-03
   author: Native Update team
 ---
 
@@ -13,6 +13,8 @@ last_update:
 `PluginInitConfig` — **плоский** объект для [`NativeUpdate.initialize()`](./lifecycle#initialize). Поля TypeScript необязательны, но для работающего сценария с размещённым сервером понадобятся `appId`, `serverUrl`, `apiKey` и открытый ключ подписи `publicKey`.
 
 Настройки отдельных функций (`LiveUpdateConfig`, `AppUpdateConfig`, `AppReviewConfig`, `BackgroundUpdateConfig`, `SecurityConfig`) описаны на своих страницах. До инициализации `configure()` может преобразовать отдельную форму `UpdateConfig`.
+
+Начиная с 5.0.1, Android-плагин также читает `plugins.NativeUpdate` из `capacitor.config.ts`. Полный блок конфигурации запускает плагин до выполнения JavaScript. Последующий вызов `initialize()` переопределяет переданные поля. Блок включается в приложение, поэтому ограничьте API-ключ его Android-пакетом и сертификатом подписи. В веб-сборке используются значения из `initialize()`.
 
 ## Сервер и соединение
 
@@ -32,8 +34,8 @@ last_update:
 
 `string`, обязателен для размещённого сервиса и собственного сервера с проверкой ключа. Привязанный к приложению ключ из панели Native Update передаётся в `X-API-Key` каждого запроса к серверу.
 
-:::warning Ключ не сохраняется
-Начиная с v2 плагин не сохраняет API-ключ между сеансами. Приложение должно передавать его при каждом `initialize()`, взяв из конфигурации или защищённого хранилища.
+:::warning Ключ не хранится отдельно
+Плагин не сохраняет API-ключ в собственных настройках. Передавайте его при каждом запуске веб-части или включите в блок конфигурации Capacitor для Android. Это клиентский ключ: задайте ограничения для приложения в панели Native Update.
 :::
 
 ### `allowedHosts`
@@ -152,5 +154,5 @@ await NativeUpdate.initialize({
 ---
 
 <div className="nu-author-card">
-Справочник сверён с <code>src/definitions.ts</code> в репозитории плагина по состоянию на <strong>2026-05-11</strong>. Документация команды Native Update.
+Справочник сверён с <code>src/definitions.ts</code> в репозитории плагина по состоянию на <strong>2026-12-03</strong>. Документация команды Native Update.
 </div>

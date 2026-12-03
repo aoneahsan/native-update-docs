@@ -1,16 +1,16 @@
 ---
 sidebar_position: 2
 title: Segurança — Códigos de erro
-description: Catálogo completo de UpdateErrorCode do native-update, com os erros dos fluxos de atualização, avaliação e segurança agrupados por domínio e orientações de correção.
+description: Catálogo de UpdateErrorCode do native-update, com os códigos emitidos pelo SDK e os valores de compatibilidade reservados na versão 5.x.
 keywords: [UpdateErrorCode, native-update error codes, NETWORK_ERROR, VERIFICATION_ERROR, SIGNATURE_ERROR, capacitor update errors]
 last_update:
-  date: 2026-05-11
+  date: 2026-12-03
   author: Native Update team
 ---
 
 # Segurança — Códigos de erro
 
-`UpdateErrorCode` lista as categorias de erro nomeadas do SDK. Alguns métodos retornam `UpdateError` dentro do resultado; outros rejeitam a promessa. Rejeições da ponte nativa e erros web nem sempre têm o mesmo formato em JavaScript. Examine uma rejeição desconhecida antes de acessar `code`.
+`UpdateErrorCode` lista as categorias de erro nomeadas do SDK. Seis valores permanecem por compatibilidade, mas o SDK 5.x não os emite; eles estão identificados abaixo. Alguns métodos retornam `UpdateError` dentro do resultado; outros rejeitam a promessa. Rejeições da ponte nativa e erros web nem sempre têm o mesmo formato em JavaScript. Examine uma rejeição desconhecida antes de acessar `code`.
 
 ```typescript
 interface UpdateError {
@@ -94,7 +94,7 @@ Esses erros merecem alertas: podem indicar configuração incorreta ou tentativa
 
 | Código | Valor transmitido | Quando ocorre | Ação recomendada |
 |---|---|---|---|
-| `PERMISSION_DENIED` | `'PERMISSION_DENIED'` | Sistema operacional negou uma operação que exige permissão. | Examine o método e a resposta da plataforma antes de solicitar a permissão novamente. Verificações periódicas do WorkManager não exigem permissão de alarme exato. |
+| `PERMISSION_DENIED` | `'PERMISSION_DENIED'` | Reservado; o SDK 5.x não emite este código. | Examine diretamente o erro da plataforma. |
 
 ---
 
@@ -102,9 +102,9 @@ Esses erros merecem alertas: podem indicar configuração incorreta ou tentativa
 
 | Código | Valor transmitido | Quando ocorre | Ação recomendada |
 |---|---|---|---|
-| `UPDATE_NOT_AVAILABLE` | `'UPDATE_NOT_AVAILABLE'` | Tentativa de concluir ou iniciar fluxo imediato sem download disponível. | Verifique `getAppUpdateInfo()` e o evento `appUpdateReady` antes. |
-| `UPDATE_IN_PROGRESS` | `'UPDATE_IN_PROGRESS'` | Segundo fluxo iniciado antes de terminar o primeiro. | Confira `info.installStatus` e aguarde `INSTALLED` ou `FAILED`. |
-| `UPDATE_CANCELLED` | `'UPDATE_CANCELLED'` | Pessoa recusou o convite da Play Store. | Mostre um aviso discreto e respeite a decisão durante a sessão. |
+| `UPDATE_NOT_AVAILABLE` | `'UPDATE_NOT_AVAILABLE'` | `completeFlexibleUpdate()` foi chamado antes de a Play Store confirmar o download, ou foi solicitado um bundle que não está disponível. | Aguarde `appUpdateReady` ou verifique primeiro se existe um bundle OTA mais recente. |
+| `UPDATE_IN_PROGRESS` | `'UPDATE_IN_PROGRESS'` | Reservado; o SDK 5.x não emite este código. | Consulte `info.installStatus`. |
+| `UPDATE_CANCELLED` | `'UPDATE_CANCELLED'` | Reservado; o SDK 5.x não emite este código. | Trate diretamente o resultado de cancelamento da Play Store. |
 | `PLATFORM_NOT_SUPPORTED` | `'PLATFORM_NOT_SUPPORTED'` | Método exclusivo de Android chamado no iOS/web ou em dispositivo Huawei sem GMS. | Diferencie a plataforma com `Capacitor.getPlatform()` e consulte os recursos em `getAppUpdateInfo()`. |
 
 ---
@@ -113,9 +113,9 @@ Esses erros merecem alertas: podem indicar configuração incorreta ou tentativa
 
 | Código | Valor transmitido | Quando ocorre | Ação recomendada |
 |---|---|---|---|
-| `REVIEW_NOT_SUPPORTED` | `'REVIEW_NOT_SUPPORTED'` | Play Services ausente, iOS sem StoreKit ou web sem `webReviewUrl`. | Abra `webReviewUrl` no navegador. |
-| `QUOTA_EXCEEDED` | `'QUOTA_EXCEEDED'` | Limite interno da plataforma esgotado. | Ignore sem interromper o fluxo; o limite é redefinido posteriormente. |
-| `CONDITIONS_NOT_MET` | `'CONDITIONS_NOT_MET'` | Limite do plugin impediu a chamada, como `minimumDaysSinceInstall`. | Ignore e respeite o limite. |
+| `REVIEW_NOT_SUPPORTED` | `'REVIEW_NOT_SUPPORTED'` | Reservado; o SDK 5.x não emite este código. | Consulte `canRequestReview()` e o motivo informado. |
+| `QUOTA_EXCEEDED` | `'QUOTA_EXCEEDED'` | Reservado; o SDK 5.x não emite este código. | Confira o resultado da solicitação de avaliação; a Play Store não informa uma contagem de cota. |
+| `CONDITIONS_NOT_MET` | `'CONDITIONS_NOT_MET'` | Reservado; o SDK 5.x não emite este código. | Consulte `canRequestReview()` e o motivo informado. |
 
 ---
 
@@ -166,5 +166,5 @@ Essas classes são úteis na camada web. Uma rejeição vinda da ponte nativa po
 ---
 
 <div className="nu-author-card">
-Catálogo conferido com <code>src/definitions.ts</code> do repositório do plugin em <strong>2026-05-11</strong>. Documentado pela equipe do Native Update.
+Catálogo conferido com <code>src/definitions.ts</code> do repositório do plugin em <strong>2026-12-03</strong>. Documentado pela equipe do Native Update.
 </div>

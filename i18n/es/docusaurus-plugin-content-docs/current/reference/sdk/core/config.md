@@ -4,7 +4,7 @@ title: Core — Configuración (PluginInitConfig)
 description: Referencia completa de PluginInitConfig, el objeto que recibe NativeUpdate.initialize() al iniciar la aplicación.
 keywords: [PluginInitConfig, NativeUpdate.initialize, native-update config, capacitor update config, apiKey, publicKey]
 last_update:
-  date: 2026-08-05
+  date: 2026-12-03
   author: Native Update team
 ---
 
@@ -18,6 +18,8 @@ import type { PluginInitConfig } from 'native-update';
 
 Las configuraciones específicas de cada función (`LiveUpdateConfig`, `AppUpdateConfig`, `AppReviewConfig`, `BackgroundUpdateConfig` y `SecurityConfig`) tienen páginas propias. `initialize()` recibe campos planos; antes de inicializar, `configure()` puede convertir una estructura `UpdateConfig` separada.
 
+Desde la versión 5.0.1, en Android el plugin también lee `plugins.NativeUpdate` de `capacitor.config.ts`. Si el bloque nativo está completo, el plugin se inicia antes de que se ejecute JavaScript; una llamada posterior a `initialize()` puede sustituir sus valores campo por campo. El bloque se incorpora a la aplicación compilada: restrinja la clave de API de la aplicación al paquete Android y al certificado de firma. Las compilaciones web usan los valores que se pasan a `initialize()`.
+
 ## Servidor y conexión
 
 | Campo | Tipo | Obligatorio | Predeterminado | Función |
@@ -30,8 +32,8 @@ Las configuraciones específicas de cada función (`LiveUpdateConfig`, `AppUpdat
 
 Las URL de descarga vienen de la respuesta del servidor. Tras inicializar, la configuración del servidor queda fijada y `setUpdateUrl()` es un método obsoleto sin efecto.
 
-:::warning La clave no se conserva
-Desde v2, el plugin no conserva `apiKey` entre sesiones. Su aplicación debe proporcionar la clave en cada llamada a `initialize()`, desde su entorno o un almacenamiento seguro.
+:::warning La clave no se conserva por separado
+El plugin no guarda `apiKey` en sus propias preferencias. Proporciónela en cada inicio web o inclúyala en el bloque de configuración de Capacitor para Android. Trátela como una credencial de cliente y aplique las restricciones del dashboard.
 :::
 
 ## Actualizaciones OTA
@@ -155,5 +157,5 @@ await NativeUpdate.initialize({
 ---
 
 <div className="nu-author-card">
-Configuración comprobada con <code>src/definitions.ts</code> del plugin a fecha de <strong>2026-05-11</strong>. Documentación del equipo de Native Update.
+Configuración comprobada con <code>src/definitions.ts</code> del plugin a fecha de <strong>2026-12-03</strong>. Documentación del equipo de Native Update.
 </div>
