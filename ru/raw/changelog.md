@@ -3,6 +3,16 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+Entries labelled “development draft” were never published to npm. Published release dates below follow the npm registry, including the corrected 1.0.6, 1.0.7 and 1.4.0 dates.
+
+## [5.0.1] - 2026-12-03
+
+### Fixed
+
+- Android reads `plugins.NativeUpdate` from the packaged Capacitor configuration; a later `initialize()` call overrides matching fields. Incomplete native configuration waits for the JavaScript call.
+- Flexible Play updates emit `appUpdateReady` after download and install only when the app calls `completeFlexibleUpdate()` after a user decision. The completion call checks that Play has a downloaded update and reports failures.
+- Reference text now distinguishes emitted error codes from six reserved compatibility values and aligns the licence, package history and examples with the shipped source.
+
 ## [5.0.0] - 2026-12-01
 
 ### Changed
@@ -733,7 +743,7 @@ No runtime behaviour changed for ESM consumers.
   `docs/tracking/production-readiness-audit-tracker.json`. The flow
   enters a 7-day cooldown; next allowed re-run 2026-05-18.
 
-## [3.0.0] - 2026-05-04
+## 3.0.0 development draft (not published) — 2026-05-04
 
 ### Removed (BREAKING)
 - **Firestore backend.** `backendType: 'firestore'` and the
@@ -939,7 +949,7 @@ No runtime behaviour changed for ESM consumers.
 - Package updates: Capacitor 8.x, TypeScript 5.9.3, Vitest 4.0.18, ESLint 9.39.2
 - Node.js engine requirement: >=24.13.0
 
-## [1.0.7] - 2025-01-15
+## [1.0.7] - 2025-08-15
 
 ### Fixed
 - **Critical Android Build Issues**:
@@ -953,7 +963,7 @@ No runtime behaviour changed for ESM consumers.
 - Updated package version to 1.0.7
 - Hardcoded critical dependency versions in Android build.gradle to prevent resolution issues
 
-## [1.0.6] - 2025-01-15
+## [1.0.6] - 2025-08-15
 
 ### Fixed
 - **Android Build Issues**:
@@ -975,7 +985,7 @@ No runtime behaviour changed for ESM consumers.
 - playReviewVersion: 2.0.1
 - All dependencies now use proper version variables
 
-## [1.4.0] - 2025-01-02
+## [1.4.0] - 2026-01-19
 
 ### Added
 
@@ -1006,7 +1016,7 @@ No runtime behaviour changed for ESM consumers.
 - Proper exclusion of test files in tsconfig
 - Removed console.log statements in favor of Logger
 
-## [0.0.2] - 2024-12-01
+## 0.0.2 development draft (not published)
 
 ### Added
 
@@ -1030,7 +1040,7 @@ No runtime behaviour changed for ESM consumers.
 - Implemented checksum validation
 - Added certificate pinning support
 
-## [0.0.1] - 2024-01-08
+## 0.0.1 development draft (not published)
 
 ### Added
 

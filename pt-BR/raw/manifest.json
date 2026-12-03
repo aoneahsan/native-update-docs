@@ -21,7 +21,7 @@
     "name": "ai-integration",
     "path": "/raw/ai-integration.md",
     "title": "AI Integration Guide",
-    "bytes": 25695
+    "bytes": 25829
   },
   {
     "name": "developers-index",
@@ -69,6 +69,6 @@
     "name": "changelog",
     "path": "/raw/changelog.md",
     "title": "Changelog",
-    "bytes": 57324
+    "bytes": 58215
   }
 ]
