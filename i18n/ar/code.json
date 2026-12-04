@@ -737,8 +737,7 @@
     "message": "خطة مجانية"
   },
   "docs.compare.note.capgo.0": {
-    "message": "146$ تُدفع سنويًا؛ 2,000 مستخدم نشط شهريًا، و100 GiB شهريًا",
-    "description": "شروط تسعير Capgo، خطة Solo؛ من مصدر المقارنة المؤرخ"
+    "message": "140$ سنويًا؛ 2,000 مستخدم نشط شهريًا؛ نقل بيانات غير محدود"
   },
   "docs.compare.note.capgo.1": {
     "message": "396$ تُدفع سنويًا؛ 10,000 مستخدم نشط شهريًا",
@@ -757,24 +756,13 @@
     "description": "شروط تسعير Capgo، خطة Pay as you go؛ من مصدر المقارنة المؤرخ"
   },
   "docs.compare.note.capawesome-cloud.0": {
-    "message": "90$ سنويًا؛ 1K مستخدم نشط شهريًا، ونقل 100 GB",
-    "description": "شروط تسعير Capawesome Cloud Live Updates، خطة Starter؛ من مصدر المقارنة المؤرخ"
+    "message": "10,000 مستخدم نشط شهريًا؛ تشمل الخطة 200 دقيقة بناء"
   },
   "docs.compare.note.capawesome-cloud.1": {
-    "message": "290$ سنويًا؛ 10K مستخدم نشط شهريًا، و1 TB",
-    "description": "شروط تسعير Capawesome Cloud Live Updates، خطة Professional؛ من مصدر المقارنة المؤرخ"
+    "message": "10,000 مستخدم نشط شهريًا؛ تشمل الخطة جميع حِزم SDK المميزة"
   },
   "docs.compare.note.capawesome-cloud.2": {
-    "message": "790$ سنويًا؛ 50K مستخدم نشط شهريًا، و3 TB",
-    "description": "شروط تسعير Capawesome Cloud Live Updates، خطة Team؛ من مصدر المقارنة المؤرخ"
-  },
-  "docs.compare.note.capawesome-cloud.3": {
-    "message": "2,490$ سنويًا؛ 250K مستخدم نشط شهريًا، و10 TB",
-    "description": "شروط تسعير Capawesome Cloud Live Updates، خطة Business؛ من مصدر المقارنة المؤرخ"
-  },
-  "docs.compare.note.capawesome-cloud.4": {
-    "message": "السعر عند الطلب فقط",
-    "description": "شروط تسعير Capawesome Cloud Live Updates، خطة Enterprise؛ من مصدر المقارنة المؤرخ"
+    "message": "سعر مخصّص"
   },
   "docs.compare.note.ionic-appflow.0": {
     "message": "السعر عند الطلب فقط؛ توقف بيع الخدمة للعملاء الجدد في 2025-02-11، ويستمر وصول العملاء الحاليين حتى 2027-12-31",
@@ -901,8 +889,7 @@
     "description": "شروط تسعير Codemagic Patch، خطة Self-hosted؛ من مصدر المقارنة المؤرخ"
   },
   "docs.compare.note.appcircle-codepush.0": {
-    "message": "السعر عند الطلب فقط؛ تُعرض الخطة بوصفها مجانية دائمًا مع ترخيص سنوي، من دون مبالغ منشورة",
-    "description": "شروط تسعير Appcircle CodePush، خطة Starter؛ من مصدر المقارنة المؤرخ"
+    "message": "مجاني دائمًا؛ 1,000 تحديث CodePush شهريًا"
   },
   "docs.compare.note.appcircle-codepush.1": {
     "message": "السعر عند الطلب فقط",

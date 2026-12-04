@@ -737,8 +737,7 @@
     "message": "Бесплатный план"
   },
   "docs.compare.note.capgo.0": {
-    "message": "$146 при годовой оплате; 2 000 активных пользователей в месяц, 100 ГиБ в месяц",
-    "description": "Pricing terms for Capgo, plan Solo; from the dated comparison source"
+    "message": "140 $ при годовой оплате; 2 000 активных пользователей в месяц; неограниченный трафик"
   },
   "docs.compare.note.capgo.1": {
     "message": "$396 при годовой оплате; 10 000 активных пользователей в месяц",
@@ -757,24 +756,13 @@
     "description": "Pricing terms for Capgo, plan Pay as you go; from the dated comparison source"
   },
   "docs.compare.note.capawesome-cloud.0": {
-    "message": "$90 в год; 1 000 активных пользователей в месяц, передача 100 ГБ",
-    "description": "Pricing terms for Capawesome Cloud Live Updates, plan Starter; from the dated comparison source"
+    "message": "10 000 активных пользователей в месяц; 200 минут сборки включены"
   },
   "docs.compare.note.capawesome-cloud.1": {
-    "message": "$290 в год; 10 000 активных пользователей в месяц, 1 ТБ",
-    "description": "Pricing terms for Capawesome Cloud Live Updates, plan Professional; from the dated comparison source"
+    "message": "10 000 активных пользователей в месяц; все премиальные SDK включены"
   },
   "docs.compare.note.capawesome-cloud.2": {
-    "message": "$790 в год; 50 000 активных пользователей в месяц, 3 ТБ",
-    "description": "Pricing terms for Capawesome Cloud Live Updates, plan Team; from the dated comparison source"
-  },
-  "docs.compare.note.capawesome-cloud.3": {
-    "message": "$2 490 в год; 250 000 активных пользователей в месяц, 10 ТБ",
-    "description": "Pricing terms for Capawesome Cloud Live Updates, plan Business; from the dated comparison source"
-  },
-  "docs.compare.note.capawesome-cloud.4": {
-    "message": "Цена предоставляется по запросу",
-    "description": "Pricing terms for Capawesome Cloud Live Updates, plan Enterprise; from the dated comparison source"
+    "message": "Индивидуальная цена"
   },
   "docs.compare.note.ionic-appflow.0": {
     "message": "Цена предоставляется по запросу; продажи новым клиентам прекращены 11.02.2025, существующие сохраняют доступ до 31.12.2027",
@@ -901,8 +889,7 @@
     "description": "Pricing terms for Codemagic Patch, plan Self-hosted; from the dated comparison source"
   },
   "docs.compare.note.appcircle-codepush.0": {
-    "message": "Цена предоставляется по запросу; указан план Always Free и годовая лицензия, суммы не опубликованы",
-    "description": "Pricing terms for Appcircle CodePush, plan Starter; from the dated comparison source"
+    "message": "Бесплатно навсегда; 1 000 обновлений CodePush в месяц"
   },
   "docs.compare.note.appcircle-codepush.1": {
     "message": "Цена предоставляется по запросу",

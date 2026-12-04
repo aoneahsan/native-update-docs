@@ -737,8 +737,7 @@
     "message": "無料プラン"
   },
   "docs.compare.note.capgo.0": {
-    "message": "年払い $146、月間アクティブユーザー 2,000 人、月 100 GiB",
-    "description": "Pricing terms for Capgo, plan Solo; from the dated comparison source"
+    "message": "年払い $140、月間アクティブユーザー 2,000 人、通信量無制限"
   },
   "docs.compare.note.capgo.1": {
     "message": "年払い $396、月間アクティブユーザー 10,000 人",
@@ -757,24 +756,13 @@
     "description": "Pricing terms for Capgo, plan Pay as you go; from the dated comparison source"
   },
   "docs.compare.note.capawesome-cloud.0": {
-    "message": "年 $90、月間アクティブユーザー 1,000 人、転送量 100 GB",
-    "description": "Pricing terms for Capawesome Cloud Live Updates, plan Starter; from the dated comparison source"
+    "message": "月間アクティブユーザー 10,000 人、ビルド時間 200 分を含みます"
   },
   "docs.compare.note.capawesome-cloud.1": {
-    "message": "年 $290、月間アクティブユーザー 10,000 人、1 TB",
-    "description": "Pricing terms for Capawesome Cloud Live Updates, plan Professional; from the dated comparison source"
+    "message": "月間アクティブユーザー 10,000 人、すべてのプレミアム SDK を含みます"
   },
   "docs.compare.note.capawesome-cloud.2": {
-    "message": "年 $790、月間アクティブユーザー 50,000 人、3 TB",
-    "description": "Pricing terms for Capawesome Cloud Live Updates, plan Team; from the dated comparison source"
-  },
-  "docs.compare.note.capawesome-cloud.3": {
-    "message": "年 $2,490、月間アクティブユーザー 250,000 人、10 TB",
-    "description": "Pricing terms for Capawesome Cloud Live Updates, plan Business; from the dated comparison source"
-  },
-  "docs.compare.note.capawesome-cloud.4": {
-    "message": "価格は見積もりのみ",
-    "description": "Pricing terms for Capawesome Cloud Live Updates, plan Enterprise; from the dated comparison source"
+    "message": "個別見積もり"
   },
   "docs.compare.note.ionic-appflow.0": {
     "message": "価格は見積もりのみ。新規顧客向け販売は 2025 年 2 月 11 日に終了。既存顧客は 2027 年 12 月 31 日まで利用可能",
@@ -901,8 +889,7 @@
     "description": "Pricing terms for Codemagic Patch, plan Self-hosted; from the dated comparison source"
   },
   "docs.compare.note.appcircle-codepush.0": {
-    "message": "価格は見積もりのみ。Always Free と年額ライセンスの記載はあるが、金額は非公開",
-    "description": "Pricing terms for Appcircle CodePush, plan Starter; from the dated comparison source"
+    "message": "常時無料、月 1,000 件の CodePush 更新"
   },
   "docs.compare.note.appcircle-codepush.1": {
     "message": "価格は見積もりのみ",

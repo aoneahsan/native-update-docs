@@ -737,8 +737,7 @@
     "message": "मुफ़्त योजना"
   },
   "docs.compare.note.capgo.0": {
-    "message": "$146 का सालाना बिल; 2,000 MAU, 100 GiB/माह",
-    "description": "Pricing terms for Capgo, plan Solo; from the dated comparison source"
+    "message": "$140 का सालाना बिल; 2,000 MAU; असीमित बैंडविड्थ"
   },
   "docs.compare.note.capgo.1": {
     "message": "$396 का सालाना बिल; 10,000 MAU",
@@ -757,24 +756,13 @@
     "description": "Pricing terms for Capgo, plan Pay as you go; from the dated comparison source"
   },
   "docs.compare.note.capawesome-cloud.0": {
-    "message": "$90 सालाना; 1K MAU, 100 GB ट्रांसफ़र",
-    "description": "Pricing terms for Capawesome Cloud Live Updates, plan Starter; from the dated comparison source"
+    "message": "10,000 MAU; 200 बिल्ड मिनट शामिल"
   },
   "docs.compare.note.capawesome-cloud.1": {
-    "message": "$290 सालाना; 10K MAU, 1 TB",
-    "description": "Pricing terms for Capawesome Cloud Live Updates, plan Professional; from the dated comparison source"
+    "message": "10,000 MAU; सभी प्रीमियम SDK शामिल"
   },
   "docs.compare.note.capawesome-cloud.2": {
-    "message": "$790 सालाना; 50K MAU, 3 TB",
-    "description": "Pricing terms for Capawesome Cloud Live Updates, plan Team; from the dated comparison source"
-  },
-  "docs.compare.note.capawesome-cloud.3": {
-    "message": "$2,490 सालाना; 250K MAU, 10 TB",
-    "description": "Pricing terms for Capawesome Cloud Live Updates, plan Business; from the dated comparison source"
-  },
-  "docs.compare.note.capawesome-cloud.4": {
-    "message": "कीमत पूछने पर उपलब्ध",
-    "description": "Pricing terms for Capawesome Cloud Live Updates, plan Enterprise; from the dated comparison source"
+    "message": "कीमत आवश्यकता के अनुसार"
   },
   "docs.compare.note.ionic-appflow.0": {
     "message": "कीमत पूछने पर उपलब्ध; नए ग्राहकों को बिक्री 2025-02-11 से बंद, मौजूदा ग्राहकों की पहुँच 2027-12-31 तक बनी रहेगी",
@@ -901,8 +889,7 @@
     "description": "Pricing terms for Codemagic Patch, plan Self-hosted; from the dated comparison source"
   },
   "docs.compare.note.appcircle-codepush.0": {
-    "message": "कीमत पूछने पर उपलब्ध; Always Free और सालाना लाइसेंस का उल्लेख है, राशि प्रकाशित नहीं है",
-    "description": "Pricing terms for Appcircle CodePush, plan Starter; from the dated comparison source"
+    "message": "हमेशा मुफ़्त; हर महीने 1,000 CodePush अपडेट"
   },
   "docs.compare.note.appcircle-codepush.1": {
     "message": "कीमत पूछने पर उपलब्ध",

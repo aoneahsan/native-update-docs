@@ -737,7 +737,7 @@
     "message": "Plano gratuito"
   },
   "docs.compare.note.capgo.0": {
-    "message": "$146 cobrados por ano; 2.000 MAU, 100 GiB/mês"
+    "message": "$140 cobrados por ano; 2.000 MAU; largura de banda ilimitada"
   },
   "docs.compare.note.capgo.1": {
     "message": "$396 cobrados por ano; 10.000 MAU"
@@ -752,19 +752,13 @@
     "message": "$5 em créditos pré-pagos válidos por 12 meses; sem assinatura"
   },
   "docs.compare.note.capawesome-cloud.0": {
-    "message": "$90 por ano; 1 mil MAU, 100 GB de transferência"
+    "message": "10 mil MAU; 200 minutos de compilação incluídos"
   },
   "docs.compare.note.capawesome-cloud.1": {
-    "message": "$290 por ano; 10 mil MAU, 1 TB"
+    "message": "10 mil MAU; todos os SDKs premium incluídos"
   },
   "docs.compare.note.capawesome-cloud.2": {
-    "message": "$790 por ano; 50 mil MAU, 3 TB"
-  },
-  "docs.compare.note.capawesome-cloud.3": {
-    "message": "$2.490 por ano; 250 mil MAU, 10 TB"
-  },
-  "docs.compare.note.capawesome-cloud.4": {
-    "message": "Preço sob consulta"
+    "message": "Preço personalizado"
   },
   "docs.compare.note.ionic-appflow.0": {
     "message": "Preço sob consulta; vendas para novos clientes encerradas em 2025-02-11; clientes existentes mantêm acesso até 2027-12-31"
@@ -860,7 +854,7 @@
     "message": "Preço sob consulta; a página do Patch não informa valor"
   },
   "docs.compare.note.appcircle-codepush.0": {
-    "message": "Preço sob consulta; listado como Always Free, com licença anual e sem valores publicados"
+    "message": "Grátis para sempre; 1.000 atualizações CodePush por mês"
   },
   "docs.compare.note.appcircle-codepush.1": {
     "message": "Preço sob consulta"

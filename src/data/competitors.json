@@ -1,7 +1,7 @@
 {
   "product": "Native Update",
   "variant": "product",
-  "lastChecked": "2026-11-20",
+  "lastChecked": "2026-12-04",
   "productLines": [
     {
       "key": "mobile-app-updates",
@@ -178,7 +178,7 @@
       "line": "mobile-app-updates",
       "officialUrl": "https://capgo.app",
       "whatItIs": "Hosted live updates for Capacitor apps, with an open source stack you can run yourself.",
-      "lastChecked": "2026-11-20",
+      "lastChecked": "2026-12-04",
       "prices": [
         {
           "plan": "Solo",
@@ -186,8 +186,8 @@
           "currency": "USD",
           "period": "month",
           "source": "https://capgo.app/pricing/",
-          "checkedOn": "2026-11-20",
-          "note": "$146 billed yearly; 2,000 MAU, 100 GiB/month"
+          "checkedOn": "2026-12-04",
+          "note": "$140 billed yearly; 2,000 MAU; unlimited bandwidth"
         },
         {
           "plan": "Maker",
@@ -195,7 +195,7 @@
           "currency": "USD",
           "period": "month",
           "source": "https://capgo.app/pricing/",
-          "checkedOn": "2026-11-20",
+          "checkedOn": "2026-12-04",
           "note": "$396 billed yearly; 10,000 MAU"
         },
         {
@@ -204,7 +204,7 @@
           "currency": "USD",
           "period": "month",
           "source": "https://capgo.app/pricing/",
-          "checkedOn": "2026-11-20",
+          "checkedOn": "2026-12-04",
           "note": "$998 billed yearly; 100,000 MAU"
         },
         {
@@ -213,7 +213,7 @@
           "currency": "USD",
           "period": "month",
           "source": "https://capgo.app/pricing/",
-          "checkedOn": "2026-11-20",
+          "checkedOn": "2026-12-04",
           "note": "from $249/mo; 1,000,000+ MAU"
         },
         {
@@ -222,7 +222,7 @@
           "currency": "USD",
           "period": "once",
           "source": "https://capgo.app/pricing/",
-          "checkedOn": "2026-11-20",
+          "checkedOn": "2026-12-04",
           "note": "$5 prepaid credits valid 12 months; no subscription"
         }
       ],
@@ -305,6 +305,10 @@
         {
           "on": "2026-11-07",
           "what": "First checked"
+        },
+        {
+          "on": "2026-12-04",
+          "what": "Price source rechecked; see the dated shared evidence notes."
         }
       ]
     },
@@ -314,43 +318,25 @@
       "line": "mobile-app-updates",
       "officialUrl": "https://capawesome.io/cloud/",
       "whatItIs": "Live updates for Capacitor, Ionic and Cordova apps from the Capawesome plugin team.",
-      "lastChecked": "2026-11-20",
+      "lastChecked": "2026-12-04",
       "prices": [
         {
-          "plan": "Starter",
-          "amount": 9,
+          "plan": "Standard",
+          "amount": 19,
           "currency": "USD",
           "period": "month",
           "source": "https://capawesome.io/pricing/",
-          "checkedOn": "2026-11-20",
-          "note": "$90 yearly; 1K MAU, 100 GB transfer"
+          "checkedOn": "2026-12-04",
+          "note": "10K MAU; 200 build minutes included"
         },
         {
-          "plan": "Professional",
-          "amount": 29,
+          "plan": "Advanced",
+          "amount": 199,
           "currency": "USD",
           "period": "month",
           "source": "https://capawesome.io/pricing/",
-          "checkedOn": "2026-11-20",
-          "note": "$290 yearly; 10K MAU, 1 TB"
-        },
-        {
-          "plan": "Team",
-          "amount": 79,
-          "currency": "USD",
-          "period": "month",
-          "source": "https://capawesome.io/pricing/",
-          "checkedOn": "2026-11-20",
-          "note": "$790 yearly; 50K MAU, 3 TB"
-        },
-        {
-          "plan": "Business",
-          "amount": 249,
-          "currency": "USD",
-          "period": "month",
-          "source": "https://capawesome.io/pricing/",
-          "checkedOn": "2026-11-20",
-          "note": "$2,490 yearly; 250K MAU, 10 TB"
+          "checkedOn": "2026-12-04",
+          "note": "10K MAU; all Premium SDKs included"
         },
         {
           "plan": "Enterprise",
@@ -358,8 +344,8 @@
           "currency": "USD",
           "period": "month",
           "source": "https://capawesome.io/pricing/",
-          "checkedOn": "2026-11-20",
-          "note": "Quote only"
+          "checkedOn": "2026-12-04",
+          "note": "Custom pricing"
         }
       ],
       "features": {
@@ -371,7 +357,7 @@
         "signed-bundles": {
           "status": "yes",
           "source": "https://capawesome.io/pricing/",
-          "checkedOn": "2026-11-07"
+          "checkedOn": "2026-12-04"
         },
         "auto-rollback": {
           "status": "yes",
@@ -394,7 +380,7 @@
         "delta-updates": {
           "status": "yes",
           "source": "https://capawesome.io/pricing/",
-          "checkedOn": "2026-11-07"
+          "checkedOn": "2026-12-04"
         },
         "own-server": {
           "status": "partial",
@@ -434,15 +420,19 @@
         "free-plan": {
           "status": "no",
           "source": "https://capawesome.io/pricing/",
-          "checkedOn": "2026-11-07"
+          "checkedOn": "2026-12-04"
         }
       },
-      "strongerThere": "Choose Capawesome Cloud if you already build on the Capawesome plugin set and want signed bundles, percentage rollouts and the option to host bundles on your own CDN at $9 a month.",
+      "strongerThere": "Choose Capawesome Cloud if you already build on its plugin set and want signed live updates, percentage rollouts, native cloud builds and store publishing in one service.",
       "strongerHere": "Choose Native Update if you want a free plan with every feature, one plugin that also runs the Play update flow and the review prompt, and a server contract you can implement yourself end to end.",
       "changeLog": [
         {
           "on": "2026-11-07",
           "what": "First checked"
+        },
+        {
+          "on": "2026-12-04",
+          "what": "Replaced retired Starter, Professional, Team and Business prices with current Standard $19, Advanced $199 and custom Enterprise plans; each includes 10K Live Update MAU."
         }
       ]
     },
@@ -452,7 +442,7 @@
       "line": "mobile-app-updates",
       "officialUrl": "https://ionic.io/appflow",
       "whatItIs": "Ionic's hosted build and live update service, no longer sold to new customers.",
-      "lastChecked": "2026-11-20",
+      "lastChecked": "2026-12-04",
       "prices": [
         {
           "plan": "All plans",
@@ -460,7 +450,7 @@
           "currency": "USD",
           "period": "month",
           "source": "https://ionic.io/blog/important-announcement-the-future-of-ionics-commercial-products",
-          "checkedOn": "2026-11-20",
+          "checkedOn": "2026-12-04",
           "note": "Quote only; new customer sales discontinued 2025-02-11, existing customers keep access through 2027-12-31"
         }
       ],
@@ -535,6 +525,10 @@
         {
           "on": "2026-11-07",
           "what": "First checked"
+        },
+        {
+          "on": "2026-12-04",
+          "what": "Price source rechecked; see the dated shared evidence notes."
         }
       ]
     },
@@ -542,9 +536,9 @@
       "slug": "expo-eas-update",
       "name": "Expo EAS Update",
       "line": "mobile-app-updates",
-      "officialUrl": "https://expo.dev/eas-update",
-      "whatItIs": "Expo's hosted update service for React Native apps built with expo-updates.",
-      "lastChecked": "2026-11-20",
+      "officialUrl": "https://docs.expo.dev/eas-update/introduction/",
+      "whatItIs": "Expo Update (formerly EAS Update), a hosted OTA service for Expo and React Native apps.",
+      "lastChecked": "2026-12-04",
       "prices": [
         {
           "plan": "Free",
@@ -552,7 +546,7 @@
           "currency": "USD",
           "period": "month",
           "source": "https://expo.dev/pricing",
-          "checkedOn": "2026-11-20",
+          "checkedOn": "2026-12-04",
           "note": "1,000 MAU included"
         },
         {
@@ -561,7 +555,7 @@
           "currency": "USD",
           "period": "month",
           "source": "https://expo.dev/pricing",
-          "checkedOn": "2026-11-20",
+          "checkedOn": "2026-12-04",
           "note": "plus usage; 3,000 MAU included, then $0.005 per MAU tiered down"
         },
         {
@@ -570,7 +564,7 @@
           "currency": "USD",
           "period": "month",
           "source": "https://expo.dev/pricing",
-          "checkedOn": "2026-11-20",
+          "checkedOn": "2026-12-04",
           "note": "plus usage; 50,000 MAU included"
         },
         {
@@ -579,7 +573,7 @@
           "currency": "USD",
           "period": "month",
           "source": "https://expo.dev/pricing",
-          "checkedOn": "2026-11-20",
+          "checkedOn": "2026-12-04",
           "note": "Quote only"
         }
       ],
@@ -658,6 +652,10 @@
         {
           "on": "2026-11-07",
           "what": "First checked"
+        },
+        {
+          "on": "2026-12-04",
+          "what": "Pricing rechecked; replaced a 404 official link with the current Expo Update product documentation after Expo renamed EAS Update."
         }
       ]
     },
@@ -667,7 +665,7 @@
       "line": "mobile-app-updates",
       "officialUrl": "https://shorebird.dev",
       "whatItIs": "Code push for Flutter apps, from people who worked on Flutter.",
-      "lastChecked": "2026-11-20",
+      "lastChecked": "2026-12-04",
       "prices": [
         {
           "plan": "Hobby",
@@ -675,7 +673,7 @@
           "currency": "USD",
           "period": "month",
           "source": "https://shorebird.dev/pricing/",
-          "checkedOn": "2026-11-20",
+          "checkedOn": "2026-12-04",
           "note": "5,000 patch installs/month"
         },
         {
@@ -684,7 +682,7 @@
           "currency": "USD",
           "period": "month",
           "source": "https://shorebird.dev/pricing/",
-          "checkedOn": "2026-11-20",
+          "checkedOn": "2026-12-04",
           "note": "$240 billed yearly; 50,000 patch installs/month, $1 per 2,500 over"
         },
         {
@@ -693,7 +691,7 @@
           "currency": "USD",
           "period": "month",
           "source": "https://shorebird.dev/pricing/",
-          "checkedOn": "2026-11-20",
+          "checkedOn": "2026-12-04",
           "note": "$4,800 billed yearly; 1,000,000 patch installs/month"
         },
         {
@@ -702,7 +700,7 @@
           "currency": "USD",
           "period": "month",
           "source": "https://shorebird.dev/pricing/",
-          "checkedOn": "2026-11-20",
+          "checkedOn": "2026-12-04",
           "note": "Quote only"
         }
       ],
@@ -783,6 +781,10 @@
         {
           "on": "2026-11-07",
           "what": "First checked"
+        },
+        {
+          "on": "2026-12-04",
+          "what": "Price source rechecked; see the dated shared evidence notes."
         }
       ]
     },
@@ -792,7 +794,7 @@
       "line": "mobile-app-updates",
       "officialUrl": "https://revopush.org",
       "whatItIs": "A CodePush-compatible hosted update service for React Native.",
-      "lastChecked": "2026-11-20",
+      "lastChecked": "2026-12-04",
       "prices": [
         {
           "plan": "Starter",
@@ -800,7 +802,7 @@
           "currency": "USD",
           "period": "month",
           "source": "https://revopush.org/pricing",
-          "checkedOn": "2026-11-20",
+          "checkedOn": "2026-12-04",
           "note": "up to 1K MAU, 10 GB egress"
         },
         {
@@ -809,7 +811,7 @@
           "currency": "USD",
           "period": "month",
           "source": "https://revopush.org/pricing",
-          "checkedOn": "2026-11-20",
+          "checkedOn": "2026-12-04",
           "note": "up to 50K MAU, 100 GB egress; yearly toggle says save 10%, amounts not shown"
         },
         {
@@ -818,7 +820,7 @@
           "currency": "USD",
           "period": "month",
           "source": "https://revopush.org/pricing",
-          "checkedOn": "2026-11-20",
+          "checkedOn": "2026-12-04",
           "note": "up to 300K MAU"
         },
         {
@@ -827,7 +829,7 @@
           "currency": "USD",
           "period": "month",
           "source": "https://revopush.org/pricing",
-          "checkedOn": "2026-11-20",
+          "checkedOn": "2026-12-04",
           "note": "up to 500K MAU"
         },
         {
@@ -836,7 +838,7 @@
           "currency": "USD",
           "period": "month",
           "source": "https://revopush.org/pricing",
-          "checkedOn": "2026-11-20",
+          "checkedOn": "2026-12-04",
           "note": "up to 1M MAU"
         },
         {
@@ -845,7 +847,7 @@
           "currency": "USD",
           "period": "month",
           "source": "https://revopush.org/pricing",
-          "checkedOn": "2026-11-20",
+          "checkedOn": "2026-12-04",
           "note": "Quote only"
         }
       ],
@@ -922,6 +924,10 @@
         {
           "on": "2026-11-07",
           "what": "First checked"
+        },
+        {
+          "on": "2026-12-04",
+          "what": "Price source rechecked; see the dated shared evidence notes."
         }
       ]
     },
@@ -931,7 +937,7 @@
       "line": "mobile-app-updates",
       "officialUrl": "https://codepushgo.com",
       "whatItIs": "Hosted live updates for React Native with channels and encrypted bundles.",
-      "lastChecked": "2026-11-20",
+      "lastChecked": "2026-12-04",
       "prices": [
         {
           "plan": "Solo",
@@ -939,7 +945,7 @@
           "currency": "USD",
           "period": "month",
           "source": "https://codepushgo.com/pricing/",
-          "checkedOn": "2026-11-20",
+          "checkedOn": "2026-12-04",
           "note": "billed yearly $146; 2,000 MAU; monthly-billing price not shown"
         },
         {
@@ -948,7 +954,7 @@
           "currency": "USD",
           "period": "month",
           "source": "https://codepushgo.com/pricing/",
-          "checkedOn": "2026-11-20",
+          "checkedOn": "2026-12-04",
           "note": "billed yearly $396; 10,000 MAU"
         },
         {
@@ -957,7 +963,7 @@
           "currency": "USD",
           "period": "month",
           "source": "https://codepushgo.com/pricing/",
-          "checkedOn": "2026-11-20",
+          "checkedOn": "2026-12-04",
           "note": "billed yearly $998; 100,000 MAU"
         },
         {
@@ -966,7 +972,7 @@
           "currency": "USD",
           "period": "month",
           "source": "https://codepushgo.com/pricing/",
-          "checkedOn": "2026-11-20",
+          "checkedOn": "2026-12-04",
           "note": "from, billed yearly $2,490"
         }
       ],
@@ -1041,6 +1047,10 @@
         {
           "on": "2026-11-07",
           "what": "First checked"
+        },
+        {
+          "on": "2026-12-04",
+          "what": "Price source rechecked; see the dated shared evidence notes."
         }
       ]
     },
@@ -1050,7 +1060,7 @@
       "line": "mobile-app-updates",
       "officialUrl": "https://cresc.dev",
       "whatItIs": "Flat-rate OTA updates for React Native, priced by daily queries rather than users.",
-      "lastChecked": "2026-11-20",
+      "lastChecked": "2026-12-04",
       "prices": [
         {
           "plan": "Free",
@@ -1058,7 +1068,7 @@
           "currency": "USD",
           "period": "month",
           "source": "https://cresc.dev/pricing",
-          "checkedOn": "2026-11-20",
+          "checkedOn": "2026-12-04",
           "note": "1K queries/day, 3 apps"
         },
         {
@@ -1067,7 +1077,7 @@
           "currency": "USD",
           "period": "month",
           "source": "https://cresc.dev/pricing",
-          "checkedOn": "2026-11-20",
+          "checkedOn": "2026-12-04",
           "note": "10K queries/day, 5 apps"
         },
         {
@@ -1076,7 +1086,7 @@
           "currency": "USD",
           "period": "month",
           "source": "https://cresc.dev/pricing",
-          "checkedOn": "2026-11-20",
+          "checkedOn": "2026-12-04",
           "note": "100K queries/day, 10 apps"
         },
         {
@@ -1085,7 +1095,7 @@
           "currency": "USD",
           "period": "month",
           "source": "https://cresc.dev/pricing",
-          "checkedOn": "2026-11-20",
+          "checkedOn": "2026-12-04",
           "note": "1M queries/day, 50 apps"
         },
         {
@@ -1094,7 +1104,7 @@
           "currency": "USD",
           "period": "month",
           "source": "https://cresc.dev/pricing",
-          "checkedOn": "2026-11-20",
+          "checkedOn": "2026-12-04",
           "note": "10M queries/day"
         },
         {
@@ -1103,7 +1113,7 @@
           "currency": "USD",
           "period": "month",
           "source": "https://cresc.dev/pricing",
-          "checkedOn": "2026-11-20",
+          "checkedOn": "2026-12-04",
           "note": "100M queries/day"
         }
       ],
@@ -1172,6 +1182,10 @@
         {
           "on": "2026-11-07",
           "what": "First checked"
+        },
+        {
+          "on": "2026-12-04",
+          "what": "Price source rechecked; see the dated shared evidence notes."
         }
       ]
     },
@@ -1181,7 +1195,7 @@
       "line": "mobile-app-updates",
       "officialUrl": "https://stalliontech.io",
       "whatItIs": "Hosted OTA updates for React Native with a 10,000 MAU free plan.",
-      "lastChecked": "2026-11-20",
+      "lastChecked": "2026-12-04",
       "prices": [
         {
           "plan": "Free",
@@ -1189,7 +1203,7 @@
           "currency": "USD",
           "period": "month",
           "source": "https://stalliontech.io/pricing",
-          "checkedOn": "2026-11-20",
+          "checkedOn": "2026-12-04",
           "note": "10,000 MAU, 50 GB download/month"
         },
         {
@@ -1198,7 +1212,7 @@
           "currency": "USD",
           "period": "month",
           "source": "https://stalliontech.io/pricing",
-          "checkedOn": "2026-11-20",
+          "checkedOn": "2026-12-04",
           "note": "page shows $64 crossed out beside $51/month; 100,000 MAU, 2 TB download/month"
         },
         {
@@ -1207,7 +1221,7 @@
           "currency": "USD",
           "period": "month",
           "source": "https://stalliontech.io/pricing",
-          "checkedOn": "2026-11-20",
+          "checkedOn": "2026-12-04",
           "note": "Quote only; 1,000,000+ MAU"
         },
         {
@@ -1216,7 +1230,7 @@
           "currency": "USD",
           "period": "month",
           "source": "https://stalliontech.io/pricing",
-          "checkedOn": "2026-11-20",
+          "checkedOn": "2026-12-04",
           "note": "Quote only"
         }
       ],
@@ -1291,6 +1305,10 @@
         {
           "on": "2026-11-07",
           "what": "First checked"
+        },
+        {
+          "on": "2026-12-04",
+          "what": "Price source rechecked; see the dated shared evidence notes."
         }
       ]
     },
@@ -1299,8 +1317,8 @@
       "name": "Codemagic Patch",
       "line": "mobile-app-updates",
       "officialUrl": "https://codemagic.io/patch",
-      "whatItIs": "Codemagic's OTA update service for React Native, offered hosted and self-hosted.",
-      "lastChecked": "2026-11-20",
+      "whatItIs": "Codemagic's OTA update service for React Native and Capacitor, offered hosted and self-hosted.",
+      "lastChecked": "2026-12-04",
       "prices": [
         {
           "plan": "Hosted Patch",
@@ -1308,7 +1326,7 @@
           "currency": "USD",
           "period": "month",
           "source": "https://codemagic.io/pricing/",
-          "checkedOn": "2026-11-20",
+          "checkedOn": "2026-12-04",
           "note": "first 100K MAU free, then $99/month per additional 100K MAU"
         },
         {
@@ -1317,7 +1335,7 @@
           "currency": "USD",
           "period": "month",
           "source": "https://codemagic.io/patch",
-          "checkedOn": "2026-11-20",
+          "checkedOn": "2026-12-04",
           "note": "Quote only; price not stated on the Patch page"
         }
       ],
@@ -1349,7 +1367,9 @@
           "checkedOn": "2026-11-07"
         },
         "delta-updates": {
-          "status": "not-stated"
+          "status": "yes",
+          "source": "https://codemagic.io/patch/",
+          "checkedOn": "2026-12-04"
         },
         "own-server": {
           "status": "yes",
@@ -1371,7 +1391,9 @@
           "checkedOn": "2026-11-07"
         },
         "capacitor": {
-          "status": "not-stated"
+          "status": "yes",
+          "source": "https://codemagic.io/patch/",
+          "checkedOn": "2026-12-04"
         },
         "react-native": {
           "status": "yes",
@@ -1391,11 +1413,15 @@
         }
       },
       "strongerThere": "Choose Codemagic Patch if you ship React Native, already build on Codemagic, and want 100K MAU free on the hosted service or a Docker Compose install you run yourself.",
-      "strongerHere": "Choose Native Update if your app is Capacitor, or React Native on Android, and you want bundles signed and verified on the device and the store update and review flows in the same package.",
+      "strongerHere": "Choose Native Update if you want signed bundles verified on the device and the store update and in-app review flows in the same package.",
       "changeLog": [
         {
           "on": "2026-11-07",
           "what": "First checked"
+        },
+        {
+          "on": "2026-12-04",
+          "what": "Pricing rechecked; Patch now explicitly names Capacitor and binary bundle diffs, so both rows changed from not stated to yes."
         }
       ]
     },
@@ -1405,16 +1431,16 @@
       "line": "mobile-app-updates",
       "officialUrl": "https://appcircle.io/codepush",
       "whatItIs": "An OTA update module inside the Appcircle CI/CD platform for React Native, hosted or self-hosted.",
-      "lastChecked": "2026-11-20",
+      "lastChecked": "2026-12-04",
       "prices": [
         {
           "plan": "Starter",
-          "amount": null,
+          "amount": 0,
           "currency": "USD",
           "period": "month",
           "source": "https://appcircle.io/pricing",
-          "checkedOn": "2026-11-20",
-          "note": "Quote only; listed as Always Free, annual licensing, no amounts published"
+          "checkedOn": "2026-12-04",
+          "note": "Always Free; 1,000 CodePush updates/month"
         },
         {
           "plan": "Corporate",
@@ -1422,7 +1448,7 @@
           "currency": "USD",
           "period": "month",
           "source": "https://appcircle.io/pricing",
-          "checkedOn": "2026-11-20",
+          "checkedOn": "2026-12-04",
           "note": "Quote only"
         }
       ],
@@ -1499,6 +1525,10 @@
         {
           "on": "2026-11-07",
           "what": "First checked"
+        },
+        {
+          "on": "2026-12-04",
+          "what": "Pricing rechecked; Starter marked $0 from the current Always Free plan and 1,000 CodePush updates per month."
         }
       ]
     },
@@ -1508,15 +1538,15 @@
       "line": "mobile-app-updates",
       "officialUrl": "https://appsonair.com",
       "whatItIs": "A mobile toolkit with CodePush-style releases, build distribution, force update and push, with SDKs for Android, iOS, Flutter and React Native.",
-      "lastChecked": "2026-11-20",
+      "lastChecked": "2026-12-04",
       "prices": [
         {
           "plan": "Free",
           "amount": 0,
           "currency": "USD",
           "period": "month",
-          "source": "https://appsonair.com/pricing",
-          "checkedOn": "2026-11-20",
+          "source": "https://www.appsonair.com/plans-pricing",
+          "checkedOn": "2026-12-04",
           "note": "10 CodePush releases/month, 1,000 bundle downloads/month, 1 app"
         },
         {
@@ -1524,8 +1554,8 @@
           "amount": null,
           "currency": "USD",
           "period": "month",
-          "source": "https://appsonair.com/pricing",
-          "checkedOn": "2026-11-20",
+          "source": "https://www.appsonair.com/plans-pricing",
+          "checkedOn": "2026-12-04",
           "note": "Quote only: the page shows more than one monthly figure for this plan; 500,000 bundle downloads/month"
         },
         {
@@ -1533,8 +1563,8 @@
           "amount": null,
           "currency": "USD",
           "period": "month",
-          "source": "https://appsonair.com/pricing",
-          "checkedOn": "2026-11-20",
+          "source": "https://www.appsonair.com/plans-pricing",
+          "checkedOn": "2026-12-04",
           "note": "Quote only: the page shows more than one monthly figure for this plan; 2,000,000 bundle downloads/month"
         },
         {
@@ -1542,8 +1572,8 @@
           "amount": null,
           "currency": "USD",
           "period": "month",
-          "source": "https://appsonair.com/pricing",
-          "checkedOn": "2026-11-20",
+          "source": "https://www.appsonair.com/plans-pricing",
+          "checkedOn": "2026-12-04",
           "note": "Quote only"
         }
       ],
@@ -1620,6 +1650,10 @@
         {
           "on": "2026-11-07",
           "what": "First checked"
+        },
+        {
+          "on": "2026-12-04",
+          "what": "Pricing rechecked at the vendor’s current /plans-pricing URL; ambiguous duplicate monthly figures remain quote-only for Pro and Pro Plus."
         }
       ]
     },
@@ -1629,7 +1663,7 @@
       "line": "mobile-app-updates",
       "officialUrl": "https://hot-updater.dev",
       "whatItIs": "A self-hosted OTA updater for React Native that runs on your own cloud account.",
-      "lastChecked": "2026-11-20",
+      "lastChecked": "2026-12-04",
       "prices": [
         {
           "plan": "Self-hosted",
@@ -1637,7 +1671,7 @@
           "currency": "USD",
           "period": "month",
           "source": "https://github.com/gronxb/hot-updater",
-          "checkedOn": "2026-11-20",
+          "checkedOn": "2026-12-04",
           "note": "MIT license with a condition for hosted resale; you pay your own cloud bills"
         }
       ],
@@ -1710,6 +1744,10 @@
         {
           "on": "2026-11-07",
           "what": "First checked"
+        },
+        {
+          "on": "2026-12-04",
+          "what": "Price source rechecked; see the dated shared evidence notes."
         }
       ]
     },
@@ -1719,7 +1757,7 @@
       "line": "mobile-app-updates",
       "officialUrl": "https://github.com/microsoft/code-push-server",
       "whatItIs": "The standalone CodePush server Microsoft published when App Center retired; archived and read-only.",
-      "lastChecked": "2026-11-20",
+      "lastChecked": "2026-12-04",
       "prices": [
         {
           "plan": "Self-hosted",
@@ -1727,7 +1765,7 @@
           "currency": "USD",
           "period": "month",
           "source": "https://github.com/microsoft/code-push-server",
-          "checkedOn": "2026-11-20",
+          "checkedOn": "2026-12-04",
           "note": "MIT; repository archived 2025-05-20; hosted App Center CodePush retired 2025-03-31"
         }
       ],
@@ -1798,6 +1836,10 @@
         {
           "on": "2026-11-07",
           "what": "First checked"
+        },
+        {
+          "on": "2026-12-04",
+          "what": "Price source rechecked; see the dated shared evidence notes."
         }
       ]
     },
@@ -1807,7 +1849,7 @@
       "line": "mobile-app-updates",
       "officialUrl": "https://capawesome.io/plugins/app-update/",
       "whatItIs": "Two free MIT Capacitor plugins: one runs the Play in-app update flow, the other the native review dialog.",
-      "lastChecked": "2026-11-20",
+      "lastChecked": "2026-12-04",
       "prices": [
         {
           "plan": "Plugins",
@@ -1815,7 +1857,7 @@
           "currency": "USD",
           "period": "month",
           "source": "https://registry.npmjs.org/@capawesome%2Fcapacitor-app-update",
-          "checkedOn": "2026-11-20",
+          "checkedOn": "2026-12-04",
           "note": "MIT on npm; no live update service in these two packages"
         }
       ],
@@ -1888,11 +1930,36 @@
         {
           "on": "2026-11-07",
           "what": "First checked"
+        },
+        {
+          "on": "2026-12-04",
+          "what": "Price source rechecked; see the dated shared evidence notes."
         }
       ]
     }
   ],
   "changeLog": [
+    {
+      "date": "2026-12-04",
+      "change": "Reopened all 46 distinct vendor source URLs. Updated Capawesome Cloud to Standard $19 and Advanced $199; Capgo Solo annual total to $140; Appcircle Starter to $0; Codemagic Patch Capacitor and delta support; Expo’s renamed product link; and AppsOnAir’s pricing URL. Price dates and competitor dates were refreshed; feature dates remain at their prior checks except rows explicitly re-read.",
+      "rivals": [
+        "capgo",
+        "capawesome-cloud",
+        "ionic-appflow",
+        "expo-eas-update",
+        "shorebird",
+        "revopush",
+        "codepushgo",
+        "cresc",
+        "stallion",
+        "codemagic-patch",
+        "appcircle-codepush",
+        "appsonair",
+        "hot-updater",
+        "code-push-server",
+        "capawesome-app-update-review"
+      ]
+    },
     {
       "date": "2026-11-20",
       "change": "Our side: React Native, Flutter and native Android SDKs shipped (Android; iOS not yet), so those rows read Partly and each React Native / Flutter rival's 'choose Native Update if' line names them. Shorebird's 'choose them if' line now quotes its home page (https://shorebird.dev, opened 2026-11-20): 'Ship the same fix to Android, iOS, macOS, Windows and Linux, designed for App Store and Google Play compliance.'",
