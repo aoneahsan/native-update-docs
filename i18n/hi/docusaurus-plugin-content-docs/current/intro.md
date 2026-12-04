@@ -71,7 +71,7 @@ flowchart LR
 
 ### क्या यह Capacitor 7 या 6 पर चलता है?
 
-वर्तमान प्रमुख संस्करण (`v5.x`) को Capacitor 9 चाहिए। `package.json` में `@capacitor/core` peer dependency `^9.0.0` है। पुराने Capacitor के लिए Native Update का संगत पुराना प्रमुख संस्करण उपयोग करें, जब तक ऐप की मूल परत अपग्रेड न हो।
+वर्तमान प्रमुख संस्करण (`v5.x`) को Capacitor 9 चाहिए। `package.json` में `@capacitor/core` peer dependency `^9.0.0` है। पुराने Capacitor के लिए Native Update का संगत पुराना प्रमुख संस्करण उपयोग करें, जब तक ऐप की मूल परत अपग्रेड न हो। Capacitor 8 के लिए `native-update@^4.4.7` उपयोग करें (npm टैग `capacitor8`)।
 
 ### मूल्य क्या है?
 

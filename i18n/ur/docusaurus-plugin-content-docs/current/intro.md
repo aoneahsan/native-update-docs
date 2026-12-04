@@ -75,7 +75,7 @@ flowchart LR
 
 ### کیا یہ Capacitor 7 یا 6 پر چلتا ہے؟
 
-موجودہ major (`v5.x`) کے لیے Capacitor 9 چاہیے۔ `package.json` میں پلگ اِن کی peer dependency `@capacitor/core ^9.0.0` ہے۔ v5 پرانے Capacitor majors کو معاونت نہیں دیتا؛ native shell اپ گریڈ ہونے تک متعلقہ پرانا Native Update major استعمال کریں۔
+موجودہ major (`v5.x`) کے لیے Capacitor 9 چاہیے۔ `package.json` میں پلگ اِن کی peer dependency `@capacitor/core ^9.0.0` ہے۔ v5 پرانے Capacitor majors کو معاونت نہیں دیتا؛ native shell اپ گریڈ ہونے تک متعلقہ پرانا Native Update major استعمال کریں۔ Capacitor 8 کے لیے `native-update@^4.4.7` استعمال کریں (npm ٹیگ `capacitor8`)۔
 
 ### قیمت کیا ہے؟
 

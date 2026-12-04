@@ -736,191 +736,292 @@
   "docs.compare.feature.free_plan": {
     "message": "مفت منصوبہ"
   },
-  "docs.compare.note.capgo.0": {
+  "docs.compare.plan.capgo.solo": {
+    "message": "Solo"
+  },
+  "docs.compare.note.capgo.solo": {
     "message": "سالانہ بل $140؛ 2,000 ماہانہ فعال صارفین؛ غیر محدود بینڈوڈتھ"
   },
-  "docs.compare.note.capgo.1": {
-    "message": "سالانہ بل $396؛ 10,000 ماہانہ فعال صارفین",
-    "description": "Pricing terms for Capgo, plan Maker; from the dated comparison source"
+  "docs.compare.plan.capgo.maker": {
+    "message": "Maker"
   },
-  "docs.compare.note.capgo.2": {
-    "message": "سالانہ بل $998؛ 100,000 ماہانہ فعال صارفین",
-    "description": "Pricing terms for Capgo, plan Team; from the dated comparison source"
+  "docs.compare.note.capgo.maker": {
+    "message": "سالانہ بل $396؛ 10,000 ماہانہ فعال صارفین"
   },
-  "docs.compare.note.capgo.3": {
-    "message": "$249 فی ماہ سے؛ 1,000,000 سے زائد ماہانہ فعال صارفین",
-    "description": "Pricing terms for Capgo, plan Enterprise; from the dated comparison source"
+  "docs.compare.plan.capgo.team": {
+    "message": "Team"
   },
-  "docs.compare.note.capgo.4": {
-    "message": "$5 پیشگی کریڈٹ 12 ماہ تک کارآمد؛ سبسکرپشن نہیں",
-    "description": "Pricing terms for Capgo, plan Pay as you go; from the dated comparison source"
+  "docs.compare.note.capgo.team": {
+    "message": "سالانہ بل $998؛ 100,000 ماہانہ فعال صارفین"
   },
-  "docs.compare.note.capawesome-cloud.0": {
+  "docs.compare.plan.capgo.enterprise": {
+    "message": "Enterprise"
+  },
+  "docs.compare.note.capgo.enterprise": {
+    "message": "$249 فی ماہ سے؛ 1,000,000 سے زائد ماہانہ فعال صارفین"
+  },
+  "docs.compare.plan.capgo.pay-as-you-go": {
+    "message": "Pay as you go"
+  },
+  "docs.compare.note.capgo.pay-as-you-go": {
+    "message": "$5 پیشگی کریڈٹ 12 ماہ تک کارآمد؛ سبسکرپشن نہیں"
+  },
+  "docs.compare.plan.capawesome-cloud.standard": {
+    "message": "Standard"
+  },
+  "docs.compare.note.capawesome-cloud.standard": {
     "message": "10,000 ماہانہ فعال صارفین؛ 200 بلڈ منٹ شامل"
   },
-  "docs.compare.note.capawesome-cloud.1": {
+  "docs.compare.plan.capawesome-cloud.advanced": {
+    "message": "Advanced"
+  },
+  "docs.compare.note.capawesome-cloud.advanced": {
     "message": "10,000 ماہانہ فعال صارفین؛ تمام پریمیئم SDK شامل"
   },
-  "docs.compare.note.capawesome-cloud.2": {
+  "docs.compare.plan.capawesome-cloud.enterprise": {
+    "message": "Enterprise"
+  },
+  "docs.compare.note.capawesome-cloud.enterprise": {
     "message": "حسبِ ضرورت قیمت"
   },
-  "docs.compare.note.ionic-appflow.0": {
-    "message": "قیمت صرف درخواست پر؛ نئے صارفین کو فروخت 11 فروری 2025 کو بند ہوئی، موجودہ صارفین کی رسائی 31 دسمبر 2027 تک برقرار ہے",
-    "description": "Pricing terms for Ionic Appflow, plan All plans; from the dated comparison source"
+  "docs.compare.plan.ionic-appflow.all-plans": {
+    "message": "All plans"
   },
-  "docs.compare.note.expo-eas-update.0": {
-    "message": "1,000 ماہانہ فعال صارفین شامل",
-    "description": "Pricing terms for Expo EAS Update, plan Free; from the dated comparison source"
+  "docs.compare.note.ionic-appflow.all-plans": {
+    "message": "قیمت صرف درخواست پر؛ نئے صارفین کو فروخت 11 فروری 2025 کو بند ہوئی، موجودہ صارفین کی رسائی 31 دسمبر 2027 تک برقرار ہے"
   },
-  "docs.compare.note.expo-eas-update.1": {
-    "message": "استعمال کی اضافی قیمت؛ 3,000 ماہانہ فعال صارفین شامل، پھر ہر صارف پر $0.005، زیادہ استعمال پر شرح کم ہوتی ہے",
-    "description": "Pricing terms for Expo EAS Update, plan Starter; from the dated comparison source"
+  "docs.compare.plan.expo-eas-update.free": {
+    "message": "Free"
   },
-  "docs.compare.note.expo-eas-update.2": {
-    "message": "استعمال کی اضافی قیمت؛ 50,000 ماہانہ فعال صارفین شامل",
-    "description": "Pricing terms for Expo EAS Update, plan Production; from the dated comparison source"
+  "docs.compare.note.expo-eas-update.free": {
+    "message": "1,000 ماہانہ فعال صارفین شامل"
   },
-  "docs.compare.note.expo-eas-update.3": {
-    "message": "قیمت صرف درخواست پر",
-    "description": "Pricing terms for Expo EAS Update, plan Enterprise; from the dated comparison source"
+  "docs.compare.plan.expo-eas-update.starter": {
+    "message": "Starter"
   },
-  "docs.compare.note.shorebird.0": {
-    "message": "ماہانہ 5,000 patch تنصیبات",
-    "description": "Pricing terms for Shorebird, plan Hobby; from the dated comparison source"
+  "docs.compare.note.expo-eas-update.starter": {
+    "message": "استعمال کی اضافی قیمت؛ 3,000 ماہانہ فعال صارفین شامل، پھر ہر صارف پر $0.005، زیادہ استعمال پر شرح کم ہوتی ہے"
   },
-  "docs.compare.note.shorebird.1": {
-    "message": "سالانہ بل $240؛ ماہانہ 50,000 patch تنصیبات، اضافی 2,500 پر $1",
-    "description": "Pricing terms for Shorebird, plan Pro; from the dated comparison source"
+  "docs.compare.plan.expo-eas-update.production": {
+    "message": "Production"
   },
-  "docs.compare.note.shorebird.2": {
-    "message": "سالانہ بل $4,800؛ ماہانہ 1,000,000 patch تنصیبات",
-    "description": "Pricing terms for Shorebird, plan Business; from the dated comparison source"
+  "docs.compare.note.expo-eas-update.production": {
+    "message": "استعمال کی اضافی قیمت؛ 50,000 ماہانہ فعال صارفین شامل"
   },
-  "docs.compare.note.shorebird.3": {
-    "message": "قیمت صرف درخواست پر",
-    "description": "Pricing terms for Shorebird, plan Enterprise; from the dated comparison source"
+  "docs.compare.plan.expo-eas-update.enterprise": {
+    "message": "Enterprise"
   },
-  "docs.compare.note.revopush.0": {
-    "message": "1,000 تک ماہانہ فعال صارفین، 10 GB باہر جانے والا ڈیٹا",
-    "description": "Pricing terms for Revopush, plan Starter; from the dated comparison source"
+  "docs.compare.note.expo-eas-update.enterprise": {
+    "message": "قیمت صرف درخواست پر"
   },
-  "docs.compare.note.revopush.1": {
-    "message": "50,000 تک ماہانہ فعال صارفین، 100 GB باہر جانے والا ڈیٹا؛ سالانہ ادائیگی پر 10% بچت لکھی ہے مگر رقم نہیں دکھائی گئی",
-    "description": "Pricing terms for Revopush, plan Startup; from the dated comparison source"
+  "docs.compare.plan.shorebird.hobby": {
+    "message": "Hobby"
   },
-  "docs.compare.note.revopush.2": {
-    "message": "300,000 تک ماہانہ فعال صارفین",
-    "description": "Pricing terms for Revopush, plan Growing; from the dated comparison source"
+  "docs.compare.note.shorebird.hobby": {
+    "message": "ماہانہ 5,000 patch تنصیبات"
   },
-  "docs.compare.note.revopush.3": {
-    "message": "500,000 تک ماہانہ فعال صارفین",
-    "description": "Pricing terms for Revopush, plan Business; from the dated comparison source"
+  "docs.compare.plan.shorebird.pro": {
+    "message": "Pro"
   },
-  "docs.compare.note.revopush.4": {
-    "message": "1,000,000 تک ماہانہ فعال صارفین",
-    "description": "Pricing terms for Revopush, plan Professional; from the dated comparison source"
+  "docs.compare.note.shorebird.pro": {
+    "message": "سالانہ بل $240؛ ماہانہ 50,000 patch تنصیبات، اضافی 2,500 پر $1"
   },
-  "docs.compare.note.revopush.5": {
-    "message": "قیمت صرف درخواست پر",
-    "description": "Pricing terms for Revopush, plan Enterprise; from the dated comparison source"
+  "docs.compare.plan.shorebird.business": {
+    "message": "Business"
   },
-  "docs.compare.note.codepushgo.0": {
-    "message": "سالانہ بل $146؛ 2,000 ماہانہ فعال صارفین؛ ماہانہ ادائیگی کی قیمت نہیں دکھائی گئی",
-    "description": "Pricing terms for CodePushGo, plan Solo; from the dated comparison source"
+  "docs.compare.note.shorebird.business": {
+    "message": "سالانہ بل $4,800؛ ماہانہ 1,000,000 patch تنصیبات"
   },
-  "docs.compare.note.codepushgo.1": {
-    "message": "سالانہ بل $396؛ 10,000 ماہانہ فعال صارفین",
-    "description": "Pricing terms for CodePushGo, plan Maker; from the dated comparison source"
+  "docs.compare.plan.shorebird.enterprise": {
+    "message": "Enterprise"
   },
-  "docs.compare.note.codepushgo.2": {
-    "message": "سالانہ بل $998؛ 100,000 ماہانہ فعال صارفین",
-    "description": "Pricing terms for CodePushGo, plan Team; from the dated comparison source"
+  "docs.compare.note.shorebird.enterprise": {
+    "message": "قیمت صرف درخواست پر"
   },
-  "docs.compare.note.codepushgo.3": {
-    "message": "$2,490 سے، سالانہ بل کے ساتھ",
-    "description": "Pricing terms for CodePushGo, plan Enterprise; from the dated comparison source"
+  "docs.compare.plan.revopush.starter": {
+    "message": "Starter"
   },
-  "docs.compare.note.cresc.0": {
-    "message": "روزانہ 1,000 درخواستیں، 3 ایپس",
-    "description": "Pricing terms for Cresc, plan Free; from the dated comparison source"
+  "docs.compare.note.revopush.starter": {
+    "message": "1,000 تک ماہانہ فعال صارفین، 10 GB باہر جانے والا ڈیٹا"
   },
-  "docs.compare.note.cresc.1": {
-    "message": "روزانہ 10,000 درخواستیں، 5 ایپس",
-    "description": "Pricing terms for Cresc, plan Standard; from the dated comparison source"
+  "docs.compare.plan.revopush.startup": {
+    "message": "Startup"
   },
-  "docs.compare.note.cresc.2": {
-    "message": "روزانہ 100,000 درخواستیں، 10 ایپس",
-    "description": "Pricing terms for Cresc, plan Premium; from the dated comparison source"
+  "docs.compare.note.revopush.startup": {
+    "message": "50,000 تک ماہانہ فعال صارفین، 100 GB باہر جانے والا ڈیٹا؛ سالانہ ادائیگی پر 10% بچت لکھی ہے مگر رقم نہیں دکھائی گئی"
   },
-  "docs.compare.note.cresc.3": {
-    "message": "روزانہ 1,000,000 درخواستیں، 50 ایپس",
-    "description": "Pricing terms for Cresc, plan Pro; from the dated comparison source"
+  "docs.compare.plan.revopush.growing": {
+    "message": "Growing"
   },
-  "docs.compare.note.cresc.4": {
-    "message": "روزانہ 10,000,000 درخواستیں",
-    "description": "Pricing terms for Cresc, plan Max; from the dated comparison source"
+  "docs.compare.note.revopush.growing": {
+    "message": "300,000 تک ماہانہ فعال صارفین"
   },
-  "docs.compare.note.cresc.5": {
-    "message": "روزانہ 100,000,000 درخواستیں",
-    "description": "Pricing terms for Cresc, plan Ultra; from the dated comparison source"
+  "docs.compare.plan.revopush.business": {
+    "message": "Business"
   },
-  "docs.compare.note.stallion.0": {
-    "message": "10,000 ماہانہ فعال صارفین، ماہانہ 50 GB ڈاؤن لوڈ",
-    "description": "Pricing terms for Stallion, plan Free; from the dated comparison source"
+  "docs.compare.note.revopush.business": {
+    "message": "500,000 تک ماہانہ فعال صارفین"
   },
-  "docs.compare.note.stallion.1": {
-    "message": "صفحے پر $64 کاٹی ہوئی قیمت کے ساتھ $51 فی ماہ دکھاتا ہے؛ 100,000 ماہانہ فعال صارفین، ماہانہ 2 TB ڈاؤن لوڈ",
-    "description": "Pricing terms for Stallion, plan Pro; from the dated comparison source"
+  "docs.compare.plan.revopush.professional": {
+    "message": "Professional"
   },
-  "docs.compare.note.stallion.2": {
-    "message": "قیمت صرف درخواست پر؛ 1,000,000 سے زائد ماہانہ فعال صارفین",
-    "description": "Pricing terms for Stallion, plan Enterprise; from the dated comparison source"
+  "docs.compare.note.revopush.professional": {
+    "message": "1,000,000 تک ماہانہ فعال صارفین"
   },
-  "docs.compare.note.stallion.3": {
-    "message": "قیمت صرف درخواست پر",
-    "description": "Pricing terms for Stallion, plan On-Premise; from the dated comparison source"
+  "docs.compare.plan.revopush.enterprise": {
+    "message": "Enterprise"
   },
-  "docs.compare.note.codemagic-patch.0": {
-    "message": "پہلے 100,000 ماہانہ فعال صارفین مفت، پھر ہر اضافی 100,000 پر $99 فی ماہ",
-    "description": "Pricing terms for Codemagic Patch, plan Hosted Patch; from the dated comparison source"
+  "docs.compare.note.revopush.enterprise": {
+    "message": "قیمت صرف درخواست پر"
   },
-  "docs.compare.note.codemagic-patch.1": {
-    "message": "قیمت صرف درخواست پر؛ Patch صفحے پر رقم درج نہیں",
-    "description": "Pricing terms for Codemagic Patch, plan Self-hosted; from the dated comparison source"
+  "docs.compare.plan.codepushgo.solo": {
+    "message": "Solo"
   },
-  "docs.compare.note.appcircle-codepush.0": {
+  "docs.compare.note.codepushgo.solo": {
+    "message": "سالانہ بل $146؛ 2,000 ماہانہ فعال صارفین؛ ماہانہ ادائیگی کی قیمت نہیں دکھائی گئی"
+  },
+  "docs.compare.plan.codepushgo.maker": {
+    "message": "Maker"
+  },
+  "docs.compare.note.codepushgo.maker": {
+    "message": "سالانہ بل $396؛ 10,000 ماہانہ فعال صارفین"
+  },
+  "docs.compare.plan.codepushgo.team": {
+    "message": "Team"
+  },
+  "docs.compare.note.codepushgo.team": {
+    "message": "سالانہ بل $998؛ 100,000 ماہانہ فعال صارفین"
+  },
+  "docs.compare.plan.codepushgo.enterprise": {
+    "message": "Enterprise"
+  },
+  "docs.compare.note.codepushgo.enterprise": {
+    "message": "$2,490 سے، سالانہ بل کے ساتھ"
+  },
+  "docs.compare.plan.cresc.free": {
+    "message": "Free"
+  },
+  "docs.compare.note.cresc.free": {
+    "message": "روزانہ 1,000 درخواستیں، 3 ایپس"
+  },
+  "docs.compare.plan.cresc.standard": {
+    "message": "Standard"
+  },
+  "docs.compare.note.cresc.standard": {
+    "message": "روزانہ 10,000 درخواستیں، 5 ایپس"
+  },
+  "docs.compare.plan.cresc.premium": {
+    "message": "Premium"
+  },
+  "docs.compare.note.cresc.premium": {
+    "message": "روزانہ 100,000 درخواستیں، 10 ایپس"
+  },
+  "docs.compare.plan.cresc.pro": {
+    "message": "Pro"
+  },
+  "docs.compare.note.cresc.pro": {
+    "message": "روزانہ 1,000,000 درخواستیں، 50 ایپس"
+  },
+  "docs.compare.plan.cresc.max": {
+    "message": "Max"
+  },
+  "docs.compare.note.cresc.max": {
+    "message": "روزانہ 10,000,000 درخواستیں"
+  },
+  "docs.compare.plan.cresc.ultra": {
+    "message": "Ultra"
+  },
+  "docs.compare.note.cresc.ultra": {
+    "message": "روزانہ 100,000,000 درخواستیں"
+  },
+  "docs.compare.plan.stallion.free": {
+    "message": "Free"
+  },
+  "docs.compare.note.stallion.free": {
+    "message": "10,000 ماہانہ فعال صارفین، ماہانہ 50 GB ڈاؤن لوڈ"
+  },
+  "docs.compare.plan.stallion.pro": {
+    "message": "Pro"
+  },
+  "docs.compare.note.stallion.pro": {
+    "message": "صفحے پر $64 کاٹی ہوئی قیمت کے ساتھ $51 فی ماہ دکھاتا ہے؛ 100,000 ماہانہ فعال صارفین، ماہانہ 2 TB ڈاؤن لوڈ"
+  },
+  "docs.compare.plan.stallion.enterprise": {
+    "message": "Enterprise"
+  },
+  "docs.compare.note.stallion.enterprise": {
+    "message": "قیمت صرف درخواست پر؛ 1,000,000 سے زائد ماہانہ فعال صارفین"
+  },
+  "docs.compare.plan.stallion.on-premise": {
+    "message": "On-Premise"
+  },
+  "docs.compare.note.stallion.on-premise": {
+    "message": "قیمت صرف درخواست پر"
+  },
+  "docs.compare.plan.codemagic-patch.hosted-patch": {
+    "message": "Hosted Patch"
+  },
+  "docs.compare.note.codemagic-patch.hosted-patch": {
+    "message": "پہلے 100,000 ماہانہ فعال صارفین مفت، پھر ہر اضافی 100,000 پر $99 فی ماہ"
+  },
+  "docs.compare.plan.codemagic-patch.self-hosted": {
+    "message": "Self-hosted"
+  },
+  "docs.compare.note.codemagic-patch.self-hosted": {
+    "message": "قیمت صرف درخواست پر؛ Patch صفحے پر رقم درج نہیں"
+  },
+  "docs.compare.plan.appcircle-codepush.starter": {
+    "message": "Starter"
+  },
+  "docs.compare.note.appcircle-codepush.starter": {
     "message": "ہمیشہ مفت؛ ماہانہ 1,000 CodePush اپ ڈیٹس"
   },
-  "docs.compare.note.appcircle-codepush.1": {
-    "message": "قیمت صرف درخواست پر",
-    "description": "Pricing terms for Appcircle CodePush, plan Corporate; from the dated comparison source"
+  "docs.compare.plan.appcircle-codepush.corporate": {
+    "message": "Corporate"
   },
-  "docs.compare.note.appsonair.0": {
-    "message": "ماہانہ 10 CodePush ریلیز، ماہانہ 1,000 بنڈل ڈاؤن لوڈ، 1 ایپ",
-    "description": "Pricing terms for AppsOnAir, plan Free; from the dated comparison source"
+  "docs.compare.note.appcircle-codepush.corporate": {
+    "message": "قیمت صرف درخواست پر"
   },
-  "docs.compare.note.appsonair.1": {
-    "message": "قیمت صرف درخواست پر: اس پلان کے لیے صفحے پر ایک سے زیادہ ماہانہ رقم درج ہے؛ ماہانہ 500,000 بنڈل ڈاؤن لوڈ",
-    "description": "Pricing terms for AppsOnAir, plan Pro; from the dated comparison source"
+  "docs.compare.plan.appsonair.free": {
+    "message": "Free"
   },
-  "docs.compare.note.appsonair.2": {
-    "message": "قیمت صرف درخواست پر: اس پلان کے لیے صفحے پر ایک سے زیادہ ماہانہ رقم درج ہے؛ ماہانہ 2,000,000 بنڈل ڈاؤن لوڈ",
-    "description": "Pricing terms for AppsOnAir, plan Pro Plus; from the dated comparison source"
+  "docs.compare.note.appsonair.free": {
+    "message": "ماہانہ 10 CodePush ریلیز، ماہانہ 1,000 بنڈل ڈاؤن لوڈ، 1 ایپ"
   },
-  "docs.compare.note.appsonair.3": {
-    "message": "قیمت صرف درخواست پر",
-    "description": "Pricing terms for AppsOnAir, plan Enterprise; from the dated comparison source"
+  "docs.compare.plan.appsonair.pro": {
+    "message": "Pro"
   },
-  "docs.compare.note.hot-updater.0": {
-    "message": "MIT لائسنس میں ہوسٹڈ دوبارہ فروخت کی شرط ہے؛ اپنے کلاؤڈ کا خرچ خود ادا کرنا ہوتا ہے",
-    "description": "Pricing terms for Hot Updater, plan Self-hosted; from the dated comparison source"
+  "docs.compare.note.appsonair.pro": {
+    "message": "قیمت صرف درخواست پر: اس پلان کے لیے صفحے پر ایک سے زیادہ ماہانہ رقم درج ہے؛ ماہانہ 500,000 بنڈل ڈاؤن لوڈ"
   },
-  "docs.compare.note.code-push-server.0": {
-    "message": "MIT؛ ریپوزٹری 20 مئی 2025 کو محفوظ کی گئی؛ ہوسٹڈ App Center CodePush 31 مارچ 2025 کو بند ہوا",
-    "description": "Pricing terms for Microsoft code-push-server, plan Self-hosted; from the dated comparison source"
+  "docs.compare.plan.appsonair.pro-plus": {
+    "message": "Pro Plus"
   },
-  "docs.compare.note.capawesome-app-update-review.0": {
-    "message": "npm پر MIT؛ ان دو پیکیجز میں لائیو اپ ڈیٹ سروس نہیں",
-    "description": "Pricing terms for Capawesome App Update and App Review plugins, plan Plugins; from the dated comparison source"
+  "docs.compare.note.appsonair.pro-plus": {
+    "message": "قیمت صرف درخواست پر: اس پلان کے لیے صفحے پر ایک سے زیادہ ماہانہ رقم درج ہے؛ ماہانہ 2,000,000 بنڈل ڈاؤن لوڈ"
+  },
+  "docs.compare.plan.appsonair.enterprise": {
+    "message": "Enterprise"
+  },
+  "docs.compare.note.appsonair.enterprise": {
+    "message": "قیمت صرف درخواست پر"
+  },
+  "docs.compare.plan.hot-updater.self-hosted": {
+    "message": "Self-hosted"
+  },
+  "docs.compare.note.hot-updater.self-hosted": {
+    "message": "MIT لائسنس میں ہوسٹڈ دوبارہ فروخت کی شرط ہے؛ اپنے کلاؤڈ کا خرچ خود ادا کرنا ہوتا ہے"
+  },
+  "docs.compare.plan.code-push-server.self-hosted": {
+    "message": "Self-hosted"
+  },
+  "docs.compare.note.code-push-server.self-hosted": {
+    "message": "MIT؛ ریپوزٹری 20 مئی 2025 کو محفوظ کی گئی؛ ہوسٹڈ App Center CodePush 31 مارچ 2025 کو بند ہوا"
+  },
+  "docs.compare.plan.capawesome-app-update-review.plugins": {
+    "message": "Plugins"
+  },
+  "docs.compare.note.capawesome-app-update-review.plugins": {
+    "message": "npm پر MIT؛ ان دو پیکیجز میں لائیو اپ ڈیٹ سروس نہیں"
   }
 }

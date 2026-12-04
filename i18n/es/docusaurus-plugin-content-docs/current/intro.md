@@ -75,7 +75,7 @@ Sí. CodePush usaba el mismo concepto de descargar, verificar y activar un paque
 
 ### ¿Funciona con Capacitor 7 o 6?
 
-La versión principal actual (`v5.x`) requiere Capacitor 9. La dependencia de `@capacitor/core` en el `package.json` del plugin es `^9.0.0`. La versión 5 no admite versiones anteriores de Capacitor; use una versión principal compatible de Native Update hasta que pueda actualizar la capa nativa de su aplicación.
+La versión principal actual (`v5.x`) requiere Capacitor 9. La dependencia de `@capacitor/core` en el `package.json` del plugin es `^9.0.0`. La versión 5 no admite versiones anteriores de Capacitor; use una versión principal compatible de Native Update hasta que pueda actualizar la capa nativa de su aplicación. Para Capacitor 8, use `native-update@^4.4.7` (etiqueta de npm `capacitor8`).
 
 ### ¿Cuánto cuesta?
 

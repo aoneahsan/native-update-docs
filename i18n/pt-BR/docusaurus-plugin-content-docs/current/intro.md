@@ -71,7 +71,7 @@ Sim. O CodePush usava o mesmo modelo de baixar, verificar e trocar um pacote Jav
 
 ### Funciona com Capacitor 7 ou 6?
 
-A versão principal atual (`v5.x`) exige Capacitor 9. A dependência `@capacitor/core` em `package.json` é `^9.0.0`. Para versões anteriores do Capacitor, use uma versão principal compatível do Native Update até poder atualizar o aplicativo nativo.
+A versão principal atual (`v5.x`) exige Capacitor 9. A dependência `@capacitor/core` em `package.json` é `^9.0.0`. Para versões anteriores do Capacitor, use uma versão principal compatível do Native Update até poder atualizar o aplicativo nativo. Para Capacitor 8, use `native-update@^4.4.7` (tag npm `capacitor8`).
 
 ### Quanto custa?
 

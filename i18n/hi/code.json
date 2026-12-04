@@ -736,191 +736,292 @@
   "docs.compare.feature.free_plan": {
     "message": "मुफ़्त योजना"
   },
-  "docs.compare.note.capgo.0": {
-    "message": "$140 का सालाना बिल; 2,000 MAU; असीमित बैंडविड्थ"
+  "docs.compare.plan.capgo.solo": {
+    "message": "Solo"
   },
-  "docs.compare.note.capgo.1": {
-    "message": "$396 का सालाना बिल; 10,000 MAU",
-    "description": "Pricing terms for Capgo, plan Maker; from the dated comparison source"
+  "docs.compare.note.capgo.solo": {
+    "message": "सालाना $140 का बिल; 2,000 MAU; बैंडविड्थ पर कोई सीमा नहीं"
   },
-  "docs.compare.note.capgo.2": {
-    "message": "$998 का सालाना बिल; 100,000 MAU",
-    "description": "Pricing terms for Capgo, plan Team; from the dated comparison source"
+  "docs.compare.plan.capgo.maker": {
+    "message": "Maker"
   },
-  "docs.compare.note.capgo.3": {
-    "message": "$249/माह से शुरू; 1,000,000+ MAU",
-    "description": "Pricing terms for Capgo, plan Enterprise; from the dated comparison source"
+  "docs.compare.note.capgo.maker": {
+    "message": "सालाना $396 का बिल; 10,000 MAU"
   },
-  "docs.compare.note.capgo.4": {
-    "message": "$5 का प्रीपेड क्रेडिट 12 महीने तक मान्य; सदस्यता नहीं",
-    "description": "Pricing terms for Capgo, plan Pay as you go; from the dated comparison source"
+  "docs.compare.plan.capgo.team": {
+    "message": "Team"
   },
-  "docs.compare.note.capawesome-cloud.0": {
-    "message": "10,000 MAU; 200 बिल्ड मिनट शामिल"
+  "docs.compare.note.capgo.team": {
+    "message": "सालाना $998 का बिल; 100,000 MAU"
   },
-  "docs.compare.note.capawesome-cloud.1": {
-    "message": "10,000 MAU; सभी प्रीमियम SDK शामिल"
+  "docs.compare.plan.capgo.enterprise": {
+    "message": "Enterprise"
   },
-  "docs.compare.note.capawesome-cloud.2": {
-    "message": "कीमत आवश्यकता के अनुसार"
+  "docs.compare.note.capgo.enterprise": {
+    "message": "$249 प्रति माह से; 1,000,000 से अधिक MAU"
   },
-  "docs.compare.note.ionic-appflow.0": {
-    "message": "कीमत पूछने पर उपलब्ध; नए ग्राहकों को बिक्री 2025-02-11 से बंद, मौजूदा ग्राहकों की पहुँच 2027-12-31 तक बनी रहेगी",
-    "description": "Pricing terms for Ionic Appflow, plan All plans; from the dated comparison source"
+  "docs.compare.plan.capgo.pay-as-you-go": {
+    "message": "Pay as you go"
   },
-  "docs.compare.note.expo-eas-update.0": {
-    "message": "1,000 MAU शामिल",
-    "description": "Pricing terms for Expo EAS Update, plan Free; from the dated comparison source"
+  "docs.compare.note.capgo.pay-as-you-go": {
+    "message": "$5 के प्रीपेड क्रेडिट 12 महीने मान्य; सदस्यता नहीं"
   },
-  "docs.compare.note.expo-eas-update.1": {
-    "message": "अतिरिक्त उपयोग का शुल्क; 3,000 MAU शामिल, उसके बाद घटते स्तरों पर $0.005 प्रति MAU",
-    "description": "Pricing terms for Expo EAS Update, plan Starter; from the dated comparison source"
+  "docs.compare.plan.capawesome-cloud.standard": {
+    "message": "Standard"
   },
-  "docs.compare.note.expo-eas-update.2": {
-    "message": "अतिरिक्त उपयोग का शुल्क; 50,000 MAU शामिल",
-    "description": "Pricing terms for Expo EAS Update, plan Production; from the dated comparison source"
+  "docs.compare.note.capawesome-cloud.standard": {
+    "message": "10,000 MAU; बिल्ड के 200 मिनट शामिल"
   },
-  "docs.compare.note.expo-eas-update.3": {
-    "message": "कीमत पूछने पर उपलब्ध",
-    "description": "Pricing terms for Expo EAS Update, plan Enterprise; from the dated comparison source"
+  "docs.compare.plan.capawesome-cloud.advanced": {
+    "message": "Advanced"
   },
-  "docs.compare.note.shorebird.0": {
-    "message": "5,000 पैच इंस्टॉल/माह",
-    "description": "Pricing terms for Shorebird, plan Hobby; from the dated comparison source"
+  "docs.compare.note.capawesome-cloud.advanced": {
+    "message": "10,000 MAU; सभी Premium SDK शामिल"
   },
-  "docs.compare.note.shorebird.1": {
-    "message": "$240 का सालाना बिल; 50,000 पैच इंस्टॉल/माह, सीमा से आगे हर 2,500 पर $1",
-    "description": "Pricing terms for Shorebird, plan Pro; from the dated comparison source"
+  "docs.compare.plan.capawesome-cloud.enterprise": {
+    "message": "Enterprise"
   },
-  "docs.compare.note.shorebird.2": {
-    "message": "$4,800 का सालाना बिल; 1,000,000 पैच इंस्टॉल/माह",
-    "description": "Pricing terms for Shorebird, plan Business; from the dated comparison source"
+  "docs.compare.note.capawesome-cloud.enterprise": {
+    "message": "आपकी ज़रूरत के अनुसार कीमत"
   },
-  "docs.compare.note.shorebird.3": {
-    "message": "कीमत पूछने पर उपलब्ध",
-    "description": "Pricing terms for Shorebird, plan Enterprise; from the dated comparison source"
+  "docs.compare.plan.ionic-appflow.all-plans": {
+    "message": "All plans"
   },
-  "docs.compare.note.revopush.0": {
-    "message": "1K MAU तक, 10 GB आउटगोइंग डेटा",
-    "description": "Pricing terms for Revopush, plan Starter; from the dated comparison source"
+  "docs.compare.note.ionic-appflow.all-plans": {
+    "message": "कीमत केवल पूछने पर; नए ग्राहकों को बिक्री 2025-02-11 से बंद, मौजूदा ग्राहकों की पहुँच 2027-12-31 तक"
   },
-  "docs.compare.note.revopush.1": {
-    "message": "50K MAU तक, 100 GB आउटगोइंग डेटा; सालाना विकल्प पर 10% बचत बताई गई है, राशि नहीं दिखाई गई",
-    "description": "Pricing terms for Revopush, plan Startup; from the dated comparison source"
+  "docs.compare.plan.expo-eas-update.free": {
+    "message": "Free"
   },
-  "docs.compare.note.revopush.2": {
-    "message": "300K MAU तक",
-    "description": "Pricing terms for Revopush, plan Growing; from the dated comparison source"
+  "docs.compare.note.expo-eas-update.free": {
+    "message": "1,000 MAU शामिल"
   },
-  "docs.compare.note.revopush.3": {
-    "message": "500K MAU तक",
-    "description": "Pricing terms for Revopush, plan Business; from the dated comparison source"
+  "docs.compare.plan.expo-eas-update.starter": {
+    "message": "Starter"
   },
-  "docs.compare.note.revopush.4": {
-    "message": "1M MAU तक",
-    "description": "Pricing terms for Revopush, plan Professional; from the dated comparison source"
+  "docs.compare.note.expo-eas-update.starter": {
+    "message": "इस्तेमाल के अनुसार अतिरिक्त शुल्क; 3,000 MAU शामिल, उसके बाद प्रति MAU $0.005 से घटती दरें"
   },
-  "docs.compare.note.revopush.5": {
-    "message": "कीमत पूछने पर उपलब्ध",
-    "description": "Pricing terms for Revopush, plan Enterprise; from the dated comparison source"
+  "docs.compare.plan.expo-eas-update.production": {
+    "message": "Production"
   },
-  "docs.compare.note.codepushgo.0": {
-    "message": "सालाना बिल $146; 2,000 MAU; मासिक बिल की कीमत नहीं दिखाई गई",
-    "description": "Pricing terms for CodePushGo, plan Solo; from the dated comparison source"
+  "docs.compare.note.expo-eas-update.production": {
+    "message": "इस्तेमाल के अनुसार अतिरिक्त शुल्क; 50,000 MAU शामिल"
   },
-  "docs.compare.note.codepushgo.1": {
-    "message": "सालाना बिल $396; 10,000 MAU",
-    "description": "Pricing terms for CodePushGo, plan Maker; from the dated comparison source"
+  "docs.compare.plan.expo-eas-update.enterprise": {
+    "message": "Enterprise"
   },
-  "docs.compare.note.codepushgo.2": {
-    "message": "सालाना बिल $998; 100,000 MAU",
-    "description": "Pricing terms for CodePushGo, plan Team; from the dated comparison source"
+  "docs.compare.note.expo-eas-update.enterprise": {
+    "message": "कीमत केवल पूछने पर"
   },
-  "docs.compare.note.codepushgo.3": {
-    "message": "सालाना बिल $2,490 से शुरू",
-    "description": "Pricing terms for CodePushGo, plan Enterprise; from the dated comparison source"
+  "docs.compare.plan.shorebird.hobby": {
+    "message": "Hobby"
   },
-  "docs.compare.note.cresc.0": {
-    "message": "1K क्वेरी/दिन, 3 ऐप",
-    "description": "Pricing terms for Cresc, plan Free; from the dated comparison source"
+  "docs.compare.note.shorebird.hobby": {
+    "message": "महीने में 5,000 पैच इंस्टॉल"
   },
-  "docs.compare.note.cresc.1": {
-    "message": "10K क्वेरी/दिन, 5 ऐप",
-    "description": "Pricing terms for Cresc, plan Standard; from the dated comparison source"
+  "docs.compare.plan.shorebird.pro": {
+    "message": "Pro"
   },
-  "docs.compare.note.cresc.2": {
-    "message": "100K क्वेरी/दिन, 10 ऐप",
-    "description": "Pricing terms for Cresc, plan Premium; from the dated comparison source"
+  "docs.compare.note.shorebird.pro": {
+    "message": "सालाना $240 का बिल; महीने में 50,000 पैच इंस्टॉल, उसके बाद हर 2,500 पर $1"
   },
-  "docs.compare.note.cresc.3": {
-    "message": "1M क्वेरी/दिन, 50 ऐप",
-    "description": "Pricing terms for Cresc, plan Pro; from the dated comparison source"
+  "docs.compare.plan.shorebird.business": {
+    "message": "Business"
   },
-  "docs.compare.note.cresc.4": {
-    "message": "10M क्वेरी/दिन",
-    "description": "Pricing terms for Cresc, plan Max; from the dated comparison source"
+  "docs.compare.note.shorebird.business": {
+    "message": "सालाना $4,800 का बिल; महीने में 1,000,000 पैच इंस्टॉल"
   },
-  "docs.compare.note.cresc.5": {
-    "message": "100M क्वेरी/दिन",
-    "description": "Pricing terms for Cresc, plan Ultra; from the dated comparison source"
+  "docs.compare.plan.shorebird.enterprise": {
+    "message": "Enterprise"
   },
-  "docs.compare.note.stallion.0": {
-    "message": "10,000 MAU, 50 GB डाउनलोड/माह",
-    "description": "Pricing terms for Stallion, plan Free; from the dated comparison source"
+  "docs.compare.note.shorebird.enterprise": {
+    "message": "कीमत केवल पूछने पर"
   },
-  "docs.compare.note.stallion.1": {
-    "message": "पेज पर $51/माह के पास $64 कटा हुआ दिखता है; 100,000 MAU, 2 TB डाउनलोड/माह",
-    "description": "Pricing terms for Stallion, plan Pro; from the dated comparison source"
+  "docs.compare.plan.revopush.starter": {
+    "message": "Starter"
   },
-  "docs.compare.note.stallion.2": {
-    "message": "कीमत पूछने पर उपलब्ध; 1,000,000+ MAU",
-    "description": "Pricing terms for Stallion, plan Enterprise; from the dated comparison source"
+  "docs.compare.note.revopush.starter": {
+    "message": "1,000 MAU तक; 10 GB डेटा बाहर भेजना"
   },
-  "docs.compare.note.stallion.3": {
-    "message": "कीमत पूछने पर उपलब्ध",
-    "description": "Pricing terms for Stallion, plan On-Premise; from the dated comparison source"
+  "docs.compare.plan.revopush.startup": {
+    "message": "Startup"
   },
-  "docs.compare.note.codemagic-patch.0": {
-    "message": "पहले 100K MAU मुफ़्त, फिर प्रत्येक अतिरिक्त 100K MAU पर $99/माह",
-    "description": "Pricing terms for Codemagic Patch, plan Hosted Patch; from the dated comparison source"
+  "docs.compare.note.revopush.startup": {
+    "message": "50,000 MAU तक; 100 GB डेटा बाहर भेजना; सालाना विकल्प पर 10% बचत लिखी है, राशि नहीं बताई गई"
   },
-  "docs.compare.note.codemagic-patch.1": {
-    "message": "कीमत पूछने पर उपलब्ध; Patch पेज पर कीमत नहीं बताई गई",
-    "description": "Pricing terms for Codemagic Patch, plan Self-hosted; from the dated comparison source"
+  "docs.compare.plan.revopush.growing": {
+    "message": "Growing"
   },
-  "docs.compare.note.appcircle-codepush.0": {
-    "message": "हमेशा मुफ़्त; हर महीने 1,000 CodePush अपडेट"
+  "docs.compare.note.revopush.growing": {
+    "message": "300,000 MAU तक"
   },
-  "docs.compare.note.appcircle-codepush.1": {
-    "message": "कीमत पूछने पर उपलब्ध",
-    "description": "Pricing terms for Appcircle CodePush, plan Corporate; from the dated comparison source"
+  "docs.compare.plan.revopush.business": {
+    "message": "Business"
   },
-  "docs.compare.note.appsonair.0": {
-    "message": "10 CodePush रिलीज़/माह, 1,000 बंडल डाउनलोड/माह, 1 ऐप",
-    "description": "Pricing terms for AppsOnAir, plan Free; from the dated comparison source"
+  "docs.compare.note.revopush.business": {
+    "message": "500,000 MAU तक"
   },
-  "docs.compare.note.appsonair.1": {
-    "message": "कीमत पूछने पर उपलब्ध: पेज इस प्लान के लिए एक से अधिक मासिक राशियाँ दिखाता है; 500,000 बंडल डाउनलोड/माह",
-    "description": "Pricing terms for AppsOnAir, plan Pro; from the dated comparison source"
+  "docs.compare.plan.revopush.professional": {
+    "message": "Professional"
   },
-  "docs.compare.note.appsonair.2": {
-    "message": "कीमत पूछने पर उपलब्ध: पेज इस प्लान के लिए एक से अधिक मासिक राशियाँ दिखाता है; 2,000,000 बंडल डाउनलोड/माह",
-    "description": "Pricing terms for AppsOnAir, plan Pro Plus; from the dated comparison source"
+  "docs.compare.note.revopush.professional": {
+    "message": "1,000,000 MAU तक"
   },
-  "docs.compare.note.appsonair.3": {
-    "message": "कीमत पूछने पर उपलब्ध",
-    "description": "Pricing terms for AppsOnAir, plan Enterprise; from the dated comparison source"
+  "docs.compare.plan.revopush.enterprise": {
+    "message": "Enterprise"
   },
-  "docs.compare.note.hot-updater.0": {
-    "message": "होस्टेड सेवा को फिर बेचने की शर्त वाला MIT लाइसेंस; अपने क्लाउड बिल आप चुकाते हैं",
-    "description": "Pricing terms for Hot Updater, plan Self-hosted; from the dated comparison source"
+  "docs.compare.note.revopush.enterprise": {
+    "message": "कीमत केवल पूछने पर"
   },
-  "docs.compare.note.code-push-server.0": {
-    "message": "MIT; रिपॉज़िटरी 2025-05-20 को आर्काइव हुई; होस्टेड App Center CodePush 2025-03-31 को बंद हुआ",
-    "description": "Pricing terms for Microsoft code-push-server, plan Self-hosted; from the dated comparison source"
+  "docs.compare.plan.codepushgo.solo": {
+    "message": "Solo"
   },
-  "docs.compare.note.capawesome-app-update-review.0": {
-    "message": "npm पर MIT; इन दो पैकेजों में लाइव अपडेट सेवा नहीं है",
-    "description": "Pricing terms for Capawesome App Update and App Review plugins, plan Plugins; from the dated comparison source"
+  "docs.compare.note.codepushgo.solo": {
+    "message": "सालाना $146 का बिल; 2,000 MAU; मासिक बिल वाली कीमत नहीं बताई गई"
+  },
+  "docs.compare.plan.codepushgo.maker": {
+    "message": "Maker"
+  },
+  "docs.compare.note.codepushgo.maker": {
+    "message": "सालाना $396 का बिल; 10,000 MAU"
+  },
+  "docs.compare.plan.codepushgo.team": {
+    "message": "Team"
+  },
+  "docs.compare.note.codepushgo.team": {
+    "message": "सालाना $998 का बिल; 100,000 MAU"
+  },
+  "docs.compare.plan.codepushgo.enterprise": {
+    "message": "Enterprise"
+  },
+  "docs.compare.note.codepushgo.enterprise": {
+    "message": "सालाना बिल पर $2,490 से"
+  },
+  "docs.compare.plan.cresc.free": {
+    "message": "Free"
+  },
+  "docs.compare.note.cresc.free": {
+    "message": "रोज़ 1,000 जाँच; 3 ऐप"
+  },
+  "docs.compare.plan.cresc.standard": {
+    "message": "Standard"
+  },
+  "docs.compare.note.cresc.standard": {
+    "message": "रोज़ 10,000 जाँच; 5 ऐप"
+  },
+  "docs.compare.plan.cresc.premium": {
+    "message": "Premium"
+  },
+  "docs.compare.note.cresc.premium": {
+    "message": "रोज़ 100,000 जाँच; 10 ऐप"
+  },
+  "docs.compare.plan.cresc.pro": {
+    "message": "Pro"
+  },
+  "docs.compare.note.cresc.pro": {
+    "message": "रोज़ 1,000,000 जाँच; 50 ऐप"
+  },
+  "docs.compare.plan.cresc.max": {
+    "message": "Max"
+  },
+  "docs.compare.note.cresc.max": {
+    "message": "रोज़ 10,000,000 जाँच"
+  },
+  "docs.compare.plan.cresc.ultra": {
+    "message": "Ultra"
+  },
+  "docs.compare.note.cresc.ultra": {
+    "message": "रोज़ 100,000,000 जाँच"
+  },
+  "docs.compare.plan.stallion.free": {
+    "message": "Free"
+  },
+  "docs.compare.note.stallion.free": {
+    "message": "10,000 MAU; महीने में 50 GB डाउनलोड"
+  },
+  "docs.compare.plan.stallion.pro": {
+    "message": "Pro"
+  },
+  "docs.compare.note.stallion.pro": {
+    "message": "पेज पर कटे हुए $64 के पास $51 प्रति माह दिखता है; 100,000 MAU और महीने में 2 TB डाउनलोड"
+  },
+  "docs.compare.plan.stallion.enterprise": {
+    "message": "Enterprise"
+  },
+  "docs.compare.note.stallion.enterprise": {
+    "message": "कीमत केवल पूछने पर; 1,000,000 से अधिक MAU"
+  },
+  "docs.compare.plan.stallion.on-premise": {
+    "message": "On-Premise"
+  },
+  "docs.compare.note.stallion.on-premise": {
+    "message": "कीमत केवल पूछने पर"
+  },
+  "docs.compare.plan.codemagic-patch.hosted-patch": {
+    "message": "Hosted Patch"
+  },
+  "docs.compare.note.codemagic-patch.hosted-patch": {
+    "message": "पहले 100,000 MAU मुफ़्त, फिर हर अतिरिक्त 100,000 MAU पर $99 प्रति माह"
+  },
+  "docs.compare.plan.codemagic-patch.self-hosted": {
+    "message": "Self-hosted"
+  },
+  "docs.compare.note.codemagic-patch.self-hosted": {
+    "message": "कीमत केवल पूछने पर; Patch पेज पर कीमत नहीं बताई गई"
+  },
+  "docs.compare.plan.appcircle-codepush.starter": {
+    "message": "Starter"
+  },
+  "docs.compare.note.appcircle-codepush.starter": {
+    "message": "हमेशा मुफ़्त; महीने में 1,000 CodePush अपडेट"
+  },
+  "docs.compare.plan.appcircle-codepush.corporate": {
+    "message": "Corporate"
+  },
+  "docs.compare.note.appcircle-codepush.corporate": {
+    "message": "कीमत केवल पूछने पर"
+  },
+  "docs.compare.plan.appsonair.free": {
+    "message": "Free"
+  },
+  "docs.compare.note.appsonair.free": {
+    "message": "महीने में 10 CodePush रिलीज़, 1,000 बंडल डाउनलोड और 1 ऐप"
+  },
+  "docs.compare.plan.appsonair.pro": {
+    "message": "Pro"
+  },
+  "docs.compare.note.appsonair.pro": {
+    "message": "कीमत केवल पूछने पर: इस प्लान के लिए पेज पर एक से ज़्यादा मासिक राशियाँ हैं; महीने में 500,000 बंडल डाउनलोड"
+  },
+  "docs.compare.plan.appsonair.pro-plus": {
+    "message": "Pro Plus"
+  },
+  "docs.compare.note.appsonair.pro-plus": {
+    "message": "कीमत केवल पूछने पर: इस प्लान के लिए पेज पर एक से ज़्यादा मासिक राशियाँ हैं; महीने में 2,000,000 बंडल डाउनलोड"
+  },
+  "docs.compare.plan.appsonair.enterprise": {
+    "message": "Enterprise"
+  },
+  "docs.compare.note.appsonair.enterprise": {
+    "message": "कीमत केवल पूछने पर"
+  },
+  "docs.compare.plan.hot-updater.self-hosted": {
+    "message": "Self-hosted"
+  },
+  "docs.compare.note.hot-updater.self-hosted": {
+    "message": "होस्टेड पुनर्विक्रय की शर्त वाला MIT लाइसेंस; अपने क्लाउड का बिल आप चुकाते हैं"
+  },
+  "docs.compare.plan.code-push-server.self-hosted": {
+    "message": "Self-hosted"
+  },
+  "docs.compare.note.code-push-server.self-hosted": {
+    "message": "MIT; रिपॉज़िटरी 2025-05-20 को संग्रहित हुई; होस्टेड App Center CodePush 2025-03-31 को बंद हुआ"
+  },
+  "docs.compare.plan.capawesome-app-update-review.plugins": {
+    "message": "Plugins"
+  },
+  "docs.compare.note.capawesome-app-update-review.plugins": {
+    "message": "npm पर MIT; इन दोनों पैकेज में लाइव अपडेट सेवा नहीं है"
   }
 }

@@ -71,7 +71,7 @@ Oui, pour le principe de livraison : télécharger un bundle JavaScript, le v�
 
 ### Fonctionne-t-il avec Capacitor 7 ou 6 ?
 
-La version majeure actuelle `v5.x` demande Capacitor 9. La dépendance pair du plugin est `@capacitor/core ^9.0.0`. Pour un shell natif plus ancien, utilisez la version majeure correspondante de Native Update jusqu’à la migration.
+La version majeure actuelle `v5.x` demande Capacitor 9. La dépendance pair du plugin est `@capacitor/core ^9.0.0`. Pour un shell natif plus ancien, utilisez la version majeure correspondante de Native Update jusqu’à la migration. Pour Capacitor 8, utilisez `native-update@^4.4.7` (étiquette npm `capacitor8`).
 
 ### Quel est le prix ?
 

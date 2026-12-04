@@ -736,148 +736,292 @@
   "docs.compare.feature.free_plan": {
     "message": "Plano gratuito"
   },
-  "docs.compare.note.capgo.0": {
-    "message": "$140 cobrados por ano; 2.000 MAU; largura de banda ilimitada"
+  "docs.compare.plan.capgo.solo": {
+    "message": "Solo"
   },
-  "docs.compare.note.capgo.1": {
-    "message": "$396 cobrados por ano; 10.000 MAU"
+  "docs.compare.note.capgo.solo": {
+    "message": "US$ 140 cobrados anualmente; 2.000 MAU; largura de banda ilimitada"
   },
-  "docs.compare.note.capgo.2": {
-    "message": "$998 cobrados por ano; 100.000 MAU"
+  "docs.compare.plan.capgo.maker": {
+    "message": "Maker"
   },
-  "docs.compare.note.capgo.3": {
-    "message": "a partir de $249/mês; 1.000.000 MAU ou mais"
+  "docs.compare.note.capgo.maker": {
+    "message": "US$ 396 cobrados anualmente; 10.000 MAU"
   },
-  "docs.compare.note.capgo.4": {
-    "message": "$5 em créditos pré-pagos válidos por 12 meses; sem assinatura"
+  "docs.compare.plan.capgo.team": {
+    "message": "Team"
   },
-  "docs.compare.note.capawesome-cloud.0": {
+  "docs.compare.note.capgo.team": {
+    "message": "US$ 998 cobrados anualmente; 100.000 MAU"
+  },
+  "docs.compare.plan.capgo.enterprise": {
+    "message": "Enterprise"
+  },
+  "docs.compare.note.capgo.enterprise": {
+    "message": "a partir de US$ 249/mês; mais de 1.000.000 de MAU"
+  },
+  "docs.compare.plan.capgo.pay-as-you-go": {
+    "message": "Pay as you go"
+  },
+  "docs.compare.note.capgo.pay-as-you-go": {
+    "message": "US$ 5 em créditos pré-pagos válidos por 12 meses; sem assinatura"
+  },
+  "docs.compare.plan.capawesome-cloud.standard": {
+    "message": "Standard"
+  },
+  "docs.compare.note.capawesome-cloud.standard": {
     "message": "10 mil MAU; 200 minutos de compilação incluídos"
   },
-  "docs.compare.note.capawesome-cloud.1": {
-    "message": "10 mil MAU; todos os SDKs premium incluídos"
+  "docs.compare.plan.capawesome-cloud.advanced": {
+    "message": "Advanced"
   },
-  "docs.compare.note.capawesome-cloud.2": {
-    "message": "Preço personalizado"
+  "docs.compare.note.capawesome-cloud.advanced": {
+    "message": "10 mil MAU; todos os SDKs Premium incluídos"
   },
-  "docs.compare.note.ionic-appflow.0": {
-    "message": "Preço sob consulta; vendas para novos clientes encerradas em 2025-02-11; clientes existentes mantêm acesso até 2027-12-31"
+  "docs.compare.plan.capawesome-cloud.enterprise": {
+    "message": "Enterprise"
   },
-  "docs.compare.note.expo-eas-update.0": {
+  "docs.compare.note.capawesome-cloud.enterprise": {
+    "message": "Preço sob consulta"
+  },
+  "docs.compare.plan.ionic-appflow.all-plans": {
+    "message": "All plans"
+  },
+  "docs.compare.note.ionic-appflow.all-plans": {
+    "message": "Preço sob consulta; vendas a novos clientes encerradas em 11/02/2025; clientes existentes mantêm acesso até 31/12/2027"
+  },
+  "docs.compare.plan.expo-eas-update.free": {
+    "message": "Free"
+  },
+  "docs.compare.note.expo-eas-update.free": {
     "message": "1.000 MAU incluídos"
   },
-  "docs.compare.note.expo-eas-update.1": {
-    "message": "mais uso adicional; 3.000 MAU incluídos, depois $0,005 por MAU com redução por faixa"
+  "docs.compare.plan.expo-eas-update.starter": {
+    "message": "Starter"
   },
-  "docs.compare.note.expo-eas-update.2": {
-    "message": "mais uso adicional; 50.000 MAU incluídos"
+  "docs.compare.note.expo-eas-update.starter": {
+    "message": "mais cobrança pelo uso; 3.000 MAU incluídos, depois US$ 0,005 por MAU, com redução por faixa"
   },
-  "docs.compare.note.expo-eas-update.3": {
+  "docs.compare.plan.expo-eas-update.production": {
+    "message": "Production"
+  },
+  "docs.compare.note.expo-eas-update.production": {
+    "message": "mais cobrança pelo uso; 50.000 MAU incluídos"
+  },
+  "docs.compare.plan.expo-eas-update.enterprise": {
+    "message": "Enterprise"
+  },
+  "docs.compare.note.expo-eas-update.enterprise": {
     "message": "Preço sob consulta"
   },
-  "docs.compare.note.shorebird.0": {
-    "message": "5.000 instalações de patch por mês"
+  "docs.compare.plan.shorebird.hobby": {
+    "message": "Hobby"
   },
-  "docs.compare.note.shorebird.1": {
-    "message": "$240 cobrados por ano; 50.000 instalações de patch por mês, $1 a cada 2.500 adicionais"
+  "docs.compare.note.shorebird.hobby": {
+    "message": "5.000 instalações de correções/mês"
   },
-  "docs.compare.note.shorebird.2": {
-    "message": "$4.800 cobrados por ano; 1.000.000 de instalações de patch por mês"
+  "docs.compare.plan.shorebird.pro": {
+    "message": "Pro"
   },
-  "docs.compare.note.shorebird.3": {
+  "docs.compare.note.shorebird.pro": {
+    "message": "US$ 240 cobrados anualmente; 50.000 instalações de correções/mês; US$ 1 por 2.500 adicionais"
+  },
+  "docs.compare.plan.shorebird.business": {
+    "message": "Business"
+  },
+  "docs.compare.note.shorebird.business": {
+    "message": "US$ 4.800 cobrados anualmente; 1.000.000 de instalações de correções/mês"
+  },
+  "docs.compare.plan.shorebird.enterprise": {
+    "message": "Enterprise"
+  },
+  "docs.compare.note.shorebird.enterprise": {
     "message": "Preço sob consulta"
   },
-  "docs.compare.note.revopush.0": {
-    "message": "até 1 mil MAU, 10 GB de saída de dados"
+  "docs.compare.plan.revopush.starter": {
+    "message": "Starter"
   },
-  "docs.compare.note.revopush.1": {
-    "message": "até 50 mil MAU, 100 GB de saída de dados; a opção anual anuncia economia de 10%, sem mostrar os valores"
+  "docs.compare.note.revopush.starter": {
+    "message": "até 1.000 MAU; 10 GB de transferência de saída"
   },
-  "docs.compare.note.revopush.2": {
+  "docs.compare.plan.revopush.startup": {
+    "message": "Startup"
+  },
+  "docs.compare.note.revopush.startup": {
+    "message": "até 50 mil MAU; 100 GB de transferência de saída; a opção anual indica economia de 10%, mas não mostra os valores"
+  },
+  "docs.compare.plan.revopush.growing": {
+    "message": "Growing"
+  },
+  "docs.compare.note.revopush.growing": {
     "message": "até 300 mil MAU"
   },
-  "docs.compare.note.revopush.3": {
+  "docs.compare.plan.revopush.business": {
+    "message": "Business"
+  },
+  "docs.compare.note.revopush.business": {
     "message": "até 500 mil MAU"
   },
-  "docs.compare.note.revopush.4": {
+  "docs.compare.plan.revopush.professional": {
+    "message": "Professional"
+  },
+  "docs.compare.note.revopush.professional": {
     "message": "até 1 milhão de MAU"
   },
-  "docs.compare.note.revopush.5": {
+  "docs.compare.plan.revopush.enterprise": {
+    "message": "Enterprise"
+  },
+  "docs.compare.note.revopush.enterprise": {
     "message": "Preço sob consulta"
   },
-  "docs.compare.note.codepushgo.0": {
-    "message": "$146 cobrados por ano; 2.000 MAU; preço da cobrança mensal não informado"
+  "docs.compare.plan.codepushgo.solo": {
+    "message": "Solo"
   },
-  "docs.compare.note.codepushgo.1": {
-    "message": "$396 cobrados por ano; 10.000 MAU"
+  "docs.compare.note.codepushgo.solo": {
+    "message": "US$ 146 cobrados anualmente; 2.000 MAU; preço para cobrança mensal não informado"
   },
-  "docs.compare.note.codepushgo.2": {
-    "message": "$998 cobrados por ano; 100.000 MAU"
+  "docs.compare.plan.codepushgo.maker": {
+    "message": "Maker"
   },
-  "docs.compare.note.codepushgo.3": {
-    "message": "a partir de $2.490, cobrados por ano"
+  "docs.compare.note.codepushgo.maker": {
+    "message": "US$ 396 cobrados anualmente; 10.000 MAU"
   },
-  "docs.compare.note.cresc.0": {
-    "message": "1 mil consultas por dia, 3 aplicativos"
+  "docs.compare.plan.codepushgo.team": {
+    "message": "Team"
   },
-  "docs.compare.note.cresc.1": {
-    "message": "10 mil consultas por dia, 5 aplicativos"
+  "docs.compare.note.codepushgo.team": {
+    "message": "US$ 998 cobrados anualmente; 100.000 MAU"
   },
-  "docs.compare.note.cresc.2": {
-    "message": "100 mil consultas por dia, 10 aplicativos"
+  "docs.compare.plan.codepushgo.enterprise": {
+    "message": "Enterprise"
   },
-  "docs.compare.note.cresc.3": {
-    "message": "1 milhão de consultas por dia, 50 aplicativos"
+  "docs.compare.note.codepushgo.enterprise": {
+    "message": "a partir de US$ 2.490, cobrados anualmente"
   },
-  "docs.compare.note.cresc.4": {
-    "message": "10 milhões de consultas por dia"
+  "docs.compare.plan.cresc.free": {
+    "message": "Free"
   },
-  "docs.compare.note.cresc.5": {
-    "message": "100 milhões de consultas por dia"
+  "docs.compare.note.cresc.free": {
+    "message": "1.000 consultas/dia; 3 aplicativos"
   },
-  "docs.compare.note.stallion.0": {
-    "message": "10.000 MAU, 50 GB de download por mês"
+  "docs.compare.plan.cresc.standard": {
+    "message": "Standard"
   },
-  "docs.compare.note.stallion.1": {
-    "message": "a página mostra $64 riscado ao lado de $51/mês; 100.000 MAU, 2 TB de download por mês"
+  "docs.compare.note.cresc.standard": {
+    "message": "10 mil consultas/dia; 5 aplicativos"
   },
-  "docs.compare.note.stallion.2": {
-    "message": "Preço sob consulta; 1.000.000 MAU ou mais"
+  "docs.compare.plan.cresc.premium": {
+    "message": "Premium"
   },
-  "docs.compare.note.stallion.3": {
+  "docs.compare.note.cresc.premium": {
+    "message": "100 mil consultas/dia; 10 aplicativos"
+  },
+  "docs.compare.plan.cresc.pro": {
+    "message": "Pro"
+  },
+  "docs.compare.note.cresc.pro": {
+    "message": "1 milhão de consultas/dia; 50 aplicativos"
+  },
+  "docs.compare.plan.cresc.max": {
+    "message": "Max"
+  },
+  "docs.compare.note.cresc.max": {
+    "message": "10 milhões de consultas/dia"
+  },
+  "docs.compare.plan.cresc.ultra": {
+    "message": "Ultra"
+  },
+  "docs.compare.note.cresc.ultra": {
+    "message": "100 milhões de consultas/dia"
+  },
+  "docs.compare.plan.stallion.free": {
+    "message": "Free"
+  },
+  "docs.compare.note.stallion.free": {
+    "message": "10.000 MAU; 50 GB de downloads/mês"
+  },
+  "docs.compare.plan.stallion.pro": {
+    "message": "Pro"
+  },
+  "docs.compare.note.stallion.pro": {
+    "message": "a página mostra US$ 64 riscado ao lado de US$ 51/mês; 100.000 MAU; 2 TB de downloads/mês"
+  },
+  "docs.compare.plan.stallion.enterprise": {
+    "message": "Enterprise"
+  },
+  "docs.compare.note.stallion.enterprise": {
+    "message": "Preço sob consulta; mais de 1.000.000 de MAU"
+  },
+  "docs.compare.plan.stallion.on-premise": {
+    "message": "On-Premise"
+  },
+  "docs.compare.note.stallion.on-premise": {
     "message": "Preço sob consulta"
   },
-  "docs.compare.note.codemagic-patch.0": {
-    "message": "primeiros 100 mil MAU gratuitos; depois $99/mês a cada 100 mil MAU adicionais"
+  "docs.compare.plan.codemagic-patch.hosted-patch": {
+    "message": "Hosted Patch"
   },
-  "docs.compare.note.codemagic-patch.1": {
-    "message": "Preço sob consulta; a página do Patch não informa valor"
+  "docs.compare.note.codemagic-patch.hosted-patch": {
+    "message": "primeiros 100 mil MAU gratuitos; depois US$ 99/mês por cada 100 mil MAU adicionais"
   },
-  "docs.compare.note.appcircle-codepush.0": {
-    "message": "Grátis para sempre; 1.000 atualizações CodePush por mês"
+  "docs.compare.plan.codemagic-patch.self-hosted": {
+    "message": "Self-hosted"
   },
-  "docs.compare.note.appcircle-codepush.1": {
+  "docs.compare.note.codemagic-patch.self-hosted": {
+    "message": "Preço sob consulta; não informado na página do Patch"
+  },
+  "docs.compare.plan.appcircle-codepush.starter": {
+    "message": "Starter"
+  },
+  "docs.compare.note.appcircle-codepush.starter": {
+    "message": "Sempre gratuito; 1.000 atualizações CodePush/mês"
+  },
+  "docs.compare.plan.appcircle-codepush.corporate": {
+    "message": "Corporate"
+  },
+  "docs.compare.note.appcircle-codepush.corporate": {
     "message": "Preço sob consulta"
   },
-  "docs.compare.note.appsonair.0": {
-    "message": "10 versões CodePush por mês, 1.000 downloads de pacotes por mês, 1 aplicativo"
+  "docs.compare.plan.appsonair.free": {
+    "message": "Free"
   },
-  "docs.compare.note.appsonair.1": {
-    "message": "Preço sob consulta: a página mostra mais de um valor mensal para este plano; 500.000 downloads de pacotes por mês"
+  "docs.compare.note.appsonair.free": {
+    "message": "10 versões CodePush/mês; 1.000 downloads de pacotes/mês; 1 aplicativo"
   },
-  "docs.compare.note.appsonair.2": {
-    "message": "Preço sob consulta: a página mostra mais de um valor mensal para este plano; 2.000.000 de downloads de pacotes por mês"
+  "docs.compare.plan.appsonair.pro": {
+    "message": "Pro"
   },
-  "docs.compare.note.appsonair.3": {
+  "docs.compare.note.appsonair.pro": {
+    "message": "Preço sob consulta: a página mostra mais de um valor mensal para este plano; 500.000 downloads de pacotes/mês"
+  },
+  "docs.compare.plan.appsonair.pro-plus": {
+    "message": "Pro Plus"
+  },
+  "docs.compare.note.appsonair.pro-plus": {
+    "message": "Preço sob consulta: a página mostra mais de um valor mensal para este plano; 2.000.000 de downloads de pacotes/mês"
+  },
+  "docs.compare.plan.appsonair.enterprise": {
+    "message": "Enterprise"
+  },
+  "docs.compare.note.appsonair.enterprise": {
     "message": "Preço sob consulta"
   },
-  "docs.compare.note.hot-updater.0": {
-    "message": "Licença MIT com condição para revenda de hospedagem; você paga sua própria infraestrutura em nuvem"
+  "docs.compare.plan.hot-updater.self-hosted": {
+    "message": "Self-hosted"
   },
-  "docs.compare.note.code-push-server.0": {
-    "message": "MIT; repositório arquivado em 2025-05-20; App Center CodePush hospedado encerrado em 2025-03-31"
+  "docs.compare.note.hot-updater.self-hosted": {
+    "message": "Licença MIT com condição para revenda de hospedagem; você paga sua própria conta de nuvem"
   },
-  "docs.compare.note.capawesome-app-update-review.0": {
-    "message": "MIT no npm; estes dois pacotes não oferecem um serviço de atualizações ao vivo"
+  "docs.compare.plan.code-push-server.self-hosted": {
+    "message": "Self-hosted"
+  },
+  "docs.compare.note.code-push-server.self-hosted": {
+    "message": "MIT; repositório arquivado em 20/05/2025; hospedagem do App Center CodePush encerrada em 31/03/2025"
+  },
+  "docs.compare.plan.capawesome-app-update-review.plugins": {
+    "message": "Plugins"
+  },
+  "docs.compare.note.capawesome-app-update-review.plugins": {
+    "message": "MIT no npm; esses dois pacotes não incluem um serviço de atualizações remotas"
   }
 }

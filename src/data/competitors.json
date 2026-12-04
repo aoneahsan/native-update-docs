@@ -187,7 +187,8 @@
           "period": "month",
           "source": "https://capgo.app/pricing/",
           "checkedOn": "2026-12-04",
-          "note": "$140 billed yearly; 2,000 MAU; unlimited bandwidth"
+          "note": "$140 billed yearly; 2,000 MAU; unlimited bandwidth",
+          "id": "solo"
         },
         {
           "plan": "Maker",
@@ -196,7 +197,8 @@
           "period": "month",
           "source": "https://capgo.app/pricing/",
           "checkedOn": "2026-12-04",
-          "note": "$396 billed yearly; 10,000 MAU"
+          "note": "$396 billed yearly; 10,000 MAU",
+          "id": "maker"
         },
         {
           "plan": "Team",
@@ -205,7 +207,8 @@
           "period": "month",
           "source": "https://capgo.app/pricing/",
           "checkedOn": "2026-12-04",
-          "note": "$998 billed yearly; 100,000 MAU"
+          "note": "$998 billed yearly; 100,000 MAU",
+          "id": "team"
         },
         {
           "plan": "Enterprise",
@@ -214,7 +217,8 @@
           "period": "month",
           "source": "https://capgo.app/pricing/",
           "checkedOn": "2026-12-04",
-          "note": "from $249/mo; 1,000,000+ MAU"
+          "note": "from $249/mo; 1,000,000+ MAU",
+          "id": "enterprise"
         },
         {
           "plan": "Pay as you go",
@@ -223,7 +227,8 @@
           "period": "once",
           "source": "https://capgo.app/pricing/",
           "checkedOn": "2026-12-04",
-          "note": "$5 prepaid credits valid 12 months; no subscription"
+          "note": "$5 prepaid credits valid 12 months; no subscription",
+          "id": "pay-as-you-go"
         }
       ],
       "features": {
@@ -310,7 +315,8 @@
           "on": "2026-12-04",
           "what": "Price source rechecked; see the dated shared evidence notes."
         }
-      ]
+      ],
+      "mentionsOurPrice": true
     },
     {
       "slug": "capawesome-cloud",
@@ -327,7 +333,8 @@
           "period": "month",
           "source": "https://capawesome.io/pricing/",
           "checkedOn": "2026-12-04",
-          "note": "10K MAU; 200 build minutes included"
+          "note": "10K MAU; 200 build minutes included",
+          "id": "standard"
         },
         {
           "plan": "Advanced",
@@ -336,7 +343,8 @@
           "period": "month",
           "source": "https://capawesome.io/pricing/",
           "checkedOn": "2026-12-04",
-          "note": "10K MAU; all Premium SDKs included"
+          "note": "10K MAU; all Premium SDKs included",
+          "id": "advanced"
         },
         {
           "plan": "Enterprise",
@@ -345,7 +353,8 @@
           "period": "month",
           "source": "https://capawesome.io/pricing/",
           "checkedOn": "2026-12-04",
-          "note": "Custom pricing"
+          "note": "Custom pricing",
+          "id": "enterprise"
         }
       ],
       "features": {
@@ -434,7 +443,8 @@
           "on": "2026-12-04",
           "what": "Replaced retired Starter, Professional, Team and Business prices with current Standard $19, Advanced $199 and custom Enterprise plans; each includes 10K Live Update MAU."
         }
-      ]
+      ],
+      "mentionsOurPrice": false
     },
     {
       "slug": "ionic-appflow",
@@ -451,7 +461,8 @@
           "period": "month",
           "source": "https://ionic.io/blog/important-announcement-the-future-of-ionics-commercial-products",
           "checkedOn": "2026-12-04",
-          "note": "Quote only; new customer sales discontinued 2025-02-11, existing customers keep access through 2027-12-31"
+          "note": "Quote only; new customer sales discontinued 2025-02-11, existing customers keep access through 2027-12-31",
+          "id": "all-plans"
         }
       ],
       "features": {
@@ -530,7 +541,8 @@
           "on": "2026-12-04",
           "what": "Price source rechecked; see the dated shared evidence notes."
         }
-      ]
+      ],
+      "mentionsOurPrice": false
     },
     {
       "slug": "expo-eas-update",
@@ -547,7 +559,8 @@
           "period": "month",
           "source": "https://expo.dev/pricing",
           "checkedOn": "2026-12-04",
-          "note": "1,000 MAU included"
+          "note": "1,000 MAU included",
+          "id": "free"
         },
         {
           "plan": "Starter",
@@ -556,7 +569,8 @@
           "period": "month",
           "source": "https://expo.dev/pricing",
           "checkedOn": "2026-12-04",
-          "note": "plus usage; 3,000 MAU included, then $0.005 per MAU tiered down"
+          "note": "plus usage; 3,000 MAU included, then $0.005 per MAU tiered down",
+          "id": "starter"
         },
         {
           "plan": "Production",
@@ -565,7 +579,8 @@
           "period": "month",
           "source": "https://expo.dev/pricing",
           "checkedOn": "2026-12-04",
-          "note": "plus usage; 50,000 MAU included"
+          "note": "plus usage; 50,000 MAU included",
+          "id": "production"
         },
         {
           "plan": "Enterprise",
@@ -574,7 +589,8 @@
           "period": "month",
           "source": "https://expo.dev/pricing",
           "checkedOn": "2026-12-04",
-          "note": "Quote only"
+          "note": "Quote only",
+          "id": "enterprise"
         }
       ],
       "features": {
@@ -657,7 +673,8 @@
           "on": "2026-12-04",
           "what": "Pricing rechecked; replaced a 404 official link with the current Expo Update product documentation after Expo renamed EAS Update."
         }
-      ]
+      ],
+      "mentionsOurPrice": true
     },
     {
       "slug": "shorebird",
@@ -674,7 +691,8 @@
           "period": "month",
           "source": "https://shorebird.dev/pricing/",
           "checkedOn": "2026-12-04",
-          "note": "5,000 patch installs/month"
+          "note": "5,000 patch installs/month",
+          "id": "hobby"
         },
         {
           "plan": "Pro",
@@ -683,7 +701,8 @@
           "period": "month",
           "source": "https://shorebird.dev/pricing/",
           "checkedOn": "2026-12-04",
-          "note": "$240 billed yearly; 50,000 patch installs/month, $1 per 2,500 over"
+          "note": "$240 billed yearly; 50,000 patch installs/month, $1 per 2,500 over",
+          "id": "pro"
         },
         {
           "plan": "Business",
@@ -692,7 +711,8 @@
           "period": "month",
           "source": "https://shorebird.dev/pricing/",
           "checkedOn": "2026-12-04",
-          "note": "$4,800 billed yearly; 1,000,000 patch installs/month"
+          "note": "$4,800 billed yearly; 1,000,000 patch installs/month",
+          "id": "business"
         },
         {
           "plan": "Enterprise",
@@ -701,7 +721,8 @@
           "period": "month",
           "source": "https://shorebird.dev/pricing/",
           "checkedOn": "2026-12-04",
-          "note": "Quote only"
+          "note": "Quote only",
+          "id": "enterprise"
         }
       ],
       "features": {
@@ -786,7 +807,8 @@
           "on": "2026-12-04",
           "what": "Price source rechecked; see the dated shared evidence notes."
         }
-      ]
+      ],
+      "mentionsOurPrice": false
     },
     {
       "slug": "revopush",
@@ -803,7 +825,8 @@
           "period": "month",
           "source": "https://revopush.org/pricing",
           "checkedOn": "2026-12-04",
-          "note": "up to 1K MAU, 10 GB egress"
+          "note": "up to 1K MAU, 10 GB egress",
+          "id": "starter"
         },
         {
           "plan": "Startup",
@@ -812,7 +835,8 @@
           "period": "month",
           "source": "https://revopush.org/pricing",
           "checkedOn": "2026-12-04",
-          "note": "up to 50K MAU, 100 GB egress; yearly toggle says save 10%, amounts not shown"
+          "note": "up to 50K MAU, 100 GB egress; yearly toggle says save 10%, amounts not shown",
+          "id": "startup"
         },
         {
           "plan": "Growing",
@@ -821,7 +845,8 @@
           "period": "month",
           "source": "https://revopush.org/pricing",
           "checkedOn": "2026-12-04",
-          "note": "up to 300K MAU"
+          "note": "up to 300K MAU",
+          "id": "growing"
         },
         {
           "plan": "Business",
@@ -830,7 +855,8 @@
           "period": "month",
           "source": "https://revopush.org/pricing",
           "checkedOn": "2026-12-04",
-          "note": "up to 500K MAU"
+          "note": "up to 500K MAU",
+          "id": "business"
         },
         {
           "plan": "Professional",
@@ -839,7 +865,8 @@
           "period": "month",
           "source": "https://revopush.org/pricing",
           "checkedOn": "2026-12-04",
-          "note": "up to 1M MAU"
+          "note": "up to 1M MAU",
+          "id": "professional"
         },
         {
           "plan": "Enterprise",
@@ -848,7 +875,8 @@
           "period": "month",
           "source": "https://revopush.org/pricing",
           "checkedOn": "2026-12-04",
-          "note": "Quote only"
+          "note": "Quote only",
+          "id": "enterprise"
         }
       ],
       "features": {
@@ -929,7 +957,8 @@
           "on": "2026-12-04",
           "what": "Price source rechecked; see the dated shared evidence notes."
         }
-      ]
+      ],
+      "mentionsOurPrice": false
     },
     {
       "slug": "codepushgo",
@@ -946,7 +975,8 @@
           "period": "month",
           "source": "https://codepushgo.com/pricing/",
           "checkedOn": "2026-12-04",
-          "note": "billed yearly $146; 2,000 MAU; monthly-billing price not shown"
+          "note": "billed yearly $146; 2,000 MAU; monthly-billing price not shown",
+          "id": "solo"
         },
         {
           "plan": "Maker",
@@ -955,7 +985,8 @@
           "period": "month",
           "source": "https://codepushgo.com/pricing/",
           "checkedOn": "2026-12-04",
-          "note": "billed yearly $396; 10,000 MAU"
+          "note": "billed yearly $396; 10,000 MAU",
+          "id": "maker"
         },
         {
           "plan": "Team",
@@ -964,7 +995,8 @@
           "period": "month",
           "source": "https://codepushgo.com/pricing/",
           "checkedOn": "2026-12-04",
-          "note": "billed yearly $998; 100,000 MAU"
+          "note": "billed yearly $998; 100,000 MAU",
+          "id": "team"
         },
         {
           "plan": "Enterprise",
@@ -973,7 +1005,8 @@
           "period": "month",
           "source": "https://codepushgo.com/pricing/",
           "checkedOn": "2026-12-04",
-          "note": "from, billed yearly $2,490"
+          "note": "from, billed yearly $2,490",
+          "id": "enterprise"
         }
       ],
       "features": {
@@ -1052,7 +1085,8 @@
           "on": "2026-12-04",
           "what": "Price source rechecked; see the dated shared evidence notes."
         }
-      ]
+      ],
+      "mentionsOurPrice": false
     },
     {
       "slug": "cresc",
@@ -1069,7 +1103,8 @@
           "period": "month",
           "source": "https://cresc.dev/pricing",
           "checkedOn": "2026-12-04",
-          "note": "1K queries/day, 3 apps"
+          "note": "1K queries/day, 3 apps",
+          "id": "free"
         },
         {
           "plan": "Standard",
@@ -1078,7 +1113,8 @@
           "period": "month",
           "source": "https://cresc.dev/pricing",
           "checkedOn": "2026-12-04",
-          "note": "10K queries/day, 5 apps"
+          "note": "10K queries/day, 5 apps",
+          "id": "standard"
         },
         {
           "plan": "Premium",
@@ -1087,7 +1123,8 @@
           "period": "month",
           "source": "https://cresc.dev/pricing",
           "checkedOn": "2026-12-04",
-          "note": "100K queries/day, 10 apps"
+          "note": "100K queries/day, 10 apps",
+          "id": "premium"
         },
         {
           "plan": "Pro",
@@ -1096,7 +1133,8 @@
           "period": "month",
           "source": "https://cresc.dev/pricing",
           "checkedOn": "2026-12-04",
-          "note": "1M queries/day, 50 apps"
+          "note": "1M queries/day, 50 apps",
+          "id": "pro"
         },
         {
           "plan": "Max",
@@ -1105,7 +1143,8 @@
           "period": "month",
           "source": "https://cresc.dev/pricing",
           "checkedOn": "2026-12-04",
-          "note": "10M queries/day"
+          "note": "10M queries/day",
+          "id": "max"
         },
         {
           "plan": "Ultra",
@@ -1114,7 +1153,8 @@
           "period": "month",
           "source": "https://cresc.dev/pricing",
           "checkedOn": "2026-12-04",
-          "note": "100M queries/day"
+          "note": "100M queries/day",
+          "id": "ultra"
         }
       ],
       "features": {
@@ -1187,7 +1227,8 @@
           "on": "2026-12-04",
           "what": "Price source rechecked; see the dated shared evidence notes."
         }
-      ]
+      ],
+      "mentionsOurPrice": false
     },
     {
       "slug": "stallion",
@@ -1204,7 +1245,8 @@
           "period": "month",
           "source": "https://stalliontech.io/pricing",
           "checkedOn": "2026-12-04",
-          "note": "10,000 MAU, 50 GB download/month"
+          "note": "10,000 MAU, 50 GB download/month",
+          "id": "free"
         },
         {
           "plan": "Pro",
@@ -1213,7 +1255,8 @@
           "period": "month",
           "source": "https://stalliontech.io/pricing",
           "checkedOn": "2026-12-04",
-          "note": "page shows $64 crossed out beside $51/month; 100,000 MAU, 2 TB download/month"
+          "note": "page shows $64 crossed out beside $51/month; 100,000 MAU, 2 TB download/month",
+          "id": "pro"
         },
         {
           "plan": "Enterprise",
@@ -1222,7 +1265,8 @@
           "period": "month",
           "source": "https://stalliontech.io/pricing",
           "checkedOn": "2026-12-04",
-          "note": "Quote only; 1,000,000+ MAU"
+          "note": "Quote only; 1,000,000+ MAU",
+          "id": "enterprise"
         },
         {
           "plan": "On-Premise",
@@ -1231,7 +1275,8 @@
           "period": "month",
           "source": "https://stalliontech.io/pricing",
           "checkedOn": "2026-12-04",
-          "note": "Quote only"
+          "note": "Quote only",
+          "id": "on-premise"
         }
       ],
       "features": {
@@ -1310,7 +1355,8 @@
           "on": "2026-12-04",
           "what": "Price source rechecked; see the dated shared evidence notes."
         }
-      ]
+      ],
+      "mentionsOurPrice": false
     },
     {
       "slug": "codemagic-patch",
@@ -1327,7 +1373,8 @@
           "period": "month",
           "source": "https://codemagic.io/pricing/",
           "checkedOn": "2026-12-04",
-          "note": "first 100K MAU free, then $99/month per additional 100K MAU"
+          "note": "first 100K MAU free, then $99/month per additional 100K MAU",
+          "id": "hosted-patch"
         },
         {
           "plan": "Self-hosted",
@@ -1336,7 +1383,8 @@
           "period": "month",
           "source": "https://codemagic.io/patch",
           "checkedOn": "2026-12-04",
-          "note": "Quote only; price not stated on the Patch page"
+          "note": "Quote only; price not stated on the Patch page",
+          "id": "self-hosted"
         }
       ],
       "features": {
@@ -1423,7 +1471,8 @@
           "on": "2026-12-04",
           "what": "Pricing rechecked; Patch now explicitly names Capacitor and binary bundle diffs, so both rows changed from not stated to yes."
         }
-      ]
+      ],
+      "mentionsOurPrice": false
     },
     {
       "slug": "appcircle-codepush",
@@ -1440,7 +1489,8 @@
           "period": "month",
           "source": "https://appcircle.io/pricing",
           "checkedOn": "2026-12-04",
-          "note": "Always Free; 1,000 CodePush updates/month"
+          "note": "Always Free; 1,000 CodePush updates/month",
+          "id": "starter"
         },
         {
           "plan": "Corporate",
@@ -1449,7 +1499,8 @@
           "period": "month",
           "source": "https://appcircle.io/pricing",
           "checkedOn": "2026-12-04",
-          "note": "Quote only"
+          "note": "Quote only",
+          "id": "corporate"
         }
       ],
       "features": {
@@ -1530,7 +1581,8 @@
           "on": "2026-12-04",
           "what": "Pricing rechecked; Starter marked $0 from the current Always Free plan and 1,000 CodePush updates per month."
         }
-      ]
+      ],
+      "mentionsOurPrice": false
     },
     {
       "slug": "appsonair",
@@ -1547,7 +1599,8 @@
           "period": "month",
           "source": "https://www.appsonair.com/plans-pricing",
           "checkedOn": "2026-12-04",
-          "note": "10 CodePush releases/month, 1,000 bundle downloads/month, 1 app"
+          "note": "10 CodePush releases/month, 1,000 bundle downloads/month, 1 app",
+          "id": "free"
         },
         {
           "plan": "Pro",
@@ -1556,7 +1609,8 @@
           "period": "month",
           "source": "https://www.appsonair.com/plans-pricing",
           "checkedOn": "2026-12-04",
-          "note": "Quote only: the page shows more than one monthly figure for this plan; 500,000 bundle downloads/month"
+          "note": "Quote only: the page shows more than one monthly figure for this plan; 500,000 bundle downloads/month",
+          "id": "pro"
         },
         {
           "plan": "Pro Plus",
@@ -1565,7 +1619,8 @@
           "period": "month",
           "source": "https://www.appsonair.com/plans-pricing",
           "checkedOn": "2026-12-04",
-          "note": "Quote only: the page shows more than one monthly figure for this plan; 2,000,000 bundle downloads/month"
+          "note": "Quote only: the page shows more than one monthly figure for this plan; 2,000,000 bundle downloads/month",
+          "id": "pro-plus"
         },
         {
           "plan": "Enterprise",
@@ -1574,7 +1629,8 @@
           "period": "month",
           "source": "https://www.appsonair.com/plans-pricing",
           "checkedOn": "2026-12-04",
-          "note": "Quote only"
+          "note": "Quote only",
+          "id": "enterprise"
         }
       ],
       "features": {
@@ -1655,7 +1711,8 @@
           "on": "2026-12-04",
           "what": "Pricing rechecked at the vendor’s current /plans-pricing URL; ambiguous duplicate monthly figures remain quote-only for Pro and Pro Plus."
         }
-      ]
+      ],
+      "mentionsOurPrice": false
     },
     {
       "slug": "hot-updater",
@@ -1672,7 +1729,8 @@
           "period": "month",
           "source": "https://github.com/gronxb/hot-updater",
           "checkedOn": "2026-12-04",
-          "note": "MIT license with a condition for hosted resale; you pay your own cloud bills"
+          "note": "MIT license with a condition for hosted resale; you pay your own cloud bills",
+          "id": "self-hosted"
         }
       ],
       "features": {
@@ -1749,7 +1807,8 @@
           "on": "2026-12-04",
           "what": "Price source rechecked; see the dated shared evidence notes."
         }
-      ]
+      ],
+      "mentionsOurPrice": false
     },
     {
       "slug": "code-push-server",
@@ -1766,7 +1825,8 @@
           "period": "month",
           "source": "https://github.com/microsoft/code-push-server",
           "checkedOn": "2026-12-04",
-          "note": "MIT; repository archived 2025-05-20; hosted App Center CodePush retired 2025-03-31"
+          "note": "MIT; repository archived 2025-05-20; hosted App Center CodePush retired 2025-03-31",
+          "id": "self-hosted"
         }
       ],
       "features": {
@@ -1841,7 +1901,8 @@
           "on": "2026-12-04",
           "what": "Price source rechecked; see the dated shared evidence notes."
         }
-      ]
+      ],
+      "mentionsOurPrice": false
     },
     {
       "slug": "capawesome-app-update-review",
@@ -1858,7 +1919,8 @@
           "period": "month",
           "source": "https://registry.npmjs.org/@capawesome%2Fcapacitor-app-update",
           "checkedOn": "2026-12-04",
-          "note": "MIT on npm; no live update service in these two packages"
+          "note": "MIT on npm; no live update service in these two packages",
+          "id": "plugins"
         }
       ],
       "features": {
@@ -1935,7 +1997,8 @@
           "on": "2026-12-04",
           "what": "Price source rechecked; see the dated shared evidence notes."
         }
-      ]
+      ],
+      "mentionsOurPrice": false
     }
   ],
   "changeLog": [

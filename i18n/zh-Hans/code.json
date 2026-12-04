@@ -736,191 +736,292 @@
     "message": "标签",
     "description": "The title of the tag list page"
   },
-  "docs.compare.note.capgo.0": {
-    "message": "年付 $140；月活跃用户 2,000 人；不限流量"
+  "docs.compare.plan.capgo.solo": {
+    "message": "Solo"
   },
-  "docs.compare.note.capgo.1": {
-    "message": "年付 $396；月活跃用户 10,000 人",
-    "description": "Pricing terms for Capgo, plan Maker; from the dated comparison source"
+  "docs.compare.note.capgo.solo": {
+    "message": "按年支付 $140；2,000 位月活跃用户；流量不限"
   },
-  "docs.compare.note.capgo.2": {
-    "message": "年付 $998；月活跃用户 100,000 人",
-    "description": "Pricing terms for Capgo, plan Team; from the dated comparison source"
+  "docs.compare.plan.capgo.maker": {
+    "message": "Maker"
   },
-  "docs.compare.note.capgo.3": {
-    "message": "每月 $249 起；月活跃用户超过 1,000,000 人",
-    "description": "Pricing terms for Capgo, plan Enterprise; from the dated comparison source"
+  "docs.compare.note.capgo.maker": {
+    "message": "按年支付 $396；10,000 位月活跃用户"
   },
-  "docs.compare.note.capgo.4": {
-    "message": "$5 预付额度，有效期 12 个月；无需订阅",
-    "description": "Pricing terms for Capgo, plan Pay as you go; from the dated comparison source"
+  "docs.compare.plan.capgo.team": {
+    "message": "Team"
   },
-  "docs.compare.note.capawesome-cloud.0": {
-    "message": "月活跃用户 10,000 人；含 200 分钟构建时间"
+  "docs.compare.note.capgo.team": {
+    "message": "按年支付 $998；100,000 位月活跃用户"
   },
-  "docs.compare.note.capawesome-cloud.1": {
-    "message": "月活跃用户 10,000 人；含全部高级 SDK"
+  "docs.compare.plan.capgo.enterprise": {
+    "message": "Enterprise"
   },
-  "docs.compare.note.capawesome-cloud.2": {
-    "message": "定制报价"
+  "docs.compare.note.capgo.enterprise": {
+    "message": "每月 $249 起；1,000,000 位以上月活跃用户"
   },
-  "docs.compare.note.ionic-appflow.0": {
-    "message": "仅提供询价；2025年2月11日起停止向新客户销售，现有客户可使用至2027年12月31日",
-    "description": "Pricing terms for Ionic Appflow, plan All plans; from the dated comparison source"
+  "docs.compare.plan.capgo.pay-as-you-go": {
+    "message": "按量付费"
   },
-  "docs.compare.note.expo-eas-update.0": {
-    "message": "包含 1,000 名月活跃用户",
-    "description": "Pricing terms for Expo EAS Update, plan Free; from the dated comparison source"
+  "docs.compare.note.capgo.pay-as-you-go": {
+    "message": "预付 $5 点数，有效期 12 个月；无需订阅"
   },
-  "docs.compare.note.expo-eas-update.1": {
-    "message": "另计用量；包含 3,000 名月活跃用户，之后每人 $0.005，量大时单价逐级降低",
-    "description": "Pricing terms for Expo EAS Update, plan Starter; from the dated comparison source"
+  "docs.compare.plan.capawesome-cloud.standard": {
+    "message": "Standard"
   },
-  "docs.compare.note.expo-eas-update.2": {
-    "message": "另计用量；包含 50,000 名月活跃用户",
-    "description": "Pricing terms for Expo EAS Update, plan Production; from the dated comparison source"
+  "docs.compare.note.capawesome-cloud.standard": {
+    "message": "10,000 位月活跃用户；包含 200 分钟构建时间"
   },
-  "docs.compare.note.expo-eas-update.3": {
-    "message": "仅提供询价",
-    "description": "Pricing terms for Expo EAS Update, plan Enterprise; from the dated comparison source"
+  "docs.compare.plan.capawesome-cloud.advanced": {
+    "message": "Advanced"
   },
-  "docs.compare.note.shorebird.0": {
-    "message": "每月 5,000 次补丁安装",
-    "description": "Pricing terms for Shorebird, plan Hobby; from the dated comparison source"
+  "docs.compare.note.capawesome-cloud.advanced": {
+    "message": "10,000 位月活跃用户；包含所有 Premium SDK"
   },
-  "docs.compare.note.shorebird.1": {
-    "message": "年付 $240；每月 50,000 次补丁安装，超出部分每 2,500 次收取 $1",
-    "description": "Pricing terms for Shorebird, plan Pro; from the dated comparison source"
+  "docs.compare.plan.capawesome-cloud.enterprise": {
+    "message": "Enterprise"
   },
-  "docs.compare.note.shorebird.2": {
-    "message": "年付 $4,800；每月 1,000,000 次补丁安装",
-    "description": "Pricing terms for Shorebird, plan Business; from the dated comparison source"
+  "docs.compare.note.capawesome-cloud.enterprise": {
+    "message": "价格需询价"
   },
-  "docs.compare.note.shorebird.3": {
-    "message": "仅提供询价",
-    "description": "Pricing terms for Shorebird, plan Enterprise; from the dated comparison source"
+  "docs.compare.plan.ionic-appflow.all-plans": {
+    "message": "所有套餐"
   },
-  "docs.compare.note.revopush.0": {
-    "message": "最多 1,000 名月活跃用户，10 GB 出站流量",
-    "description": "Pricing terms for Revopush, plan Starter; from the dated comparison source"
+  "docs.compare.note.ionic-appflow.all-plans": {
+    "message": "仅提供报价；2025 年 2 月 11 日停止向新客户销售，现有客户可使用至 2027 年 12 月 31 日"
   },
-  "docs.compare.note.revopush.1": {
-    "message": "最多 50,000 名月活跃用户，100 GB 出站流量；年付选项标注节省 10%，但未显示金额",
-    "description": "Pricing terms for Revopush, plan Startup; from the dated comparison source"
+  "docs.compare.plan.expo-eas-update.free": {
+    "message": "Free"
   },
-  "docs.compare.note.revopush.2": {
-    "message": "最多 300,000 名月活跃用户",
-    "description": "Pricing terms for Revopush, plan Growing; from the dated comparison source"
+  "docs.compare.note.expo-eas-update.free": {
+    "message": "包含 1,000 位月活跃用户"
   },
-  "docs.compare.note.revopush.3": {
-    "message": "最多 500,000 名月活跃用户",
-    "description": "Pricing terms for Revopush, plan Business; from the dated comparison source"
+  "docs.compare.plan.expo-eas-update.starter": {
+    "message": "Starter"
   },
-  "docs.compare.note.revopush.4": {
-    "message": "最多 1,000,000 名月活跃用户",
-    "description": "Pricing terms for Revopush, plan Professional; from the dated comparison source"
+  "docs.compare.note.expo-eas-update.starter": {
+    "message": "另计使用量；包含 3,000 位月活跃用户，之后按阶梯费率每位最高 $0.005"
   },
-  "docs.compare.note.revopush.5": {
-    "message": "仅提供询价",
-    "description": "Pricing terms for Revopush, plan Enterprise; from the dated comparison source"
+  "docs.compare.plan.expo-eas-update.production": {
+    "message": "Production"
   },
-  "docs.compare.note.codepushgo.0": {
-    "message": "年付 $146；月活跃用户 2,000 人；未显示按月付款价格",
-    "description": "Pricing terms for CodePushGo, plan Solo; from the dated comparison source"
+  "docs.compare.note.expo-eas-update.production": {
+    "message": "另计使用量；包含 50,000 位月活跃用户"
   },
-  "docs.compare.note.codepushgo.1": {
-    "message": "年付 $396；月活跃用户 10,000 人",
-    "description": "Pricing terms for CodePushGo, plan Maker; from the dated comparison source"
+  "docs.compare.plan.expo-eas-update.enterprise": {
+    "message": "Enterprise"
   },
-  "docs.compare.note.codepushgo.2": {
-    "message": "年付 $998；月活跃用户 100,000 人",
-    "description": "Pricing terms for CodePushGo, plan Team; from the dated comparison source"
+  "docs.compare.note.expo-eas-update.enterprise": {
+    "message": "价格需询价"
   },
-  "docs.compare.note.codepushgo.3": {
-    "message": "年付 $2,490 起",
-    "description": "Pricing terms for CodePushGo, plan Enterprise; from the dated comparison source"
+  "docs.compare.plan.shorebird.hobby": {
+    "message": "Hobby"
   },
-  "docs.compare.note.cresc.0": {
-    "message": "每天 1,000 次查询，3 个应用",
-    "description": "Pricing terms for Cresc, plan Free; from the dated comparison source"
+  "docs.compare.note.shorebird.hobby": {
+    "message": "每月 5,000 次补丁安装"
   },
-  "docs.compare.note.cresc.1": {
-    "message": "每天 10,000 次查询，5 个应用",
-    "description": "Pricing terms for Cresc, plan Standard; from the dated comparison source"
+  "docs.compare.plan.shorebird.pro": {
+    "message": "Pro"
   },
-  "docs.compare.note.cresc.2": {
-    "message": "每天 100,000 次查询，10 个应用",
-    "description": "Pricing terms for Cresc, plan Premium; from the dated comparison source"
+  "docs.compare.note.shorebird.pro": {
+    "message": "按年支付 $240；每月 50,000 次补丁安装，超出后每 2,500 次收费 $1"
   },
-  "docs.compare.note.cresc.3": {
-    "message": "每天 1,000,000 次查询，50 个应用",
-    "description": "Pricing terms for Cresc, plan Pro; from the dated comparison source"
+  "docs.compare.plan.shorebird.business": {
+    "message": "Business"
   },
-  "docs.compare.note.cresc.4": {
-    "message": "每天 10,000,000 次查询",
-    "description": "Pricing terms for Cresc, plan Max; from the dated comparison source"
+  "docs.compare.note.shorebird.business": {
+    "message": "按年支付 $4,800；每月 1,000,000 次补丁安装"
   },
-  "docs.compare.note.cresc.5": {
-    "message": "每天 100,000,000 次查询",
-    "description": "Pricing terms for Cresc, plan Ultra; from the dated comparison source"
+  "docs.compare.plan.shorebird.enterprise": {
+    "message": "Enterprise"
   },
-  "docs.compare.note.stallion.0": {
-    "message": "月活跃用户 10,000 人，每月下载量 50 GB",
-    "description": "Pricing terms for Stallion, plan Free; from the dated comparison source"
+  "docs.compare.note.shorebird.enterprise": {
+    "message": "价格需询价"
   },
-  "docs.compare.note.stallion.1": {
-    "message": "页面将 $64 划去，并在旁边显示每月 $51；月活跃用户 100,000 人，每月下载量 2 TB",
-    "description": "Pricing terms for Stallion, plan Pro; from the dated comparison source"
+  "docs.compare.plan.revopush.starter": {
+    "message": "Starter"
   },
-  "docs.compare.note.stallion.2": {
-    "message": "仅提供询价；月活跃用户超过 1,000,000 人",
-    "description": "Pricing terms for Stallion, plan Enterprise; from the dated comparison source"
+  "docs.compare.note.revopush.starter": {
+    "message": "最多 1,000 位月活跃用户；10 GB 出站流量"
   },
-  "docs.compare.note.stallion.3": {
-    "message": "仅提供询价",
-    "description": "Pricing terms for Stallion, plan On-Premise; from the dated comparison source"
+  "docs.compare.plan.revopush.startup": {
+    "message": "Startup"
   },
-  "docs.compare.note.codemagic-patch.0": {
-    "message": "前 100,000 名月活跃用户免费，之后每增加 100,000 人每月收取 $99",
-    "description": "Pricing terms for Codemagic Patch, plan Hosted Patch; from the dated comparison source"
+  "docs.compare.note.revopush.startup": {
+    "message": "最多 50,000 位月活跃用户；100 GB 出站流量；页面称年付省 10%，未显示金额"
   },
-  "docs.compare.note.codemagic-patch.1": {
-    "message": "仅提供询价；Patch 页面未标明金额",
-    "description": "Pricing terms for Codemagic Patch, plan Self-hosted; from the dated comparison source"
+  "docs.compare.plan.revopush.growing": {
+    "message": "Growing"
   },
-  "docs.compare.note.appcircle-codepush.0": {
-    "message": "永久免费；每月 1,000 次 CodePush 更新"
+  "docs.compare.note.revopush.growing": {
+    "message": "最多 300,000 位月活跃用户"
   },
-  "docs.compare.note.appcircle-codepush.1": {
-    "message": "仅提供询价",
-    "description": "Pricing terms for Appcircle CodePush, plan Corporate; from the dated comparison source"
+  "docs.compare.plan.revopush.business": {
+    "message": "Business"
   },
-  "docs.compare.note.appsonair.0": {
-    "message": "每月 10 次 CodePush 发布、1,000 次更新包下载，1 个应用",
-    "description": "Pricing terms for AppsOnAir, plan Free; from the dated comparison source"
+  "docs.compare.note.revopush.business": {
+    "message": "最多 500,000 位月活跃用户"
   },
-  "docs.compare.note.appsonair.1": {
-    "message": "仅提供询价：该方案页面显示多个不同的月付金额；每月 500,000 次更新包下载",
-    "description": "Pricing terms for AppsOnAir, plan Pro; from the dated comparison source"
+  "docs.compare.plan.revopush.professional": {
+    "message": "Professional"
   },
-  "docs.compare.note.appsonair.2": {
-    "message": "仅提供询价：该方案页面显示多个不同的月付金额；每月 2,000,000 次更新包下载",
-    "description": "Pricing terms for AppsOnAir, plan Pro Plus; from the dated comparison source"
+  "docs.compare.note.revopush.professional": {
+    "message": "最多 1,000,000 位月活跃用户"
   },
-  "docs.compare.note.appsonair.3": {
-    "message": "仅提供询价",
-    "description": "Pricing terms for AppsOnAir, plan Enterprise; from the dated comparison source"
+  "docs.compare.plan.revopush.enterprise": {
+    "message": "Enterprise"
   },
-  "docs.compare.note.hot-updater.0": {
-    "message": "MIT 许可对托管转售设有条件；云服务费用由您自行承担",
-    "description": "Pricing terms for Hot Updater, plan Self-hosted; from the dated comparison source"
+  "docs.compare.note.revopush.enterprise": {
+    "message": "价格需询价"
   },
-  "docs.compare.note.code-push-server.0": {
-    "message": "MIT；代码库于2025年5月20日归档；托管版 App Center CodePush 于2025年3月31日停止服务",
-    "description": "Pricing terms for Microsoft code-push-server, plan Self-hosted; from the dated comparison source"
+  "docs.compare.plan.codepushgo.solo": {
+    "message": "Solo"
   },
-  "docs.compare.note.capawesome-app-update-review.0": {
-    "message": "npm 上采用 MIT 许可；这两个软件包不提供在线更新服务",
-    "description": "Pricing terms for Capawesome App Update and App Review plugins, plan Plugins; from the dated comparison source"
+  "docs.compare.note.codepushgo.solo": {
+    "message": "按年支付 $146；2,000 位月活跃用户；未显示月付价格"
+  },
+  "docs.compare.plan.codepushgo.maker": {
+    "message": "Maker"
+  },
+  "docs.compare.note.codepushgo.maker": {
+    "message": "按年支付 $396；10,000 位月活跃用户"
+  },
+  "docs.compare.plan.codepushgo.team": {
+    "message": "Team"
+  },
+  "docs.compare.note.codepushgo.team": {
+    "message": "按年支付 $998；100,000 位月活跃用户"
+  },
+  "docs.compare.plan.codepushgo.enterprise": {
+    "message": "Enterprise"
+  },
+  "docs.compare.note.codepushgo.enterprise": {
+    "message": "年付 $2,490 起"
+  },
+  "docs.compare.plan.cresc.free": {
+    "message": "Free"
+  },
+  "docs.compare.note.cresc.free": {
+    "message": "每天 1,000 次查询；3 个应用"
+  },
+  "docs.compare.plan.cresc.standard": {
+    "message": "Standard"
+  },
+  "docs.compare.note.cresc.standard": {
+    "message": "每天 10,000 次查询；5 个应用"
+  },
+  "docs.compare.plan.cresc.premium": {
+    "message": "Premium"
+  },
+  "docs.compare.note.cresc.premium": {
+    "message": "每天 100,000 次查询；10 个应用"
+  },
+  "docs.compare.plan.cresc.pro": {
+    "message": "Pro"
+  },
+  "docs.compare.note.cresc.pro": {
+    "message": "每天 1,000,000 次查询；50 个应用"
+  },
+  "docs.compare.plan.cresc.max": {
+    "message": "Max"
+  },
+  "docs.compare.note.cresc.max": {
+    "message": "每天 10,000,000 次查询"
+  },
+  "docs.compare.plan.cresc.ultra": {
+    "message": "Ultra"
+  },
+  "docs.compare.note.cresc.ultra": {
+    "message": "每天 100,000,000 次查询"
+  },
+  "docs.compare.plan.stallion.free": {
+    "message": "Free"
+  },
+  "docs.compare.note.stallion.free": {
+    "message": "10,000 位月活跃用户；每月 50 GB 下载流量"
+  },
+  "docs.compare.plan.stallion.pro": {
+    "message": "Pro"
+  },
+  "docs.compare.note.stallion.pro": {
+    "message": "页面将 $64 划线，并在旁标出每月 $51；100,000 位月活跃用户；每月 2 TB 下载流量"
+  },
+  "docs.compare.plan.stallion.enterprise": {
+    "message": "Enterprise"
+  },
+  "docs.compare.note.stallion.enterprise": {
+    "message": "价格需询价；1,000,000 位以上月活跃用户"
+  },
+  "docs.compare.plan.stallion.on-premise": {
+    "message": "On-Premise"
+  },
+  "docs.compare.note.stallion.on-premise": {
+    "message": "价格需询价"
+  },
+  "docs.compare.plan.codemagic-patch.hosted-patch": {
+    "message": "Hosted Patch"
+  },
+  "docs.compare.note.codemagic-patch.hosted-patch": {
+    "message": "前 100,000 位月活跃用户免费，此后每增加 100,000 位，每月收费 $99"
+  },
+  "docs.compare.plan.codemagic-patch.self-hosted": {
+    "message": "Self-hosted"
+  },
+  "docs.compare.note.codemagic-patch.self-hosted": {
+    "message": "价格需询价；Patch 页面未列出价格"
+  },
+  "docs.compare.plan.appcircle-codepush.starter": {
+    "message": "Starter"
+  },
+  "docs.compare.note.appcircle-codepush.starter": {
+    "message": "始终免费；每月 1,000 次 CodePush 更新"
+  },
+  "docs.compare.plan.appcircle-codepush.corporate": {
+    "message": "Corporate"
+  },
+  "docs.compare.note.appcircle-codepush.corporate": {
+    "message": "价格需询价"
+  },
+  "docs.compare.plan.appsonair.free": {
+    "message": "Free"
+  },
+  "docs.compare.note.appsonair.free": {
+    "message": "每月 10 次 CodePush 版本发布、1,000 次资源包下载；1 个应用"
+  },
+  "docs.compare.plan.appsonair.pro": {
+    "message": "Pro"
+  },
+  "docs.compare.note.appsonair.pro": {
+    "message": "价格需询价：页面为该套餐显示了多个不同的月费金额；每月 500,000 次资源包下载"
+  },
+  "docs.compare.plan.appsonair.pro-plus": {
+    "message": "Pro Plus"
+  },
+  "docs.compare.note.appsonair.pro-plus": {
+    "message": "价格需询价：页面为该套餐显示了多个不同的月费金额；每月 2,000,000 次资源包下载"
+  },
+  "docs.compare.plan.appsonair.enterprise": {
+    "message": "Enterprise"
+  },
+  "docs.compare.note.appsonair.enterprise": {
+    "message": "价格需询价"
+  },
+  "docs.compare.plan.hot-updater.self-hosted": {
+    "message": "Self-hosted"
+  },
+  "docs.compare.note.hot-updater.self-hosted": {
+    "message": "MIT 许可对托管转售附有条件；云服务费用由您承担"
+  },
+  "docs.compare.plan.code-push-server.self-hosted": {
+    "message": "Self-hosted"
+  },
+  "docs.compare.note.code-push-server.self-hosted": {
+    "message": "MIT；仓库于 2025 年 5 月 20 日归档；托管的 App Center CodePush 于 2025 年 3 月 31 日退役"
+  },
+  "docs.compare.plan.capawesome-app-update-review.plugins": {
+    "message": "Plugins"
+  },
+  "docs.compare.note.capawesome-app-update-review.plugins": {
+    "message": "npm 上的 MIT 软件包；这两款软件包不提供实时更新服务"
   }
 }

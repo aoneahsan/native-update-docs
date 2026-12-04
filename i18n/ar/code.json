@@ -736,191 +736,292 @@
   "docs.compare.feature.free_plan": {
     "message": "خطة مجانية"
   },
-  "docs.compare.note.capgo.0": {
-    "message": "140$ سنويًا؛ 2,000 مستخدم نشط شهريًا؛ نقل بيانات غير محدود"
+  "docs.compare.plan.capgo.solo": {
+    "message": "Solo"
   },
-  "docs.compare.note.capgo.1": {
-    "message": "396$ تُدفع سنويًا؛ 10,000 مستخدم نشط شهريًا",
-    "description": "شروط تسعير Capgo، خطة Maker؛ من مصدر المقارنة المؤرخ"
+  "docs.compare.note.capgo.solo": {
+    "message": "تُحصّل $140 سنويًا؛ 2,000 مستخدم نشط شهريًا؛ نقل بيانات بلا حد"
   },
-  "docs.compare.note.capgo.2": {
-    "message": "998$ تُدفع سنويًا؛ 100,000 مستخدم نشط شهريًا",
-    "description": "شروط تسعير Capgo، خطة Team؛ من مصدر المقارنة المؤرخ"
+  "docs.compare.plan.capgo.maker": {
+    "message": "Maker"
   },
-  "docs.compare.note.capgo.3": {
-    "message": "تبدأ من 249$ شهريًا؛ أكثر من 1,000,000 مستخدم نشط شهريًا",
-    "description": "شروط تسعير Capgo، خطة Enterprise؛ من مصدر المقارنة المؤرخ"
+  "docs.compare.note.capgo.maker": {
+    "message": "تُحصّل $396 سنويًا؛ 10,000 مستخدم نشط شهريًا"
   },
-  "docs.compare.note.capgo.4": {
-    "message": "رصيد مسبق الدفع بقيمة 5$ صالح لمدة 12 شهرًا؛ بلا اشتراك",
-    "description": "شروط تسعير Capgo، خطة Pay as you go؛ من مصدر المقارنة المؤرخ"
+  "docs.compare.plan.capgo.team": {
+    "message": "Team"
   },
-  "docs.compare.note.capawesome-cloud.0": {
-    "message": "10,000 مستخدم نشط شهريًا؛ تشمل الخطة 200 دقيقة بناء"
+  "docs.compare.note.capgo.team": {
+    "message": "تُحصّل $998 سنويًا؛ 100,000 مستخدم نشط شهريًا"
   },
-  "docs.compare.note.capawesome-cloud.1": {
-    "message": "10,000 مستخدم نشط شهريًا؛ تشمل الخطة جميع حِزم SDK المميزة"
+  "docs.compare.plan.capgo.enterprise": {
+    "message": "Enterprise"
   },
-  "docs.compare.note.capawesome-cloud.2": {
-    "message": "سعر مخصّص"
+  "docs.compare.note.capgo.enterprise": {
+    "message": "تبدأ من $249 شهريًا؛ أكثر من 1,000,000 مستخدم نشط شهريًا"
   },
-  "docs.compare.note.ionic-appflow.0": {
-    "message": "السعر عند الطلب فقط؛ توقف بيع الخدمة للعملاء الجدد في 2025-02-11، ويستمر وصول العملاء الحاليين حتى 2027-12-31",
-    "description": "شروط تسعير Ionic Appflow، خطة All plans؛ من مصدر المقارنة المؤرخ"
+  "docs.compare.plan.capgo.pay-as-you-go": {
+    "message": "Pay as you go"
   },
-  "docs.compare.note.expo-eas-update.0": {
-    "message": "يشمل 1,000 مستخدم نشط شهريًا",
-    "description": "شروط تسعير Expo EAS Update، خطة Free؛ من مصدر المقارنة المؤرخ"
+  "docs.compare.note.capgo.pay-as-you-go": {
+    "message": "رصيد مسبق الدفع بقيمة $5 صالح لمدة 12 شهرًا؛ بلا اشتراك"
   },
-  "docs.compare.note.expo-eas-update.1": {
-    "message": "إضافةً إلى تكلفة الاستخدام؛ يشمل 3,000 مستخدم نشط شهريًا، ثم 0.005$ لكل مستخدم نشط شهريًا مع انخفاض السعر حسب الشريحة",
-    "description": "شروط تسعير Expo EAS Update، خطة Starter؛ من مصدر المقارنة المؤرخ"
+  "docs.compare.plan.capawesome-cloud.standard": {
+    "message": "Standard"
   },
-  "docs.compare.note.expo-eas-update.2": {
-    "message": "إضافةً إلى تكلفة الاستخدام؛ يشمل 50,000 مستخدم نشط شهريًا",
-    "description": "شروط تسعير Expo EAS Update، خطة Production؛ من مصدر المقارنة المؤرخ"
+  "docs.compare.note.capawesome-cloud.standard": {
+    "message": "10,000 مستخدم نشط شهريًا؛ تشمل 200 دقيقة بناء"
   },
-  "docs.compare.note.expo-eas-update.3": {
-    "message": "السعر عند الطلب فقط",
-    "description": "شروط تسعير Expo EAS Update، خطة Enterprise؛ من مصدر المقارنة المؤرخ"
+  "docs.compare.plan.capawesome-cloud.advanced": {
+    "message": "Advanced"
   },
-  "docs.compare.note.shorebird.0": {
-    "message": "5,000 تثبيت تصحيح شهريًا",
-    "description": "شروط تسعير Shorebird، خطة Hobby؛ من مصدر المقارنة المؤرخ"
+  "docs.compare.note.capawesome-cloud.advanced": {
+    "message": "10,000 مستخدم نشط شهريًا؛ تشمل جميع حزم تطوير Premium"
   },
-  "docs.compare.note.shorebird.1": {
-    "message": "240$ تُدفع سنويًا؛ 50,000 تثبيت تصحيح شهريًا، ثم 1$ لكل 2,500 تثبيت إضافي",
-    "description": "شروط تسعير Shorebird، خطة Pro؛ من مصدر المقارنة المؤرخ"
+  "docs.compare.plan.capawesome-cloud.enterprise": {
+    "message": "Enterprise"
   },
-  "docs.compare.note.shorebird.2": {
-    "message": "4,800$ تُدفع سنويًا؛ 1,000,000 تثبيت تصحيح شهريًا",
-    "description": "شروط تسعير Shorebird، خطة Business؛ من مصدر المقارنة المؤرخ"
+  "docs.compare.note.capawesome-cloud.enterprise": {
+    "message": "السعر حسب الطلب"
   },
-  "docs.compare.note.shorebird.3": {
-    "message": "السعر عند الطلب فقط",
-    "description": "شروط تسعير Shorebird، خطة Enterprise؛ من مصدر المقارنة المؤرخ"
+  "docs.compare.plan.ionic-appflow.all-plans": {
+    "message": "All plans"
   },
-  "docs.compare.note.revopush.0": {
-    "message": "حتى 1K مستخدم نشط شهريًا، و10 GB بيانات صادرة",
-    "description": "شروط تسعير Revopush، خطة Starter؛ من مصدر المقارنة المؤرخ"
+  "docs.compare.note.ionic-appflow.all-plans": {
+    "message": "السعر حسب الطلب فقط؛ توقفت المبيعات للعملاء الجدد في 11 فبراير 2025، ويستمر وصول العملاء الحاليين حتى 31 ديسمبر 2027"
   },
-  "docs.compare.note.revopush.1": {
-    "message": "حتى 50K مستخدم نشط شهريًا، و100 GB بيانات صادرة؛ يشير خيار الدفع السنوي إلى توفير 10% من دون عرض المبالغ",
-    "description": "شروط تسعير Revopush، خطة Startup؛ من مصدر المقارنة المؤرخ"
+  "docs.compare.plan.expo-eas-update.free": {
+    "message": "Free"
   },
-  "docs.compare.note.revopush.2": {
-    "message": "حتى 300K مستخدم نشط شهريًا",
-    "description": "شروط تسعير Revopush، خطة Growing؛ من مصدر المقارنة المؤرخ"
+  "docs.compare.note.expo-eas-update.free": {
+    "message": "تشمل 1,000 مستخدم نشط شهريًا"
   },
-  "docs.compare.note.revopush.3": {
-    "message": "حتى 500K مستخدم نشط شهريًا",
-    "description": "شروط تسعير Revopush، خطة Business؛ من مصدر المقارنة المؤرخ"
+  "docs.compare.plan.expo-eas-update.starter": {
+    "message": "Starter"
   },
-  "docs.compare.note.revopush.4": {
-    "message": "حتى 1M مستخدم نشط شهريًا",
-    "description": "شروط تسعير Revopush، خطة Professional؛ من مصدر المقارنة المؤرخ"
+  "docs.compare.note.expo-eas-update.starter": {
+    "message": "تُضاف رسوم الاستخدام؛ تشمل 3,000 مستخدم نشط شهريًا، ثم يبدأ السعر من $0.005 لكل مستخدم وينخفض حسب الشريحة"
   },
-  "docs.compare.note.revopush.5": {
-    "message": "السعر عند الطلب فقط",
-    "description": "شروط تسعير Revopush، خطة Enterprise؛ من مصدر المقارنة المؤرخ"
+  "docs.compare.plan.expo-eas-update.production": {
+    "message": "Production"
   },
-  "docs.compare.note.codepushgo.0": {
-    "message": "146$ تُدفع سنويًا؛ 2,000 مستخدم نشط شهريًا؛ لا يظهر سعر الدفع الشهري",
-    "description": "شروط تسعير CodePushGo، خطة Solo؛ من مصدر المقارنة المؤرخ"
+  "docs.compare.note.expo-eas-update.production": {
+    "message": "تُضاف رسوم الاستخدام؛ تشمل 50,000 مستخدم نشط شهريًا"
   },
-  "docs.compare.note.codepushgo.1": {
-    "message": "396$ تُدفع سنويًا؛ 10,000 مستخدم نشط شهريًا",
-    "description": "شروط تسعير CodePushGo، خطة Maker؛ من مصدر المقارنة المؤرخ"
+  "docs.compare.plan.expo-eas-update.enterprise": {
+    "message": "Enterprise"
   },
-  "docs.compare.note.codepushgo.2": {
-    "message": "998$ تُدفع سنويًا؛ 100,000 مستخدم نشط شهريًا",
-    "description": "شروط تسعير CodePushGo، خطة Team؛ من مصدر المقارنة المؤرخ"
+  "docs.compare.note.expo-eas-update.enterprise": {
+    "message": "السعر حسب الطلب فقط"
   },
-  "docs.compare.note.codepushgo.3": {
-    "message": "تبدأ من 2,490$ تُدفع سنويًا",
-    "description": "شروط تسعير CodePushGo، خطة Enterprise؛ من مصدر المقارنة المؤرخ"
+  "docs.compare.plan.shorebird.hobby": {
+    "message": "Hobby"
   },
-  "docs.compare.note.cresc.0": {
-    "message": "1K استعلام يوميًا، و3 تطبيقات",
-    "description": "شروط تسعير Cresc، خطة Free؛ من مصدر المقارنة المؤرخ"
+  "docs.compare.note.shorebird.hobby": {
+    "message": "5,000 تثبيت لتحديثات الرمز شهريًا"
   },
-  "docs.compare.note.cresc.1": {
-    "message": "10K استعلامات يوميًا، و5 تطبيقات",
-    "description": "شروط تسعير Cresc، خطة Standard؛ من مصدر المقارنة المؤرخ"
+  "docs.compare.plan.shorebird.pro": {
+    "message": "Pro"
   },
-  "docs.compare.note.cresc.2": {
-    "message": "100K استعلام يوميًا، و10 تطبيقات",
-    "description": "شروط تسعير Cresc، خطة Premium؛ من مصدر المقارنة المؤرخ"
+  "docs.compare.note.shorebird.pro": {
+    "message": "تُحصّل $240 سنويًا؛ 50,000 تثبيت لتحديثات الرمز شهريًا، ثم $1 لكل 2,500 تثبيت إضافي"
   },
-  "docs.compare.note.cresc.3": {
-    "message": "1M استعلام يوميًا، و50 تطبيقًا",
-    "description": "شروط تسعير Cresc، خطة Pro؛ من مصدر المقارنة المؤرخ"
+  "docs.compare.plan.shorebird.business": {
+    "message": "Business"
   },
-  "docs.compare.note.cresc.4": {
-    "message": "10M استعلامات يوميًا",
-    "description": "شروط تسعير Cresc، خطة Max؛ من مصدر المقارنة المؤرخ"
+  "docs.compare.note.shorebird.business": {
+    "message": "تُحصّل $4,800 سنويًا؛ 1,000,000 تثبيت لتحديثات الرمز شهريًا"
   },
-  "docs.compare.note.cresc.5": {
-    "message": "100M استعلام يوميًا",
-    "description": "شروط تسعير Cresc، خطة Ultra؛ من مصدر المقارنة المؤرخ"
+  "docs.compare.plan.shorebird.enterprise": {
+    "message": "Enterprise"
   },
-  "docs.compare.note.stallion.0": {
-    "message": "10,000 مستخدم نشط شهريًا، وتنزيل 50 GB شهريًا",
-    "description": "شروط تسعير Stallion، خطة Free؛ من مصدر المقارنة المؤرخ"
+  "docs.compare.note.shorebird.enterprise": {
+    "message": "السعر حسب الطلب فقط"
   },
-  "docs.compare.note.stallion.1": {
-    "message": "تعرض الصفحة 64$ مشطوبة بجانب 51$ شهريًا؛ 100,000 مستخدم نشط شهريًا، وتنزيل 2 TB شهريًا",
-    "description": "شروط تسعير Stallion، خطة Pro؛ من مصدر المقارنة المؤرخ"
+  "docs.compare.plan.revopush.starter": {
+    "message": "Starter"
   },
-  "docs.compare.note.stallion.2": {
-    "message": "السعر عند الطلب فقط؛ أكثر من 1,000,000 مستخدم نشط شهريًا",
-    "description": "شروط تسعير Stallion، خطة Enterprise؛ من مصدر المقارنة المؤرخ"
+  "docs.compare.note.revopush.starter": {
+    "message": "حتى 1,000 مستخدم نشط شهريًا؛ 10 GB من البيانات الصادرة"
   },
-  "docs.compare.note.stallion.3": {
-    "message": "السعر عند الطلب فقط",
-    "description": "شروط تسعير Stallion، خطة On-Premise؛ من مصدر المقارنة المؤرخ"
+  "docs.compare.plan.revopush.startup": {
+    "message": "Startup"
   },
-  "docs.compare.note.codemagic-patch.0": {
-    "message": "أول 100K مستخدم نشط شهريًا مجانًا، ثم 99$ شهريًا لكل 100K مستخدم نشط شهريًا إضافي",
-    "description": "شروط تسعير Codemagic Patch، خطة Hosted Patch؛ من مصدر المقارنة المؤرخ"
+  "docs.compare.note.revopush.startup": {
+    "message": "حتى 50,000 مستخدم نشط شهريًا؛ 100 GB من البيانات الصادرة؛ يشير خيار الفوترة السنوية إلى توفير 10% دون إظهار المبالغ"
   },
-  "docs.compare.note.codemagic-patch.1": {
-    "message": "السعر عند الطلب فقط؛ لم يُذكر على صفحة Patch",
-    "description": "شروط تسعير Codemagic Patch، خطة Self-hosted؛ من مصدر المقارنة المؤرخ"
+  "docs.compare.plan.revopush.growing": {
+    "message": "Growing"
   },
-  "docs.compare.note.appcircle-codepush.0": {
-    "message": "مجاني دائمًا؛ 1,000 تحديث CodePush شهريًا"
+  "docs.compare.note.revopush.growing": {
+    "message": "حتى 300,000 مستخدم نشط شهريًا"
   },
-  "docs.compare.note.appcircle-codepush.1": {
-    "message": "السعر عند الطلب فقط",
-    "description": "شروط تسعير Appcircle CodePush، خطة Corporate؛ من مصدر المقارنة المؤرخ"
+  "docs.compare.plan.revopush.business": {
+    "message": "Business"
   },
-  "docs.compare.note.appsonair.0": {
-    "message": "10 إصدارات CodePush شهريًا، و1,000 تنزيل حزمة شهريًا، وتطبيق واحد",
-    "description": "شروط تسعير AppsOnAir، خطة Free؛ من مصدر المقارنة المؤرخ"
+  "docs.compare.note.revopush.business": {
+    "message": "حتى 500,000 مستخدم نشط شهريًا"
   },
-  "docs.compare.note.appsonair.1": {
-    "message": "السعر عند الطلب فقط؛ تعرض الصفحة أكثر من مبلغ شهري لهذه الخطة، مع 500,000 تنزيل حزمة شهريًا",
-    "description": "شروط تسعير AppsOnAir، خطة Pro؛ من مصدر المقارنة المؤرخ"
+  "docs.compare.plan.revopush.professional": {
+    "message": "Professional"
   },
-  "docs.compare.note.appsonair.2": {
-    "message": "السعر عند الطلب فقط؛ تعرض الصفحة أكثر من مبلغ شهري لهذه الخطة، مع 2,000,000 تنزيل حزمة شهريًا",
-    "description": "شروط تسعير AppsOnAir، خطة Pro Plus؛ من مصدر المقارنة المؤرخ"
+  "docs.compare.note.revopush.professional": {
+    "message": "حتى 1,000,000 مستخدم نشط شهريًا"
   },
-  "docs.compare.note.appsonair.3": {
-    "message": "السعر عند الطلب فقط",
-    "description": "شروط تسعير AppsOnAir، خطة Enterprise؛ من مصدر المقارنة المؤرخ"
+  "docs.compare.plan.revopush.enterprise": {
+    "message": "Enterprise"
   },
-  "docs.compare.note.hot-updater.0": {
-    "message": "رخصة MIT مع شرط لإعادة بيع الاستضافة؛ وتدفع تكاليف سحابتك بنفسك",
-    "description": "شروط تسعير Hot Updater، خطة Self-hosted؛ من مصدر المقارنة المؤرخ"
+  "docs.compare.note.revopush.enterprise": {
+    "message": "السعر حسب الطلب فقط"
   },
-  "docs.compare.note.code-push-server.0": {
-    "message": "رخصة MIT؛ أُرشف المستودع في 2025-05-20، وأُوقفت خدمة App Center CodePush المستضافة في 2025-03-31",
-    "description": "شروط تسعير Microsoft code-push-server، خطة Self-hosted؛ من مصدر المقارنة المؤرخ"
+  "docs.compare.plan.codepushgo.solo": {
+    "message": "Solo"
   },
-  "docs.compare.note.capawesome-app-update-review.0": {
-    "message": "رخصة MIT على npm؛ لا تقدم هاتان الحزمتان خدمة تحديث ويب مباشر",
-    "description": "شروط تسعير Capawesome App Update and App Review plugins، خطة Plugins؛ من مصدر المقارنة المؤرخ"
+  "docs.compare.note.codepushgo.solo": {
+    "message": "تُحصّل $146 سنويًا؛ 2,000 مستخدم نشط شهريًا؛ سعر الفوترة الشهرية غير ظاهر"
+  },
+  "docs.compare.plan.codepushgo.maker": {
+    "message": "Maker"
+  },
+  "docs.compare.note.codepushgo.maker": {
+    "message": "تُحصّل $396 سنويًا؛ 10,000 مستخدم نشط شهريًا"
+  },
+  "docs.compare.plan.codepushgo.team": {
+    "message": "Team"
+  },
+  "docs.compare.note.codepushgo.team": {
+    "message": "تُحصّل $998 سنويًا؛ 100,000 مستخدم نشط شهريًا"
+  },
+  "docs.compare.plan.codepushgo.enterprise": {
+    "message": "Enterprise"
+  },
+  "docs.compare.note.codepushgo.enterprise": {
+    "message": "يبدأ السعر من $2,490 عند الفوترة السنوية"
+  },
+  "docs.compare.plan.cresc.free": {
+    "message": "Free"
+  },
+  "docs.compare.note.cresc.free": {
+    "message": "1,000 استعلام يوميًا؛ 3 تطبيقات"
+  },
+  "docs.compare.plan.cresc.standard": {
+    "message": "Standard"
+  },
+  "docs.compare.note.cresc.standard": {
+    "message": "10,000 استعلام يوميًا؛ 5 تطبيقات"
+  },
+  "docs.compare.plan.cresc.premium": {
+    "message": "Premium"
+  },
+  "docs.compare.note.cresc.premium": {
+    "message": "100,000 استعلام يوميًا؛ 10 تطبيقات"
+  },
+  "docs.compare.plan.cresc.pro": {
+    "message": "Pro"
+  },
+  "docs.compare.note.cresc.pro": {
+    "message": "1,000,000 استعلام يوميًا؛ 50 تطبيقًا"
+  },
+  "docs.compare.plan.cresc.max": {
+    "message": "Max"
+  },
+  "docs.compare.note.cresc.max": {
+    "message": "10,000,000 استعلام يوميًا"
+  },
+  "docs.compare.plan.cresc.ultra": {
+    "message": "Ultra"
+  },
+  "docs.compare.note.cresc.ultra": {
+    "message": "100,000,000 استعلام يوميًا"
+  },
+  "docs.compare.plan.stallion.free": {
+    "message": "Free"
+  },
+  "docs.compare.note.stallion.free": {
+    "message": "10,000 مستخدم نشط شهريًا؛ 50 GB من التنزيلات شهريًا"
+  },
+  "docs.compare.plan.stallion.pro": {
+    "message": "Pro"
+  },
+  "docs.compare.note.stallion.pro": {
+    "message": "تُظهر الصفحة $64 مشطوبة بجانب $51 شهريًا؛ 100,000 مستخدم نشط شهريًا و2 TB من التنزيلات شهريًا"
+  },
+  "docs.compare.plan.stallion.enterprise": {
+    "message": "Enterprise"
+  },
+  "docs.compare.note.stallion.enterprise": {
+    "message": "السعر حسب الطلب فقط؛ أكثر من 1,000,000 مستخدم نشط شهريًا"
+  },
+  "docs.compare.plan.stallion.on-premise": {
+    "message": "On-Premise"
+  },
+  "docs.compare.note.stallion.on-premise": {
+    "message": "السعر حسب الطلب فقط"
+  },
+  "docs.compare.plan.codemagic-patch.hosted-patch": {
+    "message": "Hosted Patch"
+  },
+  "docs.compare.note.codemagic-patch.hosted-patch": {
+    "message": "أول 100,000 مستخدم نشط شهريًا مجانًا، ثم $99 شهريًا لكل 100,000 مستخدم إضافي"
+  },
+  "docs.compare.plan.codemagic-patch.self-hosted": {
+    "message": "Self-hosted"
+  },
+  "docs.compare.note.codemagic-patch.self-hosted": {
+    "message": "السعر حسب الطلب فقط؛ لم تُعلن صفحة Patch سعرًا"
+  },
+  "docs.compare.plan.appcircle-codepush.starter": {
+    "message": "Starter"
+  },
+  "docs.compare.note.appcircle-codepush.starter": {
+    "message": "مجانية دائمًا؛ 1,000 تحديث CodePush شهريًا"
+  },
+  "docs.compare.plan.appcircle-codepush.corporate": {
+    "message": "Corporate"
+  },
+  "docs.compare.note.appcircle-codepush.corporate": {
+    "message": "السعر حسب الطلب فقط"
+  },
+  "docs.compare.plan.appsonair.free": {
+    "message": "Free"
+  },
+  "docs.compare.note.appsonair.free": {
+    "message": "10 إصدارات CodePush شهريًا؛ 1,000 تنزيل للحزم شهريًا؛ تطبيق واحد"
+  },
+  "docs.compare.plan.appsonair.pro": {
+    "message": "Pro"
+  },
+  "docs.compare.note.appsonair.pro": {
+    "message": "السعر حسب الطلب فقط؛ تعرض الصفحة أكثر من مبلغ شهري لهذه الخطة؛ 500,000 تنزيل للحزم شهريًا"
+  },
+  "docs.compare.plan.appsonair.pro-plus": {
+    "message": "Pro Plus"
+  },
+  "docs.compare.note.appsonair.pro-plus": {
+    "message": "السعر حسب الطلب فقط؛ تعرض الصفحة أكثر من مبلغ شهري لهذه الخطة؛ 2,000,000 تنزيل للحزم شهريًا"
+  },
+  "docs.compare.plan.appsonair.enterprise": {
+    "message": "Enterprise"
+  },
+  "docs.compare.note.appsonair.enterprise": {
+    "message": "السعر حسب الطلب فقط"
+  },
+  "docs.compare.plan.hot-updater.self-hosted": {
+    "message": "Self-hosted"
+  },
+  "docs.compare.note.hot-updater.self-hosted": {
+    "message": "ترخيص MIT مع شرط يتعلق بإعادة البيع كخدمة مستضافة؛ تدفع تكاليف حسابك السحابي بنفسك"
+  },
+  "docs.compare.plan.code-push-server.self-hosted": {
+    "message": "Self-hosted"
+  },
+  "docs.compare.note.code-push-server.self-hosted": {
+    "message": "ترخيص MIT؛ أُرشف المستودع في 20 مايو 2025؛ توقفت خدمة App Center CodePush المستضافة في 31 مارس 2025"
+  },
+  "docs.compare.plan.capawesome-app-update-review.plugins": {
+    "message": "Plugins"
+  },
+  "docs.compare.note.capawesome-app-update-review.plugins": {
+    "message": "ترخيص MIT على npm؛ لا تشمل هاتان الحزمتان خدمة تحديثات مباشرة"
   }
 }

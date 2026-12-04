@@ -75,7 +75,7 @@ Yes. CodePush (now in maintenance mode under Microsoft AppCenter) shipped the sa
 
 ### Does it work on Capacitor 7 or 6?
 
-The current major (`v5.x`) requires Capacitor 9. The plugin's peer dependency in `package.json` is `@capacitor/core ^9.0.0`. Earlier Capacitor majors are not supported by v5; use the matching earlier Native Update major until your app's native shell can be upgraded.
+The current major (`v5.x`) requires Capacitor 9. The plugin's peer dependency in `package.json` is `@capacitor/core ^9.0.0`. Earlier Capacitor majors are not supported by v5; use the matching earlier Native Update major until your app's native shell can be upgraded. For Capacitor 8, use `native-update@^4.4.7` (npm tag `capacitor8`).
 
 ### What does it cost?
 

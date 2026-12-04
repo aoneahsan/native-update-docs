@@ -27,22 +27,25 @@ const SOURCE_DOCS = path.join(__dirname, 'docs');
 const SOURCE_BLOG = path.join(__dirname, 'blog');
 const SOURCE_I18N = path.join(__dirname, 'i18n', 'en');
 const comparisonData = JSON.parse(readFileSync(path.join(__dirname, 'src', 'data', 'competitors.json'), 'utf8')) as {
-  competitors: { slug: string; prices: { note?: string }[] }[];
+  competitors: { slug: string; prices: { id: string; plan: string; note?: string }[] }[];
 };
 const englishCode = JSON.parse(readFileSync(path.join(SOURCE_I18N, 'code.json'), 'utf8')) as Record<string, { message: string }>;
-const comparisonNoteIds = new Set<string>();
+const comparisonFactIds = new Set<string>();
 for (const rival of comparisonData.competitors) {
-  rival.prices.forEach((price, index) => {
-    if (!price.note) return;
-    const id = `docs.compare.note.${rival.slug}.${index}`;
-    comparisonNoteIds.add(id);
-    if (englishCode[id]?.message !== price.note) {
-      throw new Error(`Comparison note translation source is stale: ${id}`);
+  for (const price of rival.prices) {
+    const fields: Array<'plan' | 'note'> = ['plan'];
+    if (price.note) fields.push('note');
+    for (const field of fields) {
+      const id = `docs.compare.${field}.${rival.slug}.${price.id}`;
+      comparisonFactIds.add(id);
+      if (englishCode[id]?.message !== price[field]) {
+        throw new Error(`Comparison fact translation source is stale: ${id}`);
+      }
     }
-  });
+  }
 }
-for (const id of Object.keys(englishCode).filter((key) => key.startsWith('docs.compare.note.'))) {
-  if (!comparisonNoteIds.has(id)) throw new Error(`Comparison note no longer exists in source data: ${id}`);
+for (const id of Object.keys(englishCode).filter((key) => /^docs\.compare\.(note|plan)\./.test(key))) {
+  if (!comparisonFactIds.has(id)) throw new Error(`Comparison fact no longer exists in source data: ${id}`);
 }
 const UI_TRANSLATIONS = [
   'code.json',

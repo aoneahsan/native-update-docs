@@ -11,7 +11,7 @@ import styles from './styles.module.css';
  */
 type Status = 'yes' | 'no' | 'partial' | 'not-stated';
 interface Feature { readonly status: string; readonly source?: string }
-interface Price { readonly plan: string; readonly amount: number | null; readonly currency: string; readonly period: string; readonly note?: string; readonly source: string }
+interface Price { readonly id: string; readonly plan: string; readonly amount: number | null; readonly currency: string; readonly period: string; readonly note?: string; readonly source: string }
 interface Rival { readonly slug: string; readonly name: string; readonly officialUrl: string; readonly lastChecked: string; readonly prices: readonly Price[]; readonly features: Readonly<Record<string, Feature>> }
 interface OurPlan { readonly key: string; readonly name: string; readonly currency: string; readonly price_month_cents: number | null; readonly is_per_seat: boolean; readonly seat_min: number | null; readonly limits: { readonly apps: number | null; readonly mau: number | null } }
 
@@ -133,11 +133,11 @@ export function CompareFacts({ slug, hideNotStated = false }: { slug: string; hi
           </tr>
         </thead>
         <tbody>
-          {rival.prices.map((price, index) => (
-            <tr key={price.plan}>
-              <td>{price.plan}</td>
+          {rival.prices.map((price) => (
+            <tr key={price.id}>
+              <td>{translate({ id: `docs.compare.plan.${rival.slug}.${price.id}`, message: price.plan })}</td>
               <td>{priceText(price)}</td>
-              <td>{price.note ? translate({ id: `docs.compare.note.${rival.slug}.${index}`, message: price.note }) : null}</td>
+              <td>{price.note ? translate({ id: `docs.compare.note.${rival.slug}.${price.id}`, message: price.note }) : null}</td>
               <td>
                 <RivalLink href={price.source}>{w.source}</RivalLink>
               </td>
@@ -181,11 +181,12 @@ export function CompareFacts({ slug, hideNotStated = false }: { slug: string; hi
         </thead>
         <tbody>
           {data.features.map((feature) => {
+            if (!labels[feature.key]) throw new Error(`CompareFacts: missing translated feature label for ${feature.key}`);
             const theirs = rival.features[feature.key];
             if (hideNotStated && theirs.status === 'not-stated') return null;
             return (
               <tr key={feature.key}>
-                <td>{labels[feature.key] ?? feature.label}</td>
+                <td>{labels[feature.key]}</td>
                 <td>
                   {w.status[theirs.status as Status]}
                   {theirs.source ? (

@@ -736,191 +736,292 @@
   "docs.compare.feature.free_plan": {
     "message": "Plan gratuito"
   },
-  "docs.compare.note.capgo.0": {
-    "message": "$140 al año; 2.000 usuarios activos mensuales; ancho de banda ilimitado"
+  "docs.compare.plan.capgo.solo": {
+    "message": "Solo"
   },
-  "docs.compare.note.capgo.1": {
-    "message": "$396 facturados al año; 10.000 usuarios activos mensuales",
-    "description": "Pricing terms for Capgo, plan Maker; from the dated comparison source"
+  "docs.compare.note.capgo.solo": {
+    "message": "$140 facturados al año; 2,000 usuarios activos mensuales; ancho de banda ilimitado"
   },
-  "docs.compare.note.capgo.2": {
-    "message": "$998 facturados al año; 100.000 usuarios activos mensuales",
-    "description": "Pricing terms for Capgo, plan Team; from the dated comparison source"
+  "docs.compare.plan.capgo.maker": {
+    "message": "Maker"
   },
-  "docs.compare.note.capgo.3": {
-    "message": "desde $249 al mes; más de 1.000.000 de usuarios activos mensuales",
-    "description": "Pricing terms for Capgo, plan Enterprise; from the dated comparison source"
+  "docs.compare.note.capgo.maker": {
+    "message": "$396 facturados al año; 10,000 usuarios activos mensuales"
   },
-  "docs.compare.note.capgo.4": {
-    "message": "$5 en crédito prepago válido durante 12 meses; sin suscripción",
-    "description": "Pricing terms for Capgo, plan Pay as you go; from the dated comparison source"
+  "docs.compare.plan.capgo.team": {
+    "message": "Team"
   },
-  "docs.compare.note.capawesome-cloud.0": {
-    "message": "10.000 usuarios activos mensuales; 200 minutos de compilación incluidos"
+  "docs.compare.note.capgo.team": {
+    "message": "$998 facturados al año; 100,000 usuarios activos mensuales"
   },
-  "docs.compare.note.capawesome-cloud.1": {
-    "message": "10.000 usuarios activos mensuales; todos los SDK premium incluidos"
+  "docs.compare.plan.capgo.enterprise": {
+    "message": "Enterprise"
   },
-  "docs.compare.note.capawesome-cloud.2": {
+  "docs.compare.note.capgo.enterprise": {
+    "message": "Desde $249 al mes; más de 1,000,000 de usuarios activos mensuales"
+  },
+  "docs.compare.plan.capgo.pay-as-you-go": {
+    "message": "Pay as you go"
+  },
+  "docs.compare.note.capgo.pay-as-you-go": {
+    "message": "$5 en créditos prepagados válidos durante 12 meses; sin suscripción"
+  },
+  "docs.compare.plan.capawesome-cloud.standard": {
+    "message": "Standard"
+  },
+  "docs.compare.note.capawesome-cloud.standard": {
+    "message": "10,000 usuarios activos mensuales; incluye 200 minutos de compilación"
+  },
+  "docs.compare.plan.capawesome-cloud.advanced": {
+    "message": "Advanced"
+  },
+  "docs.compare.note.capawesome-cloud.advanced": {
+    "message": "10,000 usuarios activos mensuales; incluye todos los SDK Premium"
+  },
+  "docs.compare.plan.capawesome-cloud.enterprise": {
+    "message": "Enterprise"
+  },
+  "docs.compare.note.capawesome-cloud.enterprise": {
     "message": "Precio personalizado"
   },
-  "docs.compare.note.ionic-appflow.0": {
-    "message": "Precio solo mediante presupuesto; dejaron de vender a nuevos clientes el 11-02-2025, los clientes actuales mantienen acceso hasta el 31-12-2027",
-    "description": "Pricing terms for Ionic Appflow, plan All plans; from the dated comparison source"
+  "docs.compare.plan.ionic-appflow.all-plans": {
+    "message": "Todos los planes"
   },
-  "docs.compare.note.expo-eas-update.0": {
-    "message": "Incluye 1.000 usuarios activos mensuales",
-    "description": "Pricing terms for Expo EAS Update, plan Free; from the dated comparison source"
+  "docs.compare.note.ionic-appflow.all-plans": {
+    "message": "Precio solo mediante cotización; se dejaron de vender planes a clientes nuevos el 11 de febrero de 2025 y los clientes existentes conservan el acceso hasta el 31 de diciembre de 2027"
   },
-  "docs.compare.note.expo-eas-update.1": {
-    "message": "más uso; incluye 3.000 usuarios activos mensuales y luego $0,005 por usuario, con tramos descendentes",
-    "description": "Pricing terms for Expo EAS Update, plan Starter; from the dated comparison source"
+  "docs.compare.plan.expo-eas-update.free": {
+    "message": "Free"
   },
-  "docs.compare.note.expo-eas-update.2": {
-    "message": "más uso; incluye 50.000 usuarios activos mensuales",
-    "description": "Pricing terms for Expo EAS Update, plan Production; from the dated comparison source"
+  "docs.compare.note.expo-eas-update.free": {
+    "message": "Incluye 1,000 usuarios activos mensuales"
   },
-  "docs.compare.note.expo-eas-update.3": {
-    "message": "Precio solo mediante presupuesto",
-    "description": "Pricing terms for Expo EAS Update, plan Enterprise; from the dated comparison source"
+  "docs.compare.plan.expo-eas-update.starter": {
+    "message": "Starter"
   },
-  "docs.compare.note.shorebird.0": {
-    "message": "5.000 instalaciones de parches al mes",
-    "description": "Pricing terms for Shorebird, plan Hobby; from the dated comparison source"
+  "docs.compare.note.expo-eas-update.starter": {
+    "message": "Más cargos por uso; incluye 3,000 usuarios activos mensuales y, después, desde $0.005 por usuario activo mensual según el volumen"
   },
-  "docs.compare.note.shorebird.1": {
-    "message": "$240 facturados al año; 50.000 instalaciones de parches al mes, $1 por cada 2.500 adicionales",
-    "description": "Pricing terms for Shorebird, plan Pro; from the dated comparison source"
+  "docs.compare.plan.expo-eas-update.production": {
+    "message": "Production"
   },
-  "docs.compare.note.shorebird.2": {
-    "message": "$4.800 facturados al año; 1.000.000 de instalaciones de parches al mes",
-    "description": "Pricing terms for Shorebird, plan Business; from the dated comparison source"
+  "docs.compare.note.expo-eas-update.production": {
+    "message": "Más cargos por uso; incluye 50,000 usuarios activos mensuales"
   },
-  "docs.compare.note.shorebird.3": {
-    "message": "Precio solo mediante presupuesto",
-    "description": "Pricing terms for Shorebird, plan Enterprise; from the dated comparison source"
+  "docs.compare.plan.expo-eas-update.enterprise": {
+    "message": "Enterprise"
   },
-  "docs.compare.note.revopush.0": {
-    "message": "hasta 1.000 usuarios activos mensuales, 10 GB de tráfico saliente",
-    "description": "Pricing terms for Revopush, plan Starter; from the dated comparison source"
+  "docs.compare.note.expo-eas-update.enterprise": {
+    "message": "Precio solo mediante cotización"
   },
-  "docs.compare.note.revopush.1": {
-    "message": "hasta 50.000 usuarios activos mensuales, 100 GB de tráfico saliente; la opción anual anuncia un ahorro del 10 %, pero no muestra los importes",
-    "description": "Pricing terms for Revopush, plan Startup; from the dated comparison source"
+  "docs.compare.plan.shorebird.hobby": {
+    "message": "Hobby"
   },
-  "docs.compare.note.revopush.2": {
-    "message": "hasta 300.000 usuarios activos mensuales",
-    "description": "Pricing terms for Revopush, plan Growing; from the dated comparison source"
+  "docs.compare.note.shorebird.hobby": {
+    "message": "5,000 instalaciones de parches al mes"
   },
-  "docs.compare.note.revopush.3": {
-    "message": "hasta 500.000 usuarios activos mensuales",
-    "description": "Pricing terms for Revopush, plan Business; from the dated comparison source"
+  "docs.compare.plan.shorebird.pro": {
+    "message": "Pro"
   },
-  "docs.compare.note.revopush.4": {
-    "message": "hasta 1.000.000 de usuarios activos mensuales",
-    "description": "Pricing terms for Revopush, plan Professional; from the dated comparison source"
+  "docs.compare.note.shorebird.pro": {
+    "message": "$240 facturados al año; 50,000 instalaciones de parches al mes, $1 por cada 2,500 adicionales"
   },
-  "docs.compare.note.revopush.5": {
-    "message": "Precio solo mediante presupuesto",
-    "description": "Pricing terms for Revopush, plan Enterprise; from the dated comparison source"
+  "docs.compare.plan.shorebird.business": {
+    "message": "Business"
   },
-  "docs.compare.note.codepushgo.0": {
-    "message": "$146 facturados al año; 2.000 usuarios activos mensuales; no se muestra el precio de facturación mensual",
-    "description": "Pricing terms for CodePushGo, plan Solo; from the dated comparison source"
+  "docs.compare.note.shorebird.business": {
+    "message": "$4,800 facturados al año; 1,000,000 de instalaciones de parches al mes"
   },
-  "docs.compare.note.codepushgo.1": {
-    "message": "$396 facturados al año; 10.000 usuarios activos mensuales",
-    "description": "Pricing terms for CodePushGo, plan Maker; from the dated comparison source"
+  "docs.compare.plan.shorebird.enterprise": {
+    "message": "Enterprise"
   },
-  "docs.compare.note.codepushgo.2": {
-    "message": "$998 facturados al año; 100.000 usuarios activos mensuales",
-    "description": "Pricing terms for CodePushGo, plan Team; from the dated comparison source"
+  "docs.compare.note.shorebird.enterprise": {
+    "message": "Precio solo mediante cotización"
   },
-  "docs.compare.note.codepushgo.3": {
-    "message": "desde $2.490, facturados al año",
-    "description": "Pricing terms for CodePushGo, plan Enterprise; from the dated comparison source"
+  "docs.compare.plan.revopush.starter": {
+    "message": "Starter"
   },
-  "docs.compare.note.cresc.0": {
-    "message": "1.000 consultas al día, 3 aplicaciones",
-    "description": "Pricing terms for Cresc, plan Free; from the dated comparison source"
+  "docs.compare.note.revopush.starter": {
+    "message": "Hasta 1,000 usuarios activos mensuales y 10 GB de transferencia saliente"
   },
-  "docs.compare.note.cresc.1": {
-    "message": "10.000 consultas al día, 5 aplicaciones",
-    "description": "Pricing terms for Cresc, plan Standard; from the dated comparison source"
+  "docs.compare.plan.revopush.startup": {
+    "message": "Startup"
   },
-  "docs.compare.note.cresc.2": {
-    "message": "100.000 consultas al día, 10 aplicaciones",
-    "description": "Pricing terms for Cresc, plan Premium; from the dated comparison source"
+  "docs.compare.note.revopush.startup": {
+    "message": "Hasta 50,000 usuarios activos mensuales y 100 GB de transferencia saliente; la opción anual anuncia un ahorro del 10%, pero no muestra los importes"
   },
-  "docs.compare.note.cresc.3": {
-    "message": "1.000.000 de consultas al día, 50 aplicaciones",
-    "description": "Pricing terms for Cresc, plan Pro; from the dated comparison source"
+  "docs.compare.plan.revopush.growing": {
+    "message": "Growing"
   },
-  "docs.compare.note.cresc.4": {
-    "message": "10.000.000 de consultas al día",
-    "description": "Pricing terms for Cresc, plan Max; from the dated comparison source"
+  "docs.compare.note.revopush.growing": {
+    "message": "Hasta 300,000 usuarios activos mensuales"
   },
-  "docs.compare.note.cresc.5": {
-    "message": "100.000.000 de consultas al día",
-    "description": "Pricing terms for Cresc, plan Ultra; from the dated comparison source"
+  "docs.compare.plan.revopush.business": {
+    "message": "Business"
   },
-  "docs.compare.note.stallion.0": {
-    "message": "10.000 usuarios activos mensuales, 50 GB de descargas al mes",
-    "description": "Pricing terms for Stallion, plan Free; from the dated comparison source"
+  "docs.compare.note.revopush.business": {
+    "message": "Hasta 500,000 usuarios activos mensuales"
   },
-  "docs.compare.note.stallion.1": {
-    "message": "la página muestra $64 tachados junto a $51 al mes; 100.000 usuarios activos mensuales, 2 TB de descargas al mes",
-    "description": "Pricing terms for Stallion, plan Pro; from the dated comparison source"
+  "docs.compare.plan.revopush.professional": {
+    "message": "Professional"
   },
-  "docs.compare.note.stallion.2": {
-    "message": "Precio solo mediante presupuesto; más de 1.000.000 de usuarios activos mensuales",
-    "description": "Pricing terms for Stallion, plan Enterprise; from the dated comparison source"
+  "docs.compare.note.revopush.professional": {
+    "message": "Hasta 1,000,000 de usuarios activos mensuales"
   },
-  "docs.compare.note.stallion.3": {
-    "message": "Precio solo mediante presupuesto",
-    "description": "Pricing terms for Stallion, plan On-Premise; from the dated comparison source"
+  "docs.compare.plan.revopush.enterprise": {
+    "message": "Enterprise"
   },
-  "docs.compare.note.codemagic-patch.0": {
-    "message": "los primeros 100.000 usuarios activos mensuales son gratis; después, $99 al mes por cada 100.000 adicionales",
-    "description": "Pricing terms for Codemagic Patch, plan Hosted Patch; from the dated comparison source"
+  "docs.compare.note.revopush.enterprise": {
+    "message": "Precio solo mediante cotización"
   },
-  "docs.compare.note.codemagic-patch.1": {
-    "message": "Precio solo mediante presupuesto; la página de Patch no indica un importe",
-    "description": "Pricing terms for Codemagic Patch, plan Self-hosted; from the dated comparison source"
+  "docs.compare.plan.codepushgo.solo": {
+    "message": "Solo"
   },
-  "docs.compare.note.appcircle-codepush.0": {
-    "message": "Gratis para siempre; 1.000 actualizaciones de CodePush al mes"
+  "docs.compare.note.codepushgo.solo": {
+    "message": "$146 facturados al año; 2,000 usuarios activos mensuales; no se muestra el precio de la facturación mensual"
   },
-  "docs.compare.note.appcircle-codepush.1": {
-    "message": "Precio solo mediante presupuesto",
-    "description": "Pricing terms for Appcircle CodePush, plan Corporate; from the dated comparison source"
+  "docs.compare.plan.codepushgo.maker": {
+    "message": "Maker"
   },
-  "docs.compare.note.appsonair.0": {
-    "message": "10 versiones CodePush al mes, 1.000 descargas de paquetes al mes, 1 aplicación",
-    "description": "Pricing terms for AppsOnAir, plan Free; from the dated comparison source"
+  "docs.compare.note.codepushgo.maker": {
+    "message": "$396 facturados al año; 10,000 usuarios activos mensuales"
   },
-  "docs.compare.note.appsonair.1": {
-    "message": "Precio solo mediante presupuesto: la página muestra más de un importe mensual para este plan; 500.000 descargas de paquetes al mes",
-    "description": "Pricing terms for AppsOnAir, plan Pro; from the dated comparison source"
+  "docs.compare.plan.codepushgo.team": {
+    "message": "Team"
   },
-  "docs.compare.note.appsonair.2": {
-    "message": "Precio solo mediante presupuesto: la página muestra más de un importe mensual para este plan; 2.000.000 de descargas de paquetes al mes",
-    "description": "Pricing terms for AppsOnAir, plan Pro Plus; from the dated comparison source"
+  "docs.compare.note.codepushgo.team": {
+    "message": "$998 facturados al año; 100,000 usuarios activos mensuales"
   },
-  "docs.compare.note.appsonair.3": {
-    "message": "Precio solo mediante presupuesto",
-    "description": "Pricing terms for AppsOnAir, plan Enterprise; from the dated comparison source"
+  "docs.compare.plan.codepushgo.enterprise": {
+    "message": "Enterprise"
   },
-  "docs.compare.note.hot-updater.0": {
-    "message": "Licencia MIT con una condición para la reventa alojada; usted paga su propia nube",
-    "description": "Pricing terms for Hot Updater, plan Self-hosted; from the dated comparison source"
+  "docs.compare.note.codepushgo.enterprise": {
+    "message": "Desde $2,490, facturados al año"
   },
-  "docs.compare.note.code-push-server.0": {
-    "message": "MIT; repositorio archivado el 20-05-2025; App Center CodePush alojado retirado el 31-03-2025",
-    "description": "Pricing terms for Microsoft code-push-server, plan Self-hosted; from the dated comparison source"
+  "docs.compare.plan.cresc.free": {
+    "message": "Free"
   },
-  "docs.compare.note.capawesome-app-update-review.0": {
-    "message": "MIT en npm; estos dos paquetes no ofrecen un servicio de actualización en vivo",
-    "description": "Pricing terms for Capawesome App Update and App Review plugins, plan Plugins; from the dated comparison source"
+  "docs.compare.note.cresc.free": {
+    "message": "1,000 consultas al día; 3 aplicaciones"
+  },
+  "docs.compare.plan.cresc.standard": {
+    "message": "Standard"
+  },
+  "docs.compare.note.cresc.standard": {
+    "message": "10,000 consultas al día; 5 aplicaciones"
+  },
+  "docs.compare.plan.cresc.premium": {
+    "message": "Premium"
+  },
+  "docs.compare.note.cresc.premium": {
+    "message": "100,000 consultas al día; 10 aplicaciones"
+  },
+  "docs.compare.plan.cresc.pro": {
+    "message": "Pro"
+  },
+  "docs.compare.note.cresc.pro": {
+    "message": "1,000,000 de consultas al día; 50 aplicaciones"
+  },
+  "docs.compare.plan.cresc.max": {
+    "message": "Max"
+  },
+  "docs.compare.note.cresc.max": {
+    "message": "10,000,000 de consultas al día"
+  },
+  "docs.compare.plan.cresc.ultra": {
+    "message": "Ultra"
+  },
+  "docs.compare.note.cresc.ultra": {
+    "message": "100,000,000 de consultas al día"
+  },
+  "docs.compare.plan.stallion.free": {
+    "message": "Free"
+  },
+  "docs.compare.note.stallion.free": {
+    "message": "10,000 usuarios activos mensuales; 50 GB de descargas al mes"
+  },
+  "docs.compare.plan.stallion.pro": {
+    "message": "Pro"
+  },
+  "docs.compare.note.stallion.pro": {
+    "message": "La página muestra $64 tachados junto a $51 al mes; 100,000 usuarios activos mensuales y 2 TB de descargas al mes"
+  },
+  "docs.compare.plan.stallion.enterprise": {
+    "message": "Enterprise"
+  },
+  "docs.compare.note.stallion.enterprise": {
+    "message": "Precio solo mediante cotización; más de 1,000,000 de usuarios activos mensuales"
+  },
+  "docs.compare.plan.stallion.on-premise": {
+    "message": "On-Premise"
+  },
+  "docs.compare.note.stallion.on-premise": {
+    "message": "Precio solo mediante cotización"
+  },
+  "docs.compare.plan.codemagic-patch.hosted-patch": {
+    "message": "Hosted Patch"
+  },
+  "docs.compare.note.codemagic-patch.hosted-patch": {
+    "message": "Los primeros 100,000 usuarios activos mensuales son gratuitos; después, $99 al mes por cada 100,000 usuarios activos mensuales adicionales"
+  },
+  "docs.compare.plan.codemagic-patch.self-hosted": {
+    "message": "Self-hosted"
+  },
+  "docs.compare.note.codemagic-patch.self-hosted": {
+    "message": "Precio solo mediante cotización; la página de Patch no indica un importe"
+  },
+  "docs.compare.plan.appcircle-codepush.starter": {
+    "message": "Starter"
+  },
+  "docs.compare.note.appcircle-codepush.starter": {
+    "message": "Siempre gratuito; 1,000 actualizaciones CodePush al mes"
+  },
+  "docs.compare.plan.appcircle-codepush.corporate": {
+    "message": "Corporate"
+  },
+  "docs.compare.note.appcircle-codepush.corporate": {
+    "message": "Precio solo mediante cotización"
+  },
+  "docs.compare.plan.appsonair.free": {
+    "message": "Free"
+  },
+  "docs.compare.note.appsonair.free": {
+    "message": "10 versiones CodePush al mes; 1,000 descargas de paquetes al mes; 1 aplicación"
+  },
+  "docs.compare.plan.appsonair.pro": {
+    "message": "Pro"
+  },
+  "docs.compare.note.appsonair.pro": {
+    "message": "Precio solo mediante cotización: la página muestra más de un importe mensual para este plan; 500,000 descargas de paquetes al mes"
+  },
+  "docs.compare.plan.appsonair.pro-plus": {
+    "message": "Pro Plus"
+  },
+  "docs.compare.note.appsonair.pro-plus": {
+    "message": "Precio solo mediante cotización: la página muestra más de un importe mensual para este plan; 2,000,000 de descargas de paquetes al mes"
+  },
+  "docs.compare.plan.appsonair.enterprise": {
+    "message": "Enterprise"
+  },
+  "docs.compare.note.appsonair.enterprise": {
+    "message": "Precio solo mediante cotización"
+  },
+  "docs.compare.plan.hot-updater.self-hosted": {
+    "message": "Self-hosted"
+  },
+  "docs.compare.note.hot-updater.self-hosted": {
+    "message": "Licencia MIT con una condición para la reventa de servicios alojados; usted paga los costos de su propia nube"
+  },
+  "docs.compare.plan.code-push-server.self-hosted": {
+    "message": "Self-hosted"
+  },
+  "docs.compare.note.code-push-server.self-hosted": {
+    "message": "MIT; repositorio archivado el 20 de mayo de 2025; servicio App Center CodePush retirado el 31 de marzo de 2025"
+  },
+  "docs.compare.plan.capawesome-app-update-review.plugins": {
+    "message": "Plugins"
+  },
+  "docs.compare.note.capawesome-app-update-review.plugins": {
+    "message": "MIT en npm; estos dos paquetes no incluyen un servicio de actualizaciones en vivo"
   }
 }

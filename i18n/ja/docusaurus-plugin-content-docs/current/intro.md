@@ -75,7 +75,7 @@ flowchart LR
 
 ### Capacitor 7や6でも動きますか？
 
-現在のメジャーバージョン（`v5.x`）にはCapacitor 9が必要です。`package.json`のプラグインのピア依存は`@capacitor/core ^9.0.0`です。v5はそれ以前のメジャーバージョンに対応しません。アプリのネイティブシェルをアップグレードするまでは、対応する以前のNative Updateメジャーバージョンを使ってください。
+現在のメジャーバージョン（`v5.x`）にはCapacitor 9が必要です。`package.json`のプラグインのピア依存は`@capacitor/core ^9.0.0`です。v5はそれ以前のメジャーバージョンに対応しません。アプリのネイティブシェルをアップグレードするまでは、対応する以前のNative Updateメジャーバージョンを使ってください。Capacitor 8 では `native-update@^4.4.7` を使用してください（npm タグは `capacitor8`）。
 
 ### 料金は？
 

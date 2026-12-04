@@ -736,191 +736,292 @@
   "docs.compare.feature.free_plan": {
     "message": "無料プラン"
   },
-  "docs.compare.note.capgo.0": {
+  "docs.compare.plan.capgo.solo": {
+    "message": "Solo"
+  },
+  "docs.compare.note.capgo.solo": {
     "message": "年払い $140、月間アクティブユーザー 2,000 人、通信量無制限"
   },
-  "docs.compare.note.capgo.1": {
-    "message": "年払い $396、月間アクティブユーザー 10,000 人",
-    "description": "Pricing terms for Capgo, plan Maker; from the dated comparison source"
+  "docs.compare.plan.capgo.maker": {
+    "message": "Maker"
   },
-  "docs.compare.note.capgo.2": {
-    "message": "年払い $998、月間アクティブユーザー 100,000 人",
-    "description": "Pricing terms for Capgo, plan Team; from the dated comparison source"
+  "docs.compare.note.capgo.maker": {
+    "message": "年払い $396、月間アクティブユーザー 10,000 人"
   },
-  "docs.compare.note.capgo.3": {
-    "message": "月 $249 から、月間アクティブユーザー 1,000,000 人以上",
-    "description": "Pricing terms for Capgo, plan Enterprise; from the dated comparison source"
+  "docs.compare.plan.capgo.team": {
+    "message": "Team"
   },
-  "docs.compare.note.capgo.4": {
-    "message": "$5 の前払いクレジットは 12 か月有効。サブスクリプションなし",
-    "description": "Pricing terms for Capgo, plan Pay as you go; from the dated comparison source"
+  "docs.compare.note.capgo.team": {
+    "message": "年払い $998、月間アクティブユーザー 100,000 人"
   },
-  "docs.compare.note.capawesome-cloud.0": {
+  "docs.compare.plan.capgo.enterprise": {
+    "message": "Enterprise"
+  },
+  "docs.compare.note.capgo.enterprise": {
+    "message": "月 $249 から、月間アクティブユーザー 1,000,000 人以上"
+  },
+  "docs.compare.plan.capgo.pay-as-you-go": {
+    "message": "Pay as you go"
+  },
+  "docs.compare.note.capgo.pay-as-you-go": {
+    "message": "$5 の前払いクレジットは 12 か月有効。サブスクリプションなし"
+  },
+  "docs.compare.plan.capawesome-cloud.standard": {
+    "message": "Standard"
+  },
+  "docs.compare.note.capawesome-cloud.standard": {
     "message": "月間アクティブユーザー 10,000 人、ビルド時間 200 分を含みます"
   },
-  "docs.compare.note.capawesome-cloud.1": {
+  "docs.compare.plan.capawesome-cloud.advanced": {
+    "message": "Advanced"
+  },
+  "docs.compare.note.capawesome-cloud.advanced": {
     "message": "月間アクティブユーザー 10,000 人、すべてのプレミアム SDK を含みます"
   },
-  "docs.compare.note.capawesome-cloud.2": {
+  "docs.compare.plan.capawesome-cloud.enterprise": {
+    "message": "Enterprise"
+  },
+  "docs.compare.note.capawesome-cloud.enterprise": {
     "message": "個別見積もり"
   },
-  "docs.compare.note.ionic-appflow.0": {
-    "message": "価格は見積もりのみ。新規顧客向け販売は 2025 年 2 月 11 日に終了。既存顧客は 2027 年 12 月 31 日まで利用可能",
-    "description": "Pricing terms for Ionic Appflow, plan All plans; from the dated comparison source"
+  "docs.compare.plan.ionic-appflow.all-plans": {
+    "message": "All plans"
   },
-  "docs.compare.note.expo-eas-update.0": {
-    "message": "月間アクティブユーザー 1,000 人を含む",
-    "description": "Pricing terms for Expo EAS Update, plan Free; from the dated comparison source"
+  "docs.compare.note.ionic-appflow.all-plans": {
+    "message": "価格は見積もりのみ。新規顧客向け販売は 2025 年 2 月 11 日に終了。既存顧客は 2027 年 12 月 31 日まで利用可能"
   },
-  "docs.compare.note.expo-eas-update.1": {
-    "message": "従量料金が別途必要。月間アクティブユーザー 3,000 人を含み、超過分は 1 人あたり $0.005 から段階的に単価が下がる",
-    "description": "Pricing terms for Expo EAS Update, plan Starter; from the dated comparison source"
+  "docs.compare.plan.expo-eas-update.free": {
+    "message": "Free"
   },
-  "docs.compare.note.expo-eas-update.2": {
-    "message": "従量料金が別途必要。月間アクティブユーザー 50,000 人を含む",
-    "description": "Pricing terms for Expo EAS Update, plan Production; from the dated comparison source"
+  "docs.compare.note.expo-eas-update.free": {
+    "message": "月間アクティブユーザー 1,000 人を含む"
   },
-  "docs.compare.note.expo-eas-update.3": {
-    "message": "価格は見積もりのみ",
-    "description": "Pricing terms for Expo EAS Update, plan Enterprise; from the dated comparison source"
+  "docs.compare.plan.expo-eas-update.starter": {
+    "message": "Starter"
   },
-  "docs.compare.note.shorebird.0": {
-    "message": "月 5,000 回のパッチインストール",
-    "description": "Pricing terms for Shorebird, plan Hobby; from the dated comparison source"
+  "docs.compare.note.expo-eas-update.starter": {
+    "message": "従量料金が別途必要。月間アクティブユーザー 3,000 人を含み、超過分は 1 人あたり $0.005 から段階的に単価が下がる"
   },
-  "docs.compare.note.shorebird.1": {
-    "message": "年払い $240、月 50,000 回のパッチインストール。超過分は 2,500 回につき $1",
-    "description": "Pricing terms for Shorebird, plan Pro; from the dated comparison source"
+  "docs.compare.plan.expo-eas-update.production": {
+    "message": "Production"
   },
-  "docs.compare.note.shorebird.2": {
-    "message": "年払い $4,800、月 1,000,000 回のパッチインストール",
-    "description": "Pricing terms for Shorebird, plan Business; from the dated comparison source"
+  "docs.compare.note.expo-eas-update.production": {
+    "message": "従量料金が別途必要。月間アクティブユーザー 50,000 人を含む"
   },
-  "docs.compare.note.shorebird.3": {
-    "message": "価格は見積もりのみ",
-    "description": "Pricing terms for Shorebird, plan Enterprise; from the dated comparison source"
+  "docs.compare.plan.expo-eas-update.enterprise": {
+    "message": "Enterprise"
   },
-  "docs.compare.note.revopush.0": {
-    "message": "月間アクティブユーザー最大 1,000 人、送信量 10 GB",
-    "description": "Pricing terms for Revopush, plan Starter; from the dated comparison source"
+  "docs.compare.note.expo-eas-update.enterprise": {
+    "message": "価格は見積もりのみ"
   },
-  "docs.compare.note.revopush.1": {
-    "message": "月間アクティブユーザー最大 50,000 人、送信量 100 GB。年払い切替には 10% 割引とあるが、金額は表示されない",
-    "description": "Pricing terms for Revopush, plan Startup; from the dated comparison source"
+  "docs.compare.plan.shorebird.hobby": {
+    "message": "Hobby"
   },
-  "docs.compare.note.revopush.2": {
-    "message": "月間アクティブユーザー最大 300,000 人",
-    "description": "Pricing terms for Revopush, plan Growing; from the dated comparison source"
+  "docs.compare.note.shorebird.hobby": {
+    "message": "月 5,000 回のパッチインストール"
   },
-  "docs.compare.note.revopush.3": {
-    "message": "月間アクティブユーザー最大 500,000 人",
-    "description": "Pricing terms for Revopush, plan Business; from the dated comparison source"
+  "docs.compare.plan.shorebird.pro": {
+    "message": "Pro"
   },
-  "docs.compare.note.revopush.4": {
-    "message": "月間アクティブユーザー最大 1,000,000 人",
-    "description": "Pricing terms for Revopush, plan Professional; from the dated comparison source"
+  "docs.compare.note.shorebird.pro": {
+    "message": "年払い $240、月 50,000 回のパッチインストール。超過分は 2,500 回につき $1"
   },
-  "docs.compare.note.revopush.5": {
-    "message": "価格は見積もりのみ",
-    "description": "Pricing terms for Revopush, plan Enterprise; from the dated comparison source"
+  "docs.compare.plan.shorebird.business": {
+    "message": "Business"
   },
-  "docs.compare.note.codepushgo.0": {
-    "message": "年払い $146、月間アクティブユーザー 2,000 人。月払い価格は表示されない",
-    "description": "Pricing terms for CodePushGo, plan Solo; from the dated comparison source"
+  "docs.compare.note.shorebird.business": {
+    "message": "年払い $4,800、月 1,000,000 回のパッチインストール"
   },
-  "docs.compare.note.codepushgo.1": {
-    "message": "年払い $396、月間アクティブユーザー 10,000 人",
-    "description": "Pricing terms for CodePushGo, plan Maker; from the dated comparison source"
+  "docs.compare.plan.shorebird.enterprise": {
+    "message": "Enterprise"
   },
-  "docs.compare.note.codepushgo.2": {
-    "message": "年払い $998、月間アクティブユーザー 100,000 人",
-    "description": "Pricing terms for CodePushGo, plan Team; from the dated comparison source"
+  "docs.compare.note.shorebird.enterprise": {
+    "message": "価格は見積もりのみ"
   },
-  "docs.compare.note.codepushgo.3": {
-    "message": "年払い $2,490 から",
-    "description": "Pricing terms for CodePushGo, plan Enterprise; from the dated comparison source"
+  "docs.compare.plan.revopush.starter": {
+    "message": "Starter"
   },
-  "docs.compare.note.cresc.0": {
-    "message": "1 日 1,000 回の照会、3 アプリ",
-    "description": "Pricing terms for Cresc, plan Free; from the dated comparison source"
+  "docs.compare.note.revopush.starter": {
+    "message": "月間アクティブユーザー最大 1,000 人、送信量 10 GB"
   },
-  "docs.compare.note.cresc.1": {
-    "message": "1 日 10,000 回の照会、5 アプリ",
-    "description": "Pricing terms for Cresc, plan Standard; from the dated comparison source"
+  "docs.compare.plan.revopush.startup": {
+    "message": "Startup"
   },
-  "docs.compare.note.cresc.2": {
-    "message": "1 日 100,000 回の照会、10 アプリ",
-    "description": "Pricing terms for Cresc, plan Premium; from the dated comparison source"
+  "docs.compare.note.revopush.startup": {
+    "message": "月間アクティブユーザー最大 50,000 人、送信量 100 GB。年払い切替には 10% 割引とあるが、金額は表示されない"
   },
-  "docs.compare.note.cresc.3": {
-    "message": "1 日 1,000,000 回の照会、50 アプリ",
-    "description": "Pricing terms for Cresc, plan Pro; from the dated comparison source"
+  "docs.compare.plan.revopush.growing": {
+    "message": "Growing"
   },
-  "docs.compare.note.cresc.4": {
-    "message": "1 日 10,000,000 回の照会",
-    "description": "Pricing terms for Cresc, plan Max; from the dated comparison source"
+  "docs.compare.note.revopush.growing": {
+    "message": "月間アクティブユーザー最大 300,000 人"
   },
-  "docs.compare.note.cresc.5": {
-    "message": "1 日 100,000,000 回の照会",
-    "description": "Pricing terms for Cresc, plan Ultra; from the dated comparison source"
+  "docs.compare.plan.revopush.business": {
+    "message": "Business"
   },
-  "docs.compare.note.stallion.0": {
-    "message": "月間アクティブユーザー 10,000 人、月間ダウンロード量 50 GB",
-    "description": "Pricing terms for Stallion, plan Free; from the dated comparison source"
+  "docs.compare.note.revopush.business": {
+    "message": "月間アクティブユーザー最大 500,000 人"
   },
-  "docs.compare.note.stallion.1": {
-    "message": "ページでは月 $64 に取り消し線があり、隣に月 $51 と表示。月間アクティブユーザー 100,000 人、月間ダウンロード量 2 TB",
-    "description": "Pricing terms for Stallion, plan Pro; from the dated comparison source"
+  "docs.compare.plan.revopush.professional": {
+    "message": "Professional"
   },
-  "docs.compare.note.stallion.2": {
-    "message": "価格は見積もりのみ。月間アクティブユーザー 1,000,000 人以上",
-    "description": "Pricing terms for Stallion, plan Enterprise; from the dated comparison source"
+  "docs.compare.note.revopush.professional": {
+    "message": "月間アクティブユーザー最大 1,000,000 人"
   },
-  "docs.compare.note.stallion.3": {
-    "message": "価格は見積もりのみ",
-    "description": "Pricing terms for Stallion, plan On-Premise; from the dated comparison source"
+  "docs.compare.plan.revopush.enterprise": {
+    "message": "Enterprise"
   },
-  "docs.compare.note.codemagic-patch.0": {
-    "message": "最初の月間アクティブユーザー 100,000 人は無料。追加 100,000 人ごとに月 $99",
-    "description": "Pricing terms for Codemagic Patch, plan Hosted Patch; from the dated comparison source"
+  "docs.compare.note.revopush.enterprise": {
+    "message": "価格は見積もりのみ"
   },
-  "docs.compare.note.codemagic-patch.1": {
-    "message": "価格は見積もりのみ。Patch ページに金額の記載なし",
-    "description": "Pricing terms for Codemagic Patch, plan Self-hosted; from the dated comparison source"
+  "docs.compare.plan.codepushgo.solo": {
+    "message": "Solo"
   },
-  "docs.compare.note.appcircle-codepush.0": {
+  "docs.compare.note.codepushgo.solo": {
+    "message": "年払い $146、月間アクティブユーザー 2,000 人。月払い価格は表示されない"
+  },
+  "docs.compare.plan.codepushgo.maker": {
+    "message": "Maker"
+  },
+  "docs.compare.note.codepushgo.maker": {
+    "message": "年払い $396、月間アクティブユーザー 10,000 人"
+  },
+  "docs.compare.plan.codepushgo.team": {
+    "message": "Team"
+  },
+  "docs.compare.note.codepushgo.team": {
+    "message": "年払い $998、月間アクティブユーザー 100,000 人"
+  },
+  "docs.compare.plan.codepushgo.enterprise": {
+    "message": "Enterprise"
+  },
+  "docs.compare.note.codepushgo.enterprise": {
+    "message": "年払い $2,490 から"
+  },
+  "docs.compare.plan.cresc.free": {
+    "message": "Free"
+  },
+  "docs.compare.note.cresc.free": {
+    "message": "1 日 1,000 回の照会、3 アプリ"
+  },
+  "docs.compare.plan.cresc.standard": {
+    "message": "Standard"
+  },
+  "docs.compare.note.cresc.standard": {
+    "message": "1 日 10,000 回の照会、5 アプリ"
+  },
+  "docs.compare.plan.cresc.premium": {
+    "message": "Premium"
+  },
+  "docs.compare.note.cresc.premium": {
+    "message": "1 日 100,000 回の照会、10 アプリ"
+  },
+  "docs.compare.plan.cresc.pro": {
+    "message": "Pro"
+  },
+  "docs.compare.note.cresc.pro": {
+    "message": "1 日 1,000,000 回の照会、50 アプリ"
+  },
+  "docs.compare.plan.cresc.max": {
+    "message": "Max"
+  },
+  "docs.compare.note.cresc.max": {
+    "message": "1 日 10,000,000 回の照会"
+  },
+  "docs.compare.plan.cresc.ultra": {
+    "message": "Ultra"
+  },
+  "docs.compare.note.cresc.ultra": {
+    "message": "1 日 100,000,000 回の照会"
+  },
+  "docs.compare.plan.stallion.free": {
+    "message": "Free"
+  },
+  "docs.compare.note.stallion.free": {
+    "message": "月間アクティブユーザー 10,000 人、月間ダウンロード量 50 GB"
+  },
+  "docs.compare.plan.stallion.pro": {
+    "message": "Pro"
+  },
+  "docs.compare.note.stallion.pro": {
+    "message": "ページでは月 $64 に取り消し線があり、隣に月 $51 と表示。月間アクティブユーザー 100,000 人、月間ダウンロード量 2 TB"
+  },
+  "docs.compare.plan.stallion.enterprise": {
+    "message": "Enterprise"
+  },
+  "docs.compare.note.stallion.enterprise": {
+    "message": "価格は見積もりのみ。月間アクティブユーザー 1,000,000 人以上"
+  },
+  "docs.compare.plan.stallion.on-premise": {
+    "message": "On-Premise"
+  },
+  "docs.compare.note.stallion.on-premise": {
+    "message": "価格は見積もりのみ"
+  },
+  "docs.compare.plan.codemagic-patch.hosted-patch": {
+    "message": "Hosted Patch"
+  },
+  "docs.compare.note.codemagic-patch.hosted-patch": {
+    "message": "最初の月間アクティブユーザー 100,000 人は無料。追加 100,000 人ごとに月 $99"
+  },
+  "docs.compare.plan.codemagic-patch.self-hosted": {
+    "message": "Self-hosted"
+  },
+  "docs.compare.note.codemagic-patch.self-hosted": {
+    "message": "価格は見積もりのみ。Patch ページに金額の記載なし"
+  },
+  "docs.compare.plan.appcircle-codepush.starter": {
+    "message": "Starter"
+  },
+  "docs.compare.note.appcircle-codepush.starter": {
     "message": "常時無料、月 1,000 件の CodePush 更新"
   },
-  "docs.compare.note.appcircle-codepush.1": {
-    "message": "価格は見積もりのみ",
-    "description": "Pricing terms for Appcircle CodePush, plan Corporate; from the dated comparison source"
+  "docs.compare.plan.appcircle-codepush.corporate": {
+    "message": "Corporate"
   },
-  "docs.compare.note.appsonair.0": {
-    "message": "月 10 回の CodePush リリース、月 1,000 回のバンドルダウンロード、1 アプリ",
-    "description": "Pricing terms for AppsOnAir, plan Free; from the dated comparison source"
+  "docs.compare.note.appcircle-codepush.corporate": {
+    "message": "価格は見積もりのみ"
   },
-  "docs.compare.note.appsonair.1": {
-    "message": "価格は見積もりのみ。このプランの月額料金としてページに複数の金額が表示される。月 500,000 回のバンドルダウンロード",
-    "description": "Pricing terms for AppsOnAir, plan Pro; from the dated comparison source"
+  "docs.compare.plan.appsonair.free": {
+    "message": "Free"
   },
-  "docs.compare.note.appsonair.2": {
-    "message": "価格は見積もりのみ。このプランの月額料金としてページに複数の金額が表示される。月 2,000,000 回のバンドルダウンロード",
-    "description": "Pricing terms for AppsOnAir, plan Pro Plus; from the dated comparison source"
+  "docs.compare.note.appsonair.free": {
+    "message": "月 10 回の CodePush リリース、月 1,000 回のバンドルダウンロード、1 アプリ"
   },
-  "docs.compare.note.appsonair.3": {
-    "message": "価格は見積もりのみ",
-    "description": "Pricing terms for AppsOnAir, plan Enterprise; from the dated comparison source"
+  "docs.compare.plan.appsonair.pro": {
+    "message": "Pro"
   },
-  "docs.compare.note.hot-updater.0": {
-    "message": "MIT ライセンス。ただしホスト型サービスの再販には条件があり、クラウド費用は自身で負担",
-    "description": "Pricing terms for Hot Updater, plan Self-hosted; from the dated comparison source"
+  "docs.compare.note.appsonair.pro": {
+    "message": "価格は見積もりのみ。このプランの月額料金としてページに複数の金額が表示される。月 500,000 回のバンドルダウンロード"
   },
-  "docs.compare.note.code-push-server.0": {
-    "message": "MIT。リポジトリは 2025 年 5 月 20 日にアーカイブ。ホスト型 App Center CodePush は 2025 年 3 月 31 日に終了",
-    "description": "Pricing terms for Microsoft code-push-server, plan Self-hosted; from the dated comparison source"
+  "docs.compare.plan.appsonair.pro-plus": {
+    "message": "Pro Plus"
   },
-  "docs.compare.note.capawesome-app-update-review.0": {
-    "message": "npm 上では MIT。この 2 パッケージにライブアップデートサービスはない",
-    "description": "Pricing terms for Capawesome App Update and App Review plugins, plan Plugins; from the dated comparison source"
+  "docs.compare.note.appsonair.pro-plus": {
+    "message": "価格は見積もりのみ。このプランの月額料金としてページに複数の金額が表示される。月 2,000,000 回のバンドルダウンロード"
+  },
+  "docs.compare.plan.appsonair.enterprise": {
+    "message": "Enterprise"
+  },
+  "docs.compare.note.appsonair.enterprise": {
+    "message": "価格は見積もりのみ"
+  },
+  "docs.compare.plan.hot-updater.self-hosted": {
+    "message": "Self-hosted"
+  },
+  "docs.compare.note.hot-updater.self-hosted": {
+    "message": "MIT ライセンス。ただしホスト型サービスの再販には条件があり、クラウド費用は自身で負担"
+  },
+  "docs.compare.plan.code-push-server.self-hosted": {
+    "message": "Self-hosted"
+  },
+  "docs.compare.note.code-push-server.self-hosted": {
+    "message": "MIT。リポジトリは 2025 年 5 月 20 日にアーカイブ。ホスト型 App Center CodePush は 2025 年 3 月 31 日に終了"
+  },
+  "docs.compare.plan.capawesome-app-update-review.plugins": {
+    "message": "Plugins"
+  },
+  "docs.compare.note.capawesome-app-update-review.plugins": {
+    "message": "npm 上では MIT。この 2 パッケージにライブアップデートサービスはない"
   }
 }

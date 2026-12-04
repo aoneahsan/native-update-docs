@@ -736,191 +736,292 @@
   "docs.compare.feature.free_plan": {
     "message": "Бесплатный план"
   },
-  "docs.compare.note.capgo.0": {
+  "docs.compare.plan.capgo.solo": {
+    "message": "Solo"
+  },
+  "docs.compare.note.capgo.solo": {
     "message": "140 $ при годовой оплате; 2 000 активных пользователей в месяц; неограниченный трафик"
   },
-  "docs.compare.note.capgo.1": {
-    "message": "$396 при годовой оплате; 10 000 активных пользователей в месяц",
-    "description": "Pricing terms for Capgo, plan Maker; from the dated comparison source"
+  "docs.compare.plan.capgo.maker": {
+    "message": "Maker"
   },
-  "docs.compare.note.capgo.2": {
-    "message": "$998 при годовой оплате; 100 000 активных пользователей в месяц",
-    "description": "Pricing terms for Capgo, plan Team; from the dated comparison source"
+  "docs.compare.note.capgo.maker": {
+    "message": "$396 при годовой оплате; 10 000 активных пользователей в месяц"
   },
-  "docs.compare.note.capgo.3": {
-    "message": "от $249 в месяц; более 1 000 000 активных пользователей в месяц",
-    "description": "Pricing terms for Capgo, plan Enterprise; from the dated comparison source"
+  "docs.compare.plan.capgo.team": {
+    "message": "Team"
   },
-  "docs.compare.note.capgo.4": {
-    "message": "$5 предоплаченных кредитов действуют 12 месяцев; без подписки",
-    "description": "Pricing terms for Capgo, plan Pay as you go; from the dated comparison source"
+  "docs.compare.note.capgo.team": {
+    "message": "$998 при годовой оплате; 100 000 активных пользователей в месяц"
   },
-  "docs.compare.note.capawesome-cloud.0": {
+  "docs.compare.plan.capgo.enterprise": {
+    "message": "Enterprise"
+  },
+  "docs.compare.note.capgo.enterprise": {
+    "message": "от $249 в месяц; более 1 000 000 активных пользователей в месяц"
+  },
+  "docs.compare.plan.capgo.pay-as-you-go": {
+    "message": "Pay as you go"
+  },
+  "docs.compare.note.capgo.pay-as-you-go": {
+    "message": "$5 предоплаченных кредитов действуют 12 месяцев; без подписки"
+  },
+  "docs.compare.plan.capawesome-cloud.standard": {
+    "message": "Standard"
+  },
+  "docs.compare.note.capawesome-cloud.standard": {
     "message": "10 000 активных пользователей в месяц; 200 минут сборки включены"
   },
-  "docs.compare.note.capawesome-cloud.1": {
+  "docs.compare.plan.capawesome-cloud.advanced": {
+    "message": "Advanced"
+  },
+  "docs.compare.note.capawesome-cloud.advanced": {
     "message": "10 000 активных пользователей в месяц; все премиальные SDK включены"
   },
-  "docs.compare.note.capawesome-cloud.2": {
+  "docs.compare.plan.capawesome-cloud.enterprise": {
+    "message": "Enterprise"
+  },
+  "docs.compare.note.capawesome-cloud.enterprise": {
     "message": "Индивидуальная цена"
   },
-  "docs.compare.note.ionic-appflow.0": {
-    "message": "Цена предоставляется по запросу; продажи новым клиентам прекращены 11.02.2025, существующие сохраняют доступ до 31.12.2027",
-    "description": "Pricing terms for Ionic Appflow, plan All plans; from the dated comparison source"
+  "docs.compare.plan.ionic-appflow.all-plans": {
+    "message": "All plans"
   },
-  "docs.compare.note.expo-eas-update.0": {
-    "message": "Включено 1 000 активных пользователей в месяц",
-    "description": "Pricing terms for Expo EAS Update, plan Free; from the dated comparison source"
+  "docs.compare.note.ionic-appflow.all-plans": {
+    "message": "Цена предоставляется по запросу; продажи новым клиентам прекращены 11.02.2025, существующие сохраняют доступ до 31.12.2027"
   },
-  "docs.compare.note.expo-eas-update.1": {
-    "message": "плюс оплата использования; включено 3 000 активных пользователей в месяц, затем $0,005 за пользователя с убывающими тарифными ступенями",
-    "description": "Pricing terms for Expo EAS Update, plan Starter; from the dated comparison source"
+  "docs.compare.plan.expo-eas-update.free": {
+    "message": "Free"
   },
-  "docs.compare.note.expo-eas-update.2": {
-    "message": "плюс оплата использования; включено 50 000 активных пользователей в месяц",
-    "description": "Pricing terms for Expo EAS Update, plan Production; from the dated comparison source"
+  "docs.compare.note.expo-eas-update.free": {
+    "message": "Включено 1 000 активных пользователей в месяц"
   },
-  "docs.compare.note.expo-eas-update.3": {
-    "message": "Цена предоставляется по запросу",
-    "description": "Pricing terms for Expo EAS Update, plan Enterprise; from the dated comparison source"
+  "docs.compare.plan.expo-eas-update.starter": {
+    "message": "Starter"
   },
-  "docs.compare.note.shorebird.0": {
-    "message": "5 000 установок патчей в месяц",
-    "description": "Pricing terms for Shorebird, plan Hobby; from the dated comparison source"
+  "docs.compare.note.expo-eas-update.starter": {
+    "message": "плюс оплата использования; включено 3 000 активных пользователей в месяц, затем $0,005 за пользователя с убывающими тарифными ступенями"
   },
-  "docs.compare.note.shorebird.1": {
-    "message": "$240 при годовой оплате; 50 000 установок патчей в месяц, $1 за каждые дополнительные 2 500",
-    "description": "Pricing terms for Shorebird, plan Pro; from the dated comparison source"
+  "docs.compare.plan.expo-eas-update.production": {
+    "message": "Production"
   },
-  "docs.compare.note.shorebird.2": {
-    "message": "$4 800 при годовой оплате; 1 000 000 установок патчей в месяц",
-    "description": "Pricing terms for Shorebird, plan Business; from the dated comparison source"
+  "docs.compare.note.expo-eas-update.production": {
+    "message": "плюс оплата использования; включено 50 000 активных пользователей в месяц"
   },
-  "docs.compare.note.shorebird.3": {
-    "message": "Цена предоставляется по запросу",
-    "description": "Pricing terms for Shorebird, plan Enterprise; from the dated comparison source"
+  "docs.compare.plan.expo-eas-update.enterprise": {
+    "message": "Enterprise"
   },
-  "docs.compare.note.revopush.0": {
-    "message": "до 1 000 активных пользователей в месяц, 10 ГБ исходящего трафика",
-    "description": "Pricing terms for Revopush, plan Starter; from the dated comparison source"
+  "docs.compare.note.expo-eas-update.enterprise": {
+    "message": "Цена предоставляется по запросу"
   },
-  "docs.compare.note.revopush.1": {
-    "message": "до 50 000 активных пользователей в месяц, 100 ГБ исходящего трафика; переключатель годовой оплаты обещает экономию 10 %, но суммы не показаны",
-    "description": "Pricing terms for Revopush, plan Startup; from the dated comparison source"
+  "docs.compare.plan.shorebird.hobby": {
+    "message": "Hobby"
   },
-  "docs.compare.note.revopush.2": {
-    "message": "до 300 000 активных пользователей в месяц",
-    "description": "Pricing terms for Revopush, plan Growing; from the dated comparison source"
+  "docs.compare.note.shorebird.hobby": {
+    "message": "5 000 установок патчей в месяц"
   },
-  "docs.compare.note.revopush.3": {
-    "message": "до 500 000 активных пользователей в месяц",
-    "description": "Pricing terms for Revopush, plan Business; from the dated comparison source"
+  "docs.compare.plan.shorebird.pro": {
+    "message": "Pro"
   },
-  "docs.compare.note.revopush.4": {
-    "message": "до 1 000 000 активных пользователей в месяц",
-    "description": "Pricing terms for Revopush, plan Professional; from the dated comparison source"
+  "docs.compare.note.shorebird.pro": {
+    "message": "$240 при годовой оплате; 50 000 установок патчей в месяц, $1 за каждые дополнительные 2 500"
   },
-  "docs.compare.note.revopush.5": {
-    "message": "Цена предоставляется по запросу",
-    "description": "Pricing terms for Revopush, plan Enterprise; from the dated comparison source"
+  "docs.compare.plan.shorebird.business": {
+    "message": "Business"
   },
-  "docs.compare.note.codepushgo.0": {
-    "message": "$146 при годовой оплате; 2 000 активных пользователей в месяц; цена помесячной оплаты не указана",
-    "description": "Pricing terms for CodePushGo, plan Solo; from the dated comparison source"
+  "docs.compare.note.shorebird.business": {
+    "message": "$4 800 при годовой оплате; 1 000 000 установок патчей в месяц"
   },
-  "docs.compare.note.codepushgo.1": {
-    "message": "$396 при годовой оплате; 10 000 активных пользователей в месяц",
-    "description": "Pricing terms for CodePushGo, plan Maker; from the dated comparison source"
+  "docs.compare.plan.shorebird.enterprise": {
+    "message": "Enterprise"
   },
-  "docs.compare.note.codepushgo.2": {
-    "message": "$998 при годовой оплате; 100 000 активных пользователей в месяц",
-    "description": "Pricing terms for CodePushGo, plan Team; from the dated comparison source"
+  "docs.compare.note.shorebird.enterprise": {
+    "message": "Цена предоставляется по запросу"
   },
-  "docs.compare.note.codepushgo.3": {
-    "message": "от $2 490 при годовой оплате",
-    "description": "Pricing terms for CodePushGo, plan Enterprise; from the dated comparison source"
+  "docs.compare.plan.revopush.starter": {
+    "message": "Starter"
   },
-  "docs.compare.note.cresc.0": {
-    "message": "1 000 запросов в день, 3 приложения",
-    "description": "Pricing terms for Cresc, plan Free; from the dated comparison source"
+  "docs.compare.note.revopush.starter": {
+    "message": "до 1 000 активных пользователей в месяц, 10 ГБ исходящего трафика"
   },
-  "docs.compare.note.cresc.1": {
-    "message": "10 000 запросов в день, 5 приложений",
-    "description": "Pricing terms for Cresc, plan Standard; from the dated comparison source"
+  "docs.compare.plan.revopush.startup": {
+    "message": "Startup"
   },
-  "docs.compare.note.cresc.2": {
-    "message": "100 000 запросов в день, 10 приложений",
-    "description": "Pricing terms for Cresc, plan Premium; from the dated comparison source"
+  "docs.compare.note.revopush.startup": {
+    "message": "до 50 000 активных пользователей в месяц, 100 ГБ исходящего трафика; переключатель годовой оплаты обещает экономию 10 %, но суммы не показаны"
   },
-  "docs.compare.note.cresc.3": {
-    "message": "1 000 000 запросов в день, 50 приложений",
-    "description": "Pricing terms for Cresc, plan Pro; from the dated comparison source"
+  "docs.compare.plan.revopush.growing": {
+    "message": "Growing"
   },
-  "docs.compare.note.cresc.4": {
-    "message": "10 000 000 запросов в день",
-    "description": "Pricing terms for Cresc, plan Max; from the dated comparison source"
+  "docs.compare.note.revopush.growing": {
+    "message": "до 300 000 активных пользователей в месяц"
   },
-  "docs.compare.note.cresc.5": {
-    "message": "100 000 000 запросов в день",
-    "description": "Pricing terms for Cresc, plan Ultra; from the dated comparison source"
+  "docs.compare.plan.revopush.business": {
+    "message": "Business"
   },
-  "docs.compare.note.stallion.0": {
-    "message": "10 000 активных пользователей в месяц, 50 ГБ загрузок в месяц",
-    "description": "Pricing terms for Stallion, plan Free; from the dated comparison source"
+  "docs.compare.note.revopush.business": {
+    "message": "до 500 000 активных пользователей в месяц"
   },
-  "docs.compare.note.stallion.1": {
-    "message": "на странице $64 зачёркнуты рядом с $51 в месяц; 100 000 активных пользователей в месяц, 2 ТБ загрузок в месяц",
-    "description": "Pricing terms for Stallion, plan Pro; from the dated comparison source"
+  "docs.compare.plan.revopush.professional": {
+    "message": "Professional"
   },
-  "docs.compare.note.stallion.2": {
-    "message": "Цена предоставляется по запросу; более 1 000 000 активных пользователей в месяц",
-    "description": "Pricing terms for Stallion, plan Enterprise; from the dated comparison source"
+  "docs.compare.note.revopush.professional": {
+    "message": "до 1 000 000 активных пользователей в месяц"
   },
-  "docs.compare.note.stallion.3": {
-    "message": "Цена предоставляется по запросу",
-    "description": "Pricing terms for Stallion, plan On-Premise; from the dated comparison source"
+  "docs.compare.plan.revopush.enterprise": {
+    "message": "Enterprise"
   },
-  "docs.compare.note.codemagic-patch.0": {
-    "message": "первые 100 000 активных пользователей в месяц бесплатно, затем $99 в месяц за каждые дополнительные 100 000",
-    "description": "Pricing terms for Codemagic Patch, plan Hosted Patch; from the dated comparison source"
+  "docs.compare.note.revopush.enterprise": {
+    "message": "Цена предоставляется по запросу"
   },
-  "docs.compare.note.codemagic-patch.1": {
-    "message": "Цена предоставляется по запросу; сумма на странице Patch не указана",
-    "description": "Pricing terms for Codemagic Patch, plan Self-hosted; from the dated comparison source"
+  "docs.compare.plan.codepushgo.solo": {
+    "message": "Solo"
   },
-  "docs.compare.note.appcircle-codepush.0": {
+  "docs.compare.note.codepushgo.solo": {
+    "message": "$146 при годовой оплате; 2 000 активных пользователей в месяц; цена помесячной оплаты не указана"
+  },
+  "docs.compare.plan.codepushgo.maker": {
+    "message": "Maker"
+  },
+  "docs.compare.note.codepushgo.maker": {
+    "message": "$396 при годовой оплате; 10 000 активных пользователей в месяц"
+  },
+  "docs.compare.plan.codepushgo.team": {
+    "message": "Team"
+  },
+  "docs.compare.note.codepushgo.team": {
+    "message": "$998 при годовой оплате; 100 000 активных пользователей в месяц"
+  },
+  "docs.compare.plan.codepushgo.enterprise": {
+    "message": "Enterprise"
+  },
+  "docs.compare.note.codepushgo.enterprise": {
+    "message": "от $2 490 при годовой оплате"
+  },
+  "docs.compare.plan.cresc.free": {
+    "message": "Free"
+  },
+  "docs.compare.note.cresc.free": {
+    "message": "1 000 запросов в день, 3 приложения"
+  },
+  "docs.compare.plan.cresc.standard": {
+    "message": "Standard"
+  },
+  "docs.compare.note.cresc.standard": {
+    "message": "10 000 запросов в день, 5 приложений"
+  },
+  "docs.compare.plan.cresc.premium": {
+    "message": "Premium"
+  },
+  "docs.compare.note.cresc.premium": {
+    "message": "100 000 запросов в день, 10 приложений"
+  },
+  "docs.compare.plan.cresc.pro": {
+    "message": "Pro"
+  },
+  "docs.compare.note.cresc.pro": {
+    "message": "1 000 000 запросов в день, 50 приложений"
+  },
+  "docs.compare.plan.cresc.max": {
+    "message": "Max"
+  },
+  "docs.compare.note.cresc.max": {
+    "message": "10 000 000 запросов в день"
+  },
+  "docs.compare.plan.cresc.ultra": {
+    "message": "Ultra"
+  },
+  "docs.compare.note.cresc.ultra": {
+    "message": "100 000 000 запросов в день"
+  },
+  "docs.compare.plan.stallion.free": {
+    "message": "Free"
+  },
+  "docs.compare.note.stallion.free": {
+    "message": "10 000 активных пользователей в месяц, 50 ГБ загрузок в месяц"
+  },
+  "docs.compare.plan.stallion.pro": {
+    "message": "Pro"
+  },
+  "docs.compare.note.stallion.pro": {
+    "message": "на странице $64 зачёркнуты рядом с $51 в месяц; 100 000 активных пользователей в месяц, 2 ТБ загрузок в месяц"
+  },
+  "docs.compare.plan.stallion.enterprise": {
+    "message": "Enterprise"
+  },
+  "docs.compare.note.stallion.enterprise": {
+    "message": "Цена предоставляется по запросу; более 1 000 000 активных пользователей в месяц"
+  },
+  "docs.compare.plan.stallion.on-premise": {
+    "message": "On-Premise"
+  },
+  "docs.compare.note.stallion.on-premise": {
+    "message": "Цена предоставляется по запросу"
+  },
+  "docs.compare.plan.codemagic-patch.hosted-patch": {
+    "message": "Hosted Patch"
+  },
+  "docs.compare.note.codemagic-patch.hosted-patch": {
+    "message": "первые 100 000 активных пользователей в месяц бесплатно, затем $99 в месяц за каждые дополнительные 100 000"
+  },
+  "docs.compare.plan.codemagic-patch.self-hosted": {
+    "message": "Self-hosted"
+  },
+  "docs.compare.note.codemagic-patch.self-hosted": {
+    "message": "Цена предоставляется по запросу; сумма на странице Patch не указана"
+  },
+  "docs.compare.plan.appcircle-codepush.starter": {
+    "message": "Starter"
+  },
+  "docs.compare.note.appcircle-codepush.starter": {
     "message": "Бесплатно навсегда; 1 000 обновлений CodePush в месяц"
   },
-  "docs.compare.note.appcircle-codepush.1": {
-    "message": "Цена предоставляется по запросу",
-    "description": "Pricing terms for Appcircle CodePush, plan Corporate; from the dated comparison source"
+  "docs.compare.plan.appcircle-codepush.corporate": {
+    "message": "Corporate"
   },
-  "docs.compare.note.appsonair.0": {
-    "message": "10 выпусков CodePush в месяц, 1 000 загрузок пакетов в месяц, 1 приложение",
-    "description": "Pricing terms for AppsOnAir, plan Free; from the dated comparison source"
+  "docs.compare.note.appcircle-codepush.corporate": {
+    "message": "Цена предоставляется по запросу"
   },
-  "docs.compare.note.appsonair.1": {
-    "message": "Цена предоставляется по запросу: на странице для плана указано несколько месячных сумм; 500 000 загрузок пакетов в месяц",
-    "description": "Pricing terms for AppsOnAir, plan Pro; from the dated comparison source"
+  "docs.compare.plan.appsonair.free": {
+    "message": "Free"
   },
-  "docs.compare.note.appsonair.2": {
-    "message": "Цена предоставляется по запросу: на странице для плана указано несколько месячных сумм; 2 000 000 загрузок пакетов в месяц",
-    "description": "Pricing terms for AppsOnAir, plan Pro Plus; from the dated comparison source"
+  "docs.compare.note.appsonair.free": {
+    "message": "10 выпусков CodePush в месяц, 1 000 загрузок пакетов в месяц, 1 приложение"
   },
-  "docs.compare.note.appsonair.3": {
-    "message": "Цена предоставляется по запросу",
-    "description": "Pricing terms for AppsOnAir, plan Enterprise; from the dated comparison source"
+  "docs.compare.plan.appsonair.pro": {
+    "message": "Pro"
   },
-  "docs.compare.note.hot-updater.0": {
-    "message": "Лицензия MIT с условием для перепродажи размещённого сервиса; облачные расходы оплачиваете вы",
-    "description": "Pricing terms for Hot Updater, plan Self-hosted; from the dated comparison source"
+  "docs.compare.note.appsonair.pro": {
+    "message": "Цена предоставляется по запросу: на странице для плана указано несколько месячных сумм; 500 000 загрузок пакетов в месяц"
   },
-  "docs.compare.note.code-push-server.0": {
-    "message": "MIT; репозиторий архивирован 20.05.2025; размещённый App Center CodePush закрыт 31.03.2025",
-    "description": "Pricing terms for Microsoft code-push-server, plan Self-hosted; from the dated comparison source"
+  "docs.compare.plan.appsonair.pro-plus": {
+    "message": "Pro Plus"
   },
-  "docs.compare.note.capawesome-app-update-review.0": {
-    "message": "MIT на npm; эти два пакета не предоставляют сервис живых обновлений",
-    "description": "Pricing terms for Capawesome App Update and App Review plugins, plan Plugins; from the dated comparison source"
+  "docs.compare.note.appsonair.pro-plus": {
+    "message": "Цена предоставляется по запросу: на странице для плана указано несколько месячных сумм; 2 000 000 загрузок пакетов в месяц"
+  },
+  "docs.compare.plan.appsonair.enterprise": {
+    "message": "Enterprise"
+  },
+  "docs.compare.note.appsonair.enterprise": {
+    "message": "Цена предоставляется по запросу"
+  },
+  "docs.compare.plan.hot-updater.self-hosted": {
+    "message": "Self-hosted"
+  },
+  "docs.compare.note.hot-updater.self-hosted": {
+    "message": "Лицензия MIT с условием для перепродажи размещённого сервиса; облачные расходы оплачиваете вы"
+  },
+  "docs.compare.plan.code-push-server.self-hosted": {
+    "message": "Self-hosted"
+  },
+  "docs.compare.note.code-push-server.self-hosted": {
+    "message": "MIT; репозиторий архивирован 20.05.2025; размещённый App Center CodePush закрыт 31.03.2025"
+  },
+  "docs.compare.plan.capawesome-app-update-review.plugins": {
+    "message": "Plugins"
+  },
+  "docs.compare.note.capawesome-app-update-review.plugins": {
+    "message": "MIT на npm; эти два пакета не предоставляют сервис живых обновлений"
   }
 }
