@@ -20,8 +20,8 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Native Update Documentation","url":"https://nativeupdate-docs.aoneahsan.com","description":"Documentation for Native Update: the Capacitor plugin, the React Native, Flutter and native Android SDKs, and the hosted service for over-the-air updates, in-app store update checks and review prompts.","inLanguage":["en","zh-Hans","hi","es","ar","fr","pt-BR","ru","ja","ur"],"publisher":{"@type":"Organization","name":"Native Update","url":"https://nativeupdate.aoneahsan.com"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"native-update","applicationCategory":"DeveloperApplication","operatingSystem":"Android, iOS, Web","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"url":"https://www.npmjs.com/package/native-update","sameAs":"https://nativeupdate.aoneahsan.com","author":{"@type":"Organization","name":"Native Update","url":"https://nativeupdate.aoneahsan.com"},"description":"Capacitor plugin for over-the-air bundle updates, in-app store update checks, and platform-native review prompts.","softwareVersion":"5.0.3","license":"https://nativeupdate.aoneahsan.com/terms"}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Native Update","url":"https://nativeupdate.aoneahsan.com","sameAs":["https://www.npmjs.com/package/native-update"]}</script><link rel="stylesheet" href="/zh-Hans/assets/css/styles.3b8c63ff.css">
-<script src="/zh-Hans/assets/js/runtime~main.bf3edd53.js" defer="defer"></script>
-<script src="/zh-Hans/assets/js/main.c32ce8af.js" defer="defer"></script>
+<script src="/zh-Hans/assets/js/runtime~main.44b7ed88.js" defer="defer"></script>
+<script src="/zh-Hans/assets/js/main.a213d593.js" defer="defer"></script>
 </head>
 <body>
 <svg style="display: none;"><defs>
@@ -66,7 +66,7 @@
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="native-update-能替代-codepush-吗"><code>native-update</code> 能替代 CodePush 吗？<a href="#native-update-能替代-codepush-吗" class="hash-link" aria-label="native-update-能替代-codepush-吗的直接链接" title="native-update-能替代-codepush-吗的直接链接" translate="no">​</a></h3>
 <p>可以作为替代方案，但不是直接兼容。CodePush 曾采用下载并切换 JavaScript 更新包的模型；<code>native-update</code> 在 Capacitor 9 上提供类似流程，并使用您可控制的公开 HTTP 契约。具体改动见<a class="" href="/zh-Hans/how-to/migrate-from-codepush">迁移指南</a>。</p>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="支持-capacitor-7-或-6-吗">支持 Capacitor 7 或 6 吗？<a href="#支持-capacitor-7-或-6-吗" class="hash-link" aria-label="支持 Capacitor 7 或 6 吗？的直接链接" title="支持 Capacitor 7 或 6 吗？的直接链接" translate="no">​</a></h3>
-<p>当前主版本 v5.x 要求 Capacitor 9。<code>package.json</code> 中的 peer dependency 为 <code>@capacitor/core ^9.0.0</code>。v5 不支持更早的 Capacitor 主版本；在升级应用的原生外壳之前，请使用与之匹配的旧版 Native Update。</p>
+<p>当前主版本 v5.x 要求 Capacitor 9。<code>package.json</code> 中的 peer dependency 为 <code>@capacitor/core ^9.0.0</code>。v5 不支持更早的 Capacitor 主版本；在升级应用的原生外壳之前，请使用与之匹配的旧版 Native Update。对于 Capacitor 8，请使用 <code>native-update@^4.4.7</code>（npm 标签为 <code>capacitor8</code>）。</p>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="费用是多少">费用是多少？<a href="#费用是多少" class="hash-link" aria-label="费用是多少？的直接链接" title="费用是多少？的直接链接" translate="no">​</a></h3>
 <p>在 Native Update License 约束下，您可以免费安装 npm 包，并在自己构建的应用中使用。<a href="https://nativeupdate.aoneahsan.com" target="_blank" rel="noopener noreferrer" class="">托管服务</a>提供 Free 和付费方案，价格见其价格页面。也可以连接实现了公开契约的自建服务器；切换只需更改配置。</p>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="apple-或-google-会批准使用它的应用吗">Apple 或 Google 会批准使用它的应用吗？<a href="#apple-或-google-会批准使用它的应用吗" class="hash-link" aria-label="Apple 或 Google 会批准使用它的应用吗？的直接链接" title="Apple 或 Google 会批准使用它的应用吗？的直接链接" translate="no">​</a></h3>
