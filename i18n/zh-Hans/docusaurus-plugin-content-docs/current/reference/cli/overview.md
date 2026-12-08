@@ -1,7 +1,7 @@
 ---
 sidebar_position: 1
 title: CLI 概览
-description: native-update CLI 随 npm 软件包提供，可初始化项目、生成密钥、创建并签署更新包、验证签名、部署版本及检查后端。
+description: native-update CLI 随 npm 软件包提供，可初始化项目、生成密钥、创建并签署更新包、验证签名、部署版本、读取后端统计，以及生成自托管更新服务器。
 keywords: [native-update cli, capacitor cli, ota 更新包 cli, native-update 命令, 更新包签名 cli]
 last_update:
   date: 2026-12-08
@@ -10,7 +10,7 @@ last_update:
 
 # CLI 概览
 
-**`native-update` CLI 是随插件 npm 软件包提供的 Node.js 命令行工具。它可以生成配置和签名密钥、打包 Web 产物、签署并验证更新包、向托管后端部署版本、运行本地检查服务器、监控已部署后端，以及生成后端骨架。**SDK 在设备上运行；CLI 在您的机器和 CI 中运行。
+**`native-update` CLI 是随插件 npm 软件包提供的 Node.js 命令行工具。它可以生成配置和签名密钥、打包 Web 产物、签署并验证更新包、向托管后端部署版本、在本地提供更新包以供检查、读取后端的部署统计，以及生成自托管更新服务器。**SDK 在设备上运行；CLI 在您的机器和 CI 中运行。
 
 无需全局安装。CLI 通过 `native-update` 软件包的 `bin` 暴露，因此项目 `package.json` 中加入依赖后，即可运行 `npx native-update <command>`。
 
@@ -26,7 +26,7 @@ last_update:
 | 将签名包上传并发布到托管后端 | [`deploy`](./deploy) | 支持灰度比例和等待处理完成 |
 | 运行提供本地更新包的小型 Express 服务器 | [`server start`](./server-start) | 仅供检查文件和元数据，不是 v5 设备更新后端 |
 | 一次性读取实现 `/api/stats` 的后端统计 | [`monitor`](./monitor) | 读取一次后退出 |
-| 生成 Express、Firebase 或 Vercel 后端骨架 | [`backend create`](./backend-create) | **只是骨架，不能直接用于生产**；参见该页说明 |
+| 为您自己的 HTTPS 主机生成自托管的 Express 更新服务器 | [`backend create`](./backend-create) | 一个应用、一个设备密钥，更新包存于磁盘 |
 
 ## 安装 CLI
 
@@ -105,7 +105,7 @@ npx native-update bundle verify ./update-bundles/bundle-1.4.0-*.signed.zip --key
 | 签名密钥（`private-<ts>.pem`、`public-<ts>.pem`） | `./keys/` | `keys generate --output <dir>` |
 | 更新包 ZIP 与元数据 JSON | `./update-bundles/` | `bundle create --output <dir>` |
 | 签名包副本与 `.sig` | 与输入包相邻 | `bundle sign --output <path>` |
-| 后端骨架 | `./native-update-backend/` | `backend create --output <dir>` |
+| 自托管更新服务器 | `./native-update-backend/` | `backend create express --output <dir>` |
 
 这些文件都可以重命名或移动。设备端 SDK 不关心构建机器上的原始路径，只关心提供更新包的 URL。
 
@@ -114,7 +114,7 @@ npx native-update bundle verify ./update-bundles/bundle-1.4.0-*.signed.zip --key
 - **`deploy` 会上传到托管后端。**它接收更新包和可选签名，然后创建发布。`bundle create`、`sign` 和 `verify` 则只在本地运行。
 - **不会调用设备端 SDK。**`NativeUpdate.checkForUpdate()` 等方法只在真实设备或浏览器中运行；CLI 运行于 Node。
 - **不会修改 `AndroidManifest.xml` 或 `Info.plist`。**平台设置见[平台指南](/platforms/android)；`init` 只写入 JavaScript 配置。
-- **`backend create` 生成的骨架尚不能用于生产。**这些只是起点，详见 [`backend create`](./backend-create) 页面。
+- **`backend create` 不会构建多应用服务。**它生成的服务器在一个进程中，用一个设备密钥为一个应用响应更新检测；账户、灰度比例和增量补丁属于托管服务。详见 [`backend create`](./backend-create) 页面。
 
 ## 常见问题
 

@@ -4,7 +4,7 @@ title: Backend — Overview
 description: native-update needs a backend that serves bundle metadata and the bundle ZIP. Use the hosted Native Update service, or your own server that implements the documented contract. This page helps you pick.
 keywords: [native-update backend, capacitor ota backend, hosted ota service, custom ota server, native-update api contract]
 last_update:
-  date: 2026-05-11
+  date: 2026-12-08
   author: Native Update team
 ---
 
@@ -41,7 +41,7 @@ What you get: the dashboard, signed downloads, analytics, signing-key rotation, 
 
 ### Option B — Your own server that implements the contract
 
-The device check route is compact, but a production backend also needs app-scoped authentication, signed delivery, durable storage, rollout selection, and operational controls. [Node + Express reference backend](./node-express-minimal) illustrates the v5 response shape with a local JSON metadata file; it has known production gaps. The [`backend create`](/reference/cli/backend-create) command produces an unfinished scaffold, not a running v5 service.
+The device check route is compact, but a backend that serves many apps also needs app-scoped authentication, durable storage, rollout selection, and operational controls. The [Node and Express reference backend](./node-express-minimal) answers the v5 check for one app, signs each upload and keeps its index in a local JSON file; [`backend create express`](/reference/cli/backend-create) writes the same server into your project.
 
 You'd pick this when you want full control over storage, auth, and observability — for example, when the OTA backend lives inside an existing service that already handles user auth and storage. The trade-off is that every feature beyond the bare contract — signing-key rotation, percentage rollouts, analytics dashboards, admin UI — you build yourself.
 

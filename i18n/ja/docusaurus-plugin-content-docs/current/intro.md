@@ -4,7 +4,7 @@ title: はじめに
 description: native-updateはCapacitorアプリ向けのプラグインです。アプリを再ビルド・再提出せずに、JavaScriptバンドルのOTA更新、アプリ内のストア更新案内、ネイティブのレビュー案内を届けます。
 keywords: [Capacitor, native-update, OTA, ライブ更新, ホットリロード, アプリ更新, アプリ内更新, アプリ内レビュー, CodePushの代替]
 last_update:
-  date: 2026-12-01
+  date: 2026-12-08
   author: Native Update team
 ---
 
@@ -31,7 +31,7 @@ Capacitor以外を使っていますか？ 同じアカウント、プラン、�
 
 - **Capacitorアプリのチーム：** Microsoftの非推奨となったApp Centerに依存せず、Capacitor 9でCodePush型のOTA更新を使いたい場合。
 - **React、Vue、Angular、素のJavaScriptを使うCapacitorアプリ：** SDKはフレームワークに依存しません。使用例はフレームワーク別です。
-- **独自の更新サーバーを運用したいチーム：** HTTP契約をすべて公開しており、CLIで着手用サーバーのひな型を作れます。
+- **独自の更新サーバーを運用したいチーム：** HTTP契約をすべて公開しており、CLIでこの契約に応える小さなExpressサーバーを生成できます。
 - **ホスト型サービスを使いたいチーム：** 同じSDKを1つの設定変更で[Native Updateサービス](https://nativeupdate.aoneahsan.com)へ接続できます。
 
 ## 対象外のこと

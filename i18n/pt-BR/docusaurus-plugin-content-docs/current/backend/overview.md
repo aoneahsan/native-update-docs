@@ -4,7 +4,7 @@ title: Backend — Visão geral
 description: native-update precisa de um backend que entregue metadados e o ZIP do pacote. Use o serviço hospedado Native Update ou um servidor próprio que implemente o contrato documentado.
 keywords: [backend native-update, backend ota capacitor, serviço ota hospedado, servidor ota próprio, contrato api native-update]
 last_update:
-  date: 2026-05-11
+  date: 2026-12-08
   author: Equipe Native Update
 ---
 
@@ -41,7 +41,7 @@ Você recebe painel, downloads assinados, métricas, troca de chaves de assinatu
 
 ### Opção B — Servidor próprio que implementa o contrato
 
-A rota de consulta é pequena, mas um backend de produção também precisa de autenticação por aplicativo, entrega assinada, armazenamento durável, seleção para lançamento gradual e controles operacionais. O [backend de referência Node e Express](./node-express-minimal) demonstra a resposta da versão 5 com metadados em JSON local; ele tem lacunas conhecidas para produção. O comando [`backend create`](/reference/cli/backend-create) gera uma estrutura incompleta, não um serviço da versão 5 pronto para uso.
+A rota de consulta é pequena, mas um backend que atende vários aplicativos também precisa de autenticação por aplicativo, armazenamento durável, seleção para lançamento gradual e controles operacionais. O [backend de referência em Node e Express](./node-express-minimal) responde à consulta da versão 5 para um aplicativo, assina cada envio e guarda seu índice em um arquivo JSON local; [`backend create express`](/reference/cli/backend-create) grava esse mesmo servidor no seu projeto.
 
 Escolha este caminho se precisa controlar armazenamento, autenticação e observabilidade, por exemplo ao incorporar OTA a um serviço existente. Em troca, você implementa cada recurso além do contrato mínimo: troca de chaves, lançamentos graduais, painéis de métricas e interface administrativa.
 

@@ -4,7 +4,7 @@ title: 后端概览
 description: native-update 需要提供更新包元数据和 ZIP 的后端。比较托管 Native Update 服务与实现文档契约的自有服务器。
 keywords: [native-update 后端, capacitor ota 后端, 托管 ota 服务, 自定义 ota 服务器, native-update api 契约]
 last_update:
-  date: 2026-05-11
+  date: 2026-12-08
   author: Native Update team
 ---
 
@@ -41,7 +41,7 @@ last_update:
 
 ### 方案 B — 实现契约的自有服务器
 
-设备检测路由本身较简单，但生产后端还需要按应用隔离的认证、签名交付、持久存储、灰度选择和运维控制。[Node + Express 参考后端](./node-express-minimal)使用本地 JSON 元数据文件演示 v5 响应结构，仍存在生产环境缺口。[`backend create`](/reference/cli/backend-create) 命令生成的是未完成的项目骨架，不是可直接运行的 v5 服务。
+设备检测路由本身较简单，但服务多个应用的后端还需要按应用隔离的认证、持久存储、灰度选择和运维控制。[Node 和 Express 参考后端](./node-express-minimal)为一个应用响应 v5 检测，为每次上传签名，并把索引保存在本地 JSON 文件中；[`backend create express`](/reference/cli/backend-create) 会把同一个服务器写入您的项目。
 
 如果您希望完全控制存储、认证和可观测性，例如将 OTA 后端并入已具备用户认证及存储能力的现有服务，可以选择自有服务器。相应的代价是：签名密钥轮换、按比例灰度、分析控制台和管理界面等核心契约之外的功能，都需要自行构建。
 

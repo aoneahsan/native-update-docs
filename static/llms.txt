@@ -81,7 +81,7 @@ This `llms.txt` follows the [llmstxt.org](https://llmstxt.org) spec — a struct
 - [bundle verify](https://nativeupdate-docs.aoneahsan.com/reference/cli/bundle-verify): verify signature with public key.
 - [server start](https://nativeupdate-docs.aoneahsan.com/reference/cli/server-start): local development update server.
 - [monitor](https://nativeupdate-docs.aoneahsan.com/reference/cli/monitor): read a self-hosted backend's `/api/stats` once and print it.
-- [backend create](https://nativeupdate-docs.aoneahsan.com/reference/cli/backend-create): scaffold Express / Firebase / Vercel backend.
+- [backend create](https://nativeupdate-docs.aoneahsan.com/reference/cli/backend-create): write a self-hosted Express update server (one app, signed uploads, bundles on disk).
 - [deploy & remote commands](https://nativeupdate-docs.aoneahsan.com/reference/cli/deploy): manage apps and releases from CI with an access token (`NATIVE_UPDATE_TOKEN`) — `deploy --wait`, `token info`, `apps list|create|show|update|delete`, `apps keys list|create|show|rotate|reveal|revoke|deprecate|restrict|delete`, `apps signing show|create|rotate`, `apps keystore upload|info|download|delete`, `builds list|promote|rollout|status|delete`, `jobs status`.
 
 ## Developers
@@ -109,7 +109,7 @@ Run an app's whole lifecycle over HTTP from CI, scripts, or agents. Distinct fro
 ## Backend
 
 - [Overview](https://nativeupdate-docs.aoneahsan.com/backend/overview): two options: the hosted Native Update service, or your own server that implements the HTTP contract.
-- [Node + Express Minimal Backend](https://nativeupdate-docs.aoneahsan.com/backend/node-express-minimal): the ~160-line reference implementation.
+- [Node + Express Minimal Backend](https://nativeupdate-docs.aoneahsan.com/backend/node-express-minimal): the reference server that `backend create express` writes.
 - [API Contract](https://nativeupdate-docs.aoneahsan.com/backend/api-contract): wire spec for the 6 endpoints.
 
 ## Platforms

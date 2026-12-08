@@ -4,7 +4,7 @@ title: Serveur — Présentation
 description: "native-update a besoin d’un serveur qui fournit les métadonnées et le ZIP du bundle. Choisissez le service Native Update hébergé ou un serveur conforme au contrat documenté."
 keywords: [serveur native-update, serveur OTA Capacitor, service OTA hébergé, serveur OTA personnalisé, contrat API]
 last_update:
-  date: 2026-05-11
+  date: 2026-12-08
   author: Native Update team
 ---
 
@@ -41,7 +41,7 @@ Le service comprend le tableau de bord, les téléchargements signés, les stati
 
 ### Option B — Votre serveur conforme au contrat
 
-La route de vérification de l’appareil est courte, mais un serveur de production doit aussi authentifier chaque application, sécuriser la livraison, stocker durablement les bundles, sélectionner les appareils admissibles et fournir des moyens d’exploitation. L’[exemple Node + Express](./node-express-minimal) illustre la réponse v5 avec un fichier JSON local ; il présente des lacunes pour la production. La commande [`backend create`](/reference/cli/backend-create) produit un squelette inachevé, pas un service v5 fonctionnel.
+La route de vérification de l’appareil est courte, mais un serveur qui sert plusieurs applications doit aussi authentifier chaque application, stocker durablement les bundles, sélectionner les appareils admissibles et fournir des moyens d’exploitation. Le [serveur de référence Node et Express](./node-express-minimal) répond à la vérification v5 pour une application, signe chaque téléversement et garde son index dans un fichier JSON local ; [`backend create express`](/reference/cli/backend-create) écrit ce même serveur dans votre projet.
 
 Choisissez cette voie si vous voulez contrôler intégralement stockage, authentification et observabilité, par exemple en ajoutant l’OTA à un service existant. En contrepartie, les fonctions au-delà du contrat minimal — rotation des clés, diffusion progressive, tableau de bord statistique, administration — restent à construire par vos soins.
 

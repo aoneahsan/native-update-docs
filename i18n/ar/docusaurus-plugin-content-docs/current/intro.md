@@ -4,7 +4,7 @@ title: مقدمة
 description: native-update إضافة Capacitor لتحديث حزم الويب عبر OTA، وفحص تحديثات المتجر، وطلبات التقييم، وفحوص التحديث في الخلفية.
 keywords: [capacitor, native-update, OTA, تحديثات مباشرة, تحديث التطبيقات, تقييم التطبيقات, بديل code-push]
 last_update:
-  date: 2026-12-01
+  date: 2026-12-08
   author: Native Update team
 ---
 
@@ -31,7 +31,7 @@ last_update:
 
 - **فرق تطبيقات Capacitor** التي تريد تحديثات OTA شبيهة بـCodePush على Capacitor 9 دون الاعتماد على AppCenter الذي أوقفت Microsoft تطويره.
 - **تطبيقات Capacitor المبنية بـReact أو Vue أو Angular أو JavaScript مباشرةً**؛ لا يرتبط SDK بإطار واجهة محدد، بينما الأمثلة خاصة بأطر معينة.
-- **فرق تريد تشغيل خادم تحديثات خاص**؛ عقد HTTP موثّق بالكامل، ويمكن لـCLI إنشاء خادم أولي تبني عليه.
+- **فرق تريد تشغيل خادم تحديثات خاص**؛ عقد HTTP موثّق بالكامل، ويكتب CLI خادم Express صغيرًا يلبّي هذا العقد.
 - **فرق تفضّل خدمة مستضافة**؛ يتصل SDK نفسه بـ[خدمة Native Update](https://nativeupdate.aoneahsan.com) بعد تغيير تهيئة واحدة.
 
 ## ما حدودها؟

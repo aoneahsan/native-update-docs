@@ -4,7 +4,7 @@ title: परिचय
 description: native-update एक Capacitor प्लगइन है जो वेब बंडल के OTA अपडेट, स्टोर अपडेट जाँच, समीक्षा अनुरोध और पृष्ठभूमि जाँच करता है।
 keywords: [capacitor, native-update, OTA, live updates, hot reload, app updates, in-app updates, app review, code-push alternative]
 last_update:
-  date: 2026-12-01
+  date: 2026-12-08
   author: Native Update टीम
 ---
 
@@ -31,7 +31,7 @@ Capacitor उपयोग नहीं करते? वही खाता, य
 
 - **Capacitor ऐप टीमें** जो Microsoft के बंद App Center पर निर्भर हुए बिना Capacitor 9 पर CodePush जैसे OTA चाहती हैं।
 - **React, Vue, Angular या साधारण JavaScript वाले Capacitor ऐप**; SDK किसी एक framework से नहीं बँधा, लेकिन उदाहरण अलग-अलग हैं।
-- **अपना अपडेट सर्वर चलाने वाली टीमें**; HTTP अनुबंध पूरा दस्तावेज़ित है और CLI आगे बनाने के लिए शुरुआती सर्वर बनाती है।
+- **अपना अपडेट सर्वर चलाने वाली टीमें**; HTTP अनुबंध पूरा दस्तावेज़ित है और CLI एक छोटा Express सर्वर बनाती है जो इस अनुबंध का जवाब देता है।
 - **होस्टेड सेवा चाहने वाली टीमें**; वही SDK एक configuration बदलाव से [Native Update सेवा](https://nativeupdate.aoneahsan.com) से जुड़ता है।
 
 ## इसकी सीमाएँ

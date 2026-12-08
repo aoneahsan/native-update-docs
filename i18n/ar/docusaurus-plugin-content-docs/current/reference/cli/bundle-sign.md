@@ -4,7 +4,7 @@ title: bundle sign — توقيع حزمة OTA بالمفتاح الخاص
 description: ينشئ native-update bundle sign توقيع RSA-SHA256 في ملف .sig محلي، ويرفع CLI قيمة التوقيع مع الحزمة للتحقق منها على الجهاز.
 keywords: [native-update bundle sign, rsa sha256 ota signing, capacitor bundle signature, native-update sig sidecar]
 last_update:
-  date: 2026-12-01
+  date: 2026-12-08
   author: Native Update team
 ---
 
@@ -116,7 +116,7 @@ Next steps:
 
 ## مهم: أدرج التوقيع في بيانات البناء
 
-أبقِ ملف `.sig` بجانب ZIP الموقّع عند تشغيل `native-update deploy`؛ يقرأه CLI تلقائيًا أو يقبل مساره عبر `--signature`. يخزن الرفع المستضاف قيمة التوقيع في سجل البناء ويعيدها ضمن بيانات فحص التحديث. يجب أن يفعل الخادم المخصص الشيء نفسه؛ لا يلزمه تقديم ملف `.sig` مستقل. راجع حدود الهيكل الأولي في [`backend create`](./backend-create).
+أبقِ ملف `.sig` بجانب ZIP الموقّع عند تشغيل `native-update deploy`؛ يقرأه CLI تلقائيًا أو يقبل مساره عبر `--signature`. يخزن الرفع المستضاف قيمة التوقيع في سجل البناء ويعيدها ضمن بيانات فحص التحديث. يجب أن يفعل الخادم المخصص الشيء نفسه؛ لا يلزمه تقديم ملف `.sig` مستقل. ويوقّع الخادم الذي يكتبه [`backend create`](./backend-create) كل رفع بنفسه، ويعيد التوقيع ضمن استجابة الفحص.
 
 إذا كان التحقق من التوقيع مطلوبًا وغاب توقيع صالح عن بيانات التحديث، يرفض الجهاز الحزمة.
 

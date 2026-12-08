@@ -4,7 +4,7 @@ title: init — native-update कॉन्फ़िगरेशन बनान�
 description: native-update init ऐप UUID, सर्वर URL, API कुंजी और चैनल पूछकर native-update.config.js बनाता है। --example से आरंभिक कोड भी मिलता है।
 keywords: [native-update init, capacitor ota config, native-update.config.js, native-update setup]
 last_update:
-  date: 2026-05-11
+  date: 2026-12-08
   author: Native Update team
 ---
 
@@ -23,7 +23,7 @@ npx native-update init [options]
 | विकल्प | डिफ़ॉल्ट | काम |
 |---|---|---|
 | `--example` | `false` | जाँच, डाउनलोड और अगली cold start के लिए stage करने वाला `native-update-example.js` भी बनाए। |
-| `--backend <type>` | `custom` | अंतिम अगले-कदम के सुझाव को बदले। `custom`, `express`, `firebase`, `vercel` में से चुनें। `custom` के अलावा किसी विकल्प पर CLI `backend create <type>` सुझाता है। |
+| `--backend <type>` | `custom` | केवल अंत की "अगले कदम" सूची बदलता है। `express` पर `backend create express` चलाने का एक कदम जुड़ता है; `custom` पर कुछ नहीं जुड़ता। `firebase` और `vercel` पर सूचना दिखती है कि ये टेम्पलेट 5.0.4 में हटा दिए गए। |
 | `-h, --help` | — | सहायता दिखाकर बंद हो। |
 
 ## पूछे जाने वाले चार मान
@@ -100,7 +100,7 @@ npx native-update keys generate --type rsa --size 4096
 # 3. Import the config wherever you boot the plugin in your app
 ```
 
-`--backend express`, `firebase` या `vercel` दिया हो तो CLI `backend create <type>` भी सुझाएगा। पहले [backend create](./backend-create) पढ़ें: ये आरंभिक ढाँचे हैं, उत्पादन सेवा नहीं।
+`--backend express` दिया हो तो CLI `npx native-update backend create express` भी सुझाएगा, जो चलने वाला अपना अपडेट सर्वर बनाता है। इसका सेटअप [backend create](./backend-create) पेज पर है।
 
 ## सीमाएँ
 

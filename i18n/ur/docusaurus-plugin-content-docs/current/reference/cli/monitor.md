@@ -12,7 +12,7 @@ last_update:
 
 **`native-update monitor` آپ کے اپنے سرور پر چلنے والے بیک اینڈ کا `/api/stats` route پڑھتا ہے، موجودہ ورژن، چینل، کل اور آج کے ڈاؤن لوڈ، فعال تنصیبات اور حالیہ سرگرمی دکھاتا ہے، اور بند ہو جاتا ہے۔** تازہ اعداد کے لیے اسے دوبارہ چلائیں۔
 
-یہ route آپ کے بیک اینڈ کو نیچے دی گئی صورت میں دینا ہوتا ہے۔ ہوسٹڈ سروس، `native-update server start` اور `backend create` کے templates میں `/api/stats` route نہیں ہے؛ ہوسٹڈ سروس میں ڈیش بورڈ یہ اعداد دکھاتا ہے اور builds اور جابز آگے بڑھنے پر خود اپ ڈیٹ ہوتا ہے۔
+یہ route آپ کے بیک اینڈ کو نیچے دی گئی صورت میں دینا ہوتا ہے۔ ہوسٹڈ سروس، `native-update server start` اور `backend create` کے لکھے ہوئے سرور میں `/api/stats` route نہیں ہے؛ ہوسٹڈ سروس میں ڈیش بورڈ یہ اعداد دکھاتا ہے اور builds اور جابز آگے بڑھنے پر خود اپ ڈیٹ ہوتا ہے۔
 
 کمانڈ صرف پڑھتی ہے: ایک HTTP `GET` درخواست، terminal میں output، کامیابی پر exit code `0` اور کسی بھی ناکامی پر `1`۔
 
@@ -99,7 +99,7 @@ Recent activity:
 | خرابی | وجہ | حل |
 |---|---|---|
 | `Error: --server URL is required` | `--server` نہیں دیا گیا۔ | `--server https://your-backend.example.com` دیں۔ |
-| `<url> has no /api/stats route.` | بیک اینڈ نے `404` لوٹایا۔ ہوسٹڈ سروس، `server start` اور `backend create` کے templates میں یہ route نہیں ہے۔ | اپنے بیک اینڈ سے یہ route دیں، یا ہوسٹڈ ڈیش بورڈ استعمال کریں۔ |
+| `<url> has no /api/stats route.` | بیک اینڈ نے `404` لوٹایا۔ ہوسٹڈ سروس، `server start` اور `backend create` کے لکھے ہوئے سرور میں یہ route نہیں ہے۔ | اپنے بیک اینڈ سے یہ route دیں، یا ہوسٹڈ ڈیش بورڈ استعمال کریں۔ |
 | `Could not read the statistics: fetch failed` | نیٹ ورک کی خرابی، DNS ناکامی، سرور تک رسائی نہیں یا TLS ناکامی۔ | URL چیک کریں؛ اسی مشین سے `curl` چلا کر دیکھیں۔ |
 | `Could not read the statistics: the server answered 401` | بیک اینڈ کلید مانگتا ہے اور `--key` غائب یا غلط ہے۔ | `--key <api-key>` دیں۔ |
 | `Could not read the statistics: the server answered 500` | بیک اینڈ کی خرابی۔ | بیک اینڈ کے logs دیکھیں۔ |

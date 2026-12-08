@@ -4,7 +4,7 @@ title: bundle sign — 秘密鍵でOTAバンドルに署名する
 description: native-update bundle signはOTAバンドルにRSA-SHA256署名を付け、.sig形式のJSONファイルを作ります。署名済みバンドルと署名をバックエンドへ送り、デバイス側SDKが適用前に検証します。
 keywords: [native-update bundle sign, RSA SHA256 OTA署名, Capacitorバンドル署名, native-update sigファイル]
 last_update:
-  date: 2026-12-01
+  date: 2026-12-08
   author: Native Update team
 ---
 
@@ -116,7 +116,7 @@ Next steps:
 
 ## 署名をビルドのメタデータに含める
 
-`native-update deploy`では`.sig`を署名済みZIPの隣に置くか、`--signature`でパスを指定します。CLIは署名の**値**をZIPと共にアップロードします。ホスト型サービスはビルドのメタデータとして保存し、更新確認の応答で返します。独自バックエンドも同じ値を返す必要がありますが、`.sig`ファイルを個別に配信する必要はありません。[`backend create`](./backend-create)も参照してください。
+`native-update deploy`では`.sig`を署名済みZIPの隣に置くか、`--signature`でパスを指定します。CLIは署名の**値**をZIPと共にアップロードします。ホスト型サービスはビルドのメタデータとして保存し、更新確認の応答で返します。独自バックエンドも同じ値を返す必要がありますが、`.sig`ファイルを個別に配信する必要はありません。[`backend create`](./backend-create)が生成するサーバーは、アップロードごとに自分で署名し、その署名を更新確認の応答で返します。
 
 署名検証が必須で、更新メタデータに有効な署名がなければ、SDKはバンドルを拒否します。
 

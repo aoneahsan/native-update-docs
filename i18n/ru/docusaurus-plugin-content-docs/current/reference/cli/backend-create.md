@@ -1,91 +1,176 @@
 ---
 sidebar_position: 9
-title: backend create — заготовка сервера Express, Firebase или Vercel
-description: Команда native-update backend create создаёт заготовку сервера Express, Firebase Functions или Vercel по HTTP-контракту SDK. Перед запуском необходимо реализовать хранение, подписи и правила доставки.
-keywords: [native-update backend create, заготовка OTA-сервера, Express, Firebase Functions, Vercel]
+title: backend create — собственный сервер обновлений на Express
+description: native-update backend create express создаёт небольшой сервер на Express, который отвечает на проверку обновлений из плагина, подписывает каждый загруженный пакет и отдаёт его устройствам через ваш HTTPS-прокси.
+keywords: [native-update backend create, собственный OTA-сервер, сервер обновлений Capacitor, сервер Express native-update, v1 updates check]
 last_update:
-  date: 2026-05-11
+  date: 2026-12-08
   author: Native Update team
 ---
 
-# `backend create` — заготовка сервера Express, Firebase или Vercel
+# `backend create` — собственный сервер обновлений на Express
 
-**`native-update backend create <type>` создаёт иллюстративные файлы, а не работающий сервис обновлений v5.** Поиск пакетов, постоянное хранилище, проверку подписей, авторизацию, правила охвата и текущий ответ `/v1/updates/check` нужно реализовать. Эти пробелы в созданных файлах отмечены `TODO[SCAFFOLD-IMPLEMENT-BEFORE-DEPLOY]`.
+**`native-update backend create express` создаёт небольшой сервер на Node.js, который отвечает на проверку обновлений из плагина (`GET /v1/updates/check`), подписывает вашим закрытым ключом каждый загруженный пакет и отдаёт ZIP устройствам.** Он обслуживает одно приложение с одним ключом устройства, хранит пакеты на диске с JSON-индексом и работает за вашим собственным обратным HTTPS-прокси. Начиная с версии 5.0.4 это тот же код, что и `example-apps/node-express` в репозитории native-update; тест останавливает сборку пакета npm, если они разойдутся.
 
-Формат обмена v5 показан в [примере сервера Node + Express](/backend/node-express-minimal), у которого тоже есть известные ограничения для производственной среды. Готовый управляемый сервер предоставляет размещённый сервис Native Update.
+Аккаунтов, панели управления, процентной раскатки, дельта-патчей и объектного хранилища в нём нет. Всё это есть в облачном сервисе [Native Update](/backend/overview).
 
 ## Синтаксис
 
 ```bash
-npx native-update backend create <type> [options]
+npx native-update backend create express [--output <dir>]
+
 # Псевдоним:
-npx native-update backend create-backend <type> [options]
+npx native-update backend create-backend express [--output <dir>]
 ```
 
-## Аргументы
+## Аргументы и параметры
 
-| Аргумент | Обязателен | Значения |
+| Аргумент или параметр | По умолчанию | Описание |
 |---|---|---|
-| `<type>` | Да | `express`, `firebase`, `vercel` |
+| `<type>` | — | `express` — единственный шаблон. |
+| `-o, --output <dir>` | `./native-update-backend` | Каталог для записи. Если он уже существует, команда завершается с кодом `1` и ничего не перезаписывает. |
+| `-h, --help` | — | Показать справку и выйти. |
 
-| Тип | Что создаётся | Для кого |
+## Что создаётся
+
+```
+native-update-backend/
+├── server.js        # весь сервер
+├── package.json     # express 5, multer 2, cors, dotenv; npm start
+├── .env.example     # все настройки, которые читает сервер
+├── .gitignore       # node_modules/, .env, keys/, bundles/, metadata.json
+└── README.md        # установка, команды загрузки и проверки
+```
+
+## Маршруты
+
+| Маршрут | Кто вызывает | Что делает |
 |---|---|---|
-| `express` | Сервер Node.js + Express 5 с ограничением частоты, CORS, JWT и загрузкой через multer. | Команды со своим сервером. |
-| `firebase` | Обработчики Firebase Functions по тому же контракту. | Команды, уже использующие Firebase. |
-| `vercel` | Бессерверные функции Vercel по тому же контракту. | Команды, уже использующие Vercel. |
+| `GET /v1/updates/check?channel=production` | плагин | Требует `X-API-Key` и `X-Device-ID`, читает `X-Current-Version`. Предлагает самый новый активный пакет канала, только если он новее версии на устройстве. |
+| `GET /v1/bundles/:id/download` | плагин | Отдаёт ZIP пакета. |
+| `POST /api/bundles/upload` | вы, с `X-Admin-Key` | Принимает один ZIP размером до 100 МБ с семантической версией, вычисляет контрольную сумму SHA-256 и подписывает точные байты алгоритмом RSA-SHA256. |
+| `GET /api/bundles` | вы, с `X-Admin-Key` | Показывает все загрузки. |
+| `GET /api/health` | ваш мониторинг | Отвечает `{ "status": "ok" }`. |
 
-## Параметры
+Предложение обновления содержит `version`, `bundleId`, `downloadUrl`, `checksum`, `signature`, `signatureAlgorithm` (`RSA-SHA256`), `payloadType` (`web_bundle`), `size`, `mandatory` и `releaseNotes` — поля, описанные в [контракте API](/backend/api-contract).
 
-| Параметр | По умолчанию | Назначение |
-|---|---|---|
-| `-o, --output <dir>` | `./native-update-backend` | Выходной каталог. Если он существует, команда откажется его перезаписывать. |
-| `--with-monitoring` | `false` | Добавить заготовку мониторинга и статистики. |
-| `--with-admin` | `false` | Добавить заготовку панели администратора. |
-| `-h, --help` | — | Показать справку. |
-
-## Примеры
+## Настройка
 
 ```bash
-npx native-update backend create express --with-admin
-npx native-update backend create firebase --with-monitoring
-npx native-update backend create vercel --output ./my-backend
+npx native-update backend create express --output ./update-server
+cd ./update-server
+npm install
+npx native-update keys generate --output ./keys
+cp .env.example .env
 ```
 
-Первый вызов создаёт `./native-update-backend/` с `package.json`, `server.js`, маршрутами и заготовкой панели. **Перед эксплуатацией прочитайте предупреждения в созданных файлах.**
+Заполните `.env`:
 
-## Что ещё нужно реализовать
+| Настройка | Значение |
+|---|---|
+| `PUBLIC_BASE_URL` | HTTPS-адрес вашего прокси, например `https://updates.example.com`. Из него строятся URL загрузки. |
+| `API_KEY` | Длинное случайное значение. Приложение отправляет его в `X-API-Key`. |
+| `ADMIN_KEY` | Другое длинное случайное значение — для загрузок и списка. |
+| `SIGNING_PRIVATE_KEY_FILE` | Файл `private-….pem`, созданный `keys generate`. |
+| `PORT`, `HOST` | Где прокси находит процесс: по умолчанию `3000` и `127.0.0.1`. Ставьте `HOST=0.0.0.0`, только если прокси работает в другом контейнере. |
 
-В начале каждого созданного входного файла стоит предупреждение `SCAFFOLD — IMPLEMENT BEFORE DEPLOYING`. Найдите все блоки:
+Затем выполните `npm start`. Если нет обязательного значения или `PUBLIC_BASE_URL` — не HTTPS-адрес, сервер сразу останавливается и называет проблему. Плагин не принимает незашифрованный HTTP, даже на localhost, поэтому устройства всегда обращаются к серверу через прокси.
+
+## Загрузка релиза и проверка
 
 ```bash
-cd ./native-update-backend
-grep -rn "TODO\[SCAFFOLD-IMPLEMENT-BEFORE-DEPLOY\]" .
+npx native-update bundle create ./www --version 1.1.0
+# Возьмите путь из строки «File:», которую выводит команда, например:
+ZIP=update-bundles/bundle-1.1.0-1765180800000.zip
+
+curl -X POST \
+  -H "X-Admin-Key: $ADMIN_KEY" \
+  -F "bundle=@$ZIP;type=application/zip" \
+  -F "version=1.1.0" \
+  -F "channel=production" \
+  -F "releaseNotes=Bug fixes" \
+  "$PUBLIC_BASE_URL/api/bundles/upload"
+
+curl \
+  -H "X-API-Key: $API_KEY" \
+  -H "X-Device-ID: test-device" \
+  -H "X-Current-Version: 1.0.0" \
+  -H "X-Platform: web" \
+  "$PUBLIC_BASE_URL/v1/updates/check?channel=production"
 ```
 
-- **Поиск пакета:** замените пример ответа запросом к базе, который выбирает последний пакет для нужных канала и `appId`.
-- **Постоянное хранение:** `multer` принимает файл, но заготовка не сохраняет его после запроса. Подключите подходящее объектное хранилище.
-- **Подпись:** проверяйте сопутствующий `.sig` до принятия ZIP-файла.
-- **Поэтапная доставка:** решайте, входит ли устройство в назначенный процент, по его ID.
-- **Авторизация:** соедините заготовку JWT с настоящими пользователями или API-ключами.
-- **Статистика:** `--with-monitoring` создаёт `/api/stats` с примерными числами; замените их запросом к базе.
+Проверка отвечает `available: true` с полями выше. Устройство, на котором уже стоит `1.1.0`, или проверка в другом канале получают `available: false`.
 
-Для Express структура включает `package.json`, `server.js`, `routes/api.js`, `routes/upload.js`, необязательный `routes/admin.js` и `.env.example`. В вариантах Firebase и Vercel контракты те же, но файлы устроены по правилам соответствующих платформ.
+## Подключение приложения
+
+Положите в приложение соответствующий открытый ключ и один раз настройте плагин. `serverUrl` — это значение `PUBLIC_BASE_URL`, а `apiKey` — `API_KEY`:
+
+```ts
+await NativeUpdate.configure({
+  liveUpdate: {
+    appId: 'com.example.app',
+    serverUrl: 'https://updates.example.com',
+    apiKey: import.meta.env.VITE_UPDATE_API_KEY,
+    publicKey: import.meta.env.VITE_UPDATE_PUBLIC_KEY,
+    requireSignature: true,
+    channel: 'production',
+  },
+});
+```
+
+## Ответы без предложения обновления
+
+| Статус | Тело | Когда |
+|---|---|---|
+| `401` | `{ "code": "MISSING_API_KEY" }` | Проверка без `X-API-Key`. |
+| `401` | `{ "code": "API_KEY_INVALID" }` | Проверка с другим ключом. Ключи сравниваются за постоянное время. |
+| `400` | `{ "code": "MISSING_DEVICE_ID" }` | Проверка без `X-Device-ID`. |
+| `401` | `Invalid or missing X-Admin-Key header` | Загрузка или список без ключа администратора. |
+| `400` | причина, например `Only ZIP bundles are accepted` | Загрузка без единственного ZIP или без семантической версии. |
+| `413` | `Bundle exceeds the 100 MB limit` | Пакет больше 100 МБ. |
+| `404` | `Bundle not found` | Неизвестный ID пакета. Известный ID, файл которого пропал с диска, получает `Not Found`. |
+
+## Прежде чем полагаться на него
+
+- Запускайте один экземпляр. Два процесса, одновременно пишущие `metadata.json`, могут потерять загрузку.
+- Делайте резервные копии `bundles/` и `metadata.json`. `.gitignore` не пускает их в git, как и `.env` с `keys/`.
+- Закрытый ключ остаётся на сервере. Любой, у кого он есть, может подписать пакет, который примет ваше приложение.
+- Все устройства используют один `API_KEY`, а URL загрузки работает для любого, кто его знает. На странице [Пример сервера на Node и Express](/backend/node-express-minimal) перечислено, что добавить для более крупного развёртывания.
+
+## До версии 5.0.4
+
+До версии 5.0.3 включительно команда создавала заготовки для Express, Firebase и Vercel, которые так и не отвечали на проверку обновлений из плагина, а `--with-monitoring` и `--with-admin` добавляли маршруты с выдуманными числами. В 5.0.4 шаблон Express заменён рабочим сервером с этой страницы, остальное удалено:
+
+| Удалено | Что происходит теперь |
+|---|---|
+| `backend create firebase`, `backend create vercel` | Команда завершается с кодом `1` и предлагает `backend create express` или облачный сервис. |
+| `--with-monitoring`, `--with-admin` | Выводится предупреждение, больше ничего не меняется. |
 
 ## Частые ошибки
 
-| Сообщение | Причина | Что сделать |
+| Сообщение | Причина | Решение |
 |---|---|---|
-| `Directory <path> already exists` | Выходной каталог существует. | Выберите другой `--output` или удалите старый каталог осознанно. |
-| `Unknown backend type: <type>` | Указан тип, отличный от `express`, `firebase` или `vercel`. | Используйте один из трёх типов. |
-| `Failed to create backend: <message>` | Ошибка файловой системы. | Проверьте права и свободное место. |
+| `<path> already exists; choose a new directory with --output` | Каталог вывода уже существует. | Укажите другой `--output`. |
+| `The firebase template was retired in 5.0.4: …` | Удалённый тип (`firebase` или `vercel`). | Используйте `express` или облачный сервис. |
+| `Unknown backend type "<type>". The one template is express.` | Любой другой тип. | Используйте `express`. |
+| `Could not write the server: <message>` | Ошибка файловой системы, например нет прав или закончилось место на диске. | Устраните причину и запустите команду снова. |
 
-При ошибке код выхода — `1`, при успехе — `0`. После успешного создания команда напоминает: установите зависимости, настройте переменные окружения, замените все `TODO[SCAFFOLD-IMPLEMENT-BEFORE-DEPLOY]` и только затем запускайте сервис.
+Код выхода — `1` в каждом из этих случаев и `0` при успехе.
 
-## Когда выбрать другой путь
+## Вывод при успехе
 
-Если вам нужен работающий сервис v5 сейчас, используйте размещённый Native Update. `example-apps/node-express/` показывает формат обмена, но не является готовой заменой для развёртывания. Заготовка полезна, если вы намерены самостоятельно реализовать базу данных, хранилище, авторизацию и правила выдачи.
+```
+✔ Express update server written to /srv/my-app/native-update-backend
 
-Текущая проверка устройства — `GET {serverUrl}/v1/updates/check`; локальный маршрут CLI `/api/latest` служит только для изучения. Полный сервис также требует безопасной загрузки, подписи, авторизации скачивания, изоляции приложений и управления охватом.
+Next steps:
+  1. cd ./native-update-backend
+  2. npm install
+  3. npx native-update keys generate --output ./keys
+  4. Copy .env.example to .env and fill in PUBLIC_BASE_URL, API_KEY, ADMIN_KEY and SIGNING_PRIVATE_KEY_FILE
+  5. npm start, behind an HTTPS reverse proxy
+  6. Set the plugin's serverUrl to PUBLIC_BASE_URL and its publicKey to the matching public key
+  README.md has the upload and check commands.
+```
 
 ## Сопровождение
 

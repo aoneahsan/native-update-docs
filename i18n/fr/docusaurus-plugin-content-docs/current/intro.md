@@ -4,7 +4,7 @@ title: Introduction
 description: "native-update est un plugin Capacitor pour les mises à jour OTA des ressources web, les vérifications de mises à jour dans les stores, les demandes d’avis et les vérifications en arrière-plan."
 keywords: [Capacitor, native-update, OTA, mises à jour directes, mise à jour application, avis, alternative CodePush]
 last_update:
-  date: 2026-12-01
+  date: 2026-12-08
   author: Native Update team
 ---
 
@@ -31,7 +31,7 @@ Le package expose ces fonctions par une API publique. Certains réglages et comp
 
 - Aux équipes Capacitor qui veulent des mises à jour OTA semblables à CodePush avec Capacitor 9, sans dépendre de l’ancien AppCenter de Microsoft.
 - Aux applications Capacitor écrites en React, Vue, Angular ou JavaScript sans framework : le SDK est indépendant du framework.
-- Aux équipes qui exploitent leur propre serveur de mises à jour : le contrat HTTP est documenté et la CLI peut créer un serveur de départ.
+- Aux équipes qui exploitent leur propre serveur de mises à jour : le contrat HTTP est documenté et la CLI crée un petit serveur Express qui le respecte.
 - Aux équipes qui préfèrent un service hébergé : le même SDK se connecte au [service Native Update](https://nativeupdate.aoneahsan.com).
 
 ## Ce que le plugin ne fait pas

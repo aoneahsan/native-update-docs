@@ -1,7 +1,7 @@
 ---
 sidebar_position: 1
 title: CLI — 概要
-description: native-updateのCLIはnpmパッケージに含まれ、初期設定、鍵ペアの生成、バンドル作成、署名と検証、ローカル開発サーバー、配信状況の監視、バックエンドのひな形作成に使えます。
+description: native-updateのCLIはnpmパッケージに含まれ、初期設定、鍵ペアの生成、バンドル作成、署名と検証、ローカルでのバンドル確認、配信統計の取得、セルフホスト型更新サーバーの生成に使えます。
 keywords: [native-update CLI, Capacitor CLI, OTAバンドルCLI, native-updateコマンド, バンドル署名CLI]
 last_update:
   date: 2026-12-08
@@ -10,7 +10,7 @@ last_update:
 
 # CLI — 概要
 
-**`native-update` CLIは、プラグインのnpmパッケージに含まれるNode.jsのコマンドラインツールです。設定ファイルとバックエンドのひな形、署名鍵、Web成果物のバンドルを作成し、署名と検証を行い、ホスト型バックエンドへリリースをデプロイできます。ローカル更新サーバーの起動や、配信済みバックエンドの監視もできます。** SDKはデバイス上で動き、CLIは開発マシンやCIで動きます。
+**`native-update` CLIは、プラグインのnpmパッケージに含まれるNode.jsのコマンドラインツールです。設定ファイル、署名鍵、Web成果物のバンドルを作成し、署名と検証を行い、ホスト型バックエンドへリリースをデプロイできます。バンドルをローカルで配信して確認したり、バックエンドから配信統計を読み取ったり、セルフホスト型の更新サーバーを生成したりもできます。** SDKはデバイス上で動き、CLIは開発マシンやCIで動きます。
 
 グローバルにインストールする必要はありません。CLIは`native-update`パッケージの`bin`として提供されるため、プロジェクトの`package.json`に依存関係を追加すれば`npx native-update <command>`を使えます。
 
@@ -26,7 +26,7 @@ last_update:
 | ホスト型バックエンドに署名済みバンドルをアップロード・公開する | [`deploy`](./deploy) | 配信率の指定と処理完了までの待機に対応します。 |
 | ローカルでバンドルを配信する小さなExpressサーバーを動かす | [`server start`](./server-start) | 開発専用。デバイス側の流れをテストします。 |
 | `/api/stats`を持つバックエンドの統計を一度だけ読み取る | [`monitor`](./monitor) | 1回読み取って終了します。 |
-| Express、Firebase、Vercelバックエンドのひな形を作る | [`backend create`](./backend-create) | **完成済みサービスではありません。** 詳細はリンク先の注意事項を参照。 |
+| 自前のHTTPSホスト向けに、セルフホスト型のExpress更新サーバーを生成する | [`backend create`](./backend-create) | アプリ1つ、端末キー1つ、バンドルはディスクに保存 |
 
 ## CLIのインストール
 
@@ -105,7 +105,7 @@ npx native-update bundle verify ./update-bundles/bundle-1.4.0-*.signed.zip --key
 | 署名鍵（`private-<ts>.pem`、`public-<ts>.pem`） | `./keys/` | `keys generate --output <dir>` |
 | バンドルZIPとJSONメタデータ | `./update-bundles/` | `bundle create --output <dir>` |
 | 署名済みバンドルと`.sig`ファイル | 入力バンドルの隣 | `bundle sign --output <path>` |
-| バックエンドのひな形 | `./native-update-backend/` | `backend create --output <dir>` |
+| セルフホスト型更新サーバー | `./native-update-backend/` | `backend create express --output <dir>` |
 
 これらの名前や場所は変更できます。デバイス側SDKにとって重要なのは、ビルドマシン上の保存先ではなく、バンドルを配信するURLです。
 
@@ -116,7 +116,7 @@ npx native-update bundle verify ./update-bundles/bundle-1.4.0-*.signed.zip --key
 - **`deploy`コマンドはホスト型バックエンドへアップロードします。** バンドルと省略可能な署名を受け取り、リリースを作成します。一方、`bundle create`、`sign`、`verify`はローカルで処理します。
 - **デバイス側SDKを呼び出しません。** `NativeUpdate.checkForUpdate()`などは実際のデバイスやブラウザーで使うメソッドです。CLIはNodeで動きます。
 - **`AndroidManifest.xml`や`Info.plist`を編集しません。** プラットフォーム設定は[プラットフォームガイド](/platforms/android)にあります。`init`が書くのはJS側の設定だけです。
-- **`backend create`のひな形は本番向けの完成品ではありません。** `TODO[SCAFFOLD-IMPLEMENT-BEFORE-DEPLOY]`の印が残っています。[`backend create`](./backend-create)を参照してください。
+- **`backend create`は複数アプリ向けのサービスを作りません。** 生成されるサーバーは、1つのアプリの更新確認に1つの端末キーと1つのプロセスで応答します。アカウント、ロールアウト率、差分パッチはホスト型サービスの機能です。[`backend create`](./backend-create)を参照してください。
 
 ## よくある質問
 

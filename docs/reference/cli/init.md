@@ -4,7 +4,7 @@ title: init — Scaffold native-update config
 description: native-update init scaffolds a native-update.config.js file by prompting for app ID, server URL, app API key, and default channel. Optional --example flag writes a working integration snippet.
 keywords: [native-update init, capacitor ota config, native-update.config.js, native-update setup]
 last_update:
-  date: 2026-05-11
+  date: 2026-12-08
   author: Native Update team
 ---
 
@@ -23,7 +23,7 @@ npx native-update init [options]
 | Flag | Default | Description |
 |---|---|---|
 | `--example` | `false` | Also create `native-update-example.js` with a working check, download and stage sequence. |
-| `--backend <type>` | `custom` | Hint for the "Next steps" prompt at the end. Use `custom`, `express`, `firebase` or `vercel`. When not `custom`, the CLI suggests running `backend create <type>` next. |
+| `--backend <type>` | `custom` | Changes only the "Next steps" list at the end. `express` adds a step to run `backend create express`; `custom` adds nothing. `firebase` and `vercel` print a notice that those templates were retired in 5.0.4. |
 | `-h, --help` | — | Print help and exit. |
 
 ## Interactive prompts
@@ -102,7 +102,7 @@ npx native-update keys generate --type rsa --size 4096
 # 3. Import the config wherever you boot the plugin in your app
 ```
 
-If you passed `--backend express` (or `firebase` / `vercel`), the CLI will also suggest running `npx native-update backend create <type>` — see the [backend create](./backend-create) page first, since the scaffolds are starting points, not production-ready services.
+If you passed `--backend express`, the CLI also suggests running `npx native-update backend create express`, which writes a working self-hosted update server. The [backend create](./backend-create) page covers its setup.
 
 ## Notes and limitations
 

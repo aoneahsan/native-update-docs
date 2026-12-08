@@ -12,7 +12,7 @@ last_update:
 
 **`native-update monitor`は、ご自身で運用するバックエンドの`/api/stats`ルートを読み取り、現在のバージョン、チャネル、累計と当日のダウンロード数、稼働中のインストール数、最近の操作を表示して終了します。** 最新の数値が必要なときは、もう一度実行してください。
 
-このルートは、下記の形式でご自身のバックエンドが提供するものです。ホスティングされたサービス、`native-update server start`、`backend create`のテンプレートには`/api/stats`ルートがありません。ホスティングされたサービスでは、ダッシュボードがこれらの数値を表示し、ビルドやジョブの進行に合わせて自動で更新されます。
+このルートは、下記の形式でご自身のバックエンドが提供するものです。ホスティングされたサービス、`native-update server start`、`backend create`が生成するサーバーには`/api/stats`ルートがありません。ホスティングされたサービスでは、ダッシュボードがこれらの数値を表示し、ビルドやジョブの進行に合わせて自動で更新されます。
 
 このコマンドは読み取り専用です。HTTPの`GET`リクエストを1回送り、結果をターミナルに出力します。成功すると終了コード`0`、失敗すると`1`で終了します。
 
@@ -99,7 +99,7 @@ Recent activity:
 | エラー | 原因 | 対処 |
 |---|---|---|
 | `Error: --server URL is required` | `--server`がありません。 | `--server https://your-backend.example.com`を指定します。 |
-| `<url> has no /api/stats route.` | バックエンドが404を返しました。ホスティングされたサービス、`server start`、`backend create`のテンプレートにはこのルートがありません。 | バックエンドでルートを提供するか、ホスティングされたダッシュボードを使います。 |
+| `<url> has no /api/stats route.` | バックエンドが404を返しました。ホスティングされたサービス、`server start`、`backend create`が生成するサーバーにはこのルートがありません。 | バックエンドでルートを提供するか、ホスティングされたダッシュボードを使います。 |
 | `Could not read the statistics: fetch failed` | ネットワークエラー、DNSの失敗、サーバーに到達できない、またはTLSの失敗です。 | URLを確認し、同じマシンから`curl`で試します。 |
 | `Could not read the statistics: the server answered 401` | バックエンドがキーを求めているのに、`--key`がないか誤っています。 | `--key <api-key>`を指定します。 |
 | `Could not read the statistics: the server answered 500` | バックエンドのエラーです。 | バックエンドのログを確認します。 |

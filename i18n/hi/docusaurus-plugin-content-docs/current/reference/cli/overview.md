@@ -10,7 +10,7 @@ last_update:
 
 # CLI — परिचय
 
-`native-update` CLI, npm पैकेज में शामिल Node.js कमांड है। इससे कॉन्फ़िगरेशन, साइनिंग कुंजियाँ और बंडल बनते हैं; बंडल साइन और सत्यापित होते हैं; होस्टेड बैकेंड पर रिलीज़ भेजी जाती है; स्थानीय सर्वर, निगरानी और बैकेंड के आरंभिक ढाँचे मिलते हैं। SDK डिवाइस पर चलता है, CLI आपकी मशीन या CI पर।
+`native-update` CLI, npm पैकेज में शामिल Node.js कमांड है। इससे कॉन्फ़िगरेशन, साइनिंग कुंजियाँ और बंडल बनते हैं; बंडल साइन और सत्यापित होते हैं; होस्टेड बैकेंड पर रिलीज़ भेजी जाती है; बंडल स्थानीय रूप से जाँचे जा सकते हैं, किसी बैकेंड के डिप्लॉयमेंट आँकड़े पढ़े जा सकते हैं और अपना अपडेट सर्वर बनाया जा सकता है। SDK डिवाइस पर चलता है, CLI आपकी मशीन या CI पर।
 
 वैश्विक इंस्टॉल ज़रूरी नहीं। `native-update` आपके `package.json` में होने पर `npx native-update <command>` काम करता है।
 
@@ -26,7 +26,7 @@ last_update:
 | होस्टेड सेवा पर रिलीज़ भेजना | [`deploy`](./deploy) | rollout प्रतिशत और प्रोसेसिंग तक रुकने का विकल्प। |
 | स्थानीय फ़ाइलें और मेटाडेटा देखना | [`server start`](./server-start) | पूरा v5 डिवाइस अपडेट बैकेंड नहीं है। |
 | `/api/stats` देने वाले बैकेंड के आँकड़े एक बार पढ़ना | [`monitor`](./monitor) | एक बार पढ़कर बंद। |
-| Express, Firebase, Vercel आरंभिक ढाँचा | [`backend create`](./backend-create) | उत्पादन के लिए तैयार सेवा नहीं। |
+| अपने HTTPS होस्ट के लिए अपना Express अपडेट सर्वर बनाएँ | [`backend create`](./backend-create) | एक ऐप, एक डिवाइस कुंजी, बंडल डिस्क पर। |
 
 ## CLI चलाना
 
@@ -88,7 +88,7 @@ npx native-update bundle verify ./update-bundles/bundle-1.4.0-*.signed.zip --key
 | `private-<ts>.pem`, `public-<ts>.pem` | `./keys/` | `keys generate --output <dir>` |
 | ZIP और JSON मेटाडेटा | `./update-bundles/` | `bundle create --output <dir>` |
 | साइन किया ZIP और `.sig` | मूल बंडल के पास | `bundle sign --output <path>` |
-| बैकेंड ढाँचा | `./native-update-backend/` | `backend create --output <dir>` |
+| अपना अपडेट सर्वर | `./native-update-backend/` | `backend create express --output <dir>` |
 
 इन फ़ाइलों को बाद में कहीं भी रख सकते हैं। डिवाइस के SDK को बिल्ड मशीन का पथ नहीं, बंडल देने वाला URL चाहिए।
 
@@ -97,7 +97,7 @@ npx native-update bundle verify ./update-bundles/bundle-1.4.0-*.signed.zip --key
 - `deploy` बंडल और वैकल्पिक हस्ताक्षर होस्टेड बैकेंड पर भेजकर रिलीज़ बनाता है। `bundle create`, `sign` और `verify` स्थानीय फ़ाइलों पर चलते हैं।
 - CLI डिवाइस का SDK नहीं चलाता। `NativeUpdate.checkForUpdate()` जैसे तरीके डिवाइस या ब्राउज़र में हैं।
 - `init` नेटिव `AndroidManifest.xml`, `Info.plist` या `capacitor.config.ts` नहीं बदलता; [प्लेटफ़ॉर्म गाइड](/platforms/android) देखें।
-- `backend create` केवल आरंभिक ढाँचा देता है। उत्पादन से पहले आवश्यक endpoint और नियंत्रण पूरे करें; [उसका पेज](./backend-create) पढ़ें।
+- `backend create` कई ऐप वाली सेवा नहीं बनाता। इसका सर्वर एक प्रोसेस से, एक डिवाइस कुंजी के साथ, एक ऐप की अपडेट जाँच का जवाब देता है; खाते, रोलआउट प्रतिशत और डेल्टा पैच होस्टेड सेवा में हैं। [उसका पेज](./backend-create) देखें।
 
 ## आम सवाल
 

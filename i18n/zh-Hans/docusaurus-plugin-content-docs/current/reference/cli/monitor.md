@@ -12,7 +12,7 @@ last_update:
 
 **`native-update monitor` 读取您自己运行的后端的 `/api/stats` 路由，显示当前版本、渠道、总下载量、今日下载量、活跃安装数和近期活动，然后退出。**如需最新数字，请再次运行。
 
-该路由需要由您的后端按下文格式提供。托管服务、`native-update server start` 和 `backend create` 生成的模板都没有 `/api/stats` 路由；在托管服务中，控制台会显示这些数字，并随着构建和作业的推进自动更新。
+该路由需要由您的后端按下文格式提供。托管服务、`native-update server start` 和 `backend create` 生成的服务器都没有 `/api/stats` 路由；在托管服务中，控制台会显示这些数字，并随着构建和作业的推进自动更新。
 
 命令只读：发出一次 HTTP `GET` 请求，把结果输出到终端，成功时退出码为 `0`，任何失败时为 `1`。
 
@@ -99,7 +99,7 @@ Recent activity:
 | 错误 | 原因 | 解决方法 |
 |---|---|---|
 | `Error: --server URL is required` | 忘记传入 `--server`。 | 传入 `--server https://your-backend.example.com`。 |
-| `<url> has no /api/stats route.` | 后端返回 404。托管服务、`server start` 和 `backend create` 模板都没有这个路由。 | 在您的后端提供该路由，或使用托管控制台。 |
+| `<url> has no /api/stats route.` | 后端返回 404。托管服务、`server start` 和 `backend create` 生成的服务器都没有这个路由。 | 在您的后端提供该路由，或使用托管控制台。 |
 | `Could not read the statistics: fetch failed` | 网络错误、DNS 失败、服务器不可达或 TLS 失败。 | 检查 URL；在同一台机器上用 `curl` 访问它。 |
 | `Could not read the statistics: the server answered 401` | 后端要求密钥，而 `--key` 缺失或错误。 | 传入 `--key <api-key>`。 |
 | `Could not read the statistics: the server answered 500` | 后端出错。 | 查看后端日志。 |

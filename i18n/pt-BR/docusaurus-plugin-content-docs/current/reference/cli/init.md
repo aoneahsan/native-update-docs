@@ -4,7 +4,7 @@ title: init — Criar a configuração do native-update
 description: native-update init cria native-update.config.js perguntando pelo ID do app, URL do servidor, chave de API do app e canal padrão. A opção --example gera um exemplo funcional de integração.
 keywords: [native-update init, configuração ota capacitor, native-update.config.js, instalar native-update]
 last_update:
-  date: 2026-05-11
+  date: 2026-12-08
   author: Native Update team
 ---
 
@@ -23,7 +23,7 @@ npx native-update init [options]
 | Opção | Padrão | Descrição |
 |---|---|---|
 | `--example` | `false` | Também cria `native-update-example.js` com uma sequência funcional de verificação, download e preparação. |
-| `--backend <type>` | `custom` | Sugestão para a mensagem “Próximos passos” ao final. Use `custom`, `express`, `firebase` ou `vercel`. Quando o valor não é `custom`, a CLI sugere executar `backend create <type>` em seguida. |
+| `--backend <type>` | `custom` | Altera apenas a lista “Próximos passos” ao final. `express` acrescenta um passo para executar `backend create express`; `custom` não acrescenta nada. `firebase` e `vercel` exibem um aviso de que esses modelos foram retirados na versão 5.0.4. |
 | `-h, --help` | — | Mostra a ajuda e encerra. |
 
 ## Perguntas interativas
@@ -102,7 +102,7 @@ npx native-update keys generate --type rsa --size 4096
 # 3. Import the config wherever you boot the plugin in your app
 ```
 
-Se você passou `--backend express` (ou `firebase` / `vercel`), a CLI também sugerirá `npx native-update backend create <type>`. Leia antes a página [backend create](./backend-create): os modelos gerados são pontos de partida, não serviços prontos para produção.
+Se você passou `--backend express`, a CLI também sugere executar `npx native-update backend create express`, que gera um servidor de atualizações próprio e funcional. A página [backend create](./backend-create) explica a configuração.
 
 ## Observações e limitações
 

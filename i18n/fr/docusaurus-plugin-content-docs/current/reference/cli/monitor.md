@@ -12,7 +12,7 @@ last_update:
 
 **`native-update monitor` lit la route `/api/stats` d’un backend que vous exploitez, affiche la version actuelle, le canal, les téléchargements cumulés et du jour, les installations actives et l’activité récente, puis se termine.** Relancez-la pour obtenir des chiffres à jour.
 
-Cette route est à servir par vous, au format ci-dessous. Le service hébergé, `native-update server start` et les modèles de `backend create` n’ont pas de route `/api/stats` ; sur le service hébergé, le tableau de bord affiche ces chiffres et se met à jour seul quand les versions et les tâches avancent.
+Cette route est à servir par vous, au format ci-dessous. Le service hébergé, `native-update server start` et le serveur de `backend create` n’ont pas de route `/api/stats` ; sur le service hébergé, le tableau de bord affiche ces chiffres et se met à jour seul quand les versions et les tâches avancent.
 
 La commande ne fait que lire : une requête HTTP `GET`, un affichage dans le terminal, le code de sortie `0` en cas de réussite et `1` pour tout échec.
 
@@ -99,7 +99,7 @@ Jusqu’à la version 5.0.3, `monitor` relisait toutes les cinq secondes. Une mi
 | Erreur | Cause | Solution |
 |---|---|---|
 | `Error: --server URL is required` | `--server` manque. | Ajoutez-le : `--server https://your-backend.example.com`. |
-| `<url> has no /api/stats route.` | Le backend a répondu 404. Le service hébergé, `server start` et les modèles de `backend create` n’ont pas cette route. | Servez la route depuis votre backend, ou utilisez le tableau de bord hébergé. |
+| `<url> has no /api/stats route.` | Le backend a répondu 404. Le service hébergé, `server start` et le serveur de `backend create` n’ont pas cette route. | Servez la route depuis votre backend, ou utilisez le tableau de bord hébergé. |
 | `Could not read the statistics: fetch failed` | Erreur réseau, échec DNS, serveur injoignable ou échec TLS. | Vérifiez l’URL ; lancez `curl` sur la même URL depuis la même machine. |
 | `Could not read the statistics: the server answered 401` | Le backend exige une clé et `--key` manque ou est incorrect. | Passez `--key <api-key>`. |
 | `Could not read the statistics: the server answered 500` | Erreur du backend. | Consultez les journaux du backend. |

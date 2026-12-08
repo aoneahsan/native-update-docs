@@ -12,7 +12,7 @@ last_update:
 
 **`native-update monitor` lê a rota `/api/stats` de um backend que você opera, mostra a versão atual, o canal, os downloads totais e do dia, as instalações ativas e a atividade recente, e encerra.** Rode de novo para ver números atualizados.
 
-Quem serve essa rota é você, no formato abaixo. O serviço hospedado, o `native-update server start` e os modelos do `backend create` não têm uma rota `/api/stats`; no serviço hospedado, o painel mostra esses números e se atualiza sozinho conforme as builds e os trabalhos avançam.
+Quem serve essa rota é você, no formato abaixo. O serviço hospedado, o `native-update server start` e o servidor do `backend create` não têm uma rota `/api/stats`; no serviço hospedado, o painel mostra esses números e se atualiza sozinho conforme as builds e os trabalhos avançam.
 
 O comando só lê: uma requisição HTTP `GET`, a saída no seu terminal, código de saída `0` em caso de sucesso e `1` em qualquer falha.
 
@@ -99,7 +99,7 @@ Até a versão 5.0.3, o `monitor` consultava de novo a cada cinco segundos. Um t
 | Erro | Causa | Solução |
 |---|---|---|
 | `Error: --server URL is required` | Falta `--server`. | Passe a opção: `--server https://your-backend.example.com`. |
-| `<url> has no /api/stats route.` | O backend respondeu 404. O serviço hospedado, o `server start` e os modelos do `backend create` não têm essa rota. | Sirva a rota no seu backend ou use o painel hospedado. |
+| `<url> has no /api/stats route.` | O backend respondeu 404. O serviço hospedado, o `server start` e o servidor do `backend create` não têm essa rota. | Sirva a rota no seu backend ou use o painel hospedado. |
 | `Could not read the statistics: fetch failed` | Erro de rede, falha de DNS, servidor inacessível ou falha de TLS. | Confira a URL; teste com `curl` na mesma máquina. |
 | `Could not read the statistics: the server answered 401` | O backend exige uma chave e `--key` está ausente ou incorreta. | Passe `--key <api-key>`. |
 | `Could not read the statistics: the server answered 500` | Erro do backend. | Veja os logs do backend. |

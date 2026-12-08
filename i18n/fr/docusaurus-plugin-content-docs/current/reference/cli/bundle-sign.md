@@ -4,7 +4,7 @@ title: bundle sign — Signer un bundle OTA avec votre clé privée
 description: "native-update bundle sign crée une signature RSA-SHA256 dans un fichier JSON .sig local. La CLI téléverse sa valeur avec le bundle, puis l’appareil vérifie la signature des métadonnées de mise à jour."
 keywords: [native-update bundle sign, signature RSA-SHA256 OTA, signature bundle Capacitor, fichier sig native-update]
 last_update:
-  date: 2026-12-01
+  date: 2026-12-08
   author: Native Update team
 ---
 
@@ -116,7 +116,7 @@ Next steps:
 
 ## Fournir la signature dans les métadonnées du build
 
-Gardez le fichier `.sig` à côté du ZIP signé lors de `native-update deploy`. La CLI le lit automatiquement ; vous pouvez aussi fournir son chemin avec `--signature`. Le service hébergé enregistre la valeur sur le build et la renvoie dans les métadonnées de vérification. Un backend personnalisé doit faire de même ; il n’a pas besoin de servir un fichier `.sig` distinct. Consultez [`backend create`](./backend-create) pour les limites de son squelette.
+Gardez le fichier `.sig` à côté du ZIP signé lors de `native-update deploy`. La CLI le lit automatiquement ; vous pouvez aussi fournir son chemin avec `--signature`. Le service hébergé enregistre la valeur sur le build et la renvoie dans les métadonnées de vérification. Un backend personnalisé doit faire de même ; il n’a pas besoin de servir un fichier `.sig` distinct. Le serveur créé par [`backend create`](./backend-create) signe lui-même chaque téléversement et renvoie la signature dans la vérification.
 
 Si la signature est obligatoire et que les métadonnées ne contiennent pas de signature valide, l’appareil rejette le bundle.
 

@@ -4,7 +4,7 @@ title: init — native-updateの設定ファイルを作る
 description: native-update initはアプリID、サーバーURL、アプリAPIキー、既定のチャネルを尋ね、native-update.config.jsを生成します。--exampleを付けると動作する連携コードの例も作成します。
 keywords: [native-update init, Capacitor OTA設定, native-update.config.js, native-update導入]
 last_update:
-  date: 2026-05-11
+  date: 2026-12-08
   author: Native Update team
 ---
 
@@ -23,7 +23,7 @@ npx native-update init [options]
 | オプション | 既定値 | 説明 |
 |---|---|---|
 | `--example` | `false` | 更新確認、ダウンロード、ステージングを行う`native-update-example.js`も作成します。 |
-| `--backend <type>` | `custom` | 最後の「Next steps」に表示する案内を切り替えます。`custom`、`express`、`firebase`、`vercel`を指定できます。`custom`以外では、次に`backend create <type>`を実行するよう案内します。 |
+| `--backend <type>` | `custom` | 最後の「Next steps」の一覧だけを変えます。`express`では`backend create express`を実行する手順が加わり、`custom`では何も加わりません。`firebase`と`vercel`では、これらのテンプレートが5.0.4で廃止されたことを知らせる通知が表示されます。 |
 | `-h, --help` | — | ヘルプを表示して終了します。 |
 
 ## 対話式の入力項目
@@ -102,7 +102,7 @@ npx native-update keys generate --type rsa --size 4096
 # 3. Import the config wherever you boot the plugin in your app
 ```
 
-`--backend express`（または`firebase`、`vercel`）を指定すると、CLIは`npx native-update backend create <type>`も案内します。ひな形は本番運用可能なサービスではなく出発点なので、先に[backend create](./backend-create)を読んでください。
+`--backend express`を指定すると、CLIは`npx native-update backend create express`も案内します。このコマンドは動作するセルフホスト型の更新サーバーを生成します。設定方法は[backend create](./backend-create)で説明しています。
 
 ## 注意点と制限
 

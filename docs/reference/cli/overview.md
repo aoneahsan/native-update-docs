@@ -1,7 +1,7 @@
 ---
 sidebar_position: 1
 title: CLI — Overview
-description: The native-update CLI ships with the npm package and provides project bootstrap, key-pair generation, bundle creation, signing, verification, a local dev server, deployment monitoring, and backend scaffolds. Read this first.
+description: The native-update CLI ships with the npm package and provides project bootstrap, key-pair generation, bundle creation, signing, verification, a local dev server, deployment monitoring, and a self-hosted update server. Read this first.
 keywords: [native-update cli, capacitor cli, ota bundle cli, native-update commands, bundle signing cli]
 last_update:
   date: 2026-12-08
@@ -10,7 +10,7 @@ last_update:
 
 # CLI — Overview
 
-**The `native-update` CLI is a Node.js command-line tool bundled with the plugin's npm package. It scaffolds configuration, generates signing keys, packages web output, signs and verifies bundles, deploys releases to the hosted backend, runs a local update server, monitors a deployed backend, and generates backend scaffolds.** The SDK runs on the device; the CLI runs on your machine and in CI.
+**The `native-update` CLI is a Node.js command-line tool bundled with the plugin's npm package. It scaffolds configuration, generates signing keys, packages web output, signs and verifies bundles, deploys releases to the hosted backend, serves bundles locally for inspection, reads a backend's deployment stats, and writes a self-hosted update server.** The SDK runs on the device; the CLI runs on your machine and in CI.
 
 You do not need a global install. The CLI ships in the `native-update` package's `bin` entry, so `npx native-update <command>` works as soon as `native-update` is listed in your project's `package.json`.
 
@@ -26,7 +26,7 @@ You do not need a global install. The CLI ships in the `native-update` package's
 | Upload and publish a signed bundle to the hosted backend | [`deploy`](./deploy) | Supports rollout percentage and waiting for processing |
 | Run a small Express server that serves generated bundles locally | [`server start`](./server-start) | For inspecting files and metadata; it is not a v5 device update backend |
 | Read deployment stats once from a backend that serves `/api/stats` | [`monitor`](./monitor) | One read, then exit |
-| Generate an Express / Firebase / Vercel backend scaffold | [`backend create`](./backend-create) | **Scaffold, not turn-key** — see warnings on that page |
+| Write a self-hosted Express update server for your own HTTPS host | [`backend create`](./backend-create) | One app, one device key, bundles on disk |
 
 ## Installing the CLI
 
@@ -105,7 +105,7 @@ The CLI never throws to a stack trace in production paths — every error path c
 | Signing keys (`private-<ts>.pem`, `public-<ts>.pem`) | `./keys/` | `keys generate --output <dir>` |
 | Bundle ZIP + metadata JSON | `./update-bundles/` | `bundle create --output <dir>` |
 | Signed bundle copy + `.sig` sidecar | Alongside the input bundle | `bundle sign --output <path>` |
-| Generated backend scaffold | `./native-update-backend/` | `backend create --output <dir>` |
+| Self-hosted update server | `./native-update-backend/` | `backend create express --output <dir>` |
 
 You can rename or move any of these — the device-side SDK does not care where the bundle lived on your build machine, only what URL serves it.
 
@@ -116,7 +116,7 @@ This is the most-asked support question, so it lives in the overview:
 - **The `deploy` command uploads to the hosted backend.** It accepts a bundle and optional signature, then creates the release. The separate `bundle create`, `sign`, and `verify` commands work locally.
 - **It does not call the device-side SDK.** Methods like `NativeUpdate.checkForUpdate()` only exist on a real device or browser; the CLI runs on Node.
 - **It does not edit your `AndroidManifest.xml` or `Info.plist`.** Platform setup is in the [platform guides](/platforms/android) — `init` only writes the JS-side config.
-- **The `backend create` scaffolds are not production-ready.** They are starting points with `TODO[SCAFFOLD-IMPLEMENT-BEFORE-DEPLOY]` markers — see the [`backend create`](./backend-create) page.
+- **`backend create` does not build a multi-app service.** Its server answers the update check for one app with one device key, from one process; accounts, rollout percentages and delta patches belong to the hosted service. See the [`backend create`](./backend-create) page.
 
 ## FAQ
 

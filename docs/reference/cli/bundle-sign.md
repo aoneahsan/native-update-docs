@@ -4,7 +4,7 @@ title: bundle sign — Sign an OTA bundle with your private key
 description: native-update bundle sign creates an RSA-SHA256 signature in a local .sig JSON sidecar. The CLI uploads its signature value with the bundle; the device verifies the signature from update metadata.
 keywords: [native-update bundle sign, rsa sha256 ota signing, capacitor bundle signature, native-update sig sidecar]
 last_update:
-  date: 2026-12-01
+  date: 2026-12-08
   author: Native Update team
 ---
 
@@ -116,7 +116,7 @@ Next steps:
 
 ## Important: provide the signature in build metadata
 
-Keep the `.sig` file beside the signed ZIP when running `native-update deploy`; the CLI reads it automatically or accepts an explicit `--signature` path. The hosted upload stores the signature value on the build and returns it in update-check metadata. A custom backend must do the same; it does not need to serve a separate `.sig` file. See [`backend create`](./backend-create) for the scaffold's limits.
+Keep the `.sig` file beside the signed ZIP when running `native-update deploy`; the CLI reads it automatically or accepts an explicit `--signature` path. The hosted upload stores the signature value on the build and returns it in update-check metadata. A custom backend must do the same; it does not need to serve a separate `.sig` file. The server that [`backend create`](./backend-create) writes signs each upload itself and returns the signature in the check.
 
 If signature verification is required but the update metadata lacks a valid signature, the device rejects the bundle.
 

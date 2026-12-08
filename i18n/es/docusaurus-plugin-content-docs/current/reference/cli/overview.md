@@ -1,7 +1,7 @@
 ---
 sidebar_position: 1
 title: CLI — Descripción general
-description: Comandos de native-update para configurar proyectos, crear y firmar bundles, publicar versiones, inspeccionar archivos y generar estructuras de backend.
+description: Comandos de native-update para configurar proyectos, crear y firmar bundles, publicar versiones, inspeccionar archivos y generar un servidor de actualizaciones propio.
 keywords: [native-update cli, capacitor cli, ota bundle cli, native-update commands, bundle signing cli]
 last_update:
   date: 2026-12-08
@@ -10,7 +10,7 @@ last_update:
 
 # CLI — Descripción general
 
-**El CLI de `native-update` viene con el paquete npm.** Prepara la configuración, genera claves de firma, comprime la salida web, firma y verifica bundles, publica versiones en el backend alojado, inspecciona bundles con un servidor local, consulta estadísticas y genera estructuras de backend. El SDK se ejecuta en el dispositivo; el CLI, en su computadora o CI.
+**El CLI de `native-update` viene con el paquete npm.** Prepara la configuración, genera claves de firma, comprime la salida web, firma y verifica bundles, publica versiones en el backend alojado, sirve bundles en local para inspeccionarlos, consulta las estadísticas de un backend y genera un servidor de actualizaciones propio. El SDK se ejecuta en el dispositivo; el CLI, en su computadora o CI.
 
 No necesita una instalación global. Si `native-update` figura en `package.json`, `npx native-update <command>` ejecuta su entrada `bin`.
 
@@ -26,7 +26,7 @@ No necesita una instalación global. Si `native-update` figura en `package.json`
 | Subir y publicar en el backend alojado | [`deploy`](./deploy) | Porcentaje de distribución y espera opcional al procesamiento. |
 | Servir bundles locales para inspección | [`server start`](./server-start) | **No** implementa el backend de consulta v5 para dispositivos. |
 | Leer una vez las estadísticas de un backend que sirve `/api/stats` | [`monitor`](./monitor) | Una lectura y termina. |
-| Generar archivos Express, Firebase o Vercel | [`backend create`](./backend-create) | Estructura ilustrativa que requiere implementación antes de publicar. |
+| Generar un servidor de actualizaciones Express para su propio host HTTPS | [`backend create`](./backend-create) | Una aplicación, una clave de dispositivo y bundles en disco. |
 
 ## Instalación y ayuda
 
@@ -80,13 +80,13 @@ La salida usa indicadores como `🔨` para crear, `🔏` para firmar, `🔍` par
 | Claves de firma | `./keys/` | `keys generate --output <dir>`. |
 | ZIP y JSON | `./update-bundles/` | `bundle create --output <dir>`. |
 | ZIP firmado y `.sig` | Junto al ZIP de entrada | `bundle sign --output <path>`. |
-| Estructura de backend | `./native-update-backend/` | `backend create --output <dir>`. |
+| Servidor de actualizaciones propio | `./native-update-backend/` | `backend create express --output <dir>`. |
 
 Puede mover estos archivos. Al SDK solo le importa la URL desde la que el servidor entrega el bundle, no la ruta donde se creó.
 
 ## Límites del CLI
 
-`deploy` sube al backend alojado y crea una versión; `bundle create`, `sign` y `verify` operan localmente. El CLI no invoca métodos del SDK del dispositivo como `NativeUpdate.checkForUpdate()`. Tampoco modifica `AndroidManifest.xml` ni `Info.plist`; `init` solo escribe la configuración JavaScript. Consulte las [guías de plataforma](/platforms/android). Los proyectos de `backend create` todavía tienen partes señaladas que debe implementar antes de publicar.
+`deploy` sube al backend alojado y crea una versión; `bundle create`, `sign` y `verify` operan localmente. El CLI no invoca métodos del SDK del dispositivo como `NativeUpdate.checkForUpdate()`. Tampoco modifica `AndroidManifest.xml` ni `Info.plist`; `init` solo escribe la configuración JavaScript. Consulte las [guías de plataforma](/platforms/android). `backend create` no crea un servicio para varias aplicaciones: su servidor responde la consulta de una sola aplicación, con una clave de dispositivo y un solo proceso; las cuentas, los porcentajes de despliegue y los parches delta corresponden al servicio alojado.
 
 ## Preguntas frecuentes
 

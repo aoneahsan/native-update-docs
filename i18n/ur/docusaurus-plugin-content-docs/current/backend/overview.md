@@ -4,7 +4,7 @@ title: "بیک اینڈ — تعارف"
 description: "native-update کو بنڈل کی معلومات اور ZIP فراہم کرنے والا بیک اینڈ چاہیے۔ ہوسٹڈ Native Update سروس یا دستاویزی معاہدے پر عمل کرنے والا اپنا سرور منتخب کریں۔"
 keywords: [native-update backend, capacitor ota backend, hosted ota service, custom ota server, native-update api contract]
 last_update:
-  date: 2026-05-11
+  date: 2026-12-08
   author: Native Update team
 ---
 
@@ -41,7 +41,7 @@ last_update:
 
 ### راستہ B — معاہدے پر عمل کرنے والا آپ کا سرور
 
-ڈیوائس کی جانچ کا راستہ مختصر ہے، مگر پروڈکشن بیک اینڈ میں ہر ایپ کے لیے الگ توثیق، دستخط شدہ فراہمی، پائیدار اسٹوریج، rollout کے مطابق انتخاب اور عملی کنٹرول بھی ضروری ہیں۔ [Node + Express حوالہ جاتی بیک اینڈ](./node-express-minimal) مقامی JSON metadata فائل کے ساتھ v5 جواب کی ساخت دکھاتا ہے، مگر اس میں پروڈکشن کی معلوم خامیاں ہیں۔ [`backend create`](/reference/cli/backend-create) کمانڈ نامکمل ابتدائی ڈھانچا بناتی ہے، چلتی ہوئی v5 سروس نہیں۔
+ڈیوائس کی جانچ کا راستہ مختصر ہے، مگر کئی ایپس سنبھالنے والے بیک اینڈ میں ہر ایپ کے لیے الگ توثیق، پائیدار اسٹوریج، rollout کے مطابق انتخاب اور عملی کنٹرول بھی ضروری ہیں۔ [Node اور Express حوالہ بیک اینڈ](./node-express-minimal) ایک ایپ کی v5 جانچ کا جواب دیتا ہے، ہر اپ لوڈ پر دستخط کرتا ہے اور اپنا انڈیکس مقامی JSON فائل میں رکھتا ہے؛ [`backend create express`](/reference/cli/backend-create) یہی سرور پروجیکٹ میں لکھ دیتا ہے۔
 
 اگر storage، auth اور observability پر مکمل اختیار چاہیے تو اپنا سرور منتخب کریں، مثلاً جب OTA بیک اینڈ پہلے سے موجود سروس کے اندر ہو۔ اس کے عوض بنیادی معاہدے سے آگے کی ہر خصوصیت، جیسے دستخطی کلید کی تبدیلی، فیصد کے حساب سے ترسیل، analytics dashboard اور admin UI، خود بنانی ہوگی۔
 

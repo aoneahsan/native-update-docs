@@ -12,7 +12,7 @@ last_update:
 
 **`native-update monitor` reads the `/api/stats` route of a backend you run, prints the current version, channel, total and today's downloads, active installs and recent activity, and exits.** Run it again for fresh numbers.
 
-The route is yours to serve, in the shape below. The hosted service, `native-update server start` and the `backend create` templates have no `/api/stats` route; on the hosted service the dashboard shows these numbers and updates itself as builds and jobs move.
+The route is yours to serve, in the shape below. The hosted service, `native-update server start` and the `backend create` server have no `/api/stats` route; on the hosted service the dashboard shows these numbers and updates itself as builds and jobs move.
 
 The command is read-only: one HTTP `GET`, output to your terminal, exit code `0` on success and `1` on any failure.
 
@@ -99,7 +99,7 @@ Until version 5.0.3, `monitor` asked again every five seconds. A timer is late b
 | Error | Cause | Fix |
 |---|---|---|
 | `Error: --server URL is required` | `--server` is missing. | Pass it: `--server https://your-backend.example.com`. |
-| `<url> has no /api/stats route.` | The backend answered 404. The hosted service, `server start` and the `backend create` templates have no such route. | Serve the route from your backend, or use the hosted dashboard. |
+| `<url> has no /api/stats route.` | The backend answered 404. The hosted service, `server start` and the `backend create` server have no such route. | Serve the route from your backend, or use the hosted dashboard. |
 | `Could not read the statistics: fetch failed` | Network error, DNS failure, unreachable server or a TLS failure. | Check the URL; `curl` it from the same machine. |
 | `Could not read the statistics: the server answered 401` | The backend wants a key and `--key` is missing or wrong. | Pass `--key <api-key>`. |
 | `Could not read the statistics: the server answered 500` | Backend error. | Read the backend's logs. |

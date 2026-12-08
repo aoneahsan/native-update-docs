@@ -4,7 +4,7 @@ title: init — Crear la configuración de Native Update
 description: native-update init crea native-update.config.js tras pedir el identificador de la aplicación, URL del servidor, clave de API y canal. --example también genera un ejemplo de integración.
 keywords: [native-update init, configuración ota para capacitor, native-update.config.js, instalar native update]
 last_update:
-  date: 2026-05-11
+  date: 2026-12-08
   author: Equipo de Native Update
 ---
 
@@ -23,7 +23,7 @@ npx native-update init [options]
 | Opción | Valor inicial | Descripción |
 |---|---|---|
 | `--example` | `false` | Crea también `native-update-example.js` con una secuencia funcional para consultar, descargar y preparar una actualización. |
-| `--backend <type>` | `custom` | Cambia la sugerencia de los siguientes pasos. Usa `custom`, `express`, `firebase` o `vercel`. Si no elige `custom`, la CLI sugiere ejecutar después `backend create <type>`. |
+| `--backend <type>` | `custom` | Solo cambia la lista de siguientes pasos del final. `express` añade un paso para ejecutar `backend create express`; `custom` no añade nada. `firebase` y `vercel` muestran un aviso de que esas plantillas se retiraron en la versión 5.0.4. |
 | `-h, --help` | — | Muestra la ayuda y termina. |
 
 ## Preguntas interactivas
@@ -102,7 +102,7 @@ npx native-update keys generate --type rsa --size 4096
 # 3. Importa la configuración donde arranca el plugin en tu aplicación
 ```
 
-Si usó `--backend express`, `firebase` o `vercel`, la CLI también sugerirá `npx native-update backend create <type>`. Lee primero la [guía de backend create](./backend-create): las plantillas son un punto de partida, no servidores preparados para producción.
+Si usó `--backend express`, la CLI también sugiere ejecutar `npx native-update backend create express`, que genera un servidor de actualizaciones propio y funcional. La página [backend create](./backend-create) explica cómo configurarlo.
 
 ## Notas y límites
 

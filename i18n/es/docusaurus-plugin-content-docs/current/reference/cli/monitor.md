@@ -12,7 +12,7 @@ last_update:
 
 **`native-update monitor` lee la ruta `/api/stats` de un backend que usted opera, muestra la versión y el canal actuales, las descargas totales y del día, las instalaciones activas y la actividad reciente, y termina.** Vuelva a ejecutarlo para obtener cifras nuevas.
 
-Esa ruta la sirve usted, con el formato que se indica más abajo. El servicio alojado, `native-update server start` y las plantillas de `backend create` no tienen una ruta `/api/stats`; en el servicio alojado, el panel muestra estas cifras y se actualiza solo a medida que avanzan los paquetes y los trabajos.
+Esa ruta la sirve usted, con el formato que se indica más abajo. El servicio alojado, `native-update server start` y el servidor de `backend create` no tienen una ruta `/api/stats`; en el servicio alojado, el panel muestra estas cifras y se actualiza solo a medida que avanzan los paquetes y los trabajos.
 
 El comando solo lee: una solicitud HTTP `GET`, la salida en su terminal, código de salida `0` si todo sale bien y `1` ante cualquier fallo.
 
@@ -99,7 +99,7 @@ Hasta la versión 5.0.3, `monitor` volvía a consultar cada cinco segundos. Un t
 | Error | Causa | Solución |
 |---|---|---|
 | `Error: --server URL is required` | Falta `--server`. | Páselo: `--server https://your-backend.example.com`. |
-| `<url> has no /api/stats route.` | El backend respondió 404. El servicio alojado, `server start` y las plantillas de `backend create` no tienen esa ruta. | Sirva la ruta desde su backend o use el panel alojado. |
+| `<url> has no /api/stats route.` | El backend respondió 404. El servicio alojado, `server start` y el servidor de `backend create` no tienen esa ruta. | Sirva la ruta desde su backend o use el panel alojado. |
 | `Could not read the statistics: fetch failed` | Error de red, fallo de DNS, servidor inalcanzable o fallo de TLS. | Revise la URL; pruébela con `curl` desde la misma máquina. |
 | `Could not read the statistics: the server answered 401` | El backend exige una clave y `--key` falta o es incorrecta. | Pase `--key <api-key>`. |
 | `Could not read the statistics: the server answered 500` | Error del backend. | Revise los registros del backend. |

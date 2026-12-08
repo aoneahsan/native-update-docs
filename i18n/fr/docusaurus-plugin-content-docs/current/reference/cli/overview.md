@@ -10,7 +10,7 @@ last_update:
 
 # CLI — présentation
 
-**La CLI `native-update` est fournie avec le package npm.** Elle crée la configuration d’un projet, génère les clés, prépare et signe les bundles, vérifie leurs signatures, publie sur le service hébergé, sert des fichiers localement, surveille un serveur et crée des ébauches de backend. Le SDK s’exécute sur l’appareil ; la CLI, sur votre machine ou dans la CI.
+**La CLI `native-update` est fournie avec le package npm.** Elle crée la configuration d’un projet, génère les clés, prépare et signe les bundles, vérifie leurs signatures, publie sur le service hébergé, sert les bundles en local pour les examiner, lit les statistiques de déploiement d’un serveur et écrit un serveur de mise à jour auto-hébergé. Le SDK s’exécute sur l’appareil ; la CLI, sur votre machine ou dans la CI.
 
 Une installation globale n’est pas nécessaire. Dès que `native-update` figure dans votre `package.json`, appelez `npx native-update <command>`.
 
@@ -26,7 +26,7 @@ Une installation globale n’est pas nécessaire. Dès que `native-update` figur
 | Téléverser et publier sur le service hébergé | [`deploy`](./deploy) | Pourcentage de diffusion et attente du traitement. |
 | Servir localement des fichiers préparés | [`server start`](./server-start) | Inspection locale ; ce serveur n’implémente pas le backend d’appareil v5. |
 | Lire une fois les statistiques d’un backend qui sert `/api/stats` | [`monitor`](./monitor) | Une lecture, puis fin. |
-| Créer une ébauche Express, Firebase ou Vercel | [`backend create`](./backend-create) | Point de départ à compléter, pas un service prêt à publier. |
+| Écrire un serveur de mise à jour Express auto-hébergé pour votre propre hôte HTTPS | [`backend create`](./backend-create) | Une application, une clé d’appareil, des bundles sur disque. |
 
 ## Installer la CLI
 
@@ -95,7 +95,7 @@ Les lignes de statut portent un pictogramme coloré : `🔨` pour la création
 | Clés de signature | `./keys/` | `keys generate --output <dir>` |
 | ZIP et métadonnées | `./update-bundles/` | `bundle create --output <dir>` |
 | Copie signée et fichier `.sig` | À côté du ZIP fourni | `bundle sign --output <path>` |
-| Ébauche de backend | `./native-update-backend/` | `backend create --output <dir>` |
+| Serveur de mise à jour auto-hébergé | `./native-update-backend/` | `backend create express --output <dir>` |
 
 Vous pouvez déplacer ces fichiers. Sur l’appareil, le SDK ne dépend que de l’URL qui sert le bundle, pas du dossier utilisé par la CI.
 
@@ -104,7 +104,7 @@ Vous pouvez déplacer ces fichiers. Sur l’appareil, le SDK ne dépend que de l
 - `deploy` publie sur le service hébergé ; `bundle create`, `sign` et `verify` fonctionnent localement.
 - La CLI n’appelle pas le SDK sur l’appareil. `NativeUpdate.checkForUpdate()` s’exécute dans l’application, pas sous Node.
 - `init` n’édite ni `AndroidManifest.xml` ni `Info.plist`. Suivez les [guides de plateforme](/platforms/android).
-- Les projets produits par `backend create` sont **incomplets**. Le code contient des repères `TODO[SCAFFOLD-IMPLEMENT-BEFORE-DEPLOY]` ; consultez la [référence de la commande](./backend-create) avant toute publication.
+- `backend create` **ne crée pas un service multi-applications.** Son serveur répond à la vérification de mise à jour pour une seule application, avec une clé d’appareil et un seul processus ; les comptes, les pourcentages de déploiement et les correctifs delta relèvent du service hébergé. Consultez la [référence de la commande](./backend-create).
 
 ## Questions fréquentes
 

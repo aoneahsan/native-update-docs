@@ -4,7 +4,7 @@ title: bundle sign — Assine um pacote OTA com sua chave privada
 description: O comando native-update bundle sign cria uma assinatura RSA-SHA256 em um arquivo JSON .sig local. A CLI envia o valor da assinatura com o pacote; o dispositivo a verifica nos metadados da atualização.
 keywords: [native-update bundle sign, rsa sha256 ota signing, capacitor bundle signature, native-update sig sidecar]
 last_update:
-  date: 2026-12-01
+  date: 2026-12-08
   author: Native Update team
 ---
 
@@ -116,7 +116,7 @@ Next steps:
 
 ## Inclua a assinatura nos metadados da compilação {#important-provide-the-signature-in-build-metadata}
 
-Mantenha o `.sig` ao lado do ZIP assinado ao executar `native-update deploy`. A CLI o lê automaticamente ou aceita um caminho explícito em `--signature`. O serviço hospedado armazena o valor da assinatura na compilação e o devolve nos metadados da verificação de atualização. Um backend próprio deve fazer o mesmo; ele não precisa servir um arquivo `.sig` separado. Consulte [`backend create`](./backend-create) para conhecer os limites do esqueleto gerado.
+Mantenha o `.sig` ao lado do ZIP assinado ao executar `native-update deploy`. A CLI o lê automaticamente ou aceita um caminho explícito em `--signature`. O serviço hospedado armazena o valor da assinatura na compilação e o devolve nos metadados da verificação de atualização. Um backend próprio deve fazer o mesmo; ele não precisa servir um arquivo `.sig` separado. O servidor que [`backend create`](./backend-create) gera assina cada envio por conta própria e devolve a assinatura na consulta.
 
 Se a verificação de assinatura for obrigatória e os metadados não tiverem uma assinatura válida, o dispositivo rejeita o pacote.
 

@@ -1,7 +1,7 @@
 ---
 sidebar_position: 1
 title: CLI — Visão geral
-description: A CLI do native-update acompanha o pacote npm e configura projetos, gera chaves, cria, assina e verifica pacotes, inicia um servidor local, acompanha implantações e gera esqueletos de backend.
+description: A CLI do native-update acompanha o pacote npm e configura projetos, gera chaves, cria, assina e verifica pacotes, serve pacotes localmente para inspeção, lê estatísticas de implantação e gera um servidor de atualizações próprio.
 keywords: [native-update cli, capacitor cli, ota bundle cli, native-update commands, bundle signing cli]
 last_update:
   date: 2026-12-08
@@ -10,7 +10,7 @@ last_update:
 
 # CLI — Visão geral
 
-**A CLI do `native-update` é uma ferramenta Node.js incluída no pacote npm do plugin.** Ela cria arquivos de configuração, gera chaves de assinatura, empacota o resultado web, assina e verifica pacotes, publica versões no backend hospedado, inicia um servidor local, acompanha um backend implantado e gera esqueletos de backend. O SDK roda no dispositivo; a CLI roda no seu computador ou em CI.
+**A CLI do `native-update` é uma ferramenta Node.js incluída no pacote npm do plugin.** Ela cria arquivos de configuração, gera chaves de assinatura, empacota o resultado web, assina e verifica pacotes, publica versões no backend hospedado, serve pacotes localmente para inspeção, lê as estatísticas de implantação de um backend e gera um servidor de atualizações próprio. O SDK roda no dispositivo; a CLI roda no seu computador ou em CI.
 
 Não é necessária uma instalação global. O executável vem no campo `bin` do pacote `native-update`; `npx native-update <command>` funciona assim que o pacote entra nas dependências do projeto.
 
@@ -26,7 +26,7 @@ Não é necessária uma instalação global. O executável vem no campo `bin` do
 | Enviar e publicar um pacote assinado | [`deploy`](./deploy) | Permite definir a porcentagem de distribuição e aguardar o processamento. |
 | Servir pacotes gerados localmente com Express | [`server start`](./server-start) | Para inspecionar arquivos e metadados; não é um backend v5 de atualização de dispositivos. |
 | Ler uma vez as estatísticas de um backend que serve `/api/stats` | [`monitor`](./monitor) | Uma leitura e encerra. |
-| Gerar um esqueleto Express, Firebase ou Vercel | [`backend create`](./backend-create) | **Esqueleto, não solução pronta**; leia os avisos da página. |
+| Gerar um servidor de atualizações Express próprio para o seu host HTTPS | [`backend create`](./backend-create) | Um aplicativo, uma chave de dispositivo, pacotes em disco |
 
 ## Instalação {#installing-the-cli}
 
@@ -105,7 +105,7 @@ Em produção, a CLI captura os erros e mostra uma mensagem legível antes de `p
 | Chaves (`private-<ts>.pem`, `public-<ts>.pem`) | `./keys/` | `keys generate --output <dir>` |
 | ZIP e JSON de metadados | `./update-bundles/` | `bundle create --output <dir>` |
 | Cópia assinada e arquivo `.sig` | Ao lado do pacote de entrada | `bundle sign --output <path>` |
-| Esqueleto de backend | `./native-update-backend/` | `backend create --output <dir>` |
+| Servidor de atualizações próprio | `./native-update-backend/` | `backend create express --output <dir>` |
 
 Você pode mover ou renomear esses arquivos. O SDK no dispositivo só precisa saber a URL que serve o pacote, não o caminho usado na máquina de compilação.
 
@@ -114,7 +114,7 @@ Você pode mover ou renomear esses arquivos. O SDK no dispositivo só precisa sa
 - **`deploy` envia arquivos ao backend hospedado.** Aceita um pacote e uma assinatura opcional e cria a versão. `bundle create`, `sign` e `verify` operam localmente.
 - **Ela não chama o SDK do dispositivo.** Métodos como `NativeUpdate.checkForUpdate()` existem no dispositivo ou navegador; a CLI roda no Node.
 - **Ela não altera `AndroidManifest.xml` nem `Info.plist`.** Os [guias de plataforma](/platforms/android) cobrem essas configurações. `init` escreve apenas a configuração JavaScript.
-- **Os esqueletos de `backend create` não estão prontos para produção.** Eles contêm marcadores `TODO[SCAFFOLD-IMPLEMENT-BEFORE-DEPLOY]`. Consulte a página de [`backend create`](./backend-create).
+- **`backend create` não cria um serviço para vários aplicativos.** O servidor dele responde à consulta de atualização de um único aplicativo, com uma chave de dispositivo, em um único processo; contas, porcentagens de lançamento gradual e patches delta pertencem ao serviço hospedado. Consulte a página de [`backend create`](./backend-create).
 
 ## Perguntas frequentes {#faq}
 

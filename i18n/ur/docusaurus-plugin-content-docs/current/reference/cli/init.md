@@ -4,7 +4,7 @@ title: "init — native-update ترتیب کی ابتدائی فائل بنائ�
 description: "native-update init، ایپ ID، سرور URL، ایپ API کلید اور پہلے سے طے شدہ چینل پوچھ کر native-update.config.js بناتا ہے۔ اختیاری --example سے کام کرنے والی مثال بھی بنتی ہے۔"
 keywords: [native-update init, capacitor ota config, native-update.config.js, native-update setup]
 last_update:
-  date: 2026-05-11
+  date: 2026-12-08
   author: Native Update team
 ---
 
@@ -23,7 +23,7 @@ npx native-update init [options]
 | Flag | پہلے سے طے شدہ قدر | وضاحت |
 |---|---|---|
 | `--example` | `false` | کام کرنے والی check، download اور stage ترتیب کے ساتھ `native-update-example.js` بھی بناتا ہے۔ |
-| `--backend <type>` | `custom` | آخر میں «اگلے مراحل» کی تجویز کے لیے اشارہ۔ `custom`، `express`، `firebase` یا `vercel` استعمال کریں۔ `custom` کے علاوہ CLI اگلے مرحلے میں `backend create <type>` چلانے کی تجویز دیتا ہے۔ |
+| `--backend <type>` | `custom` | صرف آخر کی «اگلے مراحل» فہرست بدلتا ہے۔ `express` پر `backend create express` چلانے کا ایک مرحلہ شامل ہوتا ہے؛ `custom` پر کچھ شامل نہیں ہوتا۔ `firebase` اور `vercel` پر اطلاع دکھائی جاتی ہے کہ یہ templates 5.0.4 میں ہٹا دیے گئے۔ |
 | `-h, --help` | — | مدد دکھا کر بند ہوتا ہے۔ |
 
 ## پوچھے جانے والے سوالات
@@ -102,7 +102,7 @@ npx native-update keys generate --type rsa --size 4096
 # 3. Import the config wherever you boot the plugin in your app
 ```
 
-`--backend express` (یا `firebase` / `vercel`) دینے پر CLI، `npx native-update backend create <type>` کی تجویز بھی دیتا ہے۔ پہلے [backend create](./backend-create) کا صفحہ دیکھیں؛ اس کی ابتدائی فائلیں production کے لیے تیار سروس نہیں ہیں۔
+`--backend express` دینے پر CLI، `npx native-update backend create express` کی تجویز بھی دیتا ہے، جو چلتا ہوا اپنا اپ ڈیٹ سرور لکھتا ہے۔ اس کا سیٹ اپ [backend create](./backend-create) کے صفحے پر ہے۔
 
 ## نوٹس اور حدود
 

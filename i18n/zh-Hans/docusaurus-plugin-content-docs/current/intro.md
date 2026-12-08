@@ -4,7 +4,7 @@ title: 简介
 description: native-update 是 Capacitor 插件，提供 OTA Web 更新包、商店版本检查、原生评价提示和后台更新检查。
 keywords: [capacitor, native-update, OTA, live updates, hot reload, app updates, in-app updates, app review, code-push alternative]
 last_update:
-  date: 2026-12-01
+  date: 2026-12-08
   author: Native Update team
 ---
 
@@ -31,7 +31,7 @@ last_update:
 
 - **Capacitor 应用团队：**希望在 Capacitor 9 上获得类似 CodePush 的 OTA 更新，而不依赖 Microsoft 已弃用的 App Center。
 - **使用 React、Vue、Angular 或原生 JavaScript 的 Capacitor 应用：**SDK 不绑定前端框架，示例按框架提供。
-- **想自行运行更新服务器的团队：**HTTP 契约已完整记录，CLI 可生成供您继续开发的起始服务器。
+- **想自行运行更新服务器的团队：**HTTP 契约已完整记录，CLI 可生成一个实现该契约的小型 Express 服务器。
 - **想使用托管服务的团队：**同一 SDK 只需更改配置即可连接[Native Update 服务](https://nativeupdate.aoneahsan.com)。
 
 ## 它不能做什么？

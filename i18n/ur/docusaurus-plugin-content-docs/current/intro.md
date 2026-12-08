@@ -4,7 +4,7 @@ title: "تعارف"
 description: "native-update، Capacitor پلگ اِن ہے جو ایپ دوبارہ بنائے یا اسٹور میں جمع کرائے بغیر موبائل ایپس کو JavaScript بنڈل کی OTA اپ ڈیٹس، اسٹور اپ ڈیٹ prompts اور native review prompts دیتا ہے۔"
 keywords: [capacitor, native-update, OTA, live updates, hot reload, app updates, in-app updates, app review, code-push alternative]
 last_update:
-  date: 2026-12-01
+  date: 2026-12-08
   author: Native Update team
 ---
 
@@ -31,7 +31,7 @@ Capacitor استعمال نہیں کرتے؟ یہی اکاؤنٹ، پلان او
 
 - **Capacitor ایپ ٹیمیں** جو Microsoft کے پرانے AppCenter پر انحصار کے بغیر Capacitor 9 پر CodePush جیسی OTA چاہتی ہیں۔
 - **React، Vue، Angular اور عام JavaScript والی Capacitor ایپس**؛ SDK کسی مخصوص framework کا پابند نہیں، مگر مثالیں مختلف frameworks کے لیے ہیں۔
-- **اپنا اپ ڈیٹ سرور چلانے والی ٹیمیں**؛ HTTP معاہدہ مکمل دستاویزی ہے اور CLI ابتدائی سرور بناتا ہے۔
+- **اپنا اپ ڈیٹ سرور چلانے والی ٹیمیں**؛ HTTP معاہدہ مکمل دستاویزی ہے اور CLI ایک چھوٹا Express سرور لکھتا ہے جو اس معاہدے کا جواب دیتا ہے۔
 - **ہوسٹڈ سروس چاہنے والی ٹیمیں**؛ ایک config تبدیلی سے یہی SDK [Native Update سروس](https://nativeupdate.aoneahsan.com) سے رابطہ کرتا ہے۔
 
 ## اس کی حدود

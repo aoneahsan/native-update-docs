@@ -4,7 +4,7 @@ title: init — 生成 native-update 配置
 description: native-update init 通过交互式提示收集应用 ID、服务器 URL、应用 API 密钥和默认渠道，生成 native-update.config.js；可选的 --example 会写入集成示例。
 keywords: [native-update init, capacitor ota 配置, native-update.config.js, native-update 设置]
 last_update:
-  date: 2026-05-11
+  date: 2026-12-08
   author: Native Update team
 ---
 
@@ -23,7 +23,7 @@ npx native-update init [options]
 | 选项 | 默认值 | 说明 |
 |---|---|---|
 | `--example` | `false` | 同时创建 `native-update-example.js`，展示检测、下载和暂存流程。 |
-| `--backend <type>` | `custom` | 影响末尾的「后续步骤」提示。可选 `custom`、`express`、`firebase` 或 `vercel`。选择其他值时，CLI 会建议接着运行 `backend create <type>`。 |
+| `--backend <type>` | `custom` | 只影响末尾的「后续步骤」列表。`express` 会加入一步：运行 `backend create express`；`custom` 不加入任何步骤。`firebase` 和 `vercel` 会显示通知，说明这些模板已在 5.0.4 中停用。 |
 | `-h, --help` | — | 打印帮助并退出。 |
 
 ## 交互式提示
@@ -102,7 +102,7 @@ npx native-update keys generate --type rsa --size 4096
 # 3. Import the config wherever you boot the plugin in your app
 ```
 
-如果传入 `--backend express`（或 `firebase`、`vercel`），CLI 还会建议运行 `npx native-update backend create <type>`。请先阅读 [backend create](./backend-create)：生成的项目只是起点，并非可直接投入生产的服务。
+如果传入 `--backend express`，CLI 还会建议运行 `npx native-update backend create express`，它会生成一个可运行的自托管更新服务器。配置方法见 [backend create](./backend-create)。
 
 ## 说明与限制
 

@@ -1,7 +1,7 @@
 ---
 sidebar_position: 1
 title: "CLI — تعارف"
-description: "native-update CLI، npm پیکیج کے ساتھ آتا ہے۔ یہ پروجیکٹ ترتیب، کلیدیں، بنڈل بنانا، دستخط اور تصدیق، مقامی dev سرور، تعیناتی کی نگرانی اور بیک اینڈ کی ابتدائی فائلیں فراہم کرتا ہے۔"
+description: "native-update CLI، npm پیکیج کے ساتھ آتا ہے۔ یہ پروجیکٹ ترتیب، کلیدیں، بنڈل بنانا، دستخط اور تصدیق، بنڈلز کا مقامی معائنہ، تعیناتی کے اعداد و شمار اور اپنا اپ ڈیٹ سرور فراہم کرتا ہے۔"
 keywords: [native-update cli, capacitor cli, ota bundle cli, native-update commands, bundle signing cli]
 last_update:
   date: 2026-12-08
@@ -10,7 +10,7 @@ last_update:
 
 # CLI — تعارف
 
-**`native-update` CLI، پلگ اِن کے npm پیکیج میں شامل Node.js command-line tool ہے۔ یہ ترتیب کی ابتدائی فائل بناتا، دستخطی کلیدیں تیار کرتا، ویب build کا بنڈل بناتا، اس پر دستخط اور تصدیق کرتا، ہوسٹڈ بیک اینڈ پر ریلیز بھیجتا، مقامی اپ ڈیٹ سرور چلاتا، تعیناتی کی نگرانی کرتا اور بیک اینڈ کی ابتدائی فائلیں بناتا ہے۔** SDK ڈیوائس پر چلتا ہے؛ CLI آپ کی مشین اور CI میں۔
+**`native-update` CLI، پلگ اِن کے npm پیکیج میں شامل Node.js command-line tool ہے۔ یہ ترتیب کی ابتدائی فائل بناتا، دستخطی کلیدیں تیار کرتا، ویب build کا بنڈل بناتا، اس پر دستخط اور تصدیق کرتا، ہوسٹڈ بیک اینڈ پر ریلیز بھیجتا، معائنے کے لیے بنڈل مقامی طور پر پیش کرتا، کسی بیک اینڈ سے تعیناتی کے اعداد و شمار پڑھتا اور اپنا اپ ڈیٹ سرور لکھتا ہے۔** SDK ڈیوائس پر چلتا ہے؛ CLI آپ کی مشین اور CI میں۔
 
 عالمی تنصیب ضروری نہیں۔ CLI، `native-update` پیکیج کے `bin` entry میں ہے؛ پروجیکٹ کے `package.json` میں `native-update` ہوتے ہی `npx native-update <command>` چلتا ہے۔
 
@@ -26,7 +26,7 @@ last_update:
 | دستخط شدہ بنڈل ہوسٹڈ بیک اینڈ پر شائع کرنا | [`deploy`](./deploy) | ترسیل کا فیصد اور processing کے انتظار کی سہولت |
 | بنے ہوئے بنڈل مقامی طور پر فراہم کرنے والا چھوٹا Express سرور | [`server start`](./server-start) | فائلوں اور metadata کے معائنے کے لیے؛ یہ v5 ڈیوائس اپ ڈیٹ بیک اینڈ نہیں |
 | `/api/stats` والے بیک اینڈ سے تعیناتی کے اعداد ایک بار پڑھنا | [`monitor`](./monitor) | ایک بار پڑھ کر بند |
-| Express، Firebase یا Vercel بیک اینڈ کی ابتدائی فائلیں | [`backend create`](./backend-create) | **صرف ابتدائی ڈھانچا**؛ صفحے کی احتیاطی ہدایات دیکھیں |
+| اپنے HTTPS ہوسٹ کے لیے اپنا Express اپ ڈیٹ سرور لکھیں | [`backend create`](./backend-create) | ایک ایپ، ایک ڈیوائس کلید، بنڈل ڈسک پر |
 
 ## CLI نصب کرنا
 
@@ -105,7 +105,7 @@ production راستوں میں CLI stack trace کے ساتھ نہیں گرتا؛
 | دستخطی کلیدیں (`private-<ts>.pem`، `public-<ts>.pem`) | `./keys/` | `keys generate --output <dir>` |
 | بنڈل ZIP اور metadata JSON | `./update-bundles/` | `bundle create --output <dir>` |
 | دستخط شدہ بنڈل اور `.sig` | input بنڈل کے ساتھ | `bundle sign --output <path>` |
-| بیک اینڈ کی ابتدائی فائلیں | `./native-update-backend/` | `backend create --output <dir>` |
+| اپنا اپ ڈیٹ سرور | `./native-update-backend/` | `backend create express --output <dir>` |
 
 یہ فائلیں بعد میں کہیں بھی لے جا سکتے ہیں۔ ڈیوائس کے SDK کو build مشین پر بنڈل کا مقام نہیں، صرف اسے فراہم کرنے والا URL چاہیے۔
 
@@ -116,7 +116,7 @@ production راستوں میں CLI stack trace کے ساتھ نہیں گرتا؛
 - **`deploy` ہوسٹڈ بیک اینڈ پر اپ لوڈ کرتا ہے۔** یہ بنڈل اور اختیاری دستخط لیتا، پھر ریلیز بناتا ہے۔ `bundle create`، `sign` اور `verify` الگ مقامی کمانڈز ہیں۔
 - **یہ ڈیوائس کے SDK کی کال نہیں کرتا۔** `NativeUpdate.checkForUpdate()` جیسے methods صرف ڈیوائس یا براؤزر میں ہیں؛ CLI، Node پر چلتا ہے۔
 - **یہ `AndroidManifest.xml` یا `Info.plist` نہیں بدلتا۔** پلیٹ فارم کی ترتیب [پلیٹ فارم رہنمائی](/platforms/android) میں ہے؛ `init` صرف JavaScript config لکھتا ہے۔
-- **`backend create` کی ابتدائی فائلیں production کے لیے تیار نہیں۔** ان میں `TODO[SCAFFOLD-IMPLEMENT-BEFORE-DEPLOY]` نشان ہیں؛ [`backend create`](./backend-create) دیکھیں۔
+- **`backend create` کئی ایپس کی سروس نہیں بناتا۔** اس کا سرور ایک process سے، ایک ڈیوائس کلید کے ساتھ، ایک ایپ کی اپ ڈیٹ جانچ کا جواب دیتا ہے؛ اکاؤنٹس، rollout فیصد اور ڈیلٹا پیچ ہوسٹڈ سروس کا حصہ ہیں۔ [`backend create`](./backend-create) دیکھیں۔
 
 ## عام سوالات
 
