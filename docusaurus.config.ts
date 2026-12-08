@@ -152,8 +152,10 @@ const POSTS_BLOG: PluginConfig = [
     // A post's last update comes from git: shown under the post, and its sitemap lastmod.
     showLastUpdateTime: true,
     showLastUpdateAuthor: false,
-    // Every author is defined once, in posts/authors.yml; a tag needs a posts/tags.yml first.
+    // Every author is defined once, in posts/authors.yml. No tag pages (SA-P32): posts/tags.yml stays empty, so a
+    // `tags` line is an undefined tag and stops the build; a missing posts/tags.yml stops it too.
     onInlineAuthors: 'throw',
+    tags: 'tags.yml',
     onInlineTags: 'throw',
     onUntruncatedBlogPosts: 'throw',
     rehypePlugins: [rehypeLinkLaw],
@@ -349,7 +351,9 @@ const config: Config = {
           showLastUpdateTime: true,
           showLastUpdateAuthor: false,
           breadcrumbs: true,
-          // No generated tag pages (SA-P32): a `tags` line fails the build; topic labels go in `topics`.
+          // No generated tag pages (SA-P32): docs/tags.yml stays empty, so a `tags` line is an undefined tag and
+          // stops the build at content load; a missing docs/tags.yml stops it too. Topic labels go in `topics`.
+          tags: 'tags.yml',
           onInlineTags: 'throw',
           rehypePlugins: [rehypeLinkLaw],
         },
@@ -365,7 +369,9 @@ const config: Config = {
           showLastUpdateTime: true,
           showLastUpdateAuthor: false,
           onInlineAuthors: 'throw',
-          // No blog tags.yml: a `tags` line fails the build (SA-P32).
+          // No tag pages (SA-P32): blog/tags.yml stays empty, so a `tags` line is an undefined tag and stops the
+          // build at content load; a missing blog/tags.yml stops it too.
+          tags: 'tags.yml',
           onInlineTags: 'throw',
           onUntruncatedBlogPosts: 'throw',
           rehypePlugins: [rehypeLinkLaw],

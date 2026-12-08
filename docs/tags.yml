@@ -1,0 +1,6 @@
+# Keep this file, and keep the mapping below empty. Tag pages are off (SA-P32): with no tag defined here, a
+# `tags` line in any page's front matter is an undefined tag, and `onInlineTags: 'throw'` stops the build at
+# content load. Deleting the file stops the build too (`tags: 'tags.yml'` in docusaurus.config.ts).
+# The `{}` is needed: a file holding only comments reads as null, and Docusaurus rejects that.
+# A page's topic labels go in its `topics` front matter instead.
+{}

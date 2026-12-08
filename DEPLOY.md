@@ -15,6 +15,7 @@ yarn typecheck && yarn build # onBrokenLinks throws on dead links
 git add <paths> && git commit -m "docs: <what changed>" && git fetch o && git merge o/main && git push o main
 # publish build/ to gh-pages from a worktree in the workspace temp folder
 T=/home/ahsan/Documents/01-code/temp/native-update-docs
+git fetch o +refs/heads/gh-pages:refs/remotes/o/gh-pages  # remote o fetches only main: refresh gh-pages first
 git worktree add --detach "$T" o/gh-pages
 (cd "$T" && git rm -rq --cached . && find . -mindepth 1 -maxdepth 1 ! -name .git -exec rm -rf {} + \
   && cp -a "$OLDPWD/build/." . && git add -A && git commit -m "Publish native-update-docs <main hash>" \
@@ -36,11 +37,11 @@ The site serves the new build within a minute; confirm with
 
 ## Prerequisites (local)
 
-- Node ≥ 18 and Yarn 4.17.1, pinned in `package.json`; CI currently uses Node 20.
+- Node 26.13.1 or newer (`.nvmrc`, `engines`) and Yarn 4.18.1 (`packageManager` in `package.json`). There is no CI: every check runs locally.
 - `gh` CLI authed as the owner for the Pages API commands above.
 
 ## Gotchas
 
 - `onBrokenLinks: 'throw'` — one dead internal link fails the build (this is the link checker; fix the link, don't downgrade the setting).
 - `plugin-version.json` + the two synced pages come from the PRIVATE sibling plugin repo via `yarn sync:from-plugin`. CI cannot regenerate them — always run the sync locally and commit the result.
-- `main` is protected by a ruleset (PR + 1 approval + `build` check); the owner's direct pushes bypass it by design.
+- `main` is protected by rulesets that block deletion and force-push (bypass: Repository admin). There is no pull-request or status-check rule, so a direct push needs no bypass (checked 2026-12-08).

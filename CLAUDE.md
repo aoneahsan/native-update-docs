@@ -15,15 +15,15 @@ Public Docusaurus documentation for the `native-update` Capacitor plugin. This i
 
 ## Release and deploy
 
-- The product `package.json` is the version source. After a plugin release, run `yarn sync:from-plugin` here and commit its generated version and page changes. Current checked-in `plugin-version.json` follows the published product (5.0.2 on 2026-12-03).
+- The product `package.json` is the version source. After a plugin release, run `yarn sync:from-plugin` here and commit its generated version and page changes. The checked-in `plugin-version.json` is 5.0.4 (synced 2026-12-08).
 - Release notes are the default blog, `blog/` at `/blog`. Posts from the team are a second blog instance, `posts/` at `/posts` (author `team` in `posts/authors.yml`, marker `<!-- truncate -->`, no tags). That instance, its `/posts/rss.xml` and `/posts/atom.xml`, its search entries, its `/feed` and `/sitemap` sections and the Posts links load only once `posts/` holds a post. Commit a post before building: its git date is its sitemap `lastmod`. `/feed.xml` stays the release notes.
-- URLs end in a slash (`trailingSlash: true`). Link a docs page by its file (`./installation.md`), never by its URL; the build fails on a broken link. A moved or deleted page gets a redirect in `docusaurus.config.ts` in the same commit. Tag pages are off.
+- URLs end in a slash (`trailingSlash: true`). Link a docs page by its file (`./installation.md`), never by its URL; the build fails on a broken link. A moved or deleted page gets a redirect in `docusaurus.config.ts` in the same commit. Tag pages are off: `docs/tags.yml`, `blog/tags.yml` and `posts/tags.yml` stay empty, so any `tags` line fails the build, and so does deleting one of those files.
 - A page's "last updated" line and its sitemap `lastmod` come from the last commit that changed its words. A commit whose page edits are only link targets, URL forms or front-matter keys carries `[no-lastmod]` in its message, and `plugins/words-vcs.ts` skips it. Put the marker on no other commit.
 - Run `yarn typecheck` and `yarn build`. Preview the built site with `yarn serve` before pushing visible changes.
 - Deploy is manual: publish the local `build/` to the `gh-pages` branch (GitHub Pages serves it; no Actions). Steps in `DEPLOY.md`. The custom domain is carried by `static/CNAME`; see `DEPLOY.md`. Confirm the live site serves the new build before calling the deploy complete.
 - Do not put secrets in this public repository.
 
-**Last updated:** 2026-12-03. Plugin 5.0.2 source and ten-locale documentation deltas are in the release gate; visual browser checks are deferred at the owner's request.
+**Last updated:** 2026-12-08. Plugin 5.0.4 source and ten-locale documentation deltas are in the release gate; visual browser checks are deferred at the owner's request.
 
 ## Stop-work Git gate
 
