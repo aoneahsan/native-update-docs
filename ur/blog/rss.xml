@@ -2,7 +2,7 @@
 <rss version="2.0" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:content="http://purl.org/rss/1.0/modules/content/">
     <channel>
         <title>Native Update releases</title>
-        <link>https://nativeupdate-docs.aoneahsan.com/ur/blog</link>
+        <link>https://nativeupdate-docs.aoneahsan.com/ur/blog/</link>
         <description>Release notes for each published version of native-update, newest first.</description>
         <lastBuildDate>Wed, 21 Oct 2026 00:00:00 GMT</lastBuildDate>
         <docs>https://validator.w3.org/feed/docs/rss2.html</docs>
@@ -11,58 +11,56 @@
         <copyright>Copyright © 2026 Native Update.</copyright>
         <item>
             <title><![CDATA[Native Update 4.1.1]]></title>
-            <link>https://nativeupdate-docs.aoneahsan.com/ur/blog/native-update-4-1-1</link>
-            <guid>https://nativeupdate-docs.aoneahsan.com/ur/blog/native-update-4-1-1</guid>
+            <link>https://nativeupdate-docs.aoneahsan.com/ur/blog/native-update-4-1-1/</link>
+            <guid>https://nativeupdate-docs.aoneahsan.com/ur/blog/native-update-4-1-1/</guid>
             <pubDate>Wed, 21 Oct 2026 00:00:00 GMT</pubDate>
             <description><![CDATA[Native Update 4.1.1 کے ریلیز نوٹس: Capacitor 8، CLI، build، lint اور test dependencies کی تازہ کاری؛ پلگ اِن کی عوامی API میں کوئی تبدیلی نہیں۔]]></description>
-            <content:encoded><![CDATA[<p>Native Update 4.1.1، 21 اکتوبر 2026 کو npm پر شائع ہوا۔ تمام ریلیز کی تاریخ <a class="" href="https://nativeupdate-docs.aoneahsan.com/ur/changelog">تبدیلیوں کی فہرست</a> میں ہے۔</p>
-<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="411---2026-10-21">[4.1.1] - 2026-10-21<a href="https://nativeupdate-docs.aoneahsan.com/ur/blog/native-update-4-1-1#411---2026-10-21" class="hash-link" aria-label="[4.1.1] - 2026-10-21 کا براہ راست لنک" title="[4.1.1] - 2026-10-21 کا براہ راست لنک" translate="no">​</a></h2>
-<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="تبدیلیاں">تبدیلیاں<a href="https://nativeupdate-docs.aoneahsan.com/ur/blog/native-update-4-1-1#%D8%AA%D8%A8%D8%AF%DB%8C%D9%84%DB%8C%D8%A7%DA%BA" class="hash-link" aria-label="تبدیلیاں کا براہ راست لنک" title="تبدیلیاں کا براہ راست لنک" translate="no">​</a></h3>
+            <content:encoded><![CDATA[<p>Native Update 4.1.1، 21 اکتوبر 2026 کو npm پر شائع ہوا۔ تمام ریلیز کی تاریخ <a class="" href="https://nativeupdate-docs.aoneahsan.com/ur/changelog/">تبدیلیوں کی فہرست</a> میں ہے۔</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="411---2026-10-21">[4.1.1] - 2026-10-21<a href="https://nativeupdate-docs.aoneahsan.com/ur/blog/native-update-4-1-1/#411---2026-10-21" class="hash-link" aria-label="[4.1.1] - 2026-10-21 کا براہ راست لنک" title="[4.1.1] - 2026-10-21 کا براہ راست لنک" translate="no">​</a></h2>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="تبدیلیاں">تبدیلیاں<a href="https://nativeupdate-docs.aoneahsan.com/ur/blog/native-update-4-1-1/#%D8%AA%D8%A8%D8%AF%DB%8C%D9%84%DB%8C%D8%A7%DA%BA" class="hash-link" aria-label="تبدیلیاں کا براہ راست لنک" title="تبدیلیاں کا براہ راست لنک" translate="no">​</a></h3>
 <ul>
 <li class="">پلگ اِن کی عوامی API بدلے بغیر معاونت یافتہ Capacitor 8، CLI، build، lint اور test dependencies تازہ کی گئیں۔ TypeScript محفوظ 6.0 لائن پر رہا۔</li>
 <li class="">پیکیج میں شامل CLI کی Chalk اور Express dependencies تازہ کی گئیں۔ مجوزہ tarball سے ESM اور CommonJS دونوں entry points، اور نصب شدہ CLI کا help راستہ چیک کیا گیا۔</li>
 </ul>]]></content:encoded>
-            <category>ریلیز</category>
         </item>
         <item>
             <title><![CDATA[Native Update 4.1.0]]></title>
-            <link>https://nativeupdate-docs.aoneahsan.com/ur/blog/native-update-4-1-0</link>
-            <guid>https://nativeupdate-docs.aoneahsan.com/ur/blog/native-update-4-1-0</guid>
+            <link>https://nativeupdate-docs.aoneahsan.com/ur/blog/native-update-4-1-0/</link>
+            <guid>https://nativeupdate-docs.aoneahsan.com/ur/blog/native-update-4-1-0/</guid>
             <pubDate>Sat, 05 Sep 2026 00:00:00 GMT</pubDate>
             <description><![CDATA[Native Update 4.1.0 کے ریلیز نوٹس: مقامی طور پر دستخط شدہ بنڈل دستخط سمیت اپ لوڈ ہوتا ہے، اور deploy ساتھ والی .sig فائل خود اٹھاتا ہے۔]]></description>
-            <content:encoded><![CDATA[<p>Native Update 4.1.0، 5 ستمبر 2026 کو npm پر شائع ہوا۔ تمام ریلیز کی تاریخ <a class="" href="https://nativeupdate-docs.aoneahsan.com/ur/changelog">تبدیلیوں کی فہرست</a> میں ہے۔</p>
-<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="410---2026-09-05">[4.1.0] - 2026-09-05<a href="https://nativeupdate-docs.aoneahsan.com/ur/blog/native-update-4-1-0#410---2026-09-05" class="hash-link" aria-label="[4.1.0] - 2026-09-05 کا براہ راست لنک" title="[4.1.0] - 2026-09-05 کا براہ راست لنک" translate="no">​</a></h2>
-<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="درستگی">درستگی<a href="https://nativeupdate-docs.aoneahsan.com/ur/blog/native-update-4-1-0#%D8%AF%D8%B1%D8%B3%D8%AA%DA%AF%DB%8C" class="hash-link" aria-label="درستگی کا براہ راست لنک" title="درستگی کا براہ راست لنک" translate="no">​</a></h3>
+            <content:encoded><![CDATA[<p>Native Update 4.1.0، 5 ستمبر 2026 کو npm پر شائع ہوا۔ تمام ریلیز کی تاریخ <a class="" href="https://nativeupdate-docs.aoneahsan.com/ur/changelog/">تبدیلیوں کی فہرست</a> میں ہے۔</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="410---2026-09-05">[4.1.0] - 2026-09-05<a href="https://nativeupdate-docs.aoneahsan.com/ur/blog/native-update-4-1-0/#410---2026-09-05" class="hash-link" aria-label="[4.1.0] - 2026-09-05 کا براہ راست لنک" title="[4.1.0] - 2026-09-05 کا براہ راست لنک" translate="no">​</a></h2>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="درستگی">درستگی<a href="https://nativeupdate-docs.aoneahsan.com/ur/blog/native-update-4-1-0/#%D8%AF%D8%B1%D8%B3%D8%AA%DA%AF%DB%8C" class="hash-link" aria-label="درستگی کا براہ راست لنک" title="درستگی کا براہ راست لنک" translate="no">​</a></h3>
 <ul>
 <li class=""><strong>مقامی طور پر دستخط شدہ بنڈل اب واقعی اپ لوڈ ہو سکتا ہے (ISSUE-08)۔</strong> <code>builds.signature</code> موجود تھا، model اسے ظاہر کرتا تھا اور <code>/v1/updates/check</code> بھی بھیجتا تھا؛ مگر اپ لوڈ کی validation دستخط قبول نہیں کرتی تھی اور نہ ہی کوئی storage راستہ input سے اسے محفوظ کرتا تھا۔ اس لیے <code>native-update bundle sign</code> الگ <code>.sig</code> بناتا، مگر سرور تک پہنچانے کا راستہ نہیں تھا۔ ہر build میں <code>signature: null</code> آتا اور <code>requireSignature: true</code> والی ایپ ڈاؤن لوڈ <strong>ڈیوائس پر</strong> مسترد کرتی، جیسے اپ ڈیٹ پہنچی ہی نہ ہو۔ اب <code>POST /apps/{app}/builds</code> ڈیش بورڈ اور public API دونوں سے اختیاری <code>signature</code> قبول، محفوظ اور اپ ڈیٹ چیک کے جواب میں فراہم کرتا ہے۔</li>
 </ul>
-<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="اضافہ">اضافہ<a href="https://nativeupdate-docs.aoneahsan.com/ur/blog/native-update-4-1-0#%D8%A7%D8%B6%D8%A7%D9%81%DB%81" class="hash-link" aria-label="اضافہ کا براہ راست لنک" title="اضافہ کا براہ راست لنک" translate="no">​</a></h3>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="اضافہ">اضافہ<a href="https://nativeupdate-docs.aoneahsan.com/ur/blog/native-update-4-1-0/#%D8%A7%D8%B6%D8%A7%D9%81%DB%81" class="hash-link" aria-label="اضافہ کا براہ راست لنک" title="اضافہ کا براہ راست لنک" translate="no">​</a></h3>
 <ul>
 <li class=""><code>native-update deploy --signature &lt;file&gt;</code> اور <code>bundle sign</code> کی بنائی ہوئی ساتھ والی <code>.sig</code> <strong>خود اٹھانا</strong>؛ دستاویزی مقامی دستخطی طریقہ اب نئے flag کے بغیر مکمل چلتا ہے۔</li>
 <li class=""><code>bundle sign</code> اپنی <code>.sig</code> میں <code>bundleSha256</code> درج کرتا ہے، اور <code>deploy</code> ایسے دستخط کے ساتھ اپ لوڈ <strong>مسترد</strong> کرتا ہے جس کا checksum بھیجے جانے والے بنڈل سے نہ ملے۔ سرور کے پاس جانچ کی عوامی کلید نہیں، اس لیے اس روک کے بغیر پرانی <code>.sig</code> ایسی ریلیز شائع کر دیتی جسے ہر ڈیوائس مسترد کرتی۔</li>
 </ul>
-<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="نوٹس">نوٹس<a href="https://nativeupdate-docs.aoneahsan.com/ur/blog/native-update-4-1-0#%D9%86%D9%88%D9%B9%D8%B3" class="hash-link" aria-label="نوٹس کا براہ راست لنک" title="نوٹس کا براہ راست لنک" translate="no">​</a></h3>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="نوٹس">نوٹس<a href="https://nativeupdate-docs.aoneahsan.com/ur/blog/native-update-4-1-0/#%D9%86%D9%88%D9%B9%D8%B3" class="hash-link" aria-label="نوٹس کا براہ راست لنک" title="نوٹس کا براہ راست لنک" translate="no">​</a></h3>
 <ul>
 <li class="">کال کرنے والے کے فراہم کردہ دستخط کو <strong>سرور کے دستخط پر ترجیح</strong> حاصل ہے؛ اسے خاموشی سے نہیں بدلا جاتا۔ صارف کے بنڈل پر سرور کی کلید سے دستخط ایسی ریلیز بناتے جو ڈیوائس پر ناکام ہوتی جبکہ سرور کی جانچیں درست دکھتیں۔</li>
 <li class="">سرور کال کرنے والے کے فراہم کردہ دستخط کی تصدیق <strong>نہیں</strong> کرتا؛ اس کے پاس وہ عوامی کلید نہیں۔ تصدیق ڈیوائس پر binary میں شامل کلید کے خلاف ہوتی ہے، اور ناکامی پر بنڈل نہیں چلتا۔</li>
 </ul>]]></content:encoded>
-            <category>ریلیز</category>
         </item>
         <item>
             <title><![CDATA[Native Update 4.0.0]]></title>
-            <link>https://nativeupdate-docs.aoneahsan.com/ur/blog/native-update-4-0-0</link>
-            <guid>https://nativeupdate-docs.aoneahsan.com/ur/blog/native-update-4-0-0</guid>
+            <link>https://nativeupdate-docs.aoneahsan.com/ur/blog/native-update-4-0-0/</link>
+            <guid>https://nativeupdate-docs.aoneahsan.com/ur/blog/native-update-4-0-0/</guid>
             <pubDate>Wed, 05 Aug 2026 00:00:00 GMT</pubDate>
             <description><![CDATA[Native Update 4.0.0 کے ریلیز نوٹس: حقیقی delta ترسیل، Capacitor 8 اور موجودہ toolchain کی شرائط، RSA-SHA256 دستخط اور مقفل ترتیب۔]]></description>
-            <content:encoded><![CDATA[<p>Native Update 4.0.0، 5 اگست 2026 کو npm پر شائع ہوا۔ تمام ریلیز کی تاریخ <a class="" href="https://nativeupdate-docs.aoneahsan.com/ur/changelog">تبدیلیوں کی فہرست</a> میں ہے۔</p>
-<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="400---2026-08-05">[4.0.0] - 2026-08-05<a href="https://nativeupdate-docs.aoneahsan.com/ur/blog/native-update-4-0-0#400---2026-08-05" class="hash-link" aria-label="[4.0.0] - 2026-08-05 کا براہ راست لنک" title="[4.0.0] - 2026-08-05 کا براہ راست لنک" translate="no">​</a></h2>
-<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="اضافہ">اضافہ<a href="https://nativeupdate-docs.aoneahsan.com/ur/blog/native-update-4-0-0#%D8%A7%D8%B6%D8%A7%D9%81%DB%81" class="hash-link" aria-label="اضافہ کا براہ راست لنک" title="اضافہ کا براہ راست لنک" translate="no">​</a></h3>
+            <content:encoded><![CDATA[<p>Native Update 4.0.0، 5 اگست 2026 کو npm پر شائع ہوا۔ تمام ریلیز کی تاریخ <a class="" href="https://nativeupdate-docs.aoneahsan.com/ur/changelog/">تبدیلیوں کی فہرست</a> میں ہے۔</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="400---2026-08-05">[4.0.0] - 2026-08-05<a href="https://nativeupdate-docs.aoneahsan.com/ur/blog/native-update-4-0-0/#400---2026-08-05" class="hash-link" aria-label="[4.0.0] - 2026-08-05 کا براہ راست لنک" title="[4.0.0] - 2026-08-05 کا براہ راست لنک" translate="no">​</a></h2>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="اضافہ">اضافہ<a href="https://nativeupdate-docs.aoneahsan.com/ur/blog/native-update-4-0-0/#%D8%A7%D8%B6%D8%A7%D9%81%DB%81" class="hash-link" aria-label="اضافہ کا براہ راست لنک" title="اضافہ کا براہ راست لنک" translate="no">​</a></h3>
 <ul>
 <li class=""><strong>حقیقی delta ترسیل۔</strong> اصل بیک اینڈ پچھلی تین مطابقت رکھنے والی فعال builds سے deterministic <code>NUDELTA/1</code> copy/literal patches بناتا ہے۔ صرف وہ patches محفوظ ہوتے ہیں جو مکمل target archive کے 85% سے چھوٹے ہوں؛ اپ ڈیٹ چیک کے موجودہ جواب میں ان کی اطلاع دی جاتی ہے۔ Web، Android اور iOS patch checksum، source checksum، operations کی حدود، target size اور آخری target checksum چیک کرتے ہیں۔ ناکامی پر مکمل دستخط شدہ بنڈل لیا جاتا ہے۔</li>
 <li class="">پلگ اِن، ویب سائٹ، Laravel بیک اینڈ، Android، iOS، CLI، مثالوں، dependency audits، اشاعتی artifact جانچ اور source maps نہ بنانے کی پالیسی کے لیے فعال GitHub Actions gates۔</li>
 <li class="">TypeScript میں delta کے مخصوص tests اور Laravel میں reconstruction اور signed download tests؛ بیک اینڈ میں اب 426 کامیاب tests (1,253 assertions)، اور Android پلگ اِن کے 83 tests ہیں۔</li>
 </ul>
-<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="تبدیلیاں">تبدیلیاں<a href="https://nativeupdate-docs.aoneahsan.com/ur/blog/native-update-4-0-0#%D8%AA%D8%A8%D8%AF%DB%8C%D9%84%DB%8C%D8%A7%DA%BA" class="hash-link" aria-label="تبدیلیاں کا براہ راست لنک" title="تبدیلیاں کا براہ راست لنک" translate="no">​</a></h3>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="تبدیلیاں">تبدیلیاں<a href="https://nativeupdate-docs.aoneahsan.com/ur/blog/native-update-4-0-0/#%D8%AA%D8%A8%D8%AF%DB%8C%D9%84%DB%8C%D8%A7%DA%BA" class="hash-link" aria-label="تبدیلیاں کا براہ راست لنک" title="تبدیلیاں کا براہ راست لنک" translate="no">​</a></h3>
 <ul>
 <li class="">Capacitor 8، Node.js 24.16+، Java 21، Android API 26+، Android compile/target SDK 36، Gradle 8.14.5 اور monorepo کے ہر حصے میں موجودہ معاونت یافتہ dependencies ضروری ہوئیں۔</li>
 <li class="">wire format اور تمام verifiers کو بیک اینڈ signer کے مطابق <code>RSA-SHA256</code> (SHA-256 کے ساتھ RSASSA-PKCS1-v1_5) پر یکساں کیا گیا۔ RSA-PSS/ECDSA fallback کے غلط دعوے ہٹائے گئے۔</li>
@@ -70,27 +68,26 @@
 <li class="">Android کی حساس ترتیب اب پرانے EncryptedSharedPreferences کے بجائے Android Keystore کی ناقابلِ برآمد AES-256-GCM کلید استعمال کرتی ہے۔ iOS Keychain اندراج صرف اسی ڈیوائس کے لیے ہیں۔</li>
 <li class="">دوبارہ حاصل کی جا سکنے والی API اور access-token خفیہ قدروں کے reveal endpoints صرف POST قبول کرتے ہیں، ان پر rate limit اور audit ہے، اور <code>no-store</code> headers لوٹاتے ہیں۔ Keystore بدلتے وقت ZIP ساخت جانچی جاتی ہے اور پرانا نجی object حذف کرنے سے پہلے نیا اپ لوڈ ہوتا ہے۔</li>
 </ul>
-<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="درستگی">درستگی<a href="https://nativeupdate-docs.aoneahsan.com/ur/blog/native-update-4-0-0#%D8%AF%D8%B1%D8%B3%D8%AA%DA%AF%DB%8C" class="hash-link" aria-label="درستگی کا براہ راست لنک" title="درستگی کا براہ راست لنک" translate="no">​</a></h3>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="درستگی">درستگی<a href="https://nativeupdate-docs.aoneahsan.com/ur/blog/native-update-4-0-0/#%D8%AF%D8%B1%D8%B3%D8%AA%DA%AF%DB%8C" class="hash-link" aria-label="درستگی کا براہ راست لنک" title="درستگی کا براہ راست لنک" translate="no">​</a></h3>
 <ul>
 <li class="">Native bridge کے جواب اور arguments میں فرق، چھوٹے ہوئے iOS bridge methods، دو بار resolve ہونے والی initialization calls، ناکارہ background helpers، جعلی worker responses، ڈاؤن لوڈ منسوخ ہونے کی tracking، آغاز پر دستخط شدہ ZIP حذف ہونا، اور HTTPS/host/path جانچ میں عدم یکسانیت درست ہوئی۔</li>
 <li class="">PayPal subscription پلان بدلنے کے لیے اب provider کا معاونت یافتہ revise operation استعمال ہوتا ہے۔</li>
 <li class="">شائع شدہ مثالوں اور marketing snippets میں اصل پیکیج نام، v4 ترتیب، signed manifest fields، delta-aware download helper اور Capacitor 8 APIs استعمال ہوتی ہیں۔</li>
 </ul>
-<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="بیک-اینڈ-کی-تعیناتی-ضروری-تھی">بیک اینڈ کی تعیناتی ضروری تھی<a href="https://nativeupdate-docs.aoneahsan.com/ur/blog/native-update-4-0-0#%D8%A8%DB%8C%DA%A9-%D8%A7%DB%8C%D9%86%DA%88-%DA%A9%DB%8C-%D8%AA%D8%B9%DB%8C%D9%86%D8%A7%D8%AA%DB%8C-%D8%B6%D8%B1%D9%88%D8%B1%DB%8C-%D8%AA%DA%BE%DB%8C" class="hash-link" aria-label="بیک اینڈ کی تعیناتی ضروری تھی کا براہ راست لنک" title="بیک اینڈ کی تعیناتی ضروری تھی کا براہ راست لنک" translate="no">​</a></h3>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="بیک-اینڈ-کی-تعیناتی-ضروری-تھی">بیک اینڈ کی تعیناتی ضروری تھی<a href="https://nativeupdate-docs.aoneahsan.com/ur/blog/native-update-4-0-0/#%D8%A8%DB%8C%DA%A9-%D8%A7%DB%8C%D9%86%DA%88-%DA%A9%DB%8C-%D8%AA%D8%B9%DB%8C%D9%86%D8%A7%D8%AA%DB%8C-%D8%B6%D8%B1%D9%88%D8%B1%DB%8C-%D8%AA%DA%BE%DB%8C" class="hash-link" aria-label="بیک اینڈ کی تعیناتی ضروری تھی کا براہ راست لنک" title="بیک اینڈ کی تعیناتی ضروری تھی کا براہ راست لنک" translate="no">​</a></h3>
 <ul>
 <li class=""><code>2026_08_05_000001_create_delta_patches_table.php</code> لاگو کریں، Laravel caches دوبارہ بنائیں، OPcache کے لیے ضرورت ہو تو PHP-FPM دوبارہ شروع کریں، اور تصدیق کریں کہ <code>/api/version</code>، <code>2026.08.05.1</code> لوٹاتا ہے۔</li>
 </ul>]]></content:encoded>
-            <category>ریلیز</category>
         </item>
         <item>
             <title><![CDATA[Native Update 3.4.0]]></title>
-            <link>https://nativeupdate-docs.aoneahsan.com/ur/blog/native-update-3-4-0</link>
-            <guid>https://nativeupdate-docs.aoneahsan.com/ur/blog/native-update-3-4-0</guid>
+            <link>https://nativeupdate-docs.aoneahsan.com/ur/blog/native-update-3-4-0/</link>
+            <guid>https://nativeupdate-docs.aoneahsan.com/ur/blog/native-update-3-4-0/</guid>
             <pubDate>Thu, 23 Jul 2026 00:00:00 GMT</pubDate>
             <description><![CDATA[Native Update 3.4.0 کے ریلیز نوٹس: Public Management API پر ایپ کی مکمل lifecycle، all_apps ٹوکن کا دائرہ اور نئی CLI کمانڈز۔]]></description>
-            <content:encoded><![CDATA[<p>Native Update 3.4.0، 23 جولائی 2026 کو npm پر شائع ہوا۔ تمام ریلیز کی تاریخ <a class="" href="https://nativeupdate-docs.aoneahsan.com/ur/changelog">تبدیلیوں کی فہرست</a> میں ہے۔</p>
-<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="340---2026-07-23">[3.4.0] - 2026-07-23<a href="https://nativeupdate-docs.aoneahsan.com/ur/blog/native-update-3-4-0#340---2026-07-23" class="hash-link" aria-label="[3.4.0] - 2026-07-23 کا براہ راست لنک" title="[3.4.0] - 2026-07-23 کا براہ راست لنک" translate="no">​</a></h2>
-<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="اضافہ">اضافہ<a href="https://nativeupdate-docs.aoneahsan.com/ur/blog/native-update-3-4-0#%D8%A7%D8%B6%D8%A7%D9%81%DB%81" class="hash-link" aria-label="اضافہ کا براہ راست لنک" title="اضافہ کا براہ راست لنک" translate="no">​</a></h3>
+            <content:encoded><![CDATA[<p>Native Update 3.4.0، 23 جولائی 2026 کو npm پر شائع ہوا۔ تمام ریلیز کی تاریخ <a class="" href="https://nativeupdate-docs.aoneahsan.com/ur/changelog/">تبدیلیوں کی فہرست</a> میں ہے۔</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="340---2026-07-23">[3.4.0] - 2026-07-23<a href="https://nativeupdate-docs.aoneahsan.com/ur/blog/native-update-3-4-0/#340---2026-07-23" class="hash-link" aria-label="[3.4.0] - 2026-07-23 کا براہ راست لنک" title="[3.4.0] - 2026-07-23 کا براہ راست لنک" translate="no">​</a></h2>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="اضافہ">اضافہ<a href="https://nativeupdate-docs.aoneahsan.com/ur/blog/native-update-3-4-0/#%D8%A7%D8%B6%D8%A7%D9%81%DB%81" class="hash-link" aria-label="اضافہ کا براہ راست لنک" title="اضافہ کا براہ راست لنک" translate="no">​</a></h3>
 <ul>
 <li class=""><strong>Public Management API پر ایپ کی مکمل lifecycle۔</strong> بنڈلز کے علاوہ <code>/api/public/v1</code> اب <strong>ایپس</strong> بناتا، بدلتا اور حذف کرتا ہے؛ ایپ کی <strong>API کلیدیں</strong> سنبھالتا ہے (فہرست، بنانا، گھمانا، دوبارہ دکھانا، محدود کرنا، منسوخ کرنا، deprecated کرنا اور حذف کرنا؛ خفیہ قدر صرف بناتے، گھماتے یا دوبارہ دکھاتے وقت نظر آتی ہے)؛ <strong>دستخطی کلید</strong> سنبھالتا ہے (عوامی کلید اور fingerprint دکھانا، بنانا، گھمانا؛ نجی کلید سرور سے باہر نہیں جاتی)؛ اور نجی <strong>keystore backup</strong> محفوظ کرتا ہے (10 MB تک <code>.zip</code> اپ لوڈ/ڈاؤن لوڈ، صرف نجی رسائی، واپسی صرف API stream سے، عوامی URL کبھی نہیں)۔ اب CI یا agent ڈیش بورڈ کے بغیر شروع سے آخر تک ایپ تیار اور چلا سکتا ہے۔ مشین کے لیے تفصیل: <a href="https://nativeupdate-docs.aoneahsan.com/openapi/public-api.json" target="_blank" rel="noopener noreferrer" class="">https://nativeupdate-docs.aoneahsan.com/openapi/public-api.json</a> (اب v1.1.0)، اور front matter کے بغیر Markdown نقل <code>/raw/*.md</code> پر، جس کی فہرست <code>/raw/manifest.json</code> میں ہے۔</li>
 <li class=""><strong><code>all_apps</code> ٹوکن کا دائرہ۔</strong> رسائی کا ٹوکن اب <strong>آپ کی ہر ایپ</strong> تک پہنچ سکتا ہے، موجودہ اور بعد میں بننے والی دونوں، بجائے ایک مقررہ منتخب فہرست کے۔ خاص ایپس تک محدود ٹوکن سے نئی ایپ بنانے پر وہ ایپ خود اس کی فہرست میں شامل ہوتی ہے۔ <code>GET /token</code>، <code>all_apps</code> بتاتا ہے۔</li>
@@ -98,11 +95,10 @@
 <li class=""><strong>Build controls:</strong> اپ لوڈ اور ترمیم پر <code>mandatory</code> flag؛ <code>BUILD_NOT_READY</code> روک، تاکہ اپ لوڈ جاب ختم ہونے سے پہلے build کو <code>active</code> نہ کیا جا سکے؛ اور فیصد کے ساتھ <code>enabled</code> سے ترسیل روکنا یا دوبارہ شروع کرنا (<code>0</code> ترسیل بند کرتا ہے)۔</li>
 <li class=""><strong>نئی CLI کمانڈز</strong> تمام کاموں کے لیے: <code>apps create|show|update|delete</code>، <code>apps keys list|create|show|rotate|reveal|revoke|deprecate|restrict|delete</code>، <code>apps signing show|create|rotate</code>، اور <code>apps keystore upload|info|download|delete</code>۔ <code>deploy</code> کی طرح توثیق <code>NATIVE_UPDATE_TOKEN</code> سے ہوتی ہے۔</li>
 </ul>
-<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="بیک-اینڈ">بیک اینڈ<a href="https://nativeupdate-docs.aoneahsan.com/ur/blog/native-update-3-4-0#%D8%A8%DB%8C%DA%A9-%D8%A7%DB%8C%D9%86%DA%88" class="hash-link" aria-label="بیک اینڈ کا براہ راست لنک" title="بیک اینڈ کا براہ راست لنک" translate="no">​</a></h3>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="بیک-اینڈ">بیک اینڈ<a href="https://nativeupdate-docs.aoneahsan.com/ur/blog/native-update-3-4-0/#%D8%A8%DB%8C%DA%A9-%D8%A7%DB%8C%D9%86%DA%88" class="hash-link" aria-label="بیک اینڈ کا براہ راست لنک" title="بیک اینڈ کا براہ راست لنک" translate="no">​</a></h3>
 <ul>
 <li class="">تعیناتی ضروری تھی: ایپ CRUD، API کلیدوں، دستخطی کلیدوں اور keystore backup کے لیے نئی public-plane روٹس اور controllers؛ keystore backup اور <code>all_apps</code> flag کی migrations؛ اور نئی <code>apps.delete</code> اور <code>keys.delete</code> اجازتوں کے لیے permissions seeder دوبارہ چلانا۔ 423 PHPUnit tests کامیاب ہوئے۔</li>
 </ul>]]></content:encoded>
-            <category>ریلیز</category>
         </item>
     </channel>
 </rss>

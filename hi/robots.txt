@@ -1,11 +1,12 @@
 # Native Update Docs — robots.txt
 # Maintained by the Native Update team (https://nativeupdate.aoneahsan.com)
-# Last updated: 2026-05-11
+# Last updated: 2026-12-08
 #
 # This file is the public crawl policy for https://nativeupdate-docs.aoneahsan.com.
 # We allow every reputable search-engine and AI bot we know about. We block
-# scraper bots that don't drive traffic we care about. The Sitemap directive
-# at the bottom is what lets crawlers discover the URL space without spidering.
+# SEO-tool scrapers that don't drive traffic we care about. The Sitemap lines
+# at the bottom list one sitemap per language; each entry names its page in
+# every language.
 
 # --- Search engines (full crawl allowed) -------------------------------------
 
@@ -44,6 +45,12 @@ Allow: /
 
 # Anthropic (Claude)
 User-agent: ClaudeBot
+Allow: /
+
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: Claude-User
 Allow: /
 
 User-agent: anthropic-ai
@@ -101,11 +108,10 @@ Allow: /
 User-agent: MistralAI-User
 Allow: /
 
-# --- Block low-value scraper bots --------------------------------------------
+# --- Block SEO-tool scrapers -------------------------------------------------
 #
-# These crawlers don't bring users; they exist to populate competitor SEO
-# tools or training datasets we don't care about. Block to reduce crawl
-# pressure on the origin.
+# These crawlers don't bring users; they fill competitor SEO tools. Search
+# engines and AI crawlers, training ones included, stay allowed above.
 
 User-agent: AhrefsBot
 Disallow: /
@@ -122,9 +128,6 @@ Disallow: /
 User-agent: BLEXBot
 Disallow: /
 
-User-agent: PetalBot
-Disallow: /
-
 User-agent: serpstatbot
 Disallow: /
 
@@ -139,3 +142,12 @@ Allow: /
 # --- Sitemap discovery ------------------------------------------------------
 
 Sitemap: https://nativeupdate-docs.aoneahsan.com/sitemap.xml
+Sitemap: https://nativeupdate-docs.aoneahsan.com/zh-Hans/sitemap.xml
+Sitemap: https://nativeupdate-docs.aoneahsan.com/hi/sitemap.xml
+Sitemap: https://nativeupdate-docs.aoneahsan.com/es/sitemap.xml
+Sitemap: https://nativeupdate-docs.aoneahsan.com/ar/sitemap.xml
+Sitemap: https://nativeupdate-docs.aoneahsan.com/fr/sitemap.xml
+Sitemap: https://nativeupdate-docs.aoneahsan.com/pt-BR/sitemap.xml
+Sitemap: https://nativeupdate-docs.aoneahsan.com/ru/sitemap.xml
+Sitemap: https://nativeupdate-docs.aoneahsan.com/ja/sitemap.xml
+Sitemap: https://nativeupdate-docs.aoneahsan.com/ur/sitemap.xml

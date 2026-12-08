@@ -23,56 +23,56 @@
     {
       "id": "getting-started",
       "title": "Getting Started",
-      "url": "https://nativeupdate-docs.aoneahsan.com/getting-started/installation",
+      "url": "https://nativeupdate-docs.aoneahsan.com/getting-started/installation/",
       "pageCount": 2,
       "type": "How-to"
     },
     {
       "id": "tutorials",
       "title": "Tutorials",
-      "url": "https://nativeupdate-docs.aoneahsan.com/tutorials/first-ota-update",
+      "url": "https://nativeupdate-docs.aoneahsan.com/tutorials/first-ota-update/",
       "pageCount": 1,
       "type": "Tutorial"
     },
     {
       "id": "how-to",
       "title": "How-to guides",
-      "url": "https://nativeupdate-docs.aoneahsan.com/how-to/manage-channels",
+      "url": "https://nativeupdate-docs.aoneahsan.com/how-to/manage-channels/",
       "pageCount": 6,
       "type": "How-to"
     },
     {
       "id": "reference-sdk",
       "title": "SDK Reference",
-      "url": "https://nativeupdate-docs.aoneahsan.com/reference/sdk/live-update/overview",
+      "url": "https://nativeupdate-docs.aoneahsan.com/reference/sdk/live-update/overview/",
       "pageCount": 23,
       "type": "Reference"
     },
     {
       "id": "reference-cli",
       "title": "CLI Reference",
-      "url": "https://nativeupdate-docs.aoneahsan.com/reference/cli/overview",
+      "url": "https://nativeupdate-docs.aoneahsan.com/reference/cli/overview/",
       "pageCount": 9,
       "type": "Reference"
     },
     {
       "id": "backend",
       "title": "Backend",
-      "url": "https://nativeupdate-docs.aoneahsan.com/backend/overview",
+      "url": "https://nativeupdate-docs.aoneahsan.com/backend/overview/",
       "pageCount": 3,
       "type": "Reference"
     },
     {
       "id": "platforms",
       "title": "Platforms",
-      "url": "https://nativeupdate-docs.aoneahsan.com/platforms/android",
+      "url": "https://nativeupdate-docs.aoneahsan.com/platforms/android/",
       "pageCount": 3,
       "type": "Reference"
     },
     {
       "id": "concepts",
       "title": "Concepts",
-      "url": "https://nativeupdate-docs.aoneahsan.com/concepts/how-ota-updates-work",
+      "url": "https://nativeupdate-docs.aoneahsan.com/concepts/how-ota-updates-work/",
       "pageCount": 6,
       "type": "Explanation"
     }

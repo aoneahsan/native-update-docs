@@ -6,7 +6,7 @@ Contact: https://aoneahsan.com
 Expires: 2027-05-11T00:00:00.000Z
 Preferred-Languages: en
 Canonical: https://nativeupdate-docs.aoneahsan.com/.well-known/security.txt
-Policy: https://nativeupdate-docs.aoneahsan.com/concepts/security-model
+Policy: https://nativeupdate-docs.aoneahsan.com/concepts/security-model/
 
 # Responsible disclosure policy
 #

@@ -2,7 +2,7 @@
 <rss version="2.0" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:content="http://purl.org/rss/1.0/modules/content/">
     <channel>
         <title>Native Update releases</title>
-        <link>https://nativeupdate-docs.aoneahsan.com/ja/blog</link>
+        <link>https://nativeupdate-docs.aoneahsan.com/ja/blog/</link>
         <description>Release notes for each published version of native-update, newest first.</description>
         <lastBuildDate>Wed, 21 Oct 2026 00:00:00 GMT</lastBuildDate>
         <docs>https://validator.w3.org/feed/docs/rss2.html</docs>
@@ -11,58 +11,56 @@
         <copyright>Copyright © 2026 Native Update.</copyright>
         <item>
             <title><![CDATA[Native Update 4.1.1]]></title>
-            <link>https://nativeupdate-docs.aoneahsan.com/ja/blog/native-update-4-1-1</link>
-            <guid>https://nativeupdate-docs.aoneahsan.com/ja/blog/native-update-4-1-1</guid>
+            <link>https://nativeupdate-docs.aoneahsan.com/ja/blog/native-update-4-1-1/</link>
+            <guid>https://nativeupdate-docs.aoneahsan.com/ja/blog/native-update-4-1-1/</guid>
             <pubDate>Wed, 21 Oct 2026 00:00:00 GMT</pubDate>
             <description><![CDATA[Native Update 4.1.1のリリースノート。公開プラグインAPIを変えずに、Capacitor 8、CLI、ビルド、lint、テストの依存パッケージを更新しました。]]></description>
-            <content:encoded><![CDATA[<p>Native Update 4.1.1を2026年10月21日にnpmで公開しました。全リリースの履歴は<a class="" href="https://nativeupdate-docs.aoneahsan.com/ja/changelog">変更履歴</a>をご覧ください。</p>
-<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="411---2026-10-21">[4.1.1] - 2026-10-21<a href="https://nativeupdate-docs.aoneahsan.com/ja/blog/native-update-4-1-1#411---2026-10-21" class="hash-link" aria-label="[4.1.1] - 2026-10-21 への直接リンク" title="[4.1.1] - 2026-10-21 への直接リンク" translate="no">​</a></h2>
-<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="変更">変更<a href="https://nativeupdate-docs.aoneahsan.com/ja/blog/native-update-4-1-1#%E5%A4%89%E6%9B%B4" class="hash-link" aria-label="変更 への直接リンク" title="変更 への直接リンク" translate="no">​</a></h3>
+            <content:encoded><![CDATA[<p>Native Update 4.1.1を2026年10月21日にnpmで公開しました。全リリースの履歴は<a class="" href="https://nativeupdate-docs.aoneahsan.com/ja/changelog/">変更履歴</a>をご覧ください。</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="411---2026-10-21">[4.1.1] - 2026-10-21<a href="https://nativeupdate-docs.aoneahsan.com/ja/blog/native-update-4-1-1/#411---2026-10-21" class="hash-link" aria-label="[4.1.1] - 2026-10-21 への直接リンク" title="[4.1.1] - 2026-10-21 への直接リンク" translate="no">​</a></h2>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="変更">変更<a href="https://nativeupdate-docs.aoneahsan.com/ja/blog/native-update-4-1-1/#%E5%A4%89%E6%9B%B4" class="hash-link" aria-label="変更 への直接リンク" title="変更 への直接リンク" translate="no">​</a></h3>
 <ul>
 <li class="">公開プラグインAPIを変えずに、対応するCapacitor 8、CLI、ビルド、lint、テストの依存パッケージを更新しました。TypeScriptは引き続き、全製品で確認済みの6.0系です。</li>
 <li class="">同梱CLIのChalkとExpressを更新しました。公開候補のtarballから、ESMとCommonJSの両方のエントリーポイントと、インストール後のCLIヘルプを確認しました。</li>
 </ul>]]></content:encoded>
-            <category>Release</category>
         </item>
         <item>
             <title><![CDATA[Native Update 4.1.0]]></title>
-            <link>https://nativeupdate-docs.aoneahsan.com/ja/blog/native-update-4-1-0</link>
-            <guid>https://nativeupdate-docs.aoneahsan.com/ja/blog/native-update-4-1-0</guid>
+            <link>https://nativeupdate-docs.aoneahsan.com/ja/blog/native-update-4-1-0/</link>
+            <guid>https://nativeupdate-docs.aoneahsan.com/ja/blog/native-update-4-1-0/</guid>
             <pubDate>Sat, 05 Sep 2026 00:00:00 GMT</pubDate>
             <description><![CDATA[Native Update 4.1.0のリリースノート。ローカルで署名したバンドルを署名とともにアップロードでき、deployが同じ場所の.sigファイルを自動で読み取ります。]]></description>
-            <content:encoded><![CDATA[<p>Native Update 4.1.0を2026年9月5日にnpmで公開しました。全リリースの履歴は<a class="" href="https://nativeupdate-docs.aoneahsan.com/ja/changelog">変更履歴</a>をご覧ください。</p>
-<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="410---2026-09-05">[4.1.0] - 2026-09-05<a href="https://nativeupdate-docs.aoneahsan.com/ja/blog/native-update-4-1-0#410---2026-09-05" class="hash-link" aria-label="[4.1.0] - 2026-09-05 への直接リンク" title="[4.1.0] - 2026-09-05 への直接リンク" translate="no">​</a></h2>
-<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="修正">修正<a href="https://nativeupdate-docs.aoneahsan.com/ja/blog/native-update-4-1-0#%E4%BF%AE%E6%AD%A3" class="hash-link" aria-label="修正 への直接リンク" title="修正 への直接リンク" translate="no">​</a></h3>
+            <content:encoded><![CDATA[<p>Native Update 4.1.0を2026年9月5日にnpmで公開しました。全リリースの履歴は<a class="" href="https://nativeupdate-docs.aoneahsan.com/ja/changelog/">変更履歴</a>をご覧ください。</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="410---2026-09-05">[4.1.0] - 2026-09-05<a href="https://nativeupdate-docs.aoneahsan.com/ja/blog/native-update-4-1-0/#410---2026-09-05" class="hash-link" aria-label="[4.1.0] - 2026-09-05 への直接リンク" title="[4.1.0] - 2026-09-05 への直接リンク" translate="no">​</a></h2>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="修正">修正<a href="https://nativeupdate-docs.aoneahsan.com/ja/blog/native-update-4-1-0/#%E4%BF%AE%E6%AD%A3" class="hash-link" aria-label="修正 への直接リンク" title="修正 への直接リンク" translate="no">​</a></h3>
 <ul>
 <li class=""><strong>ローカルで署名したバンドルを実際にアップロードできるようになりました（ISSUE-08）。</strong> <code>builds.signature</code>は存在し、モデルでも公開され、<code>/v1/updates/check</code>でも返されていました。しかしアップロード時の検証処理は署名を受け付けず、どちらの保存経路も入力から署名を設定していませんでした。そのため<code>native-update bundle sign</code>が生成する独立した<code>.sig</code>をサーバーに届けられず、すべてのビルドが<code>signature: null</code>となり、<code>requireSignature: true</code>のアプリはダウンロードを<strong>端末側で</strong>拒否していました。これは「更新が届いていない」場合と区別できませんでした。現在は<code>POST /apps/{app}/builds</code>がダッシュボードと公開APIの両方で任意の<code>signature</code>を受け付け、保存して更新確認で返します。</li>
 </ul>
-<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="追加">追加<a href="https://nativeupdate-docs.aoneahsan.com/ja/blog/native-update-4-1-0#%E8%BF%BD%E5%8A%A0" class="hash-link" aria-label="追加 への直接リンク" title="追加 への直接リンク" translate="no">​</a></h3>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="追加">追加<a href="https://nativeupdate-docs.aoneahsan.com/ja/blog/native-update-4-1-0/#%E8%BF%BD%E5%8A%A0" class="hash-link" aria-label="追加 への直接リンク" title="追加 への直接リンク" translate="no">​</a></h3>
 <ul>
 <li class=""><code>native-update deploy --signature &lt;file&gt;</code>に対応しました。<code>bundle sign</code>が作る同じ場所の<code>.sig</code>も<strong>自動で読み取ります</strong>。新しいフラグを覚えなくても、ドキュメントのローカル署名手順を最後まで実行できます。</li>
 <li class=""><code>bundle sign</code>は<code>.sig</code>に<code>bundleSha256</code>を記録します。<code>deploy</code>は、そのチェックサムが送信するバンドルと一致しない署名のアップロードを<strong>拒否</strong>します。サーバーには照合に使う公開鍵がないため、この保護がなければ古い<code>.sig</code>によって、すべての端末が拒否するリリースが公開されてしまいます。</li>
 </ul>
-<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="注意事項">注意事項<a href="https://nativeupdate-docs.aoneahsan.com/ja/blog/native-update-4-1-0#%E6%B3%A8%E6%84%8F%E4%BA%8B%E9%A0%85" class="hash-link" aria-label="注意事項 への直接リンク" title="注意事項 への直接リンク" translate="no">​</a></h3>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="注意事項">注意事項<a href="https://nativeupdate-docs.aoneahsan.com/ja/blog/native-update-4-1-0/#%E6%B3%A8%E6%84%8F%E4%BA%8B%E9%A0%85" class="hash-link" aria-label="注意事項 への直接リンク" title="注意事項 への直接リンク" translate="no">​</a></h3>
 <ul>
 <li class="">呼び出し側から渡した署名は<strong>サーバー側の署名より優先</strong>され、黙って置き換えられません。利用者のバンドルをサーバーの鍵で署名し直すと、サーバー側の検証は正常に見えても端末では失敗します。</li>
 <li class="">サーバーは、呼び出し側から渡した署名を意図的に検証しません。対応する公開鍵を保持していないためです。検証はバイナリに組み込まれた鍵を使って端末側で行われ、一致しなければ拒否します。</li>
 </ul>]]></content:encoded>
-            <category>Release</category>
         </item>
         <item>
             <title><![CDATA[Native Update 4.0.0]]></title>
-            <link>https://nativeupdate-docs.aoneahsan.com/ja/blog/native-update-4-0-0</link>
-            <guid>https://nativeupdate-docs.aoneahsan.com/ja/blog/native-update-4-0-0</guid>
+            <link>https://nativeupdate-docs.aoneahsan.com/ja/blog/native-update-4-0-0/</link>
+            <guid>https://nativeupdate-docs.aoneahsan.com/ja/blog/native-update-4-0-0/</guid>
             <pubDate>Wed, 05 Aug 2026 00:00:00 GMT</pubDate>
             <description><![CDATA[Native Update 4.0.0のリリースノート。差分配信、Capacitor 8と現行ツールチェーンの要件、RSA-SHA256署名、固定された設定。]]></description>
-            <content:encoded><![CDATA[<p>Native Update 4.0.0を2026年8月5日にnpmで公開しました。全リリースの履歴は<a class="" href="https://nativeupdate-docs.aoneahsan.com/ja/changelog">変更履歴</a>をご覧ください。</p>
-<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="400---2026-08-05">[4.0.0] - 2026-08-05<a href="https://nativeupdate-docs.aoneahsan.com/ja/blog/native-update-4-0-0#400---2026-08-05" class="hash-link" aria-label="[4.0.0] - 2026-08-05 への直接リンク" title="[4.0.0] - 2026-08-05 への直接リンク" translate="no">​</a></h2>
-<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="追加">追加<a href="https://nativeupdate-docs.aoneahsan.com/ja/blog/native-update-4-0-0#%E8%BF%BD%E5%8A%A0" class="hash-link" aria-label="追加 への直接リンク" title="追加 への直接リンク" translate="no">​</a></h3>
+            <content:encoded><![CDATA[<p>Native Update 4.0.0を2026年8月5日にnpmで公開しました。全リリースの履歴は<a class="" href="https://nativeupdate-docs.aoneahsan.com/ja/changelog/">変更履歴</a>をご覧ください。</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="400---2026-08-05">[4.0.0] - 2026-08-05<a href="https://nativeupdate-docs.aoneahsan.com/ja/blog/native-update-4-0-0/#400---2026-08-05" class="hash-link" aria-label="[4.0.0] - 2026-08-05 への直接リンク" title="[4.0.0] - 2026-08-05 への直接リンク" translate="no">​</a></h2>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="追加">追加<a href="https://nativeupdate-docs.aoneahsan.com/ja/blog/native-update-4-0-0/#%E8%BF%BD%E5%8A%A0" class="hash-link" aria-label="追加 への直接リンク" title="追加 への直接リンク" translate="no">​</a></h3>
 <ul>
 <li class=""><strong>実際の差分配信。</strong> 標準のバックエンドは、直近3件の互換性のある有効なビルドから再現可能な<code>NUDELTA/1</code>コピー／リテラルパッチを生成します。対象の完全なアーカイブの85%未満に収まるパッチだけを保存し、既存の更新確認レスポンスで提示します。ウェブ、Android、iOSでパッチのチェックサム、元データのチェックサム、操作範囲、対象サイズ、最終チェックサムを検証します。検証に失敗した場合は必ず署名付きの完全なバンドルへ切り替わります。</li>
 <li class="">プラグイン、ウェブサイト、Laravelバックエンド、Android、iOS、CLI、使用例、依存関係監査、公開成果物の検査、ソースマップ禁止方針に対するGitHub Actionsのチェックを追加しました。</li>
 <li class="">TypeScriptでの差分テストと、Laravelでの再構築・署名付きダウンロードのテストを追加しました。バックエンドでは426件のテスト（1,253件のアサーション）、Androidプラグインでは83件のテストが通過しました。</li>
 </ul>
-<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="変更">変更<a href="https://nativeupdate-docs.aoneahsan.com/ja/blog/native-update-4-0-0#%E5%A4%89%E6%9B%B4" class="hash-link" aria-label="変更 への直接リンク" title="変更 への直接リンク" translate="no">​</a></h3>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="変更">変更<a href="https://nativeupdate-docs.aoneahsan.com/ja/blog/native-update-4-0-0/#%E5%A4%89%E6%9B%B4" class="hash-link" aria-label="変更 への直接リンク" title="変更 への直接リンク" translate="no">​</a></h3>
 <ul>
 <li class="">Capacitor 8、Node.js 24.16以上、Java 21、Android API 26以上、Android compile／target SDK 36、Gradle 8.14.5、およびモノレポ全体で対応中の依存パッケージが必要です。</li>
 <li class="">通信形式とすべての検証処理を<code>RSA-SHA256</code>（SHA-256を使うRSASSA-PKCS1-v1_5）に統一し、バックエンドの署名方式と揃えました。誤って記載していたRSA-PSS／ECDSAへの代替対応は削除しました。</li>
@@ -70,27 +68,26 @@
 <li class="">Androidの機密設定は、非推奨のEncryptedSharedPreferencesではなく、エクスポートできないAndroid KeystoreのAES-256-GCMキーを使います。iOS Keychainの項目はその端末だけで利用できます。</li>
 <li class="">APIキーとアクセストークンの秘密値を表示するエンドポイントはPOST専用となり、レート制限と監査記録を備え、<code>no-store</code>ヘッダーを返します。キーストアの置き換えではZIP構造を検証し、新しい非公開オブジェクトをアップロードしてから古いものを削除します。</li>
 </ul>
-<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="修正">修正<a href="https://nativeupdate-docs.aoneahsan.com/ja/blog/native-update-4-0-0#%E4%BF%AE%E6%AD%A3" class="hash-link" aria-label="修正 への直接リンク" title="修正 への直接リンク" translate="no">​</a></h3>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="修正">修正<a href="https://nativeupdate-docs.aoneahsan.com/ja/blog/native-update-4-0-0/#%E4%BF%AE%E6%AD%A3" class="hash-link" aria-label="修正 への直接リンク" title="修正 への直接リンク" translate="no">​</a></h3>
 <ul>
 <li class="">ネイティブブリッジでの返り値と引数の形のずれ、欠けていたiOSブリッジのメソッド、初期化呼び出しの二重解決、動作しないバックグラウンド用ヘルパー、偽のワーカーレスポンス、ダウンロード中止の追跡、起動時の署名付きZIP削除、HTTPS・ホスト・パスの確認の不整合を修正しました。</li>
 <li class="">PayPalのサブスクリプションプラン変更で、事業者が提供する変更操作を呼び出すようにしました。</li>
 <li class="">公開済みの使用例と紹介ページのコードを、実際のパッケージ名、v4設定の形式、署名付きマニフェストのフィールド、差分対応のダウンロードヘルパー、Capacitor 8のAPIに合わせました。</li>
 </ul>
-<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="バックエンドのデプロイが必要">バックエンドのデプロイが必要<a href="https://nativeupdate-docs.aoneahsan.com/ja/blog/native-update-4-0-0#%E3%83%90%E3%83%83%E3%82%AF%E3%82%A8%E3%83%B3%E3%83%89%E3%81%AE%E3%83%87%E3%83%97%E3%83%AD%E3%82%A4%E3%81%8C%E5%BF%85%E8%A6%81" class="hash-link" aria-label="バックエンドのデプロイが必要 への直接リンク" title="バックエンドのデプロイが必要 への直接リンク" translate="no">​</a></h3>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="バックエンドのデプロイが必要">バックエンドのデプロイが必要<a href="https://nativeupdate-docs.aoneahsan.com/ja/blog/native-update-4-0-0/#%E3%83%90%E3%83%83%E3%82%AF%E3%82%A8%E3%83%B3%E3%83%89%E3%81%AE%E3%83%87%E3%83%97%E3%83%AD%E3%82%A4%E3%81%8C%E5%BF%85%E8%A6%81" class="hash-link" aria-label="バックエンドのデプロイが必要 への直接リンク" title="バックエンドのデプロイが必要 への直接リンク" translate="no">​</a></h3>
 <ul>
 <li class=""><code>2026_08_05_000001_create_delta_patches_table.php</code>を適用し、Laravelのキャッシュを再構築します。OPcacheのために必要ならPHP-FPMを再起動し、<code>/api/version</code>が<code>2026.08.05.1</code>を返すことを確認してください。</li>
 </ul>]]></content:encoded>
-            <category>Release</category>
         </item>
         <item>
             <title><![CDATA[Native Update 3.4.0]]></title>
-            <link>https://nativeupdate-docs.aoneahsan.com/ja/blog/native-update-3-4-0</link>
-            <guid>https://nativeupdate-docs.aoneahsan.com/ja/blog/native-update-3-4-0</guid>
+            <link>https://nativeupdate-docs.aoneahsan.com/ja/blog/native-update-3-4-0/</link>
+            <guid>https://nativeupdate-docs.aoneahsan.com/ja/blog/native-update-3-4-0/</guid>
             <pubDate>Thu, 23 Jul 2026 00:00:00 GMT</pubDate>
             <description><![CDATA[Native Update 3.4.0のリリースノート。公開管理APIでのアプリ全体の管理、all_appsトークンの権限範囲、新しいCLIコマンド。]]></description>
-            <content:encoded><![CDATA[<p>Native Update 3.4.0を2026年7月23日にnpmで公開しました。全リリースの履歴は<a class="" href="https://nativeupdate-docs.aoneahsan.com/ja/changelog">変更履歴</a>をご覧ください。</p>
-<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="340---2026-07-23">[3.4.0] - 2026-07-23<a href="https://nativeupdate-docs.aoneahsan.com/ja/blog/native-update-3-4-0#340---2026-07-23" class="hash-link" aria-label="[3.4.0] - 2026-07-23 への直接リンク" title="[3.4.0] - 2026-07-23 への直接リンク" translate="no">​</a></h2>
-<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="追加">追加<a href="https://nativeupdate-docs.aoneahsan.com/ja/blog/native-update-3-4-0#%E8%BF%BD%E5%8A%A0" class="hash-link" aria-label="追加 への直接リンク" title="追加 への直接リンク" translate="no">​</a></h3>
+            <content:encoded><![CDATA[<p>Native Update 3.4.0を2026年7月23日にnpmで公開しました。全リリースの履歴は<a class="" href="https://nativeupdate-docs.aoneahsan.com/ja/changelog/">変更履歴</a>をご覧ください。</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="340---2026-07-23">[3.4.0] - 2026-07-23<a href="https://nativeupdate-docs.aoneahsan.com/ja/blog/native-update-3-4-0/#340---2026-07-23" class="hash-link" aria-label="[3.4.0] - 2026-07-23 への直接リンク" title="[3.4.0] - 2026-07-23 への直接リンク" translate="no">​</a></h2>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="追加">追加<a href="https://nativeupdate-docs.aoneahsan.com/ja/blog/native-update-3-4-0/#%E8%BF%BD%E5%8A%A0" class="hash-link" aria-label="追加 への直接リンク" title="追加 への直接リンク" translate="no">​</a></h3>
 <ul>
 <li class=""><strong>公開管理APIでアプリ全体を管理。</strong> <code>/api/public/v1</code>では、ビルドに加えて<strong>アプリ</strong>の作成、編集、削除ができるようになりました。アプリの<strong>APIキー</strong>は、一覧表示、作成、ローテーション、表示、制限、失効、廃止予定化、削除に対応します。秘密の値を表示できるのは作成、ローテーション、明示的な表示のときだけです。<strong>署名キー</strong>は公開鍵とフィンガープリントの表示、作成、ローテーションに対応し、秘密鍵はサーバーの外へ出ません。非公開の<strong>キーストアのバックアップ</strong>は最大10 MBの<code>.zip</code>をアップロード・ダウンロードでき、公開URLを使わずAPI経由でのみ返します。これにより、CIやエージェントからダッシュボードを使わずにアプリを最初から設定・運用できます。機械可読の仕様は<a href="https://nativeupdate-docs.aoneahsan.com/openapi/public-api.json" target="_blank" rel="noopener noreferrer" class="">https://nativeupdate-docs.aoneahsan.com/openapi/public-api.json</a>（v1.1.0）、フロントマターを除いたMarkdown版は<code>/raw/*.md</code>、その索引は<code>/raw/manifest.json</code>です。</li>
 <li class=""><strong><code>all_apps</code>トークンの権限範囲。</strong> 固定のアプリ一覧ではなく、現在所有するアプリと将来作成するアプリの<strong>すべて</strong>を対象にできます。個別のアプリに限定したトークンでアプリを作ると、新しいアプリがそのトークンに自動で追加されます。<code>GET /token</code>で<code>all_apps</code>を確認できます。</li>
@@ -98,11 +95,10 @@
 <li class=""><strong>ビルドの制御：</strong> アップロードと編集時の<code>mandatory</code>フラグ、アップロードジョブが完了する前にビルドを<code>active</code>へ強制変更できない<code>BUILD_NOT_READY</code>の保護、配信割合（<code>0</code>で停止）に加え<code>enabled</code>による一時停止・再開。</li>
 <li class=""><strong>新しいCLIコマンド：</strong> <code>apps create|show|update|delete</code>、<code>apps keys list|create|show|rotate|reveal|revoke|deprecate|restrict|delete</code>、<code>apps signing show|create|rotate</code>、<code>apps keystore upload|info|download|delete</code>。認証には<code>deploy</code>と同じ<code>NATIVE_UPDATE_TOKEN</code>を使います。</li>
 </ul>
-<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="バックエンド">バックエンド<a href="https://nativeupdate-docs.aoneahsan.com/ja/blog/native-update-3-4-0#%E3%83%90%E3%83%83%E3%82%AF%E3%82%A8%E3%83%B3%E3%83%89" class="hash-link" aria-label="バックエンド への直接リンク" title="バックエンド への直接リンク" translate="no">​</a></h3>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="バックエンド">バックエンド<a href="https://nativeupdate-docs.aoneahsan.com/ja/blog/native-update-3-4-0/#%E3%83%90%E3%83%83%E3%82%AF%E3%82%A8%E3%83%B3%E3%83%89" class="hash-link" aria-label="バックエンド への直接リンク" title="バックエンド への直接リンク" translate="no">​</a></h3>
 <ul>
 <li class="">デプロイが必要です。アプリの作成・読み取り・更新・削除、APIキー、署名キー、キーストアのバックアップに対応する公開APIのコントローラーとルート、バックアップと<code>all_apps</code>フラグのマイグレーション、<code>apps.delete</code>と<code>keys.delete</code>用の権限シーダーの再実行が含まれます。PHPUnitの423件のテストが通過しました。</li>
 </ul>]]></content:encoded>
-            <category>Release</category>
         </item>
     </channel>
 </rss>

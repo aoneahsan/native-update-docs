@@ -2,7 +2,7 @@
 <rss version="2.0" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:content="http://purl.org/rss/1.0/modules/content/">
     <channel>
         <title>Native Update releases</title>
-        <link>https://nativeupdate-docs.aoneahsan.com/fr/blog</link>
+        <link>https://nativeupdate-docs.aoneahsan.com/fr/blog/</link>
         <description>Release notes for each published version of native-update, newest first.</description>
         <lastBuildDate>Wed, 21 Oct 2026 00:00:00 GMT</lastBuildDate>
         <docs>https://validator.w3.org/feed/docs/rss2.html</docs>
@@ -11,58 +11,56 @@
         <copyright>Copyright © 2026 Native Update.</copyright>
         <item>
             <title><![CDATA[Native Update 4.1.1]]></title>
-            <link>https://nativeupdate-docs.aoneahsan.com/fr/blog/native-update-4-1-1</link>
-            <guid>https://nativeupdate-docs.aoneahsan.com/fr/blog/native-update-4-1-1</guid>
+            <link>https://nativeupdate-docs.aoneahsan.com/fr/blog/native-update-4-1-1/</link>
+            <guid>https://nativeupdate-docs.aoneahsan.com/fr/blog/native-update-4-1-1/</guid>
             <pubDate>Wed, 21 Oct 2026 00:00:00 GMT</pubDate>
             <description><![CDATA[Notes de version 4.1.1 : mise à jour des dépendances Capacitor 8, CLI, compilation, lint et tests, sans changement de l’API publique du plugin.]]></description>
-            <content:encoded><![CDATA[<p>Native Update 4.1.1 a été publié sur npm le 21 octobre 2026. L’historique complet se trouve dans le <a class="" href="https://nativeupdate-docs.aoneahsan.com/fr/changelog">journal des versions</a>.</p>
-<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="411--21-octobre-2026">[4.1.1] — 21 octobre 2026<a href="https://nativeupdate-docs.aoneahsan.com/fr/blog/native-update-4-1-1#411--21-octobre-2026" class="hash-link" aria-label="Lien direct vers [4.1.1] — 21 octobre 2026" title="Lien direct vers [4.1.1] — 21 octobre 2026" translate="no">​</a></h2>
-<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="modifications">Modifications<a href="https://nativeupdate-docs.aoneahsan.com/fr/blog/native-update-4-1-1#modifications" class="hash-link" aria-label="Lien direct vers Modifications" title="Lien direct vers Modifications" translate="no">​</a></h3>
+            <content:encoded><![CDATA[<p>Native Update 4.1.1 a été publié sur npm le 21 octobre 2026. L’historique complet se trouve dans le <a class="" href="https://nativeupdate-docs.aoneahsan.com/fr/changelog/">journal des versions</a>.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="411--21-octobre-2026">[4.1.1] — 21 octobre 2026<a href="https://nativeupdate-docs.aoneahsan.com/fr/blog/native-update-4-1-1/#411--21-octobre-2026" class="hash-link" aria-label="Lien direct vers [4.1.1] — 21 octobre 2026" title="Lien direct vers [4.1.1] — 21 octobre 2026" translate="no">​</a></h2>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="modifications">Modifications<a href="https://nativeupdate-docs.aoneahsan.com/fr/blog/native-update-4-1-1/#modifications" class="hash-link" aria-label="Lien direct vers Modifications" title="Lien direct vers Modifications" translate="no">​</a></h3>
 <ul>
 <li class="">Mise à jour des dépendances prises en charge pour Capacitor 8, la CLI, la compilation, le lint et les tests, sans modification de l’API publique du plugin. TypeScript reste sur la branche 6.0 validée pour les projets du parc.</li>
 <li class="">Mise à jour de Chalk et d’Express dans la CLI incluse. Les points d’entrée ESM et CommonJS du paquet et l’aide de la CLI installée ont été vérifiés à partir de l’archive candidate.</li>
 </ul>]]></content:encoded>
-            <category>Release</category>
         </item>
         <item>
             <title><![CDATA[Native Update 4.1.0]]></title>
-            <link>https://nativeupdate-docs.aoneahsan.com/fr/blog/native-update-4-1-0</link>
-            <guid>https://nativeupdate-docs.aoneahsan.com/fr/blog/native-update-4-1-0</guid>
+            <link>https://nativeupdate-docs.aoneahsan.com/fr/blog/native-update-4-1-0/</link>
+            <guid>https://nativeupdate-docs.aoneahsan.com/fr/blog/native-update-4-1-0/</guid>
             <pubDate>Sat, 05 Sep 2026 00:00:00 GMT</pubDate>
             <description><![CDATA[Notes de version 4.1.0 : un bundle signé localement peut être téléversé avec sa signature ; la commande deploy détecte le fichier .sig voisin.]]></description>
-            <content:encoded><![CDATA[<p>Native Update 4.1.0 a été publié sur npm le 5 septembre 2026. L’historique complet se trouve dans le <a class="" href="https://nativeupdate-docs.aoneahsan.com/fr/changelog">journal des versions</a>.</p>
-<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="410--5-septembre-2026">[4.1.0] — 5 septembre 2026<a href="https://nativeupdate-docs.aoneahsan.com/fr/blog/native-update-4-1-0#410--5-septembre-2026" class="hash-link" aria-label="Lien direct vers [4.1.0] — 5 septembre 2026" title="Lien direct vers [4.1.0] — 5 septembre 2026" translate="no">​</a></h2>
-<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="correction">Correction<a href="https://nativeupdate-docs.aoneahsan.com/fr/blog/native-update-4-1-0#correction" class="hash-link" aria-label="Lien direct vers Correction" title="Lien direct vers Correction" translate="no">​</a></h3>
+            <content:encoded><![CDATA[<p>Native Update 4.1.0 a été publié sur npm le 5 septembre 2026. L’historique complet se trouve dans le <a class="" href="https://nativeupdate-docs.aoneahsan.com/fr/changelog/">journal des versions</a>.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="410--5-septembre-2026">[4.1.0] — 5 septembre 2026<a href="https://nativeupdate-docs.aoneahsan.com/fr/blog/native-update-4-1-0/#410--5-septembre-2026" class="hash-link" aria-label="Lien direct vers [4.1.0] — 5 septembre 2026" title="Lien direct vers [4.1.0] — 5 septembre 2026" translate="no">​</a></h2>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="correction">Correction<a href="https://nativeupdate-docs.aoneahsan.com/fr/blog/native-update-4-1-0/#correction" class="hash-link" aria-label="Lien direct vers Correction" title="Lien direct vers Correction" translate="no">​</a></h3>
 <ul>
 <li class=""><strong>Un bundle signé localement peut désormais être téléversé (ISSUE-08).</strong> Le champ <code>builds.signature</code> existait, le modèle l’exposait et <code>/v1/updates/check</code> le renvoyait déjà. Pourtant, la validation du téléversement n’acceptait pas de signature et aucun des deux chemins de stockage ne l’enregistrait. La commande <code>native-update bundle sign</code> créait donc un fichier <code>.sig</code> qu’aucun envoi ne transmettait au serveur. Chaque version arrivait avec <code>signature: null</code>, puis une application configurée avec <code>requireSignature: true</code> rejetait le téléchargement <strong>sur l’appareil</strong>. <code>POST /apps/{app}/builds</code> accepte maintenant une <code>signature</code> facultative depuis le tableau de bord et l’API publique, l’enregistre et la renvoie lors de la vérification.</li>
 </ul>
-<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="ajouts">Ajouts<a href="https://nativeupdate-docs.aoneahsan.com/fr/blog/native-update-4-1-0#ajouts" class="hash-link" aria-label="Lien direct vers Ajouts" title="Lien direct vers Ajouts" translate="no">​</a></h3>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="ajouts">Ajouts<a href="https://nativeupdate-docs.aoneahsan.com/fr/blog/native-update-4-1-0/#ajouts" class="hash-link" aria-label="Lien direct vers Ajouts" title="Lien direct vers Ajouts" translate="no">​</a></h3>
 <ul>
 <li class=""><code>native-update deploy --signature &lt;file&gt;</code> et <strong>détection automatique du fichier <code>.sig</code> voisin</strong> créé par <code>bundle sign</code>. Le parcours de signature locale fonctionne ainsi de bout en bout sans exiger un nouvel indicateur.</li>
 <li class=""><code>bundle sign</code> inscrit <code>bundleSha256</code> dans le fichier <code>.sig</code>. La commande <code>deploy</code> <strong>refuse</strong> une signature dont la somme de vérification ne correspond pas au bundle envoyé. Le serveur ne peut pas détecter lui-même ce décalage, car il ne possède pas la clé publique ; sans ce contrôle, une ancienne signature publierait une version rejetée par tous les appareils.</li>
 </ul>
-<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="précisions">Précisions<a href="https://nativeupdate-docs.aoneahsan.com/fr/blog/native-update-4-1-0#pr%C3%A9cisions" class="hash-link" aria-label="Lien direct vers Précisions" title="Lien direct vers Précisions" translate="no">​</a></h3>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="précisions">Précisions<a href="https://nativeupdate-docs.aoneahsan.com/fr/blog/native-update-4-1-0/#pr%C3%A9cisions" class="hash-link" aria-label="Lien direct vers Précisions" title="Lien direct vers Précisions" translate="no">​</a></h3>
 <ul>
 <li class="">Une signature fournie par l’appelant <strong>prime sur la signature côté serveur</strong> et n’est jamais remplacée sans avertissement. Signer le bundle d’un client avec la clé du serveur pourrait produire une version qui échoue sur l’appareil alors que les contrôles serveur semblent valides.</li>
 <li class="">Le serveur ne vérifie délibérément <strong>pas</strong> la signature fournie par l’appelant : il ne détient pas sa clé publique. La vérification a lieu sur l’appareil, avec la clé intégrée au binaire, et refuse le bundle en cas d’échec.</li>
 </ul>]]></content:encoded>
-            <category>Release</category>
         </item>
         <item>
             <title><![CDATA[Native Update 4.0.0]]></title>
-            <link>https://nativeupdate-docs.aoneahsan.com/fr/blog/native-update-4-0-0</link>
-            <guid>https://nativeupdate-docs.aoneahsan.com/fr/blog/native-update-4-0-0</guid>
+            <link>https://nativeupdate-docs.aoneahsan.com/fr/blog/native-update-4-0-0/</link>
+            <guid>https://nativeupdate-docs.aoneahsan.com/fr/blog/native-update-4-0-0/</guid>
             <pubDate>Wed, 05 Aug 2026 00:00:00 GMT</pubDate>
             <description><![CDATA[Notes de version 4.0.0 : correctifs différentiels, Capacitor 8, signatures RSA-SHA256 et configuration verrouillée.]]></description>
-            <content:encoded><![CDATA[<p>Native Update 4.0.0 a été publié sur npm le 5 août 2026. L’historique complet se trouve dans le <a class="" href="https://nativeupdate-docs.aoneahsan.com/fr/changelog">journal des versions</a>.</p>
-<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="400--5-août-2026">[4.0.0] — 5 août 2026<a href="https://nativeupdate-docs.aoneahsan.com/fr/blog/native-update-4-0-0#400--5-ao%C3%BBt-2026" class="hash-link" aria-label="Lien direct vers [4.0.0] — 5 août 2026" title="Lien direct vers [4.0.0] — 5 août 2026" translate="no">​</a></h2>
-<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="ajouts">Ajouts<a href="https://nativeupdate-docs.aoneahsan.com/fr/blog/native-update-4-0-0#ajouts" class="hash-link" aria-label="Lien direct vers Ajouts" title="Lien direct vers Ajouts" translate="no">​</a></h3>
+            <content:encoded><![CDATA[<p>Native Update 4.0.0 a été publié sur npm le 5 août 2026. L’historique complet se trouve dans le <a class="" href="https://nativeupdate-docs.aoneahsan.com/fr/changelog/">journal des versions</a>.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="400--5-août-2026">[4.0.0] — 5 août 2026<a href="https://nativeupdate-docs.aoneahsan.com/fr/blog/native-update-4-0-0/#400--5-ao%C3%BBt-2026" class="hash-link" aria-label="Lien direct vers [4.0.0] — 5 août 2026" title="Lien direct vers [4.0.0] — 5 août 2026" translate="no">​</a></h2>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="ajouts">Ajouts<a href="https://nativeupdate-docs.aoneahsan.com/fr/blog/native-update-4-0-0/#ajouts" class="hash-link" aria-label="Lien direct vers Ajouts" title="Lien direct vers Ajouts" translate="no">​</a></h3>
 <ul>
 <li class=""><strong>Livraison différentielle réelle.</strong> Le serveur de référence génère des correctifs déterministes <code>NUDELTA/1</code> composés d’opérations de copie et de données littérales à partir des trois dernières versions actives compatibles. Il ne conserve que les correctifs inférieurs à 85 % de l’archive cible complète et les annonce dans la réponse de vérification existante. Le Web, Android et iOS contrôlent la somme de vérification du correctif, celle de la source, les limites des opérations, la taille cible et sa somme finale. Tout échec déclenche un retour au bundle complet signé.</li>
 <li class="">Contrôles GitHub Actions actifs à cette date pour le plugin, le site, le serveur Laravel, Android, iOS, la CLI et les exemples, ainsi que les dépendances, les fichiers publiés et l’absence de source maps.</li>
 <li class="">Tests TypeScript ciblés pour les correctifs différentiels et tests Laravel de reconstruction et de téléchargement signé ; la suite serveur compte alors 426 tests réussis (1 253 assertions), et le plugin Android 83 tests.</li>
 </ul>
-<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="modifications">Modifications<a href="https://nativeupdate-docs.aoneahsan.com/fr/blog/native-update-4-0-0#modifications" class="hash-link" aria-label="Lien direct vers Modifications" title="Lien direct vers Modifications" translate="no">​</a></h3>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="modifications">Modifications<a href="https://nativeupdate-docs.aoneahsan.com/fr/blog/native-update-4-0-0/#modifications" class="hash-link" aria-label="Lien direct vers Modifications" title="Lien direct vers Modifications" translate="no">​</a></h3>
 <ul>
 <li class="">Versions minimales : Capacitor 8, Node.js 24.16+, Java 21, Android API 26+, SDK Android de compilation et cible 36, Gradle 8.14.5, ainsi que des dépendances prises en charge et à jour dans chaque module du monorepo.</li>
 <li class="">Normalisation du protocole et des vérificateurs sur <code>RSA-SHA256</code> (RSASSA-PKCS1-v1_5 avec SHA-256), comme le signataire du serveur. Suppression des affirmations de prise en charge de RSA-PSS et ECDSA.</li>
@@ -70,27 +68,26 @@
 <li class="">La configuration sensible Android utilise désormais une clé AES-256-GCM non exportable du Keystore Android, à la place de l’ancienne bibliothèque EncryptedSharedPreferences. Les entrées du trousseau iOS restent liées à l’appareil.</li>
 <li class="">Les routes révélant des secrets de clé API ou de jeton d’accès récupérables n’acceptent que POST, limitent le débit, sont auditées et renvoient des en-têtes interdisant la mise en cache. Le remplacement d’un keystore valide la structure ZIP et téléverse le nouvel objet privé avant de supprimer l’ancien.</li>
 </ul>
-<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="corrections">Corrections<a href="https://nativeupdate-docs.aoneahsan.com/fr/blog/native-update-4-0-0#corrections" class="hash-link" aria-label="Lien direct vers Corrections" title="Lien direct vers Corrections" translate="no">​</a></h3>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="corrections">Corrections<a href="https://nativeupdate-docs.aoneahsan.com/fr/blog/native-update-4-0-0/#corrections" class="hash-link" aria-label="Lien direct vers Corrections" title="Lien direct vers Corrections" translate="no">​</a></h3>
 <ul>
 <li class="">Harmonisation des arguments et résultats du pont natif, ajout de méthodes manquantes au pont iOS, correction de doubles résolutions lors de l’initialisation, des instances auxiliaires de tâches en arrière-plan non fonctionnelles, de réponses fictives des workers, du suivi d’annulation des téléchargements, de la suppression de ZIP signés au démarrage et des contrôles incohérents HTTPS, hôte et chemin.</li>
 <li class="">Les changements d’offre pour les abonnements PayPal utilisent désormais l’opération de révision prise en charge par le fournisseur.</li>
 <li class="">Les exemples publiés et les extraits marketing emploient le vrai nom du paquet, la configuration v4, les champs du manifeste signé, l’assistant de téléchargement compatible avec les correctifs différentiels et les API Capacitor 8.</li>
 </ul>
-<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="déploiement-serveur-nécessaire">Déploiement serveur nécessaire<a href="https://nativeupdate-docs.aoneahsan.com/fr/blog/native-update-4-0-0#d%C3%A9ploiement-serveur-n%C3%A9cessaire" class="hash-link" aria-label="Lien direct vers Déploiement serveur nécessaire" title="Lien direct vers Déploiement serveur nécessaire" translate="no">​</a></h3>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="déploiement-serveur-nécessaire">Déploiement serveur nécessaire<a href="https://nativeupdate-docs.aoneahsan.com/fr/blog/native-update-4-0-0/#d%C3%A9ploiement-serveur-n%C3%A9cessaire" class="hash-link" aria-label="Lien direct vers Déploiement serveur nécessaire" title="Lien direct vers Déploiement serveur nécessaire" translate="no">​</a></h3>
 <ul>
 <li class="">Appliquer <code>2026_08_05_000001_create_delta_patches_table.php</code>, reconstruire les caches Laravel, redémarrer PHP-FPM si OPcache le nécessite et vérifier que <code>/api/version</code> renvoie <code>2026.08.05.1</code>.</li>
 </ul>]]></content:encoded>
-            <category>Release</category>
         </item>
         <item>
             <title><![CDATA[Native Update 3.4.0]]></title>
-            <link>https://nativeupdate-docs.aoneahsan.com/fr/blog/native-update-3-4-0</link>
-            <guid>https://nativeupdate-docs.aoneahsan.com/fr/blog/native-update-3-4-0</guid>
+            <link>https://nativeupdate-docs.aoneahsan.com/fr/blog/native-update-3-4-0/</link>
+            <guid>https://nativeupdate-docs.aoneahsan.com/fr/blog/native-update-3-4-0/</guid>
             <pubDate>Thu, 23 Jul 2026 00:00:00 GMT</pubDate>
             <description><![CDATA[Notes de version 3.4.0 : cycle de vie complet des applications dans l’API publique de gestion, portée all_apps et nouvelles commandes CLI.]]></description>
-            <content:encoded><![CDATA[<p>Native Update 3.4.0 a été publié sur npm le 23 juillet 2026. L’historique complet se trouve dans le <a class="" href="https://nativeupdate-docs.aoneahsan.com/fr/changelog">journal des versions</a>.</p>
-<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="340--23-juillet-2026">[3.4.0] — 23 juillet 2026<a href="https://nativeupdate-docs.aoneahsan.com/fr/blog/native-update-3-4-0#340--23-juillet-2026" class="hash-link" aria-label="Lien direct vers [3.4.0] — 23 juillet 2026" title="Lien direct vers [3.4.0] — 23 juillet 2026" translate="no">​</a></h2>
-<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="ajouts">Ajouts<a href="https://nativeupdate-docs.aoneahsan.com/fr/blog/native-update-3-4-0#ajouts" class="hash-link" aria-label="Lien direct vers Ajouts" title="Lien direct vers Ajouts" translate="no">​</a></h3>
+            <content:encoded><![CDATA[<p>Native Update 3.4.0 a été publié sur npm le 23 juillet 2026. L’historique complet se trouve dans le <a class="" href="https://nativeupdate-docs.aoneahsan.com/fr/changelog/">journal des versions</a>.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="340--23-juillet-2026">[3.4.0] — 23 juillet 2026<a href="https://nativeupdate-docs.aoneahsan.com/fr/blog/native-update-3-4-0/#340--23-juillet-2026" class="hash-link" aria-label="Lien direct vers [3.4.0] — 23 juillet 2026" title="Lien direct vers [3.4.0] — 23 juillet 2026" translate="no">​</a></h2>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="ajouts">Ajouts<a href="https://nativeupdate-docs.aoneahsan.com/fr/blog/native-update-3-4-0/#ajouts" class="hash-link" aria-label="Lien direct vers Ajouts" title="Lien direct vers Ajouts" translate="no">​</a></h3>
 <ul>
 <li class=""><strong>Cycle de vie complet des applications dans l’API publique de gestion.</strong> Au-delà des versions, les routes <code>/api/public/v1</code> créent, modifient et suppriment les <strong>applications</strong>. Elles gèrent leurs <strong>clés API</strong> (liste, création, rotation, affichage du secret, restrictions, révocation, dépréciation et suppression ; le secret n’apparaît qu’à la création, lors d’une rotation ou d’une demande d’affichage), leurs <strong>clés de signature</strong> (clé publique et empreinte, création, rotation ; la clé privée ne quitte jamais le serveur) et une <strong>sauvegarde privée du keystore</strong> (envoi et téléchargement d’un <code>.zip</code> de 10 Mo au plus, conservé en accès privé et renvoyé uniquement par l’API, jamais par une URL publique). Une intégration continue ou un agent peut ainsi préparer et exploiter une application sans passer par le tableau de bord. La spécification lisible par machine se trouve à <a href="https://nativeupdate-docs.aoneahsan.com/openapi/public-api.json" target="_blank" rel="noopener noreferrer" class="">https://nativeupdate-docs.aoneahsan.com/openapi/public-api.json</a> (version 1.1.0) ; une copie Markdown sans métadonnées initiales est disponible dans <code>/raw/*.md</code>, indexée par <code>/raw/manifest.json</code>.</li>
 <li class=""><strong>Portée de jeton <code>all_apps</code>.</strong> Un jeton d’accès peut couvrir <strong>toutes vos applications</strong>, présentes et futures, au lieu d’une liste figée. Une application créée avec un jeton limité à des applications précises y est ajoutée automatiquement. <code>GET /token</code> indique <code>all_apps</code>.</li>
@@ -98,11 +95,10 @@
 <li class=""><strong>Contrôles des versions.</strong> Indicateur <code>mandatory</code> à l’envoi et à la modification ; garde <code>BUILD_NOT_READY</code> qui empêche d’activer une version avant la fin du traitement du téléversement ; suspension et reprise du déploiement via <code>enabled</code>, en plus du pourcentage (<code>0</code> arrête la diffusion).</li>
 <li class=""><strong>Nouvelles commandes CLI</strong> couvrant ces opérations : <code>apps create|show|update|delete</code>, <code>apps keys list|create|show|rotate|reveal|revoke|deprecate|restrict|delete</code>, <code>apps signing show|create|rotate</code> et <code>apps keystore upload|info|download|delete</code>. L’authentification utilise <code>NATIVE_UPDATE_TOKEN</code>, comme <code>deploy</code>.</li>
 </ul>
-<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="serveur">Serveur<a href="https://nativeupdate-docs.aoneahsan.com/fr/blog/native-update-3-4-0#serveur" class="hash-link" aria-label="Lien direct vers Serveur" title="Lien direct vers Serveur" translate="no">​</a></h3>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="serveur">Serveur<a href="https://nativeupdate-docs.aoneahsan.com/fr/blog/native-update-3-4-0/#serveur" class="hash-link" aria-label="Lien direct vers Serveur" title="Lien direct vers Serveur" translate="no">​</a></h3>
 <ul>
 <li class="">Déploiement nécessaire : nouveaux contrôleurs et routes de l’API publique pour les applications, clés API, clés de signature et sauvegardes de keystore ; migrations pour la sauvegarde et le drapeau <code>all_apps</code> ; nouvelle exécution du seeder d’autorisations pour <code>apps.delete</code> et <code>keys.delete</code>. Les 423 tests PHPUnit réussissent.</li>
 </ul>]]></content:encoded>
-            <category>Release</category>
         </item>
     </channel>
 </rss>

@@ -1,67 +1,65 @@
 <?xml version="1.0" encoding="utf-8"?><?xml-stylesheet type="text/xsl" href="atom.xsl"?>
 <feed xmlns="http://www.w3.org/2005/Atom">
-    <id>https://nativeupdate-docs.aoneahsan.com/ar/blog</id>
+    <id>https://nativeupdate-docs.aoneahsan.com/ar/blog/</id>
     <title>Native Update releases</title>
     <updated>2026-10-21T00:00:00.000Z</updated>
     <generator>https://github.com/jpmonette/feed</generator>
-    <link rel="alternate" href="https://nativeupdate-docs.aoneahsan.com/ar/blog"/>
+    <link rel="alternate" href="https://nativeupdate-docs.aoneahsan.com/ar/blog/"/>
     <subtitle>Release notes for each published version of native-update, newest first.</subtitle>
     <icon>https://nativeupdate-docs.aoneahsan.com/ar/img/favicon.svg</icon>
     <rights>Copyright © 2026 Native Update.</rights>
     <entry>
         <title type="html"><![CDATA[Native Update 4.1.1]]></title>
-        <id>https://nativeupdate-docs.aoneahsan.com/ar/blog/native-update-4-1-1</id>
-        <link href="https://nativeupdate-docs.aoneahsan.com/ar/blog/native-update-4-1-1"/>
+        <id>https://nativeupdate-docs.aoneahsan.com/ar/blog/native-update-4-1-1/</id>
+        <link href="https://nativeupdate-docs.aoneahsan.com/ar/blog/native-update-4-1-1/"/>
         <updated>2026-10-21T00:00:00.000Z</updated>
         <summary type="html"><![CDATA[ملاحظات إصدار Native Update 4.1.1: تحديث تبعيات Capacitor 8 وCLI والبناء والفحص والاختبارات دون تغيير واجهة الإضافة العامة.]]></summary>
-        <content type="html"><![CDATA[<p>نُشر Native Update 4.1.1 على npm في 2026-10-21. تجد سجل الإصدارات الكامل في <a class="" href="https://nativeupdate-docs.aoneahsan.com/ar/changelog">قائمة التغييرات</a>.</p>
-<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="411---2026-10-21">[4.1.1] - 2026-10-21<a href="https://nativeupdate-docs.aoneahsan.com/ar/blog/native-update-4-1-1#411---2026-10-21" class="hash-link" aria-label="إرتباط مُبـاشر بالعنوان [4.1.1] - 2026-10-21" title="إرتباط مُبـاشر بالعنوان [4.1.1] - 2026-10-21" translate="no">​</a></h2>
-<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="تغييرات">تغييرات<a href="https://nativeupdate-docs.aoneahsan.com/ar/blog/native-update-4-1-1#%D8%AA%D8%BA%D9%8A%D9%8A%D8%B1%D8%A7%D8%AA" class="hash-link" aria-label="إرتباط مُبـاشر بالعنوان تغييرات" title="إرتباط مُبـاشر بالعنوان تغييرات" translate="no">​</a></h3>
+        <content type="html"><![CDATA[<p>نُشر Native Update 4.1.1 على npm في 2026-10-21. تجد سجل الإصدارات الكامل في <a class="" href="https://nativeupdate-docs.aoneahsan.com/ar/changelog/">قائمة التغييرات</a>.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="411---2026-10-21">[4.1.1] - 2026-10-21<a href="https://nativeupdate-docs.aoneahsan.com/ar/blog/native-update-4-1-1/#411---2026-10-21" class="hash-link" aria-label="إرتباط مُبـاشر بالعنوان [4.1.1] - 2026-10-21" title="إرتباط مُبـاشر بالعنوان [4.1.1] - 2026-10-21" translate="no">​</a></h2>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="تغييرات">تغييرات<a href="https://nativeupdate-docs.aoneahsan.com/ar/blog/native-update-4-1-1/#%D8%AA%D8%BA%D9%8A%D9%8A%D8%B1%D8%A7%D8%AA" class="hash-link" aria-label="إرتباط مُبـاشر بالعنوان تغييرات" title="إرتباط مُبـاشر بالعنوان تغييرات" translate="no">​</a></h3>
 <ul>
 <li class="">حُدّثت تبعيات Capacitor 8 وCLI والبناء والفحص والاختبارات المدعومة دون تغيير واجهة الإضافة العامة. بقي TypeScript على سلسلة 6.0 المتوافقة مع بقية المشاريع.</li>
 <li class="">حُدّثت تبعيتا Chalk وExpress المضمّنتان في CLI، وتُحقق من مدخلي الحزمة ESM وCommonJS ومسار مساعدة CLI بعد تثبيت الحزمة المرشحة للنشر.</li>
 </ul>]]></content>
-        <category label="Release" term="Release"/>
     </entry>
     <entry>
         <title type="html"><![CDATA[Native Update 4.1.0]]></title>
-        <id>https://nativeupdate-docs.aoneahsan.com/ar/blog/native-update-4-1-0</id>
-        <link href="https://nativeupdate-docs.aoneahsan.com/ar/blog/native-update-4-1-0"/>
+        <id>https://nativeupdate-docs.aoneahsan.com/ar/blog/native-update-4-1-0/</id>
+        <link href="https://nativeupdate-docs.aoneahsan.com/ar/blog/native-update-4-1-0/"/>
         <updated>2026-09-05T00:00:00.000Z</updated>
         <summary type="html"><![CDATA[ملاحظات إصدار Native Update 4.1.0: يمكن رفع حزمة موقّعة محليًا مع توقيعها، ويلتقط deploy ملف .sig المجاور تلقائيًا.]]></summary>
-        <content type="html"><![CDATA[<p>نُشر Native Update 4.1.0 على npm في 2026-09-05. تجد سجل الإصدارات الكامل في <a class="" href="https://nativeupdate-docs.aoneahsan.com/ar/changelog">قائمة التغييرات</a>.</p>
-<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="410---2026-09-05">[4.1.0] - 2026-09-05<a href="https://nativeupdate-docs.aoneahsan.com/ar/blog/native-update-4-1-0#410---2026-09-05" class="hash-link" aria-label="إرتباط مُبـاشر بالعنوان [4.1.0] - 2026-09-05" title="إرتباط مُبـاشر بالعنوان [4.1.0] - 2026-09-05" translate="no">​</a></h2>
-<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="إصلاحات">إصلاحات<a href="https://nativeupdate-docs.aoneahsan.com/ar/blog/native-update-4-1-0#%D8%A5%D8%B5%D9%84%D8%A7%D8%AD%D8%A7%D8%AA" class="hash-link" aria-label="إرتباط مُبـاشر بالعنوان إصلاحات" title="إرتباط مُبـاشر بالعنوان إصلاحات" translate="no">​</a></h3>
+        <content type="html"><![CDATA[<p>نُشر Native Update 4.1.0 على npm في 2026-09-05. تجد سجل الإصدارات الكامل في <a class="" href="https://nativeupdate-docs.aoneahsan.com/ar/changelog/">قائمة التغييرات</a>.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="410---2026-09-05">[4.1.0] - 2026-09-05<a href="https://nativeupdate-docs.aoneahsan.com/ar/blog/native-update-4-1-0/#410---2026-09-05" class="hash-link" aria-label="إرتباط مُبـاشر بالعنوان [4.1.0] - 2026-09-05" title="إرتباط مُبـاشر بالعنوان [4.1.0] - 2026-09-05" translate="no">​</a></h2>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="إصلاحات">إصلاحات<a href="https://nativeupdate-docs.aoneahsan.com/ar/blog/native-update-4-1-0/#%D8%A5%D8%B5%D9%84%D8%A7%D8%AD%D8%A7%D8%AA" class="hash-link" aria-label="إرتباط مُبـاشر بالعنوان إصلاحات" title="إرتباط مُبـاشر بالعنوان إصلاحات" translate="no">​</a></h3>
 <ul>
 <li class=""><strong>يمكن الآن رفع حزمة موقّعة محليًا بالفعل (ISSUE-08).</strong> كان الحقل <code>builds.signature</code> موجودًا، ويعرضه النموذج، ويعيده <code>/v1/updates/check</code>، لكن التحقق عند الرفع لم يقبل التوقيع ولم يحفظه أي من مساري التخزين. لذلك كان <code>native-update bundle sign</code> ينشئ ملف <code>.sig</code> منفصلًا دون طريق لإرساله إلى الخادم؛ وصلت كل الحزم بقيمة <code>signature: null</code>، ورفض التطبيق الذي يضبط <code>requireSignature: true</code> التنزيل <strong>على الجهاز</strong>، بما يشبه عدم وصول تحديث. يقبل <code>POST /apps/{app}/builds</code> الآن <code>signature</code> اختياريًا من لوحة التحكم والواجهة العامة، ويحفظه ويعيده في فحص التحديث.</li>
 </ul>
-<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="إضافات">إضافات<a href="https://nativeupdate-docs.aoneahsan.com/ar/blog/native-update-4-1-0#%D8%A5%D8%B6%D8%A7%D9%81%D8%A7%D8%AA" class="hash-link" aria-label="إرتباط مُبـاشر بالعنوان إضافات" title="إرتباط مُبـاشر بالعنوان إضافات" translate="no">​</a></h3>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="إضافات">إضافات<a href="https://nativeupdate-docs.aoneahsan.com/ar/blog/native-update-4-1-0/#%D8%A5%D8%B6%D8%A7%D9%81%D8%A7%D8%AA" class="hash-link" aria-label="إرتباط مُبـاشر بالعنوان إضافات" title="إرتباط مُبـاشر بالعنوان إضافات" translate="no">​</a></h3>
 <ul>
 <li class="">خيار <code>native-update deploy --signature &lt;file&gt;</code>، و<strong>التقاط ملف <code>.sig</code> المجاور تلقائيًا</strong> عند إنشائه بأمر <code>bundle sign</code>؛ بذلك يعمل مسار التوقيع المحلي الموثّق من البداية إلى النهاية دون خيار إلزامي جديد.</li>
 <li class="">يسجل <code>bundle sign</code> قيمة <code>bundleSha256</code> في ملف <code>.sig</code>، ويرفض <code>deploy</code> رفع توقيع لا تغطي بصمته الحزمة المُرسلة. لا يستطيع الخادم كشف عدم التطابق لأنه لا يملك المفتاح العام اللازم؛ ودون هذا الحارس قد يُنشر توقيع قديم ترفضه جميع الأجهزة.</li>
 </ul>
-<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="ملاحظات">ملاحظات<a href="https://nativeupdate-docs.aoneahsan.com/ar/blog/native-update-4-1-0#%D9%85%D9%84%D8%A7%D8%AD%D8%B8%D8%A7%D8%AA" class="hash-link" aria-label="إرتباط مُبـاشر بالعنوان ملاحظات" title="إرتباط مُبـاشر بالعنوان ملاحظات" translate="no">​</a></h3>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="ملاحظات">ملاحظات<a href="https://nativeupdate-docs.aoneahsan.com/ar/blog/native-update-4-1-0/#%D9%85%D9%84%D8%A7%D8%AD%D8%B8%D8%A7%D8%AA" class="hash-link" aria-label="إرتباط مُبـاشر بالعنوان ملاحظات" title="إرتباط مُبـاشر بالعنوان ملاحظات" translate="no">​</a></h3>
 <ul>
 <li class=""><strong>يسود التوقيع الذي يقدّمه المستدعي على توقيع الخادم</strong> ولا يُستبدل بصمت؛ فتوقيع حزمة العميل بمفتاح الخادم قد ينتج إصدارًا ترفضه الأجهزة رغم نجاح فحوص الخادم.</li>
 <li class="">لا يتحقق الخادم عمدًا من توقيع يقدّمه المستدعي؛ فهو لا يحتفظ بمفتاحه العام. يجري التحقق على الجهاز بالمفتاح المضمّن في التطبيق الأصلي، ويُرفض التحديث عند الفشل.</li>
 </ul>]]></content>
-        <category label="Release" term="Release"/>
     </entry>
     <entry>
         <title type="html"><![CDATA[Native Update 4.0.0]]></title>
-        <id>https://nativeupdate-docs.aoneahsan.com/ar/blog/native-update-4-0-0</id>
-        <link href="https://nativeupdate-docs.aoneahsan.com/ar/blog/native-update-4-0-0"/>
+        <id>https://nativeupdate-docs.aoneahsan.com/ar/blog/native-update-4-0-0/</id>
+        <link href="https://nativeupdate-docs.aoneahsan.com/ar/blog/native-update-4-0-0/"/>
         <updated>2026-08-05T00:00:00.000Z</updated>
         <summary type="html"><![CDATA[ملاحظات إصدار Native Update 4.0.0: تسليم التغييرات الجزئية، ومتطلبات Capacitor 8 وأدوات البناء، وتوقيعات RSA-SHA256، وتهيئة ثابتة.]]></summary>
-        <content type="html"><![CDATA[<p>نُشر Native Update 4.0.0 على npm في 2026-08-05. تجد سجل الإصدارات الكامل في <a class="" href="https://nativeupdate-docs.aoneahsan.com/ar/changelog">قائمة التغييرات</a>.</p>
-<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="400---2026-08-05">[4.0.0] - 2026-08-05<a href="https://nativeupdate-docs.aoneahsan.com/ar/blog/native-update-4-0-0#400---2026-08-05" class="hash-link" aria-label="إرتباط مُبـاشر بالعنوان [4.0.0] - 2026-08-05" title="إرتباط مُبـاشر بالعنوان [4.0.0] - 2026-08-05" translate="no">​</a></h2>
-<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="إضافات">إضافات<a href="https://nativeupdate-docs.aoneahsan.com/ar/blog/native-update-4-0-0#%D8%A5%D8%B6%D8%A7%D9%81%D8%A7%D8%AA" class="hash-link" aria-label="إرتباط مُبـاشر بالعنوان إضافات" title="إرتباط مُبـاشر بالعنوان إضافات" translate="no">​</a></h3>
+        <content type="html"><![CDATA[<p>نُشر Native Update 4.0.0 على npm في 2026-08-05. تجد سجل الإصدارات الكامل في <a class="" href="https://nativeupdate-docs.aoneahsan.com/ar/changelog/">قائمة التغييرات</a>.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="400---2026-08-05">[4.0.0] - 2026-08-05<a href="https://nativeupdate-docs.aoneahsan.com/ar/blog/native-update-4-0-0/#400---2026-08-05" class="hash-link" aria-label="إرتباط مُبـاشر بالعنوان [4.0.0] - 2026-08-05" title="إرتباط مُبـاشر بالعنوان [4.0.0] - 2026-08-05" translate="no">​</a></h2>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="إضافات">إضافات<a href="https://nativeupdate-docs.aoneahsan.com/ar/blog/native-update-4-0-0/#%D8%A5%D8%B6%D8%A7%D9%81%D8%A7%D8%AA" class="hash-link" aria-label="إرتباط مُبـاشر بالعنوان إضافات" title="إرتباط مُبـاشر بالعنوان إضافات" translate="no">​</a></h3>
 <ul>
 <li class=""><strong>تسليم التغييرات الجزئية فعليًا.</strong> يولّد الخادم المعتمد ترقيعات <code>NUDELTA/1</code> حتمية بعمليات نسخ ومقاطع حرفية من آخر ثلاثة إصدارات بناء نشطة ومتوافقة. ولا يحتفظ إلا بالترقيعات التي يقل حجمها عن 85% من الأرشيف الكامل المستهدف، ويعلنها في استجابة فحص التحديث. تتحقق منصات الويب وAndroid وiOS من بصمة الترقيع وبصمة المصدر وحدود العمليات والحجم النهائي وبصمة الهدف؛ ويعود أي فشل إلى الحزمة الكاملة الموقّعة.</li>
 <li class="">فحوص GitHub Actions للإضافة والموقع وخادم Laravel وAndroid وiOS وCLI والأمثلة والتبعيات ومحتوى الحزمة المنشورة ومنع خرائط المصدر.</li>
 <li class="">اختبارات TypeScript مركّزة للتغييرات الجزئية، واختبارات Laravel لإعادة البناء والتنزيل الموقّع. تضم مجموعة الخادم الآن 426 اختبارًا ناجحًا (1,253 تأكيدًا)، إلى جانب 83 اختبارًا لإضافة Android.</li>
 </ul>
-<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="تغييرات">تغييرات<a href="https://nativeupdate-docs.aoneahsan.com/ar/blog/native-update-4-0-0#%D8%AA%D8%BA%D9%8A%D9%8A%D8%B1%D8%A7%D8%AA" class="hash-link" aria-label="إرتباط مُبـاشر بالعنوان تغييرات" title="إرتباط مُبـاشر بالعنوان تغييرات" translate="no">​</a></h3>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="تغييرات">تغييرات<a href="https://nativeupdate-docs.aoneahsan.com/ar/blog/native-update-4-0-0/#%D8%AA%D8%BA%D9%8A%D9%8A%D8%B1%D8%A7%D8%AA" class="hash-link" aria-label="إرتباط مُبـاشر بالعنوان تغييرات" title="إرتباط مُبـاشر بالعنوان تغييرات" translate="no">​</a></h3>
 <ul>
 <li class="">يتطلب Capacitor 8 وNode.js 24.16+ وJava 21 وAndroid API 26+ وSDK 36 للتجميع والاستهداف وGradle 8.14.5، مع تبعيات مدعومة وحديثة في جميع أجزاء المستودع.</li>
 <li class="">وُحّد بروتوكول الاتصال وجميع أدوات التحقق على <code>RSA-SHA256</code> (RSASSA-PKCS1-v1_5 مع SHA-256)، بما يطابق أداة التوقيع في الخادم. أزيلت الادعاءات غير الصحيحة عن بدائل RSA-PSS وECDSA.</li>
@@ -69,27 +67,26 @@
 <li class="">تستخدم تهيئة Android الحساسة مفتاح AES-256-GCM غير قابل للتصدير من Android Keystore بدل EncryptedSharedPreferences المهمل. وتبقى عناصر iOS Keychain على الجهاز وحده.</li>
 <li class="">أصبحت نقاط الكشف عن أسرار مفاتيح API ورموز الوصول القابلة للاسترجاع تقبل POST فقط، وتخضع لتحديد المعدل والتدقيق، وتعيد ترويسات no-store. يتحقق استبدال مخزن المفاتيح من بنية ZIP ويرفع الكائن الخاص الجديد قبل حذف القديم.</li>
 </ul>
-<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="إصلاحات">إصلاحات<a href="https://nativeupdate-docs.aoneahsan.com/ar/blog/native-update-4-0-0#%D8%A5%D8%B5%D9%84%D8%A7%D8%AD%D8%A7%D8%AA" class="hash-link" aria-label="إرتباط مُبـاشر بالعنوان إصلاحات" title="إرتباط مُبـاشر بالعنوان إصلاحات" translate="no">​</a></h3>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="إصلاحات">إصلاحات<a href="https://nativeupdate-docs.aoneahsan.com/ar/blog/native-update-4-0-0/#%D8%A5%D8%B5%D9%84%D8%A7%D8%AD%D8%A7%D8%AA" class="hash-link" aria-label="إرتباط مُبـاشر بالعنوان إصلاحات" title="إرتباط مُبـاشر بالعنوان إصلاحات" translate="no">​</a></h3>
 <ul>
 <li class="">أُصلحت اختلافات بنية الوسائط والنتائج في الجسر الأصلي، واستدعاءات iOS الناقصة، وحلّ وعود التهيئة مرتين، ومثيلات مساعد الخلفية غير العاملة، واستجابات العامل الوهمية، وتتبع إلغاء التنزيل، وحذف ZIP الموقّع عند بدء التطبيق، وفحوص HTTPS والمضيف والمسار غير المتسقة.</li>
 <li class="">صارت تغييرات خطط اشتراك PayPal تستدعي عملية التعديل المدعومة من المزوّد.</li>
 <li class="">تستخدم الأمثلة المنشورة ومقاطع الموقع الآن اسم الحزمة الصحيح وبنية تهيئة v4 وحقول البيان الموقّع ومساعد التنزيل المدرك للترقيعات وواجهات Capacitor 8.</li>
 </ul>
-<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="يلزم-نشر-الخادم">يلزم نشر الخادم<a href="https://nativeupdate-docs.aoneahsan.com/ar/blog/native-update-4-0-0#%D9%8A%D9%84%D8%B2%D9%85-%D9%86%D8%B4%D8%B1-%D8%A7%D9%84%D8%AE%D8%A7%D8%AF%D9%85" class="hash-link" aria-label="إرتباط مُبـاشر بالعنوان يلزم نشر الخادم" title="إرتباط مُبـاشر بالعنوان يلزم نشر الخادم" translate="no">​</a></h3>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="يلزم-نشر-الخادم">يلزم نشر الخادم<a href="https://nativeupdate-docs.aoneahsan.com/ar/blog/native-update-4-0-0/#%D9%8A%D9%84%D8%B2%D9%85-%D9%86%D8%B4%D8%B1-%D8%A7%D9%84%D8%AE%D8%A7%D8%AF%D9%85" class="hash-link" aria-label="إرتباط مُبـاشر بالعنوان يلزم نشر الخادم" title="إرتباط مُبـاشر بالعنوان يلزم نشر الخادم" translate="no">​</a></h3>
 <ul>
 <li class="">طبّق <code>2026_08_05_000001_create_delta_patches_table.php</code>، وأعد بناء ذاكرات Laravel، وأعد تشغيل PHP-FPM عند الحاجة لتحديث OPcache، ثم تحقق من أن <code>/api/version</code> يعيد <code>2026.08.05.1</code>.</li>
 </ul>]]></content>
-        <category label="Release" term="Release"/>
     </entry>
     <entry>
         <title type="html"><![CDATA[Native Update 3.4.0]]></title>
-        <id>https://nativeupdate-docs.aoneahsan.com/ar/blog/native-update-3-4-0</id>
-        <link href="https://nativeupdate-docs.aoneahsan.com/ar/blog/native-update-3-4-0"/>
+        <id>https://nativeupdate-docs.aoneahsan.com/ar/blog/native-update-3-4-0/</id>
+        <link href="https://nativeupdate-docs.aoneahsan.com/ar/blog/native-update-3-4-0/"/>
         <updated>2026-07-23T00:00:00.000Z</updated>
         <summary type="html"><![CDATA[ملاحظات إصدار Native Update 3.4.0: دورة حياة التطبيق الكاملة عبر واجهة الإدارة العامة، ونطاق الرمز all_apps، وأوامر CLI جديدة.]]></summary>
-        <content type="html"><![CDATA[<p>نُشر Native Update 3.4.0 على npm في 2026-07-23. تجد سجل الإصدارات الكامل في <a class="" href="https://nativeupdate-docs.aoneahsan.com/ar/changelog">قائمة التغييرات</a>.</p>
-<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="340---2026-07-23">[3.4.0] - 2026-07-23<a href="https://nativeupdate-docs.aoneahsan.com/ar/blog/native-update-3-4-0#340---2026-07-23" class="hash-link" aria-label="إرتباط مُبـاشر بالعنوان [3.4.0] - 2026-07-23" title="إرتباط مُبـاشر بالعنوان [3.4.0] - 2026-07-23" translate="no">​</a></h2>
-<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="إضافات">إضافات<a href="https://nativeupdate-docs.aoneahsan.com/ar/blog/native-update-3-4-0#%D8%A5%D8%B6%D8%A7%D9%81%D8%A7%D8%AA" class="hash-link" aria-label="إرتباط مُبـاشر بالعنوان إضافات" title="إرتباط مُبـاشر بالعنوان إضافات" translate="no">​</a></h3>
+        <content type="html"><![CDATA[<p>نُشر Native Update 3.4.0 على npm في 2026-07-23. تجد سجل الإصدارات الكامل في <a class="" href="https://nativeupdate-docs.aoneahsan.com/ar/changelog/">قائمة التغييرات</a>.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="340---2026-07-23">[3.4.0] - 2026-07-23<a href="https://nativeupdate-docs.aoneahsan.com/ar/blog/native-update-3-4-0/#340---2026-07-23" class="hash-link" aria-label="إرتباط مُبـاشر بالعنوان [3.4.0] - 2026-07-23" title="إرتباط مُبـاشر بالعنوان [3.4.0] - 2026-07-23" translate="no">​</a></h2>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="إضافات">إضافات<a href="https://nativeupdate-docs.aoneahsan.com/ar/blog/native-update-3-4-0/#%D8%A5%D8%B6%D8%A7%D9%81%D8%A7%D8%AA" class="hash-link" aria-label="إرتباط مُبـاشر بالعنوان إضافات" title="إرتباط مُبـاشر بالعنوان إضافات" translate="no">​</a></h3>
 <ul>
 <li class=""><strong>دورة حياة التطبيق الكاملة عبر واجهة الإدارة العامة.</strong> لا تقتصر واجهة <code>/api/public/v1</code> على إصدارات البناء؛ فهي تنشئ <strong>التطبيقات</strong> وتعدّلها وتحذفها، وتدير <strong>مفاتيح API</strong> للتطبيق (العرض والإنشاء والتدوير والكشف والتقييد والإبطال والإهمال والحذف؛ ولا يظهر السر إلا عند الإنشاء أو التدوير أو الكشف). وتدير <strong>مفتاح التوقيع</strong> (عرض المفتاح العام وبصمته، والإنشاء والتدوير؛ لا يغادر المفتاح الخاص الخادم)، وتحفظ <strong>نسخة احتياطية خاصة من مخزن المفاتيح</strong> (رفع وتنزيل ملف <code>.zip</code> حتى 10 MB، مع إبقائه خاصًا وعدم إرجاعه إلا عبر تدفق API، دون رابط عام). تستطيع أنظمة التكامل المستمر أو الوكلاء إعداد التطبيق وإدارته من البداية إلى النهاية دون لوحة التحكم. المواصفة المقروءة آليًا: <a href="https://nativeupdate-docs.aoneahsan.com/openapi/public-api.json" target="_blank" rel="noopener noreferrer" class="">https://nativeupdate-docs.aoneahsan.com/openapi/public-api.json</a> بإصدار v1.1.0، مع نسخة Markdown أزيلت منها الترويسة في <code>/raw/*.md</code> وفهرسها <code>/raw/manifest.json</code>.</li>
 <li class=""><strong>نطاق الرمز <code>all_apps</code>.</strong> يستطيع رمز الوصول أن يغطي <strong>جميع تطبيقاتك</strong> الحالية والمستقبلية، بدل قائمة ثابتة محددة. وإذا أُنشئ تطبيق برمز ذي نطاق تطبيقات محددة، يُضاف التطبيق الجديد إليه تلقائيًا. يعرض <code>GET /token</code> قيمة <code>all_apps</code>.</li>
@@ -97,10 +94,9 @@
 <li class=""><strong>ضوابط الإصدار:</strong> خيار <code>mandatory</code> عند الرفع والتعديل، وحارس <code>BUILD_NOT_READY</code> الذي يمنع فرض حالة <code>active</code> قبل انتهاء مهمة الرفع، وإيقاف الطرح واستئنافه عبر <code>enabled</code> إلى جانب النسبة المئوية (<code>0</code> توقفه).</li>
 <li class=""><strong>أوامر CLI جديدة</strong> لهذه الوظائف: <code>apps create|show|update|delete</code>، و<code>apps keys list|create|show|rotate|reveal|revoke|deprecate|restrict|delete</code>، و<code>apps signing show|create|rotate</code>، و<code>apps keystore upload|info|download|delete</code>. تستخدم <code>NATIVE_UPDATE_TOKEN</code> للتوثيق كما يفعل <code>deploy</code>.</li>
 </ul>
-<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="الخادم">الخادم<a href="https://nativeupdate-docs.aoneahsan.com/ar/blog/native-update-3-4-0#%D8%A7%D9%84%D8%AE%D8%A7%D8%AF%D9%85" class="hash-link" aria-label="إرتباط مُبـاشر بالعنوان الخادم" title="إرتباط مُبـاشر بالعنوان الخادم" translate="no">​</a></h3>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="الخادم">الخادم<a href="https://nativeupdate-docs.aoneahsan.com/ar/blog/native-update-3-4-0/#%D8%A7%D9%84%D8%AE%D8%A7%D8%AF%D9%85" class="hash-link" aria-label="إرتباط مُبـاشر بالعنوان الخادم" title="إرتباط مُبـاشر بالعنوان الخادم" translate="no">​</a></h3>
 <ul>
 <li class="">يتطلب نشرًا للخادم: متحكمات ومسارات جديدة للتطبيقات ومفاتيح API والتوقيع والنسخة الاحتياطية من مخزن المفاتيح؛ وترحيلين لنسخة المخزن وخيار <code>all_apps</code>؛ وإعادة تشغيل مُدخل الصلاحيات لمنح <code>apps.delete</code> و<code>keys.delete</code>. نجح 423 اختبارًا من PHPUnit.</li>
 </ul>]]></content>
-        <category label="Release" term="Release"/>
     </entry>
 </feed>
