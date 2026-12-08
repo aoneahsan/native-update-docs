@@ -95,7 +95,7 @@ Votre application peut enregistrer ces événements dans son propre système de 
 // Le plugin ne suit pas ces déclencheurs lui-même.
 ```
 
-`customTriggers` seul ne fait pas attendre ces événements à [`canRequestReview()`](./methods#canrequestreview) dans l’implémentation native actuelle.
+`customTriggers` seul ne fait pas attendre ces événements à [`canRequestReview()`](./methods.md#canrequestreview) dans l’implémentation native actuelle.
 
 ---
 
@@ -125,7 +125,7 @@ debugMode: import.meta.env.DEV
 | Obligatoire | recommandé pour couvrir plusieurs plateformes |
 | Défaut | — |
 
-URL de secours lorsque la demande native n’est pas disponible, par exemple sur le web ou sur un appareil Android sans GMS. Si [`requestReview()`](./methods#requestreview) ne peut pas ouvrir la fenêtre native, le plugin ouvre cette URL dans un nouvel onglet ou dans Safari View Controller.
+URL de secours lorsque la demande native n’est pas disponible, par exemple sur le web ou sur un appareil Android sans GMS. Si [`requestReview()`](./methods.md#requestreview) ne peut pas ouvrir la fenêtre native, le plugin ouvre cette URL dans un nouvel onglet ou dans Safari View Controller.
 
 Utilisez un lien direct vers la page d’avis du store :
 

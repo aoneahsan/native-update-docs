@@ -1,7 +1,7 @@
 ---
 title: تسجيل الدخول بخطوتين
 description: فعّل الدخول بخطوتين لحساب Native Update، واحفظ عشرة رموز استرداد، وتذكّر متصفحًا 7 أيام اختياريًا، وتعرّف إلى الإجراءات التي ما زالت تتطلب رمزًا. يشمل لوحة التحكم ولوحة Nova.
-tags: [developers, security, two-step sign-in, 2fa]
+topics: [developers, security, two-step sign-in, 2fa]
 keywords: [تسجيل الدخول بخطوتين في native-update, native-update 2fa, تطبيق المصادقة, رموز الاسترداد]
 last_update:
   date: 2026-11-22

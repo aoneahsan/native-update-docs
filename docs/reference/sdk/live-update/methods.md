@@ -12,7 +12,7 @@ last_update:
 
 Every public method on the Live Update interface, grouped by concern. Signatures are copied verbatim from `src/definitions.ts` in the plugin repo and stay in sync with the published `native-update` npm package.
 
-All methods return `Promise<T>`. Inspect a rejection before reading an error code because native bridge rejections and web errors may differ. See [Security — Error Codes](../security/error-codes). Examples assume:
+All methods return `Promise<T>`. Inspect a rejection before reading an error code because native bridge rejections and web errors may differ. See [Security — Error Codes](../security/error-codes.md). Examples assume:
 
 ```typescript
 import { NativeUpdate } from 'native-update';
@@ -33,9 +33,9 @@ Checks the configured channel for a newer bundle. On Android and iOS, `sync()` r
 | Parameter | Type | Default | Description |
 |---|---|---|---|
 | `options.channel` | `string` | configured channel | Override the channel for this sync only. Does not persist. |
-| `options.updateMode` | [`UpdateMode`](./enums#updatemode) | configured `updateStrategy` | Accepted for compatibility; the Android and iOS `sync()` methods do not apply a bundle. |
+| `options.updateMode` | [`UpdateMode`](./enums.md#updatemode) | configured `updateStrategy` | Accepted for compatibility; the Android and iOS `sync()` methods do not apply a bundle. |
 
-**Returns** [`SyncResult`](./types#syncresult). Android and iOS return `UP_TO_DATE`, `UPDATE_AVAILABLE`, or `ERROR`; do not treat `UPDATE_AVAILABLE` as an installed release.
+**Returns** [`SyncResult`](./types.md#syncresult). Android and iOS return `UP_TO_DATE`, `UPDATE_AVAILABLE`, or `ERROR`; do not treat `UPDATE_AVAILABLE` as an installed release.
 
 **Throws** typically `NETWORK_ERROR`, `SERVER_ERROR`, `TIMEOUT_ERROR`. Verification failures surface as a `SyncResult` with `status: ERROR` rather than throwing.
 
@@ -58,7 +58,7 @@ getLatest(): Promise<LatestVersion>
 
 Pure check. Asks the server about the latest bundle for the configured channel and returns metadata. Does **not** download.
 
-**Returns** [`LatestVersion`](./types#latestversion) — `available`, `version`, `url`, `mandatory`, `notes`, `size`, `checksum`, `signature`, `signatureAlgorithm`, and optional `delta` metadata.
+**Returns** [`LatestVersion`](./types.md#latestversion) — `available`, `version`, `url`, `mandatory`, `notes`, `size`, `checksum`, `signature`, `signatureAlgorithm`, and optional `delta` metadata.
 
 ```typescript
 const latest = await NativeUpdate.getLatest();
@@ -77,7 +77,7 @@ checkForUpdate(): Promise<CheckForUpdateResult>
 
 Convenience wrapper around `getLatest()` that also returns the **current** version on the device, so you can render a clean "1.0.3 → 1.0.5" UI without two calls.
 
-**Returns** [`CheckForUpdateResult`](./types#checkforupdateresult).
+**Returns** [`CheckForUpdateResult`](./types.md#checkforupdateresult).
 
 ```typescript
 const check = await NativeUpdate.checkForUpdate();
@@ -109,7 +109,7 @@ Low-level download with full control. You provide the URL, version, checksum, an
 | `options.maxRetries` | `number` | no | Override default retry count for this download. |
 | `options.timeout` | `number` | no | Override default timeout (ms). |
 
-**Returns** [`BundleInfo`](./types#bundleinfo) of the downloaded bundle.
+**Returns** [`BundleInfo`](./types.md#bundleinfo) of the downloaded bundle.
 
 **Throws** `NETWORK_ERROR`, `DOWNLOAD_ERROR`, `CHECKSUM_ERROR`, `SIGNATURE_ERROR`, `STORAGE_ERROR`, `SIZE_LIMIT_EXCEEDED`, `INSECURE_URL`.
 
@@ -131,7 +131,7 @@ High-level download. With no arguments, it asks the server for the latest versio
 | `options.signature` | `string` | Required if `requireSignature: true`. |
 | `options.onProgress` | `(event: DownloadProgressEvent) => void` | Per-call progress callback. Equivalent to `addListener('downloadProgress', …)` but scoped to this call. |
 
-**Returns** [`BundleInfo`](./types#bundleinfo).
+**Returns** [`BundleInfo`](./types.md#bundleinfo).
 
 ```typescript
 const bundle = await NativeUpdate.downloadUpdate({
@@ -266,7 +266,7 @@ useEffect(() => {
 current(): Promise<BundleInfo>
 ```
 
-Returns the [`BundleInfo`](./types#bundleinfo) of the currently active bundle. The original (binary-shipped) bundle has `bundleId: 'default'` and `version` matching your app's bundled web version.
+Returns the [`BundleInfo`](./types.md#bundleinfo) of the currently active bundle. The original (binary-shipped) bundle has `bundleId: 'default'` and `version` matching your app's bundled web version.
 
 ---
 
@@ -325,7 +325,7 @@ Re-runs verification on a stored bundle. Useful for "did this file get tampered 
 | `options.signature` | `string` | Optional signature. |
 | `options.maxSize` | `number` | Optional size cap. |
 
-**Returns** [`ValidationResult`](./types#validationresult) with a per-aspect breakdown (`checksumValid`, `signatureValid`, `sizeValid`, `versionValid`).
+**Returns** [`ValidationResult`](./types.md#validationresult) with a per-aspect breakdown (`checksumValid`, `signatureValid`, `sizeValid`, `versionValid`).
 
 ---
 
@@ -352,7 +352,7 @@ await NativeUpdate.delete({ keepVersions: 3 });
 
 ## Common error codes
 
-These come from the `UpdateErrorCode` enum and are the ones you are most likely to encounter when calling Live Update methods. The full list is on the [Enums](./enums#updateerrorcode) page.
+These come from the `UpdateErrorCode` enum and are the ones you are most likely to encounter when calling Live Update methods. The full list is on the [Enums](./enums.md#updateerrorcode) page.
 
 | Code | When you see it | What to do |
 |---|---|---|
@@ -360,7 +360,7 @@ These come from the `UpdateErrorCode` enum and are the ones you are most likely 
 | `SERVER_ERROR` | 5xx from the update server | Retry; alert on persistent failure. |
 | `TIMEOUT_ERROR` | Download timeout exceeded | Check server and network timing; increase `timeout` in `DownloadOptions` if a legitimate large bundle needs it. |
 | `CHECKSUM_ERROR` / `VERIFICATION_ERROR` | Checksum mismatch | Re-sign and re-upload from the CLI. Report to your monitoring. |
-| `SIGNATURE_ERROR` | Public key cannot verify the signature | Confirm the public key in [config](./config) matches the private key used by `bundle sign`. |
+| `SIGNATURE_ERROR` | Public key cannot verify the signature | Confirm the public key in [config](./config.md) matches the private key used by `bundle sign`. |
 | `INSECURE_URL` | HTTP (not HTTPS) bundle or patch URL | Use HTTPS. iOS would block it anyway. |
 | `SIZE_LIMIT_EXCEEDED` | Bundle exceeds `maxBundleSize` or platform cap | Slim the bundle; v5 automatically uses a smaller verified delta when one is available. |
 | `STORAGE_ERROR` | Filesystem write failed (full disk, permissions) | Call `delete()` to free space; surface a "low storage" UI to the user. |

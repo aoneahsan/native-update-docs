@@ -35,7 +35,7 @@ initialize(config: PluginInitConfig): Promise<void>
 
 首次调用会设置存储、验证配置，并在插件准备就绪后完成。后台调度另通过 `enableBackgroundUpdates()` 配置。
 
-**参数：**`PluginInitConfig` 的所有字段见[核心 — 配置](./config)。
+**参数：**`PluginInitConfig` 的所有字段见[核心 — 配置](./config.md)。
 
 **可能抛出：**`INVALID_CONFIG`（必填字段缺失或超出范围）、`STORAGE_ERROR`（无法访问应用沙盒）。
 

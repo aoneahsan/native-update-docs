@@ -14,7 +14,7 @@ last_update:
 
 El paquete está en npm como [`native-update`](https://www.npmjs.com/package/native-update) y lo crea y mantiene el equipo de Native Update. Desde la versión 4.1.2 se distribuye bajo la licencia propietaria Native Update License; las versiones anteriores conservan la licencia con la que se publicaron.
 
-¿No usa Capacitor? La misma cuenta, los mismos planes y el mismo panel sirven al [SDK de React Native](./frameworks/react-native), al [SDK de Flutter](./frameworks/flutter) y al [SDK nativo de Android](./frameworks/native-android). Hoy funcionan en Android; su parte para iOS aún no está lista.
+¿No usa Capacitor? La misma cuenta, los mismos planes y el mismo panel sirven al [SDK de React Native](./frameworks/react-native.md), al [SDK de Flutter](./frameworks/flutter.md) y al [SDK nativo de Android](./frameworks/native-android.md). Hoy funcionan en Android; su parte para iOS aún no está lista.
 
 ## Qué hace
 
@@ -38,7 +38,7 @@ Las cuatro funciones comparten configuración, eventos y registro de errores.
 
 Estos son sus límites:
 
-- **No es un reemplazo directo de CodePush.** El contrato HTTP es distinto. Consulta la [guía de migración](./how-to/migrate-from-codepush).
+- **No es un reemplazo directo de CodePush.** El contrato HTTP es distinto. Consulta la [guía de migración](./how-to/migrate-from-codepush.md).
 - **No es el sistema completo por sí solo.** El SDK necesita un servidor: el servicio alojado de Native Update o uno propio que implemente el contrato documentado.
 - **No instala versiones binarias nativas.** Aquí, actualizar la aplicación significa pedirle al sistema operativo que la actualice mediante App Store o Play Store. No descarga ni instala un APK por cuenta del usuario.
 - **No reemplaza la revisión de App Store o Play Store.** OTA sirve para recursos web compatibles con el binario existente. Los cambios nativos necesitan publicación en la tienda. Revise las [normas de App Store](https://developer.apple.com/app-store/review/guidelines/) y las [políticas de Google Play](https://play.google.com/about/developer-content-policy/) vigentes para su caso.
@@ -61,9 +61,9 @@ flowchart LR
 
 ## Siguiente paso
 
-- **¿Es su primera vez?** Empiece por [Instalación](./getting-started/installation) y siga con [Inicio rápido](./getting-started/quick-start).
-- **¿Ya está instalado?** Consulte la referencia de [Actualizaciones OTA](./reference/sdk/live-update/overview), [Actualizaciones de tienda](./reference/sdk/app-update/overview), [Reseñas](./reference/sdk/app-review/overview) y [Actualizaciones en segundo plano](./reference/sdk/background-update/overview).
-- **¿Está eligiendo servidor?** Lea la [visión general del backend](./backend/overview).
+- **¿Es su primera vez?** Empiece por [Instalación](./getting-started/installation.md) y siga con [Inicio rápido](./getting-started/quick-start.md).
+- **¿Ya está instalado?** Consulte la referencia de [Actualizaciones OTA](./reference/sdk/live-update/overview.md), [Actualizaciones de tienda](./reference/sdk/app-update/overview.md), [Reseñas](./reference/sdk/app-review/overview.md) y [Actualizaciones en segundo plano](./reference/sdk/background-update/overview.md).
+- **¿Está eligiendo servidor?** Lea la [visión general del backend](./backend/overview.md).
 
 ---
 

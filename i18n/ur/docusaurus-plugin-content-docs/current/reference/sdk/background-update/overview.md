@@ -10,13 +10,13 @@ last_update:
 
 # Background Update — تعارف
 
-**`native-update` کی Background Update API، Capacitor ایپ پس منظر میں ہونے یا بند ہونے پر اپ ڈیٹ کی دستیابی چیک کرتی ہے۔** Android پر `WorkManager` اور iOS پر `BGTaskScheduler` استعمال ہوتے ہیں؛ اپ ڈیٹ ملنے پر اختیاری اطلاع بھی دی جا سکتی ہے۔ یہ [Live Update](../live-update/overview) اور [App Update](../app-update/overview) کی جانچ کو نیٹ ورک، بیٹری اور نظام کی پابندیوں کے تابع طے شدہ کام میں جوڑتی ہے۔
+**`native-update` کی Background Update API، Capacitor ایپ پس منظر میں ہونے یا بند ہونے پر اپ ڈیٹ کی دستیابی چیک کرتی ہے۔** Android پر `WorkManager` اور iOS پر `BGTaskScheduler` استعمال ہوتے ہیں؛ اپ ڈیٹ ملنے پر اختیاری اطلاع بھی دی جا سکتی ہے۔ یہ [Live Update](../live-update/overview.md) اور [App Update](../app-update/overview.md) کی جانچ کو نیٹ ورک، بیٹری اور نظام کی پابندیوں کے تابع طے شدہ کام میں جوڑتی ہے۔
 
 مکمل حوالہ یہاں ہے:
 
-- [Methods](./methods) — آٹھوں methods اور TypeScript signatures
-- [ترتیب](./config) — `BackgroundUpdateConfig` اور `NotificationPreferences` کی ہر فیلڈ
-- [Events](./events) — `backgroundUpdateProgress`، `backgroundUpdateNotification`
+- [Methods](./methods.md) — آٹھوں methods اور TypeScript signatures
+- [ترتیب](./config.md) — `BackgroundUpdateConfig` اور `NotificationPreferences` کی ہر فیلڈ
+- [Events](./events.md) — `backgroundUpdateProgress`، `backgroundUpdateNotification`
 
 ## Background Update کب استعمال کریں
 
@@ -26,7 +26,7 @@ last_update:
 | ایپ کھلنے سے پہلے Wi-Fi پر اپ ڈیٹ چیک کرنا | صرف Android | Android پر `requireWifi: true` رکھیں؛ iOS یہ شرط نافذ نہیں کرتا۔ ڈاؤن لوڈ اور نفاذ پیش منظر میں کریں۔ |
 | اپ ڈیٹ تیار ہونے پر native notification دینا | ✅ ہاں | `notificationPreferences` دیں؛ Android 13+ پر `POST_NOTIFICATIONS` اجازت مانگیں۔ |
 | ہر 30 سیکنڈ بعد چیک کرنا | ❌ نہیں | Android پر مؤثر وقفہ کم از کم تقریباً 15 منٹ، iOS پر کئی گھنٹے ہو سکتا ہے۔ نظام فیصلہ کرتا ہے۔ |
-| کسی مقررہ وقت تک اپ ڈیٹ پہنچنے کی ضمانت | ❌ نہیں | ایپ کھلنے پر [`checkForUpdate()`](../live-update/methods#checkforupdate) بھی کال کریں۔ |
+| کسی مقررہ وقت تک اپ ڈیٹ پہنچنے کی ضمانت | ❌ نہیں | ایپ کھلنے پر [`checkForUpdate()`](../live-update/methods.md#checkforupdate) بھی کال کریں۔ |
 
 ## پلیٹ فارم کے لحاظ سے رویہ
 
@@ -66,8 +66,8 @@ flowchart TD
 
 1. ایپ شروع ہونے پر **`enableBackgroundUpdates()` کال کریں۔** SDK ترتیب محفوظ رکھتا ہے؛ ہر `appId` کے لیے ایک بار کافی ہے۔
 2. **وقفے سے متعلق حقیقت پسندانہ توقع رکھیں۔** `checkInterval` ملی سیکنڈ میں ہے۔ `checkInterval: 900_000` (15 منٹ) کے باوجود Android بعد میں اور iOS کئی گھنٹے بعد کام چلا سکتا ہے۔
-3. **foreground میں متبادل چیک رکھیں۔** ایپ کھلنے یا resume ہونے پر [`checkForUpdate()`](../live-update/methods#checkforupdate) کال کریں، پھر مناسب وقت پر ڈاؤن لوڈ اور نفاذ کریں۔
-4. **notifications کی اجازت سنبھالیں۔** [`requestNotificationPermissions()`](./methods#requestnotificationpermissions) کال کریں؛ انکار ہو تو ایپ کا کام جاری رہے۔
+3. **foreground میں متبادل چیک رکھیں۔** ایپ کھلنے یا resume ہونے پر [`checkForUpdate()`](../live-update/methods.md#checkforupdate) کال کریں، پھر مناسب وقت پر ڈاؤن لوڈ اور نفاذ کریں۔
+4. **notifications کی اجازت سنبھالیں۔** [`requestNotificationPermissions()`](./methods.md#requestnotificationpermissions) کال کریں؛ انکار ہو تو ایپ کا کام جاری رہے۔
 
 ## نمونہ ترتیب
 
@@ -102,7 +102,7 @@ await NativeUpdate.enableBackgroundUpdates({
 
 ### کیا ابھی background check چلا سکتے ہیں؟
 
-جانچ کی درخواست کے لیے [`triggerBackgroundCheck()`](./methods#triggerbackgroundcheck) کال کریں۔ Android پر یہ ایک مرتبہ چلنے والا WorkManager کام queue میں ڈالتا ہے اور نتیجہ آنے سے پہلے واپس آ جاتا ہے۔ iOS پر call جانچ مکمل ہونے کا انتظار کرتی ہے۔ دونوں پلیٹ فارمز پر فوری نتیجہ مانگنے والے ’’اپ ڈیٹس چیک کریں‘‘ بٹن کے لیے براہ راست [`checkForUpdate()`](../live-update/methods#checkforupdate) استعمال کریں۔
+جانچ کی درخواست کے لیے [`triggerBackgroundCheck()`](./methods.md#triggerbackgroundcheck) کال کریں۔ Android پر یہ ایک مرتبہ چلنے والا WorkManager کام queue میں ڈالتا ہے اور نتیجہ آنے سے پہلے واپس آ جاتا ہے۔ iOS پر call جانچ مکمل ہونے کا انتظار کرتی ہے۔ دونوں پلیٹ فارمز پر فوری نتیجہ مانگنے والے ’’اپ ڈیٹس چیک کریں‘‘ بٹن کے لیے براہ راست [`checkForUpdate()`](../live-update/methods.md#checkforupdate) استعمال کریں۔
 
 ### کیا notification permission ضروری ہے؟
 

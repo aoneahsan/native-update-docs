@@ -10,13 +10,13 @@ last_update:
 
 # Background Update — परिचय
 
-**`native-update` का Background Update API, Capacitor ऐप के पृष्ठभूमि में या बंद होने पर भी उपलब्धता जाँच चलाता है। इसके लिए Android `WorkManager` और iOS `BGTaskScheduler` इस्तेमाल होते हैं; अपडेट मिलने पर वैकल्पिक सूचना भी दी जा सकती है।** यह [Live Update](../live-update/overview) और [App Update](../app-update/overview) को निर्धारित काम में जोड़ता है, जिस पर नेटवर्क, बैटरी और OS की सीमाएँ लागू होती हैं।
+**`native-update` का Background Update API, Capacitor ऐप के पृष्ठभूमि में या बंद होने पर भी उपलब्धता जाँच चलाता है। इसके लिए Android `WorkManager` और iOS `BGTaskScheduler` इस्तेमाल होते हैं; अपडेट मिलने पर वैकल्पिक सूचना भी दी जा सकती है।** यह [Live Update](../live-update/overview.md) और [App Update](../app-update/overview.md) को निर्धारित काम में जोड़ता है, जिस पर नेटवर्क, बैटरी और OS की सीमाएँ लागू होती हैं।
 
 यह पृष्ठ अवधारणा समझाता है। पूरा संदर्भ इन पृष्ठों पर है:
 
-- [विधियाँ](./methods) — TypeScript हस्ताक्षर सहित सभी 8 विधियाँ
-- [कॉन्फ़िगरेशन](./config) — `BackgroundUpdateConfig` और `NotificationPreferences` के हर फ़ील्ड का विवरण
-- [इवेंट](./events) — `backgroundUpdateProgress` और `backgroundUpdateNotification`
+- [विधियाँ](./methods.md) — TypeScript हस्ताक्षर सहित सभी 8 विधियाँ
+- [कॉन्फ़िगरेशन](./config.md) — `BackgroundUpdateConfig` और `NotificationPreferences` के हर फ़ील्ड का विवरण
+- [इवेंट](./events.md) — `backgroundUpdateProgress` और `backgroundUpdateNotification`
 
 ## Background Update कब इस्तेमाल करें {#when-to-use-background-update}
 
@@ -26,7 +26,7 @@ last_update:
 | ऐप खुलने से पहले Wi-Fi पर अपडेट जाँचना | केवल Android | Android पर `requireWifi: true` रखें; iOS यह सेटिंग लागू नहीं करता। डाउनलोड और लागू करने का काम foreground में करें। |
 | अपडेट तैयार होने पर नेटिव सूचना दिखाना | ✅ हाँ | `notificationPreferences` कॉन्फ़िगर करें; Android 13+ पर `POST_NOTIFICATIONS` अनुमति माँगें। |
 | हर 30 सेकंड में जाँच चलाना | ❌ नहीं | दोनों OS पृष्ठभूमि काम समेटते हैं। Android पर प्रभावी न्यूनतम अंतराल लगभग 15 मिनट और iOS पर कई घंटे हो सकता है; फैसला OS करता है। |
-| किसी तय समय तक अपडेट पहुँचने की गारंटी | ❌ नहीं | पृष्ठभूमि शेड्यूल प्रयास के आधार पर चलता है। बैकअप के लिए ऐप खुलने पर [`checkForUpdate()`](../live-update/methods#checkforupdate) चलाएँ। |
+| किसी तय समय तक अपडेट पहुँचने की गारंटी | ❌ नहीं | पृष्ठभूमि शेड्यूल प्रयास के आधार पर चलता है। बैकअप के लिए ऐप खुलने पर [`checkForUpdate()`](../live-update/methods.md#checkforupdate) चलाएँ। |
 
 ## प्लेटफ़ॉर्म व्यवहार {#platform-behaviour-matrix}
 
@@ -68,8 +68,8 @@ OS की शर्तें इस तरह काम करती हैं:
 
 1. ऐप शुरू होने पर **`enableBackgroundUpdates()` कॉल करें**। SDK कॉन्फ़िगरेशन सहेजता है; हर `appId` के लिए एक बार कॉल पर्याप्त है।
 2. **समय की यथार्थ अपेक्षा रखें।** `checkInterval` मिलीसेकंड में है। `900_000` (15 मिनट) पर भी Android बाद में और iOS कई घंटे बाद चला सकता है।
-3. **Foreground में बैकअप जाँच रखें।** ऐप खुलने या फिर सक्रिय होने पर [`checkForUpdate()`](../live-update/methods#checkforupdate) चलाएँ, फिर उचित समय पर स्पष्ट रूप से डाउनलोड और लागू करें। इससे वे उपयोगकर्ता भी शामिल होंगे जिनकी पृष्ठभूमि जाँच हाल में नहीं चली।
-4. **सूचना अनुमति सँभालें।** नेटिव सूचनाओं पर निर्भर होने से पहले [`requestNotificationPermissions()`](./methods#requestnotificationpermissions) चलाएँ। अनुमति न मिले तो भी ऐप ठीक से काम करे।
+3. **Foreground में बैकअप जाँच रखें।** ऐप खुलने या फिर सक्रिय होने पर [`checkForUpdate()`](../live-update/methods.md#checkforupdate) चलाएँ, फिर उचित समय पर स्पष्ट रूप से डाउनलोड और लागू करें। इससे वे उपयोगकर्ता भी शामिल होंगे जिनकी पृष्ठभूमि जाँच हाल में नहीं चली।
+4. **सूचना अनुमति सँभालें।** नेटिव सूचनाओं पर निर्भर होने से पहले [`requestNotificationPermissions()`](./methods.md#requestnotificationpermissions) चलाएँ। अनुमति न मिले तो भी ऐप ठीक से काम करे।
 
 ## सेटअप का उदाहरण {#sample-wiring}
 
@@ -104,7 +104,7 @@ await NativeUpdate.enableBackgroundUpdates({
 
 ### क्या तुरंत पृष्ठभूमि जाँच चला सकता हूँ? {#can-i-run-an-immediate-background-check}
 
-[`triggerBackgroundCheck()`](./methods#triggerbackgroundcheck) से जाँच का अनुरोध करें। Android पर यह एक बार का WorkManager काम कतार में डालकर परिणाम आने से पहले लौटता है। iOS पर कॉल जाँच पूरी होने की प्रतीक्षा करता है। दोनों प्लेटफ़ॉर्म पर तुरंत परिणाम चाहिए, जैसे foreground के “अपडेट जाँचें” बटन से, तो सीधे [`checkForUpdate()`](../live-update/methods#checkforupdate) चलाएँ।
+[`triggerBackgroundCheck()`](./methods.md#triggerbackgroundcheck) से जाँच का अनुरोध करें। Android पर यह एक बार का WorkManager काम कतार में डालकर परिणाम आने से पहले लौटता है। iOS पर कॉल जाँच पूरी होने की प्रतीक्षा करता है। दोनों प्लेटफ़ॉर्म पर तुरंत परिणाम चाहिए, जैसे foreground के “अपडेट जाँचें” बटन से, तो सीधे [`checkForUpdate()`](../live-update/methods.md#checkforupdate) चलाएँ।
 
 ### क्या सूचना की अनुमति चाहिए? {#do-i-need-notification-permission}
 

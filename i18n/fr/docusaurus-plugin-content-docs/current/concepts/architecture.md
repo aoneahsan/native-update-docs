@@ -173,8 +173,8 @@ Le backend doit prendre en charge la plus ancienne version du SDK encore active 
 
 ## Pour continuer
 
-- [Fonctionnement des mises à jour OTA](./how-ota-updates-work) : le cycle représenté par ces schémas.
-- [Modèle de sécurité](./security-model) : les menaces couvertes par cette architecture.
+- [Fonctionnement des mises à jour OTA](./how-ota-updates-work.md) : le cycle représenté par ces schémas.
+- [Modèle de sécurité](./security-model.md) : les menaces couvertes par cette architecture.
 - [Contrat API du backend](/backend/api-contract) : les données échangées entre SDK et backend.
 
 ## Maintenance

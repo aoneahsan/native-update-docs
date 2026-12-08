@@ -172,7 +172,7 @@ interface LiveUpdateConfig {
 ```
 
 Consulte a lista completa de campos de cada seção em `src/definitions.ts` ou no
-[Guia de configuração](https://nativeupdate-docs.aoneahsan.com/reference/sdk/core/config).
+[Guia de configuração](https://nativeupdate-docs.aoneahsan.com/reference/sdk/core/config/).
 
 ## Listeners de eventos
 
@@ -217,7 +217,7 @@ Os nomes dos canais não definem um intervalo automático de verificação nem u
 O caminho mais simples é usar o backend hospedado em [nativeupdate.aoneahsan.com](https://nativeupdate.aoneahsan.com)
 (painel gratuito para registrar o app, enviar pacotes e obter `serverUrl` e a chave de API).
 Se você operar seu próprio servidor, ele deverá implementar este contrato
-(especificação completa em [requisitos do servidor](https://nativeupdate-docs.aoneahsan.com/backend/overview)):
+(especificação completa em [requisitos do servidor](https://nativeupdate-docs.aoneahsan.com/backend/overview/)):
 
 ### GET {serverUrl}/v1/updates/check?channel={channel}
 
@@ -486,11 +486,11 @@ Todos os erros seguem o mesmo formato:
 
 ### Android
 
-A configuração Gradle do plugin inclui as bibliotecas Google Play App Update e Play Review (não adicione o artefato legado `com.google.android.play:core`). Para verificações em segundo plano, confira as permissões mescladas e a configuração do worker no [guia do Android](https://nativeupdate-docs.aoneahsan.com/platforms/android).
+A configuração Gradle do plugin inclui as bibliotecas Google Play App Update e Play Review (não adicione o artefato legado `com.google.android.play:core`). Para verificações em segundo plano, confira as permissões mescladas e a configuração do worker no [guia do Android](https://nativeupdate-docs.aoneahsan.com/platforms/android/).
 
 ### iOS
 
-Os redirecionamentos à loja e convites de avaliação usam APIs nativas. Verificações em segundo plano exigem a entrada `BGTaskSchedulerPermittedIdentifiers` e a capacidade Background fetch no app; veja o [guia do iOS](https://nativeupdate-docs.aoneahsan.com/platforms/ios).
+Os redirecionamentos à loja e convites de avaliação usam APIs nativas. Verificações em segundo plano exigem a entrada `BGTaskSchedulerPermittedIdentifiers` e a capacidade Background fetch no app; veja o [guia do iOS](https://nativeupdate-docs.aoneahsan.com/platforms/ios/).
 
 ### Web
 
@@ -546,7 +546,7 @@ async function handleTaskComplete() {
 ## Links
 
 - [Documentação completa](https://nativeupdate-docs.aoneahsan.com/)
-- [Referência da API](https://nativeupdate-docs.aoneahsan.com/reference/sdk/live-update/methods)
-- [Exemplos de apps](https://nativeupdate-docs.aoneahsan.com/tutorials/first-ota-update)
-- [Referência da CLI](https://nativeupdate-docs.aoneahsan.com/reference/cli/overview)
-- [Guia de segurança](https://nativeupdate-docs.aoneahsan.com/concepts/security-model)
+- [Referência da API](https://nativeupdate-docs.aoneahsan.com/reference/sdk/live-update/methods/)
+- [Exemplos de apps](https://nativeupdate-docs.aoneahsan.com/tutorials/first-ota-update/)
+- [Referência da CLI](https://nativeupdate-docs.aoneahsan.com/reference/cli/overview/)
+- [Guia de segurança](https://nativeupdate-docs.aoneahsan.com/concepts/security-model/)

@@ -14,11 +14,11 @@ last_update:
 
 本页介绍整体工作方式。完整接口说明见：
 
-- [方法](./methods)：每个公开方法的 TypeScript 签名、参数、返回值、错误和示例
-- [类型](./types)：`BundleInfo`、`SyncOptions`、`SyncResult`、`DownloadOptions` 等
-- [枚举](./enums)：`UpdateStrategy`、`UpdateMode`、`BundleStatus`、`SyncStatus`、`ChecksumAlgorithm`
-- [事件](./events)：`downloadProgress`、`updateStateChanged`
-- [配置](./config)：`LiveUpdateConfig` 各字段说明
+- [方法](./methods.md)：每个公开方法的 TypeScript 签名、参数、返回值、错误和示例
+- [类型](./types.md)：`BundleInfo`、`SyncOptions`、`SyncResult`、`DownloadOptions` 等
+- [枚举](./enums.md)：`UpdateStrategy`、`UpdateMode`、`BundleStatus`、`SyncStatus`、`ChecksumAlgorithm`
+- [事件](./events.md)：`downloadProgress`、`updateStateChanged`
+- [配置](./config.md)：`LiveUpdateConfig` 各字段说明
 
 ## 何时使用 Live Update
 
@@ -45,7 +45,7 @@ stateDiagram-v2
     Active --> [*]: reset() rolls back to the original
 ```
 
-设备上的每个更新包都处于五种状态之一（定义见[枚举](./enums#bundlestatus)）。方法可以查看当前状态、推进更新流程或执行回滚。
+设备上的每个更新包都处于五种状态之一（定义见[枚举](./enums.md#bundlestatus)）。方法可以查看当前状态、推进更新流程或执行回滚。
 
 ## 更新包生命周期
 
@@ -73,7 +73,7 @@ stateDiagram-v2
 
 生产环境中，以下三点不可省略：
 
-1. **签名更新包。**在[配置](./config)中设置 `requireSignature: true` 并配置 `publicKey`。未签名更新包只适用于开发环境。
+1. **签名更新包。**在[配置](./config.md)中设置 `requireSignature: true` 并配置 `publicKey`。未签名更新包只适用于开发环境。
 2. **首次有意义的渲染完成后调用 `notifyAppReady()`。**否则，新更新包可能被视为启动失败，并在连续冷启动失败后回滚。
 3. **`serverUrl` 使用 HTTPS。**启动时会拒绝普通 HTTP；iOS App Transport Security 也会阻止该请求。插件在所有平台上提供一致的错误。
 
@@ -90,7 +90,7 @@ SDK 不包含向第三方发送数据的遥测钩子。
 
 ### 更新包最大可以有多大？
 
-`maxBundleSize` 默认为 100 MB，`maxUncompressedBundleSize` 默认为 500 MB；两者都可以在 [Live Update 配置](./config)中调整。决定 OTA 发布内容时，也请考虑用户的网络状况。
+`maxBundleSize` 默认为 100 MB，`maxUncompressedBundleSize` 默认为 500 MB；两者都可以在 [Live Update 配置](./config.md)中调整。决定 OTA 发布内容时，也请考虑用户的网络状况。
 
 ### 可以通过 Live Update 推送原生代码吗？
 
@@ -110,7 +110,7 @@ SDK 不强制限定渠道名称。常见名称有 `production`、`staging`、`be
 
 ### 可以在模拟器上更新吗？
 
-在[配置](./config)中设置 `allowEmulator: true`，即可在 Android 模拟器或 iOS Simulator 上测试。默认值为 `false`。
+在[配置](./config.md)中设置 `allowEmulator: true`，即可在 Android 模拟器或 iOS Simulator 上测试。默认值为 `false`。
 
 ---
 

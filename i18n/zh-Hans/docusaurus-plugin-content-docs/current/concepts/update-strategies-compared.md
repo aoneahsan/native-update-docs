@@ -49,7 +49,7 @@ if (update.available) {
 4. 需要稍后切换时用 `set({ ...bundle, applyOn: 'next-start' })`；接受立即重载时用 `applyUpdate()`。
 5. 新版本成功渲染后调用 `notifyAppReady()`，使启动失败回滚能区分正常启动与崩溃。
 
-完整生命周期见 [OTA 更新如何工作](./how-ota-updates-work)、[在线更新方法](/reference/sdk/live-update/methods)和[后台更新概览](/reference/sdk/background-update/overview)。
+完整生命周期见 [OTA 更新如何工作](./how-ota-updates-work.md)、[在线更新方法](/reference/sdk/live-update/methods)和[后台更新概览](/reference/sdk/background-update/overview)。
 
 ## 维护团队
 

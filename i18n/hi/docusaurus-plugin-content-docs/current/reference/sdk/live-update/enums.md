@@ -39,7 +39,7 @@ import {
 
 ## `UpdateMode`
 
-संगतता के लिए [`SyncOptions.updateMode`](./types#syncoptions) में इस्तेमाल होता है। Android/iOS पर `sync()` इन मानों से बंडल लागू नहीं करता।
+संगतता के लिए [`SyncOptions.updateMode`](./types.md#syncoptions) में इस्तेमाल होता है। Android/iOS पर `sync()` इन मानों से बंडल लागू नहीं करता।
 
 | सदस्य | भेजा गया मान | व्यवहार |
 |---|---|---|
@@ -51,7 +51,7 @@ import {
 
 ## `ChecksumAlgorithm`
 
-बंडल अखंडता जाँचने वाला hash। [`LiveUpdateConfig.checksumAlgorithm`](./config#checksumalgorithm) में सेट करें और बंडल metadata से मिलाएँ। बंडल हस्ताक्षर कच्चे ZIP bytes पर अलग RSA-SHA256 जाँच है।
+बंडल अखंडता जाँचने वाला hash। [`LiveUpdateConfig.checksumAlgorithm`](./config.md#checksumalgorithm) में सेट करें और बंडल metadata से मिलाएँ। बंडल हस्ताक्षर कच्चे ZIP bytes पर अलग RSA-SHA256 जाँच है।
 
 | सदस्य | भेजा गया मान | विवरण |
 |---|---|---|
@@ -62,7 +62,7 @@ import {
 
 ## `SyncStatus`
 
-[`SyncResult.status`](./types#syncresult) में लौटता है। Sync handler में इसी के आधार पर अगला कदम लें।
+[`SyncResult.status`](./types.md#syncresult) में लौटता है। Sync handler में इसी के आधार पर अगला कदम लें।
 
 | सदस्य | भेजा गया मान | अर्थ |
 |---|---|---|
@@ -75,7 +75,7 @@ import {
 
 ## `BundleStatus`
 
-डिवाइस पर बंडल की जीवनचक्र स्थिति। [`BundleInfo.status`](./types#bundleinfo) और [`updateStateChanged`](./events#updatestatechanged) इवेंट में मिलती है।
+डिवाइस पर बंडल की जीवनचक्र स्थिति। [`BundleInfo.status`](./types.md#bundleinfo) और [`updateStateChanged`](./events.md#updatestatechanged) इवेंट में मिलती है।
 
 | सदस्य | भेजा गया मान | अर्थ |
 |---|---|---|
@@ -89,7 +89,7 @@ import {
 
 ## `UpdateErrorCode` (Live Update के लिए) {#updateerrorcode}
 
-`UpdateErrorCode` पूरे प्लगइन में साझा है। Live Update की आम त्रुटियाँ नीचे हैं; पूरी सूची [त्रुटि कोड संदर्भ](../security/error-codes) में है।
+`UpdateErrorCode` पूरे प्लगइन में साझा है। Live Update की आम त्रुटियाँ नीचे हैं; पूरी सूची [त्रुटि कोड संदर्भ](../security/error-codes.md) में है।
 
 ### नेटवर्क {#network}
 
@@ -130,7 +130,7 @@ import {
 
 | कोड | भेजा गया मान | कब |
 |---|---|---|
-| `INVALID_CONFIG` | `'INVALID_CONFIG'` | [`LiveUpdateConfig`](./config) में अनिवार्य फ़ील्ड गायब। |
+| `INVALID_CONFIG` | `'INVALID_CONFIG'` | [`LiveUpdateConfig`](./config.md) में अनिवार्य फ़ील्ड गायब। |
 | `NOT_CONFIGURED` | `'NOT_CONFIGURED'` | `initialize()` पूरा होने से पहले विधि चली। |
 
 ---

@@ -20,18 +20,18 @@ import type { AppUpdateInfo, OpenAppStoreOptions } from 'native-update';
 
 ## `AppUpdateInfo` {#appupdateinfo}
 
-[`getAppUpdateInfo()`](./methods#getappupdateinfo) کا نتیجہ۔ زیادہ تر فیلڈز اختیاری ہیں، کیونکہ بنیادی Play Core اور iTunes lookup APIs انہیں مخصوص حالتوں میں ہی بھرتی ہیں۔
+[`getAppUpdateInfo()`](./methods.md#getappupdateinfo) کا نتیجہ۔ زیادہ تر فیلڈز اختیاری ہیں، کیونکہ بنیادی Play Core اور iTunes lookup APIs انہیں مخصوص حالتوں میں ہی بھرتی ہیں۔
 
 | فیلڈ | قسم | لازمی | وضاحت |
 |---|---|---|---|
 | `updateAvailable` | `boolean` | ہاں | اسٹور میں نئی binary ہو تو `true`۔ |
 | `currentVersion` | `string` | ہاں | پلیٹ فارم کے مطابق موجودہ نصب binary کا ورژن۔ |
 | `availableVersion` | `string` | نہیں | Android پر Play کا دستیاب version **code** string میں ملتا ہے؛ iOS پر update ہو تو App Store کا version string ملتا ہے۔ |
-| `updatePriority` | `number` | نہیں | Android پر Play کی ترجیح 0–5 ملتی ہے۔ iOS پر اندرونی `minimumVersion` سے installed version کم ہو تو 5 آ سکتی ہے، ورنہ فیلڈ نہیں ہوتی۔ [ترتیب](./config) دیکھیں۔ |
+| `updatePriority` | `number` | نہیں | Android پر Play کی ترجیح 0–5 ملتی ہے۔ iOS پر اندرونی `minimumVersion` سے installed version کم ہو تو 5 آ سکتی ہے، ورنہ فیلڈ نہیں ہوتی۔ [ترتیب](./config.md) دیکھیں۔ |
 | `immediateUpdateAllowed` | `boolean` | نہیں | Android پر ترجیح اور تازگی کے اصول `performImmediateUpdate()` کی اجازت دیں تو `true`۔ iOS اور web پر ہمیشہ `false`۔ |
 | `flexibleUpdateAllowed` | `boolean` | نہیں | Android پر `startFlexibleUpdate()` کی اجازت ہو تو `true`۔ iOS اور web پر ہمیشہ `false`۔ |
 | `clientVersionStalenessDays` | `number` | نہیں | صارف کے نصب ورژن کو نیا ترین ہوئے کتنے دن گزرے۔ «آپ کی ایپ N دن پرانی ہے» جیسی UI کے لیے۔ |
-| `installStatus` | [`InstallStatus`](./events#installstatus) | نہیں | flexible update جاری ہو تو بھرا جاتا ہے۔ |
+| `installStatus` | [`InstallStatus`](./events.md#installstatus) | نہیں | flexible update جاری ہو تو بھرا جاتا ہے۔ |
 | `bytesDownloaded` | `number` | نہیں | جاری flexible update میں اب تک ڈاؤن لوڈ bytes۔ |
 | `totalBytesToDownload` | `number` | نہیں | جاری flexible update کے کل bytes۔ |
 
@@ -70,7 +70,7 @@ function chooseFlow(info: AppUpdateInfo, platform: 'ios' | 'android' | 'web') {
 
 ## `OpenAppStoreOptions`
 
-[`openAppStore()`](./methods#openappstore) کا اختیاری argument۔ کسی دوسری ایپ کا اسٹور صفحہ کھولنے سمیت مخصوص منزل دینے کے لیے اسے استعمال کریں۔ native defaults ہر platform پر مختلف ہیں؛ [ترتیب](./config) دیکھیں۔
+[`openAppStore()`](./methods.md#openappstore) کا اختیاری argument۔ کسی دوسری ایپ کا اسٹور صفحہ کھولنے سمیت مخصوص منزل دینے کے لیے اسے استعمال کریں۔ native defaults ہر platform پر مختلف ہیں؛ [ترتیب](./config.md) دیکھیں۔
 
 | فیلڈ | قسم | لازمی | وضاحت |
 |---|---|---|---|

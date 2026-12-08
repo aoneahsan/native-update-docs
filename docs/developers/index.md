@@ -2,7 +2,7 @@
 title: Native Update for developers
 sidebar_label: Overview
 description: Drive your Native Update apps, builds and rollouts from outside the dashboard, with an access token and the API, an AI app such as Claude or ChatGPT, or webhooks to your own server.
-tags: [developers, api, mcp, webhooks, two-step sign-in]
+topics: [developers, api, mcp, webhooks, two-step sign-in]
 keywords: [native-update api, native-update mcp, native-update webhooks, ota rollout automation, capacitor ota ci]
 last_update:
   date: 2026-11-22

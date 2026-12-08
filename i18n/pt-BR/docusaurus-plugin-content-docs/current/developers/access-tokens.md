@@ -2,7 +2,7 @@
 title: Tokens de acesso e chaves de aplicativo
 sidebar_label: Tokens de acesso
 description: As duas credenciais do Native Update. Uma chave nu_app_ acompanha o aplicativo e consulta atualizações; um token nu_pat_ gerencia seus aplicativos pela API e fica somente no servidor ou CI.
-tags: [desenvolvedores, api, tokens de acesso, chaves de aplicativo, segurança]
+topics: [desenvolvedores, api, tokens de acesso, chaves de aplicativo, segurança]
 keywords: [token nu_pat_, chave nu_app_, token de acesso native-update, chave api native-update, token ci capacitor ota]
 last_update:
   date: 2026-11-22

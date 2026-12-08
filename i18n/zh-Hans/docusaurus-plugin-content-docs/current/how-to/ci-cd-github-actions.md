@@ -23,7 +23,7 @@ CI 作业可以构建、签署和验证 Web 更新包，而无需在每次提交
 | `NATIVE_UPDATE_TOKEN` | 发布作业 | 授权 `native-update deploy` 的管理访问。 |
 | 应用 API 密钥 | 已安装的应用 | 授权 `/v1/updates/check`，不能用于管理部署。 |
 
-把签名私钥和管理令牌保存在 CI 密钥存储中，并将访问权限限定于发布作业。`bundle verify` 使用的公钥必须与目标应用版本中内置的公钥相同。轮换签名密钥需要发布新的应用二进制文件；参见[轮换签名密钥](./rotate-signing-keys)。
+把签名私钥和管理令牌保存在 CI 密钥存储中，并将访问权限限定于发布作业。`bundle verify` 使用的公钥必须与目标应用版本中内置的公钥相同。轮换签名密钥需要发布新的应用二进制文件；参见[轮换签名密钥](./rotate-signing-keys.md)。
 
 ## 构建和验证
 
@@ -61,8 +61,8 @@ npx native-update deploy ./update-bundles/bundle-1.0.1-*.signed.zip \
 ## 相关内容
 
 - [CLI deploy](/reference/cli/deploy)
-- [在开发环境测试更新包](./test-bundles-locally)
-- [回滚有问题的更新包](./roll-back-bundle)
+- [在开发环境测试更新包](./test-bundles-locally.md)
+- [回滚有问题的更新包](./roll-back-bundle.md)
 
 ## 维护者
 

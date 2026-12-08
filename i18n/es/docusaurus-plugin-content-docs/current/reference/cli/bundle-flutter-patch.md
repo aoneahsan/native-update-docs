@@ -10,7 +10,7 @@ last_update:
 
 # `bundle flutter-patch`: crear una actualización de código desde un APK
 
-**`native-update bundle flutter-patch <apk>` lee un APK de publicación de Flutter y crea un ZIP con el código Dart compilado (`lib/<abi>/libapp.so` para cada arquitectura del APK) y un archivo `.runtime-keys` que identifica el motor Flutter compatible.** Publica el ZIP con `--payload-type dart_aot`. Solo lo aceptan las aplicaciones que usan [`native_update` 1.1.0 o posterior con actualizaciones de código activas](../../frameworks/flutter). No se aplica a instalaciones procedentes de Google Play.
+**`native-update bundle flutter-patch <apk>` lee un APK de publicación de Flutter y crea un ZIP con el código Dart compilado (`lib/<abi>/libapp.so` para cada arquitectura del APK) y un archivo `.runtime-keys` que identifica el motor Flutter compatible.** Publica el ZIP con `--payload-type dart_aot`. Solo lo aceptan las aplicaciones que usan [`native_update` 1.1.0 o posterior con actualizaciones de código activas](../../frameworks/flutter.md). No se aplica a instalaciones procedentes de Google Play.
 
 El comando trabaja con archivos locales y no realiza peticiones de red.
 
@@ -33,7 +33,7 @@ npx native-update bundle flutter-patch build/app/outputs/flutter-apk/app-release
 npx native-update deploy patch.zip --app 550e8400-e29b-41d4-a716-446655440000 --version 1.0.2 --payload-type dart_aot --wait
 ```
 
-`deploy` encuentra `patch.zip.runtime-keys` automáticamente. Sin `--signature`, el servidor firma el parche con la clave almacenada para la aplicación. Si usa su propia clave, ejecuta antes [`bundle sign`](./bundle-sign).
+`deploy` encuentra `patch.zip.runtime-keys` automáticamente. Sin `--signature`, el servidor firma el parche con la clave almacenada para la aplicación. Si usa su propia clave, ejecuta antes [`bundle sign`](./bundle-sign.md).
 
 ## Huella del motor
 

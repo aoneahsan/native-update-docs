@@ -1,7 +1,7 @@
 ---
 title: Entrada em duas etapas
 description: Ative a entrada em duas etapas na sua conta Native Update, guarde dez códigos de recuperação e, se quiser, lembre um navegador por sete dias. Conheça as ações que ainda pedem um código no painel e no Nova.
-tags: [desenvolvedores, segurança, entrada em duas etapas, 2fa]
+topics: [desenvolvedores, segurança, entrada em duas etapas, 2fa]
 keywords: [native-update entrada em duas etapas, native-update 2fa, aplicativo autenticador native update, códigos de recuperação, lembrar navegador]
 last_update:
   date: 2026-11-22

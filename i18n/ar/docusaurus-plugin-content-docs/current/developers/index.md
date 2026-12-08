@@ -2,7 +2,7 @@
 title: Native Update للمطورين
 sidebar_label: نظرة عامة
 description: أدِر تطبيقات Native Update وإصدارات البناء والطرح خارج لوحة التحكم، عبر رمز وصول وAPI أو تطبيق AI مثل Claude وChatGPT أو خطافات ويب إلى خادمك.
-tags: [developers, api, mcp, webhooks, two-step sign-in]
+topics: [developers, api, mcp, webhooks, two-step sign-in]
 keywords: [native-update api, native-update mcp, native-update webhooks, أتمتة طرح ota, capacitor ota ci]
 last_update:
   date: 2026-11-22

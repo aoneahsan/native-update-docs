@@ -42,7 +42,7 @@ OTA システムでは、主に次の三種類の攻撃者を考えます。
 
 バンドルごとに二つの検証を行います。バイト列の SHA-256 チェックサムは転送中の破損を検出します。同じバイト列に対する RSA-SHA256 署名は、秘密鍵の保持者が作成したことを確認します。端末でのステージング前に両方を検証します。
 
-それぞれの保護範囲は[バンドルの完全性と署名](./bundle-integrity-and-signing)で説明します。
+それぞれの保護範囲は[バンドルの完全性と署名](./bundle-integrity-and-signing.md)で説明します。
 
 ### 第 3 層 — 実行時の安全性
 
@@ -104,8 +104,8 @@ OTA システムでは、主に次の三種類の攻撃者を考えます。
 
 ## 次に読むもの
 
-- [バンドルの完全性と署名](./bundle-integrity-and-signing) — 二つの検証が守る範囲。
-- [アーキテクチャ](./architecture) — 信頼境界を示す図。
+- [バンドルの完全性と署名](./bundle-integrity-and-signing.md) — 二つの検証が守る範囲。
+- [アーキテクチャ](./architecture.md) — 信頼境界を示す図。
 - [SDK リファレンス：セキュリティ概要](/reference/sdk/security/overview) — 端末でセキュリティ状態を確認する API。
 - [署名鍵の更新](/how-to/rotate-signing-keys) — 鍵の運用手順。
 - [二段階サインイン](/developers/two-step-sign-in) — アカウントの保護。

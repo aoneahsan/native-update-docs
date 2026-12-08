@@ -25,7 +25,7 @@ import type { ReviewResult, CanRequestReviewResult } from 'native-update';
 canRequestReview(): Promise<CanRequestReviewResult>
 ```
 
-یہ ابتدائی ہلکی جانچ بتاتی ہے کہ پلگ اِن کے **تمام** وقفے ([ترتیب](./config)) فی الحال review prompt کی اجازت دیتے ہیں یا نہیں۔ یہ پلیٹ فارم کو کال **نہیں** کرتی، اس لیے Apple کی خاموش 365 دن میں 3 والی حد نہیں جان سکتی۔
+یہ ابتدائی ہلکی جانچ بتاتی ہے کہ پلگ اِن کے **تمام** وقفے ([ترتیب](./config.md)) فی الحال review prompt کی اجازت دیتے ہیں یا نہیں۔ یہ پلیٹ فارم کو کال **نہیں** کرتی، اس لیے Apple کی خاموش 365 دن میں 3 والی حد نہیں جان سکتی۔
 
 **جواب:** [`CanRequestReviewResult`](#canrequestreviewresult)۔
 
@@ -122,7 +122,7 @@ void maybeAskForReview().catch(() => {}); // درخواست کام کو نہیں
 | `CONDITIONS_NOT_MET` | پلگ اِن کے وقفے نے روکا | خاموشی سے چھوڑ دیں؛ وقفے کا احترام کریں۔ |
 | `QUOTA_EXCEEDED` | بعض پلیٹ فارم اپنی اندرونی حد پوری ہونے پر دیتے ہیں | خاموشی سے چھوڑ دیں؛ حد وقت کے ساتھ دوبارہ دستیاب ہوگی۔ |
 
-تمام کوڈز [خرابیوں کے حوالے](../security/error-codes) میں ہیں۔
+تمام کوڈز [خرابیوں کے حوالے](../security/error-codes.md) میں ہیں۔
 
 ---
 

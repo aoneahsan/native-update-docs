@@ -18,15 +18,15 @@ No necesita una instalación global. Si `native-update` figura en `package.json`
 
 | Necesidad | Comando | Nota |
 |---|---|---|
-| Crear `native-update.config.js` mediante preguntas | [`init`](./init) | Solicita ID de aplicación, URL, clave API de aplicación y canal. |
-| Generar un par RSA | [`keys generate`](./keys-generate) | Escribe `private-*.pem` y `public-*.pem` con marca de tiempo. |
-| Comprimir `./dist` o `./www` en ZIP y JSON | [`bundle create`](./bundle-create) | SHA-256, versión, canal y metadatos propios. |
-| Firmar con clave privada | [`bundle sign`](./bundle-sign) | RSA-SHA256 y archivo `.sig`. |
-| Verificar con clave pública | [`bundle verify`](./bundle-verify) | Termina con `1` si no coincide. |
-| Subir y publicar en el backend alojado | [`deploy`](./deploy) | Porcentaje de distribución y espera opcional al procesamiento. |
-| Servir bundles locales para inspección | [`server start`](./server-start) | **No** implementa el backend de consulta v5 para dispositivos. |
-| Leer una vez las estadísticas de un backend que sirve `/api/stats` | [`monitor`](./monitor) | Una lectura y termina. |
-| Generar un servidor de actualizaciones Express para su propio host HTTPS | [`backend create`](./backend-create) | Una aplicación, una clave de dispositivo y bundles en disco. |
+| Crear `native-update.config.js` mediante preguntas | [`init`](./init.md) | Solicita ID de aplicación, URL, clave API de aplicación y canal. |
+| Generar un par RSA | [`keys generate`](./keys-generate.md) | Escribe `private-*.pem` y `public-*.pem` con marca de tiempo. |
+| Comprimir `./dist` o `./www` en ZIP y JSON | [`bundle create`](./bundle-create.md) | SHA-256, versión, canal y metadatos propios. |
+| Firmar con clave privada | [`bundle sign`](./bundle-sign.md) | RSA-SHA256 y archivo `.sig`. |
+| Verificar con clave pública | [`bundle verify`](./bundle-verify.md) | Termina con `1` si no coincide. |
+| Subir y publicar en el backend alojado | [`deploy`](./deploy.md) | Porcentaje de distribución y espera opcional al procesamiento. |
+| Servir bundles locales para inspección | [`server start`](./server-start.md) | **No** implementa el backend de consulta v5 para dispositivos. |
+| Leer una vez las estadísticas de un backend que sirve `/api/stats` | [`monitor`](./monitor.md) | Una lectura y termina. |
+| Generar un servidor de actualizaciones Express para su propio host HTTPS | [`backend create`](./backend-create.md) | Una aplicación, una clave de dispositivo y bundles en disco. |
 
 ## Instalación y ayuda
 
@@ -65,7 +65,7 @@ npx native-update bundle sign ./update-bundles/bundle-1.4.0-*.zip --key ./keys/p
 npx native-update bundle verify ./update-bundles/bundle-1.4.0-*.signed.zip --key ./keys/public-*.pem
 ```
 
-Después, use [`deploy`](./deploy) para el backend alojado o suba ZIP y `.sig` mediante su propio backend. El SDK del dispositivo actúa después de publicar la versión.
+Después, use [`deploy`](./deploy.md) para el backend alojado o suba ZIP y `.sig` mediante su propio backend. El SDK del dispositivo actúa después de publicar la versión.
 
 ## Salida y archivos
 

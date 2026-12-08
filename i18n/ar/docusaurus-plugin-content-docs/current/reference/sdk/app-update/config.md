@@ -44,7 +44,7 @@ await NativeUpdate.configure({
 
 استدعِ `getAppUpdateInfo()` صراحةً عند بدء التطبيق أو عودته إلى الواجهة. إذا اشترط منتجك ثنائيًا أحدث، فطبّق القاعدة في التطبيق المضيف، واعرض `performImmediateUpdate()` عندما يسمح Play، أو `openAppStore({ appId })` لوجهة المتجر الصحيحة. لا تنشئ الحقول أعلاه حاجز تحديث إلزاميًا وحدها.
 
-راجع [دوال تحديث التطبيق](./methods) و[استراتيجيات التحديث](../../../concepts/update-strategies-compared).
+راجع [دوال تحديث التطبيق](./methods.md) و[استراتيجيات التحديث](../../../concepts/update-strategies-compared.md).
 
 ## الصيانة
 

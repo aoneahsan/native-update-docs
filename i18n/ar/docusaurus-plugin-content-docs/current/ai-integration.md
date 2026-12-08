@@ -173,7 +173,7 @@ interface LiveUpdateConfig {
 }
 ```
 
-راجع القائمة الكاملة لحقول كل قسم في `src/definitions.ts` أو [دليل الإعداد](https://nativeupdate-docs.aoneahsan.com/reference/sdk/core/config).
+راجع القائمة الكاملة لحقول كل قسم في `src/definitions.ts` أو [دليل الإعداد](https://nativeupdate-docs.aoneahsan.com/reference/sdk/core/config/).
 
 ## مستمعو الأحداث
 
@@ -215,7 +215,7 @@ const stateListener = await NativeUpdate.addListener('updateStateChanged', (even
 
 ## متطلبات الخادم
 
-أسهل طريق هو الخادم المستضاف في [nativeupdate.aoneahsan.com](https://nativeupdate.aoneahsan.com): سجّل التطبيق في لوحة التحكم، وارفع الحزم، واحصل على `serverUrl` ومفتاح API. إذا شغّلت خادمك، فعليه تطبيق هذا العقد؛ راجع [متطلبات الخادم](https://nativeupdate-docs.aoneahsan.com/backend/overview).
+أسهل طريق هو الخادم المستضاف في [nativeupdate.aoneahsan.com](https://nativeupdate.aoneahsan.com): سجّل التطبيق في لوحة التحكم، وارفع الحزم، واحصل على `serverUrl` ومفتاح API. إذا شغّلت خادمك، فعليه تطبيق هذا العقد؛ راجع [متطلبات الخادم](https://nativeupdate-docs.aoneahsan.com/backend/overview/).
 
 ### GET {serverUrl}/v1/updates/check?channel={channel}
 
@@ -480,11 +480,11 @@ npx native-update jobs status 01hq2xk8... --wait
 
 ### Android
 
-تتضمن إعدادات Gradle للإضافة مكتبتي Google Play App Update وPlay Review؛ فلا تضف الحزمة القديمة `com.google.android.play:core`. للفحوص الخلفية، راجع الأذونات المدمجة وإعداد العامل في [دليل Android](https://nativeupdate-docs.aoneahsan.com/platforms/android).
+تتضمن إعدادات Gradle للإضافة مكتبتي Google Play App Update وPlay Review؛ فلا تضف الحزمة القديمة `com.google.android.play:core`. للفحوص الخلفية، راجع الأذونات المدمجة وإعداد العامل في [دليل Android](https://nativeupdate-docs.aoneahsan.com/platforms/android/).
 
 ### iOS
 
-تستخدم روابط المتجر وطلبات التقييم واجهات النظام الأصلية. تتطلب الفحوص الخلفية إدخال `BGTaskSchedulerPermittedIdentifiers` وقدرة Background fetch في التطبيق المضيف؛ راجع [دليل iOS](https://nativeupdate-docs.aoneahsan.com/platforms/ios).
+تستخدم روابط المتجر وطلبات التقييم واجهات النظام الأصلية. تتطلب الفحوص الخلفية إدخال `BGTaskSchedulerPermittedIdentifiers` وقدرة Background fetch في التطبيق المضيف؛ راجع [دليل iOS](https://nativeupdate-docs.aoneahsan.com/platforms/ios/).
 
 ### Web
 
@@ -540,7 +540,7 @@ async function handleTaskComplete() {
 ## روابط
 
 - [التوثيق الكامل](https://nativeupdate-docs.aoneahsan.com/)
-- [مرجع API](https://nativeupdate-docs.aoneahsan.com/reference/sdk/live-update/methods)
-- [أمثلة التطبيقات](https://nativeupdate-docs.aoneahsan.com/tutorials/first-ota-update)
-- [مرجع CLI](https://nativeupdate-docs.aoneahsan.com/reference/cli/overview)
-- [دليل الأمان](https://nativeupdate-docs.aoneahsan.com/concepts/security-model)
+- [مرجع API](https://nativeupdate-docs.aoneahsan.com/reference/sdk/live-update/methods/)
+- [أمثلة التطبيقات](https://nativeupdate-docs.aoneahsan.com/tutorials/first-ota-update/)
+- [مرجع CLI](https://nativeupdate-docs.aoneahsan.com/reference/cli/overview/)
+- [دليل الأمان](https://nativeupdate-docs.aoneahsan.com/concepts/security-model/)

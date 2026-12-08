@@ -10,17 +10,17 @@ last_update:
 
 # Безопасность — обзор
 
-**API безопасности `native-update` показывает активные настройки через `getSecurityInfo()`, позволяет закрепить ключи TLS-сервера через `CertificatePinning` и предоставляет типизированные коды `UpdateErrorCode`.** Подпись и контрольная сумма пакетов задаются в [`LiveUpdateConfig`](../live-update/config): они относятся к жизненному циклу пакета.
+**API безопасности `native-update` показывает активные настройки через `getSecurityInfo()`, позволяет закрепить ключи TLS-сервера через `CertificatePinning` и предоставляет типизированные коды `UpdateErrorCode`.** Подпись и контрольная сумма пакетов задаются в [`LiveUpdateConfig`](../live-update/config.md): они относятся к жизненному циклу пакета.
 
-Подробнее: [коды ошибок](./error-codes) и [закрепление сертификата](./certificate-pinning).
+Подробнее: [коды ошибок](./error-codes.md) и [закрепление сертификата](./certificate-pinning.md).
 
 ## Три уровня защиты
 
 | Уровень | От чего защищает | Настройка |
 |---|---|---|
 | **Передача** — HTTPS и закрепление TLS-ключей | Перехват трафика, подмена DNS, враждебная сеть Wi-Fi | [`SecurityConfig.enforceHttps`](#enforcehttps), [`SecurityConfig.certificatePinning`](#certificatepinning) |
-| **Целостность пакета** — хеш | Повреждение, неполная загрузка, изменение файла | [`LiveUpdateConfig.checksumAlgorithm`](../live-update/config#checksumalgorithm) |
-| **Подлинность пакета** — подпись | Пакет, подписанный не вашим ключом | [`LiveUpdateConfig.requireSignature`](../live-update/config#requiresignature) и `publicKey` |
+| **Целостность пакета** — хеш | Повреждение, неполная загрузка, изменение файла | [`LiveUpdateConfig.checksumAlgorithm`](../live-update/config.md#checksumalgorithm) |
+| **Подлинность пакета** — подпись | Пакет, подписанный не вашим ключом | [`LiveUpdateConfig.requireSignature`](../live-update/config.md#requiresignature) и `publicKey` |
 
 Контрольная сумма подтверждает, что скачанные байты соответствуют заявленным сервером. Подпись подтверждает владение закрытым ключом; она не доказывает безопасность самого кода.
 
@@ -42,7 +42,7 @@ interface SecurityInfo {
 | Поле | Тип | Значение |
 |---|---|---|
 | `enforceHttps` | `boolean` | `true`, если HTTP-адреса отклоняются. |
-| `certificatePinning` | [`CertificatePinning`](./certificate-pinning) | Настройки закрепления; `enabled: false`, если выключено. |
+| `certificatePinning` | [`CertificatePinning`](./certificate-pinning.md) | Настройки закрепления; `enabled: false`, если выключено. |
 | `validateInputs` | `boolean` | Проверка данных с JavaScript-стороны; всегда `true` начиная с v2. |
 | `secureStorage` | `boolean` | Защищённое хранение конфигурации средствами ОС; всегда `true` начиная с v2, только для чтения. |
 
@@ -66,7 +66,7 @@ interface SecurityConfig {
 
 ### `certificatePinning`
 
-Тип [`CertificatePinning`](./certificate-pinning), по умолчанию `{ enabled: false, pins: [] }`. При `enabled: true` нативный SDK сравнивает SPKI-хеши открытых ключей проверенной TLS-цепочки в формате `sha256/<base64>` с `pins`. Получение и смена ключей описаны [отдельно](./certificate-pinning).
+Тип [`CertificatePinning`](./certificate-pinning.md), по умолчанию `{ enabled: false, pins: [] }`. При `enabled: true` нативный SDK сравнивает SPKI-хеши открытых ключей проверенной TLS-цепочки в формате `sha256/<base64>` с `pins`. Получение и смена ключей описаны [отдельно](./certificate-pinning.md).
 
 ### `validateInputs`
 

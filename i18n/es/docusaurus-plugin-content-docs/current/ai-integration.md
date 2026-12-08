@@ -174,7 +174,7 @@ interface LiveUpdateConfig {
 }
 ```
 
-`checkInterval` se conserva por compatibilidad, en milisegundos; **no programa comprobaciones nativas**. Consulte la definición completa en `src/definitions.ts` o la [guía de configuración](https://nativeupdate-docs.aoneahsan.com/reference/sdk/core/config).
+`checkInterval` se conserva por compatibilidad, en milisegundos; **no programa comprobaciones nativas**. Consulte la definición completa en `src/definitions.ts` o la [guía de configuración](https://nativeupdate-docs.aoneahsan.com/reference/sdk/core/config/).
 
 ## Eventos
 
@@ -214,7 +214,7 @@ El nombre del canal no programa comprobaciones ni instala paquetes. La aplicaci�
 
 ## Requisitos del backend
 
-La opción más sencilla es el [servicio alojado](https://nativeupdate.aoneahsan.com): registre una aplicación, suba paquetes y obtenga `serverUrl` y una clave API. Un servidor propio debe implementar el [contrato de dispositivo](https://nativeupdate-docs.aoneahsan.com/backend/overview).
+La opción más sencilla es el [servicio alojado](https://nativeupdate.aoneahsan.com): registre una aplicación, suba paquetes y obtenga `serverUrl` y una clave API. Un servidor propio debe implementar el [contrato de dispositivo](https://nativeupdate-docs.aoneahsan.com/backend/overview/).
 
 ### `GET {serverUrl}/v1/updates/check?channel={channel}`
 
@@ -463,11 +463,11 @@ Un `404` no siempre significa que el recurso se haya borrado. El servicio oculta
 
 ### Android
 
-El Gradle del plugin incluye Play App Update y Play Review. No añada el artefacto antiguo `com.google.android.play:core`. Para comprobaciones en segundo plano, revise los permisos combinados y la configuración del worker en la [guía de Android](https://nativeupdate-docs.aoneahsan.com/platforms/android).
+El Gradle del plugin incluye Play App Update y Play Review. No añada el artefacto antiguo `com.google.android.play:core`. Para comprobaciones en segundo plano, revise los permisos combinados y la configuración del worker en la [guía de Android](https://nativeupdate-docs.aoneahsan.com/platforms/android/).
 
 ### iOS
 
-Los enlaces a la tienda y las reseñas usan API nativas. Las comprobaciones en segundo plano requieren `BGTaskSchedulerPermittedIdentifiers` y la capacidad Background fetch en la app; consulte la [guía de iOS](https://nativeupdate-docs.aoneahsan.com/platforms/ios).
+Los enlaces a la tienda y las reseñas usan API nativas. Las comprobaciones en segundo plano requieren `BGTaskSchedulerPermittedIdentifiers` y la capacidad Background fetch en la app; consulte la [guía de iOS](https://nativeupdate-docs.aoneahsan.com/platforms/ios/).
 
 ### Web
 
@@ -523,7 +523,7 @@ async function handleTaskComplete() {
 ## Enlaces
 
 - [Documentación completa](https://nativeupdate-docs.aoneahsan.com/).
-- [Referencia de API](https://nativeupdate-docs.aoneahsan.com/reference/sdk/live-update/methods).
-- [Ejemplo de primera actualización](https://nativeupdate-docs.aoneahsan.com/tutorials/first-ota-update).
-- [Referencia de CLI](https://nativeupdate-docs.aoneahsan.com/reference/cli/overview).
-- [Guía de seguridad](https://nativeupdate-docs.aoneahsan.com/concepts/security-model).
+- [Referencia de API](https://nativeupdate-docs.aoneahsan.com/reference/sdk/live-update/methods/).
+- [Ejemplo de primera actualización](https://nativeupdate-docs.aoneahsan.com/tutorials/first-ota-update/).
+- [Referencia de CLI](https://nativeupdate-docs.aoneahsan.com/reference/cli/overview/).
+- [Guía de seguridad](https://nativeupdate-docs.aoneahsan.com/concepts/security-model/).

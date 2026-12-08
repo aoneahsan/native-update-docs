@@ -10,7 +10,7 @@ last_update:
 
 # Background Update — कॉन्फ़िगरेशन
 
-[`enableBackgroundUpdates()`](./methods#enablebackgroundupdates) को `BackgroundUpdateConfig` दिया जाता है। पृष्ठभूमि जाँच में अपडेट मिलने पर `NotificationPreferences` सूचनाएँ नियंत्रित करता है।
+[`enableBackgroundUpdates()`](./methods.md#enablebackgroundupdates) को `BackgroundUpdateConfig` दिया जाता है। पृष्ठभूमि जाँच में अपडेट मिलने पर `NotificationPreferences` सूचनाएँ नियंत्रित करता है।
 
 ```typescript
 import type {
@@ -124,7 +124,7 @@ Array के रूप में दें। `[BackgroundUpdateType.BOTH]`, `[B
 
 ## `NotificationPreferences` {#notificationpreferences}
 
-पृष्ठभूमि जाँच में दिखने वाली सिस्टम सूचना को नियंत्रित करता है। इसे `BackgroundUpdateConfig.notificationPreferences` में दें या बाद में [`setNotificationPreferences()`](./methods#setnotificationpreferences) से बदलें।
+पृष्ठभूमि जाँच में दिखने वाली सिस्टम सूचना को नियंत्रित करता है। इसे `BackgroundUpdateConfig.notificationPreferences` में दें या बाद में [`setNotificationPreferences()`](./methods.md#setnotificationpreferences) से बदलें।
 
 ### पूरा प्रकार {#notification-preferences-full-type}
 

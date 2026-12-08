@@ -164,7 +164,7 @@ interface AppUpdateFailedEvent {
 
 ## `appUpdateNotificationClicked`
 
-Émis lorsqu’une personne touche une notification système publiée par le SDK. Cela ne concerne que les [mises à jour en arrière-plan](../background-update/overview) avec notifications activées. Le contenu est vide : l’événement lui-même est le signal.
+Émis lorsqu’une personne touche une notification système publiée par le SDK. Cela ne concerne que les [mises à jour en arrière-plan](../background-update/overview.md) avec notifications activées. Le contenu est vide : l’événement lui-même est le signal.
 
 ---
 

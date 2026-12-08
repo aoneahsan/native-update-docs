@@ -10,7 +10,7 @@ last_update:
 
 # Core — कॉन्फ़िगरेशन (`PluginInitConfig`)
 
-[`NativeUpdate.initialize()`](./lifecycle#initialize) को `PluginInitConfig` का सपाट ऑब्जेक्ट दिया जाता है। इसमें सर्वर कनेक्शन, सुरक्षा, Live Update, App Update और समीक्षा के फ़ील्ड हैं। TypeScript में फ़ील्ड वैकल्पिक हैं, लेकिन होस्ट की गई अपडेट सेवा चलाने के लिए `appId`, `serverUrl`, `apiKey` और signing `publicKey` चाहिए।
+[`NativeUpdate.initialize()`](./lifecycle.md#initialize) को `PluginInitConfig` का सपाट ऑब्जेक्ट दिया जाता है। इसमें सर्वर कनेक्शन, सुरक्षा, Live Update, App Update और समीक्षा के फ़ील्ड हैं। TypeScript में फ़ील्ड वैकल्पिक हैं, लेकिन होस्ट की गई अपडेट सेवा चलाने के लिए `appId`, `serverUrl`, `apiKey` और signing `publicKey` चाहिए।
 
 ```typescript
 import type { PluginInitConfig } from 'native-update';
@@ -52,7 +52,7 @@ Production में अनिवार्य `string`; डिफ़ॉल्ट
 
 ## Live Update व्यवहार {#live-update-behaviour}
 
-ये सपाट फ़ील्ड `initialize()` में Live Update सेट करते हैं। अलग [`LiveUpdateConfig`](../live-update/config) को पहली शुरुआत से पहले `configure({ liveUpdate: ... })` में दें।
+ये सपाट फ़ील्ड `initialize()` में Live Update सेट करते हैं। अलग [`LiveUpdateConfig`](../live-update/config.md) को पहली शुरुआत से पहले `configure({ liveUpdate: ... })` में दें।
 
 ### `channel`
 
@@ -72,11 +72,11 @@ Production में अनिवार्य `string`; डिफ़ॉल्ट
 
 ### `requireSignature`
 
-वैकल्पिक `boolean`; डिफ़ॉल्ट `true`। हस्ताक्षर किए अपडेट डिफ़ॉल्ट हैं। बंद करने के लिए `allowUnsignedDevelopmentUpdates: true` भी चाहिए; नेटिव release build development की यह छूट अनदेखी करते हैं। [`LiveUpdateConfig.requireSignature`](../live-update/config#requiresignature) देखें।
+वैकल्पिक `boolean`; डिफ़ॉल्ट `true`। हस्ताक्षर किए अपडेट डिफ़ॉल्ट हैं। बंद करने के लिए `allowUnsignedDevelopmentUpdates: true` भी चाहिए; नेटिव release build development की यह छूट अनदेखी करते हैं। [`LiveUpdateConfig.requireSignature`](../live-update/config.md#requiresignature) देखें।
 
 ### `checksumAlgorithm`
 
-वैकल्पिक `ChecksumAlgorithm`; डिफ़ॉल्ट `'SHA-256'`। [`ChecksumAlgorithm`](../live-update/enums#checksumalgorithm) देखें।
+वैकल्पिक `ChecksumAlgorithm`; डिफ़ॉल्ट `'SHA-256'`। [`ChecksumAlgorithm`](../live-update/enums.md#checksumalgorithm) देखें।
 
 ### `publicKey`
 
@@ -132,7 +132,7 @@ PEM में `string`; `requireSignature: true` पर अनिवार्य
 
 ### `security`
 
-वैकल्पिक [`SecurityConfig`](../security/overview); डिफ़ॉल्ट `{ enforceHttps: true, validateInputs: true }`। सुरक्षा की नेस्टेड सेटिंग। [सुरक्षा — परिचय](../security/overview) देखें।
+वैकल्पिक [`SecurityConfig`](../security/overview.md); डिफ़ॉल्ट `{ enforceHttps: true, validateInputs: true }`। सुरक्षा की नेस्टेड सेटिंग। [सुरक्षा — परिचय](../security/overview.md) देखें।
 
 ---
 
@@ -152,15 +152,15 @@ PEM में `string`; `requireSignature: true` पर अनिवार्य
 
 ### `appStoreId`
 
-iOS App Update/App Review के लिए अनिवार्य `string`; डिफ़ॉल्ट नहीं। iOS binary की संख्यात्मक App Store ID। [`AppUpdateConfig.appStoreId`](../app-update/config) देखें।
+iOS App Update/App Review के लिए अनिवार्य `string`; डिफ़ॉल्ट नहीं। iOS binary की संख्यात्मक App Store ID। [`AppUpdateConfig.appStoreId`](../app-update/config.md) देखें।
 
 ### `packageName`
 
-Android App Update/App Review के लिए अनिवार्य `string`; डिफ़ॉल्ट नहीं। Java शैली का Android package name। [`AppUpdateConfig.packageName`](../app-update/config) देखें। यह hosted `appId` UUID से अलग है।
+Android App Update/App Review के लिए अनिवार्य `string`; डिफ़ॉल्ट नहीं। Java शैली का Android package name। [`AppUpdateConfig.packageName`](../app-update/config.md) देखें। यह hosted `appId` UUID से अलग है।
 
 ### `webReviewUrl`
 
-कई प्लेटफ़ॉर्म के लिए अनुशंसित `string`; डिफ़ॉल्ट नहीं। नेटिव समीक्षा API न होने पर खोलने वाली URL। [`AppReviewConfig.webReviewUrl`](../app-review/config#webreviewurl) देखें।
+कई प्लेटफ़ॉर्म के लिए अनुशंसित `string`; डिफ़ॉल्ट नहीं। नेटिव समीक्षा API न होने पर खोलने वाली URL। [`AppReviewConfig.webReviewUrl`](../app-review/config.md#webreviewurl) देखें।
 
 ---
 

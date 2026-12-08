@@ -27,10 +27,10 @@ Native Update 可以用另一家公司的名称运行。您的客户在您域名
 
 ## 本节内容
 
-- [交付内容](./delivery)：可许可的部分及其运行方式。
-- [设置步骤](./setup)：从付款到客户首次发布。
-- [更新与续期](./updates)：更新范围及包含期结束后的安排。
-- [验证许可](./verify)：每个部署提供的许可文件及验证方式。
-- [常见问题](./faq)：源码、托管、独占性与付款。
+- [交付内容](./delivery.md)：可许可的部分及其运行方式。
+- [设置步骤](./setup.md)：从付款到客户首次发布。
+- [更新与续期](./updates.md)：更新范围及包含期结束后的安排。
+- [验证许可](./verify.md)：每个部署提供的许可文件及验证方式。
+- [常见问题](./faq.md)：源码、托管、独占性与付款。
 
 完整约定见[服务条款](https://nativeupdate.aoneahsan.com/terms#white-label)，简要说明见[许可条款页面](https://nativeupdate.aoneahsan.com/white-label/license-terms)。

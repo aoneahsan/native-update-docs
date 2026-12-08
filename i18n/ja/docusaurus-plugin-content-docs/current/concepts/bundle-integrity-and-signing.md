@@ -104,7 +104,7 @@ SHA-256ハッシュは転送中の整合性を、RSA-SHA256署名は発行元を
 
 ## 次に読むページ
 
-- [セキュリティモデル](./security-model) — 三層のセキュリティ構成。
+- [セキュリティモデル](./security-model.md) — 三層のセキュリティ構成。
 - [SDKリファレンス → セキュリティ → 証明書のピンニング](/reference/sdk/security/certificate-pinning) — バンドル層に加え、通信層を守ります。
 - [稼働中のバンドルを壊さず署名鍵をローテーションする](/how-to/rotate-signing-keys) — 鍵管理の運用面。
 

@@ -10,13 +10,13 @@ last_update:
 
 # Background Update — Overview
 
-**The Background Update API of `native-update` runs availability checks while your Capacitor app is in the background or closed, using Android `WorkManager` and iOS `BGTaskScheduler`, with optional notifications when an update is found.** It composes [Live Update](../live-update/overview) and [App Update](../app-update/overview) into a scheduled job subject to network, battery, and OS constraints.
+**The Background Update API of `native-update` runs availability checks while your Capacitor app is in the background or closed, using Android `WorkManager` and iOS `BGTaskScheduler`, with optional notifications when an update is found.** It composes [Live Update](../live-update/overview.md) and [App Update](../app-update/overview.md) into a scheduled job subject to network, battery, and OS constraints.
 
 This page is the mental model. Follow the linked pages for the full reference:
 
-- [Methods](./methods) — all 8 methods with TypeScript signatures
-- [Config](./config) — `BackgroundUpdateConfig` and `NotificationPreferences` field-by-field
-- [Events](./events) — `backgroundUpdateProgress`, `backgroundUpdateNotification`
+- [Methods](./methods.md) — all 8 methods with TypeScript signatures
+- [Config](./config.md) — `BackgroundUpdateConfig` and `NotificationPreferences` field-by-field
+- [Events](./events.md) — `backgroundUpdateProgress`, `backgroundUpdateNotification`
 
 ## When to use Background Update
 
@@ -26,7 +26,7 @@ This page is the mental model. Follow the linked pages for the full reference:
 | Check for updates over Wi-Fi before the user opens the app | Android only | Set `requireWifi: true` on Android; iOS does not enforce this setting. Download and apply in a foreground flow. |
 | Notify the user with a native push-style notification when an update is ready | ✅ Yes | Configure `notificationPreferences`; request `POST_NOTIFICATIONS` on Android 13+. |
 | Run a check every 30 seconds | ❌ No | Both OSes coalesce background tasks. Minimum effective interval is ~15 minutes on Android, ~hours on iOS — the OS decides. |
-| Guarantee an update lands by a specific time | ❌ No | Background scheduling is best-effort. Use [`checkForUpdate()`](../live-update/methods#checkforupdate) on app launch as a backstop. |
+| Guarantee an update lands by a specific time | ❌ No | Background scheduling is best-effort. Use [`checkForUpdate()`](../live-update/methods.md#checkforupdate) on app launch as a backstop. |
 
 ## Platform behaviour matrix
 
@@ -68,8 +68,8 @@ What the OS gates control:
 
 1. **An entry-point call to `enableBackgroundUpdates()`** at app boot. The SDK persists the config; you only call this once per `appId`.
 2. **Realistic interval expectations.** `checkInterval` is in milliseconds. Even with `checkInterval: 900_000` (15 min), Android may run later; iOS may run hours later.
-3. **A foreground backstop.** Call [`checkForUpdate()`](../live-update/methods#checkforupdate) on app resume or launch, then explicitly download and apply when appropriate. This catches users whose background checks have not run recently.
-4. **Notification permission handling.** Call [`requestNotificationPermissions()`](./methods#requestnotificationpermissions) before relying on native notifications, and degrade gracefully if denied.
+3. **A foreground backstop.** Call [`checkForUpdate()`](../live-update/methods.md#checkforupdate) on app resume or launch, then explicitly download and apply when appropriate. This catches users whose background checks have not run recently.
+4. **Notification permission handling.** Call [`requestNotificationPermissions()`](./methods.md#requestnotificationpermissions) before relying on native notifications, and degrade gracefully if denied.
 
 ## Sample wiring
 
@@ -104,7 +104,7 @@ Neither platform guarantees a fixed interval. Android may delay WorkManager beca
 
 ### Can I run an immediate background check?
 
-Call [`triggerBackgroundCheck()`](./methods#triggerbackgroundcheck) to request a check. On Android, it enqueues a one-time WorkManager job and returns before the result is known. On iOS, the call awaits the check. For a foreground "Check for updates" button that needs an immediate result on both platforms, call [`checkForUpdate()`](../live-update/methods#checkforupdate) directly.
+Call [`triggerBackgroundCheck()`](./methods.md#triggerbackgroundcheck) to request a check. On Android, it enqueues a one-time WorkManager job and returns before the result is known. On iOS, the call awaits the check. For a foreground "Check for updates" button that needs an immediate result on both platforms, call [`checkForUpdate()`](../live-update/methods.md#checkforupdate) directly.
 
 ### Do I need notification permission?
 

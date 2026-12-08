@@ -2,7 +2,7 @@
 title: Conecte Claude, ChatGPT, Claude Code ou Cursor
 sidebar_label: Apps de IA (MCP)
 description: Conecte um app de IA ao Native Update via MCP para consultar versões e alterar distribuições com as permissões escolhidas. Exclusões dependem da sua confirmação e a desconexão encerra o acesso imediatamente.
-tags: [developers, mcp, ai, oauth]
+topics: [developers, mcp, ai, oauth]
 keywords: [mcp native-update, conector claude native update, mcp chatgpt ota, mcp claude code capacitor, mcp cursor native update]
 last_update:
   date: 2026-11-22

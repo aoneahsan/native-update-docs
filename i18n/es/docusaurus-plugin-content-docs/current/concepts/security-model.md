@@ -32,7 +32,7 @@ La fijación comprueba los pines SPKI `sha256/<base64>` de claves públicas de l
 
 ### 2. Integridad del contenido
 
-En un binario de producción configurado con clave pública de confianza y firmas obligatorias, el dispositivo comprueba SHA-256 del ZIP para integridad y la firma RSA-SHA256 de esos bytes para acreditar el origen antes de aplicar. Una compilación de desarrollo puede permitir expresamente paquetes sin firma. Una suma sola no autentica el origen: quien controla bytes y metadatos puede alterar ambos. Consulte [Integridad y firma](./bundle-integrity-and-signing).
+En un binario de producción configurado con clave pública de confianza y firmas obligatorias, el dispositivo comprueba SHA-256 del ZIP para integridad y la firma RSA-SHA256 de esos bytes para acreditar el origen antes de aplicar. Una compilación de desarrollo puede permitir expresamente paquetes sin firma. Una suma sola no autentica el origen: quien controla bytes y metadatos puede alterar ambos. Consulte [Integridad y firma](./bundle-integrity-and-signing.md).
 
 ### 3. Seguridad en ejecución
 
@@ -73,8 +73,8 @@ Si necesita cumplimiento FIPS 140-2/140-3, confirme que el módulo criptográfic
 
 ## Continúe aquí
 
-- [Integridad y firma](./bundle-integrity-and-signing).
-- [Arquitectura](./architecture).
+- [Integridad y firma](./bundle-integrity-and-signing.md).
+- [Arquitectura](./architecture.md).
 - [API de seguridad](/reference/sdk/security/overview).
 - [Rotar claves de firma](/how-to/rotate-signing-keys).
 - [Verificación en dos pasos](/developers/two-step-sign-in).

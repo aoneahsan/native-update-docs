@@ -32,7 +32,7 @@ Oui, jusqu’au rachat intégral du code source par un acheteur.
 
 ## Qu’installent mes clients ?
 
-Le plugin `native-update` publié sur npm, configuré pour votre serveur. Voir le [contenu de la livraison](./delivery#plugin-and-cli).
+Le plugin `native-update` publié sur npm, configuré pour votre serveur. Voir le [contenu de la livraison](./delivery.md#plugin-and-cli).
 
 ## Une application Android ou iOS est-elle proposée sous licence ?
 

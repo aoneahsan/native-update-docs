@@ -10,13 +10,13 @@ last_update:
 
 # Background Update — Visão geral
 
-**A API Background Update do `native-update` verifica a disponibilidade de atualizações com o app Capacitor em segundo plano ou fechado, usando `WorkManager` no Android e `BGTaskScheduler` no iOS, com notificações opcionais.** Ela reúne [Live Update](../live-update/overview) e [App Update](../app-update/overview) em um trabalho agendado sujeito às restrições de rede, bateria e sistema operacional.
+**A API Background Update do `native-update` verifica a disponibilidade de atualizações com o app Capacitor em segundo plano ou fechado, usando `WorkManager` no Android e `BGTaskScheduler` no iOS, com notificações opcionais.** Ela reúne [Live Update](../live-update/overview.md) e [App Update](../app-update/overview.md) em um trabalho agendado sujeito às restrições de rede, bateria e sistema operacional.
 
 Esta página apresenta o funcionamento. Consulte as outras para a referência completa:
 
-- [Métodos](./methods) — os oito métodos e suas assinaturas TypeScript.
-- [Configuração](./config) — campos de `BackgroundUpdateConfig` e `NotificationPreferences`.
-- [Eventos](./events) — `backgroundUpdateProgress`, `backgroundUpdateNotification`.
+- [Métodos](./methods.md) — os oito métodos e suas assinaturas TypeScript.
+- [Configuração](./config.md) — campos de `BackgroundUpdateConfig` e `NotificationPreferences`.
+- [Eventos](./events.md) — `backgroundUpdateProgress`, `backgroundUpdateNotification`.
 
 ## Quando usar Background Update
 
@@ -26,7 +26,7 @@ Esta página apresenta o funcionamento. Consulte as outras para a referência co
 | Verificar por Wi-Fi antes da abertura do app | Somente Android | Defina `requireWifi: true` no Android; o iOS não impõe essa configuração. Baixe e aplique em primeiro plano. |
 | Avisar o usuário com uma notificação nativa quando houver atualização | ✅ Sim | Configure `notificationPreferences`; solicite `POST_NOTIFICATIONS` no Android 13+. |
 | Verificar a cada 30 segundos | ❌ Não | Ambos os sistemas combinam tarefas em segundo plano. O intervalo efetivo mínimo é cerca de 15 minutos no Android e pode chegar a horas no iOS; o sistema decide. |
-| Garantir que a atualização chegue até uma hora específica | ❌ Não | O agendamento oferece a melhor tentativa possível. Use [`checkForUpdate()`](../live-update/methods#checkforupdate) na abertura como alternativa. |
+| Garantir que a atualização chegue até uma hora específica | ❌ Não | O agendamento oferece a melhor tentativa possível. Use [`checkForUpdate()`](../live-update/methods.md#checkforupdate) na abertura como alternativa. |
 
 ## Comportamento por plataforma
 
@@ -68,8 +68,8 @@ Efeitos das restrições do sistema:
 
 1. **Chamar `enableBackgroundUpdates()` na abertura do app.** O SDK persiste a configuração; você só precisa fazer isso uma vez por `appId`.
 2. **Expectativas realistas de intervalo.** `checkInterval` é medido em milissegundos. Mesmo com `checkInterval: 900_000` (15 min), Android pode executar depois; iOS pode levar horas.
-3. **Verificação em primeiro plano como alternativa.** Chame [`checkForUpdate()`](../live-update/methods#checkforupdate) ao abrir ou retomar o app e, quando adequado, baixe e aplique explicitamente. Isso atende usuários cujas verificações em segundo plano não ocorreram recentemente.
-4. **Tratar a permissão de notificações.** Chame [`requestNotificationPermissions()`](./methods#requestnotificationpermissions) antes de depender de notificações nativas e continue funcionando caso a permissão seja negada.
+3. **Verificação em primeiro plano como alternativa.** Chame [`checkForUpdate()`](../live-update/methods.md#checkforupdate) ao abrir ou retomar o app e, quando adequado, baixe e aplique explicitamente. Isso atende usuários cujas verificações em segundo plano não ocorreram recentemente.
+4. **Tratar a permissão de notificações.** Chame [`requestNotificationPermissions()`](./methods.md#requestnotificationpermissions) antes de depender de notificações nativas e continue funcionando caso a permissão seja negada.
 
 ## Exemplo de configuração
 
@@ -104,7 +104,7 @@ Nenhuma plataforma garante um intervalo fixo. O Android pode atrasar o WorkManag
 
 ### Posso executar uma verificação em segundo plano imediatamente?
 
-Chame [`triggerBackgroundCheck()`](./methods#triggerbackgroundcheck) para solicitá-la. No Android, o método coloca um trabalho avulso no WorkManager e retorna antes de conhecer o resultado. No iOS, a chamada aguarda a verificação. Para um botão “Verificar atualizações” em primeiro plano que precise de resultado imediato nas duas plataformas, chame [`checkForUpdate()`](../live-update/methods#checkforupdate) diretamente.
+Chame [`triggerBackgroundCheck()`](./methods.md#triggerbackgroundcheck) para solicitá-la. No Android, o método coloca um trabalho avulso no WorkManager e retorna antes de conhecer o resultado. No iOS, a chamada aguarda a verificação. Para um botão “Verificar atualizações” em primeiro plano que precise de resultado imediato nas duas plataformas, chame [`checkForUpdate()`](../live-update/methods.md#checkforupdate) diretamente.
 
 ### Preciso de permissão de notificação?
 

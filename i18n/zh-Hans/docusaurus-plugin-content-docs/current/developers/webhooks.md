@@ -1,7 +1,7 @@
 ---
 title: Webhook
 description: Native Update 在构建、应用或应用密钥发生变化时，向您的服务器发送带签名的 POST 请求。本页说明全部事件、Node 和 PHP 签名验证、重试与暂停机制，以及不允许的地址。
-tags: [开发者, Webhook, Standard Webhooks]
+topics: [开发者, Webhook, Standard Webhooks]
 keywords: [native-update Webhook, OTA Webhook, 构建发布事件, Standard Webhooks Node 验签, Standard Webhooks PHP 验签]
 last_update:
   date: 2026-11-22

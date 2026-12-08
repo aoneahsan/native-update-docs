@@ -164,7 +164,7 @@ interface AppUpdateFailedEvent {
 
 ## `appUpdateNotificationClicked`
 
-يُطلق عند نقر المستخدم إشعار نظام نشره SDK، إذا فعّلت [تحديثات الخلفية](../background-update/overview) وإشعارات التحديث. لا توجد حمولة؛ الحدث نفسه هو الإشارة.
+يُطلق عند نقر المستخدم إشعار نظام نشره SDK، إذا فعّلت [تحديثات الخلفية](../background-update/overview.md) وإشعارات التحديث. لا توجد حمولة؛ الحدث نفسه هو الإشارة.
 
 ---
 

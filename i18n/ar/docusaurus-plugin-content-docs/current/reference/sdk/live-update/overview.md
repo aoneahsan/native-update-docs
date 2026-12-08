@@ -14,11 +14,11 @@ last_update:
 
 ابدأ هنا لفهم المسار، ثم انتقل إلى المراجع المفصلة:
 
-- [الدوال](./methods): التوقيع والوسيطات والنتائج والأخطاء والأمثلة لكل دالة عامة.
-- [الأنواع](./types): `BundleInfo` و`SyncOptions` و`SyncResult` و`DownloadOptions` وغيرها.
-- [التعدادات](./enums): `UpdateStrategy` و`UpdateMode` و`BundleStatus` و`SyncStatus` و`ChecksumAlgorithm`.
-- [الأحداث](./events): `downloadProgress` و`updateStateChanged`.
-- [الإعدادات](./config): حقول `LiveUpdateConfig` بالتفصيل.
+- [الدوال](./methods.md): التوقيع والوسيطات والنتائج والأخطاء والأمثلة لكل دالة عامة.
+- [الأنواع](./types.md): `BundleInfo` و`SyncOptions` و`SyncResult` و`DownloadOptions` وغيرها.
+- [التعدادات](./enums.md): `UpdateStrategy` و`UpdateMode` و`BundleStatus` و`SyncStatus` و`ChecksumAlgorithm`.
+- [الأحداث](./events.md): `downloadProgress` و`updateStateChanged`.
+- [الإعدادات](./config.md): حقول `LiveUpdateConfig` بالتفصيل.
 
 ## متى تستخدم Live Update
 
@@ -45,7 +45,7 @@ stateDiagram-v2
     Active --> [*]: reset() rolls back to the original
 ```
 
-تأخذ كل حزمة على الجهاز إحدى خمس حالات موضحة في [مرجع التعدادات](./enums#bundlestatus). تفحص الدوال الحالة أو تنقلها إلى الأمام أو ترجع عنها.
+تأخذ كل حزمة على الجهاز إحدى خمس حالات موضحة في [مرجع التعدادات](./enums.md#bundlestatus). تفحص الدوال الحالة أو تنقلها إلى الأمام أو ترجع عنها.
 
 ## دورة الحياة ببساطة
 
@@ -73,7 +73,7 @@ stateDiagram-v2
 
 ثلاثة أمور أساسية:
 
-1. **حزمة موقعة.** اضبط `requireSignature: true` و`publicKey` في [الإعدادات](./config). الحزم غير الموقعة مناسبة للتطوير فقط.
+1. **حزمة موقعة.** اضبط `requireSignature: true` و`publicKey` في [الإعدادات](./config.md). الحزم غير الموقعة مناسبة للتطوير فقط.
 2. **`notifyAppReady()` بعد أول عرض فعلي.** دونها قد تُعدّ الحزمة الجديدة إقلاعًا فاشلًا ويُتراجع عنها بعد تكرر فشل التشغيل البارد.
 3. **HTTPS في `serverUrl`.** يُرفض HTTP عند البدء. يمنعه نظام App Transport Security في iOS أيضًا؛ تعطيك الإضافة خطأ متسقًا على المنصات.
 
@@ -90,7 +90,7 @@ stateDiagram-v2
 
 ### ما الحجم المسموح للحزمة؟
 
-القيمة الافتراضية لـ`maxBundleSize` هي 100 MB، ولـ`maxUncompressedBundleSize` هي 500 MB؛ يمكن ضبطهما في [إعدادات Live Update](./config). ضع ظروف اتصال المستخدمين في الحسبان عند تحديد محتويات إصدار OTA.
+القيمة الافتراضية لـ`maxBundleSize` هي 100 MB، ولـ`maxUncompressedBundleSize` هي 500 MB؛ يمكن ضبطهما في [إعدادات Live Update](./config.md). ضع ظروف اتصال المستخدمين في الحسبان عند تحديد محتويات إصدار OTA.
 
 ### هل يمكن نشر شيفرة أصلية عبر Live Update؟
 
@@ -110,7 +110,7 @@ stateDiagram-v2
 
 ### هل يعمل على المحاكيات؟
 
-اضبط `allowEmulator: true` في [الإعدادات](./config) عند الاختبار على محاكي Android أوiOS. قيمته الافتراضية `false`.
+اضبط `allowEmulator: true` في [الإعدادات](./config.md) عند الاختبار على محاكي Android أوiOS. قيمته الافتراضية `false`.
 
 ---
 

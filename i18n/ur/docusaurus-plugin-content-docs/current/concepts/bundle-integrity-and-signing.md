@@ -80,7 +80,7 @@ SHA-256 ترسیل کی سالمیت، RSA-SHA256 ماخذ کی تصدیق کر�
 
 ## آگے کیا پڑھیں
 
-- [سیکیورٹی ماڈل](./security-model) — تین سطحوں کا مکمل خاکہ۔
+- [سیکیورٹی ماڈل](./security-model.md) — تین سطحوں کا مکمل خاکہ۔
 - [Certificate Pinning](/reference/sdk/security/certificate-pinning) — بنڈل تصدیق کے ساتھ ترسیل کی حفاظت۔
 - [Signing keys بدلیں](/how-to/rotate-signing-keys) — key management کا عملی طریقہ۔
 

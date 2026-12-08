@@ -2,7 +2,7 @@
 title: 面向开发者的 Native Update
 sidebar_label: 概览
 description: 使用访问令牌和 API、Claude 或 ChatGPT 等 AI 应用，或发往您服务器的 Webhook，在控制台之外管理应用、发布和分批交付。
-tags: [developers, api, mcp, webhooks, two-step sign-in]
+topics: [developers, api, mcp, webhooks, two-step sign-in]
 keywords: [native-update api, native-update mcp, native-update webhooks, ota rollout automation, capacitor ota ci]
 last_update:
   date: 2026-11-22

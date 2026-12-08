@@ -203,7 +203,7 @@ e -l objc -- (void)[[BGTaskScheduler sharedScheduler] _simulateLaunchForTaskWith
 
 ## अगले चरण
 
-- समान Android सतह के लिए [Android गाइड](./android)।
+- समान Android सतह के लिए [Android गाइड](./android.md)।
 - दोनों प्लेटफ़ॉर्म के शेड्यूल मॉडल के लिए [Background Update परिचय](/reference/sdk/background-update/overview)।
 - Apple समीक्षा सीमा के आसपास उपयोग के लिए [App Review परिचय](/reference/sdk/app-review/overview)।
 

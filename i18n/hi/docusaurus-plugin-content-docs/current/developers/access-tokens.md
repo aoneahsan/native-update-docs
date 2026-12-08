@@ -2,7 +2,7 @@
 title: एक्सेस टोकन और ऐप कुंजियाँ
 sidebar_label: एक्सेस टोकन
 description: Native Update के दो तरह के क्रेडेंशियल। nu_app_ कुंजी ऐप में जाती है और केवल अपडेट जाँचती है; nu_pat_ एक्सेस टोकन API से आपके ऐप सँभालता है और आपके सर्वर या CI से बाहर नहीं जाता।
-tags: [developers, api, access tokens, app keys, security]
+topics: [developers, api, access tokens, app keys, security]
 keywords: [nu_pat_ token, nu_app_ key, native-update access token, native-update api key, ci token capacitor ota]
 last_update:
   date: 2026-11-22

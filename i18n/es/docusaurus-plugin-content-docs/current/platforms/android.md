@@ -118,7 +118,7 @@ Para Background Update, inicialice el plugin, active `enableBackgroundUpdates(co
 
 ## Siguientes pasos
 
-- Consulte la [guía de iOS](./ios).
+- Consulte la [guía de iOS](./ios.md).
 - Revise [Background Update — Configuración](/reference/sdk/background-update/config).
 - Compruebe el manifiesto combinado tras la primera compilación.
 

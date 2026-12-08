@@ -14,11 +14,11 @@ last_update:
 
 Esta página presenta el funcionamiento general. Consulta las referencias completas:
 
-- [Métodos](./methods): firmas TypeScript, argumentos, resultados y errores.
-- [Tipos](./types): `BundleInfo`, `SyncOptions`, `SyncResult`, `DownloadOptions` y otros.
-- [Enumeraciones](./enums): `UpdateStrategy`, `UpdateMode`, `BundleStatus`, `SyncStatus` y `ChecksumAlgorithm`.
-- [Eventos](./events): `downloadProgress` y `updateStateChanged`.
-- [Configuración](./config): campos de `LiveUpdateConfig`.
+- [Métodos](./methods.md): firmas TypeScript, argumentos, resultados y errores.
+- [Tipos](./types.md): `BundleInfo`, `SyncOptions`, `SyncResult`, `DownloadOptions` y otros.
+- [Enumeraciones](./enums.md): `UpdateStrategy`, `UpdateMode`, `BundleStatus`, `SyncStatus` y `ChecksumAlgorithm`.
+- [Eventos](./events.md): `downloadProgress` y `updateStateChanged`.
+- [Configuración](./config.md): campos de `LiveUpdateConfig`.
 
 ## Cuándo usar Live Update
 
@@ -45,7 +45,7 @@ stateDiagram-v2
     Active --> [*]: reset() vuelve al original
 ```
 
-Cada paquete del dispositivo tiene uno de estos estados. Los métodos consultan el estado, avanzan el ciclo o revierten al paquete anterior. Las definiciones formales están en [Enumeraciones](./enums#bundlestatus).
+Cada paquete del dispositivo tiene uno de estos estados. Los métodos consultan el estado, avanzan el ciclo o revierten al paquete anterior. Las definiciones formales están en [Enumeraciones](./enums.md#bundlestatus).
 
 ## Ciclo de vida
 
@@ -69,7 +69,7 @@ Cada paquete del dispositivo tiene uno de estos estados. Los métodos consultan 
 
 ## Requisitos de un flujo de producción
 
-1. **Paquete firmado.** Configura `requireSignature: true` y `publicKey` en [la configuración](./config). Los paquetes sin firma solo corresponden a desarrollo.
+1. **Paquete firmado.** Configura `requireSignature: true` y `publicKey` en [la configuración](./config.md). Los paquetes sin firma solo corresponden a desarrollo.
 2. **`notifyAppReady()` tras la primera vista útil.** Sin esa llamada, los inicios de la nueva versión pueden considerarse fallidos y provocar una reversión tras fallos repetidos.
 3. **HTTPS en `serverUrl`.** El plugin rechaza HTTP sin cifrar.
 
@@ -86,7 +86,7 @@ El SDK no envía telemetría a terceros.
 
 ### ¿Qué tamaño puede tener un paquete?
 
-El límite predeterminado de `maxBundleSize` es 100 MB y el de `maxUncompressedBundleSize` es 500 MB. Puede cambiarlos en [la configuración](./config). Ten en cuenta las condiciones de red de sus usuarios al preparar una versión OTA.
+El límite predeterminado de `maxBundleSize` es 100 MB y el de `maxUncompressedBundleSize` es 500 MB. Puede cambiarlos en [la configuración](./config.md). Ten en cuenta las condiciones de red de sus usuarios al preparar una versión OTA.
 
 ### ¿Puedo enviar código nativo mediante Live Update?
 
@@ -106,7 +106,7 @@ El SDK no impone una lista. Se suelen usar `production`, `staging`, `beta` y `de
 
 ### ¿Puedo probar en emuladores o simuladores?
 
-Configura `allowEmulator: true` en [la configuración](./config). Su valor predeterminado es `false`.
+Configura `allowEmulator: true` en [la configuración](./config.md). Su valor predeterminado es `false`.
 
 ---
 

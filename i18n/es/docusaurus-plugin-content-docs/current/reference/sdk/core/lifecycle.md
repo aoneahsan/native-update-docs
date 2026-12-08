@@ -31,7 +31,7 @@ import type { PluginInitConfig, UpdateConfig } from 'native-update';
 initialize(config: PluginInitConfig): Promise<void>
 ```
 
-La primera llamada prepara el almacenamiento, valida la configuración y termina cuando el plugin está listo. Las tareas en segundo plano se configuran **por separado** con `enableBackgroundUpdates()`. Consulte todos los campos de `PluginInitConfig` en [Core — Configuración](./config). Puede rechazar con `INVALID_CONFIG` si falta un campo o tiene un valor inválido, o con `STORAGE_ERROR` si no puede acceder al almacenamiento aislado de la aplicación.
+La primera llamada prepara el almacenamiento, valida la configuración y termina cuando el plugin está listo. Las tareas en segundo plano se configuran **por separado** con `enableBackgroundUpdates()`. Consulte todos los campos de `PluginInitConfig` en [Core — Configuración](./config.md). Puede rechazar con `INVALID_CONFIG` si falta un campo o tiene un valor inválido, o con `STORAGE_ERROR` si no puede acceder al almacenamiento aislado de la aplicación.
 
 Las llamadas posteriores se ignoran mientras el plugin está inicializado, aunque los valores sean distintos. Para cambiar una configuración bloqueada, llame a `reset()` y vuelva a inicializar.
 

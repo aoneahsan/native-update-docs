@@ -38,7 +38,7 @@ npx native-update deploy patch.zip --app 550e8400-e29b-41d4-a716-446655440000 --
 ```
 
 `deploy` reads `patch.zip.runtime-keys` on its own. Without `--signature`, the server signs the patch with the app's
-stored key; with your own key, run [`bundle sign`](./bundle-sign) first.
+stored key; with your own key, run [`bundle sign`](./bundle-sign.md) first.
 
 ## The engine key
 

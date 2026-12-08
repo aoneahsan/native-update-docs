@@ -33,12 +33,12 @@ import type {
 
 ## `SyncOptions`
 
-[`sync()`](./methods#syncoptions) の任意の引数です。`channel` は今回の確認に使うチャンネルを選びます。`updateMode` は互換性のために受け付けますが、Android / iOS の `sync()` にバンドルをインストールさせるものではありません。
+[`sync()`](./methods.md#syncoptions) の任意の引数です。`channel` は今回の確認に使うチャンネルを選びます。`updateMode` は互換性のために受け付けますが、Android / iOS の `sync()` にバンドルをインストールさせるものではありません。
 
 | フィールド | 型 | 必須 | 説明 |
 |---|---|---|---|
 | `channel` | `string` | いいえ | 今回の確認だけ設定済みチャンネルを上書きします。 |
-| `updateMode` | [`UpdateMode`](./enums#updatemode) | いいえ | 今回だけ `updateStrategy` を上書きします。 |
+| `updateMode` | [`UpdateMode`](./enums.md#updatemode) | いいえ | 今回だけ `updateStrategy` を上書きします。 |
 
 ```typescript
 const opts: SyncOptions = { channel: 'beta', updateMode: UpdateMode.IMMEDIATE };
@@ -48,11 +48,11 @@ const opts: SyncOptions = { channel: 'beta', updateMode: UpdateMode.IMMEDIATE };
 
 ## `SyncResult`
 
-[`sync()`](./methods#syncoptions) の戻り値です。主に `status` を確認します。
+[`sync()`](./methods.md#syncoptions) の戻り値です。主に `status` を確認します。
 
 | フィールド | 型 | 必須 | 説明 |
 |---|---|---|---|
-| `status` | [`SyncStatus`](./enums#syncstatus) | はい | `UP_TO_DATE`、`UPDATE_AVAILABLE`、`UPDATE_INSTALLED`、`ERROR` のいずれか。 |
+| `status` | [`SyncStatus`](./enums.md#syncstatus) | はい | `UP_TO_DATE`、`UPDATE_AVAILABLE`、`UPDATE_INSTALLED`、`ERROR` のいずれか。 |
 | `version` | `string` | いいえ | 該当する場合の新しいバンドルの版。 |
 | `description` | `string` | いいえ | サーバーからのリリースノート。 |
 | `mandatory` | `boolean` | いいえ | サーバーが必須更新として指定した場合は `true`。 |
@@ -67,7 +67,7 @@ const result: SyncResult = await NativeUpdate.sync();
 
 ## `DownloadOptions`
 
-[`download()`](./methods#downloadoptions) に必要な引数です。取得するバンドルを指定できます。CI や外部 CDN を使うフローなどで役立ちます。
+[`download()`](./methods.md#downloadoptions) に必要な引数です。取得するバンドルを指定できます。CI や外部 CDN を使うフローなどで役立ちます。
 
 | フィールド | 型 | 必須 | 説明 |
 |---|---|---|---|
@@ -82,7 +82,7 @@ const result: SyncResult = await NativeUpdate.sync();
 
 ## `DownloadUpdateOptions`
 
-[`downloadUpdate()`](./methods#downloadupdateoptions) の任意の引数です。省略すると、設定済みチャンネルの最新バージョンを取得します。
+[`downloadUpdate()`](./methods.md#downloadupdateoptions) の任意の引数です。省略すると、設定済みチャンネルの最新バージョンを取得します。
 
 | フィールド | 型 | 必須 | 説明 |
 |---|---|---|---|
@@ -105,7 +105,7 @@ const result: SyncResult = await NativeUpdate.sync();
 | `path` | `string` | はい | 端末上の展開済みディレクトリへのパス。 |
 | `downloadTime` | `number` | はい | ダウンロード完了時刻（Unix ミリ秒）。 |
 | `size` | `number` | はい | バンドルのバイト数。 |
-| `status` | [`BundleStatus`](./enums#bundlestatus) | はい | `PENDING`、`DOWNLOADING`、`READY`、`ACTIVE`、`FAILED`。 |
+| `status` | [`BundleStatus`](./enums.md#bundlestatus) | はい | `PENDING`、`DOWNLOADING`、`READY`、`ACTIVE`、`FAILED`。 |
 | `checksum` | `string` | はい | 保存済みバンドルの検証済みチェックサム。 |
 | `signature` | `string` | いいえ | 署名されている場合の署名。 |
 | `verified` | `boolean` | はい | チェックサムと、必要なら署名の検証に通った場合は `true`。 |
@@ -131,7 +131,7 @@ const current: BundleInfo = await NativeUpdate.current();
 
 ## `DeleteOptions`
 
-[`delete()`](./methods#deleteoptions) の引数です。少なくとも一つのフィールドを指定してください。空のオブジェクトでは何も起きません。
+[`delete()`](./methods.md#deleteoptions) の引数です。少なくとも一つのフィールドを指定してください。空のオブジェクトでは何も起きません。
 
 | フィールド | 型 | 必須 | 説明 |
 |---|---|---|---|
@@ -143,7 +143,7 @@ const current: BundleInfo = await NativeUpdate.current();
 
 ## `LatestVersion`
 
-[`getLatest()`](./methods#getlatest) の戻り値です。`available` 以外は更新がある場合だけ値が入ります。
+[`getLatest()`](./methods.md#getlatest) の戻り値です。`available` 以外は更新がある場合だけ値が入ります。
 
 | フィールド | 型 | 必須 | 説明 |
 |---|---|---|---|
@@ -164,7 +164,7 @@ const current: BundleInfo = await NativeUpdate.current();
 
 ## `CheckForUpdateResult`
 
-[`checkForUpdate()`](./methods#checkforupdate) の戻り値です。`currentVersion` も含むため、追加の呼び出しなしで「現在 → 最新」を表示できます。
+[`checkForUpdate()`](./methods.md#checkforupdate) の戻り値です。`currentVersion` も含むため、追加の呼び出しなしで「現在 → 最新」を表示できます。
 
 | フィールド | 型 | 必須 | 説明 |
 |---|---|---|---|
@@ -197,7 +197,7 @@ const current: BundleInfo = await NativeUpdate.current();
 
 ## `ValidateOptions`
 
-[`validateUpdate()`](./methods#validateupdateoptions) の引数です。ダウンロード後、適用前に保存済みバンドルを再検証できます。
+[`validateUpdate()`](./methods.md#validateupdateoptions) の引数です。ダウンロード後、適用前に保存済みバンドルを再検証できます。
 
 | フィールド | 型 | 必須 | 説明 |
 |---|---|---|---|
@@ -210,7 +210,7 @@ const current: BundleInfo = await NativeUpdate.current();
 
 ## `ValidationResult`
 
-[`validateUpdate()`](./methods#validateupdateoptions) の戻り値です。`details` を使い、チェックサムは通ったが署名が失敗した、といった部分的な失敗を区別できます。
+[`validateUpdate()`](./methods.md#validateupdateoptions) の戻り値です。`details` を使い、チェックサムは通ったが署名が失敗した、といった部分的な失敗を区別できます。
 
 | フィールド | 型 | 必須 | 説明 |
 |---|---|---|---|

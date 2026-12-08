@@ -116,13 +116,13 @@ Next steps:
 
 ## Important: provide the signature in build metadata
 
-Keep the `.sig` file beside the signed ZIP when running `native-update deploy`; the CLI reads it automatically or accepts an explicit `--signature` path. The hosted upload stores the signature value on the build and returns it in update-check metadata. A custom backend must do the same; it does not need to serve a separate `.sig` file. The server that [`backend create`](./backend-create) writes signs each upload itself and returns the signature in the check.
+Keep the `.sig` file beside the signed ZIP when running `native-update deploy`; the CLI reads it automatically or accepts an explicit `--signature` path. The hosted upload stores the signature value on the build and returns it in update-check metadata. A custom backend must do the same; it does not need to serve a separate `.sig` file. The server that [`backend create`](./backend-create.md) writes signs each upload itself and returns the signature in the check.
 
 If signature verification is required but the update metadata lacks a valid signature, the device rejects the bundle.
 
 ## Recommended workflow
 
-After signing, run [`bundle verify`](./bundle-verify) with the matching **public** key as a CI safety net — it catches private/public key mismatches before a bad pair ever reaches a device:
+After signing, run [`bundle verify`](./bundle-verify.md) with the matching **public** key as a CI safety net — it catches private/public key mismatches before a bad pair ever reaches a device:
 
 ```bash
 npx native-update bundle sign ./bundle.zip --key ./keys/private.pem

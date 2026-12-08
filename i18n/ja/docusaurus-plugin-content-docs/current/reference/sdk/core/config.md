@@ -10,7 +10,7 @@ last_update:
 
 # コア — 設定（`PluginInitConfig`）
 
-`PluginInitConfig` は [`NativeUpdate.initialize()`](./lifecycle#initialize) に渡すフラットな設定オブジェクトです。サーバー接続、セキュリティ、Live Update、アプリ更新、レビューの代替経路を設定します。TypeScript 上のフィールドは任意ですが、ホスト型更新を動かすには `appId`、`serverUrl`、`apiKey`、署名用 `publicKey` が必要です。
+`PluginInitConfig` は [`NativeUpdate.initialize()`](./lifecycle.md#initialize) に渡すフラットな設定オブジェクトです。サーバー接続、セキュリティ、Live Update、アプリ更新、レビューの代替経路を設定します。TypeScript 上のフィールドは任意ですが、ホスト型更新を動かすには `appId`、`serverUrl`、`apiKey`、署名用 `publicKey` が必要です。
 
 ```typescript
 import type { PluginInitConfig } from 'native-update';
@@ -72,7 +72,7 @@ Native Update ダッシュボード、または自前のサーバーが発行す
 
 ## Live Update の動作
 
-これらは `initialize()` に渡すフラットなフィールドです。別形式の [`LiveUpdateConfig`](../live-update/config) は、初期化前に `configure({ liveUpdate: ... })` から渡せます。
+これらは `initialize()` に渡すフラットなフィールドです。別形式の [`LiveUpdateConfig`](../live-update/config.md) は、初期化前に `configure({ liveUpdate: ... })` から渡せます。
 
 ### `channel`
 
@@ -112,7 +112,7 @@ Native Update ダッシュボード、または自前のサーバーが発行す
 |---|---|---|
 | `boolean` | いいえ | `true` |
 
-署名付き更新が既定です。無効にするには `allowUnsignedDevelopmentUpdates: true` も必要ですが、ネイティブのリリースビルドはその開発用の抜け道を無視します。[`LiveUpdateConfig.requireSignature`](../live-update/config#requiresignature)も参照してください。
+署名付き更新が既定です。無効にするには `allowUnsignedDevelopmentUpdates: true` も必要ですが、ネイティブのリリースビルドはその開発用の抜け道を無視します。[`LiveUpdateConfig.requireSignature`](../live-update/config.md#requiresignature)も参照してください。
 
 ### `checksumAlgorithm`
 
@@ -120,7 +120,7 @@ Native Update ダッシュボード、または自前のサーバーが発行す
 |---|---|---|
 | `ChecksumAlgorithm` | いいえ | `'SHA-256'` |
 
-詳細は [`ChecksumAlgorithm`](../live-update/enums#checksumalgorithm) を参照してください。
+詳細は [`ChecksumAlgorithm`](../live-update/enums.md#checksumalgorithm) を参照してください。
 
 ### `publicKey`
 
@@ -216,9 +216,9 @@ ZIP 展開後の合計サイズを制限し、zip bomb による膨張を防ぎ�
 
 | 型 | 必須 | 既定値 |
 |---|---|---|
-| [`SecurityConfig`](../security/overview) | いいえ | `{ enforceHttps: true, validateInputs: true }` |
+| [`SecurityConfig`](../security/overview.md) | いいえ | `{ enforceHttps: true, validateInputs: true }` |
 
-入れ子のセキュリティ設定です。[セキュリティ概要](../security/overview)を参照してください。
+入れ子のセキュリティ設定です。[セキュリティ概要](../security/overview.md)を参照してください。
 
 ---
 
@@ -250,7 +250,7 @@ ZIP 展開後の合計サイズを制限し、zip bomb による膨張を防ぎ�
 |---|---|---|
 | `string` | iOS のアプリ更新・レビューで必要 | — |
 
-iOS バイナリの数値の App Store ID です。[`AppUpdateConfig.appStoreId`](../app-update/config)を参照してください。
+iOS バイナリの数値の App Store ID です。[`AppUpdateConfig.appStoreId`](../app-update/config.md)を参照してください。
 
 ### `packageName`
 
@@ -258,7 +258,7 @@ iOS バイナリの数値の App Store ID です。[`AppUpdateConfig.appStoreId`
 |---|---|---|
 | `string` | Android のアプリ更新・レビューで必要 | なし。Android のパッケージ名を指定 |
 
-Java 形式のパッケージ名です。[`AppUpdateConfig.packageName`](../app-update/config)を参照してください。
+Java 形式のパッケージ名です。[`AppUpdateConfig.packageName`](../app-update/config.md)を参照してください。
 
 ### `webReviewUrl`
 
@@ -266,7 +266,7 @@ Java 形式のパッケージ名です。[`AppUpdateConfig.packageName`](../app-
 |---|---|---|
 | `string` | 複数プラットフォーム向けには推奨 | — |
 
-ネイティブのレビュー API がない場合の代替 URL です。[`AppReviewConfig.webReviewUrl`](../app-review/config#webreviewurl)を参照してください。
+ネイティブのレビュー API がない場合の代替 URL です。[`AppReviewConfig.webReviewUrl`](../app-review/config.md#webreviewurl)を参照してください。
 
 ---
 

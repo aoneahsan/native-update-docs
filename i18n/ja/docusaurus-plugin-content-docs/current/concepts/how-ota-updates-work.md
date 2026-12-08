@@ -80,11 +80,11 @@ Capacitorアプリは通常、ネイティブアプリに同梱したWebアセ�
 
 ## 次に読むページ
 
-- [バンドルの整合性と署名](./bundle-integrity-and-signing) — SHA-256とRSA-SHA256が防ぐ脅威。
-- [更新方式の比較](./update-strategies-compared) — 即時、バックグラウンド、手動の違い。
-- [アーキテクチャ](./architecture) — 五つの構成要素をつなぐ図。
-- [セキュリティモデル](./security-model) — 脅威モデルと対象範囲。
-- [エラー処理の考え方](./error-handling-philosophy) — 分析記録では継続し、署名検証では停止する理由。
+- [バンドルの整合性と署名](./bundle-integrity-and-signing.md) — SHA-256とRSA-SHA256が防ぐ脅威。
+- [更新方式の比較](./update-strategies-compared.md) — 即時、バックグラウンド、手動の違い。
+- [アーキテクチャ](./architecture.md) — 五つの構成要素をつなぐ図。
+- [セキュリティモデル](./security-model.md) — 脅威モデルと対象範囲。
+- [エラー処理の考え方](./error-handling-philosophy.md) — 分析記録では継続し、署名検証では停止する理由。
 
 ## 保守担当
 

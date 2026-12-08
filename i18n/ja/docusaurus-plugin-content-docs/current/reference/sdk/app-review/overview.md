@@ -14,15 +14,15 @@ last_update:
 
 このページでは全体像を説明します。詳細は次を参照してください。
 
-- [メソッド](./methods) — `requestReview()`と`canRequestReview()`
-- [設定](./config) — `AppReviewConfig`の各フィールド
+- [メソッド](./methods.md) — `requestReview()`と`canRequestReview()`
+- [設定](./config.md) — `AppReviewConfig`の各フィールド
 
 ## App Reviewを使う場面
 
 | やりたいこと | 適しているか | 備考 |
 |---|---|---|
 | アプリ内で利用者に評価を依頼する | ✅ はい | ネイティブの評価画面を使い、ブラウザーへ移りません。 |
-| ストアページでレビューを書いてもらう | ⚠️ 場合による | アプリ内の評価画面が使えない場合に備え、[設定](./config)で`webReviewUrl`を指定します。 |
+| ストアページでレビューを書いてもらう | ⚠️ 場合による | アプリ内の評価画面が使えない場合に備え、[設定](./config.md)で`webReviewUrl`を指定します。 |
 | 起動直後に5つ星評価を依頼する | ❌ いいえ | 両ストアとも早すぎる依頼は避けるべきです。既定の「インストールから7日、起動3回」という条件には理由があります。 |
 | 毎回の更新後に依頼する | ❌ いいえ | Appleは**365日あたり3回**までに制限します。機会を浪費しないでください。 |
 | 満足している利用者にだけ依頼する | ✅ はい | `customTriggers`を使い、NPSが9以上、オンボーディング完了など、アプリ固有の良好な体験の後に`requestReview()`を呼びます。 |
@@ -47,7 +47,7 @@ iOS自身が`SKStoreReviewController.requestReview`を制限し、利用者が�
 
 ## プラグインによる既定の間隔制限
 
-OS側の制限に加え、プラグインも既定で間隔を制御します。[設定](./config)から変更できます。
+OS側の制限に加え、プラグインも既定で間隔を制御します。[設定](./config.md)から変更できます。
 
 | 制限 | 既定値 | 理由 |
 |---|---|---|
@@ -55,7 +55,7 @@ OS側の制限に加え、プラグインも既定で間隔を制御します。
 | `minimumDaysSinceLastPrompt` | `90` | Appleの四半期程度の間隔に合わせ、直近の呼び出しがiOSに無視された場合でも依頼を控えます。 |
 | `minimumLaunchCount` | `3` | インストール直後に離脱した利用者を除きます。 |
 
-いずれかを満たさなければ[`canRequestReview()`](./methods#canrequestreview)は`allowed: false`と`canRequest: false`を含むオブジェクトを返します。`requestReview()`の前にその結果を確認してください。
+いずれかを満たさなければ[`canRequestReview()`](./methods.md#canrequestreview)は`allowed: false`と`canRequest: false`を含むオブジェクトを返します。`requestReview()`の前にその結果を確認してください。
 
 ## 動作の流れ
 
@@ -87,7 +87,7 @@ sequenceDiagram
 
 ### 開発中はどうテストしますか？
 
-**Android：** Play経由で配信されたテストビルドを実機で使います。**iOS：** 開発用ビルドを実機で使います。要求が成功してもシートが表示されたとは限りません。[設定](./config)の`debugMode: true`は、開発中にプラグイン自身の間隔制限を解除するだけで、OSの規則は変えません。
+**Android：** Play経由で配信されたテストビルドを実機で使います。**iOS：** 開発用ビルドを実機で使います。要求が成功してもシートが表示されたとは限りません。[設定](./config.md)の`debugMode: true`は、開発中にプラグイン自身の間隔制限を解除するだけで、OSの規則は変えません。
 
 ### デバイスに評価画面が出ない理由は？
 

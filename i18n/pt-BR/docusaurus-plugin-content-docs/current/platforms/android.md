@@ -153,7 +153,7 @@ Para atualizações em segundo plano, inicialize o plugin, chame `NativeUpdate.e
 
 ## Próximos passos {#next-steps}
 
-- Leia o [guia da plataforma iOS](./ios).
+- Leia o [guia da plataforma iOS](./ios.md).
 - Consulte a [configuração das atualizações em segundo plano](/reference/sdk/background-update/config) para todos os limites.
 - Após a primeira compilação, confira permissões inesperadas de outros plugins no `AndroidManifest.xml` mesclado.
 

@@ -39,7 +39,7 @@ La configuration accepte ces stratégies, mais `sync()` sur Android et iOS se li
 
 ## `UpdateMode`
 
-Utilisé par [`SyncOptions.updateMode`](./types#syncoptions) pour compatibilité. Sur Android et iOS, `sync()` n’applique aucun bundle, quelle que soit cette valeur.
+Utilisé par [`SyncOptions.updateMode`](./types.md#syncoptions) pour compatibilité. Sur Android et iOS, `sync()` n’applique aucun bundle, quelle que soit cette valeur.
 
 | Membre | Valeur transmise | Comportement |
 |---|---|---|
@@ -51,7 +51,7 @@ Utilisé par [`SyncOptions.updateMode`](./types#syncoptions) pour compatibilité
 
 ## `ChecksumAlgorithm`
 
-Algorithme de hachage utilisé pour vérifier l’intégrité du bundle. Réglez [`LiveUpdateConfig.checksumAlgorithm`](./config#checksumalgorithm) en accord avec les métadonnées du bundle. La signature est un contrôle RSA-SHA256 distinct sur les octets bruts du ZIP.
+Algorithme de hachage utilisé pour vérifier l’intégrité du bundle. Réglez [`LiveUpdateConfig.checksumAlgorithm`](./config.md#checksumalgorithm) en accord avec les métadonnées du bundle. La signature est un contrôle RSA-SHA256 distinct sur les octets bruts du ZIP.
 
 | Membre | Valeur transmise | Remarques |
 |---|---|---|
@@ -62,7 +62,7 @@ Algorithme de hachage utilisé pour vérifier l’intégrité du bundle. Réglez
 
 ## `SyncStatus`
 
-Renvoyé dans [`SyncResult.status`](./types#syncresult). Utilisez-le pour décider quoi faire après `sync()`.
+Renvoyé dans [`SyncResult.status`](./types.md#syncresult). Utilisez-le pour décider quoi faire après `sync()`.
 
 | Membre | Valeur transmise | Signification |
 |---|---|---|
@@ -75,7 +75,7 @@ Renvoyé dans [`SyncResult.status`](./types#syncresult). Utilisez-le pour décid
 
 ## `BundleStatus`
 
-État d’un bundle sur l’appareil, disponible dans [`BundleInfo.status`](./types#bundleinfo) et dans les événements [`updateStateChanged`](./events#updatestatechanged).
+État d’un bundle sur l’appareil, disponible dans [`BundleInfo.status`](./types.md#bundleinfo) et dans les événements [`updateStateChanged`](./events.md#updatestatechanged).
 
 | Membre | Valeur transmise | Signification |
 |---|---|---|
@@ -89,7 +89,7 @@ Renvoyé dans [`SyncResult.status`](./types#syncresult). Utilisez-le pour décid
 
 ## `UpdateErrorCode` (codes Live Update) {#updateerrorcode}
 
-`UpdateErrorCode` est partagé par tout le plugin. Voici les codes les plus utiles pour Live Update ; la [référence des codes d’erreur](../security/error-codes) contient le catalogue complet.
+`UpdateErrorCode` est partagé par tout le plugin. Voici les codes les plus utiles pour Live Update ; la [référence des codes d’erreur](../security/error-codes.md) contient le catalogue complet.
 
 ### Réseau
 
@@ -130,7 +130,7 @@ Renvoyé dans [`SyncResult.status`](./types#syncresult). Utilisez-le pour décid
 
 | Code | Valeur transmise | Situation |
 |---|---|---|
-| `INVALID_CONFIG` | `'INVALID_CONFIG'` | Champ obligatoire manquant dans [`LiveUpdateConfig`](./config). |
+| `INVALID_CONFIG` | `'INVALID_CONFIG'` | Champ obligatoire manquant dans [`LiveUpdateConfig`](./config.md). |
 | `NOT_CONFIGURED` | `'NOT_CONFIGURED'` | Méthode appelée avant la fin de `initialize()`. |
 
 ---

@@ -23,7 +23,7 @@ import type {
 } from 'native-update';
 ```
 
-すべてのメソッドは `Promise<T>` を返します。エラーの分類は[セキュリティ — エラーコード](../security/error-codes)を参照してください。ネイティブブリッジの拒否値は形を確認してから扱います。
+すべてのメソッドは `Promise<T>` を返します。エラーの分類は[セキュリティ — エラーコード](../security/error-codes.md)を参照してください。ネイティブブリッジの拒否値は形を確認してから扱います。
 
 ---
 
@@ -35,7 +35,7 @@ enableBackgroundUpdates(config: BackgroundUpdateConfig): Promise<void>
 
 バックグラウンド更新タスクを OS のスケジューラーに登録します。設定は保存されるため、毎回の起動で再び有効化する必要はありません。同じ設定で繰り返し呼ぶと何も変わらず、異なる設定なら既存の予約を置き換えます。
 
-**引数** — 全フィールドは [`BackgroundUpdateConfig`](./config) を参照してください。
+**引数** — 全フィールドは [`BackgroundUpdateConfig`](./config.md) を参照してください。
 
 無効な設定はネイティブ側で拒否される場合があります。WorkManager の定期処理は正確な時刻では動かず、最短間隔があります。短い間隔を指定しても `SCHEDULE_EXACT_ALARM` は必要ありません。
 
@@ -162,7 +162,7 @@ await NativeUpdate.triggerBackgroundCheck();
 setNotificationPreferences(preferences: NotificationPreferences): Promise<void>
 ```
 
-バックグラウンドタスクを再起動せずに通知設定を変更します。設定画面で利用者が変更したときに使います。各項目は [`NotificationPreferences`](./config#notificationpreferences) を参照してください。
+バックグラウンドタスクを再起動せずに通知設定を変更します。設定画面で利用者が変更したときに使います。各項目は [`NotificationPreferences`](./config.md#notificationpreferences) を参照してください。
 
 ```typescript
 await NativeUpdate.setNotificationPreferences({

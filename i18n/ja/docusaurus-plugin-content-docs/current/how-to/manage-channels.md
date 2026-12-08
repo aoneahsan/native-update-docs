@@ -113,7 +113,7 @@ adb logcat | grep native-update    # Android
 
 ## 関連資料
 
-- [問題のあるバンドルから復旧する](./roll-back-bundle) — ほかの利用者群に影響を与えず、対象チャネルへの配信を止めます。
+- [問題のあるバンドルから復旧する](./roll-back-bundle.md) — ほかの利用者群に影響を与えず、対象チャネルへの配信を止めます。
 - [SDKリファレンス → Live Update → メソッド → setChannel](/reference/sdk/live-update/methods#setchannel) — メソッドの完全なシグネチャ。
 
 ## 保守担当

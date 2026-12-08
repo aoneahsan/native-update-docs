@@ -57,9 +57,9 @@ npx native-update deploy ./dist \
 | `-n, --notes <text>` | — | リリースノート。 |
 | `-r, --rollout <n>` | 100 | 最初の配信割合。 |
 | `--min-native <v>` | —（`--ota-tag` 使用時は `android/app/build.gradle` の `versionName`） | 必要なネイティブアプリの最低バージョン。 |
-| `--payload-type <type>` | `web_bundle` | `web_bundle`（Capacitor、React Native）、`assets`（ネイティブ Android や Flutter アプリが読むファイル）、`dart_aot`（[`bundle flutter-patch`](./bundle-flutter-patch) で作る Flutter のコードパッチ）。 |
+| `--payload-type <type>` | `web_bundle` | `web_bundle`（Capacitor、React Native）、`assets`（ネイティブ Android や Flutter アプリが読むファイル）、`dart_aot`（[`bundle flutter-patch`](./bundle-flutter-patch.md) で作る Flutter のコードパッチ）。 |
 | `--runtime-keys <keys>` | 隣接する `.runtime-keys` | `dart_aot` 専用。パッチを実行できるエンジンのハッシュをカンマ区切りで指定します。 |
-| `--signature <file>` | 隣接する `.sig` | [`bundle sign`](./bundle-sign) で作成した分離署名。指定しなければサーバーに保存されたアプリの鍵で署名します。 |
+| `--signature <file>` | 隣接する `.sig` | [`bundle sign`](./bundle-sign.md) で作成した分離署名。指定しなければサーバーに保存されたアプリの鍵で署名します。 |
 | `-w, --wait` | 無効 | リリースが公開されるまで待ちます。 |
 | `--ota-tag <prefix>` | — | `<version>-<prefix><N>` として公開します。[OTA バージョンタグ](#ota-version-tags)を参照。 |
 | `--native-version <v>` | `android/app/build.gradle` の `versionName` | `--ota-tag` で端末が実行中のバイナリの版を指定します。 |

@@ -18,15 +18,15 @@ last_update:
 
 | ما تريد فعله | الأمر | ملاحظات |
 |---|---|---|
-| إنشاء `native-update.config.js` بأسئلة تفاعلية | [`init`](./init) | يطلب معرّف التطبيق وعنوان الخادم ومفتاح API والقناة |
-| إنشاء زوج مفاتيح RSA لتوقيع الحزم | [`keys generate`](./keys-generate) | يكتب `private-*.pem` و`public-*.pem` مع طابع زمني |
-| تعبئة `./dist` أو `./www` في ZIP وملف JSON للبيانات الوصفية | [`bundle create`](./bundle-create) | مجموع تحقق SHA-256 والإصدار والقناة وبيانات إضافية |
-| توقيع حزمة بمفتاح خاص | [`bundle sign`](./bundle-sign) | توقيع RSA-SHA256 وملف `.sig` JSON مرافق |
-| التحقق من توقيع بالمفتاح العام | [`bundle verify`](./bundle-verify) | رمز الخروج 1 إذا كان التوقيع غير صالح |
-| رفع حزمة موقعة ونشرها إلى الخادم المستضاف | [`deploy`](./deploy) | يدعم نسبة الإطلاق وانتظار المعالجة |
-| تشغيل خادم Express صغير يقدم الحزم محليًا | [`server start`](./server-start) | لفحص الملفات وبياناتها؛ ليس خادم تحديث أجهزة v5 |
-| قراءة إحصاءات النشر مرة واحدة من خادم يقدّم `/api/stats` | [`monitor`](./monitor) | قراءة واحدة ثم ينتهي |
-| كتابة خادم تحديثات Express ذاتي الاستضافة على مضيف HTTPS خاص | [`backend create`](./backend-create) | تطبيق واحد، ومفتاح جهاز واحد، والحزم على القرص |
+| إنشاء `native-update.config.js` بأسئلة تفاعلية | [`init`](./init.md) | يطلب معرّف التطبيق وعنوان الخادم ومفتاح API والقناة |
+| إنشاء زوج مفاتيح RSA لتوقيع الحزم | [`keys generate`](./keys-generate.md) | يكتب `private-*.pem` و`public-*.pem` مع طابع زمني |
+| تعبئة `./dist` أو `./www` في ZIP وملف JSON للبيانات الوصفية | [`bundle create`](./bundle-create.md) | مجموع تحقق SHA-256 والإصدار والقناة وبيانات إضافية |
+| توقيع حزمة بمفتاح خاص | [`bundle sign`](./bundle-sign.md) | توقيع RSA-SHA256 وملف `.sig` JSON مرافق |
+| التحقق من توقيع بالمفتاح العام | [`bundle verify`](./bundle-verify.md) | رمز الخروج 1 إذا كان التوقيع غير صالح |
+| رفع حزمة موقعة ونشرها إلى الخادم المستضاف | [`deploy`](./deploy.md) | يدعم نسبة الإطلاق وانتظار المعالجة |
+| تشغيل خادم Express صغير يقدم الحزم محليًا | [`server start`](./server-start.md) | لفحص الملفات وبياناتها؛ ليس خادم تحديث أجهزة v5 |
+| قراءة إحصاءات النشر مرة واحدة من خادم يقدّم `/api/stats` | [`monitor`](./monitor.md) | قراءة واحدة ثم ينتهي |
+| كتابة خادم تحديثات Express ذاتي الاستضافة على مضيف HTTPS خاص | [`backend create`](./backend-create.md) | تطبيق واحد، ومفتاح جهاز واحد، والحزم على القرص |
 
 ## تثبيت CLI
 
@@ -76,7 +76,7 @@ npx native-update bundle sign  ./update-bundles/bundle-1.4.0-*.zip --key ./keys/
 npx native-update bundle verify ./update-bundles/bundle-1.4.0-*.signed.zip --key ./keys/public-*.pem
 ```
 
-بعد الخطوة الثانية، شغّل [`npx native-update deploy`](./deploy) للخادم المستضاف، أو ارفع ملف ZIP الموقّع وملف `.sig` المرافق من خلال مسار النشر في خادمك. يتولى SDK على الجهاز العمل بعد النشر.
+بعد الخطوة الثانية، شغّل [`npx native-update deploy`](./deploy.md) للخادم المستضاف، أو ارفع ملف ZIP الموقّع وملف `.sig` المرافق من خلال مسار النشر في خادمك. يتولى SDK على الجهاز العمل بعد النشر.
 
 ## رموز الخروج
 
@@ -114,7 +114,7 @@ npx native-update bundle verify ./update-bundles/bundle-1.4.0-*.signed.zip --key
 - **يرفع الأمر `deploy` الحزمة إلى الخادم المستضاف.** يقبل حزمة وتوقيعًا اختياريًا، ثم ينشئ الإصدار. تعمل أوامر `bundle create` و`sign` و`verify` محليًا.
 - **لا تستدعي SDK على الجهاز.** لا تتوفر دوال مثل `NativeUpdate.checkForUpdate()` إلا على جهاز فعلي أو متصفح؛ تعمل CLI في Node.
 - **لا تعدّل `AndroidManifest.xml` أو `Info.plist`.** إعداد المنصات موضح في [أدلة المنصات](/platforms/android)، بينما يكتب `init` إعدادات JavaScript فقط.
-- **لا يبني `backend create` خدمة متعددة التطبيقات.** يجيب خادمه عن فحص التحديث لتطبيق واحد بمفتاح جهاز واحد ومن عملية واحدة؛ أما الحسابات ونِسب الطرح والرقع التفاضلية فهي من خصائص الخدمة المستضافة. التفاصيل في صفحة [`backend create`](./backend-create).
+- **لا يبني `backend create` خدمة متعددة التطبيقات.** يجيب خادمه عن فحص التحديث لتطبيق واحد بمفتاح جهاز واحد ومن عملية واحدة؛ أما الحسابات ونِسب الطرح والرقع التفاضلية فهي من خصائص الخدمة المستضافة. التفاصيل في صفحة [`backend create`](./backend-create.md).
 
 ## أسئلة شائعة
 

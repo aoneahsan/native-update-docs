@@ -173,7 +173,7 @@ interface LiveUpdateConfig {
 }
 ```
 
-हर अनुभाग के सभी फ़ील्ड `src/definitions.ts` या [कॉन्फ़िगरेशन मार्गदर्शिका](https://nativeupdate-docs.aoneahsan.com/reference/sdk/core/config) में देखें।
+हर अनुभाग के सभी फ़ील्ड `src/definitions.ts` या [कॉन्फ़िगरेशन मार्गदर्शिका](https://nativeupdate-docs.aoneahsan.com/reference/sdk/core/config/) में देखें।
 
 ## इवेंट लिसनर {#event-listeners}
 
@@ -215,7 +215,7 @@ const stateListener = await NativeUpdate.addListener('updateStateChanged', (even
 
 ## बैकएंड की आवश्यकताएँ {#backend-requirements}
 
-सबसे आसान तरीका: [nativeupdate.aoneahsan.com](https://nativeupdate.aoneahsan.com) पर होस्ट किया गया बैकएंड इस्तेमाल करें। मुफ़्त डैशबोर्ड में ऐप दर्ज करें, बंडल अपलोड करें और `serverUrl` तथा API key लें। अपना सर्वर चलाने पर उसे यह अनुबंध लागू करना होगा ([सर्वर आवश्यकताएँ](https://nativeupdate-docs.aoneahsan.com/backend/overview)):
+सबसे आसान तरीका: [nativeupdate.aoneahsan.com](https://nativeupdate.aoneahsan.com) पर होस्ट किया गया बैकएंड इस्तेमाल करें। मुफ़्त डैशबोर्ड में ऐप दर्ज करें, बंडल अपलोड करें और `serverUrl` तथा API key लें। अपना सर्वर चलाने पर उसे यह अनुबंध लागू करना होगा ([सर्वर आवश्यकताएँ](https://nativeupdate-docs.aoneahsan.com/backend/overview/)):
 
 ### GET {serverUrl}/v1/updates/check?channel={channel}
 
@@ -479,11 +479,11 @@ npx native-update jobs status 01hq2xk8... --wait
 
 ### Android
 
-प्लगइन के Gradle कॉन्फ़िगरेशन में Google Play App Update और Play Review लाइब्रेरी शामिल हैं। पुराना `com.google.android.play:core` artifact न जोड़ें। पृष्ठभूमि जाँच के लिए मर्ज की हुई permissions और worker सेटअप [Android मार्गदर्शिका](https://nativeupdate-docs.aoneahsan.com/platforms/android) में देखें।
+प्लगइन के Gradle कॉन्फ़िगरेशन में Google Play App Update और Play Review लाइब्रेरी शामिल हैं। पुराना `com.google.android.play:core` artifact न जोड़ें। पृष्ठभूमि जाँच के लिए मर्ज की हुई permissions और worker सेटअप [Android मार्गदर्शिका](https://nativeupdate-docs.aoneahsan.com/platforms/android/) में देखें।
 
 ### iOS
 
-Store पर भेजना और समीक्षा अनुरोध नेटिव API इस्तेमाल करते हैं। पृष्ठभूमि जाँच के लिए host ऐप में `BGTaskSchedulerPermittedIdentifiers` और Background fetch capability चाहिए; [iOS मार्गदर्शिका](https://nativeupdate-docs.aoneahsan.com/platforms/ios) देखें।
+Store पर भेजना और समीक्षा अनुरोध नेटिव API इस्तेमाल करते हैं। पृष्ठभूमि जाँच के लिए host ऐप में `BGTaskSchedulerPermittedIdentifiers` और Background fetch capability चाहिए; [iOS मार्गदर्शिका](https://nativeupdate-docs.aoneahsan.com/platforms/ios/) देखें।
 
 ### Web
 
@@ -539,7 +539,7 @@ async function handleTaskComplete() {
 ## लिंक {#links}
 
 - [पूरे दस्तावेज़](https://nativeupdate-docs.aoneahsan.com/)
-- [API संदर्भ](https://nativeupdate-docs.aoneahsan.com/reference/sdk/live-update/methods)
-- [उदाहरण ऐप](https://nativeupdate-docs.aoneahsan.com/tutorials/first-ota-update)
-- [CLI संदर्भ](https://nativeupdate-docs.aoneahsan.com/reference/cli/overview)
-- [सुरक्षा मार्गदर्शिका](https://nativeupdate-docs.aoneahsan.com/concepts/security-model)
+- [API संदर्भ](https://nativeupdate-docs.aoneahsan.com/reference/sdk/live-update/methods/)
+- [उदाहरण ऐप](https://nativeupdate-docs.aoneahsan.com/tutorials/first-ota-update/)
+- [CLI संदर्भ](https://nativeupdate-docs.aoneahsan.com/reference/cli/overview/)
+- [सुरक्षा मार्गदर्शिका](https://nativeupdate-docs.aoneahsan.com/concepts/security-model/)

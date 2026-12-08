@@ -2,7 +2,7 @@
 title: API pública de gestión
 sidebar_label: La API
 description: Dirección de la API pública de Native Update, autenticación, límites y documento OpenAPI 3.1 generado por el backend.
-tags: [desarrolladores, api, openapi]
+topics: [desarrolladores, api, openapi]
 keywords: [api de native-update, openapi, api/public/v1, api para actualizaciones ota]
 last_update:
   date: 2026-12-02
@@ -11,7 +11,7 @@ last_update:
 
 # API pública de gestión
 
-**La API de `https://nativeupdatebe.aoneahsan.com/api/public/v1` permite operar sus propias aplicaciones igual que el panel:** crear y editar aplicaciones, subir paquetes, publicar y promover versiones, distribuirlas gradualmente, crear y restringir claves de aplicación, gestionar la clave de firma y guardar una copia del almacén de claves. Cada petición lleva un [token de acceso](./access-tokens):
+**La API de `https://nativeupdatebe.aoneahsan.com/api/public/v1` permite operar sus propias aplicaciones igual que el panel:** crear y editar aplicaciones, subir paquetes, publicar y promover versiones, distribuirlas gradualmente, crear y restringir claves de aplicación, gestionar la clave de firma y guardar una copia del almacén de claves. Cada petición lleva un [token de acceso](./access-tokens.md):
 
 ```bash
 curl -H "Authorization: Bearer $NATIVE_UPDATE_TOKEN" \
@@ -20,9 +20,9 @@ curl -H "Authorization: Bearer $NATIVE_UPDATE_TOKEN" \
 
 La guía detallada está en la sección de API pública:
 
-- [Visión general](../public-api/overview): permisos, formato de respuestas y errores, límites de peticiones.
-- [Endpoints](../public-api/endpoints): cada ruta con un ejemplo de `curl`.
-- [Trabajos en cola](../public-api/async-jobs): por qué una subida responde `202` y cómo seguir el trabajo.
+- [Visión general](../public-api/overview.md): permisos, formato de respuestas y errores, límites de peticiones.
+- [Endpoints](../public-api/endpoints.md): cada ruta con un ejemplo de `curl`.
+- [Trabajos en cola](../public-api/async-jobs.md): por qué una subida responde `202` y cómo seguir el trabajo.
 
 ## Documento OpenAPI {#openapi}
 

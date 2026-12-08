@@ -153,7 +153,7 @@ npx cap open android          # Open in Android Studio
 
 ## अगले चरण
 
-- समान iOS सतह के लिए [iOS गाइड](./ios)।
+- समान iOS सतह के लिए [iOS गाइड](./ios.md)।
 - पूरी शर्तों के लिए [Background Update कॉन्फ़िगरेशन](/reference/sdk/background-update/config)।
 - पहले बिल्ड के बाद मिले `AndroidManifest.xml` में दूसरे प्लगइन की अनपेक्षित अनुमतियाँ देखें (ऊपर Play Console भाग)।
 

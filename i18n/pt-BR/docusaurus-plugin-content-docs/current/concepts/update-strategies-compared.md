@@ -49,7 +49,7 @@ O tipo de configuração contém `updateStrategy`, e exemplos antigos podem suge
 4. Use `set({ ...bundle, applyOn: 'next-start' })` para trocar depois ou `applyUpdate()` quando o recarregamento imediato for esperado.
 5. Chame `notifyAppReady()` após a nova versão renderizar corretamente, para que a reversão por falha ao iniciar distinga uma abertura saudável de um travamento.
 
-Leia [Como as atualizações OTA funcionam](./how-ota-updates-work), [Métodos do Live Update](/reference/sdk/live-update/methods) e [Visão geral do Background Update](/reference/sdk/background-update/overview) para acompanhar o ciclo completo.
+Leia [Como as atualizações OTA funcionam](./how-ota-updates-work.md), [Métodos do Live Update](/reference/sdk/live-update/methods) e [Visão geral do Background Update](/reference/sdk/background-update/overview) para acompanhar o ciclo completo.
 
 ## Manutenção
 

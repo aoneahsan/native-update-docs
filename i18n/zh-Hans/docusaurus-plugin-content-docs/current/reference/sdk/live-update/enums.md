@@ -39,7 +39,7 @@ import {
 
 ## `UpdateMode`
 
-供 [`SyncOptions.updateMode`](./types#syncoptions) 兼容使用。Android 和 iOS 的 `sync()` 对任何取值都不会应用更新包。
+供 [`SyncOptions.updateMode`](./types.md#syncoptions) 兼容使用。Android 和 iOS 的 `sync()` 对任何取值都不会应用更新包。
 
 | 成员 | 网络值 | 行为 |
 |---|---|---|
@@ -51,7 +51,7 @@ import {
 
 ## `ChecksumAlgorithm`
 
-用于验证更新包完整性的哈希算法。通过 [`LiveUpdateConfig.checksumAlgorithm`](./config#checksumalgorithm) 配置，并与更新包元数据保持一致。签名是针对原始 ZIP 字节的独立 RSA-SHA256 检查。
+用于验证更新包完整性的哈希算法。通过 [`LiveUpdateConfig.checksumAlgorithm`](./config.md#checksumalgorithm) 配置，并与更新包元数据保持一致。签名是针对原始 ZIP 字节的独立 RSA-SHA256 检查。
 
 | 成员 | 网络值 | 说明 |
 |---|---|---|
@@ -62,7 +62,7 @@ import {
 
 ## `SyncStatus`
 
-由 [`SyncResult.status`](./types#syncresult) 返回，应在同步处理器中据此分支。
+由 [`SyncResult.status`](./types.md#syncresult) 返回，应在同步处理器中据此分支。
 
 | 成员 | 网络值 | 含义 |
 |---|---|---|
@@ -75,7 +75,7 @@ import {
 
 ## `BundleStatus`
 
-设备上的更新包生命周期状态，见 [`BundleInfo.status`](./types#bundleinfo)，也由 [`updateStateChanged`](./events#updatestatechanged) 事件发出。
+设备上的更新包生命周期状态，见 [`BundleInfo.status`](./types.md#bundleinfo)，也由 [`updateStateChanged`](./events.md#updatestatechanged) 事件发出。
 
 | 成员 | 网络值 | 含义 |
 |---|---|---|
@@ -89,7 +89,7 @@ import {
 
 ## `UpdateErrorCode`（Live Update 子集） {#updateerrorcode}
 
-`UpdateErrorCode` 由整个插件共用。下列是 Live Update 最常见的代码；完整列表见[错误码参考](../security/error-codes)。
+`UpdateErrorCode` 由整个插件共用。下列是 Live Update 最常见的代码；完整列表见[错误码参考](../security/error-codes.md)。
 
 ### 网络
 
@@ -130,7 +130,7 @@ import {
 
 | 代码 | 网络值 | 触发情况 |
 |---|---|---|
-| `INVALID_CONFIG` | `'INVALID_CONFIG'` | [`LiveUpdateConfig`](./config) 缺少必填字段。 |
+| `INVALID_CONFIG` | `'INVALID_CONFIG'` | [`LiveUpdateConfig`](./config.md) 缺少必填字段。 |
 | `NOT_CONFIGURED` | `'NOT_CONFIGURED'` | `initialize()` 完成前调用方法。 |
 
 ---

@@ -181,8 +181,8 @@ The intersection rule: the backend must support the oldest SDK version still in 
 
 ## Where to go next
 
-- [How OTA updates work](./how-ota-updates-work) — the lifecycle walkthrough that these diagrams animate.
-- [Security model](./security-model) — the threats this architecture defends against.
+- [How OTA updates work](./how-ota-updates-work.md) — the lifecycle walkthrough that these diagrams animate.
+- [Security model](./security-model.md) — the threats this architecture defends against.
 - [Backend → API Contract](/backend/api-contract) — the exact wire format between SDK and backend.
 
 ## Maintained by

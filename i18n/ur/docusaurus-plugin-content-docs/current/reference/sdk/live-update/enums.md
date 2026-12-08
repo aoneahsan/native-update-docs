@@ -39,7 +39,7 @@ import {
 
 ## `UpdateMode`
 
-مطابقت کے لیے [`SyncOptions.updateMode`](./types#syncoptions) میں استعمال ہوتا ہے۔ Android اور iOS کا `sync()` ان میں سے کسی value پر بنڈل نافذ نہیں کرتا۔
+مطابقت کے لیے [`SyncOptions.updateMode`](./types.md#syncoptions) میں استعمال ہوتا ہے۔ Android اور iOS کا `sync()` ان میں سے کسی value پر بنڈل نافذ نہیں کرتا۔
 
 | Member | Wire value | رویہ |
 |---|---|---|
@@ -51,7 +51,7 @@ import {
 
 ## `ChecksumAlgorithm`
 
-بنڈل کی سالمیت جانچنے والا hash algorithm۔ [`LiveUpdateConfig.checksumAlgorithm`](./config#checksumalgorithm) سے مقرر کریں اور بنڈل metadata سے یکساں رکھیں۔ بنڈل کے دستخط ایک الگ RSA-SHA256 جانچ ہیں، جو اصل ZIP bytes پر ہوتی ہے۔
+بنڈل کی سالمیت جانچنے والا hash algorithm۔ [`LiveUpdateConfig.checksumAlgorithm`](./config.md#checksumalgorithm) سے مقرر کریں اور بنڈل metadata سے یکساں رکھیں۔ بنڈل کے دستخط ایک الگ RSA-SHA256 جانچ ہیں، جو اصل ZIP bytes پر ہوتی ہے۔
 
 | Member | Wire value | وضاحت |
 |---|---|---|
@@ -62,7 +62,7 @@ import {
 
 ## `SyncStatus`
 
-[`SyncResult.status`](./types#syncresult) میں آتا ہے؛ اپنے sync handler میں اسی پر فیصلہ کریں۔
+[`SyncResult.status`](./types.md#syncresult) میں آتا ہے؛ اپنے sync handler میں اسی پر فیصلہ کریں۔
 
 | Member | Wire value | مطلب |
 |---|---|---|
@@ -75,7 +75,7 @@ import {
 
 ## `BundleStatus`
 
-ڈیوائس پر بنڈل کی lifecycle حالت۔ [`BundleInfo.status`](./types#bundleinfo) میں اور [`updateStateChanged`](./events#updatestatechanged) event میں دستیاب ہے۔
+ڈیوائس پر بنڈل کی lifecycle حالت۔ [`BundleInfo.status`](./types.md#bundleinfo) میں اور [`updateStateChanged`](./events.md#updatestatechanged) event میں دستیاب ہے۔
 
 | Member | Wire value | مطلب |
 |---|---|---|
@@ -89,7 +89,7 @@ import {
 
 ## `UpdateErrorCode` (Live Update کے کوڈ) {#updateerrorcode}
 
-`UpdateErrorCode` پورے پلگ اِن میں مشترک ہے۔ Live Update میں عام کوڈ نیچے ہیں؛ مکمل فہرست [خرابیوں کے حوالے](../security/error-codes) میں ہے۔
+`UpdateErrorCode` پورے پلگ اِن میں مشترک ہے۔ Live Update میں عام کوڈ نیچے ہیں؛ مکمل فہرست [خرابیوں کے حوالے](../security/error-codes.md) میں ہے۔
 
 ### نیٹ ورک
 
@@ -130,7 +130,7 @@ import {
 
 | کوڈ | Wire value | کب |
 |---|---|---|
-| `INVALID_CONFIG` | `'INVALID_CONFIG'` | [`LiveUpdateConfig`](./config) میں لازمی فیلڈ غائب۔ |
+| `INVALID_CONFIG` | `'INVALID_CONFIG'` | [`LiveUpdateConfig`](./config.md) میں لازمی فیلڈ غائب۔ |
 | `NOT_CONFIGURED` | `'NOT_CONFIGURED'` | `initialize()` مکمل ہونے سے پہلے method کال ہوا۔ |
 
 ---

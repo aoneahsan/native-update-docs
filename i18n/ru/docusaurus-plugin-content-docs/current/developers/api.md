@@ -2,7 +2,7 @@
 title: Публичный API управления
 sidebar_label: API
 description: Адрес публичного API управления Native Update, авторизация и ограничения запросов, а также документ OpenAPI 3.1, который сервер создаёт из собственных маршрутов.
-tags: [developers, api, openapi]
+topics: [developers, api, openapi]
 keywords: [native-update openapi, native-update rest api, api/public/v1, api загрузки ota, api развёртывания]
 last_update:
   date: 2026-11-22

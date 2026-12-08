@@ -57,15 +57,15 @@ interface LiveUpdateConfig {
 
 ### `channel`
 
-Необязательный `string`, обычно `'production'` по соглашению сервера. Другие типичные значения — `staging`, `beta`, `dev`; SDK не ограничивает список. Для смены во время работы используйте [`setChannel()`](./methods#setchannel).
+Необязательный `string`, обычно `'production'` по соглашению сервера. Другие типичные значения — `staging`, `beta`, `dev`; SDK не ограничивает список. Для смены во время работы используйте [`setChannel()`](./methods.md#setchannel).
 
 ### `autoUpdate`
 
-Необязательный `boolean`, по умолчанию `false`. Поле совместимости: на Android и iOS `sync()` только проверяет обновление независимо от него. Для установки явно вызовите [`checkForUpdate()`](./methods#checkforupdate), [`downloadUpdate()`](./methods#downloadupdateoptions) и [`applyUpdate()`](./methods#applyupdatebundleid).
+Необязательный `boolean`, по умолчанию `false`. Поле совместимости: на Android и iOS `sync()` только проверяет обновление независимо от него. Для установки явно вызовите [`checkForUpdate()`](./methods.md#checkforupdate), [`downloadUpdate()`](./methods.md#downloadupdateoptions) и [`applyUpdate()`](./methods.md#applyupdatebundleid).
 
 ### `updateStrategy`
 
-Необязательный [`UpdateStrategy`](./enums#updatestrategy), по умолчанию `'background'`. Поле совместимости: нативный `sync()` не применяет пакет на его основании. Момент скачивания и применения выбирает приложение.
+Необязательный [`UpdateStrategy`](./enums.md#updatestrategy), по умолчанию `'background'`. Поле совместимости: нативный `sync()` не применяет пакет на его основании. Момент скачивания и применения выбирает приложение.
 
 ### `publicKey`
 
@@ -77,7 +77,7 @@ interface LiveUpdateConfig {
 
 ### `checksumAlgorithm`
 
-Необязательный [`ChecksumAlgorithm`](./enums#checksumalgorithm), по умолчанию `'SHA-256'`. Должен соответствовать контрольной сумме в метаданных пакета. Подпись RSA-SHA256 исходных байтов ZIP проверяется отдельно.
+Необязательный [`ChecksumAlgorithm`](./enums.md#checksumalgorithm), по умолчанию `'SHA-256'`. Должен соответствовать контрольной сумме в метаданных пакета. Подпись RSA-SHA256 исходных байтов ZIP проверяется отдельно.
 
 ### `checkInterval`
 
@@ -89,11 +89,11 @@ interface LiveUpdateConfig {
 
 ### `mandatoryInstallMode`
 
-Необязательный [`InstallMode`](./enums#updatemode), по умолчанию `'immediate'`. Поле совместимости: нативный `sync()` **не** перезагружает приложение и не применяет обязательный пакет. Логику обязательного обновления и явное применение скачанного пакета реализуйте в приложении.
+Необязательный [`InstallMode`](./enums.md#updatemode), по умолчанию `'immediate'`. Поле совместимости: нативный `sync()` **не** перезагружает приложение и не применяет обязательный пакет. Логику обязательного обновления и явное применение скачанного пакета реализуйте в приложении.
 
 ### `optionalInstallMode`
 
-Необязательный [`InstallMode`](./enums#updatemode), по умолчанию `'on_next_restart'`. Нативный `sync()` не подготавливает и не применяет необязательный пакет; момент выбирает приложение.
+Необязательный [`InstallMode`](./enums.md#updatemode), по умолчанию `'on_next_restart'`. Нативный `sync()` не подготавливает и не применяет необязательный пакет; момент выбирает приложение.
 
 ### `maxBundleSize`
 

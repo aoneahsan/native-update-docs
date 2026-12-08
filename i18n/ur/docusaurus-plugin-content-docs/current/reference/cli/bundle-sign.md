@@ -116,13 +116,13 @@ Next steps:
 
 ## دستخط کو build metadata میں شامل کریں
 
-`native-update deploy` چلاتے وقت `.sig` کو دستخط شدہ ZIP کے ساتھ رکھیں، یا `--signature` سے اس کا راستہ دیں۔ CLI دستخط کی **قدر** ZIP کے ساتھ اپ لوڈ کرتا ہے۔ ہوسٹڈ سروس اسے build metadata میں رکھتی اور update-check کے جواب میں واپس کرتی ہے۔ اپنا بیک اینڈ بھی یہی قدر واپس دے؛ الگ `.sig` فائل پیش کرنا ضروری نہیں۔ [`backend create`](./backend-create) سے بننے والا سرور ہر اپ لوڈ پر خود دستخط کرتا ہے اور check کے جواب میں وہ دستخط لوٹاتا ہے۔
+`native-update deploy` چلاتے وقت `.sig` کو دستخط شدہ ZIP کے ساتھ رکھیں، یا `--signature` سے اس کا راستہ دیں۔ CLI دستخط کی **قدر** ZIP کے ساتھ اپ لوڈ کرتا ہے۔ ہوسٹڈ سروس اسے build metadata میں رکھتی اور update-check کے جواب میں واپس کرتی ہے۔ اپنا بیک اینڈ بھی یہی قدر واپس دے؛ الگ `.sig` فائل پیش کرنا ضروری نہیں۔ [`backend create`](./backend-create.md) سے بننے والا سرور ہر اپ لوڈ پر خود دستخط کرتا ہے اور check کے جواب میں وہ دستخط لوٹاتا ہے۔
 
 اگر دستخط کی تصدیق لازم ہو اور update metadata میں درست دستخط نہ ہوں تو SDK بنڈل مسترد کرتا ہے۔
 
 ## تجویز کردہ سلسلہ
 
-دستخط کے بعد متعلقہ **public** key سے [`bundle verify`](./bundle-verify) چلائیں۔ CI میں اس سے مختلف private/public keys کی غلطی ڈیوائس تک پہنچنے سے پہلے سامنے آتی ہے:
+دستخط کے بعد متعلقہ **public** key سے [`bundle verify`](./bundle-verify.md) چلائیں۔ CI میں اس سے مختلف private/public keys کی غلطی ڈیوائس تک پہنچنے سے پہلے سامنے آتی ہے:
 
 ```bash
 npx native-update bundle sign ./bundle.zip --key ./keys/private.pem

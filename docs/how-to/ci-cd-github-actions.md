@@ -23,7 +23,7 @@ This guide uses GitHub Actions terminology. The same steps work in another CI ru
 | `NATIVE_UPDATE_TOKEN` | Release job | Management access token for `native-update deploy`. |
 | App API key | Installed app | Authorizes `/v1/updates/check`; it cannot authorize management deployment. |
 
-Store the signing private key and management token in your CI secret store. Scope access to the release job. Keep the public key used by `bundle verify` identical to the one built into the app version you are targeting. A signing-key rotation needs a new app binary; see [Rotate signing keys](./rotate-signing-keys).
+Store the signing private key and management token in your CI secret store. Scope access to the release job. Keep the public key used by `bundle verify` identical to the one built into the app version you are targeting. A signing-key rotation needs a new app binary; see [Rotate signing keys](./rotate-signing-keys.md).
 
 ## Build and verify
 
@@ -61,8 +61,8 @@ Do not use the app API key as a management credential or POST a ZIP to an old `/
 ## Related
 
 - [CLI deploy](/reference/cli/deploy)
-- [Test bundles in development](./test-bundles-locally)
-- [Roll back a bad bundle](./roll-back-bundle)
+- [Test bundles in development](./test-bundles-locally.md)
+- [Roll back a bad bundle](./roll-back-bundle.md)
 
 ## Maintained by
 

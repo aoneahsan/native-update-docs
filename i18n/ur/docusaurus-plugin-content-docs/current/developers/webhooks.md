@@ -1,7 +1,7 @@
 ---
 title: 'Webhooks'
 description: 'Build، ایپ یا app key بدلنے پر Native Update آپ کے سرور کو دستخط شدہ POST بھیجتا ہے۔ ہر event کی مثال، Node اور PHP میں دستخط کی تصدیق، دوبارہ کوششیں، وقفہ اور مسترد پتے۔'
-tags: [developers, webhooks, standard webhooks]
+topics: [developers, webhooks, standard webhooks]
 keywords: [native-update webhooks, ota webhook, build rolled out webhook, standard webhooks verify node, standard webhooks verify php]
 last_update:
   date: 2026-11-22

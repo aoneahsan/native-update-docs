@@ -10,7 +10,7 @@ last_update:
 
 # Live Update — विधियाँ
 
-Live Update की हर सार्वजनिक विधि काम के अनुसार नीचे है। हस्ताक्षर प्लगइन रिपॉज़िटरी की `src/definitions.ts` और प्रकाशित `native-update` npm पैकेज से मिलाए गए हैं। सभी विधियाँ `Promise<T>` लौटाती हैं। नेटिव bridge और वेब त्रुटि का आकार अलग हो सकता है, इसलिए error code पढ़ने से पहले अस्वीकृति जाँचें। [सुरक्षा — त्रुटि कोड](../security/error-codes) देखें। उदाहरणों में यह import मानें:
+Live Update की हर सार्वजनिक विधि काम के अनुसार नीचे है। हस्ताक्षर प्लगइन रिपॉज़िटरी की `src/definitions.ts` और प्रकाशित `native-update` npm पैकेज से मिलाए गए हैं। सभी विधियाँ `Promise<T>` लौटाती हैं। नेटिव bridge और वेब त्रुटि का आकार अलग हो सकता है, इसलिए error code पढ़ने से पहले अस्वीकृति जाँचें। [सुरक्षा — त्रुटि कोड](../security/error-codes.md) देखें। उदाहरणों में यह import मानें:
 
 ```typescript
 import { NativeUpdate } from 'native-update';
@@ -31,9 +31,9 @@ sync(options?: SyncOptions): Promise<SyncResult>
 | पैरामीटर | प्रकार | डिफ़ॉल्ट | विवरण |
 |---|---|---|---|
 | `options.channel` | `string` | कॉन्फ़िगर चैनल | केवल इस कॉल का चैनल बदलता है; सहेजा नहीं जाता। |
-| `options.updateMode` | [`UpdateMode`](./enums#updatemode) | कॉन्फ़िगर `updateStrategy` | संगतता के लिए; Android/iOS का `sync()` बंडल लागू नहीं करता। |
+| `options.updateMode` | [`UpdateMode`](./enums.md#updatemode) | कॉन्फ़िगर `updateStrategy` | संगतता के लिए; Android/iOS का `sync()` बंडल लागू नहीं करता। |
 
-**परिणाम:** [`SyncResult`](./types#syncresult)। Android/iOS `UP_TO_DATE`, `UPDATE_AVAILABLE` या `ERROR` देते हैं; `UPDATE_AVAILABLE` को इंस्टॉल हुई रिलीज़ न मानें। **त्रुटियाँ:** आम तौर पर `NETWORK_ERROR`, `SERVER_ERROR`, `TIMEOUT_ERROR`। सत्यापन विफलता throw होने के बजाय `status: ERROR` वाला परिणाम दे सकती है।
+**परिणाम:** [`SyncResult`](./types.md#syncresult)। Android/iOS `UP_TO_DATE`, `UPDATE_AVAILABLE` या `ERROR` देते हैं; `UPDATE_AVAILABLE` को इंस्टॉल हुई रिलीज़ न मानें। **त्रुटियाँ:** आम तौर पर `NETWORK_ERROR`, `SERVER_ERROR`, `TIMEOUT_ERROR`। सत्यापन विफलता throw होने के बजाय `status: ERROR` वाला परिणाम दे सकती है।
 
 ```typescript
 const result = await NativeUpdate.sync();
@@ -50,7 +50,7 @@ if (result.status === 'UPDATE_AVAILABLE') {
 getLatest(): Promise<LatestVersion>
 ```
 
-केवल जाँच। कॉन्फ़िगर चैनल का नवीनतम बंडल metadata लौटाता है; **डाउनलोड नहीं** करता। [`LatestVersion`](./types#latestversion) में `available`, `version`, `url`, `mandatory`, `notes`, `size`, `checksum`, `signature`, `signatureAlgorithm` और वैकल्पिक `delta` शामिल हैं।
+केवल जाँच। कॉन्फ़िगर चैनल का नवीनतम बंडल metadata लौटाता है; **डाउनलोड नहीं** करता। [`LatestVersion`](./types.md#latestversion) में `available`, `version`, `url`, `mandatory`, `notes`, `size`, `checksum`, `signature`, `signatureAlgorithm` और वैकल्पिक `delta` शामिल हैं।
 
 ```typescript
 const latest = await NativeUpdate.getLatest();
@@ -65,7 +65,7 @@ if (latest.available) {
 checkForUpdate(): Promise<CheckForUpdateResult>
 ```
 
-`getLatest()` का सरल रूप, जो डिवाइस का **मौजूदा** संस्करण भी लौटाता है। दो कॉल के बिना “1.0.3 → 1.0.5” दिखा सकते हैं। **परिणाम:** [`CheckForUpdateResult`](./types#checkforupdateresult)।
+`getLatest()` का सरल रूप, जो डिवाइस का **मौजूदा** संस्करण भी लौटाता है। दो कॉल के बिना “1.0.3 → 1.0.5” दिखा सकते हैं। **परिणाम:** [`CheckForUpdateResult`](./types.md#checkforupdateresult)।
 
 ```typescript
 const check = await NativeUpdate.checkForUpdate();
@@ -97,7 +97,7 @@ download(options: DownloadOptions): Promise<BundleInfo>
 | `options.maxRetries` | `number` | नहीं | इस डाउनलोड के प्रयासों की सीमा। |
 | `options.timeout` | `number` | नहीं | इस डाउनलोड की समय सीमा (ms)। |
 
-**परिणाम:** डाउनलोड हुए बंडल का [`BundleInfo`](./types#bundleinfo)। **त्रुटियाँ:** `NETWORK_ERROR`, `DOWNLOAD_ERROR`, `CHECKSUM_ERROR`, `SIGNATURE_ERROR`, `STORAGE_ERROR`, `SIZE_LIMIT_EXCEEDED`, `INSECURE_URL`।
+**परिणाम:** डाउनलोड हुए बंडल का [`BundleInfo`](./types.md#bundleinfo)। **त्रुटियाँ:** `NETWORK_ERROR`, `DOWNLOAD_ERROR`, `CHECKSUM_ERROR`, `SIGNATURE_ERROR`, `STORAGE_ERROR`, `SIZE_LIMIT_EXCEEDED`, `INSECURE_URL`।
 
 ### `downloadUpdate(options?)`
 
@@ -115,7 +115,7 @@ downloadUpdate(options?: DownloadUpdateOptions): Promise<BundleInfo>
 | `options.signature` | `string` | `requireSignature: true` पर अनिवार्य। |
 | `options.onProgress` | `(event: DownloadProgressEvent) => void` | केवल इस कॉल का progress callback, `downloadProgress` listener जैसा। |
 
-**परिणाम:** [`BundleInfo`](./types#bundleinfo)।
+**परिणाम:** [`BundleInfo`](./types.md#bundleinfo)।
 
 ```typescript
 const bundle = await NativeUpdate.downloadUpdate({
@@ -230,7 +230,7 @@ useEffect(() => {
 current(): Promise<BundleInfo>
 ```
 
-सक्रिय बंडल का [`BundleInfo`](./types#bundleinfo)। Binary के साथ आए मूल बंडल में `bundleId: 'default'` और ऐप के वेब संस्करण से मेल खाता `version` होता है।
+सक्रिय बंडल का [`BundleInfo`](./types.md#bundleinfo)। Binary के साथ आए मूल बंडल में `bundleId: 'default'` और ऐप के वेब संस्करण से मेल खाता `version` होता है।
 
 ### `list()`
 
@@ -283,7 +283,7 @@ validateUpdate(options: ValidateOptions): Promise<ValidationResult>
 | `options.signature` | `string` | वैकल्पिक हस्ताक्षर। |
 | `options.maxSize` | `number` | वैकल्पिक आकार सीमा। |
 
-**परिणाम:** [`ValidationResult`](./types#validationresult), जिसमें `checksumValid`, `signatureValid`, `sizeValid`, `versionValid` अलग मिलते हैं।
+**परिणाम:** [`ValidationResult`](./types.md#validationresult), जिसमें `checksumValid`, `signatureValid`, `sizeValid`, `versionValid` अलग मिलते हैं।
 
 ### `delete(options)`
 
@@ -308,7 +308,7 @@ await NativeUpdate.delete({ keepVersions: 3 });
 
 ## आम त्रुटि कोड {#common-error-codes}
 
-ये `UpdateErrorCode` enum से हैं। पूरी सूची [Enum](./enums#updateerrorcode) पृष्ठ पर है।
+ये `UpdateErrorCode` enum से हैं। पूरी सूची [Enum](./enums.md#updateerrorcode) पृष्ठ पर है।
 
 | कोड | कब मिलता है | क्या करें |
 |---|---|---|
@@ -316,7 +316,7 @@ await NativeUpdate.delete({ keepVersions: 3 });
 | `SERVER_ERROR` | अपडेट सर्वर ने 5xx दिया | फिर कोशिश; लगातार त्रुटि पर चेतावनी। |
 | `TIMEOUT_ERROR` | डाउनलोड समय सीमा पार | सर्वर/नेटवर्क जाँचें; वैध बड़ा बंडल हो तो `DownloadOptions.timeout` बढ़ाएँ। |
 | `CHECKSUM_ERROR` / `VERIFICATION_ERROR` | Checksum मेल नहीं | CLI से फिर sign और upload करें; monitoring को बताएँ। |
-| `SIGNATURE_ERROR` | Public key हस्ताक्षर सत्यापित नहीं करती | [कॉन्फ़िगरेशन](./config) की public key को `bundle sign` वाली private key से मिलाएँ। |
+| `SIGNATURE_ERROR` | Public key हस्ताक्षर सत्यापित नहीं करती | [कॉन्फ़िगरेशन](./config.md) की public key को `bundle sign` वाली private key से मिलाएँ। |
 | `INSECURE_URL` | बंडल/patch की HTTP URL | HTTPS इस्तेमाल करें; iOS भी HTTP रोकेगा। |
 | `SIZE_LIMIT_EXCEEDED` | बंडल आकार सीमा से बड़ा | बंडल छोटा करें; उपलब्ध छोटा सत्यापित delta v5 अपने आप लेता है। |
 | `STORAGE_ERROR` | डिस्क भरी या अनुमति से लिखना विफल | `delete()` से जगह बनाएँ; उपयोगकर्ता को कम storage बताएँ। |

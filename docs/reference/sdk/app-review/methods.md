@@ -25,7 +25,7 @@ import type { ReviewResult, CanRequestReviewResult } from 'native-update';
 canRequestReview(): Promise<CanRequestReviewResult>
 ```
 
-Cheap pre-flight check. Returns whether the plugin's own throttles ([config](./config)) currently allow a review request. It does not ask the platform whether a sheet would actually appear.
+Cheap pre-flight check. Returns whether the plugin's own throttles ([config](./config.md)) currently allow a review request. It does not ask the platform whether a sheet would actually appear.
 
 **Returns** [`CanRequestReviewResult`](#canrequestreviewresult).
 
@@ -121,7 +121,7 @@ Do not wait for a review call inside a critical user flow. Catch errors so a fai
 | `CONDITIONS_NOT_MET` | Plugin-side throttle blocked the call | Skip silently; respect the throttle. |
 | `QUOTA_EXCEEDED` | Some platforms surface this when their internal cap is exhausted | Skip silently; quota resets eventually. |
 
-The full code list is in the [error code reference](../security/error-codes).
+The full code list is in the [error code reference](../security/error-codes.md).
 
 ---
 

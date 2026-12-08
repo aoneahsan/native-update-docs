@@ -35,7 +35,7 @@ El tipo de configuración conserva estas estrategias, pero `sync()` en Android e
 
 ## `UpdateMode`
 
-[`SyncOptions.updateMode`](./types#syncoptions) lo conserva por compatibilidad. El `sync()` nativo no aplica bundles con ninguno de estos valores.
+[`SyncOptions.updateMode`](./types.md#syncoptions) lo conserva por compatibilidad. El `sync()` nativo no aplica bundles con ninguno de estos valores.
 
 | Miembro | Valor | Efecto actual |
 |---|---|---|
@@ -45,7 +45,7 @@ El tipo de configuración conserva estas estrategias, pero `sync()` en Android e
 
 ## `ChecksumAlgorithm`
 
-Algoritmo usado para comprobar la integridad. Configúrelo en [`LiveUpdateConfig.checksumAlgorithm`](./config#checksumalgorithm) y asegúrese de que los metadatos del bundle indiquen el mismo algoritmo. La firma RSA-SHA256 es independiente y cubre los bytes sin procesar del ZIP.
+Algoritmo usado para comprobar la integridad. Configúrelo en [`LiveUpdateConfig.checksumAlgorithm`](./config.md#checksumalgorithm) y asegúrese de que los metadatos del bundle indiquen el mismo algoritmo. La firma RSA-SHA256 es independiente y cubre los bytes sin procesar del ZIP.
 
 | Miembro | Valor | Nota |
 |---|---|---|
@@ -54,7 +54,7 @@ Algoritmo usado para comprobar la integridad. Configúrelo en [`LiveUpdateConfig
 
 ## `SyncStatus`
 
-Se devuelve en [`SyncResult.status`](./types#syncresult).
+Se devuelve en [`SyncResult.status`](./types.md#syncresult).
 
 | Miembro | Valor | Significado |
 |---|---|---|
@@ -65,7 +65,7 @@ Se devuelve en [`SyncResult.status`](./types#syncresult).
 
 ## `BundleStatus`
 
-Estado del bundle en el dispositivo. Aparece en [`BundleInfo.status`](./types#bundleinfo) y en el evento [`updateStateChanged`](./events#updatestatechanged).
+Estado del bundle en el dispositivo. Aparece en [`BundleInfo.status`](./types.md#bundleinfo) y en el evento [`updateStateChanged`](./events.md#updatestatechanged).
 
 | Miembro | Valor | Significado |
 |---|---|---|
@@ -77,7 +77,7 @@ Estado del bundle en el dispositivo. Aparece en [`BundleInfo.status`](./types#bu
 
 ## `UpdateErrorCode` para Live Update {#updateerrorcode}
 
-La enumeración se comparte con todo el plugin. Consulte la [referencia completa](../security/error-codes).
+La enumeración se comparte con todo el plugin. Consulte la [referencia completa](../security/error-codes.md).
 
 | Grupo | Código | Valor | Caso |
 |---|---|---|---|
@@ -96,7 +96,7 @@ La enumeración se comparte con todo el plugin. Consulte la [referencia completa
 | Instalación | `INSTALL_ERROR` | `'INSTALL_ERROR'` | No se pudo colocar el bundle en su destino. |
 | Instalación | `ROLLBACK_ERROR` | `'ROLLBACK_ERROR'` | Falló el retorno al anterior; puede exigir reinstalar. |
 | Instalación | `VERSION_MISMATCH` | `'VERSION_MISMATCH'` | La versión del bundle no coincide con la respuesta del servidor. |
-| Configuración | `INVALID_CONFIG` | `'INVALID_CONFIG'` | Falta un campo obligatorio de [`LiveUpdateConfig`](./config). |
+| Configuración | `INVALID_CONFIG` | `'INVALID_CONFIG'` | Falta un campo obligatorio de [`LiveUpdateConfig`](./config.md). |
 | Configuración | `NOT_CONFIGURED` | `'NOT_CONFIGURED'` | Se llamó a un método antes de terminar `initialize()`. |
 
 ---

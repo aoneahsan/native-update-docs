@@ -20,18 +20,18 @@ import type { AppUpdateInfo, OpenAppStoreOptions } from 'native-update';
 
 ## `AppUpdateInfo` {#appupdateinfo}
 
-نتيجة [`getAppUpdateInfo()`](./methods#getappupdateinfo). معظم الحقول اختيارية لأن واجهات Play Core والبحث في iTunes لا تملؤها إلا في ظروف معينة.
+نتيجة [`getAppUpdateInfo()`](./methods.md#getappupdateinfo). معظم الحقول اختيارية لأن واجهات Play Core والبحث في iTunes لا تملؤها إلا في ظروف معينة.
 
 | الحقل | النوع | مطلوب | الوصف |
 |---|---|---|---|
 | `updateAvailable` | `boolean` | نعم | `true` عند توفر إصدار ثنائي أحدث في المتجر. |
 | `currentVersion` | `string` | نعم | إصدار الثنائي المثبت كما تعيده المنصة. |
 | `availableVersion` | `string` | لا | يعيد Android **رمز** الإصدار المتاح في Play كسلسلة؛ ويعيد iOS سلسلة إصدار App Store إن توفرت. |
-| `updatePriority` | `number` | لا | يعيد Android أولوية Play بين 0 و5. قد يعيد iOS القيمة 5 إذا كان الإصدار المثبت أدنى من `minimumVersion` المتداخلة؛ وإلا يغيب الحقل. راجع [الإعدادات](./config). |
+| `updatePriority` | `number` | لا | يعيد Android أولوية Play بين 0 و5. قد يعيد iOS القيمة 5 إذا كان الإصدار المثبت أدنى من `minimumVersion` المتداخلة؛ وإلا يغيب الحقل. راجع [الإعدادات](./config.md). |
 | `immediateUpdateAllowed` | `boolean` | لا | على Android، `true` إذا سمحت قواعد الأولوية وعمر الإصدار بـ `performImmediateUpdate()`. تكون دائمًا `false` على iOS والويب. |
 | `flexibleUpdateAllowed` | `boolean` | لا | على Android، `true` إذا سُمح بـ `startFlexibleUpdate()`. تكون دائمًا `false` على iOS والويب. |
 | `clientVersionStalenessDays` | `number` | لا | عدد الأيام منذ أن كان إصدار المستخدم الأحدث؛ يصلح لرسالة تأخر النسخة. |
-| `installStatus` | [`InstallStatus`](./events#installstatus) | لا | يُملأ أثناء التحديث المرن الجاري. |
+| `installStatus` | [`InstallStatus`](./events.md#installstatus) | لا | يُملأ أثناء التحديث المرن الجاري. |
 | `bytesDownloaded` | `number` | لا | إجمالي البايتات المنزّلة للتحديث المرن الجاري. |
 | `totalBytesToDownload` | `number` | لا | إجمالي بايتات التحديث المرن الجاري. |
 
@@ -71,7 +71,7 @@ function chooseFlow(info: AppUpdateInfo, platform: 'ios' | 'android' | 'web') {
 
 ## `OpenAppStoreOptions`
 
-وسيط اختياري لـ [`openAppStore()`](./methods#openappstore) لتحديد صفحة المتجر المقصودة، مثل صفحة تطبيق شقيق. تختلف القيم الافتراضية والإعدادات بين المنصات؛ راجع [الإعدادات](./config).
+وسيط اختياري لـ [`openAppStore()`](./methods.md#openappstore) لتحديد صفحة المتجر المقصودة، مثل صفحة تطبيق شقيق. تختلف القيم الافتراضية والإعدادات بين المنصات؛ راجع [الإعدادات](./config.md).
 
 | الحقل | النوع | مطلوب | الوصف |
 |---|---|---|---|

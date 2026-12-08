@@ -20,18 +20,18 @@ import type { AppUpdateInfo, OpenAppStoreOptions } from 'native-update';
 
 ## `AppUpdateInfo` {#appupdateinfo}
 
-O resultado de [`getAppUpdateInfo()`](./methods#getappupdateinfo). A maioria dos campos é opcional porque as APIs subjacentes do Play Core e de consulta ao iTunes só os preenchem em determinadas condições.
+O resultado de [`getAppUpdateInfo()`](./methods.md#getappupdateinfo). A maioria dos campos é opcional porque as APIs subjacentes do Play Core e de consulta ao iTunes só os preenchem em determinadas condições.
 
 | Campo | Tipo | Obrigatório | Descrição |
 |---|---|---|---|
 | `updateAvailable` | `boolean` | sim | `true` se existir uma versão binária mais recente na loja. |
 | `currentVersion` | `string` | sim | Versão do binário instalado, conforme informada pela plataforma. |
 | `availableVersion` | `string` | não | O Android informa o **código** da versão disponível no Play como string; o iOS informa a string de versão da App Store quando disponível. |
-| `updatePriority` | `number` | não | O Android informa a prioridade do Play de 0 a 5. O iOS pode informar 5 quando a versão instalada está abaixo de um `minimumVersion` aninhado; caso contrário, omite o campo. Veja a [configuração](./config). |
+| `updatePriority` | `number` | não | O Android informa a prioridade do Play de 0 a 5. O iOS pode informar 5 quando a versão instalada está abaixo de um `minimumVersion` aninhado; caso contrário, omite o campo. Veja a [configuração](./config.md). |
 | `immediateUpdateAllowed` | `boolean` | não | Android: `true` se as regras de prioridade e tempo desde o lançamento permitirem `performImmediateUpdate()`. Sempre `false` no iOS e na web. |
 | `flexibleUpdateAllowed` | `boolean` | não | Android: `true` se `startFlexibleUpdate()` for permitido. Sempre `false` no iOS e na web. |
 | `clientVersionStalenessDays` | `number` | não | Dias desde que a versão instalada pelo usuário era a mais recente. Útil para uma interface como “seu app está N dias desatualizado”. |
-| `installStatus` | [`InstallStatus`](./events#installstatus) | não | Preenchido durante uma atualização flexível em andamento. |
+| `installStatus` | [`InstallStatus`](./events.md#installstatus) | não | Preenchido durante uma atualização flexível em andamento. |
 | `bytesDownloaded` | `number` | não | Total acumulado de bytes baixados em uma atualização flexível em andamento. |
 | `totalBytesToDownload` | `number` | não | Total de bytes de uma atualização flexível em andamento. |
 
@@ -71,7 +71,7 @@ function chooseFlow(info: AppUpdateInfo, platform: 'ios' | 'android' | 'web') {
 
 ## `OpenAppStoreOptions`
 
-Argumento opcional de [`openAppStore()`](./methods#openappstore). Use-o para indicar o destino na loja, por exemplo, ao abrir a página de um app relacionado. Os padrões nativos e a configuração variam por plataforma; veja a [configuração](./config).
+Argumento opcional de [`openAppStore()`](./methods.md#openappstore). Use-o para indicar o destino na loja, por exemplo, ao abrir a página de um app relacionado. Os padrões nativos e a configuração variam por plataforma; veja a [configuração](./config.md).
 
 | Campo | Tipo | Obrigatório | Descrição |
 |---|---|---|---|

@@ -2,7 +2,7 @@
 title: 访问令牌与应用密钥
 sidebar_label: 访问令牌
 description: Native Update 的两种凭证：nu_app_ 密钥随应用发布，只能检查更新；nu_pat_ 令牌用于从服务器或 CI 管理您拥有的应用。
-tags: [developers, api, access tokens, app keys, security]
+topics: [developers, api, access tokens, app keys, security]
 keywords: [nu_pat_ token, nu_app_ key, native-update access token, native-update api key, ci token capacitor ota]
 last_update:
   date: 2026-11-22

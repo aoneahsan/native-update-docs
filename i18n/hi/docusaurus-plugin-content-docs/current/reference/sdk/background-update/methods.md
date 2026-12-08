@@ -23,7 +23,7 @@ import type {
 } from 'native-update';
 ```
 
-सभी विधियाँ `Promise<T>` लौटाती हैं। अस्वीकृति सँभालें और error code पढ़ने से पहले उसका आकार देखें; नेटिव bridge और वेब त्रुटियाँ अलग हो सकती हैं। [सुरक्षा — त्रुटि कोड](../security/error-codes) देखें।
+सभी विधियाँ `Promise<T>` लौटाती हैं। अस्वीकृति सँभालें और error code पढ़ने से पहले उसका आकार देखें; नेटिव bridge और वेब त्रुटियाँ अलग हो सकती हैं। [सुरक्षा — त्रुटि कोड](../security/error-codes.md) देखें।
 
 ---
 
@@ -35,7 +35,7 @@ enableBackgroundUpdates(config: BackgroundUpdateConfig): Promise<void>
 
 OS scheduler में पृष्ठभूमि काम दर्ज करता है। `config` सहेजता है ताकि अगली बार ऐप खुलने पर दोबारा चालू न करना पड़े। समान कॉन्फ़िगरेशन से दोबारा कॉल का कोई अतिरिक्त असर नहीं; अलग कॉन्फ़िगरेशन पुराना शेड्यूल बदल देता है।
 
-**पैरामीटर:** हर फ़ील्ड के लिए [`BackgroundUpdateConfig`](./config) देखें। अमान्य कॉन्फ़िगरेशन नेटिव प्लेटफ़ॉर्म अस्वीकार कर सकता है। WorkManager का नियमित काम सटीक समय पर नहीं चलता और उसका न्यूनतम अंतराल है। छोटे अंतराल के अनुरोध के लिए भी इस API को `SCHEDULE_EXACT_ALARM` नहीं चाहिए।
+**पैरामीटर:** हर फ़ील्ड के लिए [`BackgroundUpdateConfig`](./config.md) देखें। अमान्य कॉन्फ़िगरेशन नेटिव प्लेटफ़ॉर्म अस्वीकार कर सकता है। WorkManager का नियमित काम सटीक समय पर नहीं चलता और उसका न्यूनतम अंतराल है। छोटे अंतराल के अनुरोध के लिए भी इस API को `SCHEDULE_EXACT_ALARM` नहीं चाहिए।
 
 ```typescript
 await NativeUpdate.enableBackgroundUpdates({
@@ -150,7 +150,7 @@ await NativeUpdate.triggerBackgroundCheck();
 setNotificationPreferences(preferences: NotificationPreferences): Promise<void>
 ```
 
-पृष्ठभूमि काम फिर शुरू किए बिना सूचना कॉन्फ़िगरेशन बदलता है। उपयोगकर्ता ऐप की सेटिंग में पसंद बदले तो इसे चलाएँ। हर फ़ील्ड के लिए [`NotificationPreferences`](./config#notificationpreferences) देखें।
+पृष्ठभूमि काम फिर शुरू किए बिना सूचना कॉन्फ़िगरेशन बदलता है। उपयोगकर्ता ऐप की सेटिंग में पसंद बदले तो इसे चलाएँ। हर फ़ील्ड के लिए [`NotificationPreferences`](./config.md#notificationpreferences) देखें।
 
 ```typescript
 await NativeUpdate.setNotificationPreferences({

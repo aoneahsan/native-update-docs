@@ -13,7 +13,7 @@ last_update:
 1. **Paga desde la página de precios.** Haz una transferencia bancaria por Wise por el importe exacto y envíanos la referencia. Cuando confirmemos la transferencia, recibirá un correo con la clave y el certificado de licencia. La página de confirmación muestra el estado del pedido; el correo es el comprobante.
 2. **Confirme los datos.** Le escribimos para confirmar los dominios, el logotipo, el nombre del producto y los colores. Si tiene el logotipo en SVG, envíenos ese archivo.
 3. **Configure su DNS.** Le enviamos los registros para el panel y el servidor de actualizaciones. Permanecen en su DNS, bajo su control.
-4. **Desplegamos el servicio.** La instalación incluye su clave de licencia y publica el [archivo de licencia](./verify) en cada dominio. Le damos la dirección del panel.
-5. **Sus clientes empiezan.** Instalan `native-update`, apuntan `serverUrl` a su dominio de actualizaciones y suben su primer paquete firmado. El [inicio rápido](../getting-started/quick-start) se sigue igual, usando su servidor en lugar del nuestro.
+4. **Desplegamos el servicio.** La instalación incluye su clave de licencia y publica el [archivo de licencia](./verify.md) en cada dominio. Le damos la dirección del panel.
+5. **Sus clientes empiezan.** Instalan `native-update`, apuntan `serverUrl` a su dominio de actualizaciones y suben su primer paquete firmado. El [inicio rápido](../getting-started/quick-start.md) se sigue igual, usando su servidor en lugar del nuestro.
 
 Los meses de actualizaciones incluidos se cuentan desde el día del pago, no desde la fecha de puesta en marcha.

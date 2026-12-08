@@ -1,7 +1,7 @@
 ---
 title: Webhooks
 description: Native Update envia um POST assinado ao seu servidor quando um build, aplicativo ou chave muda. Inclui eventos, exemplos, verificação de assinaturas, tentativas e endereços recusados.
-tags: [developers, webhooks, standard webhooks]
+topics: [developers, webhooks, standard webhooks]
 keywords: [native-update webhooks, ota webhook, build rolled out webhook, standard webhooks verify node, standard webhooks verify php]
 last_update:
   date: 2026-11-22

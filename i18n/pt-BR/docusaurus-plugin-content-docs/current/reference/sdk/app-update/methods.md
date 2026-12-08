@@ -28,7 +28,7 @@ getAppUpdateInfo(): Promise<AppUpdateInfo>
 
 É a única chamada somente de leitura. Informa se há atualização, quais fluxos são permitidos e o progresso do download gerenciado pela loja durante uma atualização flexível.
 
-**Retorna** [`AppUpdateInfo`](./types#appupdateinfo), com `updateAvailable`, `currentVersion` e campos opcionais por plataforma. No Android, `availableVersion` é o **código** da versão na Play Store; no iOS, é a string da versão no catálogo da Apple.
+**Retorna** [`AppUpdateInfo`](./types.md#appupdateinfo), com `updateAvailable`, `currentVersion` e campos opcionais por plataforma. No Android, `availableVersion` é o **código** da versão na Play Store; no iOS, é a string da versão no catálogo da Apple.
 
 **Pode lançar** `UPDATE_CHECK_FAILED` quando a consulta à Play Store ou à App Store falha. No Android, a ausência de uma atualização da Play Store retorna `updateAvailable: false`.
 
@@ -77,9 +77,9 @@ O fluxo imediato pode interromper a tela. Salve as alterações antes de iniciá
 startFlexibleUpdate(): Promise<void>
 ```
 
-Inicia o fluxo de **download em segundo plano** do Google Play. A pessoa aceita uma pequena caixa de diálogo da Play Store e pode continuar usando o aplicativo durante o download. Ao concluir, o SDK emite [`appUpdateReady`](./events#appupdateready); então chame [`completeFlexibleUpdate()`](#completeflexibleupdate).
+Inicia o fluxo de **download em segundo plano** do Google Play. A pessoa aceita uma pequena caixa de diálogo da Play Store e pode continuar usando o aplicativo durante o download. Ao concluir, o SDK emite [`appUpdateReady`](./events.md#appupdateready); então chame [`completeFlexibleUpdate()`](#completeflexibleupdate).
 
-Escute [`appUpdateProgress`](./events#appupdateprogress) para mostrar o andamento. No iOS, a ponte rejeita o método porque a App Store não usa esse fluxo. O comportamento web é separado; não use este método para atualizar uma implantação no navegador.
+Escute [`appUpdateProgress`](./events.md#appupdateprogress) para mostrar o andamento. No iOS, a ponte rejeita o método porque a App Store não usa esse fluxo. O comportamento web é separado; não use este método para atualizar uma implantação no navegador.
 
 **Indicado para:** melhorias e correções não críticas (prioridades de 1 a 4).
 
@@ -105,7 +105,7 @@ await NativeUpdate.startFlexibleUpdate();
 completeFlexibleUpdate(): Promise<void>
 ```
 
-Conclui uma atualização flexível: instala o APK baixado e reinicia o aplicativo. Chame somente depois do evento [`appUpdateReady`](./events#appupdateready).
+Conclui uma atualização flexível: instala o APK baixado e reinicia o aplicativo. Chame somente depois do evento [`appUpdateReady`](./events.md#appupdateready).
 
 **Pode lançar** `PLATFORM_NOT_SUPPORTED` no iOS/web, `UPDATE_NOT_AVAILABLE` se o download da atualização flexível ainda não terminou ou `UPDATE_FAILED` se a Play Store não conseguir concluir a instalação.
 
@@ -123,7 +123,7 @@ await NativeUpdate.completeFlexibleUpdate();
 openAppStore(options?: OpenAppStoreOptions): Promise<void>
 ```
 
-Abre uma página da loja nas plataformas nativas. No Android, usa por padrão o nome do pacote instalado; no iOS, precisa de um ID numérico da App Store fornecido em `options.appId`, `storeUrl.ios` ou `AppStoreId` no Info.plist. Os campos de [configuração](./config) variam por plataforma.
+Abre uma página da loja nas plataformas nativas. No Android, usa por padrão o nome do pacote instalado; no iOS, precisa de um ID numérico da App Store fornecido em `options.appId`, `storeUrl.ios` ou `AppStoreId` no Info.plist. Os campos de [configuração](./config.md) variam por plataforma.
 
 | Parâmetro | Tipo | Obrigatório | Descrição |
 |---|---|---|---|
@@ -149,10 +149,10 @@ No iOS, abre `itms-apps://` com fallback para a URL HTTPS da App Store; no Andro
 | `UPDATE_NOT_AVAILABLE` | `completeFlexibleUpdate()` foi chamado antes do fim do download | Aguarde `appUpdateReady`. |
 | `UPDATE_FAILED` | A Play Store não conseguiu iniciar ou concluir a atualização | Registre a falha e ofereça `openAppStore()`. |
 | `PLATFORM_NOT_SUPPORTED` | `startFlexibleUpdate()` ou `completeFlexibleUpdate()` no iOS | Use `openAppStore()` para instalar pelo iOS. |
-| `APP_ID_REQUIRED` | Tentativa de abrir a App Store no iOS sem ID do app | Defina `appStoreId` em [configuração](./config). |
+| `APP_ID_REQUIRED` | Tentativa de abrir a App Store no iOS sem ID do app | Defina `appStoreId` em [configuração](./config.md). |
 | `OPEN_STORE_FAILED` | O dispositivo não conseguiu abrir a página da loja | Mostre a URL da loja como alternativa. |
 
-A [referência de códigos de erro](../security/error-codes) lista o enum público do SDK. As rejeições da ponte nativa também podem usar os códigos desta tabela.
+A [referência de códigos de erro](../security/error-codes.md) lista o enum público do SDK. As rejeições da ponte nativa também podem usar os códigos desta tabela.
 
 ---
 

@@ -41,7 +41,7 @@ npx native-update bundle verify ./update-bundles/bundle-test.signed.zip \
   --key ~/.secrets/native-update/my-app-next/public-*.pem
 ```
 
-Use então um canal de teste e um dispositivo com esse binário para consultar, baixar e aplicar o pacote. Confirme que um binário antigo nunca recebe um pacote assinado com a nova chave. Consulte [Testar pacotes em desenvolvimento](./test-bundles-locally) e [Visão geral de segurança](/reference/sdk/security/overview).
+Use então um canal de teste e um dispositivo com esse binário para consultar, baixar e aplicar o pacote. Confirme que um binário antigo nunca recebe um pacote assinado com a nova chave. Consulte [Testar pacotes em desenvolvimento](./test-bundles-locally.md) e [Visão geral de segurança](/reference/sdk/security/overview).
 
 ## Manutenção
 

@@ -179,8 +179,8 @@ flowchart TB
 
 ## 次に読むページ
 
-- [OTA更新の仕組み](./how-ota-updates-work) — 図に示した流れを順に説明します。
-- [セキュリティモデル](./security-model) — この構成が防ぐ脅威。
+- [OTA更新の仕組み](./how-ota-updates-work.md) — 図に示した流れを順に説明します。
+- [セキュリティモデル](./security-model.md) — この構成が防ぐ脅威。
 - [バックエンド → API契約](/backend/api-contract) — SDKとバックエンドの正確な通信形式。
 
 ## 保守担当

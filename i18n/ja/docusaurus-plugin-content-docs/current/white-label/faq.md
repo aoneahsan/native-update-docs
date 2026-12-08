@@ -32,7 +32,7 @@ Native Updateを構成するすべてのリポジトリのソースコードで�
 
 ## 利用者は何をインストールしますか？
 
-お客様のサーバーを指定した、npmの`native-update`プラグインです。[提供内容](./delivery#plugin-and-cli)をご覧ください。
+お客様のサーバーを指定した、npmの`native-update`プラグインです。[提供内容](./delivery.md#plugin-and-cli)をご覧ください。
 
 ## ライセンス対象のAndroidまたはiOSアプリはありますか？
 

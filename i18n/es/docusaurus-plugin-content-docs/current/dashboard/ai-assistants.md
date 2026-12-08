@@ -10,7 +10,7 @@ last_update:
 
 # Asistentes y Speak
 
-El panel tiene dos asistentes en la sección **Asistentes** de la barra lateral. Puede escribirles o hablarles. Para usar Native Update desde Claude, ChatGPT, Claude Code o Cursor, consulta [Aplicaciones de IA (MCP)](../developers/assistants).
+El panel tiene dos asistentes en la sección **Asistentes** de la barra lateral. Puede escribirles o hablarles. Para usar Native Update desde Claude, ChatGPT, Claude Code o Cursor, consulta [Aplicaciones de IA (MCP)](../developers/assistants.md).
 
 ## Redactor de notas de versión
 
@@ -43,4 +43,4 @@ Cada borrador o respuesta consume una unidad del cupo mensual de IA de su plan. 
 
 Estas son las cifras actuales. El equipo de Native Update puede cambiarlas por plan; su panel siempre muestra las vigentes.
 
-Un borrador o una respuesta se procesa como trabajo y aparece en la [página de Trabajos](./jobs) mientras se ejecuta.
+Un borrador o una respuesta se procesa como trabajo y aparece en la [página de Trabajos](./jobs.md) mientras se ejecuta.

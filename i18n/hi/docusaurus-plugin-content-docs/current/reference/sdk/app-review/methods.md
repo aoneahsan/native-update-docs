@@ -23,7 +23,7 @@ import type { ReviewResult, CanRequestReviewResult } from 'native-update';
 canRequestReview(): Promise<CanRequestReviewResult>
 ```
 
-यह हल्की प्रारंभिक जाँच है: [कॉन्फ़िगरेशन](./config) में प्लगइन की अपनी सीमाएँ अभी समीक्षा अनुरोध की अनुमति देती हैं या नहीं। यह प्लेटफ़ॉर्म से नहीं पूछता कि शीट सचमुच दिखेगी या नहीं। परिणाम [`CanRequestReviewResult`](#canrequestreviewresult) है।
+यह हल्की प्रारंभिक जाँच है: [कॉन्फ़िगरेशन](./config.md) में प्लगइन की अपनी सीमाएँ अभी समीक्षा अनुरोध की अनुमति देती हैं या नहीं। यह प्लेटफ़ॉर्म से नहीं पूछता कि शीट सचमुच दिखेगी या नहीं। परिणाम [`CanRequestReviewResult`](#canrequestreviewresult) है।
 
 ```typescript
 const { canRequest, reason } = await NativeUpdate.canRequestReview();
@@ -110,7 +110,7 @@ void maybeAskForReview().catch(() => {}); // review never blocks the task UI
 | `CONDITIONS_NOT_MET` | प्लगइन की सीमा रोकती है | चुपचाप छोड़ दें; सीमा का सम्मान करें। |
 | `QUOTA_EXCEEDED` | किसी प्लेटफ़ॉर्म का आंतरिक कोटा पूरा | चुपचाप छोड़ दें; कोटा बाद में रीसेट होगा। |
 
-पूरा कोड सेट [त्रुटि कोड संदर्भ](../security/error-codes) में है।
+पूरा कोड सेट [त्रुटि कोड संदर्भ](../security/error-codes.md) में है।
 
 <div className="nu-author-card">
 तरीकों का संदर्भ प्लगइन रिपॉज़िटरी के <code>src/definitions.ts</code> से <strong>2026-05-10</strong> को मिलाया गया था। दस्तावेज़: Native Update team।

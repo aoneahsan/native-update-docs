@@ -44,7 +44,7 @@ Android ब्रिज नेस्टेड कॉन्फ़िगरेश�
 
 ऐप शुरू या फिर सक्रिय होने पर `getAppUpdateInfo()` स्पष्ट रूप से चलाएँ। आपके उत्पाद को नई बाइनरी अनिवार्य चाहिए तो यह नियम होस्ट ऐप में लागू करें और Play अनुमति दे तो `performImmediateUpdate()`, अन्यथा सही स्टोर के लिए `openAppStore({ appId })` दें। ऊपर के फ़ील्ड अपने आप अनिवार्य अपडेट रोक नहीं बनाते।
 
-[App Update मेथड](./methods) और [अपडेट कब लागू करें](../../../concepts/update-strategies-compared) देखें।
+[App Update मेथड](./methods.md) और [अपडेट कब लागू करें](../../../concepts/update-strategies-compared.md) देखें।
 
 ## रखरखाव
 

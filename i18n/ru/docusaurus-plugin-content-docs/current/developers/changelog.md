@@ -2,7 +2,7 @@
 title: Журнал изменений для разработчиков
 sidebar_label: Журнал изменений
 description: Изменения публичного Management API Native Update, сервера MCP, вебхуков и двухэтапного входа, начиная с новых.
-tags: [developers, changelog]
+topics: [developers, changelog]
 keywords: [журнал изменений API Native Update, журнал изменений MCP Native Update, изменения вебхуков Native Update]
 last_update:
   date: 2026-11-22

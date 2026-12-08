@@ -51,4 +51,4 @@ when it resets (the first of each month).
 These are today's figures. They are set per plan by the Native Update team and may change. The figures in your
 dashboard are always the current ones.
 
-A draft or an answer is a queued job: it appears on the [Jobs page](./jobs) while it runs.
+A draft or an answer is a queued job: it appears on the [Jobs page](./jobs.md) while it runs.

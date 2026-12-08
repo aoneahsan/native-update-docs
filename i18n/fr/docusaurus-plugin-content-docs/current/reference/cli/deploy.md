@@ -57,9 +57,9 @@ npx native-update deploy ./dist \
 | `-n, --notes <text>` | — | Notes de version. |
 | `-r, --rollout <n>` | 100 | Pourcentage initial du déploiement. |
 | `--min-native <v>` | — (avec `--ota-tag` : `versionName` de `android/app/build.gradle`) | Version minimale du binaire natif. |
-| `--payload-type <type>` | `web_bundle` | `web_bundle` (Capacitor, React Native), `assets` (fichiers lus par une application Android native ou Flutter), `dart_aot` (correctif Flutter de [`bundle flutter-patch`](./bundle-flutter-patch)). |
+| `--payload-type <type>` | `web_bundle` | `web_bundle` (Capacitor, React Native), `assets` (fichiers lus par une application Android native ou Flutter), `dart_aot` (correctif Flutter de [`bundle flutter-patch`](./bundle-flutter-patch.md)). |
 | `--runtime-keys <keys>` | fichier `.runtime-keys` voisin | Pour `dart_aot` : empreintes de moteur compatibles, séparées par des virgules. |
-| `--signature <file>` | fichier `.sig` voisin | Signature détachée de [`bundle sign`](./bundle-sign) ; sans elle, le serveur signe avec la clé enregistrée de l’application. |
+| `--signature <file>` | fichier `.sig` voisin | Signature détachée de [`bundle sign`](./bundle-sign.md) ; sans elle, le serveur signe avec la clé enregistrée de l’application. |
 | `-w, --wait` | désactivé | Attend la publication effective. |
 | `--ota-tag <prefix>` | — | Publie `<version>-<prefix><N>` ; voir [Versions OTA](#ota-version-tags). |
 | `--native-version <v>` | `versionName` de `android/app/build.gradle` | Version du binaire exécuté sur les appareils, pour `--ota-tag`. |

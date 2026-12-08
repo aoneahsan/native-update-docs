@@ -113,7 +113,7 @@ adb logcat | grep native-update    # Android
 
 ## संबंधित पेज
 
-- [खराब बंडल वापस लें](./roll-back-bundle) — दूसरे समूहों को प्रभावित किए बिना डिलीवरी रोकें।
+- [खराब बंडल वापस लें](./roll-back-bundle.md) — दूसरे समूहों को प्रभावित किए बिना डिलीवरी रोकें।
 - [SDK Reference → Live Update → Methods → setChannel](/reference/sdk/live-update/methods#setchannel) — पूरा मेथड हस्ताक्षर।
 
 ## रखरखाव

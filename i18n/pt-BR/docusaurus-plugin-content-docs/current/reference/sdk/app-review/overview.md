@@ -14,15 +14,15 @@ last_update:
 
 Esta página apresenta o funcionamento. Consulte as páginas relacionadas para a referência completa:
 
-- [Métodos](./methods) — `requestReview()` e `canRequestReview()`
-- [Configuração](./config) — os campos de `AppReviewConfig`
+- [Métodos](./methods.md) — `requestReview()` e `canRequestReview()`
+- [Configuração](./config.md) — os campos de `AppReviewConfig`
 
 ## Quando usar App Review
 
 | Você quer… | App Review serve? | Observações |
 |---|---|---|
 | Pedir ao usuário para avaliar o app sem sair dele | ✅ Sim | É o caso de uso principal. A interface é nativa; não abre o navegador. |
-| Enviar o usuário para escrever uma avaliação na página da loja | ⚠️ Às vezes | Defina `webReviewUrl` na [configuração](./config) como alternativa quando o convite no app não estiver disponível. |
+| Enviar o usuário para escrever uma avaliação na página da loja | ⚠️ Às vezes | Defina `webReviewUrl` na [configuração](./config.md) como alternativa quando o convite no app não estiver disponível. |
 | Pedir cinco estrelas ao abrir o app | ❌ Não | Peça uma avaliação honesta, não uma nota específica; os limites padrão de tempo desde a instalação e número de aberturas também se aplicam. |
 | Pedir após cada atualização | ❌ Não | Solicitações repetidas podem ser ignoradas pelo plugin e pela plataforma. |
 | Pedir após uma tarefa concluída | ✅ Sim | Use um marco neutro válido para todos; não filtre por uma nota positiva ou resposta anterior a uma pesquisa. |
@@ -47,7 +47,7 @@ Chame `requestReview()` após um marco neutro, como a conclusão de uma tarefa. 
 
 ## Limites padrão adicionais
 
-Além dos limites da plataforma, o plugin aplica seus próprios intervalos para que você não precise implementá-los. Padrões, alteráveis na [configuração](./config):
+Além dos limites da plataforma, o plugin aplica seus próprios intervalos para que você não precise implementá-los. Padrões, alteráveis na [configuração](./config.md):
 
 | Limite | Padrão | Motivo |
 |---|---|---|
@@ -55,7 +55,7 @@ Além dos limites da plataforma, o plugin aplica seus próprios intervalos para 
 | `minimumDaysSinceLastPrompt` | `90` | O plugin nativo espaça suas próprias solicitações. |
 | `minimumLaunchCount` | `3` | Evita solicitar avaliação logo após a instalação. |
 
-[`canRequestReview()`](./methods#canrequestreview) retorna um objeto com `allowed: false` e `canRequest: false` quando um limite nativo não é atendido. Confira o resultado antes de chamar `requestReview()`.
+[`canRequestReview()`](./methods.md#canrequestreview) retorna um objeto com `allowed: false` e `canRequest: false` quando um limite nativo não é atendido. Confira o resultado antes de chamar `requestReview()`.
 
 ## Modelo de funcionamento
 
@@ -87,7 +87,7 @@ sequenceDiagram
 
 ### Como testar durante o desenvolvimento?
 
-**Android:** use uma versão de teste distribuída pelo Play em um dispositivo real. **iOS:** use uma versão de desenvolvimento em um dispositivo real; o sucesso da solicitação ainda não comprova que a folha apareceu. `debugMode: true` na [configuração](./config) ignora os limites do próprio plugin durante o desenvolvimento, mas não as regras da plataforma.
+**Android:** use uma versão de teste distribuída pelo Play em um dispositivo real. **iOS:** use uma versão de desenvolvimento em um dispositivo real; o sucesso da solicitação ainda não comprova que a folha apareceu. `debugMode: true` na [configuração](./config.md) ignora os limites do próprio plugin durante o desenvolvimento, mas não as regras da plataforma.
 
 ### Por que o convite não aparece no meu dispositivo?
 

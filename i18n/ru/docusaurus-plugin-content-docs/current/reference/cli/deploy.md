@@ -52,9 +52,9 @@ npx native-update deploy ./dist \
 | `-n, --notes <text>` | — | Примечания к выпуску. |
 | `-r, --rollout <n>` | 100 | Начальный процент доставки. |
 | `--min-native <v>` | —; при `--ota-tag` версия из `android/app/build.gradle` | Минимальная версия нативного приложения. |
-| `--payload-type <type>` | `web_bundle` | `web_bundle` для Capacitor/React Native; `assets` для ресурсов Android/Flutter; `dart_aot` для [патча Flutter](./bundle-flutter-patch). |
+| `--payload-type <type>` | `web_bundle` | `web_bundle` для Capacitor/React Native; `assets` для ресурсов Android/Flutter; `dart_aot` для [патча Flutter](./bundle-flutter-patch.md). |
 | `--runtime-keys <keys>` | Соседний `.runtime-keys` | Для `dart_aot`: хеши движков через запятую. |
-| `--signature <file>` | Соседний `.sig` | Отдельная подпись от [`bundle sign`](./bundle-sign); без неё сервер подпишет сохранённым ключом приложения. |
+| `--signature <file>` | Соседний `.sig` | Отдельная подпись от [`bundle sign`](./bundle-sign.md); без неё сервер подпишет сохранённым ключом приложения. |
 | `-w, --wait` | Выключен | Дождаться публикации. |
 | `--ota-tag <prefix>` | — | Добавить счётчик к версии; см. ниже. |
 | `--native-version <v>` | `versionName` из `android/app/build.gradle` | Версия бинарного файла при `--ota-tag`. |

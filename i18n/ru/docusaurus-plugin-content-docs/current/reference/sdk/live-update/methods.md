@@ -10,7 +10,7 @@ last_update:
 
 # Live Update — методы
 
-Все открытые методы Live Update сгруппированы по назначению. Сигнатуры соответствуют `src/definitions.ts` и пакету `native-update` в npm. Методы возвращают `Promise<T>`; ошибка имеет тип `UpdateError` ([коды](./enums#updateerrorcode)). Примеры предполагают предварительный `initialize()`.
+Все открытые методы Live Update сгруппированы по назначению. Сигнатуры соответствуют `src/definitions.ts` и пакету `native-update` в npm. Методы возвращают `Promise<T>`; ошибка имеет тип `UpdateError` ([коды](./enums.md#updateerrorcode)). Примеры предполагают предварительный `initialize()`.
 
 ## Проверка
 
@@ -25,9 +25,9 @@ sync(options?: SyncOptions): Promise<SyncResult>
 | Параметр | Тип | По умолчанию | Назначение |
 |---|---|---|---|
 | `options.channel` | `string` | Настроенный канал | Канал только для этой проверки; не сохраняется. |
-| `options.updateMode` | [`UpdateMode`](./enums#updatemode) | `updateStrategy` | Совместимость; не заставляет нативный `sync()` применять пакет. |
+| `options.updateMode` | [`UpdateMode`](./enums.md#updatemode) | `updateStrategy` | Совместимость; не заставляет нативный `sync()` применять пакет. |
 
-Возвращает [`SyncResult`](./types#syncresult), на нативных платформах обычно `UP_TO_DATE`, `UPDATE_AVAILABLE` или `ERROR`. `UPDATE_AVAILABLE` **не означает установку**. Возможные ошибки: `NETWORK_ERROR`, `SERVER_ERROR`, `TIMEOUT_ERROR`; ошибка проверки пакета может прийти как `status: ERROR`.
+Возвращает [`SyncResult`](./types.md#syncresult), на нативных платформах обычно `UP_TO_DATE`, `UPDATE_AVAILABLE` или `ERROR`. `UPDATE_AVAILABLE` **не означает установку**. Возможные ошибки: `NETWORK_ERROR`, `SERVER_ERROR`, `TIMEOUT_ERROR`; ошибка проверки пакета может прийти как `status: ERROR`.
 
 ### `getLatest()`
 
@@ -35,7 +35,7 @@ sync(options?: SyncOptions): Promise<SyncResult>
 getLatest(): Promise<LatestVersion>
 ```
 
-Только запрашивает у сервера метаданные последнего пакета настроенного канала; ничего не скачивает. [`LatestVersion`](./types#latestversion) содержит `available`, `version`, `url`, `mandatory`, `notes`, `size`, `checksum`, `signature`, `signatureAlgorithm` и при наличии `delta`.
+Только запрашивает у сервера метаданные последнего пакета настроенного канала; ничего не скачивает. [`LatestVersion`](./types.md#latestversion) содержит `available`, `version`, `url`, `mandatory`, `notes`, `size`, `checksum`, `signature`, `signatureAlgorithm` и при наличии `delta`.
 
 ### `checkForUpdate()`
 
@@ -43,7 +43,7 @@ getLatest(): Promise<LatestVersion>
 checkForUpdate(): Promise<CheckForUpdateResult>
 ```
 
-Возвращает сведения `getLatest()` и **текущую** версию устройства, чтобы показать переход «1.0.3 → 1.0.5» без второго запроса. Тип результата — [`CheckForUpdateResult`](./types#checkforupdateresult).
+Возвращает сведения `getLatest()` и **текущую** версию устройства, чтобы показать переход «1.0.3 → 1.0.5» без второго запроса. Тип результата — [`CheckForUpdateResult`](./types.md#checkforupdateresult).
 
 ## Загрузка
 
@@ -66,7 +66,7 @@ download(options: DownloadOptions): Promise<BundleInfo>
 | `options.maxRetries` | `number` | нет | Число повторов для этого вызова. |
 | `options.timeout` | `number` | нет | Время ожидания в миллисекундах. |
 
-Результат — [`BundleInfo`](./types#bundleinfo). Возможные ошибки: `NETWORK_ERROR`, `DOWNLOAD_ERROR`, `CHECKSUM_ERROR`, `SIGNATURE_ERROR`, `STORAGE_ERROR`, `SIZE_LIMIT_EXCEEDED`, `INSECURE_URL`.
+Результат — [`BundleInfo`](./types.md#bundleinfo). Возможные ошибки: `NETWORK_ERROR`, `DOWNLOAD_ERROR`, `CHECKSUM_ERROR`, `SIGNATURE_ERROR`, `STORAGE_ERROR`, `SIZE_LIMIT_EXCEEDED`, `INSECURE_URL`.
 
 ### `downloadUpdate(options?)`
 
@@ -166,7 +166,7 @@ notifyAppReady(): Promise<void>
 current(): Promise<BundleInfo>
 ```
 
-Возвращает активный [`BundleInfo`](./types#bundleinfo). У пакета из бинарного файла `bundleId: 'default'`.
+Возвращает активный [`BundleInfo`](./types.md#bundleinfo). У пакета из бинарного файла `bundleId: 'default'`.
 
 ### `list()`
 
@@ -202,7 +202,7 @@ setUpdateUrl(url: string): Promise<void>
 validateUpdate(options: ValidateOptions): Promise<ValidationResult>
 ```
 
-Повторно проверяет сохранённый пакет перед применением, особенно полезно на устройствах с ослабленной изоляцией. `options` содержит `bundlePath`, ожидаемый `checksum`, необязательные `signature` и `maxSize`. [`ValidationResult`](./types#validationresult) отдельно сообщает `checksumValid`, `signatureValid`, `sizeValid`, `versionValid`.
+Повторно проверяет сохранённый пакет перед применением, особенно полезно на устройствах с ослабленной изоляцией. `options` содержит `bundlePath`, ожидаемый `checksum`, необязательные `signature` и `maxSize`. [`ValidationResult`](./types.md#validationresult) отдельно сообщает `checksumValid`, `signatureValid`, `sizeValid`, `versionValid`.
 
 ### `delete(options)`
 

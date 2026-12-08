@@ -23,7 +23,7 @@ Esta guía utiliza términos de GitHub Actions. Los mismos pasos sirven en otros
 | `NATIVE_UPDATE_TOKEN` | Trabajo de lanzamiento | Token de gestión para `native-update deploy`. |
 | Clave API de la aplicación | Aplicación instalada | Autoriza `/v1/updates/check`; no permite publicar paquetes. |
 
-Guarda la clave privada y el token de gestión en el almacén de secretos de CI. Limita su acceso al trabajo de lanzamiento. La clave pública utilizada por `bundle verify` debe coincidir con la incorporada en la versión de la aplicación a la que se destina el paquete. Rotar la clave exige una nueva versión binaria; consulta [Rotar claves de firma](./rotate-signing-keys).
+Guarda la clave privada y el token de gestión en el almacén de secretos de CI. Limita su acceso al trabajo de lanzamiento. La clave pública utilizada por `bundle verify` debe coincidir con la incorporada en la versión de la aplicación a la que se destina el paquete. Rotar la clave exige una nueva versión binaria; consulta [Rotar claves de firma](./rotate-signing-keys.md).
 
 ## Compila y verifica
 
@@ -61,8 +61,8 @@ No use la clave API de la aplicación como credencial de gestión ni envíe el Z
 ## Más información
 
 - [CLI deploy](/reference/cli/deploy)
-- [Prueba de paquetes durante el desarrollo](./test-bundles-locally)
-- [Revertir un paquete defectuoso](./roll-back-bundle)
+- [Prueba de paquetes durante el desarrollo](./test-bundles-locally.md)
+- [Revertir un paquete defectuoso](./roll-back-bundle.md)
 
 ## Mantenimiento
 

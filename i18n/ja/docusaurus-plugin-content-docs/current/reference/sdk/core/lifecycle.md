@@ -35,7 +35,7 @@ initialize(config: PluginInitConfig): Promise<void>
 
 最初に呼ぶメソッドです。ストレージを準備し、設定を検証し、設定でバックグラウンド更新が有効なら OS のタスク識別子を登録します。プラグインが利用可能になると Promise が完了します。
 
-**引数** — `PluginInitConfig` の各フィールドは[コア — 設定](./config)を参照してください。
+**引数** — `PluginInitConfig` の各フィールドは[コア — 設定](./config.md)を参照してください。
 
 **エラー** — 必須フィールドの欠落や範囲外の値は `INVALID_CONFIG`、アプリの保存領域にアクセスできない場合は `STORAGE_ERROR`。
 

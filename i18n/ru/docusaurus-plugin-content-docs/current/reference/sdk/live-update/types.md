@@ -22,12 +22,12 @@ import type {
 
 ## `SyncOptions`
 
-Необязательный аргумент [`sync()`](./methods#syncoptions). `channel` выбирает канал только для этой проверки. `updateMode` принимается для совместимости, но на Android и iOS не заставляет `sync()` устанавливать пакет.
+Необязательный аргумент [`sync()`](./methods.md#syncoptions). `channel` выбирает канал только для этой проверки. `updateMode` принимается для совместимости, но на Android и iOS не заставляет `sync()` устанавливать пакет.
 
 | Поле | Тип | Обязательно | Назначение |
 |---|---|---|---|
 | `channel` | `string` | нет | Временное переопределение канала. |
-| `updateMode` | [`UpdateMode`](./enums#updatemode) | нет | Временное переопределение `updateStrategy`. |
+| `updateMode` | [`UpdateMode`](./enums.md#updatemode) | нет | Временное переопределение `updateStrategy`. |
 
 ```typescript
 const opts: SyncOptions = { channel: 'beta', updateMode: UpdateMode.IMMEDIATE };
@@ -35,11 +35,11 @@ const opts: SyncOptions = { channel: 'beta', updateMode: UpdateMode.IMMEDIATE };
 
 ## `SyncResult`
 
-Результат [`sync()`](./methods#syncoptions); главное поле — `status`.
+Результат [`sync()`](./methods.md#syncoptions); главное поле — `status`.
 
 | Поле | Тип | Обязательно | Назначение |
 |---|---|---|---|
-| `status` | [`SyncStatus`](./enums#syncstatus) | да | `UP_TO_DATE`, `UPDATE_AVAILABLE`, `UPDATE_INSTALLED` или `ERROR`. |
+| `status` | [`SyncStatus`](./enums.md#syncstatus) | да | `UP_TO_DATE`, `UPDATE_AVAILABLE`, `UPDATE_INSTALLED` или `ERROR`. |
 | `version` | `string` | нет | Версия нового пакета, если применимо. |
 | `description` | `string` | нет | Примечания к выпуску от сервера. |
 | `mandatory` | `boolean` | нет | Сервер пометил обновление обязательным. |
@@ -49,7 +49,7 @@ const opts: SyncOptions = { channel: 'beta', updateMode: UpdateMode.IMMEDIATE };
 
 ## `DownloadOptions`
 
-Обязательный аргумент [`download()`](./methods#downloadoptions), когда нужно самостоятельно выбрать источник пакета.
+Обязательный аргумент [`download()`](./methods.md#downloadoptions), когда нужно самостоятельно выбрать источник пакета.
 
 | Поле | Тип | Обязательно | Назначение |
 |---|---|---|---|
@@ -62,7 +62,7 @@ const opts: SyncOptions = { channel: 'beta', updateMode: UpdateMode.IMMEDIATE };
 
 ## `DownloadUpdateOptions`
 
-Необязательный аргумент [`downloadUpdate()`](./methods#downloadupdateoptions). Без аргумента скачивается последняя версия настроенного канала.
+Необязательный аргумент [`downloadUpdate()`](./methods.md#downloadupdateoptions). Без аргумента скачивается последняя версия настроенного канала.
 
 | Поле | Тип | Обязательно | Назначение |
 |---|---|---|---|
@@ -83,7 +83,7 @@ const opts: SyncOptions = { channel: 'beta', updateMode: UpdateMode.IMMEDIATE };
 | `path` | `string` | да | Путь к распакованному пакету на устройстве. |
 | `downloadTime` | `number` | да | Время завершения загрузки в миллисекундах Unix. |
 | `size` | `number` | да | Размер в байтах. |
-| `status` | [`BundleStatus`](./enums#bundlestatus) | да | `PENDING`, `DOWNLOADING`, `READY`, `ACTIVE` или `FAILED`. |
+| `status` | [`BundleStatus`](./enums.md#bundlestatus) | да | `PENDING`, `DOWNLOADING`, `READY`, `ACTIVE` или `FAILED`. |
 | `checksum` | `string` | да | Проверенная контрольная сумма. |
 | `signature` | `string` | нет | Подпись при наличии. |
 | `verified` | `boolean` | да | Проверка хеша и, если требуется, подписи прошла. |
@@ -91,7 +91,7 @@ const opts: SyncOptions = { channel: 'beta', updateMode: UpdateMode.IMMEDIATE };
 
 ## `DeleteOptions`
 
-Аргумент [`delete()`](./methods#deleteoptions). Задайте хотя бы одно поле; пустой объект ничего не делает.
+Аргумент [`delete()`](./methods.md#deleteoptions). Задайте хотя бы одно поле; пустой объект ничего не делает.
 
 | Поле | Тип | Обязательно | Назначение |
 |---|---|---|---|
@@ -101,7 +101,7 @@ const opts: SyncOptions = { channel: 'beta', updateMode: UpdateMode.IMMEDIATE };
 
 ## `LatestVersion`
 
-Результат [`getLatest()`](./methods#getlatest). Поля кроме `available` заполняются только при наличии обновления.
+Результат [`getLatest()`](./methods.md#getlatest). Поля кроме `available` заполняются только при наличии обновления.
 
 | Поле | Тип | Обязательно | Назначение |
 |---|---|---|---|
@@ -120,7 +120,7 @@ const opts: SyncOptions = { channel: 'beta', updateMode: UpdateMode.IMMEDIATE };
 
 ## `CheckForUpdateResult`
 
-Результат [`checkForUpdate()`](./methods#checkforupdate). Добавляет `currentVersion`, чтобы показать переход «старая → новая» без ещё одного вызова.
+Результат [`checkForUpdate()`](./methods.md#checkforupdate). Добавляет `currentVersion`, чтобы показать переход «старая → новая» без ещё одного вызова.
 
 | Поле | Тип | Обязательно | Назначение |
 |---|---|---|---|
@@ -151,7 +151,7 @@ const opts: SyncOptions = { channel: 'beta', updateMode: UpdateMode.IMMEDIATE };
 
 ## `ValidateOptions`
 
-Аргумент [`validateUpdate()`](./methods#validateupdateoptions) для повторной проверки пакета между загрузкой и применением.
+Аргумент [`validateUpdate()`](./methods.md#validateupdateoptions) для повторной проверки пакета между загрузкой и применением.
 
 | Поле | Тип | Обязательно | Назначение |
 |---|---|---|---|
@@ -162,7 +162,7 @@ const opts: SyncOptions = { channel: 'beta', updateMode: UpdateMode.IMMEDIATE };
 
 ## `ValidationResult`
 
-Результат [`validateUpdate()`](./methods#validateupdateoptions). Поле `details` помогает различить успешную проверку хеша и ошибку подписи.
+Результат [`validateUpdate()`](./methods.md#validateupdateoptions). Поле `details` помогает различить успешную проверку хеша и ошибку подписи.
 
 | Поле | Тип | Обязательно | Назначение |
 |---|---|---|---|

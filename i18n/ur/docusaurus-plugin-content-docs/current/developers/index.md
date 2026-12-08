@@ -2,7 +2,7 @@
 title: "ڈیولپرز کے لیے Native Update"
 sidebar_label: "تعارف"
 description: "رسائی کے ٹوکن اور API، Claude یا ChatGPT جیسی AI ایپ، یا اپنے سرور پر ویب ہکس کے ذریعے ڈیش بورڈ سے باہر اپنی Native Update ایپس، بنڈلز اور مرحلہ وار ترسیل چلائیں۔"
-tags: [developers, api, mcp, webhooks, two-step sign-in]
+topics: [developers, api, mcp, webhooks, two-step sign-in]
 keywords: [native-update api, native-update mcp, native-update webhooks, ota rollout automation, capacitor ota ci]
 last_update:
   date: 2026-11-22

@@ -2,7 +2,6 @@
 slug: native-update-4-0-0
 title: Native Update 4.0.0
 description: "Native Update 4.0.0 کے ریلیز نوٹس: حقیقی delta ترسیل، Capacitor 8 اور موجودہ toolchain کی شرائط، RSA-SHA256 دستخط اور مقفل ترتیب۔"
-tags: [release]
 date: 2026-08-05
 mdx:
   format: md

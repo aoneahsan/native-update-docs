@@ -2,7 +2,7 @@
 title: رموز الوصول ومفاتيح التطبيقات
 sidebar_label: رموز الوصول
 description: نوعا بيانات الاعتماد في Native Update. يُضمّن مفتاح nu_app_ في التطبيق لفحص التحديثات؛ ويدير رمز nu_pat_ تطبيقاتك عبر API ويبقى على خادمك أو في نظام التكامل المستمر.
-tags: [developers, api, access tokens, app keys, security]
+topics: [developers, api, access tokens, app keys, security]
 keywords: [nu_pat_ token, nu_app_ key, رمز وصول native-update, مفتاح API لـnative-update]
 last_update:
   date: 2026-11-22

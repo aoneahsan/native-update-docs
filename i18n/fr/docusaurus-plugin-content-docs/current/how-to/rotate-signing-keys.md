@@ -41,7 +41,7 @@ npx native-update bundle verify ./update-bundles/bundle-test.signed.zip \
   --key ~/.secrets/native-update/my-app-next/public-*.pem
 ```
 
-Utilisez ensuite un canal de test et un appareil portant ce binaire pour vérifier, télécharger et appliquer le bundle. Confirmez qu’un ancien binaire ne reçoit jamais un bundle signé avec la nouvelle clé. Voir [Tester les bundles en développement](./test-bundles-locally) et [Présentation de la sécurité](/reference/sdk/security/overview).
+Utilisez ensuite un canal de test et un appareil portant ce binaire pour vérifier, télécharger et appliquer le bundle. Confirmez qu’un ancien binaire ne reçoit jamais un bundle signé avec la nouvelle clé. Voir [Tester les bundles en développement](./test-bundles-locally.md) et [Présentation de la sécurité](/reference/sdk/security/overview).
 
 ## Maintenance
 

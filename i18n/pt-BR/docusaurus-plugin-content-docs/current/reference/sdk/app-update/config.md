@@ -44,7 +44,7 @@ A ponte Android guarda a configuração aninhada, mas o Google Play decide se h�
 
 Chame `getAppUpdateInfo()` explicitamente ao abrir ou retomar o aplicativo. Se seu produto exige um binário mais recente, aplique essa regra no aplicativo e ofereça `performImmediateUpdate()` quando o Play permitir ou `openAppStore({ appId })` para abrir a loja correta. Os campos acima não criam por si só uma exigência de atualização.
 
-Consulte [Métodos do App Update](./methods) e [estratégias de atualização](../../../concepts/update-strategies-compared).
+Consulte [Métodos do App Update](./methods.md) e [estratégias de atualização](../../../concepts/update-strategies-compared.md).
 
 ## Manutenção
 

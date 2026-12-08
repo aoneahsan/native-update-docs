@@ -113,7 +113,7 @@ curl https://your-backend.example.com/api/v1/updates/check \
 ## 関連資料
 
 - [SDKリファレンス → Live Update → メソッド → reset](/reference/sdk/live-update/methods#reset) — アプリ本体に同梱されたバンドルへ戻します。
-- [リリースチャネルの管理](./manage-channels) — ほかの利用者群に影響を与えず、一つの群への新規配信を止められます。
+- [リリースチャネルの管理](./manage-channels.md) — ほかの利用者群に影響を与えず、一つの群への新規配信を止められます。
 
 ## 保守担当
 

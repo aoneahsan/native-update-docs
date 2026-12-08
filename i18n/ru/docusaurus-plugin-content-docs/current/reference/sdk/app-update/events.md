@@ -132,7 +132,7 @@ interface AppUpdateFailedEvent {
 
 ## `appUpdateNotificationClicked`
 
-Пользователь нажал системное уведомление SDK. Актуально при включённых [фоновых обновлениях](../background-update/overview) и уведомлениях. Данных у события нет.
+Пользователь нажал системное уведомление SDK. Актуально при включённых [фоновых обновлениях](../background-update/overview.md) и уведомлениях. Данных у события нет.
 
 ## `appUpdateInstallClicked`
 

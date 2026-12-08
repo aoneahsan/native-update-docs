@@ -140,7 +140,7 @@ if (eligibility.canRequest) {
 
 ## Настройки
 
-`configure()` принимает вложенный `UpdateConfig` с необязательным разделом для каждой возможности: `liveUpdate`, `appUpdate`, `appReview`, `backgroundUpdate`, `security`. Плоский `PluginInitConfig` передаётся в `initialize()`; полный перечень полей приведён в `src/definitions.ts` и [руководстве по конфигурации](https://nativeupdate-docs.aoneahsan.com/reference/sdk/core/config).
+`configure()` принимает вложенный `UpdateConfig` с необязательным разделом для каждой возможности: `liveUpdate`, `appUpdate`, `appReview`, `backgroundUpdate`, `security`. Плоский `PluginInitConfig` передаётся в `initialize()`; полный перечень полей приведён в `src/definitions.ts` и [руководстве по конфигурации](https://nativeupdate-docs.aoneahsan.com/reference/sdk/core/config/).
 
 | Поле `LiveUpdateConfig` | Назначение |
 |---|---|
@@ -196,7 +196,7 @@ const stateListener = await NativeUpdate.addListener('updateStateChanged', (even
 
 ## Требования к серверу
 
-Самый простой путь — [хостируемый Native Update](https://nativeupdate.aoneahsan.com): зарегистрируйте приложение в бесплатной панели, загрузите пакеты и получите `serverUrl` и API-ключ. Собственный сервер должен реализовать [контракт](https://nativeupdate-docs.aoneahsan.com/backend/overview).
+Самый простой путь — [хостируемый Native Update](https://nativeupdate.aoneahsan.com): зарегистрируйте приложение в бесплатной панели, загрузите пакеты и получите `serverUrl` и API-ключ. Собственный сервер должен реализовать [контракт](https://nativeupdate-docs.aoneahsan.com/backend/overview/).
 
 ### `GET {serverUrl}/v1/updates/check?channel={channel}`
 
@@ -350,11 +350,11 @@ npx native-update jobs status 01hq2xk8... --wait
 
 ### Android
 
-Gradle-конфигурация плагина включает Google Play App Update и Play Review. Не добавляйте старый `com.google.android.play:core`. Для фоновых проверок сверьте итоговые разрешения и настройку worker с [руководством по Android](https://nativeupdate-docs.aoneahsan.com/platforms/android).
+Gradle-конфигурация плагина включает Google Play App Update и Play Review. Не добавляйте старый `com.google.android.play:core`. Для фоновых проверок сверьте итоговые разрешения и настройку worker с [руководством по Android](https://nativeupdate-docs.aoneahsan.com/platforms/android/).
 
 ### iOS
 
-Переходы в магазин и запросы отзывов используют нативные API. Для фоновых проверок добавьте `BGTaskSchedulerPermittedIdentifiers` и возможность Background fetch в приложение; см. [руководство по iOS](https://nativeupdate-docs.aoneahsan.com/platforms/ios).
+Переходы в магазин и запросы отзывов используют нативные API. Для фоновых проверок добавьте `BGTaskSchedulerPermittedIdentifiers` и возможность Background fetch в приложение; см. [руководство по iOS](https://nativeupdate-docs.aoneahsan.com/platforms/ios/).
 
 ### Веб
 
@@ -410,7 +410,7 @@ async function handleTaskComplete() {
 ## Ссылки
 
 - [Полная документация](https://nativeupdate-docs.aoneahsan.com/)
-- [Справочник API](https://nativeupdate-docs.aoneahsan.com/reference/sdk/live-update/methods)
-- [Пример первого OTA-обновления](https://nativeupdate-docs.aoneahsan.com/tutorials/first-ota-update)
-- [Справочник CLI](https://nativeupdate-docs.aoneahsan.com/reference/cli/overview)
-- [Руководство по безопасности](https://nativeupdate-docs.aoneahsan.com/concepts/security-model)
+- [Справочник API](https://nativeupdate-docs.aoneahsan.com/reference/sdk/live-update/methods/)
+- [Пример первого OTA-обновления](https://nativeupdate-docs.aoneahsan.com/tutorials/first-ota-update/)
+- [Справочник CLI](https://nativeupdate-docs.aoneahsan.com/reference/cli/overview/)
+- [Руководство по безопасности](https://nativeupdate-docs.aoneahsan.com/concepts/security-model/)

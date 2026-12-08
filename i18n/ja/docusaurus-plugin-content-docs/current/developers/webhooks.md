@@ -1,7 +1,7 @@
 ---
 title: Webhook
 description: ビルド、アプリ、アプリキーの変更時に Native Update がサーバーへ送る署名付き POST。イベントの例、Node と PHP での署名検証、再試行、停止、拒否されるアドレスを説明します。
-tags: [developers, webhooks, standard webhooks]
+topics: [developers, webhooks, standard webhooks]
 keywords: [native-update Webhook, OTA Webhook, ビルド配信 Webhook, Standard Webhooks Node 検証, Standard Webhooks PHP 検証]
 last_update:
   date: 2026-11-22

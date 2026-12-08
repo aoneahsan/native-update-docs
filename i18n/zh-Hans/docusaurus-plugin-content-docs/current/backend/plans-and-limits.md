@@ -41,4 +41,4 @@ if (result.held) {
 }
 ```
 
-暂停期间 `available` 保持为 `false`，因此不会下载。较旧的插件把同一响应视为“没有更新”。传输格式见 [API 契约](./api-contract)。
+暂停期间 `available` 保持为 `false`，因此不会下载。较旧的插件把同一响应视为“没有更新”。传输格式见 [API 契约](./api-contract.md)。

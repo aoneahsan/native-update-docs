@@ -1,7 +1,7 @@
 ---
 title: Webhooks
 description: Native Update envía peticiones POST firmadas cuando cambian versiones, aplicaciones o claves. Eventos, verificación, reintentos y registros.
-tags: [desarrolladores, webhooks, standard webhooks]
+topics: [desarrolladores, webhooks, standard webhooks]
 keywords: [webhooks de native-update, eventos OTA, verificar firma Node, verificar firma PHP]
 last_update:
   date: 2026-11-22

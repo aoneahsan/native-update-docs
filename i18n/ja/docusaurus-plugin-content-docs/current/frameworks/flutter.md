@@ -110,7 +110,7 @@ npx native-update deploy patch.zip --app 550e8400-e29b-41d4-a716-446655440000 --
 
 動作の要点は次のとおりです。
 
-- **パッチごとに1つのエンジン。** [`bundle flutter-patch`](../reference/cli/bundle-flutter-patch)はAPKの`libflutter.so`のSHA-256を`patch.zip.runtime-keys`へ記録します。サーバーは同じエンジンを使う端末だけにパッチを提示し、ほかには`RUNTIME_MISMATCH`を返します。Flutterのアップグレード後は先に新しいAPKを公開してください。
+- **パッチごとに1つのエンジン。** [`bundle flutter-patch`](../reference/cli/bundle-flutter-patch.md)はAPKの`libflutter.so`のSHA-256を`patch.zip.runtime-keys`へ記録します。サーバーは同じエンジンを使う端末だけにパッチを提示し、ほかには`RUNTIME_MISMATCH`を返します。Flutterのアップグレード後は先に新しいAPKを公開してください。
 - **差分ではなくプログラム全体。** パッチにはコンパイル済みDartコードがすべて含まれます。どのAPKのインストールでも、`versionCode`と`versionName`が同じ場合も、以前のパッチは使われなくなります。パッチは元になったAPKより長く残りません。
 - **アセットバンドルと同じ検証。** エンジン起動前にSHA-256とRSA-SHA256を検証し、`notifyAppReady()`が呼ばれない起動が2回続くと戻します。失敗したバージョンをその端末に再提示しません。
 - `NativeUpdate.codeUpdatesActive()`で、現在実行中のDartコードがパッチ由来かどうかを確認できます。

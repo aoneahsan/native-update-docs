@@ -25,7 +25,7 @@ import type { ReviewResult, CanRequestReviewResult } from 'native-update';
 canRequestReview(): Promise<CanRequestReviewResult>
 ```
 
-事前に軽く確認するメソッドです。[設定](./config)にある、プラグイン側の**すべての**間隔制限を満たしているか返します。プラットフォームは呼び出さないため、Appleの365日あたり3回の制限に達しているかは分かりません。
+事前に軽く確認するメソッドです。[設定](./config.md)にある、プラグイン側の**すべての**間隔制限を満たしているか返します。プラットフォームは呼び出さないため、Appleの365日あたり3回の制限に達しているかは分かりません。
 
 **戻り値：** [`CanRequestReviewResult`](#canrequestreviewresult)。
 
@@ -122,7 +122,7 @@ void maybeAskForReview().catch(() => {}); // タスクを妨げない
 | `CONDITIONS_NOT_MET` | プラグイン側の間隔制限により拒否された | 静かに省き、制限を尊重します。 |
 | `QUOTA_EXCEEDED` | 一部のプラットフォームが内部の上限到達を返した | 静かに省きます。上限は時間とともにリセットされます。 |
 
-全コードは[エラーコードのリファレンス](../security/error-codes)にあります。
+全コードは[エラーコードのリファレンス](../security/error-codes.md)にあります。
 
 ---
 

@@ -2,7 +2,6 @@
 slug: native-update-4-1-1
 title: Native Update 4.1.1
 description: "Native Update 4.1.1 发布说明：更新 Capacitor 8、CLI、构建、Lint 和测试依赖，公共插件 API 不变。"
-tags: [release]
 date: 2026-10-21
 mdx:
   format: md

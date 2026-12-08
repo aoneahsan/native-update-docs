@@ -73,15 +73,15 @@ apiKey: 'nu_app_…'
 
 ### `channel`
 
-वैकल्पिक `string`; सर्वर का प्रचलित डिफ़ॉल्ट `'production'` है; SDK नामों की सूची लागू नहीं करता। आम नाम `production`, `staging`, `beta`, `dev`। चलते ऐप में [`setChannel()`](./methods#setchannel) से बदल सकते हैं।
+वैकल्पिक `string`; सर्वर का प्रचलित डिफ़ॉल्ट `'production'` है; SDK नामों की सूची लागू नहीं करता। आम नाम `production`, `staging`, `beta`, `dev`। चलते ऐप में [`setChannel()`](./methods.md#setchannel) से बदल सकते हैं।
 
 ### `autoUpdate`
 
-वैकल्पिक `boolean`; डिफ़ॉल्ट `false`। संगतता के लिए रखा गया है। Android/iOS का `sync()` मान कुछ भी हो, केवल जाँचता है। इंस्टॉल करने के लिए [`checkForUpdate()`](./methods#checkforupdate), [`downloadUpdate()`](./methods#downloadupdateoptions), [`applyUpdate()`](./methods#applyupdatebundleid) स्पष्ट रूप से चलाएँ। इसे `false` रखकर डाउनलोड का समय खुद चुनें।
+वैकल्पिक `boolean`; डिफ़ॉल्ट `false`। संगतता के लिए रखा गया है। Android/iOS का `sync()` मान कुछ भी हो, केवल जाँचता है। इंस्टॉल करने के लिए [`checkForUpdate()`](./methods.md#checkforupdate), [`downloadUpdate()`](./methods.md#downloadupdateoptions), [`applyUpdate()`](./methods.md#applyupdatebundleid) स्पष्ट रूप से चलाएँ। इसे `false` रखकर डाउनलोड का समय खुद चुनें।
 
 ### `updateStrategy`
 
-वैकल्पिक [`UpdateStrategy`](./enums#updatestrategy); डिफ़ॉल्ट `'background'`। संगतता सेटिंग। मौजूदा नेटिव `sync()` उपलब्धता जाँचता है; इस मान से बंडल लागू नहीं होता। Foreground प्रवाह में डाउनलोड और `applyUpdate()` तय करें।
+वैकल्पिक [`UpdateStrategy`](./enums.md#updatestrategy); डिफ़ॉल्ट `'background'`। संगतता सेटिंग। मौजूदा नेटिव `sync()` उपलब्धता जाँचता है; इस मान से बंडल लागू नहीं होता। Foreground प्रवाह में डाउनलोड और `applyUpdate()` तय करें।
 
 ### `publicKey`
 
@@ -93,7 +93,7 @@ PEM में RSA public key की `string`; `requireSignature: true` पर �
 
 ### `checksumAlgorithm`
 
-वैकल्पिक [`ChecksumAlgorithm`](./enums#checksumalgorithm); डिफ़ॉल्ट `'SHA-256'`। बंडल अखंडता की जाँच; बंडल metadata के checksum से मेल रखें। कच्चे ZIP bytes पर RSA-SHA256 हस्ताक्षर अलग जाँच है।
+वैकल्पिक [`ChecksumAlgorithm`](./enums.md#checksumalgorithm); डिफ़ॉल्ट `'SHA-256'`। बंडल अखंडता की जाँच; बंडल metadata के checksum से मेल रखें। कच्चे ZIP bytes पर RSA-SHA256 हस्ताक्षर अलग जाँच है।
 
 ### `checkInterval`
 
@@ -105,11 +105,11 @@ PEM में RSA public key की `string`; `requireSignature: true` पर �
 
 ### `mandatoryInstallMode`
 
-वैकल्पिक [`InstallMode`](./enums#updatemode); डिफ़ॉल्ट `'immediate'`। संगतता सेटिंग। मौजूदा नेटिव `sync()` अनिवार्य अपडेट को जबरन लागू या reload नहीं करता। ऐप अपना अनिवार्य अपडेट प्रवाह लागू करे और डाउनलोड किया बंडल स्पष्ट रूप से लगाए।
+वैकल्पिक [`InstallMode`](./enums.md#updatemode); डिफ़ॉल्ट `'immediate'`। संगतता सेटिंग। मौजूदा नेटिव `sync()` अनिवार्य अपडेट को जबरन लागू या reload नहीं करता। ऐप अपना अनिवार्य अपडेट प्रवाह लागू करे और डाउनलोड किया बंडल स्पष्ट रूप से लगाए।
 
 ### `optionalInstallMode`
 
-वैकल्पिक [`InstallMode`](./enums#updatemode); डिफ़ॉल्ट `'on_next_restart'`। संगतता सेटिंग। मौजूदा नेटिव `sync()` वैकल्पिक अपडेट stage या लागू नहीं करता; ऐप डाउनलोड और लागू करने का समय चुनता है।
+वैकल्पिक [`InstallMode`](./enums.md#updatemode); डिफ़ॉल्ट `'on_next_restart'`। संगतता सेटिंग। मौजूदा नेटिव `sync()` वैकल्पिक अपडेट stage या लागू नहीं करता; ऐप डाउनलोड और लागू करने का समय चुनता है।
 
 ### `maxBundleSize`
 

@@ -12,7 +12,7 @@ last_update:
 
 **L’API Live Update de `native-update` livre des bundles web aux applications Capacitor installées, sans reconstruire le binaire pour chaque changement compatible.** C’est l’un des quatre ensembles fonctionnels du plugin, avec App Update, App Review et Background Updates. Il comprend les méthodes de vérification, de téléchargement, d’application et de retour à une version précédente.
 
-Pour les signatures et paramètres complets, consultez les [méthodes](./methods), les [types](./types), les [énumérations](./enums), les [événements](./events) et la [configuration](./config).
+Pour les signatures et paramètres complets, consultez les [méthodes](./methods.md), les [types](./types.md), les [énumérations](./enums.md), les [événements](./events.md) et la [configuration](./config.md).
 
 ## Quand utiliser Live Update ?
 
@@ -39,7 +39,7 @@ stateDiagram-v2
     Active --> [*]: reset() revient au bundle d’origine
 ```
 
-Un bundle local passe par des états décrits dans les [énumérations](./enums#bundlestatus). Les méthodes lisent cet état, l’avancent ou rétablissent un bundle précédent.
+Un bundle local passe par des états décrits dans les [énumérations](./enums.md#bundlestatus). Les méthodes lisent cet état, l’avancent ou rétablissent un bundle précédent.
 
 ## Parcours d’une version
 
@@ -63,7 +63,7 @@ Un bundle local passe par des états décrits dans les [énumérations](./enums#
 
 ## Conditions de production
 
-1. **Un bundle signé.** Activez `requireSignature: true` et fournissez `publicKey` dans la [configuration](./config). Réservez les bundles non signés au développement explicite.
+1. **Un bundle signé.** Activez `requireSignature: true` et fournissez `publicKey` dans la [configuration](./config.md). Réservez les bundles non signés au développement explicite.
 2. **`notifyAppReady()` après le premier rendu utile.** Sans cet appel, des démarrages non confirmés peuvent déclencher le retour automatique.
 3. **HTTPS pour `serverUrl`.** Une URL HTTP est refusée en production ; la configuration réseau du système compte aussi.
 
@@ -75,7 +75,7 @@ Le package npm peut être utilisé dans vos applications sous la [licence Native
 
 ### Quelle taille peut avoir un bundle ?
 
-La valeur initiale de `maxBundleSize` est 100 Mo ; celle de `maxUncompressedBundleSize`, 500 Mo. Modifiez-les dans la [configuration](./config) et tenez compte du réseau des appareils visés.
+La valeur initiale de `maxBundleSize` est 100 Mo ; celle de `maxUncompressedBundleSize`, 500 Mo. Modifiez-les dans la [configuration](./config.md) et tenez compte du réseau des appareils visés.
 
 ### Puis-je livrer du code natif ?
 
@@ -95,7 +95,7 @@ Le SDK n’impose aucune liste. `production`, `staging`, `beta` et `dev` sont de
 
 ### Puis-je utiliser un émulateur ?
 
-Pour les essais, réglez `allowEmulator: true` dans la [configuration](./config). La valeur initiale est `false`.
+Pour les essais, réglez `allowEmulator: true` dans la [configuration](./config.md). La valeur initiale est `false`.
 
 <div className="nu-author-card">
 Référence de l’équipe Native Update. Les types sont définis dans <code>src/definitions.ts</code>. Une divergence ? <a href="https://nativeupdate.aoneahsan.com/contact">Écrivez-nous</a>.

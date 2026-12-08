@@ -20,18 +20,18 @@ import type { AppUpdateInfo, OpenAppStoreOptions } from 'native-update';
 
 ## `AppUpdateInfo` {#appupdateinfo}
 
-[`getAppUpdateInfo()`](./methods#getappupdateinfo)の結果です。基盤となるPlay CoreやiTunesの照会APIが特定の条件でしか値を返さないため、多くのフィールドは省略可能です。
+[`getAppUpdateInfo()`](./methods.md#getappupdateinfo)の結果です。基盤となるPlay CoreやiTunesの照会APIが特定の条件でしか値を返さないため、多くのフィールドは省略可能です。
 
 | フィールド | 型 | 必須 | 説明 |
 |---|---|---|---|
 | `updateAvailable` | `boolean` | はい | ストアに新しいアプリ本体のバージョンがあれば`true`。 |
 | `currentVersion` | `string` | はい | プラットフォームが報告する、現在インストールされているアプリ本体のバージョン。 |
 | `availableVersion` | `string` | いいえ | AndroidはPlayで利用可能なバージョン**コード**を文字列で返します。iOSは更新がある場合にApp Storeのバージョン文字列を返します。 |
-| `updatePriority` | `number` | いいえ | AndroidはPlayの優先度0～5を返します。iOSでは、入れ子の`minimumVersion`をインストール済み版が下回ると5を返すことがあり、それ以外は省略されます。[設定](./config)を参照。 |
+| `updatePriority` | `number` | いいえ | AndroidはPlayの優先度0～5を返します。iOSでは、入れ子の`minimumVersion`をインストール済み版が下回ると5を返すことがあり、それ以外は省略されます。[設定](./config.md)を参照。 |
 | `immediateUpdateAllowed` | `boolean` | いいえ | Android：優先度と公開からの経過時間の条件を満たし、`performImmediateUpdate()`を実行できる場合は`true`。iOSとWebでは常に`false`。 |
 | `flexibleUpdateAllowed` | `boolean` | いいえ | Android：`startFlexibleUpdate()`が許可される場合は`true`。iOSとWebでは常に`false`。 |
 | `clientVersionStalenessDays` | `number` | いいえ | 利用者がインストールしているバージョンが最新版でなくなってからの日数。「アプリがN日遅れています」のような表示に使えます。 |
-| `installStatus` | [`InstallStatus`](./events#installstatus) | いいえ | フレキシブル更新の処理中に設定されます。 |
+| `installStatus` | [`InstallStatus`](./events.md#installstatus) | いいえ | フレキシブル更新の処理中に設定されます。 |
 | `bytesDownloaded` | `number` | いいえ | 進行中のフレキシブル更新で、ダウンロード済みの累計バイト数。 |
 | `totalBytesToDownload` | `number` | いいえ | 進行中のフレキシブル更新でダウンロードする総バイト数。 |
 
@@ -70,7 +70,7 @@ function chooseFlow(info: AppUpdateInfo, platform: 'ios' | 'android' | 'web') {
 
 ## `OpenAppStoreOptions`
 
-[`openAppStore()`](./methods#openappstore)に渡せる省略可能な引数です。関連アプリのストアページを開く場合など、行き先を指定できます。ネイティブの既定値はプラットフォームごとに異なります。[設定](./config)を参照してください。
+[`openAppStore()`](./methods.md#openappstore)に渡せる省略可能な引数です。関連アプリのストアページを開く場合など、行き先を指定できます。ネイティブの既定値はプラットフォームごとに異なります。[設定](./config.md)を参照してください。
 
 | フィールド | 型 | 必須 | 説明 |
 |---|---|---|---|

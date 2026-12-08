@@ -116,13 +116,13 @@ Next steps:
 
 ## Inclua a assinatura nos metadados da compilação {#important-provide-the-signature-in-build-metadata}
 
-Mantenha o `.sig` ao lado do ZIP assinado ao executar `native-update deploy`. A CLI o lê automaticamente ou aceita um caminho explícito em `--signature`. O serviço hospedado armazena o valor da assinatura na compilação e o devolve nos metadados da verificação de atualização. Um backend próprio deve fazer o mesmo; ele não precisa servir um arquivo `.sig` separado. O servidor que [`backend create`](./backend-create) gera assina cada envio por conta própria e devolve a assinatura na consulta.
+Mantenha o `.sig` ao lado do ZIP assinado ao executar `native-update deploy`. A CLI o lê automaticamente ou aceita um caminho explícito em `--signature`. O serviço hospedado armazena o valor da assinatura na compilação e o devolve nos metadados da verificação de atualização. Um backend próprio deve fazer o mesmo; ele não precisa servir um arquivo `.sig` separado. O servidor que [`backend create`](./backend-create.md) gera assina cada envio por conta própria e devolve a assinatura na consulta.
 
 Se a verificação de assinatura for obrigatória e os metadados não tiverem uma assinatura válida, o dispositivo rejeita o pacote.
 
 ## Fluxo recomendado {#recommended-workflow}
 
-Depois de assinar, execute [`bundle verify`](./bundle-verify) com a chave **pública** correspondente em CI. Isso detecta pares de chaves incompatíveis antes de chegarem ao dispositivo:
+Depois de assinar, execute [`bundle verify`](./bundle-verify.md) com a chave **pública** correspondente em CI. Isso detecta pares de chaves incompatíveis antes de chegarem ao dispositivo:
 
 ```bash
 npx native-update bundle sign ./bundle.zip --key ./keys/private.pem

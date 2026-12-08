@@ -143,7 +143,7 @@ e -l objc -- (void)[[BGTaskScheduler sharedScheduler] _simulateLaunchForTaskWith
 
 ## Дальше
 
-[Руководство по Android](./android), [обзор фоновых проверок](/reference/sdk/background-update/overview) и [обзор App Review](/reference/sdk/app-review/overview).
+[Руководство по Android](./android.md), [обзор фоновых проверок](/reference/sdk/background-update/overview) и [обзор App Review](/reference/sdk/app-review/overview).
 
 ## Сопровождение
 

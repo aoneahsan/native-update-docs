@@ -105,7 +105,7 @@ npx native-update bundle flutter-patch build/app/outputs/flutter-apk/app-release
 npx native-update deploy patch.zip --app 550e8400-e29b-41d4-a716-446655440000 --version 1.0.2 --payload-type dart_aot --wait
 ```
 
-- **Un motor por parche:** [`bundle flutter-patch`](../reference/cli/bundle-flutter-patch) guarda el SHA-256 de `libflutter.so` en `patch.zip.runtime-keys`. El servidor solo ofrece el parche a ese motor y devuelve `RUNTIME_MISMATCH` a los demás. Tras actualizar Flutter, publique primero un APK nuevo.
+- **Un motor por parche:** [`bundle flutter-patch`](../reference/cli/bundle-flutter-patch.md) guarda el SHA-256 de `libflutter.so` en `patch.zip.runtime-keys`. El servidor solo ofrece el parche a ese motor y devuelve `RUNTIME_MISMATCH` a los demás. Tras actualizar Flutter, publique primero un APK nuevo.
 - **Programa completo:** el parche contiene todo el código Dart compilado, no una diferencia. Cualquier instalación de APK lo retira, incluso si mantiene `versionCode` y `versionName`.
 - **Las mismas comprobaciones:** SHA-256 y RSA-SHA256 antes de iniciar el motor, rollback tras dos inicios sin `notifyAppReady()`, y bloqueo de la versión que falló para ese dispositivo.
 - `NativeUpdate.codeUpdatesActive()` indica si el código Dart activo procede de un parche.

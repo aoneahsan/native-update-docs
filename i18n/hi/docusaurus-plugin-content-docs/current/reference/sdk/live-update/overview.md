@@ -14,11 +14,11 @@ last_update:
 
 पहले यहाँ से अवधारणा समझें; पूरा संदर्भ इन पृष्ठों पर है:
 
-- [विधियाँ](./methods) — हर सार्वजनिक विधि का TypeScript हस्ताक्षर, पैरामीटर, परिणाम, त्रुटियाँ और उदाहरण
-- [प्रकार](./types) — `BundleInfo`, `SyncOptions`, `SyncResult`, `DownloadOptions` आदि
-- [Enum](./enums) — `UpdateStrategy`, `UpdateMode`, `BundleStatus`, `SyncStatus`, `ChecksumAlgorithm`
-- [इवेंट](./events) — `downloadProgress`, `updateStateChanged`
-- [कॉन्फ़िगरेशन](./config) — `LiveUpdateConfig` के हर फ़ील्ड का विवरण
+- [विधियाँ](./methods.md) — हर सार्वजनिक विधि का TypeScript हस्ताक्षर, पैरामीटर, परिणाम, त्रुटियाँ और उदाहरण
+- [प्रकार](./types.md) — `BundleInfo`, `SyncOptions`, `SyncResult`, `DownloadOptions` आदि
+- [Enum](./enums.md) — `UpdateStrategy`, `UpdateMode`, `BundleStatus`, `SyncStatus`, `ChecksumAlgorithm`
+- [इवेंट](./events.md) — `downloadProgress`, `updateStateChanged`
+- [कॉन्फ़िगरेशन](./config.md) — `LiveUpdateConfig` के हर फ़ील्ड का विवरण
 
 ## Live Update कब इस्तेमाल करें {#when-to-use-live-update}
 
@@ -49,7 +49,7 @@ stateDiagram-v2
     Active --> [*]: reset() से मूल बंडल पर वापसी
 ```
 
-डिवाइस पर हर बंडल पाँच स्थितियों में से एक में होता है ([Enum](./enums#bundlestatus) पृष्ठ पर परिभाषाएँ)। विधियाँ स्थिति पढ़ती हैं, उसे आगे बढ़ाती हैं या पिछली स्थिति पर लौटाती हैं।
+डिवाइस पर हर बंडल पाँच स्थितियों में से एक में होता है ([Enum](./enums.md#bundlestatus) पृष्ठ पर परिभाषाएँ)। विधियाँ स्थिति पढ़ती हैं, उसे आगे बढ़ाती हैं या पिछली स्थिति पर लौटाती हैं।
 
 ## जीवनचक्र सरल भाषा में {#the-lifecycle-in-plain-english}
 
@@ -77,7 +77,7 @@ stateDiagram-v2
 
 Production में ये तीन बातें अनिवार्य हैं:
 
-1. **हस्ताक्षर किया हुआ बंडल।** [कॉन्फ़िगरेशन](./config) में `requireSignature: true` और `publicKey` रखें। बिना हस्ताक्षर बंडल केवल development में उपयोगी हैं।
+1. **हस्ताक्षर किया हुआ बंडल।** [कॉन्फ़िगरेशन](./config.md) में `requireSignature: true` और `publicKey` रखें। बिना हस्ताक्षर बंडल केवल development में उपयोगी हैं।
 2. **पहली सार्थक rendering के बाद `notifyAppReady()`।** इसके बिना नया बंडल असफल शुरुआत माना जा सकता है और बार-बार असफल cold start के बाद rollback हो सकता है।
 3. **`serverUrl` के लिए HTTPS।** साधारण HTTP शुरुआत में अस्वीकार होता है। iOS App Transport Security भी अनुरोध रोकता; प्लगइन हर प्लेटफ़ॉर्म पर एक समान त्रुटि देता है।
 
@@ -94,7 +94,7 @@ SDK में किसी तीसरे पक्ष को डेटा भ�
 
 ### बंडल कितना बड़ा हो सकता है? {#how-big-can-a-bundle-be}
 
-डिफ़ॉल्ट `maxBundleSize` 100 MB और `maxUncompressedBundleSize` 500 MB हैं; दोनों [Live Update कॉन्फ़िगरेशन](./config) में बदले जा सकते हैं। OTA रिलीज़ की सामग्री तय करते समय उपयोगकर्ताओं के नेटवर्क की स्थिति भी देखें।
+डिफ़ॉल्ट `maxBundleSize` 100 MB और `maxUncompressedBundleSize` 500 MB हैं; दोनों [Live Update कॉन्फ़िगरेशन](./config.md) में बदले जा सकते हैं। OTA रिलीज़ की सामग्री तय करते समय उपयोगकर्ताओं के नेटवर्क की स्थिति भी देखें।
 
 ### क्या Live Update से नेटिव कोड भेज सकता हूँ? {#can-i-push-native-code-via-live-update}
 
@@ -114,7 +114,7 @@ SDK चैनल नामों की निश्चित सूची ल�
 
 ### क्या emulator/simulator में अपडेट कर सकता हूँ? {#can-i-update-on-emulators-simulators}
 
-परीक्षण के लिए [कॉन्फ़िगरेशन](./config) में `allowEmulator: true` रखें। डिफ़ॉल्ट `false` है।
+परीक्षण के लिए [कॉन्फ़िगरेशन](./config.md) में `allowEmulator: true` रखें। डिफ़ॉल्ट `false` है।
 
 ---
 

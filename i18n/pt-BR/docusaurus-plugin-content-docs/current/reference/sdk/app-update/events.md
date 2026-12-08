@@ -164,7 +164,7 @@ interface AppUpdateFailedEvent {
 
 ## `appUpdateNotificationClicked` {#appupdatenotificationclicked}
 
-Emitido quando a pessoa toca numa notificação do sistema publicada pelo SDK. Só é relevante se você ativar [Atualizações em segundo plano](../background-update/overview) e optar pelas notificações de atualização. O evento não carrega dados: sua emissão é o sinal.
+Emitido quando a pessoa toca numa notificação do sistema publicada pelo SDK. Só é relevante se você ativar [Atualizações em segundo plano](../background-update/overview.md) e optar pelas notificações de atualização. O evento não carrega dados: sua emissão é o sinal.
 
 ---
 

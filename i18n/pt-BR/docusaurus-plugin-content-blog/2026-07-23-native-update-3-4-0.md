@@ -2,7 +2,6 @@
 slug: native-update-3-4-0
 title: Native Update 3.4.0
 description: "Notas da versão Native Update 3.4.0: ciclo completo do aplicativo pela API pública de gerenciamento, escopo all_apps e novos comandos CLI."
-tags: [release]
 date: 2026-07-23
 mdx:
   format: md

@@ -1,7 +1,7 @@
 ---
 title: 2段階ログイン
 description: Native Updateアカウントで2段階ログインを有効にし、10個のリカバリーコードを保管する方法。任意の7日間のブラウザー記憶と、引き続きコードが必要な操作を説明します。
-tags: [developers, security, two-step sign-in, 2fa]
+topics: [developers, security, two-step sign-in, 2fa]
 keywords: [Native Updateの2段階ログイン, Native Update 2FA, 認証アプリ, リカバリーコード, ブラウザーを記憶]
 last_update:
   date: 2026-11-22

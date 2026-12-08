@@ -18,18 +18,18 @@ import type { AppUpdateInfo, OpenAppStoreOptions } from 'native-update';
 
 ## `AppUpdateInfo` {#appupdateinfo}
 
-यह [`getAppUpdateInfo()`](./methods#getappupdateinfo) का परिणाम है। अधिकतर फ़ील्ड वैकल्पिक हैं, क्योंकि Play Core और iTunes की जाँच हर स्थिति में सभी जानकारी नहीं लौटाती।
+यह [`getAppUpdateInfo()`](./methods.md#getappupdateinfo) का परिणाम है। अधिकतर फ़ील्ड वैकल्पिक हैं, क्योंकि Play Core और iTunes की जाँच हर स्थिति में सभी जानकारी नहीं लौटाती।
 
 | फ़ील्ड | प्रकार | ज़रूरी | अर्थ |
 |---|---|---|---|
 | `updateAvailable` | `boolean` | हाँ | स्टोर में नया बाइनरी संस्करण होने पर `true`। |
 | `currentVersion` | `string` | हाँ | प्लेटफ़ॉर्म के अनुसार इस समय इंस्टॉल बाइनरी का संस्करण। |
 | `availableVersion` | `string` | नहीं | Android पर Play का उपलब्ध संस्करण **कोड**, स्ट्रिंग के रूप में; iOS पर उपलब्ध होने पर App Store की संस्करण स्ट्रिंग। |
-| `updatePriority` | `number` | नहीं | Android पर Play की प्राथमिकता 0–5। iOS पर इंस्टॉल संस्करण नेस्टेड `minimumVersion` से पुराना हो तो 5 मिल सकता है; अन्यथा यह फ़ील्ड नहीं आता। [कॉन्फ़िगरेशन](./config) देखें। |
+| `updatePriority` | `number` | नहीं | Android पर Play की प्राथमिकता 0–5। iOS पर इंस्टॉल संस्करण नेस्टेड `minimumVersion` से पुराना हो तो 5 मिल सकता है; अन्यथा यह फ़ील्ड नहीं आता। [कॉन्फ़िगरेशन](./config.md) देखें। |
 | `immediateUpdateAllowed` | `boolean` | नहीं | Android पर प्राथमिकता और उम्र के नियम `performImmediateUpdate()` की अनुमति दें तो `true`। iOS और वेब पर हमेशा `false`। |
 | `flexibleUpdateAllowed` | `boolean` | नहीं | Android पर `startFlexibleUpdate()` की अनुमति हो तो `true`। iOS और वेब पर हमेशा `false`। |
 | `clientVersionStalenessDays` | `number` | नहीं | इंस्टॉल संस्करण के नवीनतम रहने के बाद बीते दिन। ऐप कितने दिन पीछे है, यह दिखाने में उपयोगी। |
-| `installStatus` | [`InstallStatus`](./events#installstatus) | नहीं | Flexible update चलते समय स्थिति। |
+| `installStatus` | [`InstallStatus`](./events.md#installstatus) | नहीं | Flexible update चलते समय स्थिति। |
 | `bytesDownloaded` | `number` | नहीं | चल रहे flexible update में अब तक डाउनलोड हुए बाइट। |
 | `totalBytesToDownload` | `number` | नहीं | उसी डाउनलोड के कुल बाइट। |
 
@@ -67,7 +67,7 @@ function chooseFlow(info: AppUpdateInfo, platform: 'ios' | 'android' | 'web') {
 
 ## `OpenAppStoreOptions`
 
-[`openAppStore()`](./methods#openappstore) का वैकल्पिक तर्क। इससे स्टोर का गंतव्य तय करें, जैसे अपने दूसरे ऐप का पेज खोलते समय। प्लेटफ़ॉर्म के अनुसार डिफ़ॉल्ट और कॉन्फ़िगरेशन बदलते हैं; [कॉन्फ़िगरेशन](./config) देखें।
+[`openAppStore()`](./methods.md#openappstore) का वैकल्पिक तर्क। इससे स्टोर का गंतव्य तय करें, जैसे अपने दूसरे ऐप का पेज खोलते समय। प्लेटफ़ॉर्म के अनुसार डिफ़ॉल्ट और कॉन्फ़िगरेशन बदलते हैं; [कॉन्फ़िगरेशन](./config.md) देखें।
 
 | फ़ील्ड | प्रकार | ज़रूरी | अर्थ |
 |---|---|---|---|

@@ -100,7 +100,7 @@ Use el servicio alojado o un backend propio con HTTPS, metadatos firmados y el [
 - No autentica: cualquiera que acceda a `http://<your-ip>:3000` puede solicitar archivos. Manténgalo en una red local confiable.
 - No limita solicitudes, por lo que puede saturarse.
 - No distribuye gradualmente: ofrece siempre el bundle más reciente del canal.
-- No recopila estadísticas de descarga; use [`monitor`](./monitor) con un backend real.
+- No recopila estadísticas de descarga; use [`monitor`](./monitor.md) con un backend real.
 - No ofrece HTTPS; un proxy TLS por sí solo tampoco añade `/v1/updates/check`.
 - Solo conserva los archivos del disco: reiniciar no los borra, pero eliminar el directorio sí.
 

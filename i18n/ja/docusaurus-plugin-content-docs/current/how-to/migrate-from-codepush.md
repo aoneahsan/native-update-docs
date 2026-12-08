@@ -30,7 +30,7 @@ CodePushを主に分析機能やstagingへの配信に使っていた場合、�
 | `codePush.checkForUpdate()` | `NativeUpdate.checkForUpdate()`。 |
 | 必須更新 | バンドルの`mandatory`真偽値。ダッシュボードまたはアップロードAPIで設定します。 |
 | Rollouts（配信率） | 各ビルドの`Rollout %`。 |
-| 問題のある配信を止める | `Rollout %`を`0`にするか`Is Active`を無効にし、新規配信を止めます。すでにインストールしたデバイスには、ローカルでの復旧か修正版リリースが必要です。[問題のあるバンドルから復旧する](./roll-back-bundle)を参照。 |
+| 問題のある配信を止める | `Rollout %`を`0`にするか`Is Active`を無効にし、新規配信を止めます。すでにインストールしたデバイスには、ローカルでの復旧か修正版リリースが必要です。[問題のあるバンドルから復旧する](./roll-back-bundle.md)を参照。 |
 | Diff packages | 差分パッチ。変更部分だけを送り、適用できなければ完全なバンドルへ切り替えます。 |
 | 署名（CodePushでは省略可能） | `native-update`では必須。下の手順3を参照。 |
 
@@ -119,7 +119,7 @@ npx native-update bundle sign  ./update-bundles/bundle-1.0.0-*.zip --key ./keys/
 # Upload via dashboard, or POST to /api/v1/bundles/upload — see API Contract.
 ```
 
-CIでの自動化は[CI/CD連携（GitHub Actions）](./ci-cd-github-actions)を参照してください。例では三つの手順とアップロードを自動化しています。
+CIでの自動化は[CI/CD連携（GitHub Actions）](./ci-cd-github-actions.md)を参照してください。例では三つの手順とアップロードを自動化しています。
 
 ## 手順6 — 並行運用してからCodePushを削除する
 

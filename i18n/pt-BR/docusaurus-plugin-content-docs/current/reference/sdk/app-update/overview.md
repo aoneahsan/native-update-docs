@@ -14,10 +14,10 @@ last_update:
 
 Esta página apresenta o funcionamento. Consulte as demais para a referência completa:
 
-- [Métodos](./methods) — os cinco métodos com assinaturas TypeScript.
-- [Tipos](./types) — `AppUpdateInfo`, `OpenAppStoreOptions`.
-- [Eventos](./events) — sete eventos do ciclo.
-- [Configuração](./config) — campos de `AppUpdateConfig`.
+- [Métodos](./methods.md) — os cinco métodos com assinaturas TypeScript.
+- [Tipos](./types.md) — `AppUpdateInfo`, `OpenAppStoreOptions`.
+- [Eventos](./events.md) — sete eventos do ciclo.
+- [Configuração](./config.md) — campos de `AppUpdateConfig`.
 
 ## Quando usar App Update
 
@@ -26,7 +26,7 @@ Esta página apresenta o funcionamento. Consulte as demais para a referência co
 | Convidar à instalação de uma correção crítica de código nativo | ✅ Sim | Use `performImmediateUpdate()` quando o Android informar `immediateUpdateAllowed`; envie usuários de iOS à App Store. |
 | Deixar baixar uma atualização não crítica em segundo plano | ✅ Sim, apenas Android | Use `startFlexibleUpdate()`. |
 | Enviar usuários à página da loja | ✅ Sim, em todas as plataformas | `openAppStore()` funciona em todas. |
-| Atualizar apenas JavaScript ou recursos web | ❌ Não | Use [Live Update](../live-update/overview). |
+| Atualizar apenas JavaScript ou recursos web | ❌ Não | Use [Live Update](../live-update/overview.md). |
 | Distribuir o arquivo de atualização por conta própria | ❌ Não | App Update apenas inicia os fluxos gerenciados pela loja. |
 
 ## Comportamento por plataforma
@@ -100,7 +100,7 @@ sequenceDiagram
 
 ## O que todo fluxo de App Update precisa
 
-1. **Destino válido na loja.** O Android pode usar o nome do pacote instalado. O iOS precisa do ID da App Store informado na chamada, em `storeUrl.ios` ou na configuração `AppStoreId` do app; veja [configuração](./config).
+1. **Destino válido na loja.** O Android pode usar o nome do pacote instalado. O iOS precisa do ID da App Store informado na chamada, em `storeUrl.ios` ou na configuração `AppStoreId` do app; veja [configuração](./config.md).
 2. **Política de versão mínima, se necessária.** A prioridade do Play e `minimumVersion` no iOS são sinais. O próprio app deve implementar qualquer bloqueio de acesso.
 3. **Alternativa com `openAppStore()`.** Atualizações imediatas e flexíveis só existem no Android. No iOS, você sempre envia o usuário à página da App Store; desenhe a interface pensando nesse fluxo.
 
@@ -128,7 +128,7 @@ Use uma build de teste distribuída pelo Play, com uma versão superior disponí
 
 ### Esses fluxos contam para o limite de convites de avaliação da Apple?
 
-Não. Convites de App Update e App Review são independentes. Veja [App Review — Visão geral](../app-review/overview) para os limites de avaliação.
+Não. Convites de App Update e App Review são independentes. Veja [App Review — Visão geral](../app-review/overview.md) para os limites de avaliação.
 
 ---
 

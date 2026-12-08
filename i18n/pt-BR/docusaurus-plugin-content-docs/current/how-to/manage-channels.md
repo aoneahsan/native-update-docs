@@ -113,7 +113,7 @@ Se a solicitação do dispositivo ainda mostrar `channel=production`, a chamada 
 
 ## Relacionados
 
-- [Reverter um pacote com defeito](./roll-back-bundle) — use canais para conter uma versão sem afetar outros grupos.
+- [Reverter um pacote com defeito](./roll-back-bundle.md) — use canais para conter uma versão sem afetar outros grupos.
 - [Referência do SDK → Live Update → Métodos → setChannel](/reference/sdk/live-update/methods#setchannel) — assinatura completa do método.
 
 ## Mantido por

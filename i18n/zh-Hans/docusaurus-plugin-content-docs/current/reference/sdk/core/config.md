@@ -10,7 +10,7 @@ last_update:
 
 # 核心 — 配置（`PluginInitConfig`）
 
-`PluginInitConfig` 是传给 [`NativeUpdate.initialize()`](./lifecycle#initialize) 的扁平配置对象。字段涵盖服务器连接、安全性、Live Update、App Update 和评价回退方式。TypeScript 将字段定义为可选，但要使用托管更新服务，需要 `appId`、`serverUrl`、`apiKey` 和签名 `publicKey`。
+`PluginInitConfig` 是传给 [`NativeUpdate.initialize()`](./lifecycle.md#initialize) 的扁平配置对象。字段涵盖服务器连接、安全性、Live Update、App Update 和评价回退方式。TypeScript 将字段定义为可选，但要使用托管更新服务，需要 `appId`、`serverUrl`、`apiKey` 和签名 `publicKey`。
 
 ```typescript
 import type { PluginInitConfig } from 'native-update';
@@ -82,7 +82,7 @@ Native Update 后端为应用签发的 UUID。它标识设备可下载哪个应�
 
 ## Live Update 行为
 
-传给 `initialize()` 时，以下扁平字段配置 Live Update。也可在初始化前通过 `configure({ liveUpdate: ... })` 提供单独的 [`LiveUpdateConfig`](../live-update/config)。
+传给 `initialize()` 时，以下扁平字段配置 Live Update。也可在初始化前通过 `configure({ liveUpdate: ... })` 提供单独的 [`LiveUpdateConfig`](../live-update/config.md)。
 
 ### `channel`
 
@@ -132,7 +132,7 @@ Native Update 后端为应用签发的 UUID。它标识设备可下载哪个应�
 | 必填 | 否 |
 | 默认值 | `true` |
 
-默认要求更新包签名。若要关闭，还须设置 `allowUnsignedDevelopmentUpdates: true`；原生正式版会忽略该开发开关。见 [`LiveUpdateConfig.requireSignature`](../live-update/config#requiresignature)。
+默认要求更新包签名。若要关闭，还须设置 `allowUnsignedDevelopmentUpdates: true`；原生正式版会忽略该开发开关。见 [`LiveUpdateConfig.requireSignature`](../live-update/config.md#requiresignature)。
 
 ### `checksumAlgorithm`
 
@@ -142,7 +142,7 @@ Native Update 后端为应用签发的 UUID。它标识设备可下载哪个应�
 | 必填 | 否 |
 | 默认值 | `'SHA-256'` |
 
-见 [`ChecksumAlgorithm`](../live-update/enums#checksumalgorithm)。
+见 [`ChecksumAlgorithm`](../live-update/enums.md#checksumalgorithm)。
 
 ### `publicKey`
 
@@ -258,11 +258,11 @@ ZIP 解压后总大小的上限，用于防止 ZIP 炸弹膨胀。
 
 | | |
 |---|---|
-| 类型 | [`SecurityConfig`](../security/overview) |
+| 类型 | [`SecurityConfig`](../security/overview.md) |
 | 必填 | 否 |
 | 默认值 | `{ enforceHttps: true, validateInputs: true }` |
 
-嵌套的安全配置。见[安全性 — 概览](../security/overview)。
+嵌套的安全配置。见[安全性 — 概览](../security/overview.md)。
 
 ---
 
@@ -300,7 +300,7 @@ ZIP 解压后总大小的上限，用于防止 ZIP 炸弹膨胀。
 | 必填 | 使用 iOS App Update 或 App Review 时 |
 | 默认值 | — |
 
-iOS 应用安装包的数字 App Store ID。见 [`AppUpdateConfig.appStoreId`](../app-update/config)。
+iOS 应用安装包的数字 App Store ID。见 [`AppUpdateConfig.appStoreId`](../app-update/config.md)。
 
 ### `packageName`
 
@@ -310,7 +310,7 @@ iOS 应用安装包的数字 App Store ID。见 [`AppUpdateConfig.appStoreId`](.
 | 必填 | 使用 Android App Update 或 App Review 时 |
 | 默认值 | 无；商店流程须填写 Android 包名 |
 
-Java 风格的包名。见 [`AppUpdateConfig.packageName`](../app-update/config)。
+Java 风格的包名。见 [`AppUpdateConfig.packageName`](../app-update/config.md)。
 
 ### `webReviewUrl`
 
@@ -320,7 +320,7 @@ Java 风格的包名。见 [`AppUpdateConfig.packageName`](../app-update/config)
 | 必填 | 建议设置，以覆盖多个平台 |
 | 默认值 | — |
 
-没有原生应用内评价 API 的平台使用的备用评价 URL。见 [`AppReviewConfig.webReviewUrl`](../app-review/config#webreviewurl)。
+没有原生应用内评价 API 的平台使用的备用评价 URL。见 [`AppReviewConfig.webReviewUrl`](../app-review/config.md#webreviewurl)。
 
 ---
 

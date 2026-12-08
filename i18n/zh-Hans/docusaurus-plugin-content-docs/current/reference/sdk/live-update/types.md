@@ -33,12 +33,12 @@ import type {
 
 ## `SyncOptions`
 
-[`sync()`](./methods#syncoptions) 的可选参数。`channel` 选择本次检查的渠道；`updateMode` 为兼容性保留，不会使 Android 或 iOS 的 `sync()` 安装更新包。
+[`sync()`](./methods.md#syncoptions) 的可选参数。`channel` 选择本次检查的渠道；`updateMode` 为兼容性保留，不会使 Android 或 iOS 的 `sync()` 安装更新包。
 
 | 字段 | 类型 | 必填 | 说明 |
 |---|---|---|---|
 | `channel` | `string` | 否 | 仅在本次同步时覆盖已配置的渠道。 |
-| `updateMode` | [`UpdateMode`](./enums#updatemode) | 否 | 仅在本次同步时覆盖已配置的 `updateStrategy`。 |
+| `updateMode` | [`UpdateMode`](./enums.md#updatemode) | 否 | 仅在本次同步时覆盖已配置的 `updateStrategy`。 |
 
 ```typescript
 const opts: SyncOptions = { channel: 'beta', updateMode: UpdateMode.IMMEDIATE };
@@ -48,11 +48,11 @@ const opts: SyncOptions = { channel: 'beta', updateMode: UpdateMode.IMMEDIATE };
 
 ## `SyncResult`
 
-[`sync()`](./methods#syncoptions) 的返回值。主要判断依据是 `status` 字段。
+[`sync()`](./methods.md#syncoptions) 的返回值。主要判断依据是 `status` 字段。
 
 | 字段 | 类型 | 必填 | 说明 |
 |---|---|---|---|
-| `status` | [`SyncStatus`](./enums#syncstatus) | 是 | `UP_TO_DATE`、`UPDATE_AVAILABLE`、`UPDATE_INSTALLED` 或 `ERROR`。 |
+| `status` | [`SyncStatus`](./enums.md#syncstatus) | 是 | `UP_TO_DATE`、`UPDATE_AVAILABLE`、`UPDATE_INSTALLED` 或 `ERROR`。 |
 | `version` | `string` | 否 | 新更新包的版本（适用时）。 |
 | `description` | `string` | 否 | 服务器提供的发布说明。 |
 | `mandatory` | `boolean` | 否 | 服务器将更新标记为必装时为 `true`。 |
@@ -67,7 +67,7 @@ const result: SyncResult = await NativeUpdate.sync();
 
 ## `DownloadOptions`
 
-[`download()`](./methods#downloadoptions) 的必填参数。需要完全控制下载哪个更新包时使用，例如 CI 流程或外部 CDN 来源。
+[`download()`](./methods.md#downloadoptions) 的必填参数。需要完全控制下载哪个更新包时使用，例如 CI 流程或外部 CDN 来源。
 
 | 字段 | 类型 | 必填 | 说明 |
 |---|---|---|---|
@@ -82,7 +82,7 @@ const result: SyncResult = await NativeUpdate.sync();
 
 ## `DownloadUpdateOptions`
 
-[`downloadUpdate()`](./methods#downloadupdateoptions) 的可选参数。所有字段均可省略；不传参数时，默认下载已配置渠道上的最新版本。
+[`downloadUpdate()`](./methods.md#downloadupdateoptions) 的可选参数。所有字段均可省略；不传参数时，默认下载已配置渠道上的最新版本。
 
 | 字段 | 类型 | 必填 | 说明 |
 |---|---|---|---|
@@ -105,7 +105,7 @@ const result: SyncResult = await NativeUpdate.sync();
 | `path` | `string` | 是 | 设备上已解压更新包目录的文件系统路径。 |
 | `downloadTime` | `number` | 是 | 下载完成时的 Unix 毫秒时间戳。 |
 | `size` | `number` | 是 | 更新包大小，单位为字节。 |
-| `status` | [`BundleStatus`](./enums#bundlestatus) | 是 | `PENDING`、`DOWNLOADING`、`READY`、`ACTIVE` 或 `FAILED`。 |
+| `status` | [`BundleStatus`](./enums.md#bundlestatus) | 是 | `PENDING`、`DOWNLOADING`、`READY`、`ACTIVE` 或 `FAILED`。 |
 | `checksum` | `string` | 是 | 磁盘上更新包经过验证的校验和。 |
 | `signature` | `string` | 否 | 更新包已签名时提供。 |
 | `verified` | `boolean` | 是 | 校验和以及必要的签名验证通过时为 `true`。 |
@@ -131,7 +131,7 @@ const current: BundleInfo = await NativeUpdate.current();
 
 ## `DeleteOptions`
 
-[`delete()`](./methods#deleteoptions) 的参数。至少应设置一个字段；传入空对象不会产生操作。
+[`delete()`](./methods.md#deleteoptions) 的参数。至少应设置一个字段；传入空对象不会产生操作。
 
 | 字段 | 类型 | 必填 | 说明 |
 |---|---|---|---|
@@ -143,7 +143,7 @@ const current: BundleInfo = await NativeUpdate.current();
 
 ## `LatestVersion`
 
-[`getLatest()`](./methods#getlatest) 的返回值。除 `available` 外，其他字段仅在有更新时填写。
+[`getLatest()`](./methods.md#getlatest) 的返回值。除 `available` 外，其他字段仅在有更新时填写。
 
 | 字段 | 类型 | 必填 | 说明 |
 |---|---|---|---|
@@ -164,7 +164,7 @@ const current: BundleInfo = await NativeUpdate.current();
 
 ## `CheckForUpdateResult`
 
-[`checkForUpdate()`](./methods#checkforupdate) 的返回值。增加了设备的 `currentVersion`，无须额外调用即可显示“X → Y”更新提示。
+[`checkForUpdate()`](./methods.md#checkforupdate) 的返回值。增加了设备的 `currentVersion`，无须额外调用即可显示“X → Y”更新提示。
 
 | 字段 | 类型 | 必填 | 说明 |
 |---|---|---|---|
@@ -197,7 +197,7 @@ const current: BundleInfo = await NativeUpdate.current();
 
 ## `ValidateOptions`
 
-[`validateUpdate()`](./methods#validateupdateoptions) 的参数。适合在下载和应用之间重新检查磁盘上的更新包。
+[`validateUpdate()`](./methods.md#validateupdateoptions) 的参数。适合在下载和应用之间重新检查磁盘上的更新包。
 
 | 字段 | 类型 | 必填 | 说明 |
 |---|---|---|---|
@@ -210,7 +210,7 @@ const current: BundleInfo = await NativeUpdate.current();
 
 ## `ValidationResult`
 
-[`validateUpdate()`](./methods#validateupdateoptions) 的返回值。`details` 按检查项目提供结果，便于显示具体失败原因，例如“校验和正确，但签名失败；是否使用了错误的密钥？”。
+[`validateUpdate()`](./methods.md#validateupdateoptions) 的返回值。`details` 按检查项目提供结果，便于显示具体失败原因，例如“校验和正确，但签名失败；是否使用了错误的密钥？”。
 
 | 字段 | 类型 | 必填 | 说明 |
 |---|---|---|---|

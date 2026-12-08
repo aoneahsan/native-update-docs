@@ -62,7 +62,7 @@ await handle.remove();
 
 ## `updateStateChanged`
 
-Se emite cuando cambia el [`BundleStatus`](./enums#bundlestatus). Es la señal principal para saber si un nuevo bundle quedó activo.
+Se emite cuando cambia el [`BundleStatus`](./enums.md#bundlestatus). Es la señal principal para saber si un nuevo bundle quedó activo.
 
 ```typescript
 interface UpdateStateChangedEvent {
@@ -74,7 +74,7 @@ interface UpdateStateChangedEvent {
 
 | Campo | Tipo | Significado |
 |---|---|---|
-| `status` | [`BundleStatus`](./enums#bundlestatus) | Estado nuevo. |
+| `status` | [`BundleStatus`](./enums.md#bundlestatus) | Estado nuevo. |
 | `bundleId` | `string` | Identificador del bundle. |
 | `version` | `string` | Versión semántica del bundle. |
 

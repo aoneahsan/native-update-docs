@@ -102,7 +102,7 @@ Si 1.4.0 est toujours proposée, vérifiez son statut et son pourcentage dans le
 ## À lire aussi
 
 - [`reset()` dans la référence du SDK](/reference/sdk/live-update/methods#reset) : rétablir le bundle livré dans l’application.
-- [Gérer les canaux de diffusion](./manage-channels) : arrêter la livraison à un groupe sans toucher aux autres.
+- [Gérer les canaux de diffusion](./manage-channels.md) : arrêter la livraison à un groupe sans toucher aux autres.
 
 ## Maintenance
 

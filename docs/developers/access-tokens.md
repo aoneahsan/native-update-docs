@@ -2,7 +2,7 @@
 title: Access tokens and app keys
 sidebar_label: Access tokens
 description: The two kinds of Native Update credential. An nu_app_ key ships inside your app and only checks for updates; an nu_pat_ access token manages your own apps through the API and never leaves your server or CI.
-tags: [developers, api, access tokens, app keys, security]
+topics: [developers, api, access tokens, app keys, security]
 keywords: [nu_pat_ token, nu_app_ key, native-update access token, native-update api key, ci token capacitor ota]
 last_update:
   date: 2026-11-22

@@ -44,7 +44,7 @@ El puente Android guarda la configuración anidada, pero Google Play decide si e
 
 Llame explícitamente a `getAppUpdateInfo()` al iniciar o reanudar. Si su producto exige un binario nuevo, aplique esa regla en la aplicación y ofrezca `performImmediateUpdate()` cuando Play lo permita, o `openAppStore({ appId })` con el destino correcto. Estos campos no crean por sí solos un bloqueo de actualización obligatoria.
 
-Consulte los [métodos de App Update](./methods) y las [estrategias de actualización](../../../concepts/update-strategies-compared).
+Consulte los [métodos de App Update](./methods.md) y las [estrategias de actualización](../../../concepts/update-strategies-compared.md).
 
 ## Mantenimiento
 

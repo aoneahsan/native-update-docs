@@ -2,7 +2,7 @@
 title: L’API publique de gestion
 sidebar_label: L’API
 description: "Adresse, authentification, limites et document OpenAPI 3.1 de l’API publique de gestion Native Update, généré à partir des routes du serveur."
-tags: [developers, api, openapi]
+topics: [developers, api, openapi]
 keywords: [Native Update OpenAPI, Native Update API REST, api/public/v1, API OTA téléversement]
 last_update:
   date: 2026-11-22

@@ -44,7 +44,7 @@ The Android bridge stores the nested configuration, but Google Play decides whet
 
 Call `getAppUpdateInfo()` explicitly at app start or resume. If your product requires a newer binary, enforce that rule in the host app and offer `performImmediateUpdate()` where Play allows it, or `openAppStore({ appId })` for the correct store destination. The fields above do not create a required-update gate on their own.
 
-See [App Update methods](./methods) and [update strategies](../../../concepts/update-strategies-compared).
+See [App Update methods](./methods.md) and [update strategies](../../../concepts/update-strategies-compared.md).
 
 ## Maintained by
 

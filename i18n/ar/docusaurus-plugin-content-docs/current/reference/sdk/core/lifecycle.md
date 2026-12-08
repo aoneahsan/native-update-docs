@@ -35,7 +35,7 @@ initialize(config: PluginInitConfig): Promise<void>
 
 أول استدعاء. يهيئ التخزين ويتحقق من الإعدادات، ويكتمل الوعد عندما تصبح الإضافة جاهزة. تُضبط جدولة الخلفية منفصلة عبر `enableBackgroundUpdates()`.
 
-**الوسيطات:** جميع حقول `PluginInitConfig` موضحة في [النواة — الإعدادات](./config).
+**الوسيطات:** جميع حقول `PluginInitConfig` موضحة في [النواة — الإعدادات](./config.md).
 
 **الأخطاء:** `INVALID_CONFIG` عند فقد حقل أو خروج قيمة عن المجال، و`STORAGE_ERROR` عند تعذر الوصول إلى مساحة التطبيق.
 

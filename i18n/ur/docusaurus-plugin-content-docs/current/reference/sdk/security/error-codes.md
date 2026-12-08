@@ -75,7 +75,7 @@ try {
 | `CHECKSUM_ERROR` | `'CHECKSUM_ERROR'` | مقامی checksum متوقع قدر سے مختلف | دستخط کے بعد bytes بدل گئیں؛ دوبارہ sign اور upload کریں، caches/proxies دیکھیں۔ |
 | `SIGNATURE_ERROR` | `'SIGNATURE_ERROR'` | public key، بنڈل bytes کے دستخط نہیں مانتی | initialize کی public key کو `bundle sign` کی private key سے ملائیں۔ |
 | `INSECURE_URL` | `'INSECURE_URL'` | download method کو HTTPS کے بجائے HTTP URL | HTTPS دیں؛ iOS App Transport Security بھی HTTP روکے گی۔ |
-| `INVALID_CERTIFICATE` | `'INVALID_CERTIFICATE'` | TLS pin یا certificate chain کی جانچ ناکام | certificate بدلیں اور pin درست کریں؛ [Certificate Pinning](./certificate-pinning) دیکھیں۔ |
+| `INVALID_CERTIFICATE` | `'INVALID_CERTIFICATE'` | TLS pin یا certificate chain کی جانچ ناکام | certificate بدلیں اور pin درست کریں؛ [Certificate Pinning](./certificate-pinning.md) دیکھیں۔ |
 | `PATH_TRAVERSAL` | `'PATH_TRAVERSAL'` | ZIP میں install ڈائریکٹری سے باہر جانے والا راستہ، مثلاً `../../etc/passwd` | حملہ سمجھ کر alert کریں؛ بنڈل لکھنے سے پہلے مسترد ہوتا ہے۔ |
 
 ---

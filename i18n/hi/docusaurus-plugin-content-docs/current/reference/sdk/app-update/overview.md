@@ -12,10 +12,10 @@ last_update:
 
 `native-update` का App Update API एक ही इंटरफ़ेस से Google Play के इन-ऐप अपडेट और iOS की App Store संस्करण जाँच उपलब्ध कराता है। Android ऐप के भीतर Play अपडेट शुरू कर सकता है। iOS इंस्टॉल के लिए App Store खोलता है। नेटिव कोड में बदलाव के लिए नया स्टोर बाइनरी चाहिए; Live Update उसे नहीं पहुँचा सकता।
 
-- [तरीके](./methods): TypeScript सिग्नेचर सहित पाँचों तरीके
-- [प्रकार](./types): `AppUpdateInfo` और `OpenAppStoreOptions`
-- [इवेंट](./events): सात जीवनचक्र इवेंट
-- [कॉन्फ़िगरेशन](./config): `AppUpdateConfig` के सभी फ़ील्ड
+- [तरीके](./methods.md): TypeScript सिग्नेचर सहित पाँचों तरीके
+- [प्रकार](./types.md): `AppUpdateInfo` और `OpenAppStoreOptions`
+- [इवेंट](./events.md): सात जीवनचक्र इवेंट
+- [कॉन्फ़िगरेशन](./config.md): `AppUpdateConfig` के सभी फ़ील्ड
 
 ## कब इस्तेमाल करें
 
@@ -24,7 +24,7 @@ last_update:
 | नेटिव कोड की ज़रूरी मरम्मत | हाँ | Android पर `immediateUpdateAllowed` हो तो `performImmediateUpdate()`; iOS पर App Store खोलें। |
 | बिना बाधा वाला डाउनलोड | केवल Android | `startFlexibleUpdate()`। |
 | स्टोर पेज खोलना | सभी प्लेटफ़ॉर्म | `openAppStore()`। |
-| केवल JavaScript या वेब एसेट बदलना | नहीं | [Live Update](../live-update/overview) लें। |
+| केवल JavaScript या वेब एसेट बदलना | नहीं | [Live Update](../live-update/overview.md) लें। |
 | अपडेट फ़ाइल स्वयं पहुँचाना | नहीं | App Update केवल स्टोर के प्रबंधित फ़्लो शुरू करता है। |
 
 ## प्लेटफ़ॉर्म के अनुसार व्यवहार
@@ -94,7 +94,7 @@ sequenceDiagram
     end
 ```
 
-हर फ़्लो में काम करने वाला स्टोर गंतव्य रखें। Android इंस्टॉल पैकेज नाम ले सकता है। iOS को कॉल का App Store ID, `storeUrl.ios` या ऐप का `AppStoreId` चाहिए; [कॉन्फ़िगरेशन](./config) देखें। न्यूनतम संस्करण की शर्त चाहिए तो Play प्राथमिकता और iOS `minimumVersion` केवल संकेत देते हैं; रोक अपने ऐप में लागू करें। तत्काल और flexible फ़्लो Android तक सीमित हैं, इसलिए `openAppStore()` फ़ॉलबैक रखें।
+हर फ़्लो में काम करने वाला स्टोर गंतव्य रखें। Android इंस्टॉल पैकेज नाम ले सकता है। iOS को कॉल का App Store ID, `storeUrl.ios` या ऐप का `AppStoreId` चाहिए; [कॉन्फ़िगरेशन](./config.md) देखें। न्यूनतम संस्करण की शर्त चाहिए तो Play प्राथमिकता और iOS `minimumVersion` केवल संकेत देते हैं; रोक अपने ऐप में लागू करें। तत्काल और flexible फ़्लो Android तक सीमित हैं, इसलिए `openAppStore()` फ़ॉलबैक रखें।
 
 ## आम सवाल
 
@@ -120,7 +120,7 @@ Play से वितरित टेस्ट बिल्ड और उसस�
 
 ### क्या यह समीक्षा प्रॉम्प्ट की सीमा में गिना जाता है?
 
-नहीं। App Update और App Review स्वतंत्र हैं; [App Review](../app-review/overview) की सीमाएँ अलग हैं।
+नहीं। App Update और App Review स्वतंत्र हैं; [App Review](../app-review/overview.md) की सीमाएँ अलग हैं।
 
 <div className="nu-author-card">
 Native Update team का संदर्भ पेज। स्रोत: प्लगइन रिपॉज़िटरी में <code>src/definitions.ts</code>। अंतर दिखे तो <a href="https://nativeupdate.aoneahsan.com/contact">हमें बताएँ</a>।

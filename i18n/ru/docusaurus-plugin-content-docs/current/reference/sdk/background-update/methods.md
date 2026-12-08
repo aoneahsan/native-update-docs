@@ -10,7 +10,7 @@ last_update:
 
 # Background Update — методы
 
-Общедоступные методы фоновой проверки; сигнатуры сверены с `src/definitions.ts`. Все возвращают `Promise<T>`. При отклонении промиса проверьте форму ошибки перед чтением её кода: ответы нативного моста и веба могут отличаться. См. [коды ошибок](../security/error-codes).
+Общедоступные методы фоновой проверки; сигнатуры сверены с `src/definitions.ts`. Все возвращают `Promise<T>`. При отклонении промиса проверьте форму ошибки перед чтением её кода: ответы нативного моста и веба могут отличаться. См. [коды ошибок](../security/error-codes.md).
 
 ```typescript
 import { NativeUpdate, BackgroundUpdateType, NotificationPriority } from 'native-update';
@@ -26,7 +26,7 @@ import type {
 enableBackgroundUpdates(config: BackgroundUpdateConfig): Promise<void>
 ```
 
-Регистрирует задачу в планировщике ОС и сохраняет конфигурацию между запусками приложения. Повторный вызов с теми же значениями ничего не меняет; с другими — заменяет расписание. Все поля описаны в [`BackgroundUpdateConfig`](./config). Нативная платформа может отклонить неверные настройки. Периодические задания WorkManager имеют приблизительное расписание и минимальный интервал; разрешение `SCHEDULE_EXACT_ALARM` не требуется.
+Регистрирует задачу в планировщике ОС и сохраняет конфигурацию между запусками приложения. Повторный вызов с теми же значениями ничего не меняет; с другими — заменяет расписание. Все поля описаны в [`BackgroundUpdateConfig`](./config.md). Нативная платформа может отклонить неверные настройки. Периодические задания WorkManager имеют приблизительное расписание и минимальный интервал; разрешение `SCHEDULE_EXACT_ALARM` не требуется.
 
 ```typescript
 await NativeUpdate.enableBackgroundUpdates({
@@ -110,7 +110,7 @@ triggerBackgroundCheck(): Promise<BackgroundCheckResult>
 setNotificationPreferences(preferences: NotificationPreferences): Promise<void>
 ```
 
-Меняет уведомления без перезапуска фоновой задачи, например после изменения настройки пользователем. Поля перечислены в [`NotificationPreferences`](./config#notificationpreferences).
+Меняет уведомления без перезапуска фоновой задачи, например после изменения настройки пользователем. Поля перечислены в [`NotificationPreferences`](./config.md#notificationpreferences).
 
 ## `getNotificationPermissions()` {#getnotificationpermissions}
 

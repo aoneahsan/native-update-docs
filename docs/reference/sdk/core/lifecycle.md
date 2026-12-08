@@ -35,7 +35,7 @@ initialize(config: PluginInitConfig): Promise<void>
 
 The first call. Sets up storage, validates config, and resolves once the plugin is ready. Background scheduling is configured separately with `enableBackgroundUpdates()`.
 
-**Parameters** — see [Core — Config](./config) for every field on `PluginInitConfig`.
+**Parameters** — see [Core — Config](./config.md) for every field on `PluginInitConfig`.
 
 **Throws** `INVALID_CONFIG` (required field missing or out of range), `STORAGE_ERROR` (cannot access app sandbox).
 

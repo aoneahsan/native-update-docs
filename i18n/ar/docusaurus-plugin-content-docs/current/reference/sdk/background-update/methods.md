@@ -23,7 +23,7 @@ import type {
 } from 'native-update';
 ```
 
-تعيد كل دالة `Promise<T>`. تعامل مع الرفض وافحص بنيته قبل قراءة رمز الخطأ؛ قد تختلف أخطاء الجسر الأصلي عن أخطاء الويب. راجع [الأمان — رموز الأخطاء](../security/error-codes).
+تعيد كل دالة `Promise<T>`. تعامل مع الرفض وافحص بنيته قبل قراءة رمز الخطأ؛ قد تختلف أخطاء الجسر الأصلي عن أخطاء الويب. راجع [الأمان — رموز الأخطاء](../security/error-codes.md).
 
 ---
 
@@ -35,7 +35,7 @@ enableBackgroundUpdates(config: BackgroundUpdateConfig): Promise<void>
 
 تسجّل مهمة تحديث الخلفية في مجدول النظام وتحفظ `config` كي لا تحتاج جلسات التطبيق التالية إلى التفعيل مجددًا. تكرار الاستدعاء بالإعدادات نفسها بلا أثر؛ أما إعدادات مختلفة فتستبدل الجدولة.
 
-**الوسيطات:** راجع حقول [`BackgroundUpdateConfig`](./config).
+**الوسيطات:** راجع حقول [`BackgroundUpdateConfig`](./config.md).
 
 قد ترفض المنصة إعدادات غير صالحة. عمل WorkManager الدوري غير دقيق وله حد أدنى للفاصل؛ لا تتطلب هذه الواجهة `SCHEDULE_EXACT_ALARM` للفواصل المطلوبة القصيرة.
 
@@ -166,7 +166,7 @@ setNotificationPreferences(preferences: NotificationPreferences): Promise<void>
 
 تحدّث إعدادات الإشعارات دون إعادة تشغيل مهمة الخلفية. استخدمها عند تغيير المستخدم تفضيلاته في إعدادات التطبيق.
 
-تفاصيل الحقول في [`NotificationPreferences`](./config#notificationpreferences).
+تفاصيل الحقول في [`NotificationPreferences`](./config.md#notificationpreferences).
 
 ```typescript
 await NativeUpdate.setNotificationPreferences({

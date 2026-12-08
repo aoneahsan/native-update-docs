@@ -14,8 +14,8 @@ last_update:
 happens. Three kinds show here:
 
 - **Bundle processing** — every uploaded bundle: checksum, signature and delta patches.
-- **Release notes draft** — a run of the [release notes writer](./ai-assistants#release-notes-writer).
-- **Docs assistant answer** — a question to the [docs assistant](./ai-assistants#docs-assistant).
+- **Release notes draft** — a run of the [release notes writer](./ai-assistants.md#release-notes-writer).
+- **Docs assistant answer** — a question to the [docs assistant](./ai-assistants.md#docs-assistant).
 
 Each row shows its status (*queued*, *running*, *succeeded* or *failed*), its attempts and a link to the release
 it belongs to. Filter by status at the top.
@@ -23,4 +23,4 @@ it belongs to. Filter by status at the top.
 A failed job says why on its row. A bundle whose processing failed never goes live: devices only receive releases
 whose job succeeded.
 
-The same jobs are readable from CI through the public API — see [Async jobs](../public-api/async-jobs).
+The same jobs are readable from CI through the public API — see [Async jobs](../public-api/async-jobs.md).

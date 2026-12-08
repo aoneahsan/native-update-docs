@@ -2,7 +2,7 @@
 title: डेवलपर चेंजलॉग
 sidebar_label: चेंजलॉग
 description: Native Update की सार्वजनिक प्रबंधन API, MCP सर्वर, webhooks और दो चरणों वाले साइन-इन में बदलाव, नई से पुरानी क्रम में।
-tags: [developers, changelog]
+topics: [developers, changelog]
 keywords: [native-update api changelog, native-update mcp changelog, native-update webhooks changelog]
 last_update:
   date: 2026-11-22

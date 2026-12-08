@@ -23,7 +23,7 @@ CI job ہر commit پر شائع کیے بغیر ویب بنڈل build، sign ا
 | `NATIVE_UPDATE_TOKEN` | Release job | `native-update deploy` کی management access token۔ |
 | App API key | نصب شدہ ایپ | `/v1/updates/check` کی اجازت؛ management deploy نہیں کر سکتی۔ |
 
-نجی signing key اور management token کو CI secret store میں رکھیں۔ رسائی release job تک محدود کریں۔ `bundle verify` کی public key، مطلوبہ ایپ version میں شامل key جیسی ہو۔ Signing key بدلنے پر نئی app binary چاہیے؛ [Signing keys بدلیں](./rotate-signing-keys) دیکھیں۔
+نجی signing key اور management token کو CI secret store میں رکھیں۔ رسائی release job تک محدود کریں۔ `bundle verify` کی public key، مطلوبہ ایپ version میں شامل key جیسی ہو۔ Signing key بدلنے پر نئی app binary چاہیے؛ [Signing keys بدلیں](./rotate-signing-keys.md) دیکھیں۔
 
 ## Build اور تصدیق
 
@@ -61,8 +61,8 @@ App API key کو management credential نہ بنائیں، اور پرانے `/a
 ## متعلقہ صفحات
 
 - [CLI deploy](/reference/cli/deploy)
-- [Development میں بنڈل آزمائیں](./test-bundles-locally)
-- [خراب بنڈل سے واپسی](./roll-back-bundle)
+- [Development میں بنڈل آزمائیں](./test-bundles-locally.md)
+- [خراب بنڈل سے واپسی](./roll-back-bundle.md)
 
 ## دیکھ بھال
 

@@ -1,7 +1,7 @@
 ---
 title: Двухэтапный вход
 description: Как включить двухэтапный вход в Native Update, сохранить десять резервных кодов, при желании запомнить браузер на 7 дней и узнать, когда всё равно нужен код. Для панели управления и панели администратора Nova.
-tags: [developers, security, two-step sign-in, 2fa]
+topics: [developers, security, two-step sign-in, 2fa]
 keywords: [двухэтапный вход native-update, 2fa native-update, приложение аутентификатора, резервные коды, запомнить браузер]
 last_update:
   date: 2026-11-22

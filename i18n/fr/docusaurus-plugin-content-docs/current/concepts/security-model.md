@@ -34,7 +34,7 @@ Cette option demande de préparer les rotations. Conservez une empreinte actuell
 
 ### 2 — Intégrité du contenu
 
-Dans une version de production configurée avec une clé publique de confiance et des signatures obligatoires, l’appareil vérifie SHA-256 sur les octets du bundle, puis leur signature RSA-SHA256, avant de le charger. Une version de développement peut autoriser explicitement les mises à jour non signées. La somme de contrôle seule n’authentifie pas l’origine : un attaquant contrôlant à la fois les octets et les métadonnées peut modifier les deux. Voir [Intégrité et signature](./bundle-integrity-and-signing).
+Dans une version de production configurée avec une clé publique de confiance et des signatures obligatoires, l’appareil vérifie SHA-256 sur les octets du bundle, puis leur signature RSA-SHA256, avant de le charger. Une version de développement peut autoriser explicitement les mises à jour non signées. La somme de contrôle seule n’authentifie pas l’origine : un attaquant contrôlant à la fois les octets et les métadonnées peut modifier les deux. Voir [Intégrité et signature](./bundle-integrity-and-signing.md).
 
 ### 3 — Sûreté à l’exécution
 
@@ -90,8 +90,8 @@ Les exigences propres à la finance, à la santé ou au secteur public dépassen
 
 ## Pour continuer
 
-- [Intégrité et signature](./bundle-integrity-and-signing) : les contrôles des octets.
-- [Architecture](./architecture) : les frontières de confiance.
+- [Intégrité et signature](./bundle-integrity-and-signing.md) : les contrôles des octets.
+- [Architecture](./architecture.md) : les frontières de confiance.
 - [Référence de la sécurité](/reference/sdk/security/overview) : inspection de l’état sur l’appareil.
 - [Changer les clés de signature](/how-to/rotate-signing-keys) : procédure opérationnelle.
 - [Connexion en deux étapes](/developers/two-step-sign-in) : protection du compte.

@@ -10,13 +10,13 @@ last_update:
 
 # تحديث الخلفية — نظرة عامة
 
-**تفحص واجهة Background Update في `native-update` توفر التحديثات بينما يكون تطبيق Capacitor في الخلفية أو مغلقًا، باستخدام `WorkManager` على Android و`BGTaskScheduler` على iOS، مع إشعارات اختيارية عند العثور على تحديث.** تجمع [Live Update](../live-update/overview) و[App Update](../app-update/overview) في مهمة مجدولة تخضع للشبكة والبطارية وقيود نظام التشغيل.
+**تفحص واجهة Background Update في `native-update` توفر التحديثات بينما يكون تطبيق Capacitor في الخلفية أو مغلقًا، باستخدام `WorkManager` على Android و`BGTaskScheduler` على iOS، مع إشعارات اختيارية عند العثور على تحديث.** تجمع [Live Update](../live-update/overview.md) و[App Update](../app-update/overview.md) في مهمة مجدولة تخضع للشبكة والبطارية وقيود نظام التشغيل.
 
 هذه الصفحة لفهم المسار. راجع المراجع التفصيلية:
 
-- [الدوال](./methods): الدوال الثماني وتوقيعات TypeScript.
-- [الإعدادات](./config): حقول `BackgroundUpdateConfig` و`NotificationPreferences`.
-- [الأحداث](./events): `backgroundUpdateProgress` و`backgroundUpdateNotification`.
+- [الدوال](./methods.md): الدوال الثماني وتوقيعات TypeScript.
+- [الإعدادات](./config.md): حقول `BackgroundUpdateConfig` و`NotificationPreferences`.
+- [الأحداث](./events.md): `backgroundUpdateProgress` و`backgroundUpdateNotification`.
 
 ## متى تستخدم تحديث الخلفية
 
@@ -26,7 +26,7 @@ last_update:
 | الفحص عبر Wi-Fi قبل فتح التطبيق | Android فقط | اضبط `requireWifi: true` على Android؛ لا يفرض iOS هذا الإعداد. نفّذ التنزيل والتطبيق في الواجهة. |
 | إشعار أصلي عند توفر تحديث | ✅ نعم | اضبط `notificationPreferences` واطلب `POST_NOTIFICATIONS` على Android 13 وما بعده. |
 | الفحص كل 30 ثانية | ❌ لا | تجمع المنصتان المهام؛ الحد الأدنى الفعلي نحو 15 دقيقة على Android وقد يبلغ ساعات على iOS، ويقرر النظام التوقيت. |
-| ضمان وصول تحديث في وقت محدد | ❌ لا | الجدولة أفضل جهد. استخدم [`checkForUpdate()`](../live-update/methods#checkforupdate) عند فتح التطبيق أيضًا. |
+| ضمان وصول تحديث في وقت محدد | ❌ لا | الجدولة أفضل جهد. استخدم [`checkForUpdate()`](../live-update/methods.md#checkforupdate) عند فتح التطبيق أيضًا. |
 
 ## سلوك المنصات
 
@@ -68,8 +68,8 @@ flowchart TD
 
 1. **استدعاء `enableBackgroundUpdates()` عند بدء التطبيق.** يحفظ SDK الإعدادات؛ يكفي استدعاؤه مرة لكل `appId`.
 2. **توقعات واقعية للفاصل.** يُقاس `checkInterval` بالمللي ثانية. حتى عند `900_000`، أي 15 دقيقة، قد يتأخر Android وقد ينتظر iOS ساعات.
-3. **فحص في الواجهة عند العودة.** استدعِ [`checkForUpdate()`](../live-update/methods#checkforupdate) عند الفتح أو الاستئناف، ثم نزّل وطبّق صراحة عند ملاءمة الوقت. يغطي ذلك الأجهزة التي تأخرت مهامها.
-4. **معالجة إذن الإشعارات.** استدعِ [`requestNotificationPermissions()`](./methods#requestnotificationpermissions) قبل الاعتماد على الإشعارات، وتعامل مع رفض الإذن.
+3. **فحص في الواجهة عند العودة.** استدعِ [`checkForUpdate()`](../live-update/methods.md#checkforupdate) عند الفتح أو الاستئناف، ثم نزّل وطبّق صراحة عند ملاءمة الوقت. يغطي ذلك الأجهزة التي تأخرت مهامها.
+4. **معالجة إذن الإشعارات.** استدعِ [`requestNotificationPermissions()`](./methods.md#requestnotificationpermissions) قبل الاعتماد على الإشعارات، وتعامل مع رفض الإذن.
 
 ## مثال للربط
 
@@ -104,7 +104,7 @@ await NativeUpdate.enableBackgroundUpdates({
 
 ### هل يمكن تشغيل فحص خلفية فورًا؟
 
-استدعِ [`triggerBackgroundCheck()`](./methods#triggerbackgroundcheck). على Android يضع مهمة WorkManager لمرة واحدة ويعود قبل معرفة النتيجة؛ وعلى iOS ينتظر انتهاء الفحص. لزر «التحقق من التحديثات» الذي يحتاج نتيجة فورية على المنصتين، استدعِ [`checkForUpdate()`](../live-update/methods#checkforupdate) مباشرة.
+استدعِ [`triggerBackgroundCheck()`](./methods.md#triggerbackgroundcheck). على Android يضع مهمة WorkManager لمرة واحدة ويعود قبل معرفة النتيجة؛ وعلى iOS ينتظر انتهاء الفحص. لزر «التحقق من التحديثات» الذي يحتاج نتيجة فورية على المنصتين، استدعِ [`checkForUpdate()`](../live-update/methods.md#checkforupdate) مباشرة.
 
 ### هل أحتاج إذن الإشعارات؟
 

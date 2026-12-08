@@ -10,7 +10,7 @@ last_update:
 
 # Core — ترتیب (`PluginInitConfig`)
 
-`PluginInitConfig` وہ براہ راست ترتیب ہے جو ایپ کے آغاز پر [`NativeUpdate.initialize()`](./lifecycle#initialize) کو دی جاتی ہے۔ اس میں سرور سے رابطہ، سلامتی، Live Update، App Update اور review کے متبادل راستے کی فیلڈز ہیں۔ TypeScript میں یہ فیلڈز اختیاری ہیں، مگر ہوسٹڈ اپ ڈیٹ عمل کے لیے `appId`، `serverUrl`، `apiKey` اور دستخط کی `publicKey` ضروری ہیں۔
+`PluginInitConfig` وہ براہ راست ترتیب ہے جو ایپ کے آغاز پر [`NativeUpdate.initialize()`](./lifecycle.md#initialize) کو دی جاتی ہے۔ اس میں سرور سے رابطہ، سلامتی، Live Update، App Update اور review کے متبادل راستے کی فیلڈز ہیں۔ TypeScript میں یہ فیلڈز اختیاری ہیں، مگر ہوسٹڈ اپ ڈیٹ عمل کے لیے `appId`، `serverUrl`، `apiKey` اور دستخط کی `publicKey` ضروری ہیں۔
 
 ```typescript
 import type { PluginInitConfig } from 'native-update';
@@ -82,7 +82,7 @@ Native Update dashboard، یا آپ کے اپنے سرور، کی جاری کر�
 
 ## Live Update کا رویہ
 
-`initialize()` کو دی گئی یہ براہ راست فیلڈز Live Update کا عمل طے کرتی ہیں۔ الگ [`LiveUpdateConfig`](../live-update/config) ساخت آغاز سے پہلے `configure({ liveUpdate: ... })` کو دی جا سکتی ہے۔
+`initialize()` کو دی گئی یہ براہ راست فیلڈز Live Update کا عمل طے کرتی ہیں۔ الگ [`LiveUpdateConfig`](../live-update/config.md) ساخت آغاز سے پہلے `configure({ liveUpdate: ... })` کو دی جا سکتی ہے۔
 
 ### `channel`
 
@@ -132,7 +132,7 @@ Native Update dashboard، یا آپ کے اپنے سرور، کی جاری کر�
 | لازمی | نہیں |
 | پہلے سے طے شدہ | `true` |
 
-دستخط شدہ اپ ڈیٹ ابتدائی رویہ ہے۔ اسے بند کرنے کے لیے `allowUnsignedDevelopmentUpdates: true` بھی ضروری ہے؛ native release builds اس development اختیار کو نظر انداز کرتی ہیں۔ [`LiveUpdateConfig.requireSignature`](../live-update/config#requiresignature) دیکھیں۔
+دستخط شدہ اپ ڈیٹ ابتدائی رویہ ہے۔ اسے بند کرنے کے لیے `allowUnsignedDevelopmentUpdates: true` بھی ضروری ہے؛ native release builds اس development اختیار کو نظر انداز کرتی ہیں۔ [`LiveUpdateConfig.requireSignature`](../live-update/config.md#requiresignature) دیکھیں۔
 
 ### `checksumAlgorithm`
 
@@ -142,7 +142,7 @@ Native Update dashboard، یا آپ کے اپنے سرور، کی جاری کر�
 | لازمی | نہیں |
 | پہلے سے طے شدہ | `'SHA-256'` |
 
-[`ChecksumAlgorithm`](../live-update/enums#checksumalgorithm) دیکھیں۔
+[`ChecksumAlgorithm`](../live-update/enums.md#checksumalgorithm) دیکھیں۔
 
 ### `publicKey`
 
@@ -258,11 +258,11 @@ ZIP کھلنے کے بعد مجموعی حجم محدود کرتا ہے تاکہ
 
 | | |
 |---|---|
-| قسم | [`SecurityConfig`](../security/overview) |
+| قسم | [`SecurityConfig`](../security/overview.md) |
 | لازمی | نہیں |
 | پہلے سے طے شدہ | `{ enforceHttps: true, validateInputs: true }` |
 
-سلامتی کی اندرونی ترتیب۔ [Security — Overview](../security/overview) دیکھیں۔
+سلامتی کی اندرونی ترتیب۔ [Security — Overview](../security/overview.md) دیکھیں۔
 
 ---
 
@@ -300,7 +300,7 @@ ZIP کھلنے کے بعد مجموعی حجم محدود کرتا ہے تاکہ
 | لازمی | iOS App Update / App Review کے لیے ہاں |
 | پہلے سے طے شدہ | — |
 
-iOS binary کی عددی App Store ID۔ [`AppUpdateConfig.appStoreId`](../app-update/config) دیکھیں۔
+iOS binary کی عددی App Store ID۔ [`AppUpdateConfig.appStoreId`](../app-update/config.md) دیکھیں۔
 
 ### `packageName`
 
@@ -310,7 +310,7 @@ iOS binary کی عددی App Store ID۔ [`AppUpdateConfig.appStoreId`](../app-up
 | لازمی | Android App Update / App Review کے لیے ہاں |
 | پہلے سے طے شدہ | کوئی نہیں؛ Android پیکیج نام خود دیں |
 
-Java انداز کا package name۔ [`AppUpdateConfig.packageName`](../app-update/config) دیکھیں۔
+Java انداز کا package name۔ [`AppUpdateConfig.packageName`](../app-update/config.md) دیکھیں۔
 
 ### `webReviewUrl`
 
@@ -320,7 +320,7 @@ Java انداز کا package name۔ [`AppUpdateConfig.packageName`](../app-updat
 | لازمی | تمام پلیٹ فارمز کے لیے تجویز کردہ |
 | پہلے سے طے شدہ | — |
 
-مقامی in-app review API کے بغیر پلیٹ فارمز کے لیے متبادل review URL۔ [`AppReviewConfig.webReviewUrl`](../app-review/config#webreviewurl) دیکھیں۔
+مقامی in-app review API کے بغیر پلیٹ فارمز کے لیے متبادل review URL۔ [`AppReviewConfig.webReviewUrl`](../app-review/config.md#webreviewurl) دیکھیں۔
 
 ---
 

@@ -12,7 +12,7 @@ last_update:
 
 Live Update کے تمام public methods کو کام کے لحاظ سے جمع کیا گیا ہے۔ signatures پلگ اِن ریپو کی `src/definitions.ts` سے بعینہٖ لی گئی ہیں اور شائع شدہ `native-update` npm پیکیج کے مطابق رکھی جاتی ہیں۔
 
-تمام methods، `Promise<T>` واپس کرتے ہیں۔ error code پڑھنے سے پہلے rejection کی ساخت دیکھیں، کیونکہ native bridge اور web کی غلطیاں مختلف ہو سکتی ہیں۔ [Security — Error Codes](../security/error-codes) دیکھیں۔ مثالوں میں یہ import فرض ہے:
+تمام methods، `Promise<T>` واپس کرتے ہیں۔ error code پڑھنے سے پہلے rejection کی ساخت دیکھیں، کیونکہ native bridge اور web کی غلطیاں مختلف ہو سکتی ہیں۔ [Security — Error Codes](../security/error-codes.md) دیکھیں۔ مثالوں میں یہ import فرض ہے:
 
 ```typescript
 import { NativeUpdate } from 'native-update';
@@ -33,9 +33,9 @@ sync(options?: SyncOptions): Promise<SyncResult>
 | پیرامیٹر | قسم | پہلے سے | وضاحت |
 |---|---|---|---|
 | `options.channel` | `string` | ترتیب والا چینل | صرف اس sync کے لیے چینل بدلتا ہے؛ تبدیلی محفوظ نہیں ہوتی۔ |
-| `options.updateMode` | [`UpdateMode`](./enums#updatemode) | ترتیب کا `updateStrategy` | مطابقت کے لیے قبول ہے؛ Android اور iOS کے `sync()` بنڈل لاگو نہیں کرتے۔ |
+| `options.updateMode` | [`UpdateMode`](./enums.md#updatemode) | ترتیب کا `updateStrategy` | مطابقت کے لیے قبول ہے؛ Android اور iOS کے `sync()` بنڈل لاگو نہیں کرتے۔ |
 
-**واپس:** [`SyncResult`](./types#syncresult)۔ Android اور iOS پر `UP_TO_DATE`، `UPDATE_AVAILABLE` یا `ERROR` آتا ہے؛ `UPDATE_AVAILABLE` کو نصب شدہ ریلیز نہ سمجھیں۔
+**واپس:** [`SyncResult`](./types.md#syncresult)۔ Android اور iOS پر `UP_TO_DATE`، `UPDATE_AVAILABLE` یا `ERROR` آتا ہے؛ `UPDATE_AVAILABLE` کو نصب شدہ ریلیز نہ سمجھیں۔
 
 **غلطیاں:** عموماً `NETWORK_ERROR`، `SERVER_ERROR`، `TIMEOUT_ERROR`۔ تصدیق کی ناکامی throw ہونے کے بجائے `status: ERROR` والے `SyncResult` میں آتی ہے۔
 
@@ -58,7 +58,7 @@ getLatest(): Promise<LatestVersion>
 
 صرف جانچ کرتا ہے۔ سرور سے ترتیب والے چینل کا تازہ ترین بنڈل پوچھ کر metadata دیتا ہے۔ ڈاؤن لوڈ **نہیں** کرتا۔
 
-**واپس:** [`LatestVersion`](./types#latestversion)، جس میں `available`، `version`، `url`، `mandatory`، `notes`، `size`، `checksum`، `signature`، `signatureAlgorithm` اور اختیاری `delta` metadata ہوتے ہیں۔
+**واپس:** [`LatestVersion`](./types.md#latestversion)، جس میں `available`، `version`، `url`، `mandatory`، `notes`، `size`، `checksum`، `signature`، `signatureAlgorithm` اور اختیاری `delta` metadata ہوتے ہیں۔
 
 ```typescript
 const latest = await NativeUpdate.getLatest();
@@ -77,7 +77,7 @@ checkForUpdate(): Promise<CheckForUpdateResult>
 
 `getLatest()` کو استعمال کرنے والا سہولت method، جو ڈیوائس کا **موجودہ** ورژن بھی دیتا ہے۔ اس سے دو calls کے بغیر ’’1.0.3 → 1.0.5‘‘ جیسا صاف پیغام دکھایا جا سکتا ہے۔
 
-**واپس:** [`CheckForUpdateResult`](./types#checkforupdateresult)۔
+**واپس:** [`CheckForUpdateResult`](./types.md#checkforupdateresult)۔
 
 ```typescript
 const check = await NativeUpdate.checkForUpdate();
@@ -109,7 +109,7 @@ download(options: DownloadOptions): Promise<BundleInfo>
 | `options.maxRetries` | `number` | نہیں | اس ڈاؤن لوڈ کے لیے retry کی ابتدائی تعداد بدلتا ہے۔ |
 | `options.timeout` | `number` | نہیں | ابتدائی timeout (ms) بدلتا ہے۔ |
 
-**واپس:** ڈاؤن لوڈ شدہ بنڈل کا [`BundleInfo`](./types#bundleinfo)۔
+**واپس:** ڈاؤن لوڈ شدہ بنڈل کا [`BundleInfo`](./types.md#bundleinfo)۔
 
 **غلطیاں:** `NETWORK_ERROR`، `DOWNLOAD_ERROR`، `CHECKSUM_ERROR`، `SIGNATURE_ERROR`، `STORAGE_ERROR`، `SIZE_LIMIT_EXCEEDED`، `INSECURE_URL`۔
 
@@ -131,7 +131,7 @@ downloadUpdate(options?: DownloadUpdateOptions): Promise<BundleInfo>
 | `options.signature` | `string` | `requireSignature: true` پر لازمی۔ |
 | `options.onProgress` | `(event: DownloadProgressEvent) => void` | صرف اس call کا progress callback؛ `addListener('downloadProgress', …)` جیسا۔ |
 
-**واپس:** [`BundleInfo`](./types#bundleinfo)۔
+**واپس:** [`BundleInfo`](./types.md#bundleinfo)۔
 
 ```typescript
 const bundle = await NativeUpdate.downloadUpdate({
@@ -264,7 +264,7 @@ useEffect(() => {
 current(): Promise<BundleInfo>
 ```
 
-اس وقت فعال بنڈل کا [`BundleInfo`](./types#bundleinfo) دیتا ہے۔ اصل، binary کے ساتھ آئے بنڈل کی `bundleId: 'default'` ہوتی ہے؛ `version` ایپ کے ساتھ شامل web ورژن سے ملتا ہے۔
+اس وقت فعال بنڈل کا [`BundleInfo`](./types.md#bundleinfo) دیتا ہے۔ اصل، binary کے ساتھ آئے بنڈل کی `bundleId: 'default'` ہوتی ہے؛ `version` ایپ کے ساتھ شامل web ورژن سے ملتا ہے۔
 
 ---
 
@@ -321,7 +321,7 @@ validateUpdate(options: ValidateOptions): Promise<ValidationResult>
 | `options.signature` | `string` | اختیاری دستخط۔ |
 | `options.maxSize` | `number` | اختیاری حجم کی حد۔ |
 
-**واپس:** [`ValidationResult`](./types#validationresult)، ہر پہلو کا الگ نتیجہ (`checksumValid`، `signatureValid`، `sizeValid`، `versionValid`)۔
+**واپس:** [`ValidationResult`](./types.md#validationresult)، ہر پہلو کا الگ نتیجہ (`checksumValid`، `signatureValid`، `sizeValid`، `versionValid`)۔
 
 ---
 
@@ -348,7 +348,7 @@ await NativeUpdate.delete({ keepVersions: 3 });
 
 ## عام error codes
 
-یہ `UpdateErrorCode` enum کے وہ codes ہیں جو Live Update methods استعمال کرتے وقت زیادہ سامنے آتے ہیں۔ مکمل فہرست [Enums](./enums#updateerrorcode) پر ہے۔
+یہ `UpdateErrorCode` enum کے وہ codes ہیں جو Live Update methods استعمال کرتے وقت زیادہ سامنے آتے ہیں۔ مکمل فہرست [Enums](./enums.md#updateerrorcode) پر ہے۔
 
 | Code | کب آتا ہے | کیا کریں |
 |---|---|---|
@@ -356,7 +356,7 @@ await NativeUpdate.delete({ keepVersions: 3 });
 | `SERVER_ERROR` | اپ ڈیٹ سرور سے 5xx | دوبارہ کوشش کریں؛ مسلسل ناکامی کی اطلاع دیں۔ |
 | `TIMEOUT_ERROR` | ڈاؤن لوڈ کا وقت ختم | سرور اور نیٹ ورک دیکھیں؛ واقعی بڑا بنڈل ہو تو `DownloadOptions` میں `timeout` بڑھائیں۔ |
 | `CHECKSUM_ERROR` / `VERIFICATION_ERROR` | checksum مختلف ہے | CLI سے دوبارہ دستخط اور اپ لوڈ کریں؛ نگرانی کے نظام میں درج کریں۔ |
-| `SIGNATURE_ERROR` | public key دستخط کی تصدیق نہیں کر سکتی | دیکھیں کہ [ترتیب](./config) کی public key، `bundle sign` کی private key سے ملتی ہو۔ |
+| `SIGNATURE_ERROR` | public key دستخط کی تصدیق نہیں کر سکتی | دیکھیں کہ [ترتیب](./config.md) کی public key، `bundle sign` کی private key سے ملتی ہو۔ |
 | `INSECURE_URL` | بنڈل یا patch URL میں HTTPS کے بجائے HTTP | HTTPS استعمال کریں؛ iOS بھی اسے روکے گا۔ |
 | `SIZE_LIMIT_EXCEEDED` | بنڈل `maxBundleSize` یا پلیٹ فارم کی حد سے بڑا | بنڈل چھوٹا کریں؛ v5 دستیاب ہونے پر چھوٹا، تصدیق شدہ delta خود استعمال کرتا ہے۔ |
 | `STORAGE_ERROR` | filesystem میں لکھنا ناکام؛ جگہ یا اجازت کا مسئلہ | `delete()` سے جگہ بنائیں؛ صارف کو کم اسٹوریج کا پیغام دکھائیں۔ |

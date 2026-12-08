@@ -41,7 +41,7 @@ npx native-update bundle verify ./update-bundles/bundle-test.signed.zip \
   --key ~/.secrets/native-update/my-app-next/public-*.pem
 ```
 
-次に、そのバイナリを入れた端末とテストチャンネルで、バンドルの確認、ダウンロード、適用を試します。古いバイナリに新しい鍵のバンドルが提示されないことも確認してください。[開発中のバンドルテスト](./test-bundles-locally)と[セキュリティ概要](/reference/sdk/security/overview)を参照してください。
+次に、そのバイナリを入れた端末とテストチャンネルで、バンドルの確認、ダウンロード、適用を試します。古いバイナリに新しい鍵のバンドルが提示されないことも確認してください。[開発中のバンドルテスト](./test-bundles-locally.md)と[セキュリティ概要](/reference/sdk/security/overview)を参照してください。
 
 ## 管理者
 

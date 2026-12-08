@@ -113,7 +113,7 @@ curl https://your-backend.example.com/api/v1/updates/check \
 ## متعلقہ صفحات
 
 - [SDK حوالہ ← Live Update ← Methods ← reset](/reference/sdk/live-update/methods#reset) — ایپ کے ساتھ آیا بنڈل بحال کریں۔
-- [ریلیز چینل سنبھالیں](./manage-channels) — چینل سے دوسرے گروپس کو متاثر کیے بغیر ایک گروپ کی نئی ترسیل روک سکتے ہیں۔
+- [ریلیز چینل سنبھالیں](./manage-channels.md) — چینل سے دوسرے گروپس کو متاثر کیے بغیر ایک گروپ کی نئی ترسیل روک سکتے ہیں۔
 
 ## ذمہ دار ٹیم
 

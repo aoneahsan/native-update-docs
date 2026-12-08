@@ -39,7 +39,7 @@ import {
 
 ## `UpdateMode`
 
-يستخدمه [`SyncOptions.updateMode`](./types#syncoptions) للتوافق. لا يطبق `sync()` على Android أوiOS الحزمة لأي من هذه القيم.
+يستخدمه [`SyncOptions.updateMode`](./types.md#syncoptions) للتوافق. لا يطبق `sync()` على Android أوiOS الحزمة لأي من هذه القيم.
 
 | العضو | القيمة المنقولة | السلوك |
 |---|---|---|
@@ -51,7 +51,7 @@ import {
 
 ## `ChecksumAlgorithm`
 
-خوارزمية التجزئة للتحقق من سلامة الحزمة. اضبطها عبر [`LiveUpdateConfig.checksumAlgorithm`](./config#checksumalgorithm) بما يوافق بيانات الحزمة. توقيع الحزمة فحص RSA-SHA256 منفصل على بايتات ZIP الأصلية.
+خوارزمية التجزئة للتحقق من سلامة الحزمة. اضبطها عبر [`LiveUpdateConfig.checksumAlgorithm`](./config.md#checksumalgorithm) بما يوافق بيانات الحزمة. توقيع الحزمة فحص RSA-SHA256 منفصل على بايتات ZIP الأصلية.
 
 | العضو | القيمة المنقولة | ملاحظات |
 |---|---|---|
@@ -62,7 +62,7 @@ import {
 
 ## `SyncStatus`
 
-يظهر في [`SyncResult.status`](./types#syncresult). فرّع منطق المزامنة بناء عليه.
+يظهر في [`SyncResult.status`](./types.md#syncresult). فرّع منطق المزامنة بناء عليه.
 
 | العضو | القيمة المنقولة | المعنى |
 |---|---|---|
@@ -75,7 +75,7 @@ import {
 
 ## `BundleStatus`
 
-حالة الحزمة على الجهاز. تظهر في [`BundleInfo.status`](./types#bundleinfo) وأحداث [`updateStateChanged`](./events#updatestatechanged).
+حالة الحزمة على الجهاز. تظهر في [`BundleInfo.status`](./types.md#bundleinfo) وأحداث [`updateStateChanged`](./events.md#updatestatechanged).
 
 | العضو | القيمة المنقولة | المعنى |
 |---|---|---|
@@ -89,7 +89,7 @@ import {
 
 ## `UpdateErrorCode` (رموز Live Update) {#updateerrorcode}
 
-يتشارك كامل الإضافة تعداد `UpdateErrorCode`. هذه الرموز الأرجح ظهورًا في Live Update؛ تجد القائمة الكاملة في [مرجع رموز الأخطاء](../security/error-codes).
+يتشارك كامل الإضافة تعداد `UpdateErrorCode`. هذه الرموز الأرجح ظهورًا في Live Update؛ تجد القائمة الكاملة في [مرجع رموز الأخطاء](../security/error-codes.md).
 
 ### الشبكة
 
@@ -130,7 +130,7 @@ import {
 
 | الرمز | القيمة المنقولة | متى يظهر |
 |---|---|---|
-| `INVALID_CONFIG` | `'INVALID_CONFIG'` | حقل مطلوب مفقود في [`LiveUpdateConfig`](./config). |
+| `INVALID_CONFIG` | `'INVALID_CONFIG'` | حقل مطلوب مفقود في [`LiveUpdateConfig`](./config.md). |
 | `NOT_CONFIGURED` | `'NOT_CONFIGURED'` | استدعيت الدالة قبل اكتمال `initialize()`. |
 
 ---

@@ -75,7 +75,7 @@ try {
 | `CHECKSUM_ERROR` | `'CHECKSUM_ERROR'` | 实际校验和与预期值不符 | 更新包在签名后发生了变化。重新签名并上传，同时检查中间缓存和代理。 |
 | `SIGNATURE_ERROR` | `'SIGNATURE_ERROR'` | 公钥无法验证已签名更新包字节的签名 | 确认初始化时使用的公钥与 `bundle sign` 使用的私钥匹配。 |
 | `INSECURE_URL` | `'INSECURE_URL'` | 将 HTTP 而非 HTTPS URL 传给下载方法 | 使用 HTTPS。iOS App Transport Security 也会阻止普通 HTTP。 |
-| `INVALID_CERTIFICATE` | `'INVALID_CERTIFICATE'` | TLS 证书未通过固定值检查或证书链验证 | 更新证书并重新设置固定值。见[证书固定](./certificate-pinning)。 |
+| `INVALID_CERTIFICATE` | `'INVALID_CERTIFICATE'` | TLS 证书未通过固定值检查或证书链验证 | 更新证书并重新设置固定值。见[证书固定](./certificate-pinning.md)。 |
 | `PATH_TRAVERSAL` | `'PATH_TRAVERSAL'` | 更新包 ZIP 中含有解析后位于安装目录之外的条目，如 `../../etc/passwd` | 按恶意行为处理并通知监控系统。写入任何字节前会拒绝该更新包。 |
 
 ---

@@ -72,7 +72,7 @@ await handle.remove();
 
 ## `updateStateChanged`
 
-बंडल की [`BundleStatus`](./enums#bundlestatus) बदलने पर आता है। इससे पता चलता है कि नया बंडल सक्रिय हुआ या नहीं।
+बंडल की [`BundleStatus`](./enums.md#bundlestatus) बदलने पर आता है। इससे पता चलता है कि नया बंडल सक्रिय हुआ या नहीं।
 
 ### Payload
 
@@ -86,7 +86,7 @@ interface UpdateStateChangedEvent {
 
 | फ़ील्ड | प्रकार | विवरण |
 |---|---|---|
-| `status` | [`BundleStatus`](./enums#bundlestatus) | नई स्थिति। |
+| `status` | [`BundleStatus`](./enums.md#bundlestatus) | नई स्थिति। |
 | `bundleId` | `string` | बंडल की पहचान। |
 | `version` | `string` | स्थिति बदलने वाले बंडल का Semver। |
 

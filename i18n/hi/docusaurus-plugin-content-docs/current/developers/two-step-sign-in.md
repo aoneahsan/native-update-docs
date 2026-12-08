@@ -1,7 +1,7 @@
 ---
 title: दो-चरण वाला साइन-इन
 description: अपने Native Update खाते पर दो-चरण वाला साइन-इन चालू करें, दस रिकवरी कोड सँभालें, चाहें तो ब्राउज़र को 7 दिन याद रखें और जानें कहाँ कोड फिर भी माँगा जाता है। डैशबोर्ड और Nova एडमिन पैनल दोनों के लिए।
-tags: [developers, security, two-step sign-in, 2fa]
+topics: [developers, security, two-step sign-in, 2fa]
 keywords: [native-update two-step sign-in, native-update 2fa, authenticator app native update, recovery codes, remember this browser]
 last_update:
   date: 2026-11-22

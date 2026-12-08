@@ -12,7 +12,7 @@ last_update:
 
 **La API App Update de `native-update` ofrece una interfaz para Play In-App Updates y para consultar la versión de App Store en iOS.** Android puede iniciar la instalación dentro de la aplicación; iOS abre App Store. Una corrección de código nativo requiere un binario nuevo en la tienda: Live Update no puede enviarla.
 
-Consulte la referencia de [métodos](./methods), [tipos](./types), [eventos](./events) y [configuración](./config) para cada llamada y campo.
+Consulte la referencia de [métodos](./methods.md), [tipos](./types.md), [eventos](./events.md) y [configuración](./config.md) para cada llamada y campo.
 
 ## Cuándo usar App Update
 
@@ -21,7 +21,7 @@ Consulte la referencia de [métodos](./methods), [tipos](./types), [eventos](./e
 | Corregir un fallo crítico de código nativo | Sí | `performImmediateUpdate()` si Android lo permite; en iOS, abrir App Store. |
 | Descargar una actualización no crítica mientras se usa la aplicación | Sí, solo Android | `startFlexibleUpdate()`. |
 | Abrir la ficha de la tienda | Sí, en todas las plataformas | `openAppStore()`. |
-| Cambiar solo JavaScript o activos web | No | Use [Live Update](../live-update/overview). |
+| Cambiar solo JavaScript o activos web | No | Use [Live Update](../live-update/overview.md). |
 | Distribuir el archivo de actualización binaria por su cuenta | No | App Update inicia flujos gestionados por la tienda. |
 
 ## Comportamiento por plataforma
@@ -116,7 +116,7 @@ Use una compilación de prueba distribuida por Play, una versión superior dispo
 
 ### ¿Consume el límite de solicitudes de reseñas de Apple?
 
-No. App Update y App Review son funciones independientes. Consulte [App Review](../app-review/overview).
+No. App Update y App Review son funciones independientes. Consulte [App Review](../app-review/overview.md).
 
 ---
 

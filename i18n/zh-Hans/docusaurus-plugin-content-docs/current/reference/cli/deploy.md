@@ -55,9 +55,9 @@ npx native-update deploy ./dist \
 | `-n, --notes <text>` | — | 发布说明 |
 | `-r, --rollout <n>` | 100 | 初始灰度比例 |
 | `--min-native <v>` | —；使用 `--ota-tag` 时为 `android/app/build.gradle` 中的 `versionName` | 最低原生应用版本 |
-| `--payload-type <type>` | `web_bundle` | `web_bundle`（Capacitor、React Native）、`assets`（原生 Android 或 Flutter 应用读取的文件）、`dart_aot`（由 [`bundle flutter-patch`](./bundle-flutter-patch) 生成的 Flutter 代码补丁） |
+| `--payload-type <type>` | `web_bundle` | `web_bundle`（Capacitor、React Native）、`assets`（原生 Android 或 Flutter 应用读取的文件）、`dart_aot`（由 [`bundle flutter-patch`](./bundle-flutter-patch.md) 生成的 Flutter 代码补丁） |
 | `--runtime-keys <keys>` | 相邻的 `.runtime-keys` 文件 | 仅供 `dart_aot` 使用：补丁可运行的引擎哈希，以逗号分隔 |
-| `--signature <file>` | 相邻的 `.sig` 文件 | 由 [`bundle sign`](./bundle-sign) 生成的分离式签名；没有签名时由服务器使用应用保存的密钥签署 |
+| `--signature <file>` | 相邻的 `.sig` 文件 | 由 [`bundle sign`](./bundle-sign.md) 生成的分离式签名；没有签名时由服务器使用应用保存的密钥签署 |
 | `-w, --wait` | 关闭 | 等待到版本上线 |
 | `--ota-tag <prefix>` | — | 发布为 `<version>-<prefix><N>`；参见 [OTA 版本标签](#ota-version-tags) |
 | `--native-version <v>` | `android/app/build.gradle` 中的 `versionName` | 使用 `--ota-tag` 时设备运行的二进制版本 |

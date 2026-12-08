@@ -35,7 +35,7 @@ initialize(config: PluginInitConfig): Promise<void>
 
 É a primeira chamada. Prepara o armazenamento, valida a configuração e termina quando o plugin está pronto. O agendamento em segundo plano é configurado separadamente com `enableBackgroundUpdates()`.
 
-**Parâmetros:** veja todos os campos de `PluginInitConfig` em [Core — configuração](./config).
+**Parâmetros:** veja todos os campos de `PluginInitConfig` em [Core — configuração](./config.md).
 
 **Pode lançar:** `INVALID_CONFIG` se faltar um campo obrigatório ou um valor estiver fora do intervalo; `STORAGE_ERROR` se não conseguir acessar o espaço do aplicativo.
 

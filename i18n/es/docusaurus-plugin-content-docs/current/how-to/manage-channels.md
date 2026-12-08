@@ -113,7 +113,7 @@ Si la solicitud muestra `channel=production`, el cambio no se guardó. Comprueba
 
 ## Relacionado
 
-- [Revertir un paquete defectuoso](./roll-back-bundle): usa canales para revertir sin afectar a otros grupos.
+- [Revertir un paquete defectuoso](./roll-back-bundle.md): usa canales para revertir sin afectar a otros grupos.
 - [Referencia del SDK → Live Update → Métodos → setChannel](/reference/sdk/live-update/methods#setchannel): firma completa del método.
 
 ## Mantenimiento

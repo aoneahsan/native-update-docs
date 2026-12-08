@@ -10,13 +10,13 @@ last_update:
 
 # Background Update — 概要
 
-**`native-update`のBackground Update APIは、Capacitorアプリがバックグラウンドにあるか閉じているとき、Androidの`WorkManager`とiOSの`BGTaskScheduler`を使って更新の有無を確認します。更新が見つかれば、必要に応じてネイティブ通知を出せます。** [Live Update](../live-update/overview)と[App Update](../app-update/overview)の確認を一つの予約作業にまとめ、電池、通信、OSのスケジュール制限に従います。
+**`native-update`のBackground Update APIは、Capacitorアプリがバックグラウンドにあるか閉じているとき、Androidの`WorkManager`とiOSの`BGTaskScheduler`を使って更新の有無を確認します。更新が見つかれば、必要に応じてネイティブ通知を出せます。** [Live Update](../live-update/overview.md)と[App Update](../app-update/overview.md)の確認を一つの予約作業にまとめ、電池、通信、OSのスケジュール制限に従います。
 
 このページでは全体像を説明します。各機能の詳細は次を参照してください。
 
-- [メソッド](./methods) — 八つのメソッドとTypeScriptシグネチャ
-- [設定](./config) — `BackgroundUpdateConfig`と`NotificationPreferences`の各フィールド
-- [イベント](./events) — `backgroundUpdateProgress`、`backgroundUpdateNotification`
+- [メソッド](./methods.md) — 八つのメソッドとTypeScriptシグネチャ
+- [設定](./config.md) — `BackgroundUpdateConfig`と`NotificationPreferences`の各フィールド
+- [イベント](./events.md) — `backgroundUpdateProgress`、`backgroundUpdateNotification`
 
 ## Background Updateを使う場面
 
@@ -26,7 +26,7 @@ last_update:
 | 利用者がアプリを開く前にWi-Fi経由で更新を確認する | Android のみ | Android では `requireWifi: true` を設定します。iOS はこの設定を強制しません。ダウンロードと適用はフォアグラウンドで行います。 |
 | 更新が見つかったらネイティブ通知で知らせる | ✅ はい | `notificationPreferences`を設定します。Android 13以降では`POST_NOTIFICATIONS`の許可を求めます。 |
 | 30秒ごとに確認する | ❌ いいえ | OSがバックグラウンド作業をまとめます。実際の最短間隔はAndroidで約15分、iOSでは数時間程度で、OSが決めます。 |
-| 指定時刻までに必ず適用する | ❌ いいえ | バックグラウンドの実行は保証されません。起動時に[`checkForUpdate()`](../live-update/methods#checkforupdate)で確認してください。 |
+| 指定時刻までに必ず適用する | ❌ いいえ | バックグラウンドの実行は保証されません。起動時に[`checkForUpdate()`](../live-update/methods.md#checkforupdate)で確認してください。 |
 
 ## プラットフォームごとの動作
 
@@ -68,8 +68,8 @@ flowchart TD
 
 1. 起動時に**`enableBackgroundUpdates()`を呼ぶこと。** SDKは設定を保存するため、`appId`ごとに一度呼べば足ります。
 2. **実際の実行間隔を見込むこと。** `checkInterval` の単位はミリ秒です。`checkInterval: 900_000`（15分）でも、Androidはそれより遅く、iOSは数時間後に実行される場合があります。
-3. **フォアグラウンドでの補完。** 起動時や復帰時に[`checkForUpdate()`](../live-update/methods#checkforupdate)を呼び、適切なタイミングで明示的にダウンロードと適用を行います。バックグラウンド確認が最近動いていない利用者にも対応できます。
-4. **通知の許可を扱うこと。** ネイティブ通知を使うなら[`requestNotificationPermissions()`](./methods#requestnotificationpermissions)を呼び、拒否された場合も処理を続けられるようにします。
+3. **フォアグラウンドでの補完。** 起動時や復帰時に[`checkForUpdate()`](../live-update/methods.md#checkforupdate)を呼び、適切なタイミングで明示的にダウンロードと適用を行います。バックグラウンド確認が最近動いていない利用者にも対応できます。
+4. **通知の許可を扱うこと。** ネイティブ通知を使うなら[`requestNotificationPermissions()`](./methods.md#requestnotificationpermissions)を呼び、拒否された場合も処理を続けられるようにします。
 
 ## 設定例
 
@@ -109,7 +109,7 @@ await NativeUpdate.enableBackgroundUpdates({
 
 ### すぐにバックグラウンド確認を実行できますか？
 
-[`triggerBackgroundCheck()`](./methods#triggerbackgroundcheck) で予約外の確認を要求できます。Android では一回限りの WorkManager ジョブをキューに入れ、結果が分かる前に戻ります。iOS では確認の完了を待ちます。両プラットフォームで直ちに結果が必要なフォアグラウンドのボタンには、[`checkForUpdate()`](../live-update/methods#checkforupdate) を直接使ってください。
+[`triggerBackgroundCheck()`](./methods.md#triggerbackgroundcheck) で予約外の確認を要求できます。Android では一回限りの WorkManager ジョブをキューに入れ、結果が分かる前に戻ります。iOS では確認の完了を待ちます。両プラットフォームで直ちに結果が必要なフォアグラウンドのボタンには、[`checkForUpdate()`](../live-update/methods.md#checkforupdate) を直接使ってください。
 
 ### 通知の許可は必要ですか？
 

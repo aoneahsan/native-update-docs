@@ -113,7 +113,7 @@ curl https://your-backend.example.com/api/v1/updates/check \
 ## 相关内容
 
 - [SDK 参考 → Live Update → 方法 → reset](/reference/sdk/live-update/methods#reset)：恢复应用二进制文件自带的包。
-- [管理发布渠道](./manage-channels)：按设备群组停止分发，而不影响其他群组。
+- [管理发布渠道](./manage-channels.md)：按设备群组停止分发，而不影响其他群组。
 
 ## 维护者
 

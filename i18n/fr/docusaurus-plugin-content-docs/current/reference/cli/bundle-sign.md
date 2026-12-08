@@ -116,13 +116,13 @@ Next steps:
 
 ## Fournir la signature dans les métadonnées du build
 
-Gardez le fichier `.sig` à côté du ZIP signé lors de `native-update deploy`. La CLI le lit automatiquement ; vous pouvez aussi fournir son chemin avec `--signature`. Le service hébergé enregistre la valeur sur le build et la renvoie dans les métadonnées de vérification. Un backend personnalisé doit faire de même ; il n’a pas besoin de servir un fichier `.sig` distinct. Le serveur créé par [`backend create`](./backend-create) signe lui-même chaque téléversement et renvoie la signature dans la vérification.
+Gardez le fichier `.sig` à côté du ZIP signé lors de `native-update deploy`. La CLI le lit automatiquement ; vous pouvez aussi fournir son chemin avec `--signature`. Le service hébergé enregistre la valeur sur le build et la renvoie dans les métadonnées de vérification. Un backend personnalisé doit faire de même ; il n’a pas besoin de servir un fichier `.sig` distinct. Le serveur créé par [`backend create`](./backend-create.md) signe lui-même chaque téléversement et renvoie la signature dans la vérification.
 
 Si la signature est obligatoire et que les métadonnées ne contiennent pas de signature valide, l’appareil rejette le bundle.
 
 ## Procédure conseillée
 
-Après la signature, lancez [`bundle verify`](./bundle-verify) avec la clé **publique** correspondante dans la CI. Cette vérification détecte une mauvaise paire avant qu’elle n’atteigne un appareil :
+Après la signature, lancez [`bundle verify`](./bundle-verify.md) avec la clé **publique** correspondante dans la CI. Cette vérification détecte une mauvaise paire avant qu’elle n’atteigne un appareil :
 
 ```bash
 npx native-update bundle sign ./bundle.zip --key ./keys/private.pem

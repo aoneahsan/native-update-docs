@@ -189,7 +189,7 @@ Ce sélecteur privé sert uniquement au débogage d’un build de développement
 
 ## Pour continuer
 
-- [Guide Android](./android).
+- [Guide Android](./android.md).
 - [Background Update — Présentation](/reference/sdk/background-update/overview) pour la planification.
 - [App Review — Présentation](/reference/sdk/app-review/overview) pour le moment conseillé des demandes d’avis.
 

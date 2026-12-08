@@ -24,7 +24,7 @@ import { NativeUpdate } from 'native-update';
 getAppUpdateInfo(): Promise<AppUpdateInfo>
 ```
 
-केवल पढ़ने वाली जाँच। नया बाइनरी संस्करण उपलब्ध है या नहीं, कौन-से Play फ़्लो अनुमत हैं, और flexible डाउनलोड चल रहा हो तो उसकी स्थिति लौटाता है। [`AppUpdateInfo`](./types#appupdateinfo) में `updateAvailable`, `currentVersion` और प्लेटफ़ॉर्म के अनुसार वैकल्पिक फ़ील्ड हैं। Android का `availableVersion` Play का संस्करण **कोड** है; iOS App Store की संस्करण स्ट्रिंग लौटाता है। Play या App Store की जाँच विफल होने पर `UPDATE_CHECK_FAILED` मिलता है। Android पर Play अपडेट उपलब्ध न हो तो `updateAvailable: false` लौटता है।
+केवल पढ़ने वाली जाँच। नया बाइनरी संस्करण उपलब्ध है या नहीं, कौन-से Play फ़्लो अनुमत हैं, और flexible डाउनलोड चल रहा हो तो उसकी स्थिति लौटाता है। [`AppUpdateInfo`](./types.md#appupdateinfo) में `updateAvailable`, `currentVersion` और प्लेटफ़ॉर्म के अनुसार वैकल्पिक फ़ील्ड हैं। Android का `availableVersion` Play का संस्करण **कोड** है; iOS App Store की संस्करण स्ट्रिंग लौटाता है। Play या App Store की जाँच विफल होने पर `UPDATE_CHECK_FAILED` मिलता है। Android पर Play अपडेट उपलब्ध न हो तो `updateAvailable: false` लौटता है।
 
 ```typescript
 const info = await NativeUpdate.getAppUpdateInfo();
@@ -63,7 +63,7 @@ if (info.updateAvailable && info.immediateUpdateAllowed && info.updatePriority >
 startFlexibleUpdate(): Promise<void>
 ```
 
-Google Play का पृष्ठभूमि डाउनलोड शुरू करता है। उपयोगकर्ता छोटा Play डायलॉग स्वीकार करता है और ऐप इस्तेमाल करते हुए डाउनलोड चलता है। पूरा होने पर [`appUpdateReady`](./events#appupdateready) आता है; तब [`completeFlexibleUpdate()`](#completeflexibleupdate) चलाएँ। डाउनलोड शुरू करने से **पहले** `appUpdateReady` और प्रतिशत UI के लिए [`appUpdateProgress`](./events#appupdateprogress) के listener जोड़ें, ताकि शुरुआती या जल्दी आए इवेंट न छूटें।
+Google Play का पृष्ठभूमि डाउनलोड शुरू करता है। उपयोगकर्ता छोटा Play डायलॉग स्वीकार करता है और ऐप इस्तेमाल करते हुए डाउनलोड चलता है। पूरा होने पर [`appUpdateReady`](./events.md#appupdateready) आता है; तब [`completeFlexibleUpdate()`](#completeflexibleupdate) चलाएँ। डाउनलोड शुरू करने से **पहले** `appUpdateReady` और प्रतिशत UI के लिए [`appUpdateProgress`](./events.md#appupdateprogress) के listener जोड़ें, ताकि शुरुआती या जल्दी आए इवेंट न छूटें।
 
 iOS में यह Play फ़्लो नहीं है, इसलिए नेटिव ब्रिज मना करता है। वेब व्यवहार अलग है; ब्राउज़र साइट अपडेट करने के लिए इसे न लें। Android पर प्राथमिकता 1–4 के गैर-ज़रूरी सुधारों में उपयोगी।
 
@@ -87,7 +87,7 @@ await NativeUpdate.startFlexibleUpdate();
 completeFlexibleUpdate(): Promise<void>
 ```
 
-डाउनलोड हुआ flexible APK लागू कराकर ऐप दोबारा शुरू करता है। केवल [`appUpdateReady`](./events#appupdateready) के बाद चलाएँ। iOS/वेब पर `PLATFORM_NOT_SUPPORTED`, तैयार डाउनलोड न हो तो `UPDATE_NOT_AVAILABLE`, और Play इंस्टॉल पूरा न कर सके तो `UPDATE_FAILED` मिलता है।
+डाउनलोड हुआ flexible APK लागू कराकर ऐप दोबारा शुरू करता है। केवल [`appUpdateReady`](./events.md#appupdateready) के बाद चलाएँ। iOS/वेब पर `PLATFORM_NOT_SUPPORTED`, तैयार डाउनलोड न हो तो `UPDATE_NOT_AVAILABLE`, और Play इंस्टॉल पूरा न कर सके तो `UPDATE_FAILED` मिलता है।
 
 ```typescript
 // In response to a user tapping "Restart now":
@@ -101,7 +101,7 @@ await NativeUpdate.completeFlexibleUpdate();
 openAppStore(options?: OpenAppStoreOptions): Promise<void>
 ```
 
-नेटिव स्टोर गंतव्य खोलता है। Android इंस्टॉल पैकेज नाम ले सकता है; iOS को `options.appId`, कॉन्फ़िगर `storeUrl.ios` या `Info.plist` के `AppStoreId` से App Store ID चाहिए। [कॉन्फ़िगरेशन](./config) में इन फ़ील्ड का प्लेटफ़ॉर्म व्यवहार देखें। वैकल्पिक `options.appId: string` पर iOS संख्यात्मक App Store ID और Android Java पैकेज नाम चाहता है। iOS पर कोई ID न हो तो कॉल विफल होगी।
+नेटिव स्टोर गंतव्य खोलता है। Android इंस्टॉल पैकेज नाम ले सकता है; iOS को `options.appId`, कॉन्फ़िगर `storeUrl.ios` या `Info.plist` के `AppStoreId` से App Store ID चाहिए। [कॉन्फ़िगरेशन](./config.md) में इन फ़ील्ड का प्लेटफ़ॉर्म व्यवहार देखें। वैकल्पिक `options.appId: string` पर iOS संख्यात्मक App Store ID और Android Java पैकेज नाम चाहता है। iOS पर कोई ID न हो तो कॉल विफल होगी।
 
 ```typescript
 // Explicit iOS App Store ID, or Android package name:
@@ -119,10 +119,10 @@ iOS पहले `itms-apps://`, फिर HTTPS App Store फ़ॉलबैक
 | `UPDATE_NOT_AVAILABLE` | Play का डाउनलोड पूरा होने से पहले `completeFlexibleUpdate()` चला | `appUpdateReady` की प्रतीक्षा करें। |
 | `UPDATE_FAILED` | Play अपडेट शुरू या पूरा नहीं कर सका | त्रुटि दर्ज करें और `openAppStore()` का विकल्प दें। |
 | `PLATFORM_NOT_SUPPORTED` | iOS पर `startFlexibleUpdate()` या `completeFlexibleUpdate()` चलाया | iOS इंस्टॉलेशन के लिए `openAppStore()` इस्तेमाल करें। |
-| `APP_ID_REQUIRED` | App Store ID के बिना iOS App Store खोलने की कोशिश | [कॉन्फ़िगरेशन](./config) में `appStoreId` सेट करें। |
+| `APP_ID_REQUIRED` | App Store ID के बिना iOS App Store खोलने की कोशिश | [कॉन्फ़िगरेशन](./config.md) में `appStoreId` सेट करें। |
 | `OPEN_STORE_FAILED` | डिवाइस स्टोर पृष्ठ नहीं खोल सका | विकल्प के रूप में स्टोर URL दिखाएँ। |
 
-[त्रुटि कोड संदर्भ](../security/error-codes) में सार्वजनिक SDK enum दिया गया है। नेटिव bridge की अस्वीकृति इस तालिका के कोड भी इस्तेमाल कर सकती है।
+[त्रुटि कोड संदर्भ](../security/error-codes.md) में सार्वजनिक SDK enum दिया गया है। नेटिव bridge की अस्वीकृति इस तालिका के कोड भी इस्तेमाल कर सकती है।
 
 <div className="nu-author-card">
 तरीकों का संदर्भ नेटिव ब्रिज और <code>src/definitions.ts</code> से <strong>3 दिसंबर 2026</strong> को मिलाया गया। दस्तावेज़: Native Update team।

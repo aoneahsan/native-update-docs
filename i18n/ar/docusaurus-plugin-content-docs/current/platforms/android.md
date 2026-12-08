@@ -147,7 +147,7 @@ npx cap open android          # Open in Android Studio
 
 ## الخطوة التالية
 
-- [دليل منصة iOS](./ios).
+- [دليل منصة iOS](./ios.md).
 - [مرجع SDK ← التحديث الخلفي ← الإعدادات](/reference/sdk/background-update/config) لجميع القيود.
 - افحص `AndroidManifest.xml` المدمج بعد أول بناء بحثًا عن أذونات غير متوقعة من الإضافات الأخرى.
 

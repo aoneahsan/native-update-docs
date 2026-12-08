@@ -49,7 +49,7 @@ The configuration type includes `updateStrategy`, and older examples may suggest
 4. Use `set({ ...bundle, applyOn: 'next-start' })` for a later switch, or `applyUpdate()` for an expected immediate reload.
 5. Call `notifyAppReady()` after the updated app renders successfully so failed-start rollback can distinguish a healthy launch from a crash.
 
-See [How OTA updates work](./how-ota-updates-work), [Live Update methods](/reference/sdk/live-update/methods), and [Background Update overview](/reference/sdk/background-update/overview) for the full lifecycle.
+See [How OTA updates work](./how-ota-updates-work.md), [Live Update methods](/reference/sdk/live-update/methods), and [Background Update overview](/reference/sdk/background-update/overview) for the full lifecycle.
 
 ## Maintained by
 

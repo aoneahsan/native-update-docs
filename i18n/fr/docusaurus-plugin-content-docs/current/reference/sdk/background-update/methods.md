@@ -23,7 +23,7 @@ import type {
 } from 'native-update';
 ```
 
-Chaque méthode renvoie `Promise<T>`. Gérez les rejets et examinez leur forme avant de lire un code d’erreur : les rejets du pont natif et les erreurs Web peuvent différer. Voir [Sécurité — codes d’erreur](../security/error-codes).
+Chaque méthode renvoie `Promise<T>`. Gérez les rejets et examinez leur forme avant de lire un code d’erreur : les rejets du pont natif et les erreurs Web peuvent différer. Voir [Sécurité — codes d’erreur](../security/error-codes.md).
 
 ---
 
@@ -35,7 +35,7 @@ enableBackgroundUpdates(config: BackgroundUpdateConfig): Promise<void>
 
 Enregistre une tâche auprès du planificateur du système. La configuration persiste ; il n’est pas nécessaire de réactiver la tâche à chaque lancement. Un second appel avec les mêmes paramètres ne change rien ; avec des paramètres différents, il remplace la programmation.
 
-**Paramètres** — tous les champs de [`BackgroundUpdateConfig`](./config).
+**Paramètres** — tous les champs de [`BackgroundUpdateConfig`](./config.md).
 
 La plateforme native peut refuser une configuration incorrecte. Les tâches périodiques de WorkManager ne s’exécutent pas à heure exacte et imposent un intervalle minimal ; cette API ne demande pas `SCHEDULE_EXACT_ALARM` pour de courts intervalles souhaités.
 
@@ -162,7 +162,7 @@ Pour un bouton « Vérifier maintenant » qui doit donner un résultat immédiat
 setNotificationPreferences(preferences: NotificationPreferences): Promise<void>
 ```
 
-Modifie la configuration des notifications sans redémarrer la tâche. Appelez-la lorsque l’utilisateur change ses préférences. Tous les champs sont décrits dans [`NotificationPreferences`](./config#notificationpreferences).
+Modifie la configuration des notifications sans redémarrer la tâche. Appelez-la lorsque l’utilisateur change ses préférences. Tous les champs sont décrits dans [`NotificationPreferences`](./config.md#notificationpreferences).
 
 ```typescript
 await NativeUpdate.setNotificationPreferences({

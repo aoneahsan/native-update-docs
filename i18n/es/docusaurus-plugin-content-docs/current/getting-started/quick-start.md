@@ -13,7 +13,7 @@ last_update:
 Esta guía conecta el SDK con el servicio alojado o con otro servidor HTTPS que implemente el contrato actual de actualizaciones. Al terminar, su aplicación Capacitor comprobará si hay una actualización, descargará el paquete, verificará su firma y lo aplicará.
 
 :::info Antes de empezar
-Complete la [instalación](./installation). Necesita un proyecto Capacitor 9 que funcione al menos en un dispositivo o simulador.
+Complete la [instalación](./installation.md). Necesita un proyecto Capacitor 9 que funcione al menos en un dispositivo o simulador.
 :::
 
 ## Qué vamos a construir
@@ -146,7 +146,7 @@ npx native-update deploy ./update-bundles/bundle-1.0.1-*.signed.zip \
   --app 550e8400-e29b-41d4-a716-446655440000 --version 1.0.1 --channel production --wait
 ```
 
-La lista completa de comandos está en la [referencia de la CLI](../reference/cli/overview).
+La lista completa de comandos está en la [referencia de la CLI](../reference/cli/overview.md).
 
 ## Compruebe el resultado
 
@@ -169,7 +169,7 @@ Si algo falla, consulta los [errores frecuentes](#errores-frecuentes) antes de a
 | `QUOTA_EXCEEDED` | El almacenamiento local está lleno. | Llama a `NativeUpdate.delete()` para quitar paquetes antiguos. |
 | `PERMISSION_DENIED` | No se pudo escribir en el sistema de archivos de la aplicación. | El plugin `@capacitor/filesystem` es necesario durante la ejecución y se incluye como dependencia principal de Capacitor. |
 
-Todos los códigos y sus clases de excepción están en la [referencia de errores](../reference/sdk/security/error-codes).
+Todos los códigos y sus clases de excepción están en la [referencia de errores](../reference/sdk/security/error-codes.md).
 
 ---
 
@@ -185,11 +185,11 @@ Tras seguir estos pasos, su aplicación:
 
 En esta guía no tratamos:
 
-- **Gestión de canales:** `production`, `staging`, `beta` y canales propios ([guía](../how-to/manage-channels)).
-- **Comprobaciones en segundo plano:** el sistema operativo comprueba la disponibilidad mientras la aplicación está cerrada; los trabajadores actuales no descargan ni instalan paquetes ([referencia](../reference/sdk/background-update/overview)).
-- **Avisos de actualización de tienda:** solicitudes para App Store o Play Store ([referencia](../reference/sdk/app-update/overview)).
-- **Solicitudes de reseña:** el formulario nativo de valoración ([referencia](../reference/sdk/app-review/overview)).
-- **Servidor de producción:** el servicio alojado o uno propio ([visión general](../backend/overview)).
+- **Gestión de canales:** `production`, `staging`, `beta` y canales propios ([guía](../how-to/manage-channels.md)).
+- **Comprobaciones en segundo plano:** el sistema operativo comprueba la disponibilidad mientras la aplicación está cerrada; los trabajadores actuales no descargan ni instalan paquetes ([referencia](../reference/sdk/background-update/overview.md)).
+- **Avisos de actualización de tienda:** solicitudes para App Store o Play Store ([referencia](../reference/sdk/app-update/overview.md)).
+- **Solicitudes de reseña:** el formulario nativo de valoración ([referencia](../reference/sdk/app-review/overview.md)).
+- **Servidor de producción:** el servicio alojado o uno propio ([visión general](../backend/overview.md)).
 
 ---
 

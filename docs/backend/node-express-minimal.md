@@ -38,7 +38,7 @@ The upload route accepts a ZIP and computes its SHA-256 checksum and RSA-SHA256 
 - Check channels, rollout eligibility, and native compatibility before offering a bundle; the example checks only the ZIP type, the 100 MB limit and the semantic version.
 - Serve through HTTPS with managed certificates, durable object storage, monitoring, and a tested recovery process.
 
-The `mandatory` response field is metadata for the host app's update policy. It does not cause native `sync()` to download or apply a bundle. The app must run its explicit foreground `checkForUpdate()`, `downloadUpdate()`, and `applyUpdate()` flow, then call `notifyAppReady()` after a successful render. For a complete hosted backend, use [Native Update](./overview); for the wire fields, use the [API contract](./api-contract).
+The `mandatory` response field is metadata for the host app's update policy. It does not cause native `sync()` to download or apply a bundle. The app must run its explicit foreground `checkForUpdate()`, `downloadUpdate()`, and `applyUpdate()` flow, then call `notifyAppReady()` after a successful render. For a complete hosted backend, use [Native Update](./overview.md); for the wire fields, use the [API contract](./api-contract.md).
 
 ## Maintained by
 

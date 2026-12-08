@@ -69,17 +69,17 @@ apiKey: 'nu_app_…'
 
 ### `channel`
 
-`string` opcional; la convención del servidor es `'production'`, aunque el SDK no impone una lista. Valores habituales: `production`, `staging`, `beta` y `dev`. Puede cambiar la preferencia durante la ejecución con [`setChannel()`](./methods#setchannel).
+`string` opcional; la convención del servidor es `'production'`, aunque el SDK no impone una lista. Valores habituales: `production`, `staging`, `beta` y `dev`. Puede cambiar la preferencia durante la ejecución con [`setChannel()`](./methods.md#setchannel).
 
 ## Descarga y aplicación
 
 ### `autoUpdate`
 
-`boolean` opcional, predeterminado en `false`. Permanece por compatibilidad. En Android e iOS, `sync()` **solo consulta**, sea cual sea este valor. Para instalar, llame explícitamente a [`checkForUpdate()`](./methods#checkforupdate), [`downloadUpdate()`](./methods#downloadupdateoptions) y [`applyUpdate()`](./methods#applyupdatebundleid). Déjelo en `false` y decida desde su aplicación cuándo descargar.
+`boolean` opcional, predeterminado en `false`. Permanece por compatibilidad. En Android e iOS, `sync()` **solo consulta**, sea cual sea este valor. Para instalar, llame explícitamente a [`checkForUpdate()`](./methods.md#checkforupdate), [`downloadUpdate()`](./methods.md#downloadupdateoptions) y [`applyUpdate()`](./methods.md#applyupdatebundleid). Déjelo en `false` y decida desde su aplicación cuándo descargar.
 
 ### `updateStrategy`
 
-[`UpdateStrategy`](./enums#updatestrategy) opcional, predeterminado en `'background'`. Es un campo de compatibilidad; el `sync()` nativo consulta disponibilidad y no aplica según esa estrategia. Descargue y llame a `applyUpdate()` en su flujo en primer plano.
+[`UpdateStrategy`](./enums.md#updatestrategy) opcional, predeterminado en `'background'`. Es un campo de compatibilidad; el `sync()` nativo consulta disponibilidad y no aplica según esa estrategia. Descargue y llame a `applyUpdate()` en su flujo en primer plano.
 
 ### `checkInterval`
 
@@ -91,11 +91,11 @@ apiKey: 'nu_app_…'
 
 ### `mandatoryInstallMode`
 
-[`InstallMode`](./enums#updatemode) opcional, predeterminado en `'immediate'`. Se conserva por compatibilidad. El `sync()` nativo no obliga a recargar ni aplica una actualización obligatoria. Su aplicación debe controlar ese flujo y aplicar explícitamente el bundle descargado.
+[`InstallMode`](./enums.md#updatemode) opcional, predeterminado en `'immediate'`. Se conserva por compatibilidad. El `sync()` nativo no obliga a recargar ni aplica una actualización obligatoria. Su aplicación debe controlar ese flujo y aplicar explícitamente el bundle descargado.
 
 ### `optionalInstallMode`
 
-[`InstallMode`](./enums#updatemode) opcional, predeterminado en `'on_next_restart'`. También se conserva por compatibilidad. El `sync()` nativo no prepara ni aplica una actualización opcional; la aplicación elige cuándo hacerlo.
+[`InstallMode`](./enums.md#updatemode) opcional, predeterminado en `'on_next_restart'`. También se conserva por compatibilidad. El `sync()` nativo no prepara ni aplica una actualización opcional; la aplicación elige cuándo hacerlo.
 
 ### `maxBundleSize`
 
@@ -121,7 +121,7 @@ apiKey: 'nu_app_…'
 
 ### `checksumAlgorithm` {#checksumalgorithm}
 
-[`ChecksumAlgorithm`](./enums#checksumalgorithm) opcional, predeterminado en `'SHA-256'`. Define el hash de integridad del bundle; debe coincidir con el algoritmo indicado en sus metadatos. La firma RSA-SHA256 de los bytes del ZIP es una comprobación distinta.
+[`ChecksumAlgorithm`](./enums.md#checksumalgorithm) opcional, predeterminado en `'SHA-256'`. Define el hash de integridad del bundle; debe coincidir con el algoritmo indicado en sus metadatos. La firma RSA-SHA256 de los bytes del ZIP es una comprobación distinta.
 
 ### `allowUnsignedDevelopmentUpdates`
 

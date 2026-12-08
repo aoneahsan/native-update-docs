@@ -78,7 +78,7 @@ SHA-256 contrôle la cohérence des octets. RSA-SHA256 authentifie le détenteur
 
 ## Pour continuer
 
-- [Modèle de sécurité](./security-model) : les autres contrôles et leurs limites.
+- [Modèle de sécurité](./security-model.md) : les autres contrôles et leurs limites.
 - [Épinglage de certificat](/reference/sdk/security/certificate-pinning) : protection de la connexion.
 - [Changer les clés de signature](/how-to/rotate-signing-keys) : procédure de rotation.
 

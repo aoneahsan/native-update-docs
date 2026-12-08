@@ -10,7 +10,7 @@ last_update:
 
 # `keys generate` — créer une paire de clés de signature
 
-**`native-update keys generate` écrit une nouvelle paire de clés RSA sur disque.** La chaîne de build utilise la clé privée avec [`bundle sign`](./bundle-sign). L’application dispose de la clé publique correspondante pour vérifier le bundle avant de le charger.
+**`native-update keys generate` écrit une nouvelle paire de clés RSA sur disque.** La chaîne de build utilise la clé privée avec [`bundle sign`](./bundle-sign.md). L’application dispose de la clé publique correspondante pour vérifier le bundle avant de le charger.
 
 Exécutez la commande lors de la mise en place du projet, puis lorsqu’une rotation est nécessaire.
 

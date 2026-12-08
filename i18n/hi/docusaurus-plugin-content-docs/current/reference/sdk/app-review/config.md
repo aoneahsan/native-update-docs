@@ -62,7 +62,7 @@ customTriggers: ['completed_workflow']
 // app's own analytics or storage layer.
 ```
 
-केवल `customTriggers` देने से वर्तमान नेटिव [`canRequestReview()`](./methods#canrequestreview) इन इवेंट का इंतज़ार नहीं करता।
+केवल `customTriggers` देने से वर्तमान नेटिव [`canRequestReview()`](./methods.md#canrequestreview) इन इवेंट का इंतज़ार नहीं करता।
 
 ### `debugMode`
 

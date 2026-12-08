@@ -70,11 +70,11 @@ Le bundle peut être téléchargé et préparé avant le lancement où il sera c
 
 ## Pour continuer
 
-- [Intégrité et signature](./bundle-integrity-and-signing) : ce que protègent SHA-256 et RSA-SHA256.
-- [Comparer les stratégies de mise à jour](./update-strategies-compared) : installation immédiate, en arrière-plan ou manuelle.
-- [Architecture](./architecture) : les éléments et leurs échanges.
-- [Modèle de sécurité](./security-model) : les menaces prises en compte.
-- [Gestion des erreurs](./error-handling-philosophy) : échecs tolérés et vérifications qui bloquent.
+- [Intégrité et signature](./bundle-integrity-and-signing.md) : ce que protègent SHA-256 et RSA-SHA256.
+- [Comparer les stratégies de mise à jour](./update-strategies-compared.md) : installation immédiate, en arrière-plan ou manuelle.
+- [Architecture](./architecture.md) : les éléments et leurs échanges.
+- [Modèle de sécurité](./security-model.md) : les menaces prises en compte.
+- [Gestion des erreurs](./error-handling-philosophy.md) : échecs tolérés et vérifications qui bloquent.
 
 ## Maintenance
 

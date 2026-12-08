@@ -23,7 +23,7 @@ Ce guide emploie le vocabulaire de GitHub Actions, mais les mêmes étapes convi
 | `NATIVE_UPDATE_TOKEN` | Travail de publication | Jeton de gestion utilisé par `native-update deploy`. |
 | Clé API de l’application | Application installée | Autorise `/v1/updates/check` ; ne permet pas la publication par l’API de gestion. |
 
-Conservez la clé privée et le jeton de gestion dans le coffre de secrets de votre CI, et réservez leur accès au travail de publication. La clé publique utilisée par `bundle verify` doit être celle intégrée à la version de l’application que vous ciblez. Une rotation de clé nécessite un nouveau binaire ; voir [Renouveler les clés de signature](./rotate-signing-keys).
+Conservez la clé privée et le jeton de gestion dans le coffre de secrets de votre CI, et réservez leur accès au travail de publication. La clé publique utilisée par `bundle verify` doit être celle intégrée à la version de l’application que vous ciblez. Une rotation de clé nécessite un nouveau binaire ; voir [Renouveler les clés de signature](./rotate-signing-keys.md).
 
 ## Compiler et vérifier
 
@@ -61,8 +61,8 @@ N’utilisez pas la clé API de l’application comme identifiant de gestion et 
 ## Voir aussi
 
 - [CLI deploy](/reference/cli/deploy)
-- [Tester les bundles en développement](./test-bundles-locally)
-- [Revenir sur un bundle défectueux](./roll-back-bundle)
+- [Tester les bundles en développement](./test-bundles-locally.md)
+- [Revenir sur un bundle défectueux](./roll-back-bundle.md)
 
 ## Maintenance
 

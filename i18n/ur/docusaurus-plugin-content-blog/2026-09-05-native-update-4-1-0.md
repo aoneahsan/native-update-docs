@@ -2,7 +2,6 @@
 slug: native-update-4-1-0
 title: Native Update 4.1.0
 description: "Native Update 4.1.0 کے ریلیز نوٹس: مقامی طور پر دستخط شدہ بنڈل دستخط سمیت اپ لوڈ ہوتا ہے، اور deploy ساتھ والی .sig فائل خود اٹھاتا ہے۔"
-tags: [release]
 date: 2026-09-05
 mdx:
   format: md

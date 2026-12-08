@@ -72,7 +72,7 @@ await handle.remove();
 
 ## `updateStateChanged`
 
-Отправляется при каждом изменении [`BundleStatus`](./enums#bundlestatus). Особенно полезно для ответа на вопрос «стал ли новый пакет активным?».
+Отправляется при каждом изменении [`BundleStatus`](./enums.md#bundlestatus). Особенно полезно для ответа на вопрос «стал ли новый пакет активным?».
 
 ### Данные события
 
@@ -86,7 +86,7 @@ interface UpdateStateChangedEvent {
 
 | Поле | Тип | Описание |
 |---|---|---|
-| `status` | [`BundleStatus`](./enums#bundlestatus) | Новое состояние. |
+| `status` | [`BundleStatus`](./enums.md#bundlestatus) | Новое состояние. |
 | `bundleId` | `string` | ID пакета. |
 | `version` | `string` | Семантическая версия пакета, состояние которого изменилось. |
 

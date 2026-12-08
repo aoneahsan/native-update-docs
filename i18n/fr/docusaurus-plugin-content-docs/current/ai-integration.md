@@ -171,7 +171,7 @@ interface LiveUpdateConfig {
 }
 ```
 
-Consultez tous les champs dans `src/definitions.ts` ou le [guide de configuration](https://nativeupdate-docs.aoneahsan.com/reference/sdk/core/config).
+Consultez tous les champs dans `src/definitions.ts` ou le [guide de configuration](https://nativeupdate-docs.aoneahsan.com/reference/sdk/core/config/).
 
 ## Écouteurs d’événements
 
@@ -213,7 +213,7 @@ Les noms de canal ne déterminent ni cadence automatique de contrôle ni politiq
 
 ## Exigences du backend
 
-Le parcours le plus simple utilise le [backend hébergé](https://nativeupdate.aoneahsan.com) : enregistrez l’application dans le tableau de bord, envoyez les bundles, puis récupérez `serverUrl` et la clé API. Un serveur personnel doit respecter le [contrat serveur](https://nativeupdate-docs.aoneahsan.com/backend/overview).
+Le parcours le plus simple utilise le [backend hébergé](https://nativeupdate.aoneahsan.com) : enregistrez l’application dans le tableau de bord, envoyez les bundles, puis récupérez `serverUrl` et la clé API. Un serveur personnel doit respecter le [contrat serveur](https://nativeupdate-docs.aoneahsan.com/backend/overview/).
 
 ### GET {serverUrl}/v1/updates/check?channel={channel}
 
@@ -534,7 +534,7 @@ async function handleTaskComplete() {
 ## Liens
 
 - [Documentation complète](https://nativeupdate-docs.aoneahsan.com/)
-- [Référence de l’API](https://nativeupdate-docs.aoneahsan.com/reference/sdk/live-update/methods)
-- [Premier parcours OTA](https://nativeupdate-docs.aoneahsan.com/tutorials/first-ota-update)
-- [Référence CLI](https://nativeupdate-docs.aoneahsan.com/reference/cli/overview)
-- [Guide de sécurité](https://nativeupdate-docs.aoneahsan.com/concepts/security-model)
+- [Référence de l’API](https://nativeupdate-docs.aoneahsan.com/reference/sdk/live-update/methods/)
+- [Premier parcours OTA](https://nativeupdate-docs.aoneahsan.com/tutorials/first-ota-update/)
+- [Référence CLI](https://nativeupdate-docs.aoneahsan.com/reference/cli/overview/)
+- [Guide de sécurité](https://nativeupdate-docs.aoneahsan.com/concepts/security-model/)

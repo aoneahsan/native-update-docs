@@ -10,13 +10,13 @@ last_update:
 
 # Фоновые обновления — обзор
 
-**API Background Update в `native-update` проверяет наличие обновлений, пока приложение Capacitor находится в фоне или закрыто.** Для этого используются Android `WorkManager` и iOS `BGTaskScheduler`; при обнаружении обновления можно показать нативное уведомление. Он объединяет проверки [Live Update](../live-update/overview) и [App Update](../app-update/overview) в задачу по расписанию с учётом сети, заряда и ограничений ОС.
+**API Background Update в `native-update` проверяет наличие обновлений, пока приложение Capacitor находится в фоне или закрыто.** Для этого используются Android `WorkManager` и iOS `BGTaskScheduler`; при обнаружении обновления можно показать нативное уведомление. Он объединяет проверки [Live Update](../live-update/overview.md) и [App Update](../app-update/overview.md) в задачу по расписанию с учётом сети, заряда и ограничений ОС.
 
 Здесь описана общая схема. Подробности:
 
-- [Методы](./methods) — все восемь методов и сигнатуры TypeScript.
-- [Конфигурация](./config) — поля `BackgroundUpdateConfig` и `NotificationPreferences`.
-- [События](./events) — `backgroundUpdateProgress`, `backgroundUpdateNotification`.
+- [Методы](./methods.md) — все восемь методов и сигнатуры TypeScript.
+- [Конфигурация](./config.md) — поля `BackgroundUpdateConfig` и `NotificationPreferences`.
+- [События](./events.md) — `backgroundUpdateProgress`, `backgroundUpdateNotification`.
 
 ## Когда использовать фоновые обновления
 
@@ -26,7 +26,7 @@ last_update:
 | Проверять обновления по Wi-Fi до открытия приложения | Только Android | Установите `requireWifi: true` на Android; iOS не применяет это ограничение. Скачивание и применение выполняйте в активном приложении. |
 | Сообщать нативным уведомлением о готовом обновлении | ✅ Да | Настройте `notificationPreferences`; на Android 13+ запросите `POST_NOTIFICATIONS`. |
 | Проверять каждые 30 секунд | ❌ Нет | ОС объединяют фоновые задачи: практически минимальный интервал около 15 минут на Android и нескольких часов на iOS. |
-| Гарантировать доставку к определённому часу | ❌ Нет | Расписание приблизительное. Вызовите [`checkForUpdate()`](../live-update/methods#checkforupdate) при запуске как дополнительную проверку. |
+| Гарантировать доставку к определённому часу | ❌ Нет | Расписание приблизительное. Вызовите [`checkForUpdate()`](../live-update/methods.md#checkforupdate) при запуске как дополнительную проверку. |
 
 ## Поведение на платформах
 
@@ -68,8 +68,8 @@ flowchart TD
 
 1. **Вызов `enableBackgroundUpdates()` при запуске.** SDK сохраняет конфигурацию; достаточно одного вызова для каждого `appId`.
 2. **Реалистичные ожидания интервала.** `checkInterval` измеряется в миллисекундах. Даже при `checkInterval: 900_000` (15 минут) Android может запускать задачу позже, а iOS — через несколько часов.
-3. **Проверка в активном приложении.** Вызывайте [`checkForUpdate()`](../live-update/methods#checkforupdate) при запуске и возврате, затем явно скачивайте и применяйте пакет в подходящий момент. Это поможет пользователям, чьи фоновые задачи давно не выполнялись.
-4. **Разрешение на уведомления.** До использования нативных уведомлений вызовите [`requestNotificationPermissions()`](./methods#requestnotificationpermissions); при отказе продолжайте работу без них.
+3. **Проверка в активном приложении.** Вызывайте [`checkForUpdate()`](../live-update/methods.md#checkforupdate) при запуске и возврате, затем явно скачивайте и применяйте пакет в подходящий момент. Это поможет пользователям, чьи фоновые задачи давно не выполнялись.
+4. **Разрешение на уведомления.** До использования нативных уведомлений вызовите [`requestNotificationPermissions()`](./methods.md#requestnotificationpermissions); при отказе продолжайте работу без них.
 
 ## Пример настройки
 
@@ -104,7 +104,7 @@ await NativeUpdate.enableBackgroundUpdates({
 
 ### Можно ли сразу запустить фоновую проверку?
 
-Вызовите [`triggerBackgroundCheck()`](./methods#triggerbackgroundcheck), чтобы запросить проверку. На Android он ставит одноразовую задачу WorkManager в очередь и возвращает управление до получения результата. На iOS вызов ожидает завершения проверки. Для кнопки «Проверить обновления», которой нужен немедленный результат на обеих платформах, вызывайте [`checkForUpdate()`](../live-update/methods#checkforupdate) напрямую.
+Вызовите [`triggerBackgroundCheck()`](./methods.md#triggerbackgroundcheck), чтобы запросить проверку. На Android он ставит одноразовую задачу WorkManager в очередь и возвращает управление до получения результата. На iOS вызов ожидает завершения проверки. Для кнопки «Проверить обновления», которой нужен немедленный результат на обеих платформах, вызывайте [`checkForUpdate()`](../live-update/methods.md#checkforupdate) напрямую.
 
 ### Нужно ли разрешение на уведомления?
 

@@ -2,7 +2,6 @@
 slug: native-update-3-4-0
 title: Native Update 3.4.0
 description: "Native Update 3.4.0 发布说明：公共管理 API 覆盖完整应用生命周期，新增 all_apps 令牌范围和 CLI 命令。"
-tags: [release]
 date: 2026-07-23
 mdx:
   format: md

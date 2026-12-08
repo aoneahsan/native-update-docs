@@ -106,7 +106,7 @@ Signing helps the device reject bytes that were not signed by the holder of your
 
 ## Where to go next
 
-- [Security model](./security-model) — the full three-layer security architecture.
+- [Security model](./security-model.md) — the full three-layer security architecture.
 - [SDK Reference → Security → Certificate Pinning](/reference/sdk/security/certificate-pinning) — adds transport-layer integrity on top of bundle-layer integrity.
 - [Rotate signing keys without breaking active bundles](/how-to/rotate-signing-keys) — the operational side of key management.
 

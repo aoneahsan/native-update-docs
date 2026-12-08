@@ -10,7 +10,7 @@ last_update:
 
 # `keys generate` — Gerar chaves de assinatura de pacotes
 
-**`native-update keys generate` grava um novo par de chaves RSA no disco para assinar pacotes OTA.** Seu pipeline de build usa a chave privada (com [`bundle sign`](./bundle-sign)) para assinar cada versão. A chave pública é incluída no app; o SDK a usa para verificar cada pacote baixado antes da aplicação.
+**`native-update keys generate` grava um novo par de chaves RSA no disco para assinar pacotes OTA.** Seu pipeline de build usa a chave privada (com [`bundle sign`](./bundle-sign.md)) para assinar cada versão. A chave pública é incluída no app; o SDK a usa para verificar cada pacote baixado antes da aplicação.
 
 Execute o comando ao configurar o projeto e sempre que precisar girar as chaves (veja “Rotação” abaixo).
 

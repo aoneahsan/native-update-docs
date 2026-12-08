@@ -120,7 +120,7 @@ Use o serviço hospedado ou um servidor próprio que implemente o [contrato da A
 - **Não autentica.** Qualquer pessoa na rede pode acessar `http://<your-ip>:3000`. Não exponha o servidor fora de uma rede local confiável.
 - **Não limita requisições.** Pode ser sobrecarregado facilmente.
 - **Não distribui gradualmente.** Sempre entrega o pacote mais recente do canal. Use o serviço hospedado para distribuições graduais.
-- **Não gera análises de uso.** Use [`monitor`](./monitor) com um backend real se precisar de estatísticas de download.
+- **Não gera análises de uso.** Use [`monitor`](./monitor.md) com um backend real se precisar de estatísticas de download.
 - **Não usa HTTPS.** Um proxy TLS sozinho não acrescenta o endpoint v5 de verificação ausente.
 - **Não persiste além dos arquivos no disco.** Reiniciar não apaga nada; excluir a pasta de pacotes apaga tudo.
 

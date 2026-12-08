@@ -2,7 +2,7 @@
 title: 开发者功能更新记录
 sidebar_label: 更新记录
 description: Native Update 公共管理 API、MCP 服务器、Webhook 和两步登录的改动，按时间倒序排列。
-tags: [developers, changelog]
+topics: [developers, changelog]
 keywords: [native-update api changelog, native-update mcp changelog, native-update webhooks changelog]
 last_update:
   date: 2026-11-22

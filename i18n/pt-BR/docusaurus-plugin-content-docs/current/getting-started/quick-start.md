@@ -13,7 +13,7 @@ last_update:
 Este guia conecta o SDK de ponta a ponta ao serviço hospedado ou a outro backend HTTPS que implemente o contrato de atualização atual. Ao terminar, seu app Capacitor poderá verificar atualizações, baixar um pacote, conferir sua assinatura e aplicá-lo.
 
 :::info Pré-requisitos
-Você concluiu a [Instalação](./installation) e tem um projeto Capacitor 9 funcional em pelo menos um dispositivo ou simulador.
+Você concluiu a [Instalação](./installation.md) e tem um projeto Capacitor 9 funcional em pelo menos um dispositivo ou simulador.
 :::
 
 ## O que vamos criar

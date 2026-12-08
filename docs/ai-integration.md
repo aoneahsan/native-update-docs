@@ -172,7 +172,7 @@ interface LiveUpdateConfig {
 ```
 
 See the full field list for every section in `src/definitions.ts` or the
-[Configuration Guide](https://nativeupdate-docs.aoneahsan.com/reference/sdk/core/config).
+[Configuration Guide](https://nativeupdate-docs.aoneahsan.com/reference/sdk/core/config/).
 
 ## Event Listeners
 
@@ -217,7 +217,7 @@ Channel names do not set an automatic check interval or install policy. The nati
 Easiest path: use the hosted backend at [nativeupdate.aoneahsan.com](https://nativeupdate.aoneahsan.com)
 (free dashboard — register the app, upload bundles, get the `serverUrl` + API key).
 Running your own server instead? It must implement this contract
-(full spec: [server requirements](https://nativeupdate-docs.aoneahsan.com/backend/overview)):
+(full spec: [server requirements](https://nativeupdate-docs.aoneahsan.com/backend/overview/)):
 
 ### GET {serverUrl}/v1/updates/check?channel={channel}
 
@@ -537,13 +537,13 @@ app is missing.
 The plugin's Gradle config includes the Google Play App Update and Play Review
 libraries (do not add the legacy `com.google.android.play:core` artifact). For
 background checks, review the merged permissions and worker setup in the
-[Android guide](https://nativeupdate-docs.aoneahsan.com/platforms/android).
+[Android guide](https://nativeupdate-docs.aoneahsan.com/platforms/android/).
 
 ### iOS
 
 Store redirects and review prompts use native APIs. Background checks require
 the host app's `BGTaskSchedulerPermittedIdentifiers` entry and Background fetch
-capability; see the [iOS guide](https://nativeupdate-docs.aoneahsan.com/platforms/ios).
+capability; see the [iOS guide](https://nativeupdate-docs.aoneahsan.com/platforms/ios/).
 
 ### Web
 
@@ -603,7 +603,7 @@ async function handleTaskComplete() {
 ## Links
 
 - [Full Documentation](https://nativeupdate-docs.aoneahsan.com/)
-- [API Reference](https://nativeupdate-docs.aoneahsan.com/reference/sdk/live-update/methods)
-- [Example Apps](https://nativeupdate-docs.aoneahsan.com/tutorials/first-ota-update)
-- [CLI Reference](https://nativeupdate-docs.aoneahsan.com/reference/cli/overview)
-- [Security Guide](https://nativeupdate-docs.aoneahsan.com/concepts/security-model)
+- [API Reference](https://nativeupdate-docs.aoneahsan.com/reference/sdk/live-update/methods/)
+- [Example Apps](https://nativeupdate-docs.aoneahsan.com/tutorials/first-ota-update/)
+- [CLI Reference](https://nativeupdate-docs.aoneahsan.com/reference/cli/overview/)
+- [Security Guide](https://nativeupdate-docs.aoneahsan.com/concepts/security-model/)

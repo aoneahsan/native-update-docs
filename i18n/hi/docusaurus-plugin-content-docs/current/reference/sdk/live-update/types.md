@@ -31,12 +31,12 @@ import type {
 
 ## `SyncOptions`
 
-[`sync()`](./methods#syncoptions) का वैकल्पिक पैरामीटर। `channel` इस जाँच का चैनल चुनता है। `updateMode` संगतता के लिए है; Android/iOS का `sync()` उससे बंडल इंस्टॉल नहीं करता।
+[`sync()`](./methods.md#syncoptions) का वैकल्पिक पैरामीटर। `channel` इस जाँच का चैनल चुनता है। `updateMode` संगतता के लिए है; Android/iOS का `sync()` उससे बंडल इंस्टॉल नहीं करता।
 
 | फ़ील्ड | प्रकार | अनिवार्य | विवरण |
 |---|---|---|---|
 | `channel` | `string` | नहीं | केवल इस sync में कॉन्फ़िगर चैनल बदलता है। |
-| `updateMode` | [`UpdateMode`](./enums#updatemode) | नहीं | केवल इस sync में कॉन्फ़िगर `updateStrategy` बदलता है। |
+| `updateMode` | [`UpdateMode`](./enums.md#updatemode) | नहीं | केवल इस sync में कॉन्फ़िगर `updateStrategy` बदलता है। |
 
 ```typescript
 const opts: SyncOptions = { channel: 'beta', updateMode: UpdateMode.IMMEDIATE };
@@ -46,11 +46,11 @@ const opts: SyncOptions = { channel: 'beta', updateMode: UpdateMode.IMMEDIATE };
 
 ## `SyncResult`
 
-[`sync()`](./methods#syncoptions) का परिणाम। मुख्य संकेत `status` है।
+[`sync()`](./methods.md#syncoptions) का परिणाम। मुख्य संकेत `status` है।
 
 | फ़ील्ड | प्रकार | अनिवार्य | विवरण |
 |---|---|---|---|
-| `status` | [`SyncStatus`](./enums#syncstatus) | हाँ | `UP_TO_DATE`, `UPDATE_AVAILABLE`, `UPDATE_INSTALLED` या `ERROR`। |
+| `status` | [`SyncStatus`](./enums.md#syncstatus) | हाँ | `UP_TO_DATE`, `UPDATE_AVAILABLE`, `UPDATE_INSTALLED` या `ERROR`। |
 | `version` | `string` | नहीं | लागू होने पर नए बंडल का संस्करण। |
 | `description` | `string` | नहीं | सर्वर से मिली release note। |
 | `mandatory` | `boolean` | नहीं | सर्वर ने अनिवार्य बताया हो तो `true`। |
@@ -65,7 +65,7 @@ const result: SyncResult = await NativeUpdate.sync();
 
 ## `DownloadOptions`
 
-[`download()`](./methods#downloadoptions) का अनिवार्य पैरामीटर। किस बंडल को लेना है, यह स्वयं नियंत्रित करने के लिए, जैसे CI या बाहरी CDN में।
+[`download()`](./methods.md#downloadoptions) का अनिवार्य पैरामीटर। किस बंडल को लेना है, यह स्वयं नियंत्रित करने के लिए, जैसे CI या बाहरी CDN में।
 
 | फ़ील्ड | प्रकार | अनिवार्य | विवरण |
 |---|---|---|---|
@@ -80,7 +80,7 @@ const result: SyncResult = await NativeUpdate.sync();
 
 ## `DownloadUpdateOptions`
 
-[`downloadUpdate()`](./methods#downloadupdateoptions) का वैकल्पिक पैरामीटर। बिना पैरामीटर कॉन्फ़िगर चैनल का नवीनतम संस्करण लिया जाता है।
+[`downloadUpdate()`](./methods.md#downloadupdateoptions) का वैकल्पिक पैरामीटर। बिना पैरामीटर कॉन्फ़िगर चैनल का नवीनतम संस्करण लिया जाता है।
 
 | फ़ील्ड | प्रकार | अनिवार्य | विवरण |
 |---|---|---|---|
@@ -103,7 +103,7 @@ const result: SyncResult = await NativeUpdate.sync();
 | `path` | `string` | हाँ | डिवाइस पर निकाले बंडल फ़ोल्डर का path। |
 | `downloadTime` | `number` | हाँ | डाउनलोड पूरा होने का Unix समय (ms)। |
 | `size` | `number` | हाँ | Bytes में बंडल आकार। |
-| `status` | [`BundleStatus`](./enums#bundlestatus) | हाँ | `PENDING`, `DOWNLOADING`, `READY`, `ACTIVE` या `FAILED`। |
+| `status` | [`BundleStatus`](./enums.md#bundlestatus) | हाँ | `PENDING`, `DOWNLOADING`, `READY`, `ACTIVE` या `FAILED`। |
 | `checksum` | `string` | हाँ | डिस्क पर रखे बंडल का सत्यापित checksum। |
 | `signature` | `string` | नहीं | हस्ताक्षर किए बंडल में मौजूद। |
 | `verified` | `boolean` | हाँ | Checksum और ज़रूरी होने पर हस्ताक्षर जाँच सफल हो तो `true`। |
@@ -129,7 +129,7 @@ const current: BundleInfo = await NativeUpdate.current();
 
 ## `DeleteOptions`
 
-[`delete()`](./methods#deleteoptions) का पैरामीटर। कम से कम एक फ़ील्ड दें; खाली ऑब्जेक्ट का कोई असर नहीं।
+[`delete()`](./methods.md#deleteoptions) का पैरामीटर। कम से कम एक फ़ील्ड दें; खाली ऑब्जेक्ट का कोई असर नहीं।
 
 | फ़ील्ड | प्रकार | अनिवार्य | विवरण |
 |---|---|---|---|
@@ -141,7 +141,7 @@ const current: BundleInfo = await NativeUpdate.current();
 
 ## `LatestVersion`
 
-[`getLatest()`](./methods#getlatest) का परिणाम। `available` के अलावा फ़ील्ड तभी भरते हैं जब अपडेट मिले।
+[`getLatest()`](./methods.md#getlatest) का परिणाम। `available` के अलावा फ़ील्ड तभी भरते हैं जब अपडेट मिले।
 
 | फ़ील्ड | प्रकार | अनिवार्य | विवरण |
 |---|---|---|---|
@@ -162,7 +162,7 @@ const current: BundleInfo = await NativeUpdate.current();
 
 ## `CheckForUpdateResult`
 
-[`checkForUpdate()`](./methods#checkforupdate) का परिणाम। `currentVersion` भी देता है, ताकि बिना दूसरी कॉल “X → Y” दिखा सकें।
+[`checkForUpdate()`](./methods.md#checkforupdate) का परिणाम। `currentVersion` भी देता है, ताकि बिना दूसरी कॉल “X → Y” दिखा सकें।
 
 | फ़ील्ड | प्रकार | अनिवार्य | विवरण |
 |---|---|---|---|
@@ -195,7 +195,7 @@ const current: BundleInfo = await NativeUpdate.current();
 
 ## `ValidateOptions`
 
-[`validateUpdate()`](./methods#validateupdateoptions) का पैरामीटर। डाउनलोड और लागू करने के बीच डिस्क पर रखे बंडल को फिर जाँचने के लिए।
+[`validateUpdate()`](./methods.md#validateupdateoptions) का पैरामीटर। डाउनलोड और लागू करने के बीच डिस्क पर रखे बंडल को फिर जाँचने के लिए।
 
 | फ़ील्ड | प्रकार | अनिवार्य | विवरण |
 |---|---|---|---|
@@ -208,7 +208,7 @@ const current: BundleInfo = await NativeUpdate.current();
 
 ## `ValidationResult`
 
-[`validateUpdate()`](./methods#validateupdateoptions) का परिणाम। `details` से आंशिक विफलता बता सकते हैं, जैसे “checksum सही है, हस्ताक्षर गलत; क्या अलग key इस्तेमाल हुई?”
+[`validateUpdate()`](./methods.md#validateupdateoptions) का परिणाम। `details` से आंशिक विफलता बता सकते हैं, जैसे “checksum सही है, हस्ताक्षर गलत; क्या अलग key इस्तेमाल हुई?”
 
 | फ़ील्ड | प्रकार | अनिवार्य | विवरण |
 |---|---|---|---|

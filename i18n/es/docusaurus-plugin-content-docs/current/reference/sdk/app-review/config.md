@@ -79,7 +79,7 @@ El tipo admite nombres de eventos, pero la implementación nativa actual **no lo
 customTriggers: ['completed_workflow']
 ```
 
-Guarde o registre el evento en su propia capa de datos. Añadir `customTriggers` no hace que [`canRequestReview()`](./methods#canrequestreview) espere a esos eventos.
+Guarde o registre el evento en su propia capa de datos. Añadir `customTriggers` no hace que [`canRequestReview()`](./methods.md#canrequestreview) espere a esos eventos.
 
 ### `debugMode`
 
@@ -103,7 +103,7 @@ debugMode: import.meta.env.DEV
 | Obligatorio | Recomendado para cubrir todas las plataformas |
 | Predeterminado | Ninguno |
 
-URL alternativa cuando no se dispone de la hoja nativa, por ejemplo, en web, un dispositivo sin los servicios de Play o un dispositivo en modo quiosco. Si [`requestReview()`](./methods#requestreview) no puede mostrar la hoja, el plugin abre esta URL en una pestaña o en Safari View Controller.
+URL alternativa cuando no se dispone de la hoja nativa, por ejemplo, en web, un dispositivo sin los servicios de Play o un dispositivo en modo quiosco. Si [`requestReview()`](./methods.md#requestreview) no puede mostrar la hoja, el plugin abre esta URL en una pestaña o en Safari View Controller.
 
 Use el enlace directo a la pantalla de reseñas de su aplicación:
 

@@ -10,7 +10,7 @@ last_update:
 
 # Background Update — 配置
 
-`BackgroundUpdateConfig` 是传给 [`enableBackgroundUpdates()`](./methods#enablebackgroundupdates) 的配置对象。`NotificationPreferences` 控制后台检查发现更新后发送的通知。
+`BackgroundUpdateConfig` 是传给 [`enableBackgroundUpdates()`](./methods.md#enablebackgroundupdates) 的配置对象。`NotificationPreferences` 控制后台检查发现更新后发送的通知。
 
 ```typescript
 import type {
@@ -220,7 +220,7 @@ interface BackgroundUpdateConfig {
 
 ## `NotificationPreferences` {#notificationpreferences}
 
-配置后台检查发送的系统通知。可通过 `BackgroundUpdateConfig.notificationPreferences` 传入，或以后调用 [`setNotificationPreferences()`](./methods#setnotificationpreferences) 修改。
+配置后台检查发送的系统通知。可通过 `BackgroundUpdateConfig.notificationPreferences` 传入，或以后调用 [`setNotificationPreferences()`](./methods.md#setnotificationpreferences) 修改。
 
 ### 完整类型
 

@@ -23,7 +23,7 @@ import type {
 } from 'native-update';
 ```
 
-تمام methods `Promise<T>` دیتے ہیں۔ Rejection سنبھالیں اور error code سے پہلے اس کی شکل دیکھیں؛ native bridge اور web کی خرابیاں مختلف ہو سکتی ہیں۔ [Security Error Codes](../security/error-codes) دیکھیں۔
+تمام methods `Promise<T>` دیتے ہیں۔ Rejection سنبھالیں اور error code سے پہلے اس کی شکل دیکھیں؛ native bridge اور web کی خرابیاں مختلف ہو سکتی ہیں۔ [Security Error Codes](../security/error-codes.md) دیکھیں۔
 
 ---
 
@@ -35,7 +35,7 @@ enableBackgroundUpdates(config: BackgroundUpdateConfig): Promise<void>
 
 OS scheduler میں background task رجسٹر کرتا ہے۔ `config` محفوظ ہوتی ہے تاکہ ہر اگلے آغاز پر دوبارہ enable نہ کرنا پڑے۔ ایک ہی ترتیب دوسری بار دیں تو کچھ نہیں بدلتا؛ مختلف ترتیب دیں تو پرانا schedule بدل جاتا ہے۔
 
-**Parameters:** تمام fields [`BackgroundUpdateConfig`](./config) میں ہیں۔
+**Parameters:** تمام fields [`BackgroundUpdateConfig`](./config.md) میں ہیں۔
 
 غلط config کو native platform مسترد کر سکتا ہے۔ WorkManager کی periodic work کا وقت قطعی نہیں اور کم از کم وقفہ ہے؛ چھوٹا وقفہ دینے پر بھی اس API کو `SCHEDULE_EXACT_ALARM` permission نہیں چاہیے۔
 
@@ -162,7 +162,7 @@ await NativeUpdate.triggerBackgroundCheck();
 setNotificationPreferences(preferences: NotificationPreferences): Promise<void>
 ```
 
-Background task دوبارہ شروع کیے بغیر notification ترتیب بدلتا ہے۔ صارف settings میں پسند بدلے تو استعمال کریں۔ ہر field کے لیے [`NotificationPreferences`](./config#notificationpreferences) دیکھیں۔
+Background task دوبارہ شروع کیے بغیر notification ترتیب بدلتا ہے۔ صارف settings میں پسند بدلے تو استعمال کریں۔ ہر field کے لیے [`NotificationPreferences`](./config.md#notificationpreferences) دیکھیں۔
 
 ```typescript
 await NativeUpdate.setNotificationPreferences({

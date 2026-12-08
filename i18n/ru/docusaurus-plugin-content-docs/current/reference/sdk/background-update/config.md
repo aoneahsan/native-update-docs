@@ -10,7 +10,7 @@ last_update:
 
 # Background Update — конфигурация
 
-`BackgroundUpdateConfig` передаётся в [`enableBackgroundUpdates()`](./methods#enablebackgroundupdates). `NotificationPreferences` управляет уведомлениями при обнаружении обновления. Нативный фоновый обработчик только **проверяет наличие**, не скачивает и не устанавливает пакет.
+`BackgroundUpdateConfig` передаётся в [`enableBackgroundUpdates()`](./methods.md#enablebackgroundupdates). `NotificationPreferences` управляет уведомлениями при обнаружении обновления. Нативный фоновый обработчик только **проверяет наличие**, не скачивает и не устанавливает пакет.
 
 ## `BackgroundUpdateConfig`
 
@@ -99,7 +99,7 @@ Android поднимает интервалы менее 15 минут до ми
 
 ## `NotificationPreferences` {#notificationpreferences}
 
-Передаётся в `BackgroundUpdateConfig.notificationPreferences`; позже можно изменить через [`setNotificationPreferences()`](./methods#setnotificationpreferences).
+Передаётся в `BackgroundUpdateConfig.notificationPreferences`; позже можно изменить через [`setNotificationPreferences()`](./methods.md#setnotificationpreferences).
 
 ```typescript
 interface NotificationPreferences {

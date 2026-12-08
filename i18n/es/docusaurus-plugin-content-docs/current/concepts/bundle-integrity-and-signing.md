@@ -64,7 +64,7 @@ La suma SHA-256 detecta cambios en tránsito; la firma RSA-SHA256 acredita el or
 
 ## Continúe aquí
 
-- [Modelo de seguridad](./security-model): las tres capas de defensa.
+- [Modelo de seguridad](./security-model.md): las tres capas de defensa.
 - [Fijación de certificados](/reference/sdk/security/certificate-pinning): protección del transporte.
 - [Rotar claves de firma](/how-to/rotate-signing-keys): operación y respuesta a incidentes.
 

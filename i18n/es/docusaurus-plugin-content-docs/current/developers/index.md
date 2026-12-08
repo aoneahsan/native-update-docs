@@ -2,7 +2,7 @@
 title: Native Update para desarrolladores
 sidebar_label: Visión general
 description: Gestiona aplicaciones, paquetes y distribuciones desde fuera del panel mediante tokens, la API, una aplicación de IA o webhooks.
-tags: [desarrolladores, api, mcp, webhooks, dos pasos]
+topics: [desarrolladores, api, mcp, webhooks, dos pasos]
 keywords: [api de native-update, mcp de native-update, webhooks, automatizar actualizaciones ota]
 last_update:
   date: 2026-12-02

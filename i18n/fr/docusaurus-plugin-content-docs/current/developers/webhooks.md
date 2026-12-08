@@ -1,7 +1,7 @@
 ---
 title: Webhooks
 description: "Native Update envoie des requêtes POST signées à votre serveur lors des changements de bundles, d’applications et de clés. Événements, vérification, relances et journal."
-tags: [developers, webhooks, standard webhooks]
+topics: [developers, webhooks, standard webhooks]
 keywords: [webhooks native-update, webhook OTA, déploiement de bundle, vérifier Standard Webhooks Node, vérifier Standard Webhooks PHP]
 last_update:
   date: 2026-11-22

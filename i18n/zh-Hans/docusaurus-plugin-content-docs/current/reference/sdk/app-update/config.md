@@ -44,7 +44,7 @@ Android 桥接会保存嵌套配置，但是否有更新、允许哪种更新流
 
 应用启动或恢复时，明确调用 `getAppUpdateInfo()`。若产品要求安装较新的二进制版本，请在宿主应用中执行这项规则，并在 Play 允许时提供 `performImmediateUpdate()`，或使用 `openAppStore({ appId })` 打开正确的商店页面。上述字段本身不会建立强制更新拦截。
 
-详见[应用更新方法](./methods)和[更新策略](../../../concepts/update-strategies-compared)。
+详见[应用更新方法](./methods.md)和[更新策略](../../../concepts/update-strategies-compared.md)。
 
 ## 维护团队
 

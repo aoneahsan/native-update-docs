@@ -113,7 +113,7 @@ adb logcat | grep native-update    # Android
 
 ## 相关内容
 
-- [回滚有问题的更新包](./roll-back-bundle)：利用渠道隔离其他设备群组。
+- [回滚有问题的更新包](./roll-back-bundle.md)：利用渠道隔离其他设备群组。
 - [SDK 参考 → Live Update → 方法 → setChannel](/reference/sdk/live-update/methods#setchannel)：完整方法签名。
 
 ## 维护者

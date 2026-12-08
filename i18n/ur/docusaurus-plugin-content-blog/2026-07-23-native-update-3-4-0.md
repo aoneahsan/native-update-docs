@@ -2,7 +2,6 @@
 slug: native-update-3-4-0
 title: Native Update 3.4.0
 description: "Native Update 3.4.0 کے ریلیز نوٹس: Public Management API پر ایپ کی مکمل lifecycle، all_apps ٹوکن کا دائرہ اور نئی CLI کمانڈز۔"
-tags: [release]
 date: 2026-07-23
 mdx:
   format: md

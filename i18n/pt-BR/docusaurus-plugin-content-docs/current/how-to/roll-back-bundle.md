@@ -113,7 +113,7 @@ Se um dispositivo com 1.3.9 ainda receber a oferta de 1.4.0, confira o estado at
 ## Relacionados
 
 - [Referência do SDK → Live Update → Métodos → reset](/reference/sdk/live-update/methods#reset) — restaura o pacote incluído no app.
-- [Gerenciar canais de lançamento](./manage-channels) — canais permitem interromper a entrega a um grupo sem afetar os demais.
+- [Gerenciar canais de lançamento](./manage-channels.md) — canais permitem interromper a entrega a um grupo sem afetar os demais.
 
 ## Mantido por
 

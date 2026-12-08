@@ -30,7 +30,7 @@ Microsoft 已于 2025 年 3 月 31 日停用 App Center。如果您曾在生产�
 | `codePush.checkForUpdate()` | `NativeUpdate.checkForUpdate()`。 |
 | 强制更新 | 更新包的 `mandatory` 布尔值，可在控制台或上传 API 中设置。 |
 | 分批发布（部署百分比） | 每个构建的 `Rollout %` 字段。 |
-| 停止有问题的发布 | 将构建的 `Rollout %` 设为 `0`，或关闭 `Is Active`，阻止继续下发。已安装的设备仍需本地回滚或接收修复版本；见[回滚有问题的更新包](./roll-back-bundle)。 |
+| 停止有问题的发布 | 将构建的 `Rollout %` 设为 `0`，或关闭 `Is Active`，阻止继续下发。已安装的设备仍需本地回滚或接收修复版本；见[回滚有问题的更新包](./roll-back-bundle.md)。 |
 | 差异包 | 差量补丁只传输变化的文件；无法应用时会回退到完整更新包。 |
 | 签名（CodePush 中可选） | 支持调用方签名或服务器托管密钥；需要时以应用信任的公钥和 `requireSignature` 配置设备端验证。 |
 
@@ -119,7 +119,7 @@ npx native-update deploy ./update-bundles/bundle-1.0.0-*.signed.zip \
   --app 550e8400-e29b-41d4-a716-446655440000 --version 1.0.0 --wait
 ```
 
-CI 示例见[集成 CI/CD（GitHub Actions）](./ci-cd-github-actions)，其中自动完成构建、签名与上传。
+CI 示例见[集成 CI/CD（GitHub Actions）](./ci-cd-github-actions.md)，其中自动完成构建、签名与上传。
 
 ## 第 6 步：并行运行，再移除 CodePush
 

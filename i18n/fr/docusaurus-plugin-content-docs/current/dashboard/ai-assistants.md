@@ -43,4 +43,4 @@ Chaque réponse compte une fois dans le quota mensuel d’IA de votre offre. Le 
 
 Ces chiffres sont ceux d’aujourd’hui. L’équipe Native Update les règle par offre et peut les modifier. Le tableau de bord affiche toujours les valeurs en vigueur.
 
-Un brouillon ou une réponse s’exécute comme une tâche en attente ; suivez-la sur la [page des tâches](./jobs).
+Un brouillon ou une réponse s’exécute comme une tâche en attente ; suivez-la sur la [page des tâches](./jobs.md).

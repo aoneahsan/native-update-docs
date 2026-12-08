@@ -110,7 +110,7 @@ Si la requête affiche encore `channel=production`, vérifiez que vous avez atte
 
 ## À lire aussi
 
-- [Revenir sur un bundle défectueux](./roll-back-bundle) : limiter l’effet à un canal.
+- [Revenir sur un bundle défectueux](./roll-back-bundle.md) : limiter l’effet à un canal.
 - [Référence de `setChannel()`](/reference/sdk/live-update/methods#setchannel) : signature complète.
 
 ## Maintenance

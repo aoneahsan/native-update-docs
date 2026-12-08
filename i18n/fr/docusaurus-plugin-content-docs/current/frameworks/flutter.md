@@ -111,7 +111,7 @@ npx native-update deploy patch.zip --app 550e8400-e29b-41d4-a716-446655440000 --
 
 Fonctionnement :
 
-- **Un moteur par correctif.** [`bundle flutter-patch`](../reference/cli/bundle-flutter-patch) enregistre la somme SHA-256 du `libflutter.so` de l’APK dans `patch.zip.runtime-keys`. Le serveur ne propose le correctif qu’aux appareils exécutant ce moteur ; les autres reçoivent `RUNTIME_MISMATCH`. Après une mise à jour de Flutter, publiez d’abord un nouvel APK.
+- **Un moteur par correctif.** [`bundle flutter-patch`](../reference/cli/bundle-flutter-patch.md) enregistre la somme SHA-256 du `libflutter.so` de l’APK dans `patch.zip.runtime-keys`. Le serveur ne propose le correctif qu’aux appareils exécutant ce moteur ; les autres reçoivent `RUNTIME_MISMATCH`. Après une mise à jour de Flutter, publiez d’abord un nouvel APK.
 - **Programme complet.** Le correctif contient tout le code Dart compilé, pas seulement les différences. Toute installation d’APK le met de côté, même si `versionCode` et `versionName` restent identiques.
 - **Mêmes contrôles que pour les ressources.** SHA-256 et RSA-SHA256 sont vérifiés avant le démarrage du moteur. Deux démarrages sans `notifyAppReady()` déclenchent un retour arrière ; cette version n’est plus proposée au même appareil.
 - `NativeUpdate.codeUpdatesActive()` indique si le code Dart exécuté provient d’un correctif.

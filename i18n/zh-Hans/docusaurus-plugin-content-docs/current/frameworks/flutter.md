@@ -111,7 +111,7 @@ npx native-update deploy patch.zip --app 550e8400-e29b-41d4-a716-446655440000 --
 
 其行为如下：
 
-- **每个补丁对应一个引擎。**[`bundle flutter-patch`](../reference/cli/bundle-flutter-patch) 会在 `patch.zip.runtime-keys` 中记录 APK 内 `libflutter.so` 的 SHA-256。服务器只向运行该引擎的设备提供补丁，其余设备收到 `RUNTIME_MISMATCH`。Flutter 升级后应先发布新 APK。
+- **每个补丁对应一个引擎。**[`bundle flutter-patch`](../reference/cli/bundle-flutter-patch.md) 会在 `patch.zip.runtime-keys` 中记录 APK 内 `libflutter.so` 的 SHA-256。服务器只向运行该引擎的设备提供补丁，其余设备收到 `RUNTIME_MISMATCH`。Flutter 升级后应先发布新 APK。
 - **完整程序，而非差异包。**补丁包含全部已编译 Dart 代码。安装任何 APK 都会停用它，即使 `versionCode` 和 `versionName` 未变；补丁不会超出其目标 APK 的生命周期。
 - **与资源包相同的检查。**引擎启动前验证 SHA-256 和 RSA-SHA256；连续两次启动未调用 `notifyAppReady()` 后回滚；回滚版本不会再次提供给该设备。
 - `NativeUpdate.codeUpdatesActive()` 可判断当前 Dart 代码是否来自补丁。

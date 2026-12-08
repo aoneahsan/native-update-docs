@@ -39,7 +39,7 @@ The configuration type retains these strategy values, but Android and iOS `sync(
 
 ## `UpdateMode`
 
-Used by [`SyncOptions.updateMode`](./types#syncoptions) for compatibility. Android and iOS `sync()` do not apply a bundle for any of these values.
+Used by [`SyncOptions.updateMode`](./types.md#syncoptions) for compatibility. Android and iOS `sync()` do not apply a bundle for any of these values.
 
 | Member | Wire value | Behaviour |
 |---|---|---|
@@ -51,7 +51,7 @@ Used by [`SyncOptions.updateMode`](./types#syncoptions) for compatibility. Andro
 
 ## `ChecksumAlgorithm`
 
-The hash algorithm used to verify bundle integrity. Configure via [`LiveUpdateConfig.checksumAlgorithm`](./config#checksumalgorithm) and keep it consistent with the bundle metadata. Bundle signatures are a separate RSA-SHA256 check over the raw ZIP bytes.
+The hash algorithm used to verify bundle integrity. Configure via [`LiveUpdateConfig.checksumAlgorithm`](./config.md#checksumalgorithm) and keep it consistent with the bundle metadata. Bundle signatures are a separate RSA-SHA256 check over the raw ZIP bytes.
 
 | Member | Wire value | Notes |
 |---|---|---|
@@ -62,7 +62,7 @@ The hash algorithm used to verify bundle integrity. Configure via [`LiveUpdateCo
 
 ## `SyncStatus`
 
-Returned in [`SyncResult.status`](./types#syncresult). Branch on this in your sync handler.
+Returned in [`SyncResult.status`](./types.md#syncresult). Branch on this in your sync handler.
 
 | Member | Wire value | Meaning |
 |---|---|---|
@@ -75,7 +75,7 @@ Returned in [`SyncResult.status`](./types#syncresult). Branch on this in your sy
 
 ## `BundleStatus`
 
-Lifecycle state of a bundle on the device. Available on [`BundleInfo.status`](./types#bundleinfo) and emitted in [`updateStateChanged`](./events#updatestatechanged) events.
+Lifecycle state of a bundle on the device. Available on [`BundleInfo.status`](./types.md#bundleinfo) and emitted in [`updateStateChanged`](./events.md#updatestatechanged) events.
 
 | Member | Wire value | Meaning |
 |---|---|---|
@@ -89,7 +89,7 @@ Lifecycle state of a bundle on the device. Available on [`BundleInfo.status`](./
 
 ## `UpdateErrorCode` (Live-Update subset) {#updateerrorcode}
 
-`UpdateErrorCode` is shared across the whole plugin. The codes you are most likely to encounter when working with Live Update are below; the full catalogue is in the [error code reference](../security/error-codes).
+`UpdateErrorCode` is shared across the whole plugin. The codes you are most likely to encounter when working with Live Update are below; the full catalogue is in the [error code reference](../security/error-codes.md).
 
 ### Network
 
@@ -130,7 +130,7 @@ Lifecycle state of a bundle on the device. Available on [`BundleInfo.status`](./
 
 | Code | Wire value | When |
 |---|---|---|
-| `INVALID_CONFIG` | `'INVALID_CONFIG'` | Required field missing in [`LiveUpdateConfig`](./config). |
+| `INVALID_CONFIG` | `'INVALID_CONFIG'` | Required field missing in [`LiveUpdateConfig`](./config.md). |
 | `NOT_CONFIGURED` | `'NOT_CONFIGURED'` | Method called before `initialize()` resolved. |
 
 ---

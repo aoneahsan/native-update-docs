@@ -41,7 +41,7 @@ npx native-update bundle verify ./update-bundles/bundle-test.signed.zip \
   --key ~/.secrets/native-update/my-app-next/public-*.pem
 ```
 
-Then use a test channel and a device with that binary to check, download, and apply the bundle. Confirm an old binary is never offered a new-key bundle. See [Test bundles in development](./test-bundles-locally) and [Security overview](/reference/sdk/security/overview).
+Then use a test channel and a device with that binary to check, download, and apply the bundle. Confirm an old binary is never offered a new-key bundle. See [Test bundles in development](./test-bundles-locally.md) and [Security overview](/reference/sdk/security/overview).
 
 ## Maintained by
 

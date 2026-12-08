@@ -1,7 +1,7 @@
 ---
 title: Inicio de sesión en dos pasos
 description: Protege su cuenta de Native Update con códigos de un autenticador, códigos de recuperación y la opción de recordar un navegador durante siete días.
-tags: [desarrolladores, seguridad, inicio de sesión en dos pasos, 2fa]
+topics: [desarrolladores, seguridad, inicio de sesión en dos pasos, 2fa]
 keywords: [inicio de sesión en dos pasos native update, autenticador native update, códigos de recuperación, recordar navegador]
 last_update:
   date: 2026-11-22

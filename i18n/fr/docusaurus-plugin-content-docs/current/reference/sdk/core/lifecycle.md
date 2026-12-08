@@ -35,7 +35,7 @@ initialize(config: PluginInitConfig): Promise<void>
 
 C’est le premier appel. Il prépare le stockage, valide la configuration et se termine lorsque le plugin est prêt. La programmation en arrière-plan se configure séparément avec `enableBackgroundUpdates()`.
 
-**Paramètres** — tous les champs de `PluginInitConfig` figurent dans [Cœur — configuration](./config).
+**Paramètres** — tous les champs de `PluginInitConfig` figurent dans [Cœur — configuration](./config.md).
 
 **Erreurs** — `INVALID_CONFIG` si un champ requis manque ou sort des limites ; `STORAGE_ERROR` si le bac à sable de l’application est inaccessible.
 

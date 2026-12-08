@@ -120,7 +120,7 @@ Use the hosted service or a self-hosted server that implements the [v5 API contr
 - **No auth.** Anyone on your network can hit `http://<your-ip>:3000`. Do not expose this beyond a trusted LAN.
 - **No rate limiting.** Trivially flood-able.
 - **No rollouts.** Always serves the newest bundle for the channel. Use the hosted service for staged rollouts.
-- **No analytics.** Use [`monitor`](./monitor) against a real backend if you need download stats.
+- **No analytics.** Use [`monitor`](./monitor.md) against a real backend if you need download stats.
 - **No HTTPS.** Plain HTTP. A TLS proxy alone would not add the missing v5 update-check endpoint.
 - **No persistence beyond files on disk.** Restarting wipes nothing; deleting the bundle directory wipes everything.
 

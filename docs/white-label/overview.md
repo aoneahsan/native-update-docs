@@ -31,11 +31,11 @@ licensing service, so it is the one place they are current; these docs don't rep
 
 ## In this section
 
-- [What is delivered](./delivery): the parts you can license, and what each one runs.
-- [Setup](./setup): from payment to your customers' first release.
-- [Updates and renewals](./updates): what counts as an update and what happens when the included months end.
-- [Verify a license](./verify): the license file every deployment serves, and how anyone checks it.
-- [Questions](./faq): source code, hosting, exclusivity and payment.
+- [What is delivered](./delivery.md): the parts you can license, and what each one runs.
+- [Setup](./setup.md): from payment to your customers' first release.
+- [Updates and renewals](./updates.md): what counts as an update and what happens when the included months end.
+- [Verify a license](./verify.md): the license file every deployment serves, and how anyone checks it.
+- [Questions](./faq.md): source code, hosting, exclusivity and payment.
 
 The full agreement is in the [Terms of Service](https://nativeupdate.aoneahsan.com/terms#white-label), and the short
 version is on the [license terms page](https://nativeupdate.aoneahsan.com/white-label/license-terms).

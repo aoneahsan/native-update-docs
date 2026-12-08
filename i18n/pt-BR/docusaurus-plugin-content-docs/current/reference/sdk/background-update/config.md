@@ -10,7 +10,7 @@ last_update:
 
 # Background Update — configuração
 
-`BackgroundUpdateConfig` é passado a [`enableBackgroundUpdates()`](./methods#enablebackgroundupdates). `NotificationPreferences` controla as notificações quando uma verificação em segundo plano encontra uma atualização disponível.
+`BackgroundUpdateConfig` é passado a [`enableBackgroundUpdates()`](./methods.md#enablebackgroundupdates). `NotificationPreferences` controla as notificações quando uma verificação em segundo plano encontra uma atualização disponível.
 
 ```typescript
 import type {
@@ -220,7 +220,7 @@ Passe um array. `[BackgroundUpdateType.BOTH]` equivale a `[BackgroundUpdateType.
 
 ## `NotificationPreferences` {#notificationpreferences}
 
-Configura a notificação do sistema enviada após uma verificação em segundo plano. Passe em `BackgroundUpdateConfig.notificationPreferences` ou atualize depois com [`setNotificationPreferences()`](./methods#setnotificationpreferences).
+Configura a notificação do sistema enviada após uma verificação em segundo plano. Passe em `BackgroundUpdateConfig.notificationPreferences` ou atualize depois com [`setNotificationPreferences()`](./methods.md#setnotificationpreferences).
 
 ### Tipo completo
 

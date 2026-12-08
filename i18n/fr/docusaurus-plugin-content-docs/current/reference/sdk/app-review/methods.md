@@ -25,7 +25,7 @@ import type { ReviewResult, CanRequestReviewResult } from 'native-update';
 canRequestReview(): Promise<CanRequestReviewResult>
 ```
 
-Vérification préalable légère : indique si les limites propres au plugin ([configuration](./config)) autorisent actuellement une demande d’avis. Elle ne demande pas à la plateforme si la fenêtre s’affichera réellement.
+Vérification préalable légère : indique si les limites propres au plugin ([configuration](./config.md)) autorisent actuellement une demande d’avis. Elle ne demande pas à la plateforme si la fenêtre s’affichera réellement.
 
 **Renvoie** [`CanRequestReviewResult`](#canrequestreviewresult).
 
@@ -122,7 +122,7 @@ N’attendez pas la réponse à une demande d’avis au milieu d’un parcours e
 | `CONDITIONS_NOT_MET` | Une limite du plugin bloque l’appel. | Ignorez l’échec et respectez la limite. |
 | `QUOTA_EXCEEDED` | Certaines plateformes renvoient ce code lorsque leur quota interne est épuisé. | Ignorez l’échec ; le quota finira par se renouveler. |
 
-La [référence des codes d’erreur](../security/error-codes) contient la liste complète.
+La [référence des codes d’erreur](../security/error-codes.md) contient la liste complète.
 
 ---
 

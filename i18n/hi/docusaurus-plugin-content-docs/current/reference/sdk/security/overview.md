@@ -10,12 +10,12 @@ last_update:
 
 # सुरक्षा — परिचय
 
-**`native-update` का Security API प्लगइन की सक्रिय सुरक्षा सेटिंग (`getSecurityInfo()`) दिखाता है, certificate pinning (`CertificatePinning`) से कनेक्शन को अधिक सीमित करता है और नामित त्रुटि कोड (`UpdateErrorCode`) देता है, ताकि हर तरह की विफलता अलग सँभाली जा सके।** बंडल हस्ताक्षर और checksum जाँच भी सुरक्षा का हिस्सा हैं, लेकिन वे [`LiveUpdateConfig`](../live-update/config) में सेट होते हैं, security ब्लॉक में नहीं। उनका संबंध बंडल के जीवनचक्र से है।
+**`native-update` का Security API प्लगइन की सक्रिय सुरक्षा सेटिंग (`getSecurityInfo()`) दिखाता है, certificate pinning (`CertificatePinning`) से कनेक्शन को अधिक सीमित करता है और नामित त्रुटि कोड (`UpdateErrorCode`) देता है, ताकि हर तरह की विफलता अलग सँभाली जा सके।** बंडल हस्ताक्षर और checksum जाँच भी सुरक्षा का हिस्सा हैं, लेकिन वे [`LiveUpdateConfig`](../live-update/config.md) में सेट होते हैं, security ब्लॉक में नहीं। उनका संबंध बंडल के जीवनचक्र से है।
 
 यह पृष्ठ मुख्य मॉडल समझाता है। पूरा संदर्भ यहाँ है:
 
-- [त्रुटि कोड](./error-codes) — हर `UpdateErrorCode` का अर्थ और उचित प्रतिक्रिया
-- [Certificate pinning](./certificate-pinning) — `CertificatePinning`, `CertificatePin` और pin निकालने की विधि
+- [त्रुटि कोड](./error-codes.md) — हर `UpdateErrorCode` का अर्थ और उचित प्रतिक्रिया
+- [Certificate pinning](./certificate-pinning.md) — `CertificatePinning`, `CertificatePin` और pin निकालने की विधि
 
 ## सुरक्षा की तीन परतें {#security-model-in-three-layers}
 
@@ -24,8 +24,8 @@ last_update:
 | परत | किससे बचाती है | कॉन्फ़िगरेशन |
 |---|---|---|
 | **कनेक्शन** (HTTPS, certificate pinning) | नेटवर्क हमले: MITM, DNS hijack, दुर्भावनापूर्ण Wi-Fi | [`SecurityConfig.enforceHttps`](#enforcehttps), [`SecurityConfig.certificatePinning`](#certificatepinning) |
-| **बंडल अखंडता** (checksum) | डाउनलोड हुए bytes और अपडेट metadata के checksum में अंतर | [`LiveUpdateConfig.checksumAlgorithm`](../live-update/config#checksumalgorithm) |
-| **बंडल प्रामाणिकता** (हस्ताक्षर) | Host ऐप की विश्वसनीय signing key से सत्यापन | [`LiveUpdateConfig.requireSignature`](../live-update/config#requiresignature) और `publicKey` |
+| **बंडल अखंडता** (checksum) | डाउनलोड हुए bytes और अपडेट metadata के checksum में अंतर | [`LiveUpdateConfig.checksumAlgorithm`](../live-update/config.md#checksumalgorithm) |
+| **बंडल प्रामाणिकता** (हस्ताक्षर) | Host ऐप की विश्वसनीय signing key से सत्यापन | [`LiveUpdateConfig.requireSignature`](../live-update/config.md#requiresignature) और `publicKey` |
 
 Checksum बैकएंड से मिले metadata के सापेक्ष अंतर पकड़ता है; वह स्वतंत्र रूप से नहीं सिद्ध करता कि bytes किसने चुने। हस्ताक्षर सत्यापन चालू होने पर मान्य हस्ताक्षर बंडल को host ऐप की विश्वसनीय public key से मेल खाने वाली private key से जोड़ता है। सर्वर द्वारा प्रबंधित signing key बैकएंड को भी इसी भरोसे की सीमा में रखती है।
 
@@ -49,7 +49,7 @@ interface SecurityInfo {
 | फ़ील्ड | प्रकार | विवरण |
 |---|---|---|
 | `enforceHttps` | `boolean` | HTTP URL अस्वीकार हों तो `true`। |
-| `certificatePinning` | [`CertificatePinning`](./certificate-pinning) | Pin सेटिंग; बंद होने पर `enabled: false`। |
+| `certificatePinning` | [`CertificatePinning`](./certificate-pinning.md) | Pin सेटिंग; बंद होने पर `enabled: false`। |
 | `validateInputs` | `boolean` | इनपुट जाँच की सेटिंग; मौजूदा डिफ़ॉल्ट `true`। हर caller मान की जाँच होने की गारंटी नहीं। |
 | `secureStorage` | `boolean` | नेटिव सुरक्षित storage क्षमता की जानकारी। Android helper निजी preferences में रखने से पहले AndroidKeyStore AES-GCM key से मान encrypt करता है; iOS में Keychain helper है। इसका अर्थ नहीं कि SDK की हर state value उसी helper से लिखी जाती है। |
 
@@ -97,10 +97,10 @@ security: { enforceHttps: true }
 
 | | |
 |---|---|
-| प्रकार | [`CertificatePinning`](./certificate-pinning) |
+| प्रकार | [`CertificatePinning`](./certificate-pinning.md) |
 | डिफ़ॉल्ट | `{ enabled: false, pins: [] }` |
 
-`enabled: true` पर नेटिव SDK सत्यापित TLS प्रमाणपत्र शृंखला की public key (SPKI) के `sha256/<base64>` hash को `pins` से मिलाता है। Key निकालने और बदलने के लिए [Certificate pinning](./certificate-pinning) देखें।
+`enabled: true` पर नेटिव SDK सत्यापित TLS प्रमाणपत्र शृंखला की public key (SPKI) के `sha256/<base64>` hash को `pins` से मिलाता है। Key निकालने और बदलने के लिए [Certificate pinning](./certificate-pinning.md) देखें।
 
 ### `validateInputs`
 

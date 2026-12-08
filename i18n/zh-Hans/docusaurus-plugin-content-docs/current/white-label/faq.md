@@ -32,7 +32,7 @@ last_update:
 
 ## 我的客户需要安装什么？
 
-从 npm 安装 `native-update` 插件，并把它指向您的服务器。参见[交付内容](./delivery#plugin-and-cli)。
+从 npm 安装 `native-update` 插件，并把它指向您的服务器。参见[交付内容](./delivery.md#plugin-and-cli)。
 
 ## 有可许可的 Android 或 iOS 应用吗？
 

@@ -33,12 +33,12 @@ import type {
 
 ## `SyncOptions`
 
-Argumento opcional de [`sync()`](./methods#syncoptions). `channel` seleciona o canal desta verificação. `updateMode` é aceito por compatibilidade, mas não faz `sync()` instalar um bundle no Android ou iOS.
+Argumento opcional de [`sync()`](./methods.md#syncoptions). `channel` seleciona o canal desta verificação. `updateMode` é aceito por compatibilidade, mas não faz `sync()` instalar um bundle no Android ou iOS.
 
 | Campo | Tipo | Obrigatório | Descrição |
 |---|---|---|---|
 | `channel` | `string` | não | Substitui o canal configurado somente nesta sincronização. |
-| `updateMode` | [`UpdateMode`](./enums#updatemode) | não | Substitui `updateStrategy` somente nesta sincronização. |
+| `updateMode` | [`UpdateMode`](./enums.md#updatemode) | não | Substitui `updateStrategy` somente nesta sincronização. |
 
 ```typescript
 const opts: SyncOptions = { channel: 'beta', updateMode: UpdateMode.IMMEDIATE };
@@ -48,11 +48,11 @@ const opts: SyncOptions = { channel: 'beta', updateMode: UpdateMode.IMMEDIATE };
 
 ## `SyncResult`
 
-Retorno de [`sync()`](./methods#syncoptions). O campo `status` é o sinal principal.
+Retorno de [`sync()`](./methods.md#syncoptions). O campo `status` é o sinal principal.
 
 | Campo | Tipo | Obrigatório | Descrição |
 |---|---|---|---|
-| `status` | [`SyncStatus`](./enums#syncstatus) | sim | Um de `UP_TO_DATE`, `UPDATE_AVAILABLE`, `UPDATE_INSTALLED` ou `ERROR`. |
+| `status` | [`SyncStatus`](./enums.md#syncstatus) | sim | Um de `UP_TO_DATE`, `UPDATE_AVAILABLE`, `UPDATE_INSTALLED` ou `ERROR`. |
 | `version` | `string` | não | Versão do novo bundle, quando aplicável. |
 | `description` | `string` | não | Notas de versão fornecidas pelo servidor. |
 | `mandatory` | `boolean` | não | `true` quando o servidor marca a atualização como obrigatória. |
@@ -67,7 +67,7 @@ const result: SyncResult = await NativeUpdate.sync();
 
 ## `DownloadOptions`
 
-Argumento obrigatório de [`download()`](./methods#downloadoptions). Use quando precisar controlar qual bundle será obtido, por exemplo em fluxos de CI ou com um CDN externo.
+Argumento obrigatório de [`download()`](./methods.md#downloadoptions). Use quando precisar controlar qual bundle será obtido, por exemplo em fluxos de CI ou com um CDN externo.
 
 | Campo | Tipo | Obrigatório | Descrição |
 |---|---|---|---|
@@ -82,7 +82,7 @@ Argumento obrigatório de [`download()`](./methods#downloadoptions). Use quando 
 
 ## `DownloadUpdateOptions`
 
-Argumento opcional de [`downloadUpdate()`](./methods#downloadupdateoptions). Sem argumentos, baixa a versão mais recente do canal configurado.
+Argumento opcional de [`downloadUpdate()`](./methods.md#downloadupdateoptions). Sem argumentos, baixa a versão mais recente do canal configurado.
 
 | Campo | Tipo | Obrigatório | Descrição |
 |---|---|---|---|
@@ -105,7 +105,7 @@ Objeto que descreve o bundle. Retornado por `download()`, `downloadUpdate()`, `c
 | `path` | `string` | sim | Caminho da pasta do bundle descompactado no dispositivo. |
 | `downloadTime` | `number` | sim | Momento da conclusão do download, em milissegundos Unix. |
 | `size` | `number` | sim | Tamanho do bundle em bytes. |
-| `status` | [`BundleStatus`](./enums#bundlestatus) | sim | `PENDING`, `DOWNLOADING`, `READY`, `ACTIVE` ou `FAILED`. |
+| `status` | [`BundleStatus`](./enums.md#bundlestatus) | sim | `PENDING`, `DOWNLOADING`, `READY`, `ACTIVE` ou `FAILED`. |
 | `checksum` | `string` | sim | Checksum verificado do bundle armazenado. |
 | `signature` | `string` | não | Presente quando o bundle foi assinado. |
 | `verified` | `boolean` | sim | `true` quando o checksum e, se exigida, a assinatura foram verificados. |
@@ -131,7 +131,7 @@ const current: BundleInfo = await NativeUpdate.current();
 
 ## `DeleteOptions`
 
-Argumento de [`delete()`](./methods#deleteoptions). Defina pelo menos um campo; um objeto vazio não produz efeito.
+Argumento de [`delete()`](./methods.md#deleteoptions). Defina pelo menos um campo; um objeto vazio não produz efeito.
 
 | Campo | Tipo | Obrigatório | Descrição |
 |---|---|---|---|
@@ -143,7 +143,7 @@ Argumento de [`delete()`](./methods#deleteoptions). Defina pelo menos um campo; 
 
 ## `LatestVersion`
 
-Retorno de [`getLatest()`](./methods#getlatest). Com exceção de `available`, os campos são preenchidos apenas quando existe uma atualização.
+Retorno de [`getLatest()`](./methods.md#getlatest). Com exceção de `available`, os campos são preenchidos apenas quando existe uma atualização.
 
 | Campo | Tipo | Obrigatório | Descrição |
 |---|---|---|---|
@@ -164,7 +164,7 @@ Retorno de [`getLatest()`](./methods#getlatest). Com exceção de `available`, o
 
 ## `CheckForUpdateResult`
 
-Retorno de [`checkForUpdate()`](./methods#checkforupdate). Inclui `currentVersion` do dispositivo para mostrar um aviso “X → Y” sem outra chamada.
+Retorno de [`checkForUpdate()`](./methods.md#checkforupdate). Inclui `currentVersion` do dispositivo para mostrar um aviso “X → Y” sem outra chamada.
 
 | Campo | Tipo | Obrigatório | Descrição |
 |---|---|---|---|
@@ -197,7 +197,7 @@ Retorno de [`checkForUpdate()`](./methods#checkforupdate). Inclui `currentVersio
 
 ## `ValidateOptions`
 
-Argumento de [`validateUpdate()`](./methods#validateupdateoptions). Útil para conferir de novo o bundle em disco entre o download e a aplicação.
+Argumento de [`validateUpdate()`](./methods.md#validateupdateoptions). Útil para conferir de novo o bundle em disco entre o download e a aplicação.
 
 | Campo | Tipo | Obrigatório | Descrição |
 |---|---|---|---|
@@ -210,7 +210,7 @@ Argumento de [`validateUpdate()`](./methods#validateupdateoptions). Útil para c
 
 ## `ValidationResult`
 
-Retorno de [`validateUpdate()`](./methods#validateupdateoptions). Os detalhes por verificação permitem mostrar falhas parciais, como um checksum válido com assinatura inválida por uso de outra chave.
+Retorno de [`validateUpdate()`](./methods.md#validateupdateoptions). Os detalhes por verificação permitem mostrar falhas parciais, como um checksum válido com assinatura inválida por uso de outra chave.
 
 | Campo | Tipo | Obrigatório | Descrição |
 |---|---|---|---|

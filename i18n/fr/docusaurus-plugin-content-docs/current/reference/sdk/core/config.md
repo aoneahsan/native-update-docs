@@ -10,7 +10,7 @@ last_update:
 
 # Cœur — configuration (`PluginInitConfig`)
 
-`PluginInitConfig` est l’objet de configuration à plat passé à [`NativeUpdate.initialize()`](./lifecycle#initialize). Ses champs couvrent le serveur, la sécurité, Live Update, les mises à jour de l’application et les avis. Les champs TypeScript sont facultatifs, mais un parcours hébergé fonctionnel exige `appId`, `serverUrl`, `apiKey` et une clé publique de signature `publicKey`.
+`PluginInitConfig` est l’objet de configuration à plat passé à [`NativeUpdate.initialize()`](./lifecycle.md#initialize). Ses champs couvrent le serveur, la sécurité, Live Update, les mises à jour de l’application et les avis. Les champs TypeScript sont facultatifs, mais un parcours hébergé fonctionnel exige `appId`, `serverUrl`, `apiKey` et une clé publique de signature `publicKey`.
 
 ```typescript
 import type { PluginInitConfig } from 'native-update';
@@ -82,7 +82,7 @@ Liste des hôtes autorisés pour les bundles et correctifs delta. Si elle n’es
 
 ## Comportement de Live Update
 
-Ces champs à plat configurent Live Update dans `initialize()`. La forme [`LiveUpdateConfig`](../live-update/config) distincte peut être passée à `configure({ liveUpdate: ... })` avant l’initialisation.
+Ces champs à plat configurent Live Update dans `initialize()`. La forme [`LiveUpdateConfig`](../live-update/config.md) distincte peut être passée à `configure({ liveUpdate: ... })` avant l’initialisation.
 
 ### `channel`
 
@@ -132,7 +132,7 @@ Option de compatibilité. Le `sync()` natif vérifie seulement la disponibilité
 | Obligatoire | non |
 | Valeur par défaut | `true` |
 
-Les mises à jour signées sont la règle. Pour les désactiver en développement, il faut aussi `allowUnsignedDevelopmentUpdates: true`. Les binaires natifs de production ignorent cette dérogation. Voir [`LiveUpdateConfig.requireSignature`](../live-update/config#requiresignature).
+Les mises à jour signées sont la règle. Pour les désactiver en développement, il faut aussi `allowUnsignedDevelopmentUpdates: true`. Les binaires natifs de production ignorent cette dérogation. Voir [`LiveUpdateConfig.requireSignature`](../live-update/config.md#requiresignature).
 
 ### `checksumAlgorithm`
 
@@ -142,7 +142,7 @@ Les mises à jour signées sont la règle. Pour les désactiver en développemen
 | Obligatoire | non |
 | Valeur par défaut | `'SHA-256'` |
 
-Voir [`ChecksumAlgorithm`](../live-update/enums#checksumalgorithm).
+Voir [`ChecksumAlgorithm`](../live-update/enums.md#checksumalgorithm).
 
 ### `publicKey`
 
@@ -258,11 +258,11 @@ Ancien interrupteur général de la validation des signatures. Préférez `requi
 
 | | |
 |---|---|
-| Type | [`SecurityConfig`](../security/overview) |
+| Type | [`SecurityConfig`](../security/overview.md) |
 | Obligatoire | non |
 | Valeur par défaut | `{ enforceHttps: true, validateInputs: true }` |
 
-Configuration de sécurité imbriquée. Voir [Sécurité — vue d’ensemble](../security/overview).
+Configuration de sécurité imbriquée. Voir [Sécurité — vue d’ensemble](../security/overview.md).
 
 ---
 
@@ -300,7 +300,7 @@ Permet d’injecter une implémentation de `@capacitor/filesystem`, notamment un
 | Obligatoire | oui pour App Update et App Review sur iOS |
 | Valeur par défaut | — |
 
-Identifiant numérique du binaire sur l’App Store. Voir [`AppUpdateConfig.appStoreId`](../app-update/config).
+Identifiant numérique du binaire sur l’App Store. Voir [`AppUpdateConfig.appStoreId`](../app-update/config.md).
 
 ### `packageName`
 
@@ -310,7 +310,7 @@ Identifiant numérique du binaire sur l’App Store. Voir [`AppUpdateConfig.appS
 | Obligatoire | oui pour les parcours Android liés au Play Store |
 | Valeur par défaut | aucune valeur utilisable déductible de l’UUID `appId` ; définissez-la explicitement |
 
-Nom du paquet Android au format Java, distinct de l’UUID `appId`. Voir [`AppUpdateConfig.packageName`](../app-update/config).
+Nom du paquet Android au format Java, distinct de l’UUID `appId`. Voir [`AppUpdateConfig.packageName`](../app-update/config.md).
 
 ### `webReviewUrl`
 
@@ -320,7 +320,7 @@ Nom du paquet Android au format Java, distinct de l’UUID `appId`. Voir [`AppUp
 | Obligatoire | conseillé pour couvrir plusieurs plateformes |
 | Valeur par défaut | — |
 
-URL d’avis de repli pour les plateformes dépourvues d’API native d’avis intégré. Voir [`AppReviewConfig.webReviewUrl`](../app-review/config#webreviewurl).
+URL d’avis de repli pour les plateformes dépourvues d’API native d’avis intégré. Voir [`AppReviewConfig.webReviewUrl`](../app-review/config.md#webreviewurl).
 
 ---
 

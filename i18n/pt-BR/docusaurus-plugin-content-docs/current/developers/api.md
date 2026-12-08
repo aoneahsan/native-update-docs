@@ -2,7 +2,7 @@
 title: API pública de gerenciamento
 sidebar_label: A API
 description: Onde fica a API pública de gerenciamento do Native Update, como autenticar e limitar as chamadas e como obter o documento OpenAPI 3.1 gerado a partir das rotas do servidor.
-tags: [desenvolvedores, api, openapi]
+topics: [desenvolvedores, api, openapi]
 keywords: [native-update openapi, native-update rest api, api/public/v1, api de envio ota, api de lançamento gradual]
 last_update:
   date: 2026-11-22

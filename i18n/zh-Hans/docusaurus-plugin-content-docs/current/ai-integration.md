@@ -173,7 +173,7 @@ interface LiveUpdateConfig {
 }
 ```
 
-每个配置块的完整字段列表见 `src/definitions.ts` 或[配置指南](https://nativeupdate-docs.aoneahsan.com/reference/sdk/core/config)。
+每个配置块的完整字段列表见 `src/definitions.ts` 或[配置指南](https://nativeupdate-docs.aoneahsan.com/reference/sdk/core/config/)。
 
 ## 事件监听
 
@@ -215,7 +215,7 @@ const stateListener = await NativeUpdate.addListener('updateStateChanged', (even
 
 ## 后端要求
 
-最简单的接入方式是使用 [nativeupdate.aoneahsan.com](https://nativeupdate.aoneahsan.com) 托管后端：在免费控制台注册应用、上传更新包，并获取 `serverUrl` 和 API 密钥。如果运行自建服务器，则必须实现以下契约；完整说明见[服务器要求](https://nativeupdate-docs.aoneahsan.com/backend/overview)。
+最简单的接入方式是使用 [nativeupdate.aoneahsan.com](https://nativeupdate.aoneahsan.com) 托管后端：在免费控制台注册应用、上传更新包，并获取 `serverUrl` 和 API 密钥。如果运行自建服务器，则必须实现以下契约；完整说明见[服务器要求](https://nativeupdate-docs.aoneahsan.com/backend/overview/)。
 
 ### GET {serverUrl}/v1/updates/check?channel={channel}
 
@@ -479,11 +479,11 @@ npx native-update jobs status 01hq2xk8... --wait
 
 ### Android
 
-插件的 Gradle 配置已包含 Google Play App Update 和 Play Review 库；不要再加入旧版 `com.google.android.play:core` 组件。后台检查所需的合并权限和工作任务设置见 [Android 指南](https://nativeupdate-docs.aoneahsan.com/platforms/android)。
+插件的 Gradle 配置已包含 Google Play App Update 和 Play Review 库；不要再加入旧版 `com.google.android.play:core` 组件。后台检查所需的合并权限和工作任务设置见 [Android 指南](https://nativeupdate-docs.aoneahsan.com/platforms/android/)。
 
 ### iOS
 
-商店跳转和评价提示使用原生 API。后台检查要求宿主应用设置 `BGTaskSchedulerPermittedIdentifiers` 并启用后台获取能力；见 [iOS 指南](https://nativeupdate-docs.aoneahsan.com/platforms/ios)。
+商店跳转和评价提示使用原生 API。后台检查要求宿主应用设置 `BGTaskSchedulerPermittedIdentifiers` 并启用后台获取能力；见 [iOS 指南](https://nativeupdate-docs.aoneahsan.com/platforms/ios/)。
 
 ### Web
 
@@ -539,7 +539,7 @@ async function handleTaskComplete() {
 ## 链接
 
 - [完整文档](https://nativeupdate-docs.aoneahsan.com/)
-- [API 参考](https://nativeupdate-docs.aoneahsan.com/reference/sdk/live-update/methods)
-- [示例应用](https://nativeupdate-docs.aoneahsan.com/tutorials/first-ota-update)
-- [CLI 参考](https://nativeupdate-docs.aoneahsan.com/reference/cli/overview)
-- [安全指南](https://nativeupdate-docs.aoneahsan.com/concepts/security-model)
+- [API 参考](https://nativeupdate-docs.aoneahsan.com/reference/sdk/live-update/methods/)
+- [示例应用](https://nativeupdate-docs.aoneahsan.com/tutorials/first-ota-update/)
+- [CLI 参考](https://nativeupdate-docs.aoneahsan.com/reference/cli/overview/)
+- [安全指南](https://nativeupdate-docs.aoneahsan.com/concepts/security-model/)

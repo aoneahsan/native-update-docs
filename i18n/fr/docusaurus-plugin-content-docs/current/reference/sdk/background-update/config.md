@@ -10,7 +10,7 @@ last_update:
 
 # Background Update — configuration
 
-`BackgroundUpdateConfig` est transmis à [`enableBackgroundUpdates()`](./methods#enablebackgroundupdates). `NotificationPreferences` règle les notifications lorsqu’un contrôle en arrière-plan trouve une mise à jour.
+`BackgroundUpdateConfig` est transmis à [`enableBackgroundUpdates()`](./methods.md#enablebackgroundupdates). `NotificationPreferences` règle les notifications lorsqu’un contrôle en arrière-plan trouve une mise à jour.
 
 ```typescript
 import type {
@@ -198,7 +198,7 @@ Passez un tableau. `[BackgroundUpdateType.BOTH]` est l’équivalent de `[Backgr
 
 ## `NotificationPreferences` {#notificationpreferences}
 
-Configure la notification système produite après un contrôle. Passez cet objet dans `BackgroundUpdateConfig.notificationPreferences` ou modifiez-le ensuite avec [`setNotificationPreferences()`](./methods#setnotificationpreferences).
+Configure la notification système produite après un contrôle. Passez cet objet dans `BackgroundUpdateConfig.notificationPreferences` ou modifiez-le ensuite avec [`setNotificationPreferences()`](./methods.md#setnotificationpreferences).
 
 ### Type complet
 

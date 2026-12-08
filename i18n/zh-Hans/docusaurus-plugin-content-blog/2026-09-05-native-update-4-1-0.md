@@ -2,7 +2,6 @@
 slug: native-update-4-1-0
 title: Native Update 4.1.0
 description: "Native Update 4.1.0 发布说明：可以连同本地签名上传更新包，deploy 会读取相邻的 .sig 文件。"
-tags: [release]
 date: 2026-09-05
 mdx:
   format: md

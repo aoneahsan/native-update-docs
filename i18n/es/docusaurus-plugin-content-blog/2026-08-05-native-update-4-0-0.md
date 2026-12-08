@@ -2,7 +2,6 @@
 slug: native-update-4-0-0
 title: Native Update 4.0.0
 description: "Notas de Native Update 4.0.0: entrega diferencial real, requisitos de Capacitor 8 y herramientas actuales, firmas RSA-SHA256 y configuración bloqueada."
-tags: [release]
 date: 2026-08-05
 mdx:
   format: md

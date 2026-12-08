@@ -2,7 +2,7 @@
 title: Native Update para desenvolvedores
 sidebar_label: Visão geral
 description: Gerencie aplicativos, pacotes e distribuições fora do painel por token e API, por um aplicativo de IA ou por webhooks no seu servidor.
-tags: [desenvolvedores, api, mcp, webhooks, verificação em duas etapas]
+topics: [desenvolvedores, api, mcp, webhooks, verificação em duas etapas]
 keywords: [api native-update, mcp native-update, webhooks native-update, automação distribuição ota, ci capacitor ota]
 last_update:
   date: 2026-11-22

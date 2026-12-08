@@ -2,7 +2,7 @@
 title: "Public Management API"
 sidebar_label: "API"
 description: "Native Update کی Public Management API کا پتہ، درخواست کی توثیق اور حدیں، اور بیک اینڈ کی تیار کردہ OpenAPI 3.1 دستاویز۔"
-tags: [developers, api, openapi]
+topics: [developers, api, openapi]
 keywords: [native-update openapi, native-update rest api, api/public/v1, ota upload api, rollout api]
 last_update:
   date: 2026-11-22

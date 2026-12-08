@@ -2,7 +2,7 @@
 title: 公共管理 API
 sidebar_label: API
 description: Native Update 公共管理 API 的地址、认证、限制，以及后端按路由生成的 OpenAPI 3.1 文档。
-tags: [developers, api, openapi]
+topics: [developers, api, openapi]
 keywords: [native-update openapi, native-update rest api, api/public/v1, ota upload api, rollout api]
 last_update:
   date: 2026-11-22

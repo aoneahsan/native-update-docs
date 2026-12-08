@@ -75,7 +75,7 @@ try {
 | `CHECKSUM_ERROR` | `'CHECKSUM_ERROR'` | لم يطابق مجموع التحقق المحسوب المتوقع | تغيرت الحزمة بعد التوقيع؛ أعد توقيعها ورفعها وافحص الوسائط المخبأة والوكلاء. |
 | `SIGNATURE_ERROR` | `'SIGNATURE_ERROR'` | لم يتحقق المفتاح العام من توقيع بايتات الحزمة | تأكد من مطابقة مفتاح `initialize()` العام للمفتاح الخاص المستخدم في `bundle sign`. |
 | `INSECURE_URL` | `'INSECURE_URL'` | مُرّر HTTP بدل HTTPS إلى دالة تنزيل | استخدم HTTPS؛ يمنع iOS App Transport Security الاتصال غير المشفر أيضًا. |
-| `INVALID_CERTIFICATE` | `'INVALID_CERTIFICATE'` | فشل تثبيت شهادة TLS أو التحقق من سلسلتها | جدّد الشهادة والبصمة؛ راجع [تثبيت الشهادة](./certificate-pinning). |
+| `INVALID_CERTIFICATE` | `'INVALID_CERTIFICATE'` | فشل تثبيت شهادة TLS أو التحقق من سلسلتها | جدّد الشهادة والبصمة؛ راجع [تثبيت الشهادة](./certificate-pinning.md). |
 | `PATH_TRAVERSAL` | `'PATH_TRAVERSAL'` | احتوى ZIP مسارًا خارج مجلد التثبيت مثل `../../etc/passwd` | اعتبره محاولة عدائية ونبّه المراقبة؛ تُرفض الحزمة قبل كتابة أي بايت. |
 
 ---

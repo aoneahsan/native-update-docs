@@ -41,4 +41,4 @@ if (result.held) {
 }
 ```
 
-Mientras la actualización está retenida, `available` permanece en `false` y no se descarga ningún paquete. Las versiones anteriores del plugin interpretan la misma respuesta como «no hay actualización». El formato de la respuesta está en el [contrato de la API](./api-contract).
+Mientras la actualización está retenida, `available` permanece en `false` y no se descarga ningún paquete. Las versiones anteriores del plugin interpretan la misma respuesta como «no hay actualización». El formato de la respuesta está en el [contrato de la API](./api-contract.md).

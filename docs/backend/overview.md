@@ -16,7 +16,7 @@ last_update:
 
 The device-side SDK never holds release state. It asks the backend two questions: "is there a newer bundle for me?" and "give me the bytes." Everything else — which bundle is current per channel, which devices are eligible, who signed it, how many devices downloaded it — lives on the server.
 
-The full HTTP contract is documented on the [API Contract](./api-contract) page. At minimum a backend must serve:
+The full HTTP contract is documented on the [API Contract](./api-contract.md) page. At minimum a backend must serve:
 
 | Endpoint | Method | Purpose |
 |---|---|---|
@@ -41,7 +41,7 @@ What you get: the dashboard, signed downloads, analytics, signing-key rotation, 
 
 ### Option B — Your own server that implements the contract
 
-The device check route is compact, but a backend that serves many apps also needs app-scoped authentication, durable storage, rollout selection, and operational controls. The [Node and Express reference backend](./node-express-minimal) answers the v5 check for one app, signs each upload and keeps its index in a local JSON file; [`backend create express`](/reference/cli/backend-create) writes the same server into your project.
+The device check route is compact, but a backend that serves many apps also needs app-scoped authentication, durable storage, rollout selection, and operational controls. The [Node and Express reference backend](./node-express-minimal.md) answers the v5 check for one app, signs each upload and keeps its index in a local JSON file; [`backend create express`](/reference/cli/backend-create) writes the same server into your project.
 
 You'd pick this when you want full control over storage, auth, and observability — for example, when the OTA backend lives inside an existing service that already handles user auth and storage. The trade-off is that every feature beyond the bare contract — signing-key rotation, percentage rollouts, analytics dashboards, admin UI — you build yourself.
 
@@ -52,7 +52,7 @@ The simplest question to ask: "do I want to operate a server?"
 | If you answered… | Pick |
 |---|---|
 | "No, I just want OTA working." | **The hosted service** (Option A). |
-| "Yes, and I can operate the full device contract securely." | **Your own server**, using the [API contract](./api-contract) and the Express example for reference (Option B). |
+| "Yes, and I can operate the full device contract securely." | **Your own server**, using the [API contract](./api-contract.md) and the Express example for reference (Option B). |
 | "I need device integration tests." | **A test channel** on the hosted service or a complete HTTPS self-hosted backend. The CLI `server start` command inspects local bundles only. |
 
 Moving between backends requires checking the app ID, server URL, app API key, signing public key, and release/channel mapping in a new binary. Verify both backend selection and device installation before switching production traffic.
@@ -72,7 +72,7 @@ Analytics are write-only and fire-and-forget from the device's perspective. A fa
 ## Next steps
 
 - If you picked the **hosted service**: skip the rest of this section and read [Quick Start](/getting-started/quick-start).
-- If you picked **your own server**: read [Node + Express Minimal Backend](./node-express-minimal) for the reference implementation, then [API Contract](./api-contract) to fill in everything it doesn't do.
+- If you picked **your own server**: read [Node + Express Minimal Backend](./node-express-minimal.md) for the reference implementation, then [API Contract](./api-contract.md) to fill in everything it doesn't do.
 
 ## Maintained by
 

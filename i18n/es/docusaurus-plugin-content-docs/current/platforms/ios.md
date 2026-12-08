@@ -158,7 +158,7 @@ Estos selectores privados de simulación solo sirven en compilaciones de depurac
 
 ## Siguientes pasos
 
-- Consulte la [guía de Android](./android).
+- Consulte la [guía de Android](./android.md).
 - Revise la programación en [Background Update](/reference/sdk/background-update/overview).
 - Consulte el patrón de solicitud de [App Review](/reference/sdk/app-review/overview).
 

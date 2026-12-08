@@ -151,7 +151,7 @@ npx cap open android          # Open in Android Studio
 
 ## 次に読むもの
 
-- [iOS 向け導入ガイド](./ios) — iOS での設定。
+- [iOS 向け導入ガイド](./ios.md) — iOS での設定。
 - [バックグラウンド更新の設定](/reference/sdk/background-update/config) — 条件の詳細。
 - 初回ビルド後、統合済みの `AndroidManifest.xml` にほかのプラグインから予期しない権限が入っていないか確認してください。
 

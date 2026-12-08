@@ -2,7 +2,7 @@
 title: سجل تغييرات أدوات المطورين
 sidebar_label: سجل التغييرات
 description: تغييرات واجهة الإدارة العامة وخادم MCP وخطافات الويب وتسجيل الدخول بخطوتين في Native Update، الأحدث أولًا.
-tags: [developers, changelog]
+topics: [developers, changelog]
 keywords: [سجل تغييرات native-update api, سجل تغييرات native-update mcp, سجل تغييرات webhooks]
 last_update:
   date: 2026-11-22

@@ -10,20 +10,20 @@ last_update:
 
 # سیکیورٹی — تعارف
 
-**`native-update` کی Security API، `getSecurityInfo()` سے فعال حفاظتی ترتیب دکھاتی، `CertificatePinning` سے ترسیل مضبوط کرتی، اور `UpdateErrorCode` کی نام زد خرابیوں سے مخصوص وجہ کے مطابق ردعمل کا موقع دیتی ہے۔** بنڈل دستخط اور checksum بھی اسی حفاظت کا حصہ ہیں، مگر ان کی ترتیب [`LiveUpdateConfig`](../live-update/config) میں ہے، security block میں نہیں، کیونکہ وہ بنڈل lifecycle سے متعلق ہیں۔
+**`native-update` کی Security API، `getSecurityInfo()` سے فعال حفاظتی ترتیب دکھاتی، `CertificatePinning` سے ترسیل مضبوط کرتی، اور `UpdateErrorCode` کی نام زد خرابیوں سے مخصوص وجہ کے مطابق ردعمل کا موقع دیتی ہے۔** بنڈل دستخط اور checksum بھی اسی حفاظت کا حصہ ہیں، مگر ان کی ترتیب [`LiveUpdateConfig`](../live-update/config.md) میں ہے، security block میں نہیں، کیونکہ وہ بنڈل lifecycle سے متعلق ہیں۔
 
 تفصیلی حوالہ:
 
-- [Error codes](./error-codes) — ہر `UpdateErrorCode` کا مطلب اور ردعمل
-- [Certificate pinning](./certificate-pinning) — `CertificatePinning`، `CertificatePin` اور pin نکالنے کا طریقہ
+- [Error codes](./error-codes.md) — ہر `UpdateErrorCode` کا مطلب اور ردعمل
+- [Certificate pinning](./certificate-pinning.md) — `CertificatePinning`، `CertificatePin` اور pin نکالنے کا طریقہ
 
 ## حفاظت کی تین سطحیں
 
 | سطح | کس سے بچاتی ہے | ترتیب |
 |---|---|---|
 | **ترسیل** (HTTPS، certificate pinning) | نیٹ ورک MITM، DNS hijack، غلط Wi-Fi | [`SecurityConfig.enforceHttps`](#enforcehttps)، [`SecurityConfig.certificatePinning`](#certificatepinning) |
-| **بنڈل سالمیت** (checksum) | بدلی bytes، نامکمل download، محفوظ فائل کی خرابی | [`LiveUpdateConfig.checksumAlgorithm`](../live-update/config#checksumalgorithm) |
-| **بنڈل ماخذ** (دستخط) | غیر معتبر سرور سے بنڈل | [`LiveUpdateConfig.requireSignature`](../live-update/config#requiresignature) اور `publicKey` |
+| **بنڈل سالمیت** (checksum) | بدلی bytes، نامکمل download، محفوظ فائل کی خرابی | [`LiveUpdateConfig.checksumAlgorithm`](../live-update/config.md#checksumalgorithm) |
+| **بنڈل ماخذ** (دستخط) | غیر معتبر سرور سے بنڈل | [`LiveUpdateConfig.requireSignature`](../live-update/config.md#requiresignature) اور `publicKey` |
 
 سالمیت کا مطلب ہے ڈاؤن لوڈ کی bytes سرور کی بتائی bytes ہیں؛ دستخط بتاتے ہیں کہ بنڈل متعلقہ private key رکھنے والے نے بنایا۔ دونوں الگ کام ہیں۔
 
@@ -47,7 +47,7 @@ interface SecurityInfo {
 | Field | Type | وضاحت |
 |---|---|---|
 | `enforceHttps` | `boolean` | HTTP URLs مسترد ہوں تو `true`۔ |
-| `certificatePinning` | [`CertificatePinning`](./certificate-pinning) | Pin ترتیب؛ بند ہو تو `enabled: false`۔ |
+| `certificatePinning` | [`CertificatePinning`](./certificate-pinning.md) | Pin ترتیب؛ بند ہو تو `enabled: false`۔ |
 | `validateInputs` | `boolean` | JS سے آنے والی ہر قدر کی جانچ؛ v2 کے بعد ہمیشہ `true`۔ |
 | `secureStorage` | `boolean` | حساس ترتیب OS-backed encrypted storage میں ہو تو `true`؛ v2 کے بعد read-only۔ |
 
@@ -95,10 +95,10 @@ security: { enforceHttps: true }
 
 | | |
 |---|---|
-| Type | [`CertificatePinning`](./certificate-pinning) |
+| Type | [`CertificatePinning`](./certificate-pinning.md) |
 | پہلے سے قدر | `{ enabled: false, pins: [] }` |
 
-`enabled: true` پر native SDK، معتبر TLS chain کی public keys کے `sha256/<base64>` SPKI hashes کو pins سے ملاتا ہے۔ نکالنے اور بدلنے کا طریقہ [Certificate Pinning](./certificate-pinning) میں ہے۔
+`enabled: true` پر native SDK، معتبر TLS chain کی public keys کے `sha256/<base64>` SPKI hashes کو pins سے ملاتا ہے۔ نکالنے اور بدلنے کا طریقہ [Certificate Pinning](./certificate-pinning.md) میں ہے۔
 
 ### `validateInputs`
 

@@ -33,7 +33,7 @@ import type { PluginInitConfig, UpdateConfig } from 'native-update';
 initialize(config: PluginInitConfig): Promise<void>
 ```
 
-पहली कॉल storage तैयार करती है, कॉन्फ़िगरेशन जाँचती है और प्लगइन तैयार होने पर पूरी होती है। पृष्ठभूमि शेड्यूल अलग `enableBackgroundUpdates()` से सेट होता है। **पैरामीटर:** `PluginInitConfig` के हर फ़ील्ड के लिए [Core — कॉन्फ़िगरेशन](./config) देखें। **त्रुटियाँ:** `INVALID_CONFIG` (फ़ील्ड गायब या सीमा से बाहर), `STORAGE_ERROR` (ऐप sandbox तक पहुँच नहीं)।
+पहली कॉल storage तैयार करती है, कॉन्फ़िगरेशन जाँचती है और प्लगइन तैयार होने पर पूरी होती है। पृष्ठभूमि शेड्यूल अलग `enableBackgroundUpdates()` से सेट होता है। **पैरामीटर:** `PluginInitConfig` के हर फ़ील्ड के लिए [Core — कॉन्फ़िगरेशन](./config.md) देखें। **त्रुटियाँ:** `INVALID_CONFIG` (फ़ील्ड गायब या सीमा से बाहर), `STORAGE_ERROR` (ऐप sandbox तक पहुँच नहीं)।
 
 **दोबारा कॉल:** Android समान कॉन्फ़िगरेशन स्वीकार करता है, बदले मान initialization के बाद अस्वीकार करता है। iOS `reset()` तक दूसरी नेटिव `initialize()` कॉल अस्वीकार करता है। वेब कार्यान्वयन पहले से तैयार हो तो लौट जाता है। Host ऐप की शुरुआत में एक बार चलाएँ; लॉक की हुई सेटिंग जानबूझकर बदलनी हो तो पहले `reset()` करें।
 

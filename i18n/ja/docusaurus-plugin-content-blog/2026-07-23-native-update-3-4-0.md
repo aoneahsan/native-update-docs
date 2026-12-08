@@ -2,7 +2,6 @@
 slug: native-update-3-4-0
 title: Native Update 3.4.0
 description: "Native Update 3.4.0のリリースノート。公開管理APIでのアプリ全体の管理、all_appsトークンの権限範囲、新しいCLIコマンド。"
-tags: [release]
 date: 2026-07-23
 mdx:
   format: md

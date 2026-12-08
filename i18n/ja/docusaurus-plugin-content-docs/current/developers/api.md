@@ -2,7 +2,7 @@
 title: 公開管理API
 sidebar_label: API
 description: Native Updateの公開管理APIのURL、認証と上限、バックエンドのルートから生成するOpenAPI 3.1文書を説明します。
-tags: [developers, api, openapi]
+topics: [developers, api, openapi]
 keywords: [Native Update OpenAPI, Native Update REST API, api/public/v1, OTAアップロードAPI, 段階的配信API]
 last_update:
   date: 2026-11-22

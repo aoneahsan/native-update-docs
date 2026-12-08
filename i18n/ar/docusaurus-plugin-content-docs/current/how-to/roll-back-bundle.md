@@ -113,7 +113,7 @@ curl https://your-backend.example.com/api/v1/updates/check \
 ## صفحات ذات صلة
 
 - [مرجع SDK ← Live Update ← Methods ← reset](/reference/sdk/live-update/methods#reset): استعادة الحزمة المضمّنة في التطبيق.
-- [إدارة قنوات الإصدار](./manage-channels): تتيح القنوات إيقاف التسليم لمجموعة دون التأثير في غيرها.
+- [إدارة قنوات الإصدار](./manage-channels.md): تتيح القنوات إيقاف التسليم لمجموعة دون التأثير في غيرها.
 
 ## الصيانة
 

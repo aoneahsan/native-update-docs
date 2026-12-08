@@ -67,7 +67,7 @@ Estos códigos merecen atención: pueden indicar una configuración incorrecta o
 | `CHECKSUM_ERROR` | `'CHECKSUM_ERROR'` | El checksum calculado no coincide. | El bundle cambió después de firmarlo. Firme y suba de nuevo; investigue cachés y proxies intermedios. |
 | `SIGNATURE_ERROR` | `'SIGNATURE_ERROR'` | La clave pública no verifica la firma de los bytes firmados del bundle. | Compruebe que la clave pública de la inicialización corresponde a la clave privada de `bundle sign`. |
 | `INSECURE_URL` | `'INSECURE_URL'` | Se proporcionó una URL HTTP en lugar de HTTPS. | Use HTTPS; ATS de iOS también rechaza HTTP. |
-| `INVALID_CERTIFICATE` | `'INVALID_CERTIFICATE'` | Falló la fijación del certificado o la validación de su cadena. | Renueve y actualice los pines; consulte [Fijación de certificados](./certificate-pinning). |
+| `INVALID_CERTIFICATE` | `'INVALID_CERTIFICATE'` | Falló la fijación del certificado o la validación de su cadena. | Renueve y actualice los pines; consulte [Fijación de certificados](./certificate-pinning.md). |
 | `PATH_TRAVERSAL` | `'PATH_TRAVERSAL'` | Una entrada del ZIP sale del directorio de instalación, como `../../etc/passwd`. | Trátelo como intento hostil y avise a la monitorización. El bundle se rechaza antes de escribir sus bytes. |
 
 ## Instalación

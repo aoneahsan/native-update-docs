@@ -153,7 +153,7 @@ npx cap open android          # Open in Android Studio
 
 ## 后续阅读
 
-- [iOS 平台指南](./ios)：iOS 的对应接入说明。
+- [iOS 平台指南](./ios.md)：iOS 的对应接入说明。
 - [SDK 参考 → Background Update → 配置](/reference/sdk/background-update/config)：完整约束设置。
 - 首次构建后检查合并的 `AndroidManifest.xml`，确认其他插件没有添加意料之外的权限（见上文 Play Console 拒绝原因）。
 

@@ -14,10 +14,10 @@ last_update:
 
 本页介绍整体方式；完整参考见：
 
-- [方法](./methods)：五个方法的 TypeScript 签名；
-- [类型](./types)：`AppUpdateInfo`、`OpenAppStoreOptions`；
-- [事件](./events)：七种生命周期事件；
-- [配置](./config)：`AppUpdateConfig` 各字段。
+- [方法](./methods.md)：五个方法的 TypeScript 签名；
+- [类型](./types.md)：`AppUpdateInfo`、`OpenAppStoreOptions`；
+- [事件](./events.md)：七种生命周期事件；
+- [配置](./config.md)：`AppUpdateConfig` 各字段。
 
 ## 何时使用 App Update
 
@@ -26,7 +26,7 @@ last_update:
 | 提示关键原生代码修复 | ✅ 适合 | Android 报告 `immediateUpdateAllowed` 时使用 `performImmediateUpdate()`；iOS 用户前往 App Store。 |
 | 让用户在后台下载一般更新 | ✅ 仅 Android | 使用 `startFlexibleUpdate()`。 |
 | 打开商店页面 | ✅ 跨平台 | `openAppStore()` 可用。 |
-| 只更新 JavaScript 或 Web 资源 | ❌ 不适合 | 应使用 [Live Update](../live-update/overview)。 |
+| 只更新 JavaScript 或 Web 资源 | ❌ 不适合 | 应使用 [Live Update](../live-update/overview.md)。 |
 | 自行传输商店更新文件 | ❌ 不适合 | App Update 只触发由商店管理的更新流程。 |
 
 ## 平台行为
@@ -100,7 +100,7 @@ sequenceDiagram
 
 ## 每个 App Update 流程都需要
 
-1. **可用的商店目标。**Android 可使用已安装应用的包名。iOS 需要从方法参数、`storeUrl.ios` 或应用的 `AppStoreId` 设置取得 App Store ID；见[配置](./config)。
+1. **可用的商店目标。**Android 可使用已安装应用的包名。iOS 需要从方法参数、`storeUrl.ios` 或应用的 `AppStoreId` 设置取得 App Store ID；见[配置](./config.md)。
 2. **需要时自行制定最低版本策略。**Play 优先级和 iOS 的 `minimumVersion` 只提供信号；访问阻断须由宿主应用实现。
 3. **回退到 `openAppStore()`。**立即和灵活更新仅适用于 Android。iOS 最终都要将用户引导到 App Store，应先设计好该路径。
 
@@ -128,7 +128,7 @@ iOS 流程只检查 App Store 版本并打开商店页面供安装，无法启�
 
 ### 会占用 Apple 的应用内评价配额吗？
 
-不会。App Update 与 App Review 相互独立。评价节流见 [App Review — 概览](../app-review/overview)。
+不会。App Update 与 App Review 相互独立。评价节流见 [App Review — 概览](../app-review/overview.md)。
 
 ---
 

@@ -42,7 +42,7 @@ Pinning is opt-in because rotating every pinned key without an overlap can preve
 
 In a release build configured with a trusted public key and required signatures, the device checks SHA-256 over the bundle bytes for integrity and an RSA-SHA256 signature over those bytes for provenance before applying the bundle. Development builds can explicitly allow unsigned updates. A checksum alone does not authenticate the source because an attacker controlling both bytes and metadata can change both.
 
-See [Bundle integrity and signing](./bundle-integrity-and-signing) for the full breakdown of what each check protects against and what they don't.
+See [Bundle integrity and signing](./bundle-integrity-and-signing.md) for the full breakdown of what each check protects against and what they don't.
 
 ### Layer 3 — Runtime safety
 
@@ -116,8 +116,8 @@ Apps in financial, health, or government verticals usually have explicit complia
 
 ## Where to go next
 
-- [Bundle integrity and signing](./bundle-integrity-and-signing) — deep dive on the two-layer integrity model.
-- [Architecture](./architecture) — the diagrams showing the trust boundaries this model enforces.
+- [Bundle integrity and signing](./bundle-integrity-and-signing.md) — deep dive on the two-layer integrity model.
+- [Architecture](./architecture.md) — the diagrams showing the trust boundaries this model enforces.
 - [SDK Reference → Security → Overview](/reference/sdk/security/overview) — the runtime API for inspecting the security state on-device.
 - [How-to: Rotate signing keys](/how-to/rotate-signing-keys) — the operational practice the model assumes you follow.
 - [Two-step sign-in](/developers/two-step-sign-in) — the code after Google that guards your account, and what still asks for one.

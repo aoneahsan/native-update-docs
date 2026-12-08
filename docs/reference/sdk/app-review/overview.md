@@ -14,15 +14,15 @@ last_update:
 
 This page is the mental model. Follow the linked pages for the full reference:
 
-- [Methods](./methods) — `requestReview()` + `canRequestReview()`
-- [Config](./config) — `AppReviewConfig` field-by-field
+- [Methods](./methods.md) — `requestReview()` + `canRequestReview()`
+- [Config](./config.md) — `AppReviewConfig` field-by-field
 
 ## When to use App Review
 
 | You want to… | App Review fits? | Notes |
 |---|---|---|
 | Ask the user to rate your app inside the app | ✅ Yes | The textbook use case. Fully native; no browser detour. |
-| Send the user to write a review on the store page | ⚠️ Sometimes | Set `webReviewUrl` in [config](./config) for a fallback when the in-app prompt is unavailable. |
+| Send the user to write a review on the store page | ⚠️ Sometimes | Set `webReviewUrl` in [config](./config.md) for a fallback when the in-app prompt is unavailable. |
 | Ask for a 5-star rating at app launch | ❌ No | Request an honest review rather than a particular score; the plugin's default install-age and launch-count checks also apply. |
 | Ask after every update | ❌ No | Repeated requests can be suppressed by the plugin and the platform. |
 | Ask after a completed task | ✅ Yes | Use a neutral milestone that applies to all users; do not filter by a prior positive rating or survey answer. |
@@ -47,7 +47,7 @@ Call `requestReview()` after a neutral milestone, such as finishing a task. Appl
 
 ## Default throttling on top
 
-Even with platform-enforced caps, the plugin layers its own throttling so you do not need to write it yourself. Defaults — overridable via [config](./config):
+Even with platform-enforced caps, the plugin layers its own throttling so you do not need to write it yourself. Defaults — overridable via [config](./config.md):
 
 | Throttle | Default | Rationale |
 |---|---|---|
@@ -55,7 +55,7 @@ Even with platform-enforced caps, the plugin layers its own throttling so you do
 | `minimumDaysSinceLastPrompt` | `90` | The native plugin spaces its own requests. |
 | `minimumLaunchCount` | `3` | Filter out users who installed and immediately bounced. |
 
-[`canRequestReview()`](./methods#canrequestreview) returns an object with `allowed: false` and `canRequest: false` if a native gate is not met. Check that result before calling `requestReview()`.
+[`canRequestReview()`](./methods.md#canrequestreview) returns an object with `allowed: false` and `canRequest: false` if a native gate is not met. Check that result before calling `requestReview()`.
 
 ## Mental model
 
@@ -87,7 +87,7 @@ sequenceDiagram
 
 ### How do I test it in development?
 
-**Android**: Use a Play-distributed test build on a real device. **iOS**: Use a development build on a real device; a successful request still does not confirm that a sheet was displayed. `debugMode: true` in [config](./config) bypasses the plugin's own throttles in development, not the platform's rules.
+**Android**: Use a Play-distributed test build on a real device. **iOS**: Use a development build on a real device; a successful request still does not confirm that a sheet was displayed. `debugMode: true` in [config](./config.md) bypasses the plugin's own throttles in development, not the platform's rules.
 
 ### Why isn't the prompt showing on my device?
 

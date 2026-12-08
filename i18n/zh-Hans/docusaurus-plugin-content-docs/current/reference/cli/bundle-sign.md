@@ -114,13 +114,13 @@ Next steps:
 
 ## 重要：将签名放入构建元数据
 
-运行 `native-update deploy` 时，让 `.sig` 与签名 ZIP 位于同一目录；CLI 会自动读取，也接受明确的 `--signature` 路径。托管上传会把签名值保存到构建记录，再通过更新检测元数据返回。自定义后端也必须这样做，无需单独提供 `.sig` 文件。[`backend create`](./backend-create) 生成的服务器会自行签署每次上传，并在检测响应中返回签名。
+运行 `native-update deploy` 时，让 `.sig` 与签名 ZIP 位于同一目录；CLI 会自动读取，也接受明确的 `--signature` 路径。托管上传会把签名值保存到构建记录，再通过更新检测元数据返回。自定义后端也必须这样做，无需单独提供 `.sig` 文件。[`backend create`](./backend-create.md) 生成的服务器会自行签署每次上传，并在检测响应中返回签名。
 
 如果强制签名验证，而更新元数据缺少有效签名，设备会拒绝更新包。
 
 ## 建议流程
 
-签名后，使用匹配的**公钥**执行 [`bundle verify`](./bundle-verify)，在 CI 中提前发现公私钥不匹配：
+签名后，使用匹配的**公钥**执行 [`bundle verify`](./bundle-verify.md)，在 CI 中提前发现公私钥不匹配：
 
 ```bash
 npx native-update bundle sign ./bundle.zip --key ./keys/private.pem

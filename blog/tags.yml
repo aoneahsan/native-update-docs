@@ -1,4 +1,0 @@
-release:
-  label: Release
-  permalink: /release
-  description: Native Update versions published on npm, with their release notes.

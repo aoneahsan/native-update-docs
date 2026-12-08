@@ -199,7 +199,7 @@ e -l objc -- (void)[[BGTaskScheduler sharedScheduler] _simulateLaunchForTaskWith
 
 ## 后续阅读
 
-- [Android 平台指南](./android)：Android 的对应接入说明。
+- [Android 平台指南](./android.md)：Android 的对应接入说明。
 - [SDK 参考 → Background Update → 概览](/reference/sdk/background-update/overview)：跨平台调度模型。
 - [SDK 参考 → App Review → 概览](/reference/sdk/app-review/overview)：适合 Apple 评价提示节流机制的调用方式。
 

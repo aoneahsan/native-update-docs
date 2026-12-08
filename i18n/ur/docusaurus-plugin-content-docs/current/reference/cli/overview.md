@@ -18,15 +18,15 @@ last_update:
 
 | آپ کیا کرنا چاہتے ہیں | کمانڈ | وضاحت |
 |---|---|---|
-| سوالات کے ذریعے `native-update.config.js` بنانا | [`init`](./init) | ایپ ID، سرور URL، ایپ API کلید اور چینل پوچھتا ہے |
-| بنڈل کے دستخط کے لیے RSA کلیدوں کا جوڑا | [`keys generate`](./keys-generate) | وقت کے نام والی `private-*.pem` اور `public-*.pem` لکھتا ہے |
-| `./dist` یا `./www` سے ZIP اور JSON metadata | [`bundle create`](./bundle-create) | SHA-256 checksum، ورژن، چینل اور اضافی metadata |
-| نجی کلید سے بنڈل پر دستخط | [`bundle sign`](./bundle-sign) | RSA-SHA256، `.sig` JSON فائل |
-| عوامی کلید سے دستخط کی تصدیق | [`bundle verify`](./bundle-verify) | دستخط غلط ہو تو exit code `1` |
-| دستخط شدہ بنڈل ہوسٹڈ بیک اینڈ پر شائع کرنا | [`deploy`](./deploy) | ترسیل کا فیصد اور processing کے انتظار کی سہولت |
-| بنے ہوئے بنڈل مقامی طور پر فراہم کرنے والا چھوٹا Express سرور | [`server start`](./server-start) | فائلوں اور metadata کے معائنے کے لیے؛ یہ v5 ڈیوائس اپ ڈیٹ بیک اینڈ نہیں |
-| `/api/stats` والے بیک اینڈ سے تعیناتی کے اعداد ایک بار پڑھنا | [`monitor`](./monitor) | ایک بار پڑھ کر بند |
-| اپنے HTTPS ہوسٹ کے لیے اپنا Express اپ ڈیٹ سرور لکھیں | [`backend create`](./backend-create) | ایک ایپ، ایک ڈیوائس کلید، بنڈل ڈسک پر |
+| سوالات کے ذریعے `native-update.config.js` بنانا | [`init`](./init.md) | ایپ ID، سرور URL، ایپ API کلید اور چینل پوچھتا ہے |
+| بنڈل کے دستخط کے لیے RSA کلیدوں کا جوڑا | [`keys generate`](./keys-generate.md) | وقت کے نام والی `private-*.pem` اور `public-*.pem` لکھتا ہے |
+| `./dist` یا `./www` سے ZIP اور JSON metadata | [`bundle create`](./bundle-create.md) | SHA-256 checksum، ورژن، چینل اور اضافی metadata |
+| نجی کلید سے بنڈل پر دستخط | [`bundle sign`](./bundle-sign.md) | RSA-SHA256، `.sig` JSON فائل |
+| عوامی کلید سے دستخط کی تصدیق | [`bundle verify`](./bundle-verify.md) | دستخط غلط ہو تو exit code `1` |
+| دستخط شدہ بنڈل ہوسٹڈ بیک اینڈ پر شائع کرنا | [`deploy`](./deploy.md) | ترسیل کا فیصد اور processing کے انتظار کی سہولت |
+| بنے ہوئے بنڈل مقامی طور پر فراہم کرنے والا چھوٹا Express سرور | [`server start`](./server-start.md) | فائلوں اور metadata کے معائنے کے لیے؛ یہ v5 ڈیوائس اپ ڈیٹ بیک اینڈ نہیں |
+| `/api/stats` والے بیک اینڈ سے تعیناتی کے اعداد ایک بار پڑھنا | [`monitor`](./monitor.md) | ایک بار پڑھ کر بند |
+| اپنے HTTPS ہوسٹ کے لیے اپنا Express اپ ڈیٹ سرور لکھیں | [`backend create`](./backend-create.md) | ایک ایپ، ایک ڈیوائس کلید، بنڈل ڈسک پر |
 
 ## CLI نصب کرنا
 
@@ -76,7 +76,7 @@ npx native-update bundle sign  ./update-bundles/bundle-1.4.0-*.zip --key ./keys/
 npx native-update bundle verify ./update-bundles/bundle-1.4.0-*.signed.zip --key ./keys/public-*.pem
 ```
 
-دوسرے مرحلے کے بعد ہوسٹڈ بیک اینڈ کے لیے [`npx native-update deploy`](./deploy) چلائیں، یا دستخط شدہ ZIP اور `.sig` اپنے بیک اینڈ کے ریلیز flow سے اپ لوڈ کریں۔ شائع ہونے کے بعد ڈیوائس کا SDK کام سنبھالتا ہے۔
+دوسرے مرحلے کے بعد ہوسٹڈ بیک اینڈ کے لیے [`npx native-update deploy`](./deploy.md) چلائیں، یا دستخط شدہ ZIP اور `.sig` اپنے بیک اینڈ کے ریلیز flow سے اپ لوڈ کریں۔ شائع ہونے کے بعد ڈیوائس کا SDK کام سنبھالتا ہے۔
 
 ## Exit codes
 
@@ -116,7 +116,7 @@ production راستوں میں CLI stack trace کے ساتھ نہیں گرتا؛
 - **`deploy` ہوسٹڈ بیک اینڈ پر اپ لوڈ کرتا ہے۔** یہ بنڈل اور اختیاری دستخط لیتا، پھر ریلیز بناتا ہے۔ `bundle create`، `sign` اور `verify` الگ مقامی کمانڈز ہیں۔
 - **یہ ڈیوائس کے SDK کی کال نہیں کرتا۔** `NativeUpdate.checkForUpdate()` جیسے methods صرف ڈیوائس یا براؤزر میں ہیں؛ CLI، Node پر چلتا ہے۔
 - **یہ `AndroidManifest.xml` یا `Info.plist` نہیں بدلتا۔** پلیٹ فارم کی ترتیب [پلیٹ فارم رہنمائی](/platforms/android) میں ہے؛ `init` صرف JavaScript config لکھتا ہے۔
-- **`backend create` کئی ایپس کی سروس نہیں بناتا۔** اس کا سرور ایک process سے، ایک ڈیوائس کلید کے ساتھ، ایک ایپ کی اپ ڈیٹ جانچ کا جواب دیتا ہے؛ اکاؤنٹس، rollout فیصد اور ڈیلٹا پیچ ہوسٹڈ سروس کا حصہ ہیں۔ [`backend create`](./backend-create) دیکھیں۔
+- **`backend create` کئی ایپس کی سروس نہیں بناتا۔** اس کا سرور ایک process سے، ایک ڈیوائس کلید کے ساتھ، ایک ایپ کی اپ ڈیٹ جانچ کا جواب دیتا ہے؛ اکاؤنٹس، rollout فیصد اور ڈیلٹا پیچ ہوسٹڈ سروس کا حصہ ہیں۔ [`backend create`](./backend-create.md) دیکھیں۔
 
 ## عام سوالات
 

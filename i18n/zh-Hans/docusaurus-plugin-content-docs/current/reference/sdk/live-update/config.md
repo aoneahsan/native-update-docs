@@ -104,7 +104,7 @@ apiKey: 'nu_app_…'
 | 必填 | 否 |
 | 默认值 | `'production'`；这是服务器端约定，SDK 不限定名称列表 |
 
-设备跟踪的发布渠道。常见值包括 `production`、`staging`、`beta` 和 `dev`。运行时可通过 [`setChannel()`](./methods#setchannel) 切换。
+设备跟踪的发布渠道。常见值包括 `production`、`staging`、`beta` 和 `dev`。运行时可通过 [`setChannel()`](./methods.md#setchannel) 切换。
 
 ---
 
@@ -116,7 +116,7 @@ apiKey: 'nu_app_…'
 | 必填 | 否 |
 | 默认值 | `false` |
 
-为兼容性保留的配置字段。无论该值如何，Android 和 iOS 的 `sync()` 都只检查更新。要安装更新，须明确调用 [`checkForUpdate()`](./methods#checkforupdate)、[`downloadUpdate()`](./methods#downloadupdateoptions) 和 [`applyUpdate()`](./methods#applyupdatebundleid)。建议保持 `false`，由应用自行选择下载时机。
+为兼容性保留的配置字段。无论该值如何，Android 和 iOS 的 `sync()` 都只检查更新。要安装更新，须明确调用 [`checkForUpdate()`](./methods.md#checkforupdate)、[`downloadUpdate()`](./methods.md#downloadupdateoptions) 和 [`applyUpdate()`](./methods.md#applyupdatebundleid)。建议保持 `false`，由应用自行选择下载时机。
 
 ---
 
@@ -124,7 +124,7 @@ apiKey: 'nu_app_…'
 
 | | |
 |---|---|
-| 类型 | [`UpdateStrategy`](./enums#updatestrategy) |
+| 类型 | [`UpdateStrategy`](./enums.md#updatestrategy) |
 | 必填 | 否 |
 | 默认值 | `'background'` |
 
@@ -160,7 +160,7 @@ PEM 编码的 RSA 公钥。使用 `npx native-update keys generate` 生成，可
 
 | | |
 |---|---|
-| 类型 | [`ChecksumAlgorithm`](./enums#checksumalgorithm) |
+| 类型 | [`ChecksumAlgorithm`](./enums.md#checksumalgorithm) |
 | 必填 | 否 |
 | 默认值 | `'SHA-256'` |
 
@@ -196,7 +196,7 @@ PEM 编码的 RSA 公钥。使用 `npx native-update keys generate` 生成，可
 
 | | |
 |---|---|
-| 类型 | [`InstallMode`](./enums#updatemode) |
+| 类型 | [`InstallMode`](./enums.md#updatemode) |
 | 必填 | 否 |
 | 默认值 | `'immediate'` |
 
@@ -208,7 +208,7 @@ PEM 编码的 RSA 公钥。使用 `npx native-update keys generate` 生成，可
 
 | | |
 |---|---|
-| 类型 | [`InstallMode`](./enums#updatemode) |
+| 类型 | [`InstallMode`](./enums.md#updatemode) |
 | 必填 | 否 |
 | 默认值 | `'on_next_restart'` |
 

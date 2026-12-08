@@ -113,7 +113,7 @@ adb logcat | grep native-update    # Android
 
 ## متعلقہ صفحات
 
-- [خراب بنڈل کی نئی ترسیل روکیں](./roll-back-bundle) — دوسرے گروپس کو متاثر کیے بغیر چینل کے ذریعے ترسیل سنبھالیں۔
+- [خراب بنڈل کی نئی ترسیل روکیں](./roll-back-bundle.md) — دوسرے گروپس کو متاثر کیے بغیر چینل کے ذریعے ترسیل سنبھالیں۔
 - [SDK حوالہ ← Live Update ← Methods ← setChannel](/reference/sdk/live-update/methods#setchannel) — مکمل method signature۔
 
 ## ذمہ دار ٹیم

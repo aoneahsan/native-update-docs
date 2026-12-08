@@ -10,7 +10,7 @@ last_update:
 
 # Core — Configuración (`PluginInitConfig`)
 
-`PluginInitConfig` es el objeto de configuración plano que se pasa a [`NativeUpdate.initialize()`](./lifecycle#initialize). Sus campos cubren conexión con el servidor, seguridad, actualizaciones OTA, actualizaciones de la aplicación y la alternativa para reseñas. Aunque los campos son opcionales en TypeScript, un flujo funcional con el servicio alojado necesita `appId`, `serverUrl`, `apiKey` y una clave pública `publicKey` para verificar firmas.
+`PluginInitConfig` es el objeto de configuración plano que se pasa a [`NativeUpdate.initialize()`](./lifecycle.md#initialize). Sus campos cubren conexión con el servidor, seguridad, actualizaciones OTA, actualizaciones de la aplicación y la alternativa para reseñas. Aunque los campos son opcionales en TypeScript, un flujo funcional con el servicio alojado necesita `appId`, `serverUrl`, `apiKey` y una clave pública `publicKey` para verificar firmas.
 
 ```typescript
 import type { PluginInitConfig } from 'native-update';
@@ -38,7 +38,7 @@ El plugin no guarda `apiKey` en sus propias preferencias. Proporciónela en cada
 
 ## Actualizaciones OTA
 
-Estos campos planos configuran Live Update al llamar a `initialize()`. También puede pasar una estructura [`LiveUpdateConfig`](../live-update/config) a `configure({ liveUpdate: ... })` antes de inicializar.
+Estos campos planos configuran Live Update al llamar a `initialize()`. También puede pasar una estructura [`LiveUpdateConfig`](../live-update/config.md) a `configure({ liveUpdate: ... })` antes de inicializar.
 
 | Campo | Tipo | Obligatorio | Predeterminado | Función y límite |
 |---|---|---|---|---|
@@ -46,8 +46,8 @@ Estos campos planos configuran Live Update al llamar a `initialize()`. También 
 | `autoCheck` | `boolean` | No | `false` | Campo de compatibilidad. El `sync()` nativo no programa consultas periódicas. Llame a `checkForUpdate()` al abrir o reanudar la aplicación si necesita un resultado en primer plano. |
 | `autoUpdate` | `boolean` | No | `false` | Opción heredada. En Android e iOS, `sync()` solo devuelve el resultado de una consulta. Descargue y aplique con `downloadUpdate()` y `applyUpdate()`. |
 | `updateStrategy` | `UpdateStrategy` | No | `'background'` | Campo de compatibilidad. El `sync()` nativo solo consulta la disponibilidad; la aplicación descarga y aplica el bundle elegido de forma explícita. |
-| `requireSignature` | `boolean` | No | `true` | Exige bundles firmados. Desactivarlo también requiere `allowUnsignedDevelopmentUpdates: true`; las compilaciones nativas de producción ignoran esa excepción de desarrollo. Consulte [Live Update](../live-update/config#requiresignature). |
-| `checksumAlgorithm` | `ChecksumAlgorithm` | No | `'SHA-256'` | Algoritmo de comprobación; consulte [la enumeración](../live-update/enums#checksumalgorithm). |
+| `requireSignature` | `boolean` | No | `true` | Exige bundles firmados. Desactivarlo también requiere `allowUnsignedDevelopmentUpdates: true`; las compilaciones nativas de producción ignoran esa excepción de desarrollo. Consulte [Live Update](../live-update/config.md#requiresignature). |
+| `checksumAlgorithm` | `ChecksumAlgorithm` | No | `'SHA-256'` | Algoritmo de comprobación; consulte [la enumeración](../live-update/enums.md#checksumalgorithm). |
 | `publicKey` | `string` en formato PEM | Sí si `requireSignature: true` | Ninguno | Clave pública que verifica las firmas de los bundles. |
 | `checkInterval` | `number`, en **milisegundos** | No | `86400000` (24 h) en la configuración compartida | No programa consultas nativas de Live Update. |
 
@@ -72,7 +72,7 @@ Estos campos planos configuran Live Update al llamar a `initialize()`. También 
 | Campo | Tipo | Obligatorio | Predeterminado | Función |
 |---|---|---|---|---|
 | `enableSignatureValidation` | `boolean` | No | `true` | Interruptor general de la validación de firmas, conservado por compatibilidad. Es preferible usar `requireSignature`. |
-| `security` | [`SecurityConfig`](../security/overview) | No | `{ enforceHttps: true, validateInputs: true }` | Configuración de seguridad anidada. Consulte [Security — Descripción general](../security/overview). |
+| `security` | [`SecurityConfig`](../security/overview.md) | No | `{ enforceHttps: true, validateInputs: true }` | Configuración de seguridad anidada. Consulte [Security — Descripción general](../security/overview.md). |
 
 ## Inyección de sistema de archivos y preferencias
 
@@ -85,9 +85,9 @@ Estos campos planos configuran Live Update al llamar a `initialize()`. También 
 
 | Campo | Tipo | Obligatorio | Predeterminado | Función |
 |---|---|---|---|---|
-| `appStoreId` | `string` | Sí para App Update o App Review en iOS | Ninguno | ID numérico de App Store. Consulte la [configuración de App Update](../app-update/config). |
-| `packageName` | `string` | Sí para App Update o App Review en Android | Ninguno; configure el paquete Android | Nombre de paquete de Java. Consulte la [configuración de App Update](../app-update/config). |
-| `webReviewUrl` | `string` | Recomendado para todas las plataformas | Ninguno | URL alternativa en plataformas sin API nativa de reseñas. Consulte [`AppReviewConfig.webReviewUrl`](../app-review/config#webreviewurl). |
+| `appStoreId` | `string` | Sí para App Update o App Review en iOS | Ninguno | ID numérico de App Store. Consulte la [configuración de App Update](../app-update/config.md). |
+| `packageName` | `string` | Sí para App Update o App Review en Android | Ninguno; configure el paquete Android | Nombre de paquete de Java. Consulte la [configuración de App Update](../app-update/config.md). |
+| `webReviewUrl` | `string` | Recomendado para todas las plataformas | Ninguno | URL alternativa en plataformas sin API nativa de reseñas. Consulte [`AppReviewConfig.webReviewUrl`](../app-review/config.md#webreviewurl). |
 
 ## Registros
 

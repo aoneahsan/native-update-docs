@@ -102,7 +102,7 @@ npx native-update keys generate --type rsa --size 4096
 # 3. Import the config wherever you boot the plugin in your app
 ```
 
-С `--backend express` CLI также предложит `npx native-update backend create express` — эта команда создаёт рабочий собственный сервер обновлений. Его настройка описана на странице [`backend create`](./backend-create).
+С `--backend express` CLI также предложит `npx native-update backend create express` — эта команда создаёт рабочий собственный сервер обновлений. Его настройка описана на странице [`backend create`](./backend-create.md).
 
 ## Примечания и ограничения
 

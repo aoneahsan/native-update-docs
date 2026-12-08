@@ -2,7 +2,6 @@
 slug: native-update-4-1-0
 title: Native Update 4.1.0
 description: "Native Update 4.1.0 release notes: a locally signed bundle can now be uploaded with its signature, and deploy picks up the sibling .sig file."
-tags: [release]
 date: 2026-09-05
 mdx:
   format: md

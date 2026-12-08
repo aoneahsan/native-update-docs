@@ -10,7 +10,7 @@ last_update:
 
 # تحديث الخلفية — الإعدادات
 
-`BackgroundUpdateConfig` هو كائن الإعدادات الممرر إلى [`enableBackgroundUpdates()`](./methods#enablebackgroundupdates). يتحكم `NotificationPreferences` في الإشعارات عند العثور على تحديث خلال فحص الخلفية.
+`BackgroundUpdateConfig` هو كائن الإعدادات الممرر إلى [`enableBackgroundUpdates()`](./methods.md#enablebackgroundupdates). يتحكم `NotificationPreferences` في الإشعارات عند العثور على تحديث خلال فحص الخلفية.
 
 ```typescript
 import type {
@@ -218,7 +218,7 @@ interface BackgroundUpdateConfig {
 
 ## `NotificationPreferences` {#notificationpreferences}
 
-تضبط إشعار النظام الذي تنشره فحوص الخلفية. مرّرها في `BackgroundUpdateConfig.notificationPreferences` أو حدثها لاحقًا عبر [`setNotificationPreferences()`](./methods#setnotificationpreferences).
+تضبط إشعار النظام الذي تنشره فحوص الخلفية. مرّرها في `BackgroundUpdateConfig.notificationPreferences` أو حدثها لاحقًا عبر [`setNotificationPreferences()`](./methods.md#setnotificationpreferences).
 
 ### النوع الكامل
 

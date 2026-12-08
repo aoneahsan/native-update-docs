@@ -10,7 +10,7 @@ last_update:
 
 # Background Update — Configuración
 
-Pase `BackgroundUpdateConfig` a [`enableBackgroundUpdates()`](./methods#enablebackgroundupdates). `NotificationPreferences` determina qué notificación se publica cuando una consulta encuentra una actualización disponible.
+Pase `BackgroundUpdateConfig` a [`enableBackgroundUpdates()`](./methods.md#enablebackgroundupdates). `NotificationPreferences` determina qué notificación se publica cuando una consulta encuentra una actualización disponible.
 
 ```typescript
 import type {
@@ -79,7 +79,7 @@ Páselo como arreglo. `[BackgroundUpdateType.BOTH]` equivale a `[BackgroundUpdat
 
 ## `NotificationPreferences` {#notificationpreferences}
 
-Configura el aviso del sistema después de una consulta. Páselo dentro de `BackgroundUpdateConfig.notificationPreferences` o cámbielo con [`setNotificationPreferences()`](./methods#setnotificationpreferences).
+Configura el aviso del sistema después de una consulta. Páselo dentro de `BackgroundUpdateConfig.notificationPreferences` o cámbielo con [`setNotificationPreferences()`](./methods.md#setnotificationpreferences).
 
 ```typescript
 interface NotificationPreferences {

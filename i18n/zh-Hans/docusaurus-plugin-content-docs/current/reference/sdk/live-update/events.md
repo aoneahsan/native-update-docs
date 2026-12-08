@@ -72,7 +72,7 @@ await handle.remove();
 
 ## `updateStateChanged`
 
-更新包的 [`BundleStatus`](./enums#bundlestatus) 改变时发出，特别适合判断「新包是否已经启用」。
+更新包的 [`BundleStatus`](./enums.md#bundlestatus) 改变时发出，特别适合判断「新包是否已经启用」。
 
 ### 数据结构
 
@@ -86,7 +86,7 @@ interface UpdateStateChangedEvent {
 
 | 字段 | 类型 | 说明 |
 |---|---|---|
-| `status` | [`BundleStatus`](./enums#bundlestatus) | 新状态。 |
+| `status` | [`BundleStatus`](./enums.md#bundlestatus) | 新状态。 |
 | `bundleId` | `string` | 更新包标识符。 |
 | `version` | `string` | 状态变化包的 SemVer 版本。 |
 

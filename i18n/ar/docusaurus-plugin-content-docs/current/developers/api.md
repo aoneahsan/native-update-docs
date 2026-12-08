@@ -2,7 +2,7 @@
 title: واجهة الإدارة العامة
 sidebar_label: واجهة API
 description: عنوان واجهة الإدارة العامة في Native Update، وكيفية توثيق الطلبات وحدودها، ومستند OpenAPI 3.1 الذي يولّده الخادم من مساراته.
-tags: [developers, api, openapi]
+topics: [developers, api, openapi]
 keywords: [native-update openapi, native-update rest api, api/public/v1, واجهة رفع ota, واجهة الطرح]
 last_update:
   date: 2026-11-22

@@ -23,7 +23,7 @@ import type {
 } from 'native-update';
 ```
 
-Todos os métodos retornam `Promise<T>`. Trate rejeições e examine sua estrutura antes de ler um código de erro: erros da ponte nativa e da Web podem ser diferentes. Veja [Segurança — códigos de erro](../security/error-codes).
+Todos os métodos retornam `Promise<T>`. Trate rejeições e examine sua estrutura antes de ler um código de erro: erros da ponte nativa e da Web podem ser diferentes. Veja [Segurança — códigos de erro](../security/error-codes.md).
 
 ---
 
@@ -35,7 +35,7 @@ enableBackgroundUpdates(config: BackgroundUpdateConfig): Promise<void>
 
 Registra a tarefa no agendador do sistema operacional. A configuração é persistida; aberturas posteriores do aplicativo não precisam registrá-la novamente. É idempotente: repetir a mesma configuração não faz nada, enquanto uma configuração diferente substitui o agendamento.
 
-**Parâmetros:** veja todos os campos de [`BackgroundUpdateConfig`](./config).
+**Parâmetros:** veja todos os campos de [`BackgroundUpdateConfig`](./config.md).
 
 A plataforma nativa pode rejeitar valores inválidos. No Android, tarefas periódicas do WorkManager não são exatas e têm intervalo mínimo; esta API não exige `SCHEDULE_EXACT_ALARM` para intervalos curtos solicitados.
 
@@ -164,7 +164,7 @@ setNotificationPreferences(preferences: NotificationPreferences): Promise<void>
 
 Altera as opções de notificação sem reiniciar a tarefa em segundo plano. Use quando a pessoa modificar suas preferências nas configurações do aplicativo.
 
-Veja todos os campos de [`NotificationPreferences`](./config#notificationpreferences).
+Veja todos os campos de [`NotificationPreferences`](./config.md#notificationpreferences).
 
 ```typescript
 await NativeUpdate.setNotificationPreferences({

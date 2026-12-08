@@ -173,8 +173,8 @@ Backend کو صارفین کی ڈیوائسز پر چلنے والا سب سے �
 
 ## آگے کیا پڑھیں
 
-- [OTA اپ ڈیٹس کیسے کام کرتی ہیں](./how-ota-updates-work)
-- [سیکیورٹی ماڈل](./security-model)
+- [OTA اپ ڈیٹس کیسے کام کرتی ہیں](./how-ota-updates-work.md)
+- [سیکیورٹی ماڈل](./security-model.md)
 - [Backend API Contract](/backend/api-contract)
 
 ## دیکھ بھال

@@ -159,7 +159,7 @@ interface AppUpdateFailedEvent {
 
 ## `appUpdateNotificationClicked`
 
-用户点按 SDK 发布的系统通知时发出；仅在启用[后台更新](../background-update/overview)并选择更新通知时相关。没有数据载荷，事件本身就是信号。
+用户点按 SDK 发布的系统通知时发出；仅在启用[后台更新](../background-update/overview.md)并选择更新通知时相关。没有数据载荷，事件本身就是信号。
 
 ## `appUpdateInstallClicked`
 

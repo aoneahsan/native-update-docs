@@ -38,7 +38,7 @@ La route de téléversement accepte un ZIP, calcule son SHA-256 et le signe en R
 - Vérifiez les canaux, les critères de diffusion et la compatibilité native avant de proposer un bundle ; l’exemple vérifie seulement le type ZIP, la limite de 100 Mo et la version sémantique.
 - Servez le tout en HTTPS avec certificats gérés, stockage durable des objets, supervision et procédure de reprise testée.
 
-Le champ `mandatory` de la réponse est une métadonnée destinée à la politique de l’application hôte. Il ne fait pas télécharger ni appliquer le bundle par la méthode native `sync()`. L’application doit exécuter au premier plan `checkForUpdate()`, `downloadUpdate()` et `applyUpdate()`, puis appeler `notifyAppReady()` après un rendu réussi. Pour un serveur hébergé complet, utilisez [Native Update](./overview) ; pour les champs du protocole, consultez le [contrat API](./api-contract).
+Le champ `mandatory` de la réponse est une métadonnée destinée à la politique de l’application hôte. Il ne fait pas télécharger ni appliquer le bundle par la méthode native `sync()`. L’application doit exécuter au premier plan `checkForUpdate()`, `downloadUpdate()` et `applyUpdate()`, puis appeler `notifyAppReady()` après un rendu réussi. Pour un serveur hébergé complet, utilisez [Native Update](./overview.md) ; pour les champs du protocole, consultez le [contrat API](./api-contract.md).
 
 ## Maintenance
 

@@ -23,7 +23,7 @@ Este guia usa a terminologia do GitHub Actions. As mesmas etapas funcionam em ou
 | `NATIVE_UPDATE_TOKEN` | Trabalho de publicação | Token de acesso de gerenciamento para `native-update deploy`. |
 | Chave API do aplicativo | Aplicativo instalado | Autoriza `/v1/updates/check`; não autoriza publicações de gerenciamento. |
 
-Guarde a chave privada e o token de gerenciamento no cofre de segredos do CI. Limite o acesso ao trabalho de publicação. A chave pública usada em `bundle verify` deve ser idêntica à incluída na versão do aplicativo que receberá o pacote. A troca da chave exige um novo binário; consulte [Trocar as chaves de assinatura](./rotate-signing-keys).
+Guarde a chave privada e o token de gerenciamento no cofre de segredos do CI. Limite o acesso ao trabalho de publicação. A chave pública usada em `bundle verify` deve ser idêntica à incluída na versão do aplicativo que receberá o pacote. A troca da chave exige um novo binário; consulte [Trocar as chaves de assinatura](./rotate-signing-keys.md).
 
 ## Compile e verifique
 
@@ -61,8 +61,8 @@ Não use a chave API do aplicativo como credencial de gerenciamento nem envie um
 ## Leia também
 
 - [CLI deploy](/reference/cli/deploy)
-- [Testar pacotes em desenvolvimento](./test-bundles-locally)
-- [Reverter um pacote com defeito](./roll-back-bundle)
+- [Testar pacotes em desenvolvimento](./test-bundles-locally.md)
+- [Reverter um pacote com defeito](./roll-back-bundle.md)
 
 ## Manutenção
 

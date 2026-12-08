@@ -2,7 +2,7 @@
 title: Tokens de acceso y claves de aplicación
 sidebar_label: Tokens de acceso
 description: Las claves nu_app_ incluidas en la aplicación consultan actualizaciones. Los tokens nu_pat_ administran sus aplicaciones desde CI o un servidor y deben permanecer privados.
-tags: [desarrolladores, api, tokens de acceso, claves de aplicación, seguridad]
+topics: [desarrolladores, api, tokens de acceso, claves de aplicación, seguridad]
 keywords: [token nu_pat_, clave nu_app_, token de acceso native update, clave api native update, token ci para ota capacitor]
 last_update:
   date: 2026-11-22

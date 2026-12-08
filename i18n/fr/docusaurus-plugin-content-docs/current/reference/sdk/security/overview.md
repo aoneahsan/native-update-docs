@@ -10,12 +10,12 @@ last_update:
 
 # Sécurité — vue d’ensemble
 
-**L’API de sécurité de `native-update` expose les réglages actifs du plugin avec `getSecurityInfo()`, permet de renforcer le transport par épinglage de certificats et fournit des codes d’erreur typés pour distinguer les échecs.** La signature des bundles et la vérification de leur somme de contrôle se configurent dans [`LiveUpdateConfig`](../live-update/config), car elles concernent le cycle de vie des bundles.
+**L’API de sécurité de `native-update` expose les réglages actifs du plugin avec `getSecurityInfo()`, permet de renforcer le transport par épinglage de certificats et fournit des codes d’erreur typés pour distinguer les échecs.** La signature des bundles et la vérification de leur somme de contrôle se configurent dans [`LiveUpdateConfig`](../live-update/config.md), car elles concernent le cycle de vie des bundles.
 
 Cette page présente les principes. Pour les détails, consultez aussi :
 
-- [Codes d’erreur](./error-codes) — le catalogue `UpdateErrorCode` et les réactions conseillées ;
-- [Épinglage de certificats](./certificate-pinning) — les types `CertificatePinning` et `CertificatePin`, avec une méthode d’extraction des empreintes.
+- [Codes d’erreur](./error-codes.md) — le catalogue `UpdateErrorCode` et les réactions conseillées ;
+- [Épinglage de certificats](./certificate-pinning.md) — les types `CertificatePinning` et `CertificatePin`, avec une méthode d’extraction des empreintes.
 
 ## Trois couches de sécurité
 
@@ -24,8 +24,8 @@ Chaque couche se configure indépendamment et complète les autres.
 | Couche | Protection | Configuration |
 |---|---|---|
 | **Transport** (HTTPS, épinglage de certificats) | Attaques sur la connexion : interception, détournement DNS, Wi-Fi malveillant | [`SecurityConfig.enforceHttps`](#enforcehttps), [`SecurityConfig.certificatePinning`](#certificatepinning) |
-| **Intégrité du bundle** (sommes de contrôle) | Écart entre les octets téléchargés et la somme de contrôle annoncée dans les métadonnées | [`LiveUpdateConfig.checksumAlgorithm`](../live-update/config#checksumalgorithm) |
-| **Authenticité du bundle** (signatures) | Vérification avec la clé publique approuvée par l’application hôte | [`LiveUpdateConfig.requireSignature`](../live-update/config#requiresignature) et `publicKey` |
+| **Intégrité du bundle** (sommes de contrôle) | Écart entre les octets téléchargés et la somme de contrôle annoncée dans les métadonnées | [`LiveUpdateConfig.checksumAlgorithm`](../live-update/config.md#checksumalgorithm) |
+| **Authenticité du bundle** (signatures) | Vérification avec la clé publique approuvée par l’application hôte | [`LiveUpdateConfig.requireSignature`](../live-update/config.md#requiresignature) et `publicKey` |
 
 Une somme de contrôle révèle un écart avec les métadonnées reçues du backend ; elle ne prouve pas, à elle seule, qui a choisi les octets. Lorsque la vérification de signature est activée, une signature valide rattache le bundle à la clé privée correspondant à la clé publique de confiance de l’application. Si le serveur gère la clé de signature, il fait partie de cette chaîne de confiance.
 
@@ -49,7 +49,7 @@ interface SecurityInfo {
 | Champ | Type | Description |
 |---|---|---|
 | `enforceHttps` | `boolean` | `true` si les URL HTTP sont refusées. |
-| `certificatePinning` | [`CertificatePinning`](./certificate-pinning) | Configuration des empreintes ; `enabled: false` si l’option est désactivée. |
+| `certificatePinning` | [`CertificatePinning`](./certificate-pinning.md) | Configuration des empreintes ; `enabled: false` si l’option est désactivée. |
 | `validateInputs` | `boolean` | Signale le réglage de validation des entrées, actuellement `true` par défaut. Cela ne garantit pas que chaque valeur fournie par l’appelant a été contrôlée. |
 | `secureStorage` | `boolean` | Signale la capacité native de stockage sécurisé. Sur Android, l’assistant chiffre les valeurs avec une clé AES-GCM d’AndroidKeyStore avant de les stocker dans des préférences privées ; sur iOS, un assistant utilise le trousseau. Tous les états du SDK ne passent pas nécessairement par ces assistants. |
 
@@ -97,10 +97,10 @@ security: { enforceHttps: true }
 
 | | |
 |---|---|
-| Type | [`CertificatePinning`](./certificate-pinning) |
+| Type | [`CertificatePinning`](./certificate-pinning.md) |
 | Valeur par défaut | `{ enabled: false, pins: [] }` |
 
-Avec `enabled: true`, le SDK natif compare les empreintes `sha256/<base64>` des clés publiques (SPKI) de la chaîne de certificats TLS validée avec `pins`. Consultez [Épinglage de certificats](./certificate-pinning) pour l’extraction et la rotation.
+Avec `enabled: true`, le SDK natif compare les empreintes `sha256/<base64>` des clés publiques (SPKI) de la chaîne de certificats TLS validée avec `pins`. Consultez [Épinglage de certificats](./certificate-pinning.md) pour l’extraction et la rotation.
 
 ### `validateInputs`
 

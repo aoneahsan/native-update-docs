@@ -2,7 +2,7 @@
 title: Native Update pour les développeurs
 sidebar_label: Présentation
 description: "Gérez vos applications, bundles et déploiements Native Update hors du tableau de bord avec un jeton et l’API, une application IA ou des webhooks."
-tags: [developers, api, mcp, webhooks, two-step sign-in]
+topics: [developers, api, mcp, webhooks, two-step sign-in]
 keywords: [Native Update API, Native Update MCP, Native Update webhooks, automatisation OTA Capacitor]
 last_update:
   date: 2026-11-22

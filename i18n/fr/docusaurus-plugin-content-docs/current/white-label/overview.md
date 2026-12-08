@@ -27,10 +27,10 @@ Les prix, la remise pour plusieurs groupes de plateformes et les renouvellements
 
 ## Dans cette rubrique
 
-- [Contenu de la livraison](./delivery) : les éléments proposés sous licence et le rôle de chacun.
-- [Mise en place](./setup) : du paiement à la première version de vos clients.
-- [Mises à jour et renouvellements](./updates) : ce qui est inclus et ce qui se passe à la fin de la période.
-- [Vérification de la licence](./verify) : le fichier servi par chaque déploiement et sa vérification.
-- [Questions fréquentes](./faq) : code source, hébergement, exclusivité et paiement.
+- [Contenu de la livraison](./delivery.md) : les éléments proposés sous licence et le rôle de chacun.
+- [Mise en place](./setup.md) : du paiement à la première version de vos clients.
+- [Mises à jour et renouvellements](./updates.md) : ce qui est inclus et ce qui se passe à la fin de la période.
+- [Vérification de la licence](./verify.md) : le fichier servi par chaque déploiement et sa vérification.
+- [Questions fréquentes](./faq.md) : code source, hébergement, exclusivité et paiement.
 
 L’accord complet figure dans les [Conditions d’utilisation](https://nativeupdate.aoneahsan.com/terms#white-label). La [page des conditions de licence](https://nativeupdate.aoneahsan.com/white-label/license-terms) en donne une version courte.

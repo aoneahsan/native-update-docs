@@ -78,11 +78,11 @@ OTA 更新涉及五个部分。
 
 ## 接下来读什么？
 
-- [更新包完整性与签名](./bundle-integrity-and-signing)：SHA-256 和 RSA-SHA256 各自能防什么。
-- [更新策略比较](./update-strategies-compared)：立即应用、后台检查与手动流程。
-- [架构](./architecture)：五个部分如何连接。
-- [安全模型](./security-model)：威胁范围及限制。
-- [错误处理](./error-handling-philosophy)：为什么分析数据失败时继续运行，签名失败时拒绝更新。
+- [更新包完整性与签名](./bundle-integrity-and-signing.md)：SHA-256 和 RSA-SHA256 各自能防什么。
+- [更新策略比较](./update-strategies-compared.md)：立即应用、后台检查与手动流程。
+- [架构](./architecture.md)：五个部分如何连接。
+- [安全模型](./security-model.md)：威胁范围及限制。
+- [错误处理](./error-handling-philosophy.md)：为什么分析数据失败时继续运行，签名失败时拒绝更新。
 
 ## 维护团队
 

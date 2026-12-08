@@ -10,7 +10,7 @@ last_update:
 
 # `keys generate` — Generar claves de firma
 
-**`native-update keys generate` escribe un par nuevo de claves RSA para firmar bundles OTA.** Su proceso de compilación usa la clave privada con [`bundle sign`](./bundle-sign). La aplicación incluye la pública y verifica con ella cada bundle descargado antes de aplicarlo. Genere el par al configurar el proyecto o cuando tenga que rotarlo.
+**`native-update keys generate` escribe un par nuevo de claves RSA para firmar bundles OTA.** Su proceso de compilación usa la clave privada con [`bundle sign`](./bundle-sign.md). La aplicación incluye la pública y verifica con ella cada bundle descargado antes de aplicarlo. Genere el par al configurar el proyecto o cuando tenga que rotarlo.
 
 ## Sintaxis y opciones
 

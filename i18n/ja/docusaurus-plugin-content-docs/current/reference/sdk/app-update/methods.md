@@ -28,7 +28,7 @@ getAppUpdateInfo(): Promise<AppUpdateInfo>
 
 読み取り専用のメソッドです。更新の有無、使用できる更新方法、フレキシブル更新中であればストア側のダウンロード進捗を返します。
 
-**戻り値** — [`AppUpdateInfo`](./types#appupdateinfo)。`updateAvailable`、`currentVersion` と、プラットフォームに応じた任意のフィールドを含みます。Android の `availableVersion` は Play のバージョン**コード**、iOS では Apple のカタログに載るバージョン文字列です。
+**戻り値** — [`AppUpdateInfo`](./types.md#appupdateinfo)。`updateAvailable`、`currentVersion` と、プラットフォームに応じた任意のフィールドを含みます。Android の `availableVersion` は Play のバージョン**コード**、iOS では Apple のカタログに載るバージョン文字列です。
 
 **エラー** — Play または App Store への照会に失敗した場合は `UPDATE_CHECK_FAILED`。Android で Play に更新がなければ、`updateAvailable: false` を返します。
 
@@ -77,9 +77,9 @@ if (info.updateAvailable && info.immediateUpdateAllowed && info.updatePriority >
 startFlexibleUpdate(): Promise<void>
 ```
 
-Google Play の**バックグラウンドダウンロード**を開始します。利用者が Play の小さなダイアログで承認すると、アプリを使い続けながら取得できます。完了時に SDK が [`appUpdateReady`](./events#appupdateready) を発行します。その後、[`completeFlexibleUpdate()`](#completeflexibleupdate) を呼びます。
+Google Play の**バックグラウンドダウンロード**を開始します。利用者が Play の小さなダイアログで承認すると、アプリを使い続けながら取得できます。完了時に SDK が [`appUpdateReady`](./events.md#appupdateready) を発行します。その後、[`completeFlexibleUpdate()`](#completeflexibleupdate) を呼びます。
 
-進捗表示には [`appUpdateProgress`](./events#appupdateprogress) を購読します。
+進捗表示には [`appUpdateProgress`](./events.md#appupdateprogress) を購読します。
 
 **エラー** — iOS / Web では `PLATFORM_NOT_SUPPORTED`。ほかに `UPDATE_NOT_AVAILABLE`、`UPDATE_IN_PROGRESS`。
 
@@ -107,7 +107,7 @@ await NativeUpdate.startFlexibleUpdate();
 completeFlexibleUpdate(): Promise<void>
 ```
 
-取得済み APK を適用して、アプリを再起動します。[`appUpdateReady`](./events#appupdateready) が発生してから呼んでください。
+取得済み APK を適用して、アプリを再起動します。[`appUpdateReady`](./events.md#appupdateready) が発生してから呼んでください。
 
 **エラー** — iOS / Web では `PLATFORM_NOT_SUPPORTED`、ダウンロード済みのフレキシブル更新がなければ `UPDATE_NOT_AVAILABLE`、Play がインストールを完了できなければ `UPDATE_FAILED`。
 
@@ -125,7 +125,7 @@ await NativeUpdate.completeFlexibleUpdate();
 openAppStore(options?: OpenAppStoreOptions): Promise<void>
 ```
 
-アプリのストアページを開く共通の代替方法です。既定では[設定](./config)の `appStoreId`（iOS）または `packageName`（Android）を使います。`options.appId` で上書きできます。
+アプリのストアページを開く共通の代替方法です。既定では[設定](./config.md)の `appStoreId`（iOS）または `packageName`（Android）を使います。`options.appId` で上書きできます。
 
 | 引数 | 型 | 必須 | 説明 |
 |---|---|---|---|
@@ -154,10 +154,10 @@ iOS では `itms-apps://itunes.apple.com/app/id<appId>`、Android では `market
 | `UPDATE_NOT_AVAILABLE` | Play のダウンロード完了前に `completeFlexibleUpdate()` を呼んだ。 | `appUpdateReady` を待ちます。 |
 | `UPDATE_FAILED` | Play が更新を開始または完了できなかった。 | エラーを記録し、`openAppStore()` を案内します。 |
 | `PLATFORM_NOT_SUPPORTED` | iOS で `startFlexibleUpdate()` または `completeFlexibleUpdate()` を呼んだ。 | iOS でのインストールには `openAppStore()` を使います。 |
-| `APP_ID_REQUIRED` | アプリ ID の指定なしで iOS の App Store を開いた。 | [設定](./config)に `appStoreId` を指定します。 |
+| `APP_ID_REQUIRED` | アプリ ID の指定なしで iOS の App Store を開いた。 | [設定](./config.md)に `appStoreId` を指定します。 |
 | `OPEN_STORE_FAILED` | 端末でストアページを開けなかった。 | ストアの URL を代替手段として表示します。 |
 
-[エラーコードのリファレンス](../security/error-codes)には公開 SDK の列挙値を載せています。ネイティブブリッジの拒否には、この表のコードも使われます。
+[エラーコードのリファレンス](../security/error-codes.md)には公開 SDK の列挙値を載せています。ネイティブブリッジの拒否には、この表のコードも使われます。
 
 ---
 

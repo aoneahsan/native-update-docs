@@ -96,7 +96,7 @@ customTriggers: ['completed_workflow']
 // app's own analytics or storage layer.
 ```
 
-`customTriggers` だけを設定しても、現在のネイティブ実装では [`canRequestReview()`](./methods#canrequestreview) はそのイベントを待ちません。
+`customTriggers` だけを設定しても、現在のネイティブ実装では [`canRequestReview()`](./methods.md#canrequestreview) はそのイベントを待ちません。
 
 ---
 

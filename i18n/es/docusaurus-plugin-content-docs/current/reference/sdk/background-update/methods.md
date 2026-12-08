@@ -23,7 +23,7 @@ import type {
 } from 'native-update';
 ```
 
-Todos devuelven `Promise<T>`. Gestione los rechazos y compruebe su estructura antes de leer un código de error: los errores del puente nativo y de la web pueden diferir. Consulte [Security — Códigos de error](../security/error-codes).
+Todos devuelven `Promise<T>`. Gestione los rechazos y compruebe su estructura antes de leer un código de error: los errores del puente nativo y de la web pueden diferir. Consulte [Security — Códigos de error](../security/error-codes.md).
 
 ## `enableBackgroundUpdates(config)` {#enablebackgroundupdates}
 
@@ -31,7 +31,7 @@ Todos devuelven `Promise<T>`. Gestione los rechazos y compruebe su estructura an
 enableBackgroundUpdates(config: BackgroundUpdateConfig): Promise<void>
 ```
 
-Registra la tarea en el programador del sistema operativo y conserva `config` entre aperturas. Repetir la llamada con la misma configuración no cambia nada; con otra, reemplaza la programación. Consulte todos los campos de [`BackgroundUpdateConfig`](./config). La plataforma nativa puede rechazar una configuración inválida. Las tareas periódicas de `WorkManager` son aproximadas y tienen un intervalo mínimo; esta API no necesita `SCHEDULE_EXACT_ALARM` para intervalos cortos solicitados.
+Registra la tarea en el programador del sistema operativo y conserva `config` entre aperturas. Repetir la llamada con la misma configuración no cambia nada; con otra, reemplaza la programación. Consulte todos los campos de [`BackgroundUpdateConfig`](./config.md). La plataforma nativa puede rechazar una configuración inválida. Las tareas periódicas de `WorkManager` son aproximadas y tienen un intervalo mínimo; esta API no necesita `SCHEDULE_EXACT_ALARM` para intervalos cortos solicitados.
 
 ```typescript
 await NativeUpdate.enableBackgroundUpdates({
@@ -132,7 +132,7 @@ Para un botón de consulta inmediata en primer plano en ambas plataformas, llame
 setNotificationPreferences(preferences: NotificationPreferences): Promise<void>
 ```
 
-Actualiza los avisos sin reiniciar la tarea. Úselo cuando la persona cambie las preferencias en los ajustes. La [referencia de configuración](./config#notificationpreferences) describe todos los campos.
+Actualiza los avisos sin reiniciar la tarea. Úselo cuando la persona cambie las preferencias en los ajustes. La [referencia de configuración](./config.md#notificationpreferences) describe todos los campos.
 
 ```typescript
 await NativeUpdate.setNotificationPreferences({

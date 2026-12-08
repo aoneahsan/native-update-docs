@@ -39,7 +39,7 @@ O tipo de configuração mantém estes valores de estratégia, mas `sync()` no A
 
 ## `UpdateMode`
 
-Usado por [`SyncOptions.updateMode`](./types#syncoptions) por compatibilidade. Nenhum desses valores faz o `sync()` do Android ou do iOS aplicar um bundle.
+Usado por [`SyncOptions.updateMode`](./types.md#syncoptions) por compatibilidade. Nenhum desses valores faz o `sync()` do Android ou do iOS aplicar um bundle.
 
 | Membro | Valor transmitido | Comportamento |
 |---|---|---|
@@ -51,7 +51,7 @@ Usado por [`SyncOptions.updateMode`](./types#syncoptions) por compatibilidade. N
 
 ## `ChecksumAlgorithm`
 
-Algoritmo de hash usado para verificar a integridade do bundle. Configure em [`LiveUpdateConfig.checksumAlgorithm`](./config#checksumalgorithm) e mantenha o valor consistente com os metadados do bundle. A assinatura é uma verificação separada de RSA-SHA256 sobre os bytes brutos do ZIP.
+Algoritmo de hash usado para verificar a integridade do bundle. Configure em [`LiveUpdateConfig.checksumAlgorithm`](./config.md#checksumalgorithm) e mantenha o valor consistente com os metadados do bundle. A assinatura é uma verificação separada de RSA-SHA256 sobre os bytes brutos do ZIP.
 
 | Membro | Valor transmitido | Observações |
 |---|---|---|
@@ -62,7 +62,7 @@ Algoritmo de hash usado para verificar a integridade do bundle. Configure em [`L
 
 ## `SyncStatus`
 
-Retornado em [`SyncResult.status`](./types#syncresult). Use esse valor para decidir o próximo passo no tratamento da sincronização.
+Retornado em [`SyncResult.status`](./types.md#syncresult). Use esse valor para decidir o próximo passo no tratamento da sincronização.
 
 | Membro | Valor transmitido | Significado |
 |---|---|---|
@@ -75,7 +75,7 @@ Retornado em [`SyncResult.status`](./types#syncresult). Use esse valor para deci
 
 ## `BundleStatus`
 
-Estado do bundle no dispositivo. Disponível em [`BundleInfo.status`](./types#bundleinfo) e emitido nos eventos [`updateStateChanged`](./events#updatestatechanged).
+Estado do bundle no dispositivo. Disponível em [`BundleInfo.status`](./types.md#bundleinfo) e emitido nos eventos [`updateStateChanged`](./events.md#updatestatechanged).
 
 | Membro | Valor transmitido | Significado |
 |---|---|---|
@@ -89,7 +89,7 @@ Estado do bundle no dispositivo. Disponível em [`BundleInfo.status`](./types#bu
 
 ## `UpdateErrorCode` (subconjunto de Live Update) {#updateerrorcode}
 
-`UpdateErrorCode` é compartilhado pelo plugin inteiro. Abaixo estão os códigos mais relevantes para Live Update; o catálogo completo está na [referência de códigos de erro](../security/error-codes).
+`UpdateErrorCode` é compartilhado pelo plugin inteiro. Abaixo estão os códigos mais relevantes para Live Update; o catálogo completo está na [referência de códigos de erro](../security/error-codes.md).
 
 ### Rede
 
@@ -130,7 +130,7 @@ Estado do bundle no dispositivo. Disponível em [`BundleInfo.status`](./types#bu
 
 | Código | Valor transmitido | Quando ocorre |
 |---|---|---|
-| `INVALID_CONFIG` | `'INVALID_CONFIG'` | Falta um campo obrigatório em [`LiveUpdateConfig`](./config). |
+| `INVALID_CONFIG` | `'INVALID_CONFIG'` | Falta um campo obrigatório em [`LiveUpdateConfig`](./config.md). |
 | `NOT_CONFIGURED` | `'NOT_CONFIGURED'` | Um método foi chamado antes de `initialize()` terminar. |
 
 ---

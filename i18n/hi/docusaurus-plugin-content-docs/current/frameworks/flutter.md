@@ -110,7 +110,7 @@ npx native-update deploy patch.zip --app 550e8400-e29b-41d4-a716-446655440000 --
 
 इसका व्यवहार:
 
-- **एक पैच, एक इंजन।** [`bundle flutter-patch`](../reference/cli/bundle-flutter-patch) APK की `libflutter.so` का SHA-256 `patch.zip.runtime-keys` में लिखता है। सर्वर पैच केवल उसी इंजन वाले इंस्टॉल को देता है; बाकी को `RUNTIME_MISMATCH` मिलता है। Flutter अपग्रेड के बाद पहले नया APK भेजें।
+- **एक पैच, एक इंजन।** [`bundle flutter-patch`](../reference/cli/bundle-flutter-patch.md) APK की `libflutter.so` का SHA-256 `patch.zip.runtime-keys` में लिखता है। सर्वर पैच केवल उसी इंजन वाले इंस्टॉल को देता है; बाकी को `RUNTIME_MISMATCH` मिलता है। Flutter अपग्रेड के बाद पहले नया APK भेजें।
 - **पूरा प्रोग्राम, अंतर वाला पैच नहीं।** पैच पूरा संकलित Dart कोड है। कोई भी APK इंस्टॉल उसे अलग कर देता है, भले `versionCode` और `versionName` समान हों। इसलिए पैच अपने मूल APK से आगे नहीं चलता।
 - **एसेट बंडल जैसी जाँच।** इंजन शुरू होने से पहले SHA-256 और RSA-SHA256 जाँच, `notifyAppReady()` के बिना दो शुरुआतों पर रोलबैक, और वापस लिया संस्करण उस डिवाइस को फिर नहीं दिया जाता।
 - `NativeUpdate.codeUpdatesActive()` बताता है कि चल रहा Dart कोड पैच से आया है या नहीं।

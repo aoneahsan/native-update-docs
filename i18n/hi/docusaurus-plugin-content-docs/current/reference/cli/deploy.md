@@ -55,9 +55,9 @@ npx native-update deploy ./dist \
 | `-n, --notes <text>` | — | रिलीज़ नोट। |
 | `-r, --rollout <n>` | 100 | शुरू का rollout प्रतिशत। |
 | `--min-native <v>` | —; `--ota-tag` के साथ Android `versionName` | न्यूनतम नेटिव ऐप संस्करण। |
-| `--payload-type <type>` | `web_bundle` | `web_bundle` (Capacitor, React Native), `assets` (नेटिव Android/Flutter ऐप की फ़ाइलें), `dart_aot` ([`bundle flutter-patch`](./bundle-flutter-patch) से Flutter कोड पैच)। |
+| `--payload-type <type>` | `web_bundle` | `web_bundle` (Capacitor, React Native), `assets` (नेटिव Android/Flutter ऐप की फ़ाइलें), `dart_aot` ([`bundle flutter-patch`](./bundle-flutter-patch.md) से Flutter कोड पैच)। |
 | `--runtime-keys <keys>` | साथ की `.runtime-keys` | केवल `dart_aot`: पैच चलाने वाले engine hash की comma-separated सूची। |
-| `--signature <file>` | साथ की `.sig` | [`bundle sign`](./bundle-sign) का हस्ताक्षर; न हो तो सर्वर ऐप की सहेजी कुंजी से साइन करता है। |
+| `--signature <file>` | साथ की `.sig` | [`bundle sign`](./bundle-sign.md) का हस्ताक्षर; न हो तो सर्वर ऐप की सहेजी कुंजी से साइन करता है। |
 | `-w, --wait` | बंद | रिलीज़ लाइव होने तक रुके। |
 | `--ota-tag <prefix>` | — | `<version>-<prefix><N>` में प्रकाशित करे; [OTA टैग](#ota-version-tags) देखें। |
 | `--native-version <v>` | Android `versionName` | डिवाइस का बाइनरी संस्करण, OTA टैग के लिए। |

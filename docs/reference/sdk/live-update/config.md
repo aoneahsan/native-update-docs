@@ -104,7 +104,7 @@ apiKey: 'nu_app_…'
 | Required | no |
 | Default | `'production'` (server-side convention; SDK does not enforce a list) |
 
-The release channel the device tracks. Common values: `production`, `staging`, `beta`, `dev`. Channel switching at runtime is supported via [`setChannel()`](./methods#setchannel).
+The release channel the device tracks. Common values: `production`, `staging`, `beta`, `dev`. Channel switching at runtime is supported via [`setChannel()`](./methods.md#setchannel).
 
 ---
 
@@ -116,7 +116,7 @@ The release channel the device tracks. Common values: `production`, `staging`, `
 | Required | no |
 | Default | `false` |
 
-Kept in the configuration type for compatibility. Android and iOS `sync()` only check for an update, regardless of this value. To install one, call [`checkForUpdate()`](./methods#checkforupdate), [`downloadUpdate()`](./methods#downloadupdateoptions), and [`applyUpdate()`](./methods#applyupdatebundleid) explicitly. Leave this `false` and choose when your app downloads bytes.
+Kept in the configuration type for compatibility. Android and iOS `sync()` only check for an update, regardless of this value. To install one, call [`checkForUpdate()`](./methods.md#checkforupdate), [`downloadUpdate()`](./methods.md#downloadupdateoptions), and [`applyUpdate()`](./methods.md#applyupdatebundleid) explicitly. Leave this `false` and choose when your app downloads bytes.
 
 ---
 
@@ -124,7 +124,7 @@ Kept in the configuration type for compatibility. Android and iOS `sync()` only 
 
 | | |
 |---|---|
-| Type | [`UpdateStrategy`](./enums#updatestrategy) |
+| Type | [`UpdateStrategy`](./enums.md#updatestrategy) |
 | Required | no |
 | Default | `'background'` |
 
@@ -160,7 +160,7 @@ Every downloaded bundle must carry an RSA-SHA256 signature that verifies against
 
 | | |
 |---|---|
-| Type | [`ChecksumAlgorithm`](./enums#checksumalgorithm) |
+| Type | [`ChecksumAlgorithm`](./enums.md#checksumalgorithm) |
 | Required | no |
 | Default | `'SHA-256'` |
 
@@ -196,7 +196,7 @@ When `false`, sync calls fail on emulators / simulators with `PLATFORM_NOT_SUPPO
 
 | | |
 |---|---|
-| Type | [`InstallMode`](./enums#updatemode) |
+| Type | [`InstallMode`](./enums.md#updatemode) |
 | Required | no |
 | Default | `'immediate'` |
 
@@ -208,7 +208,7 @@ Compatibility setting retained in the config type. The current native `sync()` d
 
 | | |
 |---|---|
-| Type | [`InstallMode`](./enums#updatemode) |
+| Type | [`InstallMode`](./enums.md#updatemode) |
 | Required | no |
 | Default | `'on_next_restart'` |
 

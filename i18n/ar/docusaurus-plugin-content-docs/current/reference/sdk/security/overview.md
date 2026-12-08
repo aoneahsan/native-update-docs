@@ -10,12 +10,12 @@ last_update:
 
 # الأمان — نظرة عامة
 
-**تكشف واجهة الأمان في `native-update` إعدادات الحماية الجارية عبر `getSecurityInfo()`، وتتيح تقييد النقل بتثبيت الشهادات عبر `CertificatePinning`، وتقدم رموز `UpdateErrorCode` للتعامل مع أنواع الفشل.** يدخل توقيع الحزم والتحقق من مجموعها ضمن الأمان أيضًا، لكنهما يُضبطان في [`LiveUpdateConfig`](../live-update/config) لأنهما متعلقان بدورة حياة الحزمة.
+**تكشف واجهة الأمان في `native-update` إعدادات الحماية الجارية عبر `getSecurityInfo()`، وتتيح تقييد النقل بتثبيت الشهادات عبر `CertificatePinning`، وتقدم رموز `UpdateErrorCode` للتعامل مع أنواع الفشل.** يدخل توقيع الحزم والتحقق من مجموعها ضمن الأمان أيضًا، لكنهما يُضبطان في [`LiveUpdateConfig`](../live-update/config.md) لأنهما متعلقان بدورة حياة الحزمة.
 
 ابدأ هنا لفهم النموذج، ثم راجع:
 
-- [رموز الأخطاء](./error-codes): قائمة `UpdateErrorCode` الكاملة وأسبابها ومعالجتها.
-- [تثبيت الشهادة](./certificate-pinning): نوعا `CertificatePinning` و`CertificatePin` وخطوات استخراج البصمة.
+- [رموز الأخطاء](./error-codes.md): قائمة `UpdateErrorCode` الكاملة وأسبابها ومعالجتها.
+- [تثبيت الشهادة](./certificate-pinning.md): نوعا `CertificatePinning` و`CertificatePin` وخطوات استخراج البصمة.
 
 ## ثلاث طبقات للأمان
 
@@ -24,8 +24,8 @@ last_update:
 | الطبقة | ما تحميه | طريقة الضبط |
 |---|---|---|
 | **النقل**: HTTPS وتثبيت الشهادة | هجمات الشبكة، مثل الوسيط واختطاف DNS وشبكات Wi-Fi الخبيثة | [`SecurityConfig.enforceHttps`](#enforcehttps) و[`SecurityConfig.certificatePinning`](#certificatepinning) |
-| **سلامة الحزمة**: مجموعات التحقق | اختلاف بايتات التنزيل عن المجموع في بيانات التحديث | [`LiveUpdateConfig.checksumAlgorithm`](../live-update/config#checksumalgorithm) |
-| **أصالة الحزمة**: التوقيع | التحقق بمفتاح التوقيع الذي يثق به التطبيق المضيف | [`LiveUpdateConfig.requireSignature`](../live-update/config#requiresignature) مع `publicKey` |
+| **سلامة الحزمة**: مجموعات التحقق | اختلاف بايتات التنزيل عن المجموع في بيانات التحديث | [`LiveUpdateConfig.checksumAlgorithm`](../live-update/config.md#checksumalgorithm) |
+| **أصالة الحزمة**: التوقيع | التحقق بمفتاح التوقيع الذي يثق به التطبيق المضيف | [`LiveUpdateConfig.requireSignature`](../live-update/config.md#requiresignature) مع `publicKey` |
 
 يكشف مجموع التحقق عدم التطابق مع بيانات الخادم، لكنه لا يثبت مستقلًا من اختار تلك البايتات. عند تفعيل التحقق من التوقيع، تربط صحة التوقيع الحزمة بالمفتاح الخاص المطابق للمفتاح العام الموثوق في التطبيق. إذا أدار الخادم مفتاح التوقيع، صار الخادم جزءًا من حد الثقة هذا.
 
@@ -49,7 +49,7 @@ interface SecurityInfo {
 | الحقل | النوع | الوصف |
 |---|---|---|
 | `enforceHttps` | `boolean` | `true` إذا كانت عناوين HTTP مرفوضة. |
-| `certificatePinning` | [`CertificatePinning`](./certificate-pinning) | إعدادات تثبيت الشهادة؛ `enabled: false` عند تعطيله. |
+| `certificatePinning` | [`CertificatePinning`](./certificate-pinning.md) | إعدادات تثبيت الشهادة؛ `enabled: false` عند تعطيله. |
 | `validateInputs` | `boolean` | قيمة إعداد التحقق من المدخلات؛ الافتراضي الحالي `true`، لكنها لا تضمن فحص كل قيمة مقدمة من المستدعي. |
 | `secureStorage` | `boolean` | قدرة التخزين الآمن الأصلية. تشفّر أداة Android قيمها بـAES-GCM ومفتاح AndroidKeyStore قبل حفظها في تفضيلات خاصة، ولـiOS أداة Keychain. لا يعني ذلك أن كل حالة في SDK تستخدم الأداة. |
 
@@ -97,10 +97,10 @@ security: { enforceHttps: true }
 
 | | |
 |---|---|
-| النوع | [`CertificatePinning`](./certificate-pinning) |
+| النوع | [`CertificatePinning`](./certificate-pinning.md) |
 | الافتراضي | `{ enabled: false, pins: [] }` |
 
-عند `enabled: true`، يقارن SDK الأصلي تجزئات `sha256/<base64>` للمفاتيح العامة SPKI في سلسلة TLS الموثقة بقيم `pins`. راجع [تثبيت الشهادة](./certificate-pinning) للاستخراج والتدوير.
+عند `enabled: true`، يقارن SDK الأصلي تجزئات `sha256/<base64>` للمفاتيح العامة SPKI في سلسلة TLS الموثقة بقيم `pins`. راجع [تثبيت الشهادة](./certificate-pinning.md) للاستخراج والتدوير.
 
 ### `validateInputs`
 

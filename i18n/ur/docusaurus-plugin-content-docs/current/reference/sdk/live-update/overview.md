@@ -14,11 +14,11 @@ last_update:
 
 پہلے اس صفحے سے بنیادی تصور سمجھیں، پھر مکمل حوالے کے لیے:
 
-- [Methods](./methods) — ہر عوامی method کی TypeScript signature، parameters، نتیجہ، خرابیاں اور مثالیں
-- [اقسام](./types) — `BundleInfo`، `SyncOptions`، `SyncResult`، `DownloadOptions` اور باقی
-- [Enums](./enums) — `UpdateStrategy`، `UpdateMode`، `BundleStatus`، `SyncStatus`، `ChecksumAlgorithm`
-- [Events](./events) — `downloadProgress`، `updateStateChanged`
-- [ترتیب](./config) — `LiveUpdateConfig` کی ہر فیلڈ
+- [Methods](./methods.md) — ہر عوامی method کی TypeScript signature، parameters، نتیجہ، خرابیاں اور مثالیں
+- [اقسام](./types.md) — `BundleInfo`، `SyncOptions`، `SyncResult`، `DownloadOptions` اور باقی
+- [Enums](./enums.md) — `UpdateStrategy`، `UpdateMode`، `BundleStatus`، `SyncStatus`، `ChecksumAlgorithm`
+- [Events](./events.md) — `downloadProgress`، `updateStateChanged`
+- [ترتیب](./config.md) — `LiveUpdateConfig` کی ہر فیلڈ
 
 ## Live Update کب استعمال کریں
 
@@ -45,7 +45,7 @@ stateDiagram-v2
     Active --> [*]: reset() rolls back to the original
 ```
 
-ڈیوائس پر ہر بنڈل پانچ حالتوں میں سے ایک میں ہوتا ہے؛ باقاعدہ تعریف [Enums](./enums#bundlestatus) میں ہے۔ Methods موجودہ حالت دیکھتے، اسے آگے بڑھاتے یا پچھلی حالت بحال کرتے ہیں۔
+ڈیوائس پر ہر بنڈل پانچ حالتوں میں سے ایک میں ہوتا ہے؛ باقاعدہ تعریف [Enums](./enums.md#bundlestatus) میں ہے۔ Methods موجودہ حالت دیکھتے، اسے آگے بڑھاتے یا پچھلی حالت بحال کرتے ہیں۔
 
 ## سادہ الفاظ میں lifecycle
 
@@ -73,7 +73,7 @@ stateDiagram-v2
 
 production میں تین چیزیں لازمی ہیں:
 
-1. **دستخط شدہ بنڈل۔** [ترتیب](./config) میں `requireSignature: true` رکھیں اور `publicKey` دیں۔ غیر دستخط شدہ بنڈل صرف development میں مناسب ہیں۔
+1. **دستخط شدہ بنڈل۔** [ترتیب](./config.md) میں `requireSignature: true` رکھیں اور `publicKey` دیں۔ غیر دستخط شدہ بنڈل صرف development میں مناسب ہیں۔
 2. **پہلے معنی خیز render کے بعد `notifyAppReady()`۔** اس کے بغیر نیا بنڈل ناکام آغاز سمجھا جا سکتا ہے اور مسلسل ناکام cold starts کے بعد واپس بدلا جا سکتا ہے۔
 3. **`serverUrl` کے لیے HTTPS۔** سادہ HTTP آغاز پر مسترد ہوتا ہے۔ iOS App Transport Security بھی درخواست روکے گی؛ پلگ اِن مستقل رویے کے لیے ہر پلیٹ فارم پر یکساں خرابی دیتا ہے۔
 
@@ -90,7 +90,7 @@ SDK میں کسی تیسرے فریق کو telemetry بھیجنے والے hooks
 
 ### بنڈل کتنا بڑا ہو سکتا ہے؟
 
-پہلے سے مقرر `maxBundleSize` حد 100 MB اور `maxUncompressedBundleSize` حد 500 MB ہے۔ دونوں کو [Live Update ترتیب](./config) میں بدلا جا سکتا ہے۔ OTA ریلیز میں کیا شامل کرنا ہے، یہ طے کرتے وقت صارفین کے نیٹ ورک کی حالت بھی ذہن میں رکھیں۔
+پہلے سے مقرر `maxBundleSize` حد 100 MB اور `maxUncompressedBundleSize` حد 500 MB ہے۔ دونوں کو [Live Update ترتیب](./config.md) میں بدلا جا سکتا ہے۔ OTA ریلیز میں کیا شامل کرنا ہے، یہ طے کرتے وقت صارفین کے نیٹ ورک کی حالت بھی ذہن میں رکھیں۔
 
 ### کیا Live Update سے native کوڈ بھیجا جا سکتا ہے؟
 
@@ -110,7 +110,7 @@ SDK چینل ناموں کی کوئی لازمی فہرست نہیں رکھتا�
 
 ### Emulator یا simulator پر اپ ڈیٹ کر سکتے ہیں؟
 
-[ترتیب](./config) میں `allowEmulator: true` رکھیں۔ پہلے سے یہ `false` ہے۔
+[ترتیب](./config.md) میں `allowEmulator: true` رکھیں۔ پہلے سے یہ `false` ہے۔
 
 ---
 

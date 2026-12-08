@@ -85,7 +85,7 @@ Ante estos errores termina con `1`; si firma correctamente, con `0`. El mensaje 
 
 Mantenga `.sig` junto al ZIP firmado al ejecutar `native-update deploy`, o pase su ruta con `--signature`. El CLI sube el **valor de la firma** y el servicio alojado lo guarda en el registro del build y lo devuelve en los metadatos de actualización. Un backend propio debe devolver la firma del mismo modo; no necesita servir un `.sig` independiente. Si se exige verificación y faltan metadatos válidos, el SDK rechaza el bundle.
 
-Después de firmar, ejecute [`bundle verify`](./bundle-verify) con la clave **pública** correspondiente:
+Después de firmar, ejecute [`bundle verify`](./bundle-verify.md) con la clave **pública** correspondiente:
 
 ```bash
 npx native-update bundle sign ./bundle.zip --key ./keys/private.pem

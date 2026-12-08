@@ -22,7 +22,7 @@ import { NativeUpdate } from 'native-update';
 getAppUpdateInfo(): Promise<AppUpdateInfo>
 ```
 
-Только читает данные: доступна ли новая версия, какие сценарии разрешены и сколько данных уже скачано при гибком обновлении. Возвращает [`AppUpdateInfo`](./types#appupdateinfo) с полями `updateAvailable`, `currentVersion`, `availableVersion`, `updatePriority`, `immediateUpdateAllowed`, `flexibleUpdateAllowed`, `clientVersionStalenessDays`, `installStatus`, `bytesDownloaded`, `totalBytesToDownload`.
+Только читает данные: доступна ли новая версия, какие сценарии разрешены и сколько данных уже скачано при гибком обновлении. Возвращает [`AppUpdateInfo`](./types.md#appupdateinfo) с полями `updateAvailable`, `currentVersion`, `availableVersion`, `updatePriority`, `immediateUpdateAllowed`, `flexibleUpdateAllowed`, `clientVersionStalenessDays`, `installStatus`, `bytesDownloaded`, `totalBytesToDownload`.
 
 При сбое запроса к Google Play или App Store возникает `UPDATE_CHECK_FAILED`. Если Play не предлагает обновление на Android, метод возвращает `updateAvailable: false`.
 
@@ -63,7 +63,7 @@ if (info.updateAvailable && info.immediateUpdateAllowed && (info.updatePriority 
 startFlexibleUpdate(): Promise<void>
 ```
 
-Запускает фоновую загрузку через Google Play. После подтверждения в диалоге Play пользователь может продолжать работу. Когда загрузка завершится, SDK отправит событие [`appUpdateReady`](./events#appupdateready). Предложите перезапуск и вызовите [`completeFlexibleUpdate()`](#completeflexibleupdate) после согласия пользователя. Для шкалы загрузки подпишитесь на [`appUpdateProgress`](./events#appupdateprogress). Подходит для некритичных исправлений с приоритетом 1–4.
+Запускает фоновую загрузку через Google Play. После подтверждения в диалоге Play пользователь может продолжать работу. Когда загрузка завершится, SDK отправит событие [`appUpdateReady`](./events.md#appupdateready). Предложите перезапуск и вызовите [`completeFlexibleUpdate()`](#completeflexibleupdate) после согласия пользователя. Для шкалы загрузки подпишитесь на [`appUpdateProgress`](./events.md#appupdateprogress). Подходит для некритичных исправлений с приоритетом 1–4.
 
 На iOS нативный мост отклоняет этот метод: App Store не поддерживает гибкий сценарий Play. Веб-развёртывание обновляется отдельно; этот метод для него не используйте.
 
@@ -87,7 +87,7 @@ await NativeUpdate.startFlexibleUpdate();
 completeFlexibleUpdate(): Promise<void>
 ```
 
-Устанавливает скачанное гибкое обновление и перезапускает приложение. Вызывайте только после события [`appUpdateReady`](./events#appupdateready) и решения пользователя. На iOS и в вебе возвращается `PLATFORM_NOT_SUPPORTED`; без готовой загрузки — `UPDATE_NOT_AVAILABLE`; при сбое установки через Play — `UPDATE_FAILED`.
+Устанавливает скачанное гибкое обновление и перезапускает приложение. Вызывайте только после события [`appUpdateReady`](./events.md#appupdateready) и решения пользователя. На iOS и в вебе возвращается `PLATFORM_NOT_SUPPORTED`; без готовой загрузки — `UPDATE_NOT_AVAILABLE`; при сбое установки через Play — `UPDATE_FAILED`.
 
 ```typescript
 await NativeUpdate.completeFlexibleUpdate();
@@ -117,10 +117,10 @@ await NativeUpdate.openAppStore({ appId: '1234567890' });
 | `UPDATE_NOT_AVAILABLE` | `completeFlexibleUpdate()` вызван до завершения загрузки. | Дождитесь `appUpdateReady`. |
 | `UPDATE_FAILED` | Play не смог запустить или завершить обновление. | Сообщите о сбое и предложите `openAppStore()`. |
 | `PLATFORM_NOT_SUPPORTED` | Гибкий сценарий вызван на iOS. | Для установки через iOS используйте `openAppStore()`. |
-| `APP_ID_REQUIRED` | Для перехода в App Store на iOS не указан ID. | Задайте `appStoreId` в [конфигурации](./config). |
+| `APP_ID_REQUIRED` | Для перехода в App Store на iOS не указан ID. | Задайте `appStoreId` в [конфигурации](./config.md). |
 | `OPEN_STORE_FAILED` | Устройству не удалось открыть страницу магазина. | Предложите прямую ссылку на магазин. |
 
-[Справочник кодов ошибок](../security/error-codes) содержит перечисление SDK. Нативный мост может отклонять промисы и кодами из таблицы выше.
+[Справочник кодов ошибок](../security/error-codes.md) содержит перечисление SDK. Нативный мост может отклонять промисы и кодами из таблицы выше.
 
 ---
 

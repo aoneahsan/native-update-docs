@@ -41,7 +41,7 @@ npx native-update bundle verify ./update-bundles/bundle-test.signed.zip \
   --key ~/.secrets/native-update/my-app-next/public-*.pem
 ```
 
-پھر test channel اور اس binary والی ڈیوائس پر بنڈل چیک، ڈاؤن لوڈ اور نافذ کریں۔ دیکھیں کہ پرانی binary کو نئی key کا بنڈل کبھی پیش نہ ہو۔ [Development میں بنڈل آزمائیں](./test-bundles-locally) اور [سیکیورٹی تعارف](/reference/sdk/security/overview) دیکھیں۔
+پھر test channel اور اس binary والی ڈیوائس پر بنڈل چیک، ڈاؤن لوڈ اور نافذ کریں۔ دیکھیں کہ پرانی binary کو نئی key کا بنڈل کبھی پیش نہ ہو۔ [Development میں بنڈل آزمائیں](./test-bundles-locally.md) اور [سیکیورٹی تعارف](/reference/sdk/security/overview) دیکھیں۔
 
 ## دیکھ بھال
 

@@ -2,7 +2,6 @@
 slug: native-update-4-1-0
 title: Native Update 4.1.0
 description: "Notas da versão Native Update 4.1.0: pacotes assinados localmente podem ser enviados com sua assinatura, e deploy detecta o arquivo .sig ao lado."
-tags: [release]
 date: 2026-09-05
 mdx:
   format: md

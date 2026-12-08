@@ -32,7 +32,7 @@ last_update:
 
 ## ما الذي يثبّته عملائي؟
 
-إضافة `native-update` من npm، مع توجيهها إلى خادمك. راجع [ما يُسلَّم](./delivery#plugin-and-cli).
+إضافة `native-update` من npm، مع توجيهها إلى خادمك. راجع [ما يُسلَّم](./delivery.md#plugin-and-cli).
 
 ## هل يوجد تطبيق Android أو iOS يمكن ترخيصه؟
 

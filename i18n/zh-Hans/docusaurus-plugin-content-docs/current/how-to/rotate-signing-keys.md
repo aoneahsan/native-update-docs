@@ -41,7 +41,7 @@ npx native-update bundle verify ./update-bundles/bundle-test.signed.zip \
   --key ~/.secrets/native-update/my-app-next/public-*.pem
 ```
 
-再用测试渠道和安装了对应二进制文件的设备执行检测、下载和应用。确认旧二进制文件绝不会收到新密钥签名的更新包。参见[在开发环境测试更新包](./test-bundles-locally)和[安全概览](/reference/sdk/security/overview)。
+再用测试渠道和安装了对应二进制文件的设备执行检测、下载和应用。确认旧二进制文件绝不会收到新密钥签名的更新包。参见[在开发环境测试更新包](./test-bundles-locally.md)和[安全概览](/reference/sdk/security/overview)。
 
 ## 维护者
 

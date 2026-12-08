@@ -96,7 +96,7 @@ customTriggers: ['completed_workflow']
 // app's own analytics or storage layer.
 ```
 
-Само наличие `customTriggers` не заставляет [`canRequestReview()`](./methods#canrequestreview) ждать этих событий в текущей нативной реализации.
+Само наличие `customTriggers` не заставляет [`canRequestReview()`](./methods.md#canrequestreview) ждать этих событий в текущей нативной реализации.
 
 ---
 
@@ -126,7 +126,7 @@ debugMode: import.meta.env.DEV
 | Обязательно | рекомендуется для охвата всех платформ |
 | По умолчанию | — |
 
-Резервный URL для случаев, когда системный запрос недоступен: веб-приложение, Huawei без GMS, iOS без StoreKit или устройство в режиме киоска. Если [`requestReview()`](./methods#requestreview) не может показать системный экран, плагин открывает URL в новой вкладке или Safari View Controller.
+Резервный URL для случаев, когда системный запрос недоступен: веб-приложение, Huawei без GMS, iOS без StoreKit или устройство в режиме киоска. Если [`requestReview()`](./methods.md#requestreview) не может показать системный экран, плагин открывает URL в новой вкладке или Safari View Controller.
 
 Используйте прямую ссылку на экран оценки вашего приложения в магазине:
 

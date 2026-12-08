@@ -30,7 +30,7 @@ Se o uso principal do CodePush era análise de uso ou implantações de homologa
 | `codePush.checkForUpdate()` | `NativeUpdate.checkForUpdate()`. |
 | Atualizações obrigatórias | Campo `mandatory` do pacote no painel ou na API de upload. |
 | Distribuição percentual | Campo `Rollout %` de cada compilação. |
-| Parar uma distribuição defeituosa | Defina `Rollout %` como `0` ou desative `Is Active`. Dispositivos que já instalaram precisam de reversão local ou versão corretiva; veja [Reverter pacote](./roll-back-bundle). |
+| Parar uma distribuição defeituosa | Defina `Rollout %` como `0` ou desative `Is Active`. Dispositivos que já instalaram precisam de reversão local ou versão corretiva; veja [Reverter pacote](./roll-back-bundle.md). |
 | Pacotes diferenciais | Patches delta enviam apenas arquivos alterados; se o patch falhar, o pacote completo é baixado. |
 | Assinatura (opcional no CodePush) | Assinatura do cliente ou gerenciada pelo servidor; configure uma chave pública confiável e `requireSignature` no dispositivo quando necessário. |
 
@@ -119,7 +119,7 @@ npx native-update deploy ./update-bundles/bundle-1.0.0-*.signed.zip \
   --app 550e8400-e29b-41d4-a716-446655440000 --version 1.0.0 --wait
 ```
 
-Para CI, veja [Integração com CI/CD (GitHub Actions)](./ci-cd-github-actions), cujo exemplo automatiza as três etapas e o envio.
+Para CI, veja [Integração com CI/CD (GitHub Actions)](./ci-cd-github-actions.md), cujo exemplo automatiza as três etapas e o envio.
 
 ## Etapa 6 — Execute em paralelo e remova o CodePush {#step-6-run-side-by-side-then-remove-codepush}
 

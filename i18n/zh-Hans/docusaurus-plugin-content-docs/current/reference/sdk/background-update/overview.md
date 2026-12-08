@@ -10,13 +10,13 @@ last_update:
 
 # Background Update — 概览
 
-**`native-update` 的 Background Update API 可在 Capacitor 应用处于后台或已关闭时检查更新：Android 使用 `WorkManager`，iOS 使用 `BGTaskScheduler`；发现更新后还可以选择通知用户。**它将 [Live Update](../live-update/overview) 和 [App Update](../app-update/overview) 纳入定时任务，但执行仍受网络、电池及操作系统限制。
+**`native-update` 的 Background Update API 可在 Capacitor 应用处于后台或已关闭时检查更新：Android 使用 `WorkManager`，iOS 使用 `BGTaskScheduler`；发现更新后还可以选择通知用户。**它将 [Live Update](../live-update/overview.md) 和 [App Update](../app-update/overview.md) 纳入定时任务，但执行仍受网络、电池及操作系统限制。
 
 本页介绍工作方式。完整接口见：
 
-- [方法](./methods)：全部 8 个方法及其 TypeScript 签名
-- [配置](./config)：`BackgroundUpdateConfig` 与 `NotificationPreferences` 各字段说明
-- [事件](./events)：`backgroundUpdateProgress`、`backgroundUpdateNotification`
+- [方法](./methods.md)：全部 8 个方法及其 TypeScript 签名
+- [配置](./config.md)：`BackgroundUpdateConfig` 与 `NotificationPreferences` 各字段说明
+- [事件](./events.md)：`backgroundUpdateProgress`、`backgroundUpdateNotification`
 
 ## 何时使用 Background Update
 
@@ -26,7 +26,7 @@ last_update:
 | 用户打开应用前，通过 Wi-Fi 检查更新 | 仅 Android | 在 Android 上设置 `requireWifi: true`；iOS 不强制执行此设置。下载和应用更新应在前台流程中进行。 |
 | 发现更新后向用户发送原生通知 | ✅ 是 | 配置 `notificationPreferences`；Android 13 及以上需要请求 `POST_NOTIFICATIONS`。 |
 | 每 30 秒检查一次 | ❌ 否 | 两个平台都会合并后台任务。Android 的最短有效间隔约为 15 分钟；iOS 可能相隔数小时，实际由系统决定。 |
-| 保证在指定时间前完成更新 | ❌ 否 | 后台调度只能尽力执行。应用启动时应调用 [`checkForUpdate()`](../live-update/methods#checkforupdate) 补查。 |
+| 保证在指定时间前完成更新 | ❌ 否 | 后台调度只能尽力执行。应用启动时应调用 [`checkForUpdate()`](../live-update/methods.md#checkforupdate) 补查。 |
 
 ## 平台行为对照
 
@@ -68,8 +68,8 @@ flowchart TD
 
 1. **应用启动时调用 `enableBackgroundUpdates()`。**SDK 会持久保存配置；每个 `appId` 只需调用一次。
 2. **合理预期检查间隔。**`checkInterval` 的单位是毫秒。即使设置为 `900_000`（15 分钟），Android 也可能延后执行；iOS 可能几小时后才执行。
-3. **前台补查。**应用启动或恢复前台时调用 [`checkForUpdate()`](../live-update/methods#checkforupdate)，再按需明确下载和应用更新。这能覆盖后台检查长期没有运行的设备。
-4. **处理通知权限。**依赖原生通知前，先调用 [`requestNotificationPermissions()`](./methods#requestnotificationpermissions)；用户拒绝时，检查更新的功能仍应正常使用。
+3. **前台补查。**应用启动或恢复前台时调用 [`checkForUpdate()`](../live-update/methods.md#checkforupdate)，再按需明确下载和应用更新。这能覆盖后台检查长期没有运行的设备。
+4. **处理通知权限。**依赖原生通知前，先调用 [`requestNotificationPermissions()`](./methods.md#requestnotificationpermissions)；用户拒绝时，检查更新的功能仍应正常使用。
 
 ## 接入示例
 
@@ -104,7 +104,7 @@ await NativeUpdate.enableBackgroundUpdates({
 
 ### 可以立即启动一次后台检查吗？
 
-调用 [`triggerBackgroundCheck()`](./methods#triggerbackgroundcheck) 可以请求检查。Android 会加入一个一次性的 WorkManager 任务，并在结果确定前返回；iOS 会等待检查结束。如果前台的“检查更新”按钮需要在两个平台上立即得到结果，请直接调用 [`checkForUpdate()`](../live-update/methods#checkforupdate)。
+调用 [`triggerBackgroundCheck()`](./methods.md#triggerbackgroundcheck) 可以请求检查。Android 会加入一个一次性的 WorkManager 任务，并在结果确定前返回；iOS 会等待检查结束。如果前台的“检查更新”按钮需要在两个平台上立即得到结果，请直接调用 [`checkForUpdate()`](../live-update/methods.md#checkforupdate)。
 
 ### 需要通知权限吗？
 

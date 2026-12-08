@@ -2,7 +2,7 @@
 title: Токены доступа и ключи приложений
 sidebar_label: Токены доступа
 description: Два вида учётных данных Native Update. Ключ nu_app_ находится в приложении и служит только для проверки обновлений; токен nu_pat_ управляет вашими приложениями через API и хранится только на сервере или в CI.
-tags: [developers, api, access tokens, app keys, security]
+topics: [developers, api, access tokens, app keys, security]
 keywords: [токен nu_pat_, ключ nu_app_, токен доступа native-update, ключ api native-update, токен ci для ota capacitor]
 last_update:
   date: 2026-11-22

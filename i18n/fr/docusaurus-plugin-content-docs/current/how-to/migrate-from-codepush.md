@@ -30,7 +30,7 @@ Si vous utilisiez surtout les statistiques ou les canaux de déploiement de Code
 | `codePush.checkForUpdate()` | `NativeUpdate.checkForUpdate()`. |
 | Mise à jour obligatoire | Champ `mandatory` du bundle, défini dans le tableau de bord ou par l’API de téléversement. |
 | Déploiement en pourcentage | Champ `Rollout %` de chaque build. |
-| Arrêter un mauvais déploiement | Passez `Rollout %` à `0` ou désactivez `Is Active`. Les appareils ayant déjà installé le bundle exigent un retour arrière local ou une version corrective ; voir [Annuler un bundle défectueux](./roll-back-bundle). |
+| Arrêter un mauvais déploiement | Passez `Rollout %` à `0` ou désactivez `Is Active`. Les appareils ayant déjà installé le bundle exigent un retour arrière local ou une version corrective ; voir [Annuler un bundle défectueux](./roll-back-bundle.md). |
 | Packages différentiels | Correctifs delta : seuls les fichiers modifiés sont transférés, avec retour au bundle complet si le correctif ne peut pas s’appliquer. |
 | Signature (facultative dans CodePush) | Signature fournie par l’appelant ou clé gérée par le serveur. Configurez la vérification sur appareil avec une clé publique de confiance et `requireSignature` lorsque nécessaire. |
 
@@ -120,7 +120,7 @@ npx native-update deploy ./update-bundles/bundle-1.0.0-*.signed.zip \
   --app 550e8400-e29b-41d4-a716-446655440000 --version 1.0.0 --wait
 ```
 
-Pour la CI, consultez [Intégration CI/CD avec GitHub Actions](./ci-cd-github-actions), qui automatise les trois étapes et le téléversement.
+Pour la CI, consultez [Intégration CI/CD avec GitHub Actions](./ci-cd-github-actions.md), qui automatise les trois étapes et le téléversement.
 
 ## Étape 6 — Faire coexister les plugins, puis retirer CodePush
 

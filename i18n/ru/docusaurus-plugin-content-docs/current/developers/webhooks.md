@@ -1,7 +1,7 @@
 ---
 title: Вебхуки
 description: Native Update отправляет подписанный POST на ваш сервер при изменениях сборки, приложения или ключа. Примеры событий, проверка подписи, повторы и ограничения адресов.
-tags: [developers, webhooks, standard webhooks]
+topics: [developers, webhooks, standard webhooks]
 keywords: [вебхуки native-update, события OTA, проверка Standard Webhooks в Node и PHP]
 last_update:
   date: 2026-11-22

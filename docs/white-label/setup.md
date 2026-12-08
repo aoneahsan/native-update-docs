@@ -17,10 +17,10 @@ last_update:
    logo as SVG if you have one.
 3. **Point your DNS.** We send the records for the dashboard and update domains. They stay in your DNS, under your
    control.
-4. **We deploy it.** The deployment carries your license key and serves the [license file](./verify) on each domain.
+4. **We deploy it.** The deployment carries your license key and serves the [license file](./verify.md) on each domain.
    You get the dashboard address.
 5. **Your customers start.** They install `native-update`, set `serverUrl` to your update domain, and upload their
-   first signed bundle. The [quick start](../getting-started/quick-start) applies unchanged, with your server in
+   first signed bundle. The [quick start](../getting-started/quick-start.md) applies unchanged, with your server in
    place of ours.
 
 Your included months of updates count from the day you paid, not from the day the deployment went live.

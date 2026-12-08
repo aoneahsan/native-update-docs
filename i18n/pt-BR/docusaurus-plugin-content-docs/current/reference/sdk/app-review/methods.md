@@ -25,7 +25,7 @@ import type { ReviewResult, CanRequestReviewResult } from 'native-update';
 canRequestReview(): Promise<CanRequestReviewResult>
 ```
 
-Verificação preliminar leve. Informa se os próprios limites do plugin ([configuração](./config)) permitem solicitar uma avaliação agora. Não pergunta à plataforma se a folha realmente aparecerá.
+Verificação preliminar leve. Informa se os próprios limites do plugin ([configuração](./config.md)) permitem solicitar uma avaliação agora. Não pergunta à plataforma se a folha realmente aparecerá.
 
 **Retorna** [`CanRequestReviewResult`](#canrequestreviewresult).
 
@@ -121,7 +121,7 @@ Não espere por essa chamada dentro de um fluxo crítico. Trate os erros para qu
 | `CONDITIONS_NOT_MET` | Um limite do plugin bloqueou a chamada | Ignore silenciosamente e respeite o limite. |
 | `QUOTA_EXCEEDED` | Algumas plataformas informam que sua cota interna acabou | Ignore silenciosamente; a cota será renovada. |
 
-A lista completa está na [referência de códigos de erro](../security/error-codes).
+A lista completa está na [referência de códigos de erro](../security/error-codes.md).
 
 ---
 

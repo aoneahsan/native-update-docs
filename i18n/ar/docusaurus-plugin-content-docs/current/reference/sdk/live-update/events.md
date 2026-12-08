@@ -72,7 +72,7 @@ await handle.remove();
 
 ## `updateStateChanged`
 
-يُطلق كلما تغيرت [`BundleStatus`](./enums#bundlestatus) لحزمة؛ وهو أبرز مؤشر على تنشيط حزمة جديدة.
+يُطلق كلما تغيرت [`BundleStatus`](./enums.md#bundlestatus) لحزمة؛ وهو أبرز مؤشر على تنشيط حزمة جديدة.
 
 ### الحمولة
 
@@ -86,7 +86,7 @@ interface UpdateStateChangedEvent {
 
 | الحقل | النوع | الوصف |
 |---|---|---|
-| `status` | [`BundleStatus`](./enums#bundlestatus) | الحالة الجديدة. |
+| `status` | [`BundleStatus`](./enums.md#bundlestatus) | الحالة الجديدة. |
 | `bundleId` | `string` | معرّف الحزمة. |
 | `version` | `string` | إصدار SemVer للحزمة التي تغيّرت حالتها. |
 

@@ -22,12 +22,12 @@ import type {
 
 ## `SyncOptions`
 
-Argumento opcional de [`sync()`](./methods#syncoptions). `channel` selecciona el canal para esta comprobación. `updateMode` se acepta por compatibilidad, pero no hace que `sync()` instale el paquete en Android o iOS.
+Argumento opcional de [`sync()`](./methods.md#syncoptions). `channel` selecciona el canal para esta comprobación. `updateMode` se acepta por compatibilidad, pero no hace que `sync()` instale el paquete en Android o iOS.
 
 | Campo | Tipo | Obligatorio | Descripción |
 |---|---|---|---|
 | `channel` | `string` | No | Sustituye el canal configurado solo para esta sincronización. |
-| `updateMode` | [`UpdateMode`](./enums#updatemode) | No | Sustituye `updateStrategy` solo para esta sincronización. |
+| `updateMode` | [`UpdateMode`](./enums.md#updatemode) | No | Sustituye `updateStrategy` solo para esta sincronización. |
 
 ```typescript
 const opts: SyncOptions = { channel: 'beta', updateMode: UpdateMode.IMMEDIATE };
@@ -35,11 +35,11 @@ const opts: SyncOptions = { channel: 'beta', updateMode: UpdateMode.IMMEDIATE };
 
 ## `SyncResult`
 
-Resultado de [`sync()`](./methods#syncoptions). `status` es la señal principal.
+Resultado de [`sync()`](./methods.md#syncoptions). `status` es la señal principal.
 
 | Campo | Tipo | Obligatorio | Descripción |
 |---|---|---|---|
-| `status` | [`SyncStatus`](./enums#syncstatus) | Sí | `UP_TO_DATE`, `UPDATE_AVAILABLE`, `UPDATE_INSTALLED` o `ERROR`. |
+| `status` | [`SyncStatus`](./enums.md#syncstatus) | Sí | `UP_TO_DATE`, `UPDATE_AVAILABLE`, `UPDATE_INSTALLED` o `ERROR`. |
 | `version` | `string` | No | Versión del paquete nuevo, cuando corresponda. |
 | `description` | `string` | No | Notas de versión del servidor. |
 | `mandatory` | `boolean` | No | `true` si el servidor marcó la actualización como obligatoria. |
@@ -52,7 +52,7 @@ const result: SyncResult = await NativeUpdate.sync();
 
 ## `DownloadOptions`
 
-Argumento obligatorio de [`download()`](./methods#downloadoptions). Úselo cuando necesite controlar qué paquete se descarga, por ejemplo en CI o con una CDN externa.
+Argumento obligatorio de [`download()`](./methods.md#downloadoptions). Úselo cuando necesite controlar qué paquete se descarga, por ejemplo en CI o con una CDN externa.
 
 | Campo | Tipo | Obligatorio | Descripción |
 |---|---|---|---|
@@ -65,7 +65,7 @@ Argumento obligatorio de [`download()`](./methods#downloadoptions). Úselo cuand
 
 ## `DownloadUpdateOptions`
 
-Argumento opcional de [`downloadUpdate()`](./methods#downloadupdateoptions). Sin argumentos, descarga la versión más reciente del canal configurado.
+Argumento opcional de [`downloadUpdate()`](./methods.md#downloadupdateoptions). Sin argumentos, descarga la versión más reciente del canal configurado.
 
 | Campo | Tipo | Obligatorio | Descripción |
 |---|---|---|---|
@@ -86,7 +86,7 @@ Información canónica sobre un paquete. La devuelven `download()`, `downloadUpd
 | `path` | `string` | Sí | Ruta del directorio descomprimido en el dispositivo. |
 | `downloadTime` | `number` | Sí | Momento de finalización de la descarga, en milisegundos Unix. |
 | `size` | `number` | Sí | Tamaño del paquete en bytes. |
-| `status` | [`BundleStatus`](./enums#bundlestatus) | Sí | `PENDING`, `DOWNLOADING`, `READY`, `ACTIVE` o `FAILED`. |
+| `status` | [`BundleStatus`](./enums.md#bundlestatus) | Sí | `PENDING`, `DOWNLOADING`, `READY`, `ACTIVE` o `FAILED`. |
 | `checksum` | `string` | Sí | Suma de comprobación verificada del paquete almacenado. |
 | `signature` | `string` | No | Presente si el paquete estaba firmado. |
 | `verified` | `boolean` | Sí | `true` si pasaron las verificaciones de suma de comprobación y, cuando se exige, de firma. |
@@ -106,7 +106,7 @@ const current: BundleInfo = await NativeUpdate.current();
 
 ## `DeleteOptions`
 
-Argumento de [`delete()`](./methods#deleteoptions). Indique al menos un campo; un objeto vacío no produce cambios.
+Argumento de [`delete()`](./methods.md#deleteoptions). Indique al menos un campo; un objeto vacío no produce cambios.
 
 | Campo | Tipo | Obligatorio | Descripción |
 |---|---|---|---|
@@ -116,7 +116,7 @@ Argumento de [`delete()`](./methods#deleteoptions). Indique al menos un campo; u
 
 ## `LatestVersion`
 
-Resultado de [`getLatest()`](./methods#getlatest). Salvo `available`, los campos solo se rellenan si existe una actualización.
+Resultado de [`getLatest()`](./methods.md#getlatest). Salvo `available`, los campos solo se rellenan si existe una actualización.
 
 | Campo | Tipo | Obligatorio | Descripción |
 |---|---|---|---|
@@ -135,7 +135,7 @@ Resultado de [`getLatest()`](./methods#getlatest). Salvo `available`, los campos
 
 ## `CheckForUpdateResult`
 
-Resultado de [`checkForUpdate()`](./methods#checkforupdate). Incluye `currentVersion` del dispositivo para mostrar «X → Y» sin otra llamada.
+Resultado de [`checkForUpdate()`](./methods.md#checkforupdate). Incluye `currentVersion` del dispositivo para mostrar «X → Y» sin otra llamada.
 
 | Campo | Tipo | Obligatorio | Descripción |
 |---|---|---|---|
@@ -166,7 +166,7 @@ Resultado de [`checkForUpdate()`](./methods#checkforupdate). Incluye `currentVer
 
 ## `ValidateOptions`
 
-Argumento de [`validateUpdate()`](./methods#validateupdateoptions). Permite volver a verificar el paquete almacenado entre la descarga y la aplicación.
+Argumento de [`validateUpdate()`](./methods.md#validateupdateoptions). Permite volver a verificar el paquete almacenado entre la descarga y la aplicación.
 
 | Campo | Tipo | Obligatorio | Descripción |
 |---|---|---|---|
@@ -177,7 +177,7 @@ Argumento de [`validateUpdate()`](./methods#validateupdateoptions). Permite volv
 
 ## `ValidationResult`
 
-Resultado de [`validateUpdate()`](./methods#validateupdateoptions). `details` distingue los fallos de cada comprobación, por ejemplo una suma válida y una firma fallida.
+Resultado de [`validateUpdate()`](./methods.md#validateupdateoptions). `details` distingue los fallos de cada comprobación, por ejemplo una suma válida y una firma fallida.
 
 | Campo | Tipo | Obligatorio | Descripción |
 |---|---|---|---|

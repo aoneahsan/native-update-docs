@@ -39,7 +39,7 @@ import {
 
 ## `UpdateMode`
 
-互換性のため[`SyncOptions.updateMode`](./types#syncoptions)で使われます。AndroidとiOSの`sync()`は、どの値でもバンドルを適用しません。
+互換性のため[`SyncOptions.updateMode`](./types.md#syncoptions)で使われます。AndroidとiOSの`sync()`は、どの値でもバンドルを適用しません。
 
 | メンバー | 実際の値 | 動作 |
 |---|---|---|
@@ -51,7 +51,7 @@ import {
 
 ## `ChecksumAlgorithm`
 
-バンドルの整合性を検証するハッシュアルゴリズムです。[`LiveUpdateConfig.checksumAlgorithm`](./config#checksumalgorithm)で設定し、バンドルのメタデータと一致させます。署名は別の検証で、生のZIPバイト列に対するRSA-SHA256です。
+バンドルの整合性を検証するハッシュアルゴリズムです。[`LiveUpdateConfig.checksumAlgorithm`](./config.md#checksumalgorithm)で設定し、バンドルのメタデータと一致させます。署名は別の検証で、生のZIPバイト列に対するRSA-SHA256です。
 
 | メンバー | 実際の値 | 説明 |
 |---|---|---|
@@ -62,7 +62,7 @@ import {
 
 ## `SyncStatus`
 
-[`SyncResult.status`](./types#syncresult)に返されます。`sync()`の処理でこの値に応じて分岐してください。
+[`SyncResult.status`](./types.md#syncresult)に返されます。`sync()`の処理でこの値に応じて分岐してください。
 
 | メンバー | 実際の値 | 意味 |
 |---|---|---|
@@ -75,7 +75,7 @@ import {
 
 ## `BundleStatus`
 
-デバイス上のバンドルのライフサイクル状態です。[`BundleInfo.status`](./types#bundleinfo)で読み取れ、[`updateStateChanged`](./events#updatestatechanged)イベントにも含まれます。
+デバイス上のバンドルのライフサイクル状態です。[`BundleInfo.status`](./types.md#bundleinfo)で読み取れ、[`updateStateChanged`](./events.md#updatestatechanged)イベントにも含まれます。
 
 | メンバー | 実際の値 | 意味 |
 |---|---|---|
@@ -89,7 +89,7 @@ import {
 
 ## `UpdateErrorCode`（Live Update関連） {#updateerrorcode}
 
-`UpdateErrorCode`はプラグイン全体で共通です。Live Updateでよく出会うコードを示します。全一覧は[エラーコードのリファレンス](../security/error-codes)にあります。
+`UpdateErrorCode`はプラグイン全体で共通です。Live Updateでよく出会うコードを示します。全一覧は[エラーコードのリファレンス](../security/error-codes.md)にあります。
 
 ### ネットワーク
 
@@ -97,7 +97,7 @@ import {
 |---|---|---|
 | `NETWORK_ERROR` | `'NETWORK_ERROR'` | DNSの失敗、インターネット接続なし、キャプティブポータル。 |
 | `SERVER_ERROR` | `'SERVER_ERROR'` | サーバーが5xxを返した。 |
-| `TIMEOUT_ERROR` | `'TIMEOUT_ERROR'` | 既定のタイムアウトを超えた。[`DownloadOptions.timeout`](./types#downloadoptions)で調整できます。 |
+| `TIMEOUT_ERROR` | `'TIMEOUT_ERROR'` | 既定のタイムアウトを超えた。[`DownloadOptions.timeout`](./types.md#downloadoptions)で調整できます。 |
 
 ### ダウンロード
 
@@ -130,7 +130,7 @@ import {
 
 | コード | 実際の値 | 起きるとき |
 |---|---|---|
-| `INVALID_CONFIG` | `'INVALID_CONFIG'` | [`LiveUpdateConfig`](./config)の必須項目がない。 |
+| `INVALID_CONFIG` | `'INVALID_CONFIG'` | [`LiveUpdateConfig`](./config.md)の必須項目がない。 |
 | `NOT_CONFIGURED` | `'NOT_CONFIGURED'` | `initialize()`が完了する前にメソッドを呼んだ。 |
 
 ---

@@ -104,7 +104,7 @@ apiKey: 'nu_app_…'
 | Obrigatório | não |
 | Padrão | `'production'` por convenção do servidor; o SDK não impõe uma lista |
 
-Canal de lançamento acompanhado pelo dispositivo. Valores comuns: `production`, `staging`, `beta` e `dev`. Para trocar durante a execução, use [`setChannel()`](./methods#setchannel).
+Canal de lançamento acompanhado pelo dispositivo. Valores comuns: `production`, `staging`, `beta` e `dev`. Para trocar durante a execução, use [`setChannel()`](./methods.md#setchannel).
 
 ---
 
@@ -116,7 +116,7 @@ Canal de lançamento acompanhado pelo dispositivo. Valores comuns: `production`,
 | Obrigatório | não |
 | Padrão | `false` |
 
-Mantido no tipo de configuração por compatibilidade. No Android e no iOS, `sync()` apenas verifica a disponibilidade, independentemente deste valor. Para instalar, chame [`checkForUpdate()`](./methods#checkforupdate), [`downloadUpdate()`](./methods#downloadupdateoptions) e [`applyUpdate()`](./methods#applyupdatebundleid) explicitamente. Deixe `false` e escolha quando o aplicativo baixará os bytes.
+Mantido no tipo de configuração por compatibilidade. No Android e no iOS, `sync()` apenas verifica a disponibilidade, independentemente deste valor. Para instalar, chame [`checkForUpdate()`](./methods.md#checkforupdate), [`downloadUpdate()`](./methods.md#downloadupdateoptions) e [`applyUpdate()`](./methods.md#applyupdatebundleid) explicitamente. Deixe `false` e escolha quando o aplicativo baixará os bytes.
 
 ---
 
@@ -124,7 +124,7 @@ Mantido no tipo de configuração por compatibilidade. No Android e no iOS, `syn
 
 | | |
 |---|---|
-| Tipo | [`UpdateStrategy`](./enums#updatestrategy) |
+| Tipo | [`UpdateStrategy`](./enums.md#updatestrategy) |
 | Obrigatório | não |
 | Padrão | `'background'` |
 
@@ -160,7 +160,7 @@ Cada bundle baixado deve ter uma assinatura RSA-SHA256 verificável com `publicK
 
 | | |
 |---|---|
-| Tipo | [`ChecksumAlgorithm`](./enums#checksumalgorithm) |
+| Tipo | [`ChecksumAlgorithm`](./enums.md#checksumalgorithm) |
 | Obrigatório | não |
 | Padrão | `'SHA-256'` |
 
@@ -196,7 +196,7 @@ Quando `false`, as chamadas de sincronização falham em emuladores e simuladore
 
 | | |
 |---|---|
-| Tipo | [`InstallMode`](./enums#updatemode) |
+| Tipo | [`InstallMode`](./enums.md#updatemode) |
 | Obrigatório | não |
 | Padrão | `'immediate'` |
 
@@ -208,7 +208,7 @@ Opção de compatibilidade mantida no tipo. O `sync()` nativo atual não força 
 
 | | |
 |---|---|
-| Tipo | [`InstallMode`](./enums#updatemode) |
+| Tipo | [`InstallMode`](./enums.md#updatemode) |
 | Obrigatório | não |
 | Padrão | `'on_next_restart'` |
 

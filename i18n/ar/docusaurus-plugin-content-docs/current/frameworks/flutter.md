@@ -110,7 +110,7 @@ npx native-update deploy patch.zip --app 550e8400-e29b-41d4-a716-446655440000 --
 
 سلوكه:
 
-- **محرك واحد لكل ترقيع.** يسجل [`bundle flutter-patch`](../reference/cli/bundle-flutter-patch) بصمة SHA-256 لملف `libflutter.so` في APK داخل `patch.zip.runtime-keys`. لا يعرض الخادم الترقيع إلا للتثبيتات التي تشغّل ذلك المحرك، ويعيد `RUNTIME_MISMATCH` للبقية. بعد ترقية Flutter، انشر APK جديدًا أولًا.
+- **محرك واحد لكل ترقيع.** يسجل [`bundle flutter-patch`](../reference/cli/bundle-flutter-patch.md) بصمة SHA-256 لملف `libflutter.so` في APK داخل `patch.zip.runtime-keys`. لا يعرض الخادم الترقيع إلا للتثبيتات التي تشغّل ذلك المحرك، ويعيد `RUNTIME_MISMATCH` للبقية. بعد ترقية Flutter، انشر APK جديدًا أولًا.
 - **البرنامج كاملًا، لا فرقًا جزئيًا.** يحتوي الترقيع شيفرة Dart المجمّعة كاملة. يضع أي تثبيت APK الترقيع جانبًا، حتى لو احتفظ بـ`versionCode` و`versionName`، فلا يبقى ترقيع بعد APK الذي بُني منه.
 - **فحوص حزم الملفات نفسها.** تُفحص SHA-256 وRSA-SHA256 قبل بدء المحرك، ويحدث التراجع بعد محاولتي تشغيل دون `notifyAppReady()`، ولا يُعرض الإصدار المتراجع عنه على الجهاز نفسه مجددًا.
 - يبيّن `NativeUpdate.codeUpdatesActive()` ما إذا كانت شيفرة Dart الجارية جاءت من ترقيع.

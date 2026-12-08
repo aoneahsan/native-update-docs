@@ -12,7 +12,7 @@ last_update:
 
 جميع الدوال العامة لواجهة Live Update مرتبة بحسب الوظيفة. نُقلت التوقيعات حرفيًا من `src/definitions.ts` في مستودع الإضافة، وتطابق حزمة npm المنشورة.
 
-تعيد جميع الدوال `Promise<T>`. افحص القيمة المرفوضة قبل قراءة رمز الخطأ، لأن أخطاء الجسر الأصلي والويب قد تختلف. راجع [الأمان — رموز الأخطاء](../security/error-codes). تفترض الأمثلة هذا الاستيراد:
+تعيد جميع الدوال `Promise<T>`. افحص القيمة المرفوضة قبل قراءة رمز الخطأ، لأن أخطاء الجسر الأصلي والويب قد تختلف. راجع [الأمان — رموز الأخطاء](../security/error-codes.md). تفترض الأمثلة هذا الاستيراد:
 
 ```typescript
 import { NativeUpdate } from 'native-update';
@@ -33,9 +33,9 @@ sync(options?: SyncOptions): Promise<SyncResult>
 | الوسيط | النوع | الافتراضي | الوصف |
 |---|---|---|---|
 | `options.channel` | `string` | القناة المضبوطة | يتجاوز القناة لهذا الفحص وحده ولا يحفظ التغيير. |
-| `options.updateMode` | [`UpdateMode`](./enums#updatemode) | `updateStrategy` المضبوطة | يُقبل للتوافق؛ لا يطبق `sync()` على Android وiOS الحزمة. |
+| `options.updateMode` | [`UpdateMode`](./enums.md#updatemode) | `updateStrategy` المضبوطة | يُقبل للتوافق؛ لا يطبق `sync()` على Android وiOS الحزمة. |
 
-**النتيجة:** [`SyncResult`](./types#syncresult). تعيد المنصتان `UP_TO_DATE` أو`UPDATE_AVAILABLE` أو`ERROR`؛ لا تعتبر `UPDATE_AVAILABLE` إصدارًا مثبتًا.
+**النتيجة:** [`SyncResult`](./types.md#syncresult). تعيد المنصتان `UP_TO_DATE` أو`UPDATE_AVAILABLE` أو`ERROR`؛ لا تعتبر `UPDATE_AVAILABLE` إصدارًا مثبتًا.
 
 **الأخطاء المعتادة:** `NETWORK_ERROR` و`SERVER_ERROR` و`TIMEOUT_ERROR`. قد يظهر فشل التحقق في `SyncResult` مع `status: ERROR` بدل رمي استثناء.
 
@@ -58,7 +58,7 @@ getLatest(): Promise<LatestVersion>
 
 فحص بلا تنزيل. يسأل الخادم عن أحدث حزمة للقناة ويعيد بياناتها.
 
-**النتيجة:** [`LatestVersion`](./types#latestversion) مع `available` و`version` و`url` و`mandatory` و`notes` و`size` و`checksum` و`signature` و`signatureAlgorithm` وبيانات `delta` الاختيارية.
+**النتيجة:** [`LatestVersion`](./types.md#latestversion) مع `available` و`version` و`url` و`mandatory` و`notes` و`size` و`checksum` و`signature` و`signatureAlgorithm` وبيانات `delta` الاختيارية.
 
 ```typescript
 const latest = await NativeUpdate.getLatest();
@@ -77,7 +77,7 @@ checkForUpdate(): Promise<CheckForUpdateResult>
 
 غلاف لـ`getLatest()` يعيد أيضًا الإصدار **الحالي** على الجهاز، لعرض «1.0.3 ← 1.0.5» دون استدعاءين.
 
-**النتيجة:** [`CheckForUpdateResult`](./types#checkforupdateresult).
+**النتيجة:** [`CheckForUpdateResult`](./types.md#checkforupdateresult).
 
 ```typescript
 const check = await NativeUpdate.checkForUpdate();
@@ -109,7 +109,7 @@ download(options: DownloadOptions): Promise<BundleInfo>
 | `options.maxRetries` | `number` | لا | يتجاوز عدد محاولات الإعادة لهذا التنزيل. |
 | `options.timeout` | `number` | لا | يتجاوز المهلة بالمللي ثانية. |
 
-**النتيجة:** [`BundleInfo`](./types#bundleinfo) للحزمة المنزّلة.
+**النتيجة:** [`BundleInfo`](./types.md#bundleinfo) للحزمة المنزّلة.
 
 **الأخطاء:** `NETWORK_ERROR` و`DOWNLOAD_ERROR` و`CHECKSUM_ERROR` و`SIGNATURE_ERROR` و`STORAGE_ERROR` و`SIZE_LIMIT_EXCEEDED` و`INSECURE_URL`.
 
@@ -131,7 +131,7 @@ downloadUpdate(options?: DownloadUpdateOptions): Promise<BundleInfo>
 | `options.signature` | `string` | مطلوب إذا كان `requireSignature: true`. |
 | `options.onProgress` | `(event: DownloadProgressEvent) => void` | رد تقدم خاص بالاستدعاء، يعادل `addListener('downloadProgress', …)` لكن بنطاق أضيق. |
 
-**النتيجة:** [`BundleInfo`](./types#bundleinfo).
+**النتيجة:** [`BundleInfo`](./types.md#bundleinfo).
 
 ```typescript
 const bundle = await NativeUpdate.downloadUpdate({
@@ -264,7 +264,7 @@ useEffect(() => {
 current(): Promise<BundleInfo>
 ```
 
-تعيد [`BundleInfo`](./types#bundleinfo) للحزمة النشطة. تحمل الحزمة الأصلية المضمّنة في النسخة الثنائية `bundleId: 'default'` وإصدار الويب المضمّن معها.
+تعيد [`BundleInfo`](./types.md#bundleinfo) للحزمة النشطة. تحمل الحزمة الأصلية المضمّنة في النسخة الثنائية `bundleId: 'default'` وإصدار الويب المضمّن معها.
 
 ---
 
@@ -321,7 +321,7 @@ validateUpdate(options: ValidateOptions): Promise<ValidationResult>
 | `options.signature` | `string` | توقيع اختياري. |
 | `options.maxSize` | `number` | حد حجم اختياري. |
 
-**النتيجة:** [`ValidationResult`](./types#validationresult) مع نتائج `checksumValid` و`signatureValid` و`sizeValid` و`versionValid` كل على حدة.
+**النتيجة:** [`ValidationResult`](./types.md#validationresult) مع نتائج `checksumValid` و`signatureValid` و`sizeValid` و`versionValid` كل على حدة.
 
 ---
 
@@ -348,7 +348,7 @@ await NativeUpdate.delete({ keepVersions: 3 });
 
 ## رموز أخطاء شائعة
 
-هذه أبرز رموز `UpdateErrorCode` في استدعاءات Live Update؛ القائمة الكاملة في [التعدادات](./enums#updateerrorcode).
+هذه أبرز رموز `UpdateErrorCode` في استدعاءات Live Update؛ القائمة الكاملة في [التعدادات](./enums.md#updateerrorcode).
 
 | الرمز | متى يظهر | الإجراء |
 |---|---|---|
@@ -356,7 +356,7 @@ await NativeUpdate.delete({ keepVersions: 3 });
 | `SERVER_ERROR` | أعاد الخادم 5xx | أعد المحاولة ونبّه عند استمرار الفشل. |
 | `TIMEOUT_ERROR` | تجاوز التنزيل المهلة | افحص الخادم والشبكة، وزد `DownloadOptions.timeout` إن كانت حزمة كبيرة مشروعة تحتاجه. |
 | `CHECKSUM_ERROR` / `VERIFICATION_ERROR` | عدم تطابق المجموع | أعد التوقيع والرفع عبر CLI، وأبلغ نظام مراقبتك. |
-| `SIGNATURE_ERROR` | لا يتحقق المفتاح العام من التوقيع | تأكد من مطابقة مفتاح [الإعدادات](./config) العام للمفتاح الخاص المستخدم في `bundle sign`. |
+| `SIGNATURE_ERROR` | لا يتحقق المفتاح العام من التوقيع | تأكد من مطابقة مفتاح [الإعدادات](./config.md) العام للمفتاح الخاص المستخدم في `bundle sign`. |
 | `INSECURE_URL` | عنوان HTTP للحزمة أو الترقيع | استخدم HTTPS؛ سيمنعه iOS أيضًا. |
 | `SIZE_LIMIT_EXCEEDED` | تجاوزت الحزمة `maxBundleSize` أو حد المنصة | خفف حجمها؛ يستخدم v5 ترقيعًا تفاضليًا أصغر موثقًا عند توفره. |
 | `STORAGE_ERROR` | فشلت الكتابة على القرص | احذف الحزم القديمة عبر `delete()` وأظهر نقص المساحة للمستخدم. |

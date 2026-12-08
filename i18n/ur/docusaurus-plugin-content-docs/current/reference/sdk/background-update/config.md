@@ -10,7 +10,7 @@ last_update:
 
 # پس منظر میں اپ ڈیٹ — ترتیب
 
-`BackgroundUpdateConfig` وہ ترتیب ہے جو [`enableBackgroundUpdates()`](./methods#enablebackgroundupdates) کو دی جاتی ہے۔ `NotificationPreferences` اس اطلاع کو کنٹرول کرتا ہے جو پس منظر کی جانچ میں اپ ڈیٹ ملنے پر دکھائی جا سکتی ہے۔
+`BackgroundUpdateConfig` وہ ترتیب ہے جو [`enableBackgroundUpdates()`](./methods.md#enablebackgroundupdates) کو دی جاتی ہے۔ `NotificationPreferences` اس اطلاع کو کنٹرول کرتا ہے جو پس منظر کی جانچ میں اپ ڈیٹ ملنے پر دکھائی جا سکتی ہے۔
 
 ```typescript
 import type {
@@ -220,7 +220,7 @@ Android پر جانچ کے لیے بغیر میٹر والا کنکشن ضرور
 
 ## `NotificationPreferences` {#notificationpreferences}
 
-پس منظر کی جانچ سے دکھائی جانے والی سسٹم اطلاع کی ترتیب۔ اسے `BackgroundUpdateConfig.notificationPreferences` میں دیں، یا بعد میں [`setNotificationPreferences()`](./methods#setnotificationpreferences) سے بدلیں۔
+پس منظر کی جانچ سے دکھائی جانے والی سسٹم اطلاع کی ترتیب۔ اسے `BackgroundUpdateConfig.notificationPreferences` میں دیں، یا بعد میں [`setNotificationPreferences()`](./methods.md#setnotificationpreferences) سے بدلیں۔
 
 ### مکمل قسم
 

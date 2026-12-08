@@ -181,8 +181,8 @@ flowchart TB
 
 ## 继续阅读
 
-- [OTA 更新如何工作](./how-ota-updates-work)：这些图对应的生命周期说明。
-- [安全模型](./security-model)：此架构防范的威胁。
+- [OTA 更新如何工作](./how-ota-updates-work.md)：这些图对应的生命周期说明。
+- [安全模型](./security-model.md)：此架构防范的威胁。
 - [后端 → API 契约](/backend/api-contract)：SDK 与后端之间的准确网络格式。
 
 ## 维护者

@@ -41,7 +41,7 @@ npx native-update bundle verify ./update-bundles/bundle-test.signed.zip \
   --key ~/.secrets/native-update/my-app-next/public-*.pem
 ```
 
-ثم استخدم قناة اختبار وجهازًا يعمل بذلك الملف لفحص الحزمة وتنزيلها وتطبيقها. تأكد من عدم عرض حزمة بالمفتاح الجديد على ملف قديم. راجع [اختبار الحزم أثناء التطوير](./test-bundles-locally) و[نظرة عامة على الأمان](/reference/sdk/security/overview).
+ثم استخدم قناة اختبار وجهازًا يعمل بذلك الملف لفحص الحزمة وتنزيلها وتطبيقها. تأكد من عدم عرض حزمة بالمفتاح الجديد على ملف قديم. راجع [اختبار الحزم أثناء التطوير](./test-bundles-locally.md) و[نظرة عامة على الأمان](/reference/sdk/security/overview).
 
 ## الصيانة
 

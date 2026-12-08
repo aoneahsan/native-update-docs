@@ -23,7 +23,7 @@ import type {
 } from 'native-update';
 ```
 
-所有方法都返回 `Promise<T>`。请处理拒绝，并在读取错误代码前检查对象结构；原生桥接拒绝与 Web 错误可能不同。见[安全性 — 错误代码](../security/error-codes)。
+所有方法都返回 `Promise<T>`。请处理拒绝，并在读取错误代码前检查对象结构；原生桥接拒绝与 Web 错误可能不同。见[安全性 — 错误代码](../security/error-codes.md)。
 
 ---
 
@@ -35,7 +35,7 @@ enableBackgroundUpdates(config: BackgroundUpdateConfig): Promise<void>
 
 向操作系统调度器注册后台更新任务，并持久保存 `config`，以后启动应用时无须再次启用。此操作具有幂等性：相同配置重复调用不会产生额外效果；不同配置再次调用会替换原有计划。
 
-**参数**：所有字段见 [`BackgroundUpdateConfig`](./config)。
+**参数**：所有字段见 [`BackgroundUpdateConfig`](./config.md)。
 
 原生平台可能拒绝无效配置。WorkManager 的周期性任务执行时间不精确，且有最短间隔；即使请求较短间隔，此 API 也不需要 `SCHEDULE_EXACT_ALARM`。
 
@@ -166,7 +166,7 @@ setNotificationPreferences(preferences: NotificationPreferences): Promise<void>
 
 无需重启后台任务即可更新通知配置。用户在设置中修改偏好时可调用此方法。
 
-所有字段见 [`NotificationPreferences`](./config#notificationpreferences)。
+所有字段见 [`NotificationPreferences`](./config.md#notificationpreferences)。
 
 ```typescript
 await NativeUpdate.setNotificationPreferences({

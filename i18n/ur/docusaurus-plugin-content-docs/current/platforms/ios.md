@@ -187,7 +187,7 @@ e -l objc -- (void)[[BGTaskScheduler sharedScheduler] _simulateLaunchForTaskWith
 
 ## اگلے مراحل
 
-- [Android رہنما](./android) — Android کی متوازی ترتیب۔
+- [Android رہنما](./android.md) — Android کی متوازی ترتیب۔
 - [Background Update تعارف](/reference/sdk/background-update/overview) — دونوں پلیٹ فارم کی scheduling۔
 - [App Review تعارف](/reference/sdk/app-review/overview) — Apple prompt limit کے ساتھ مناسب call site۔
 

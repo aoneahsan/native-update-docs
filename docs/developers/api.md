@@ -2,7 +2,7 @@
 title: The Public Management API
 sidebar_label: The API
 description: Where the Native Update Public Management API lives, how a call is authenticated and limited, and the OpenAPI 3.1 document the backend generates from its own routes.
-tags: [developers, api, openapi]
+topics: [developers, api, openapi]
 keywords: [native-update openapi, native-update rest api, api/public/v1, ota upload api, rollout api]
 last_update:
   date: 2026-11-22

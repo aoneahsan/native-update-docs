@@ -35,7 +35,7 @@ initialize(config: PluginInitConfig): Promise<void>
 
 یہ پہلی کال storage تیار اور config کی جانچ کرتی ہے، پھر پلگ اِن تیار ہونے پر مکمل ہوتی ہے۔ Background scheduling الگ `enableBackgroundUpdates()` سے ترتیب پاتی ہے۔
 
-**Parameters:** `PluginInitConfig` کی ہر فیلڈ [Core Config](./config) میں ہے۔
+**Parameters:** `PluginInitConfig` کی ہر فیلڈ [Core Config](./config.md) میں ہے۔
 
 **خرابیاں:** ضروری قدر غائب یا غلط ہو تو `INVALID_CONFIG`، ایپ storage نہ ملے تو `STORAGE_ERROR`۔
 

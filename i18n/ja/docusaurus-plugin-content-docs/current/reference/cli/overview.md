@@ -18,15 +18,15 @@ last_update:
 
 | やりたいこと | コマンド | 備考 |
 |---|---|---|
-| 質問に答えて`native-update.config.js`を作る | [`init`](./init) | 対話式。アプリID、サーバーURL、アプリAPIキー、チャネルを入力します。 |
-| バンドル署名用のRSA鍵ペアを作る | [`keys generate`](./keys-generate) | 時刻付きの`private-*.pem`と`public-*.pem`を作ります。 |
-| `./dist`や`./www`をZIPとJSONメタデータにまとめる | [`bundle create`](./bundle-create) | SHA-256チェックサム、バージョン、チャネル、追加メタデータを記録します。 |
-| 秘密鍵でバンドルに署名する | [`bundle sign`](./bundle-sign) | RSA-SHA256で署名し、`.sig`のJSONファイルを作ります。 |
-| 公開鍵で署名を検証する | [`bundle verify`](./bundle-verify) | 署名が無効なら終了コード1を返します。CIの確認に使えます。 |
-| ホスト型バックエンドに署名済みバンドルをアップロード・公開する | [`deploy`](./deploy) | 配信率の指定と処理完了までの待機に対応します。 |
-| ローカルでバンドルを配信する小さなExpressサーバーを動かす | [`server start`](./server-start) | 開発専用。デバイス側の流れをテストします。 |
-| `/api/stats`を持つバックエンドの統計を一度だけ読み取る | [`monitor`](./monitor) | 1回読み取って終了します。 |
-| 自前のHTTPSホスト向けに、セルフホスト型のExpress更新サーバーを生成する | [`backend create`](./backend-create) | アプリ1つ、端末キー1つ、バンドルはディスクに保存 |
+| 質問に答えて`native-update.config.js`を作る | [`init`](./init.md) | 対話式。アプリID、サーバーURL、アプリAPIキー、チャネルを入力します。 |
+| バンドル署名用のRSA鍵ペアを作る | [`keys generate`](./keys-generate.md) | 時刻付きの`private-*.pem`と`public-*.pem`を作ります。 |
+| `./dist`や`./www`をZIPとJSONメタデータにまとめる | [`bundle create`](./bundle-create.md) | SHA-256チェックサム、バージョン、チャネル、追加メタデータを記録します。 |
+| 秘密鍵でバンドルに署名する | [`bundle sign`](./bundle-sign.md) | RSA-SHA256で署名し、`.sig`のJSONファイルを作ります。 |
+| 公開鍵で署名を検証する | [`bundle verify`](./bundle-verify.md) | 署名が無効なら終了コード1を返します。CIの確認に使えます。 |
+| ホスト型バックエンドに署名済みバンドルをアップロード・公開する | [`deploy`](./deploy.md) | 配信率の指定と処理完了までの待機に対応します。 |
+| ローカルでバンドルを配信する小さなExpressサーバーを動かす | [`server start`](./server-start.md) | 開発専用。デバイス側の流れをテストします。 |
+| `/api/stats`を持つバックエンドの統計を一度だけ読み取る | [`monitor`](./monitor.md) | 1回読み取って終了します。 |
+| 自前のHTTPSホスト向けに、セルフホスト型のExpress更新サーバーを生成する | [`backend create`](./backend-create.md) | アプリ1つ、端末キー1つ、バンドルはディスクに保存 |
 
 ## CLIのインストール
 
@@ -76,7 +76,7 @@ npx native-update bundle sign  ./update-bundles/bundle-1.4.0-*.zip --key ./keys/
 npx native-update bundle verify ./update-bundles/bundle-1.4.0-*.signed.zip --key ./keys/public-*.pem
 ```
 
-その後、ホスト型バックエンドには[`npx native-update deploy`](./deploy)を実行します。独自バックエンドなら、そのリリース手順に従って署名済みZIPと`.sig`ファイルをアップロードします。公開後はデバイス側SDKが処理します。
+その後、ホスト型バックエンドには[`npx native-update deploy`](./deploy.md)を実行します。独自バックエンドなら、そのリリース手順に従って署名済みZIPと`.sig`ファイルをアップロードします。公開後はデバイス側SDKが処理します。
 
 ## 終了コード
 
@@ -116,7 +116,7 @@ npx native-update bundle verify ./update-bundles/bundle-1.4.0-*.signed.zip --key
 - **`deploy`コマンドはホスト型バックエンドへアップロードします。** バンドルと省略可能な署名を受け取り、リリースを作成します。一方、`bundle create`、`sign`、`verify`はローカルで処理します。
 - **デバイス側SDKを呼び出しません。** `NativeUpdate.checkForUpdate()`などは実際のデバイスやブラウザーで使うメソッドです。CLIはNodeで動きます。
 - **`AndroidManifest.xml`や`Info.plist`を編集しません。** プラットフォーム設定は[プラットフォームガイド](/platforms/android)にあります。`init`が書くのはJS側の設定だけです。
-- **`backend create`は複数アプリ向けのサービスを作りません。** 生成されるサーバーは、1つのアプリの更新確認に1つの端末キーと1つのプロセスで応答します。アカウント、ロールアウト率、差分パッチはホスト型サービスの機能です。[`backend create`](./backend-create)を参照してください。
+- **`backend create`は複数アプリ向けのサービスを作りません。** 生成されるサーバーは、1つのアプリの更新確認に1つの端末キーと1つのプロセスで応答します。アカウント、ロールアウト率、差分パッチはホスト型サービスの機能です。[`backend create`](./backend-create.md)を参照してください。
 
 ## よくある質問
 

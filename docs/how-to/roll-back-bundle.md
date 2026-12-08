@@ -113,7 +113,7 @@ If a device on 1.3.9 still sees 1.4.0 offered, inspect the release's current sta
 ## Related
 
 - [SDK Reference → Live Update → Methods → reset](/reference/sdk/live-update/methods#reset) — restore the bundle shipped in the app.
-- [Manage release channels](./manage-channels) — channels let you stop delivery to one cohort without affecting others.
+- [Manage release channels](./manage-channels.md) — channels let you stop delivery to one cohort without affecting others.
 
 ## Maintained by
 

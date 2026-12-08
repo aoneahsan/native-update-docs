@@ -36,7 +36,7 @@ Pinning اختیاری ہے، کیونکہ overlap کے بغیر ہر pin بدل
 
 ### سطح 2 — بنڈل کی سالمیت
 
-ہر بنڈل پر دو جانچیں ہیں۔ SHA-256 bytes کی ترسیل میں خرابی پکڑتا ہے۔ انہی bytes پر RSA-SHA256 دستخط بتاتے ہیں کہ ماخذ نجی key رکھنے والا تھا۔ دونوں ڈیوائس پر، بنڈل لگانے سے پہلے ہوتے ہیں۔ [بنڈل سالمیت اور دستخط](./bundle-integrity-and-signing) میں تفصیل ہے۔
+ہر بنڈل پر دو جانچیں ہیں۔ SHA-256 bytes کی ترسیل میں خرابی پکڑتا ہے۔ انہی bytes پر RSA-SHA256 دستخط بتاتے ہیں کہ ماخذ نجی key رکھنے والا تھا۔ دونوں ڈیوائس پر، بنڈل لگانے سے پہلے ہوتے ہیں۔ [بنڈل سالمیت اور دستخط](./bundle-integrity-and-signing.md) میں تفصیل ہے۔
 
 ### سطح 3 — چلنے کے وقت حفاظت
 
@@ -94,8 +94,8 @@ Pinning اختیاری ہے، کیونکہ overlap کے بغیر ہر pin بدل
 
 ## آگے کیا پڑھیں
 
-- [بنڈل سالمیت اور دستخط](./bundle-integrity-and-signing)
-- [ساخت](./architecture) — اعتماد کی حدود کے نقشے
+- [بنڈل سالمیت اور دستخط](./bundle-integrity-and-signing.md)
+- [ساخت](./architecture.md) — اعتماد کی حدود کے نقشے
 - [Security API تعارف](/reference/sdk/security/overview)
 - [Signing keys بدلیں](/how-to/rotate-signing-keys)
 - [دو مرحلہ sign-in](/developers/two-step-sign-in)

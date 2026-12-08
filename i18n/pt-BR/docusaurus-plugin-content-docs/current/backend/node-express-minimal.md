@@ -38,7 +38,7 @@ A rota de envio recebe um ZIP e calcula seu checksum SHA-256 e sua assinatura RS
 - Verifique canais, elegibilidade para o lançamento gradual e compatibilidade nativa antes de oferecer um pacote; o exemplo verifica apenas o tipo ZIP, o limite de 100 MB e a versão semântica.
 - Use HTTPS com certificados gerenciados, armazenamento durável de objetos, monitoramento e um procedimento de recuperação testado.
 
-O campo `mandatory` da resposta é um metadado para a política de atualização do aplicativo hospedeiro. Ele não faz o `sync()` nativo baixar ou aplicar o pacote. O aplicativo precisa executar o fluxo explícito em primeiro plano com `checkForUpdate()`, `downloadUpdate()` e `applyUpdate()`, seguido de `notifyAppReady()` após renderizar corretamente. Para um backend hospedado completo, consulte [Native Update](./overview); para os campos HTTP, veja o [contrato da API](./api-contract).
+O campo `mandatory` da resposta é um metadado para a política de atualização do aplicativo hospedeiro. Ele não faz o `sync()` nativo baixar ou aplicar o pacote. O aplicativo precisa executar o fluxo explícito em primeiro plano com `checkForUpdate()`, `downloadUpdate()` e `applyUpdate()`, seguido de `notifyAppReady()` após renderizar corretamente. Para um backend hospedado completo, consulte [Native Update](./overview.md); para os campos HTTP, veja o [contrato da API](./api-contract.md).
 
 ## Manutenção
 

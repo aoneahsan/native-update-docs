@@ -12,7 +12,7 @@ last_update:
 
 **La API App Review de `native-update` solicita Google Play In-App Review en Android o `SKStoreReviewController` en iOS.** Primero comprueba los límites locales del plugin; cada tienda decide si realmente muestra la hoja. Elija un momento adecuado de su aplicación sin condicionar la solicitud a la valoración o el sentimiento de la persona.
 
-Esta página explica el funcionamiento. Consulte la referencia de [métodos](./methods) para `requestReview()` y `canRequestReview()`, y la de [configuración](./config) para cada campo de `AppReviewConfig`.
+Esta página explica el funcionamiento. Consulte la referencia de [métodos](./methods.md) para `requestReview()` y `canRequestReview()`, y la de [configuración](./config.md) para cada campo de `AppReviewConfig`.
 
 ## Cuándo usar App Review
 
@@ -44,7 +44,7 @@ Llame a `requestReview()` tras un hito neutral, como completar una tarea. Apliqu
 
 ## Límites adicionales del plugin
 
-Puede cambiar estos valores en la [configuración](./config):
+Puede cambiar estos valores en la [configuración](./config.md):
 
 | Límite | Valor predeterminado | Motivo |
 |---|---|---|
@@ -52,7 +52,7 @@ Puede cambiar estos valores en la [configuración](./config):
 | `minimumDaysSinceLastPrompt` | `90` | Separa las solicitudes aunque iOS haya ignorado una anterior. |
 | `minimumLaunchCount` | `3` | Evita pedir una reseña tras una sola apertura. |
 
-[`canRequestReview()`](./methods#canrequestreview) devuelve `allowed: false` y `canRequest: false` cuando falla una condición del plugin. Compruébelo antes de solicitar la reseña.
+[`canRequestReview()`](./methods.md#canrequestreview) devuelve `allowed: false` y `canRequest: false` cuando falla una condición del plugin. Compruébelo antes de solicitar la reseña.
 
 ## Secuencia de la solicitud
 

@@ -49,7 +49,7 @@ if (update.available) {
 4. بعد میں بدلنے کے لیے `set({ ...bundle, applyOn: 'next-start' })`، یا متوقع فوری reload کے لیے `applyUpdate()` استعمال کریں۔
 5. نئی ایپ درست render ہو تو `notifyAppReady()` کال کریں، تاکہ ناکام آغاز پر خودکار واپسی صحت مند آغاز اور crash میں فرق کر سکے۔
 
-مکمل lifecycle کے لیے [OTA اپ ڈیٹس کیسے کام کرتی ہیں](./how-ota-updates-work)، [Live Update methods](/reference/sdk/live-update/methods) اور [Background Update تعارف](/reference/sdk/background-update/overview) دیکھیں۔
+مکمل lifecycle کے لیے [OTA اپ ڈیٹس کیسے کام کرتی ہیں](./how-ota-updates-work.md)، [Live Update methods](/reference/sdk/live-update/methods) اور [Background Update تعارف](/reference/sdk/background-update/overview) دیکھیں۔
 
 ## ذمہ دار ٹیم
 

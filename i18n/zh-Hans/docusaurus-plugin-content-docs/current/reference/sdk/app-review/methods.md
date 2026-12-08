@@ -25,7 +25,7 @@ import type { ReviewResult, CanRequestReviewResult } from 'native-update';
 canRequestReview(): Promise<CanRequestReviewResult>
 ```
 
-这是轻量的预检查：它返回插件自身的节流条件（见[配置](./config)）目前是否允许请求评价。它不会询问平台评价界面是否实际出现。
+这是轻量的预检查：它返回插件自身的节流条件（见[配置](./config.md)）目前是否允许请求评价。它不会询问平台评价界面是否实际出现。
 
 **返回值：**[`CanRequestReviewResult`](#canrequestreviewresult)。
 
@@ -122,7 +122,7 @@ void maybeAskForReview().catch(() => {}); // review never blocks the task UI
 | `CONDITIONS_NOT_MET` | 插件端节流阻止调用 | 静默跳过，尊重节流规则。 |
 | `QUOTA_EXCEEDED` | 某些平台在内部配额耗尽时返回 | 静默跳过，等待配额重置。 |
 
-完整代码列表见[错误码参考](../security/error-codes)。
+完整代码列表见[错误码参考](../security/error-codes.md)。
 
 ---
 

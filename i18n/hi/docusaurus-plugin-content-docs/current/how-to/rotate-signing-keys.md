@@ -41,7 +41,7 @@ npx native-update bundle verify ./update-bundles/bundle-test.signed.zip \
   --key ~/.secrets/native-update/my-app-next/public-*.pem
 ```
 
-फिर टेस्ट चैनल और उसी बाइनरी वाला डिवाइस लेकर बंडल जाँचें, डाउनलोड करें और लागू करें। पुष्टि करें कि पुरानी बाइनरी को नई कुंजी वाला बंडल कभी न दिया जाए। [विकास में बंडल जाँचें](./test-bundles-locally) और [सुरक्षा परिचय](/reference/sdk/security/overview) देखें।
+फिर टेस्ट चैनल और उसी बाइनरी वाला डिवाइस लेकर बंडल जाँचें, डाउनलोड करें और लागू करें। पुष्टि करें कि पुरानी बाइनरी को नई कुंजी वाला बंडल कभी न दिया जाए। [विकास में बंडल जाँचें](./test-bundles-locally.md) और [सुरक्षा परिचय](/reference/sdk/security/overview) देखें।
 
 ## रखरखाव
 

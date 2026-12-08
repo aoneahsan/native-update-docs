@@ -12,7 +12,7 @@ last_update:
 
 Live Update インターフェイスの公開メソッドを用途別にまとめます。シグネチャはプラグインリポジトリの `src/definitions.ts` に従い、公開済みの `native-update` npm パッケージと合わせます。
 
-すべてのメソッドは `Promise<T>` を返します。エラーコードは[列挙型](./enums#updateerrorcode)を参照してください。ネイティブブリッジの拒否値を処理するときは、JavaScript オブジェクトの形を確認してください。以下の例ではこの import を前提とします。
+すべてのメソッドは `Promise<T>` を返します。エラーコードは[列挙型](./enums.md#updateerrorcode)を参照してください。ネイティブブリッジの拒否値を処理するときは、JavaScript オブジェクトの形を確認してください。以下の例ではこの import を前提とします。
 
 ```typescript
 import { NativeUpdate } from 'native-update';
@@ -33,9 +33,9 @@ sync(options?: SyncOptions): Promise<SyncResult>
 | 引数 | 型 | 既定値 | 説明 |
 |---|---|---|---|
 | `options.channel` | `string` | 設定済みチャンネル | 今回の確認だけ上書きし、保存しません。 |
-| `options.updateMode` | [`UpdateMode`](./enums#updatemode) | 設定済みの `updateStrategy` | 互換性のために受け付けますが、Android / iOS の `sync()` に適用させるものではありません。 |
+| `options.updateMode` | [`UpdateMode`](./enums.md#updatemode) | 設定済みの `updateStrategy` | 互換性のために受け付けますが、Android / iOS の `sync()` に適用させるものではありません。 |
 
-**戻り値** — [`SyncResult`](./types#syncresult)。Android と iOS では `UP_TO_DATE`、`UPDATE_AVAILABLE`、`ERROR` を返します。`UPDATE_AVAILABLE` はインストール完了を意味しません。
+**戻り値** — [`SyncResult`](./types.md#syncresult)。Android と iOS では `UP_TO_DATE`、`UPDATE_AVAILABLE`、`ERROR` を返します。`UPDATE_AVAILABLE` はインストール完了を意味しません。
 
 **エラー** — `NETWORK_ERROR`、`SERVER_ERROR`、`TIMEOUT_ERROR` など。検証失敗は `status: ERROR` の `SyncResult` として返る場合があります。
 
@@ -56,7 +56,7 @@ getLatest(): Promise<LatestVersion>
 
 設定済みチャンネルの最新バンドルのメタデータをサーバーに問い合わせます。**ダウンロードはしません。**
 
-**戻り値** — [`LatestVersion`](./types#latestversion)。`available`、`version`、`url`、`mandatory`、`notes`、`size`、`checksum`、`signature`、`signatureAlgorithm`、任意の `delta` を含みます。
+**戻り値** — [`LatestVersion`](./types.md#latestversion)。`available`、`version`、`url`、`mandatory`、`notes`、`size`、`checksum`、`signature`、`signatureAlgorithm`、任意の `delta` を含みます。
 
 ```typescript
 const latest = await NativeUpdate.getLatest();
@@ -73,7 +73,7 @@ checkForUpdate(): Promise<CheckForUpdateResult>
 
 `getLatest()` に加え、端末の**現在の**版も返します。追加の呼び出しなしで「1.0.3 → 1.0.5」を表示できます。
 
-**戻り値** — [`CheckForUpdateResult`](./types#checkforupdateresult)。
+**戻り値** — [`CheckForUpdateResult`](./types.md#checkforupdateresult)。
 
 ```typescript
 const check = await NativeUpdate.checkForUpdate();
@@ -105,7 +105,7 @@ URL、版、チェックサム、必要なら署名を自分で指定する低�
 | `options.maxRetries` | `number` | いいえ | 今回の再試行回数を上書きします。 |
 | `options.timeout` | `number` | いいえ | 今回のタイムアウト（ミリ秒）を上書きします。 |
 
-**戻り値** — ダウンロード済みバンドルの [`BundleInfo`](./types#bundleinfo)。
+**戻り値** — ダウンロード済みバンドルの [`BundleInfo`](./types.md#bundleinfo)。
 
 **エラー** — `NETWORK_ERROR`、`DOWNLOAD_ERROR`、`CHECKSUM_ERROR`、`SIGNATURE_ERROR`、`STORAGE_ERROR`、`SIZE_LIMIT_EXCEEDED`、`INSECURE_URL`。
 
@@ -125,7 +125,7 @@ downloadUpdate(options?: DownloadUpdateOptions): Promise<BundleInfo>
 | `options.signature` | `string` | `requireSignature: true` の場合に必要です。 |
 | `options.onProgress` | `(event: DownloadProgressEvent) => void` | 今回だけの進捗コールバック。`downloadProgress` イベントと同じ値を受け取ります。 |
 
-**戻り値** — [`BundleInfo`](./types#bundleinfo)。
+**戻り値** — [`BundleInfo`](./types.md#bundleinfo)。
 
 ```typescript
 const bundle = await NativeUpdate.downloadUpdate({
@@ -242,7 +242,7 @@ useEffect(() => {
 current(): Promise<BundleInfo>
 ```
 
-現在有効なバンドルの [`BundleInfo`](./types#bundleinfo) を返します。バイナリに同梱された元のバンドルの `bundleId` は `'default'`、`version` は同梱 Web 版に対応します。
+現在有効なバンドルの [`BundleInfo`](./types.md#bundleinfo) を返します。バイナリに同梱された元のバンドルの `bundleId` は `'default'`、`version` は同梱 Web 版に対応します。
 
 ### `list()`
 
@@ -295,7 +295,7 @@ validateUpdate(options: ValidateOptions): Promise<ValidationResult>
 | `options.signature` | `string` | 任意の署名。 |
 | `options.maxSize` | `number` | 任意のサイズ上限。 |
 
-**戻り値** — [`ValidationResult`](./types#validationresult)。`checksumValid`、`signatureValid`、`sizeValid`、`versionValid` の結果を含みます。
+**戻り値** — [`ValidationResult`](./types.md#validationresult)。`checksumValid`、`signatureValid`、`sizeValid`、`versionValid` の結果を含みます。
 
 ### `delete(options)`
 
@@ -320,7 +320,7 @@ await NativeUpdate.delete({ keepVersions: 3 });
 
 ## よくあるエラーコード
 
-完全な一覧は[列挙型](./enums#updateerrorcode)を参照してください。
+完全な一覧は[列挙型](./enums.md#updateerrorcode)を参照してください。
 
 | コード | 発生する場面 | 対処 |
 |---|---|---|
@@ -328,7 +328,7 @@ await NativeUpdate.delete({ keepVersions: 3 });
 | `SERVER_ERROR` | 更新サーバーの 5xx。 | 再試行し、続く場合は監視で知らせます。 |
 | `TIMEOUT_ERROR` | ダウンロードが時間切れ。 | `DownloadOptions.timeout` を調整し、通信状態とサーバー応答を確認します。 |
 | `CHECKSUM_ERROR` / `VERIFICATION_ERROR` | チェックサムが異なる。 | CLI から再署名・再アップロードし、監視に記録します。 |
-| `SIGNATURE_ERROR` | 公開鍵で署名を検証できない。 | [設定](./config)の公開鍵と `bundle sign` に使った秘密鍵を照合します。 |
+| `SIGNATURE_ERROR` | 公開鍵で署名を検証できない。 | [設定](./config.md)の公開鍵と `bundle sign` に使った秘密鍵を照合します。 |
 | `INSECURE_URL` | バンドルやパッチの URL が HTTP。 | HTTPS を使います。iOS も平文通信を拒否します。 |
 | `SIZE_LIMIT_EXCEEDED` | `maxBundleSize` またはプラットフォームの上限を超えた。 | バンドルを小さくします。利用可能なら v5 は小さな検証済み差分を使います。 |
 | `STORAGE_ERROR` | 容量不足や権限により書き込めない。 | `delete()` で容量を空け、利用者に状況を伝えます。 |

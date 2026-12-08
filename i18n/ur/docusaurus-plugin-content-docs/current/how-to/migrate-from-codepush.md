@@ -30,7 +30,7 @@ Microsoft نے App Center، 31 مارچ 2025 کو بند کیا۔ production م�
 | `codePush.checkForUpdate()` | `NativeUpdate.checkForUpdate()`۔ |
 | لازمی updates | بنڈل کا `mandatory` boolean، dashboard یا upload API میں۔ |
 | فیصدی rollout | ہر build کا `Rollout %`۔ |
-| خراب rollout روکنا | `Rollout %` کو `0` کریں یا `Is Active` بند کریں؛ نئی ترسیل رکے گی۔ پہلے نصب کرنے والی ڈیوائسز کو مقامی rollback یا درست ریلیز چاہیے؛ [خراب بنڈل سے واپسی](./roll-back-bundle) دیکھیں۔ |
+| خراب rollout روکنا | `Rollout %` کو `0` کریں یا `Is Active` بند کریں؛ نئی ترسیل رکے گی۔ پہلے نصب کرنے والی ڈیوائسز کو مقامی rollback یا درست ریلیز چاہیے؛ [خراب بنڈل سے واپسی](./roll-back-bundle.md) دیکھیں۔ |
 | Diff packages | Delta patches؛ صرف بدلی فائلیں جاتی ہیں، patch نہ لگے تو مکمل بنڈل آتا ہے۔ |
 | CodePush میں اختیاری دستخط | `native-update` میں لازمی؛ نیچے مرحلہ 3۔ |
 
@@ -119,7 +119,7 @@ npx native-update bundle sign  ./update-bundles/bundle-1.0.0-*.zip --key ./keys/
 # Upload via dashboard, or POST to /api/v1/bundles/upload — see API Contract.
 ```
 
-CI میں یہ مراحل اور upload جوڑنے کے لیے [CI/CD رہنما](./ci-cd-github-actions) دیکھیں۔
+CI میں یہ مراحل اور upload جوڑنے کے لیے [CI/CD رہنما](./ci-cd-github-actions.md) دیکھیں۔
 
 ## مرحلہ 6 — کچھ عرصہ ساتھ چلائیں، پھر CodePush ہٹائیں
 

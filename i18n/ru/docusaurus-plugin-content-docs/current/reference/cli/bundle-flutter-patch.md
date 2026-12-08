@@ -33,7 +33,7 @@ npx native-update bundle flutter-patch build/app/outputs/flutter-apk/app-release
 npx native-update deploy patch.zip --app 550e8400-e29b-41d4-a716-446655440000 --version 1.0.2 --payload-type dart_aot --wait
 ```
 
-`deploy` самостоятельно читает `patch.zip.runtime-keys`. Без `--signature` сервер подпишет патч сохранённым ключом приложения. Для собственного ключа сначала выполните [`bundle sign`](./bundle-sign).
+`deploy` самостоятельно читает `patch.zip.runtime-keys`. Без `--signature` сервер подпишет патч сохранённым ключом приложения. Для собственного ключа сначала выполните [`bundle sign`](./bundle-sign.md).
 
 ## Ключ движка
 

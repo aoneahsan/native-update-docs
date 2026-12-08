@@ -1,0 +1,71 @@
+{
+  "$comment": "Vendored copy; never edit by hand. Re-vendor from projects-finalization-record ecosystem/owner-profile.json and ecosystem/products.json.",
+  "source": "projects-finalization-record: ecosystem/owner-profile.json + ecosystem/products.json",
+  "sourceCommit": "61976ef",
+  "vendored": "2026-12-08",
+  "person": {
+    "name": "Ahsan Mahmood",
+    "alternateName": [
+      "Ahsan",
+      "aoneahsan",
+      "a1ahsan",
+      "A1 Ahsan",
+      "AOne Ahsan"
+    ],
+    "url": "https://aoneahsan.com",
+    "projectsUrl": "https://aoneahsan.com/projects",
+    "sameAs": [
+      "https://aoneahsan.com",
+      "https://zaions.com",
+      "https://github.com/aoneahsan",
+      "https://www.linkedin.com/in/aoneahsan",
+      "https://www.npmjs.com/~aoneahsan",
+      "https://www.upwork.com/freelancers/aoneahsan",
+      "https://orcid.org/0009-0006-2311-8687"
+    ],
+    "jobTitle": "Founder and developer, Zaions"
+  },
+  "organization": {
+    "name": "Zaions",
+    "alternateName": [
+      "Zaions products",
+      "Zaions projects"
+    ],
+    "url": "https://zaions.com",
+    "logo": "https://zaions.com/assets/logos/zaions-mark.png",
+    "founder": "Ahsan Mahmood",
+    "sameAs": [
+      "https://zaions.com",
+      "https://github.com/aoneahsan"
+    ]
+  },
+  "keywords": "ahsan, ahsan mahmood, a1, aone, aoneahsan, a1ahsan, zaions, aoneahsan.com, zaions.com, ahsan projects, zaions projects, zaions products, ahsan products",
+  "ownedLinks": [
+    "*.aoneahsan.com",
+    "*.zaions.com",
+    "addons.mozilla.org/en-US/firefox/addon/video-controls-plus",
+    "aoneahsan.com",
+    "chromewebstore.google.com/detail/ihafdbecgnhendhckoknblmcminoikdb",
+    "chromewebstore.google.com/detail/video-controls-plus/ihafdbecgnhendhckoknblmcminoikdb",
+    "chromewebstore.google.com/detail/ztools-text-utility-tools/olkionpeobbpgmlfigafppbkniomelle",
+    "docs.trizlink.com",
+    "github.com/aoneahsan",
+    "microsoftedge.microsoft.com/addons/detail/video-controls-plus/ghjcpobkbbhefdlgffopfhlepkgcknlb",
+    "play.google.com/store/apps/details?id=com.aoneahsan.*",
+    "play.google.com/store/apps/details?id=com.trizlink.app",
+    "play.google.com/store/apps/details?id=com.zaions.app",
+    "play.google.com/store/apps/details?id=com.zaions.ztools",
+    "pub.dev/packages/native_update",
+    "trizlink.com",
+    "www.linkedin.com/in/aoneahsan",
+    "www.npmjs.com/package/capacitor-auth-manager",
+    "www.npmjs.com/package/linux-cleanup",
+    "www.npmjs.com/package/macleanup",
+    "www.npmjs.com/package/native-update",
+    "www.npmjs.com/package/native-update-capacitor",
+    "www.npmjs.com/package/native-update-react-native",
+    "www.npmjs.com/package/strata-storage",
+    "www.npmjs.com/package/windowsweep",
+    "zaions.com"
+  ]
+}

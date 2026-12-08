@@ -37,7 +37,7 @@ Yes, until someone buys the source outright.
 
 ## What do my customers install?
 
-The `native-update` plugin from npm, pointed at your server. See [what is delivered](./delivery#plugin-and-cli).
+The `native-update` plugin from npm, pointed at your server. See [what is delivered](./delivery.md#plugin-and-cli).
 
 ## Is there an Android or iOS app to license?
 

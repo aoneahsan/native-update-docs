@@ -12,7 +12,7 @@ last_update:
 
 本页按用途介绍 Live Update 接口的全部公开方法。方法签名取自插件仓库的 `src/definitions.ts`，与已发布的 `native-update` npm 包保持一致。
 
-所有方法均返回 `Promise<T>`。原生桥接拒绝和 Web 错误的对象结构可能不同，因此读取错误代码前应先检查拒绝值。见[安全性 — 错误代码](../security/error-codes)。示例假定已导入：
+所有方法均返回 `Promise<T>`。原生桥接拒绝和 Web 错误的对象结构可能不同，因此读取错误代码前应先检查拒绝值。见[安全性 — 错误代码](../security/error-codes.md)。示例假定已导入：
 
 ```typescript
 import { NativeUpdate } from 'native-update';
@@ -33,9 +33,9 @@ sync(options?: SyncOptions): Promise<SyncResult>
 | 参数 | 类型 | 默认值 | 说明 |
 |---|---|---|---|
 | `options.channel` | `string` | 已配置渠道 | 仅在本次同步时覆盖渠道，不会持久保存。 |
-| `options.updateMode` | [`UpdateMode`](./enums#updatemode) | 已配置的 `updateStrategy` | 为兼容性接受；Android 和 iOS 的 `sync()` 不应用更新包。 |
+| `options.updateMode` | [`UpdateMode`](./enums.md#updatemode) | 已配置的 `updateStrategy` | 为兼容性接受；Android 和 iOS 的 `sync()` 不应用更新包。 |
 
-**返回** [`SyncResult`](./types#syncresult)。Android 和 iOS 返回 `UP_TO_DATE`、`UPDATE_AVAILABLE` 或 `ERROR`；不要把 `UPDATE_AVAILABLE` 当作已安装版本。
+**返回** [`SyncResult`](./types.md#syncresult)。Android 和 iOS 返回 `UP_TO_DATE`、`UPDATE_AVAILABLE` 或 `ERROR`；不要把 `UPDATE_AVAILABLE` 当作已安装版本。
 
 **通常抛出** `NETWORK_ERROR`、`SERVER_ERROR`、`TIMEOUT_ERROR`。验证失败则通常返回 `status: ERROR` 的 `SyncResult`，而非抛出异常。
 
@@ -58,7 +58,7 @@ getLatest(): Promise<LatestVersion>
 
 只执行检查：向服务器查询已配置渠道的最新更新包并返回元数据，**不会**下载。
 
-**返回** [`LatestVersion`](./types#latestversion)，包括 `available`、`version`、`url`、`mandatory`、`notes`、`size`、`checksum`、`signature`、`signatureAlgorithm` 和可选 `delta` 元数据。
+**返回** [`LatestVersion`](./types.md#latestversion)，包括 `available`、`version`、`url`、`mandatory`、`notes`、`size`、`checksum`、`signature`、`signatureAlgorithm` 和可选 `delta` 元数据。
 
 ```typescript
 const latest = await NativeUpdate.getLatest();
@@ -77,7 +77,7 @@ checkForUpdate(): Promise<CheckForUpdateResult>
 
 `getLatest()` 的便捷包装方法，还会返回设备上的**当前**版本。因此无须额外调用，就能显示清晰的“1.0.3 → 1.0.5”提示。
 
-**返回** [`CheckForUpdateResult`](./types#checkforupdateresult)。
+**返回** [`CheckForUpdateResult`](./types.md#checkforupdateresult)。
 
 ```typescript
 const check = await NativeUpdate.checkForUpdate();
@@ -109,7 +109,7 @@ download(options: DownloadOptions): Promise<BundleInfo>
 | `options.maxRetries` | `number` | 否 | 覆盖本次下载的默认重试次数。 |
 | `options.timeout` | `number` | 否 | 覆盖默认超时时间，单位为毫秒。 |
 
-**返回**已下载更新包的 [`BundleInfo`](./types#bundleinfo)。
+**返回**已下载更新包的 [`BundleInfo`](./types.md#bundleinfo)。
 
 **可能抛出** `NETWORK_ERROR`、`DOWNLOAD_ERROR`、`CHECKSUM_ERROR`、`SIGNATURE_ERROR`、`STORAGE_ERROR`、`SIZE_LIMIT_EXCEEDED`、`INSECURE_URL`。
 
@@ -131,7 +131,7 @@ downloadUpdate(options?: DownloadUpdateOptions): Promise<BundleInfo>
 | `options.signature` | `string` | `requireSignature: true` 时必填。 |
 | `options.onProgress` | `(event: DownloadProgressEvent) => void` | 本次调用的进度回调，等同于仅针对本次调用监听 `downloadProgress` 事件。 |
 
-**返回** [`BundleInfo`](./types#bundleinfo)。
+**返回** [`BundleInfo`](./types.md#bundleinfo)。
 
 ```typescript
 const bundle = await NativeUpdate.downloadUpdate({
@@ -264,7 +264,7 @@ useEffect(() => {
 current(): Promise<BundleInfo>
 ```
 
-返回当前激活更新包的 [`BundleInfo`](./types#bundleinfo)。随原生安装包发布的初始资源使用 `bundleId: 'default'`，其 `version` 与应用打包的网页版本相同。
+返回当前激活更新包的 [`BundleInfo`](./types.md#bundleinfo)。随原生安装包发布的初始资源使用 `bundleId: 'default'`，其 `version` 与应用打包的网页版本相同。
 
 ---
 
@@ -321,7 +321,7 @@ validateUpdate(options: ValidateOptions): Promise<ValidationResult>
 | `options.signature` | `string` | 可选签名。 |
 | `options.maxSize` | `number` | 可选大小上限。 |
 
-**返回** [`ValidationResult`](./types#validationresult)，按项目列出 `checksumValid`、`signatureValid`、`sizeValid`、`versionValid`。
+**返回** [`ValidationResult`](./types.md#validationresult)，按项目列出 `checksumValid`、`signatureValid`、`sizeValid`、`versionValid`。
 
 ---
 
@@ -348,7 +348,7 @@ await NativeUpdate.delete({ keepVersions: 3 });
 
 ## 常见错误代码
 
-以下是调用 Live Update 方法时最可能遇到的 `UpdateErrorCode`。完整列表见[枚举](./enums#updateerrorcode)。
+以下是调用 Live Update 方法时最可能遇到的 `UpdateErrorCode`。完整列表见[枚举](./enums.md#updateerrorcode)。
 
 | 代码 | 发生条件 | 处理方式 |
 |---|---|---|
@@ -356,7 +356,7 @@ await NativeUpdate.delete({ keepVersions: 3 });
 | `SERVER_ERROR` | 更新服务器返回 5xx | 重试；持续失败时发出告警。 |
 | `TIMEOUT_ERROR` | 下载超时 | 检查服务器和网络时延；确有大型更新包需要时，提高 `DownloadOptions.timeout`。 |
 | `CHECKSUM_ERROR` / `VERIFICATION_ERROR` | 校验和不匹配 | 通过 CLI 重新签名并上传；向监控系统报告。 |
-| `SIGNATURE_ERROR` | 公钥无法验证签名 | 确认[配置](./config)中的公钥与 `bundle sign` 使用的私钥匹配。 |
+| `SIGNATURE_ERROR` | 公钥无法验证签名 | 确认[配置](./config.md)中的公钥与 `bundle sign` 使用的私钥匹配。 |
 | `INSECURE_URL` | 更新包或补丁使用 HTTP 而非 HTTPS URL | 使用 HTTPS；iOS 也会阻止 HTTP。 |
 | `SIZE_LIMIT_EXCEEDED` | 更新包超过 `maxBundleSize` 或平台上限 | 缩小更新包；存在更小的已验证差量包时，v5 会自动使用。 |
 | `STORAGE_ERROR` | 文件系统写入失败，如磁盘已满或权限问题 | 调用 `delete()` 释放空间，并提示用户存储空间不足。 |

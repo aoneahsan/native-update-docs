@@ -10,18 +10,18 @@ last_update:
 
 # Seguridad — Descripción general
 
-La API de seguridad de `native-update` permite consultar las protecciones activas con `getSecurityInfo()`, reforzar el transporte mediante fijación de certificados y reaccionar a fallos concretos mediante `UpdateErrorCode`. La firma y las sumas de comprobación se configuran en [`LiveUpdateConfig`](../live-update/config), porque pertenecen al ciclo de vida del paquete.
+La API de seguridad de `native-update` permite consultar las protecciones activas con `getSecurityInfo()`, reforzar el transporte mediante fijación de certificados y reaccionar a fallos concretos mediante `UpdateErrorCode`. La firma y las sumas de comprobación se configuran en [`LiveUpdateConfig`](../live-update/config.md), porque pertenecen al ciclo de vida del paquete.
 
-- [Códigos de error](./error-codes): catálogo completo de `UpdateErrorCode` y cómo responder.
-- [Fijación de certificados](./certificate-pinning): tipos `CertificatePinning` y `CertificatePin`, con instrucciones para extraer los pines.
+- [Códigos de error](./error-codes.md): catálogo completo de `UpdateErrorCode` y cómo responder.
+- [Fijación de certificados](./certificate-pinning.md): tipos `CertificatePinning` y `CertificatePin`, con instrucciones para extraer los pines.
 
 ## Tres capas de seguridad
 
 | Capa | Protege frente a | Configuración |
 |---|---|---|
 | **Transporte**: HTTPS y fijación de certificados | Intermediarios de red, secuestro de DNS y Wi-Fi malicioso | [`SecurityConfig.enforceHttps`](#enforcehttps), [`SecurityConfig.certificatePinning`](#certificatepinning) |
-| **Integridad**: sumas de comprobación | Corrupción de bits, descargas incompletas y archivos modificados | [`LiveUpdateConfig.checksumAlgorithm`](../live-update/config#checksumalgorithm) |
-| **Autenticidad**: firmas | Paquetes que un servidor comprometido intenta distribuir sin la clave de firma | [`LiveUpdateConfig.requireSignature`](../live-update/config#requiresignature) y `publicKey` |
+| **Integridad**: sumas de comprobación | Corrupción de bits, descargas incompletas y archivos modificados | [`LiveUpdateConfig.checksumAlgorithm`](../live-update/config.md#checksumalgorithm) |
+| **Autenticidad**: firmas | Paquetes que un servidor comprometido intenta distribuir sin la clave de firma | [`LiveUpdateConfig.requireSignature`](../live-update/config.md#requiresignature) y `publicKey` |
 
 La suma comprueba que los bytes descargados coinciden con los metadatos. La firma comprueba que los firmó quien posee la clave privada de confianza. Ambas verificaciones cumplen funciones distintas.
 
@@ -43,7 +43,7 @@ Es una consulta local de la configuración activa; puede mostrarla en diagnósti
 | Campo | Tipo | Descripción |
 |---|---|---|
 | `enforceHttps` | `boolean` | `true` si se rechazan las URL HTTP. |
-| `certificatePinning` | [`CertificatePinning`](./certificate-pinning) | Configuración de pines; `enabled: false` si está desactivada. |
+| `certificatePinning` | [`CertificatePinning`](./certificate-pinning.md) | Configuración de pines; `enabled: false` si está desactivada. |
 | `validateInputs` | `boolean` | Validación de entradas de JavaScript; siempre `true` desde v2. |
 | `secureStorage` | `boolean` | Almacenamiento cifrado por el sistema operativo para configuración sensible; siempre `true` desde v2 y de solo lectura. |
 
@@ -81,7 +81,7 @@ security: { enforceHttps: true }
 
 ### `certificatePinning`
 
-Su valor predeterminado es `{ enabled: false, pins: [] }`. Cuando se activa, el SDK nativo compara los resúmenes `sha256/<base64>` de las claves públicas SPKI de la cadena TLS validada con `pins`. Consulte [Fijación de certificados](./certificate-pinning) para extraer y rotar pines.
+Su valor predeterminado es `{ enabled: false, pins: [] }`. Cuando se activa, el SDK nativo compara los resúmenes `sha256/<base64>` de las claves públicas SPKI de la cadena TLS validada con `pins`. Consulte [Fijación de certificados](./certificate-pinning.md) para extraer y rotar pines.
 
 ### `validateInputs`
 

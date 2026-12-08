@@ -195,7 +195,7 @@ e -l objc -- (void)[[BGTaskScheduler sharedScheduler] _simulateLaunchForTaskWith
 
 ## الخطوة التالية
 
-- [دليل منصة Android](./android).
+- [دليل منصة Android](./android.md).
 - [مرجع SDK ← التحديث الخلفي ← نظرة عامة](/reference/sdk/background-update/overview) لنموذج الجدولة على المنصتين.
 - [مرجع SDK ← تقييم التطبيق ← نظرة عامة](/reference/sdk/app-review/overview) لاختيار موضع استدعاء طلب التقييم.
 

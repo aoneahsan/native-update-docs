@@ -1,7 +1,7 @@
 ---
 title: "دو مرحلہ سائن اِن"
 description: "اپنے Native Update اکاؤنٹ میں دو مرحلہ سائن اِن فعال کریں، دس ریکوری کوڈ محفوظ رکھیں، چاہیں تو براؤزر 7 دن کے لیے یاد رکھیں، اور جانیں کہاں کوڈ پھر بھی ضروری ہے۔ ڈیش بورڈ اور Nova ایڈمن پینل دونوں کے لیے۔"
-tags: [developers, security, two-step sign-in, 2fa]
+topics: [developers, security, two-step sign-in, 2fa]
 keywords: [native-update two-step sign-in, native-update 2fa, authenticator app native update, recovery codes, remember this browser]
 last_update:
   date: 2026-11-22

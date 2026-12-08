@@ -104,7 +104,7 @@ SHA-256 哈希证明传输完整性；RSA-SHA256 签名证明来源真实性。�
 
 ## 继续阅读
 
-- [安全模型](./security-model)：完整的三层安全架构。
+- [安全模型](./security-model.md)：完整的三层安全架构。
 - [SDK 参考 → 安全 → 证书固定](/reference/sdk/security/certificate-pinning)：在更新包完整性之外增加传输层检查。
 - [在不中断现有更新的情况下轮换签名密钥](/how-to/rotate-signing-keys)：密钥管理的运维实践。
 

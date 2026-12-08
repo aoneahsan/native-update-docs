@@ -14,11 +14,11 @@ last_update:
 
 Use this page to get the mental model. Follow the linked pages for the full reference:
 
-- [Methods](./methods) — every public method with TypeScript signature, parameters, return value, errors, and examples
-- [Types](./types) — `BundleInfo`, `SyncOptions`, `SyncResult`, `DownloadOptions`, and the rest
-- [Enums](./enums) — `UpdateStrategy`, `UpdateMode`, `BundleStatus`, `SyncStatus`, `ChecksumAlgorithm`
-- [Events](./events) — `downloadProgress`, `updateStateChanged`
-- [Config](./config) — `LiveUpdateConfig` field-by-field
+- [Methods](./methods.md) — every public method with TypeScript signature, parameters, return value, errors, and examples
+- [Types](./types.md) — `BundleInfo`, `SyncOptions`, `SyncResult`, `DownloadOptions`, and the rest
+- [Enums](./enums.md) — `UpdateStrategy`, `UpdateMode`, `BundleStatus`, `SyncStatus`, `ChecksumAlgorithm`
+- [Events](./events.md) — `downloadProgress`, `updateStateChanged`
+- [Config](./config.md) — `LiveUpdateConfig` field-by-field
 
 ## When to use Live Update
 
@@ -45,7 +45,7 @@ stateDiagram-v2
     Active --> [*]: reset() rolls back to the original
 ```
 
-Every bundle on a device is in one of five states (formal definitions on the [Enums](./enums#bundlestatus) page). Methods either inspect the current state, advance it forward, or roll it back.
+Every bundle on a device is in one of five states (formal definitions on the [Enums](./enums.md#bundlestatus) page). Methods either inspect the current state, advance it forward, or roll it back.
 
 ## The lifecycle in plain English
 
@@ -73,7 +73,7 @@ The 20 methods organise around six concerns:
 
 Three things are non-negotiable in production:
 
-1. **A signed bundle.** Set `requireSignature: true` in [config](./config) and configure `publicKey`. Unsigned bundles are useful in development only.
+1. **A signed bundle.** Set `requireSignature: true` in [config](./config.md) and configure `publicKey`. Unsigned bundles are useful in development only.
 2. **`notifyAppReady()` after first meaningful render.** Without it, the new bundle can be treated as an unsuccessful start and rolled back after repeated failed cold starts.
 3. **HTTPS for `serverUrl`.** Plain HTTP is rejected at startup. iOS App Transport Security would block the request anyway; the plugin gives you the same error on every platform for consistency.
 
@@ -90,7 +90,7 @@ The SDK has no telemetry hooks that ship to a third party.
 
 ### How big can a bundle be?
 
-The default `maxBundleSize` is 100 MB and `maxUncompressedBundleSize` is 500 MB; both can be configured in [Live Update config](./config). Also account for your users' network conditions when deciding what belongs in an OTA release.
+The default `maxBundleSize` is 100 MB and `maxUncompressedBundleSize` is 500 MB; both can be configured in [Live Update config](./config.md). Also account for your users' network conditions when deciding what belongs in an OTA release.
 
 ### Can I push native code via Live Update?
 
@@ -113,7 +113,7 @@ The SDK does not enforce a channel name list. Common conventions: `production`, 
 
 ### Can I update on emulators / simulators?
 
-Set `allowEmulator: true` in the [config](./config) when testing in an emulator or simulator. It is `false` by default.
+Set `allowEmulator: true` in the [config](./config.md) when testing in an emulator or simulator. It is `false` by default.
 
 ---
 

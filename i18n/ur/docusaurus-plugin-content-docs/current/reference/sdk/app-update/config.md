@@ -44,7 +44,7 @@ Android bridge اندرونی ترتیب محفوظ کرتا ہے، مگر updat
 
 ایپ کھلنے یا دوبارہ سامنے آنے پر `getAppUpdateInfo()` خود چلائیں۔ نئی binary لازمی ہو تو اپنی ایپ میں یہ شرط نافذ کریں اور Play اجازت دے تو `performImmediateUpdate()`، ورنہ درست اسٹور ID کے ساتھ `openAppStore({ appId })` دکھائیں۔ صرف اوپر کی فیلڈز لازمی اپ ڈیٹ کی پابندی نہیں بناتیں۔
 
-[App Update طریقے](./methods) اور [update strategies](../../../concepts/update-strategies-compared) دیکھیں۔
+[App Update طریقے](./methods.md) اور [update strategies](../../../concepts/update-strategies-compared.md) دیکھیں۔
 
 ## دیکھ بھال
 

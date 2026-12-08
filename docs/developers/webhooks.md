@@ -1,7 +1,7 @@
 ---
 title: Webhooks
 description: Native Update sends a signed POST to your own server each time a build, an app or an app key changes. Every event with a sample payload, signature checks in Node and PHP, retries, pausing and the addresses that are refused.
-tags: [developers, webhooks, standard webhooks]
+topics: [developers, webhooks, standard webhooks]
 keywords: [native-update webhooks, ota webhook, build rolled out webhook, standard webhooks verify node, standard webhooks verify php]
 last_update:
   date: 2026-11-22

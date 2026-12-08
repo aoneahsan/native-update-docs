@@ -43,4 +43,4 @@ Cada resposta de um assistente conta uma vez na cota mensal de IA do seu plano. 
 
 Estes são os números atuais. A equipe Native Update define a cota de cada plano e pode alterá-la. Os valores exibidos no seu painel são sempre os vigentes.
 
-Um rascunho ou resposta roda como tarefa em fila e aparece na [página de tarefas](./jobs) durante a execução.
+Um rascunho ou resposta roda como tarefa em fila e aparece na [página de tarefas](./jobs.md) durante a execução.

@@ -28,7 +28,7 @@ getAppUpdateInfo(): Promise<AppUpdateInfo>
 
 یہ واحد read-only کال ہے۔ یہ بتاتی ہے کہ اسٹور اپ ڈیٹ دستیاب ہے یا نہیں، کون سے flows کی اجازت ہے، اور flexible download جاری ہو تو اس کی پیش رفت کیا ہے۔
 
-**نتیجہ:** [`AppUpdateInfo`](./types#appupdateinfo) — `updateAvailable`، `currentVersion` اور پلیٹ فارم کے مطابق اختیاری فیلڈز۔ Android میں `availableVersion`، Play کا ورژن **کوڈ** ہے؛ iOS میں یہ Apple کی فہرست سے ملی ورژن اسٹرنگ ہے۔
+**نتیجہ:** [`AppUpdateInfo`](./types.md#appupdateinfo) — `updateAvailable`، `currentVersion` اور پلیٹ فارم کے مطابق اختیاری فیلڈز۔ Android میں `availableVersion`، Play کا ورژن **کوڈ** ہے؛ iOS میں یہ Apple کی فہرست سے ملی ورژن اسٹرنگ ہے۔
 
 **خرابی:** Play یا App Store کی تلاش ناکام ہو تو `UPDATE_CHECK_FAILED`۔ Android پر Play اپ ڈیٹ نہ ملے تو `updateAvailable: false` لوٹتا ہے۔
 
@@ -75,7 +75,7 @@ if (info.updateAvailable && info.immediateUpdateAllowed && info.updatePriority >
 startFlexibleUpdate(): Promise<void>
 ```
 
-Google Play کا **پس منظر میں download** والا flow شروع کرتا ہے۔ صارف چھوٹا Play dialog قبول کرتا ہے، پھر ایپ استعمال کرتے ہوئے download جاری رہتا ہے۔ مکمل ہونے پر SDK [`appUpdateReady`](./events#appupdateready) event بھیجتا ہے؛ پھر [`completeFlexibleUpdate()`](#completeflexibleupdate) کال کریں۔ Progress UI کے لیے [`appUpdateProgress`](./events#appupdateprogress) سنیں۔
+Google Play کا **پس منظر میں download** والا flow شروع کرتا ہے۔ صارف چھوٹا Play dialog قبول کرتا ہے، پھر ایپ استعمال کرتے ہوئے download جاری رہتا ہے۔ مکمل ہونے پر SDK [`appUpdateReady`](./events.md#appupdateready) event بھیجتا ہے؛ پھر [`completeFlexibleUpdate()`](#completeflexibleupdate) کال کریں۔ Progress UI کے لیے [`appUpdateProgress`](./events.md#appupdateprogress) سنیں۔
 
 iOS پر مقامی پل یہ method مسترد کرتا ہے، کیونکہ App Store میں Play والا flexible flow نہیں ہوتا۔ ویب deployment کے لیے اسے استعمال نہ کریں۔
 
@@ -103,7 +103,7 @@ await NativeUpdate.startFlexibleUpdate();
 completeFlexibleUpdate(): Promise<void>
 ```
 
-مکمل ڈاؤن لوڈ شدہ APK لگا کر ایپ دوبارہ کھولتا ہے۔ صرف [`appUpdateReady`](./events#appupdateready) کے بعد کال کریں۔
+مکمل ڈاؤن لوڈ شدہ APK لگا کر ایپ دوبارہ کھولتا ہے۔ صرف [`appUpdateReady`](./events.md#appupdateready) کے بعد کال کریں۔
 
 **خرابیاں:** iOS/web پر `PLATFORM_NOT_SUPPORTED`، کوئی flexible update ڈاؤن لوڈ نہ ہوئی ہو تو `UPDATE_NOT_AVAILABLE`، اور Play تنصیب مکمل نہ کر سکے تو `UPDATE_FAILED`۔
 
@@ -121,7 +121,7 @@ await NativeUpdate.completeFlexibleUpdate();
 openAppStore(options?: OpenAppStoreOptions): Promise<void>
 ```
 
-مقامی پلیٹ فارم پر ایپ کا اسٹور صفحہ کھولتا ہے۔ Android پہلے نصب شدہ ایپ کا package name لیتا ہے۔ iOS کے لیے `options.appId`، [ترتیب](./config) میں `storeUrl.ios`، یا Info.plist میں `AppStoreId` کی قابلِ استعمال قدر درکار ہے۔
+مقامی پلیٹ فارم پر ایپ کا اسٹور صفحہ کھولتا ہے۔ Android پہلے نصب شدہ ایپ کا package name لیتا ہے۔ iOS کے لیے `options.appId`، [ترتیب](./config.md) میں `storeUrl.ios`، یا Info.plist میں `AppStoreId` کی قابلِ استعمال قدر درکار ہے۔
 
 | Parameter | Type | ضروری؟ | وضاحت |
 |---|---|---|---|
@@ -147,10 +147,10 @@ iOS پر `itms-apps://` صفحہ کھلتا ہے، اور ضرورت پر HTTPS 
 | `UPDATE_NOT_AVAILABLE` | `completeFlexibleUpdate()`، Play کا download مکمل ہونے سے پہلے چلی | `appUpdateReady` کا انتظار کریں۔ |
 | `UPDATE_FAILED` | Play اپ ڈیٹ شروع یا مکمل نہ کر سکا | خرابی بتائیں اور `openAppStore()` کا راستہ دیں۔ |
 | `PLATFORM_NOT_SUPPORTED` | iOS پر `startFlexibleUpdate()` یا `completeFlexibleUpdate()` چلی | iOS تنصیب کے لیے `openAppStore()` استعمال کریں۔ |
-| `APP_ID_REQUIRED` | iOS App Store ID کے بغیر اسٹور کھولنا چاہا | [ترتیب](./config) میں `appStoreId` دیں۔ |
+| `APP_ID_REQUIRED` | iOS App Store ID کے بغیر اسٹور کھولنا چاہا | [ترتیب](./config.md) میں `appStoreId` دیں۔ |
 | `OPEN_STORE_FAILED` | ڈیوائس اسٹور صفحہ نہ کھول سکی | اسٹور URL بطور متبادل دکھائیں۔ |
 
-[error code حوالہ](../security/error-codes) میں SDK کی عوامی enum درج ہے۔ مقامی پل کے رد ہونے والے calls میں اوپر دیے گئے codes بھی آ سکتے ہیں۔
+[error code حوالہ](../security/error-codes.md) میں SDK کی عوامی enum درج ہے۔ مقامی پل کے رد ہونے والے calls میں اوپر دیے گئے codes بھی آ سکتے ہیں۔
 
 ---
 

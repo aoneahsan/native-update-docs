@@ -101,7 +101,7 @@ npx native-update bundle sign ./update-bundles/bundle-1.0.0-*.zip --key ./keys/p
 # Suba desde el dashboard o mediante POST /api/v1/bundles/upload.
 ```
 
-La guía [Integrar con CI/CD](./ci-cd-github-actions) muestra cómo automatizarlos.
+La guía [Integrar con CI/CD](./ci-cd-github-actions.md) muestra cómo automatizarlos.
 
 ## 6. Transición gradual y retirada de CodePush
 

@@ -2,7 +2,7 @@
 title: Native Update для разработчиков
 sidebar_label: Обзор
 description: Управляйте приложениями, сборками и развёртыванием Native Update вне панели управления через токен и API, приложение ИИ вроде Claude или ChatGPT либо вебхуки на свой сервер.
-tags: [developers, api, mcp, webhooks, two-step sign-in]
+topics: [developers, api, mcp, webhooks, two-step sign-in]
 keywords: [API Native Update, MCP Native Update, вебхуки Native Update, автоматизация развёртывания OTA, CI для OTA Capacitor]
 last_update:
   date: 2026-11-22

@@ -131,7 +131,7 @@ interface AppUpdateFailedEvent {
 
 ## `appUpdateNotificationClicked`
 
-[Background Updates](../background-update/overview) में अपडेट सूचना चालू हो और उपयोगकर्ता SDK की सिस्टम सूचना दबाए तो आता है। payload खाली है; इवेंट ही संकेत है।
+[Background Updates](../background-update/overview.md) में अपडेट सूचना चालू हो और उपयोगकर्ता SDK की सिस्टम सूचना दबाए तो आता है। payload खाली है; इवेंट ही संकेत है।
 
 ## `appUpdateInstallClicked`
 

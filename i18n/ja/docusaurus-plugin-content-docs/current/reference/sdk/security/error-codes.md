@@ -75,7 +75,7 @@ try {
 | `CHECKSUM_ERROR` | `'CHECKSUM_ERROR'` | 計算したチェックサムが期待値と異なる。 | バンドルを再署名してアップロードし直し、途中のキャッシュやプロキシを調べます。 |
 | `SIGNATURE_ERROR` | `'SIGNATURE_ERROR'` | 公開鍵で署名済みバンドルのバイト列を検証できなかった。 | 初期化時の公開鍵と `bundle sign` の秘密鍵が対応するか確認します。 |
 | `INSECURE_URL` | `'INSECURE_URL'` | ダウンロードメソッドへ HTTPS ではない URL を渡した。 | HTTPS を使います。iOS の App Transport Security も平文 HTTP を拒否します。 |
-| `INVALID_CERTIFICATE` | `'INVALID_CERTIFICATE'` | TLS 証明書のピンまたはチェーン検証に失敗した。 | 証明書を更新し、ピンを見直します。[証明書ピンニング](./certificate-pinning)を参照してください。 |
+| `INVALID_CERTIFICATE` | `'INVALID_CERTIFICATE'` | TLS 証明書のピンまたはチェーン検証に失敗した。 | 証明書を更新し、ピンを見直します。[証明書ピンニング](./certificate-pinning.md)を参照してください。 |
 | `PATH_TRAVERSAL` | `'PATH_TRAVERSAL'` | ZIP 項目がインストール先の外へ出ようとした（例：`../../etc/passwd`）。 | 不正な入力として監視へ通知します。バンドルは書き込み前に拒否されます。 |
 
 ---

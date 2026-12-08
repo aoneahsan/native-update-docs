@@ -18,15 +18,15 @@ You do not need a global install. The CLI ships in the `native-update` package's
 
 | You want to… | Command | Notes |
 |---|---|---|
-| Scaffold a `native-update.config.js` file with prompts | [`init`](./init) | Interactive — asks for app ID, server URL, app API key, and channel |
-| Generate an RSA keypair for bundle signing | [`keys generate`](./keys-generate) | Writes timestamped `private-*.pem` + `public-*.pem` |
-| Package `./dist` or `./www` into a signed-ready ZIP + metadata JSON | [`bundle create`](./bundle-create) | SHA-256 checksum, version + channel + arbitrary metadata |
-| Sign a bundle with a private key | [`bundle sign`](./bundle-sign) | RSA-SHA256, emits a `.sig` JSON sidecar |
-| Verify a signature with a public key (CI safety net) | [`bundle verify`](./bundle-verify) | Exits 1 if signature is invalid |
-| Upload and publish a signed bundle to the hosted backend | [`deploy`](./deploy) | Supports rollout percentage and waiting for processing |
-| Run a small Express server that serves generated bundles locally | [`server start`](./server-start) | For inspecting files and metadata; it is not a v5 device update backend |
-| Read deployment stats once from a backend that serves `/api/stats` | [`monitor`](./monitor) | One read, then exit |
-| Write a self-hosted Express update server for your own HTTPS host | [`backend create`](./backend-create) | One app, one device key, bundles on disk |
+| Scaffold a `native-update.config.js` file with prompts | [`init`](./init.md) | Interactive — asks for app ID, server URL, app API key, and channel |
+| Generate an RSA keypair for bundle signing | [`keys generate`](./keys-generate.md) | Writes timestamped `private-*.pem` + `public-*.pem` |
+| Package `./dist` or `./www` into a signed-ready ZIP + metadata JSON | [`bundle create`](./bundle-create.md) | SHA-256 checksum, version + channel + arbitrary metadata |
+| Sign a bundle with a private key | [`bundle sign`](./bundle-sign.md) | RSA-SHA256, emits a `.sig` JSON sidecar |
+| Verify a signature with a public key (CI safety net) | [`bundle verify`](./bundle-verify.md) | Exits 1 if signature is invalid |
+| Upload and publish a signed bundle to the hosted backend | [`deploy`](./deploy.md) | Supports rollout percentage and waiting for processing |
+| Run a small Express server that serves generated bundles locally | [`server start`](./server-start.md) | For inspecting files and metadata; it is not a v5 device update backend |
+| Read deployment stats once from a backend that serves `/api/stats` | [`monitor`](./monitor.md) | One read, then exit |
+| Write a self-hosted Express update server for your own HTTPS host | [`backend create`](./backend-create.md) | One app, one device key, bundles on disk |
 
 ## Installing the CLI
 
@@ -76,7 +76,7 @@ npx native-update bundle sign  ./update-bundles/bundle-1.4.0-*.zip --key ./keys/
 npx native-update bundle verify ./update-bundles/bundle-1.4.0-*.signed.zip --key ./keys/public-*.pem
 ```
 
-After step 2, run [`npx native-update deploy`](./deploy) for the hosted backend, or upload the signed ZIP and `.sig` sidecar through your own backend's release flow. The device-side SDK takes over after publishing.
+After step 2, run [`npx native-update deploy`](./deploy.md) for the hosted backend, or upload the signed ZIP and `.sig` sidecar through your own backend's release flow. The device-side SDK takes over after publishing.
 
 ## Exit codes
 
@@ -116,7 +116,7 @@ This is the most-asked support question, so it lives in the overview:
 - **The `deploy` command uploads to the hosted backend.** It accepts a bundle and optional signature, then creates the release. The separate `bundle create`, `sign`, and `verify` commands work locally.
 - **It does not call the device-side SDK.** Methods like `NativeUpdate.checkForUpdate()` only exist on a real device or browser; the CLI runs on Node.
 - **It does not edit your `AndroidManifest.xml` or `Info.plist`.** Platform setup is in the [platform guides](/platforms/android) — `init` only writes the JS-side config.
-- **`backend create` does not build a multi-app service.** Its server answers the update check for one app with one device key, from one process; accounts, rollout percentages and delta patches belong to the hosted service. See the [`backend create`](./backend-create) page.
+- **`backend create` does not build a multi-app service.** Its server answers the update check for one app with one device key, from one process; accounts, rollout percentages and delta patches belong to the hosted service. See the [`backend create`](./backend-create.md) page.
 
 ## FAQ
 

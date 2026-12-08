@@ -84,11 +84,11 @@ OTA também permite preparar a atualização antes da aplicação: o pacote já 
 
 Esta página apresenta o modelo conceitual. Para se aprofundar:
 
-- [Integridade e assinatura dos pacotes](./bundle-integrity-and-signing) — o que as camadas SHA-256 e RSA-SHA256 protegem.
-- [Comparação das estratégias de atualização](./update-strategies-compared) — imediata, em segundo plano e manual.
-- [Arquitetura](./architecture) — diagramas que mostram como os cinco componentes se conectam.
-- [Modelo de segurança](./security-model) — o modelo de ameaças e seu escopo.
-- [Filosofia de tratamento de erros](./error-handling-philosophy) — por que o SDK tolera falhas de análise de uso, mas rejeita assinaturas inválidas.
+- [Integridade e assinatura dos pacotes](./bundle-integrity-and-signing.md) — o que as camadas SHA-256 e RSA-SHA256 protegem.
+- [Comparação das estratégias de atualização](./update-strategies-compared.md) — imediata, em segundo plano e manual.
+- [Arquitetura](./architecture.md) — diagramas que mostram como os cinco componentes se conectam.
+- [Modelo de segurança](./security-model.md) — o modelo de ameaças e seu escopo.
+- [Filosofia de tratamento de erros](./error-handling-philosophy.md) — por que o SDK tolera falhas de análise de uso, mas rejeita assinaturas inválidas.
 
 ## Mantido por
 

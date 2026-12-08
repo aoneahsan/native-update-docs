@@ -102,7 +102,7 @@ npx native-update keys generate --type rsa --size 4096
 # 3. Import the config wherever you boot the plugin in your app
 ```
 
-`--backend express` دینے پر CLI، `npx native-update backend create express` کی تجویز بھی دیتا ہے، جو چلتا ہوا اپنا اپ ڈیٹ سرور لکھتا ہے۔ اس کا سیٹ اپ [backend create](./backend-create) کے صفحے پر ہے۔
+`--backend express` دینے پر CLI، `npx native-update backend create express` کی تجویز بھی دیتا ہے، جو چلتا ہوا اپنا اپ ڈیٹ سرور لکھتا ہے۔ اس کا سیٹ اپ [backend create](./backend-create.md) کے صفحے پر ہے۔
 
 ## نوٹس اور حدود
 

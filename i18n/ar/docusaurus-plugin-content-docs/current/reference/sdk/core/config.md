@@ -10,7 +10,7 @@ last_update:
 
 # النواة — إعدادات `PluginInitConfig`
 
-`PluginInitConfig` كائن إعدادات مسطّح يمرر إلى [`NativeUpdate.initialize()`](./lifecycle#initialize). تمتد حقوله إلى اتصال الخادم والأمان وLive Update وApp Update ومسار المراجعة الاحتياطي. حقول TypeScript اختيارية، لكن مسار التحديث المستضاف العامل يحتاج `appId` و`serverUrl` و`apiKey` ومفتاح التوقيع العام `publicKey`.
+`PluginInitConfig` كائن إعدادات مسطّح يمرر إلى [`NativeUpdate.initialize()`](./lifecycle.md#initialize). تمتد حقوله إلى اتصال الخادم والأمان وLive Update وApp Update ومسار المراجعة الاحتياطي. حقول TypeScript اختيارية، لكن مسار التحديث المستضاف العامل يحتاج `appId` و`serverUrl` و`apiKey` ومفتاح التوقيع العام `publicKey`.
 
 ```typescript
 import type { PluginInitConfig } from 'native-update';
@@ -82,7 +82,7 @@ UUID الذي يصدره خادم Native Update للتطبيق. يحدد الت�
 
 ## سلوك Live Update
 
-تضبط هذه الحقول المسطحة المسار عند تمريرها إلى `initialize()`. ويمكن تمرير [`LiveUpdateConfig`](../live-update/config) منفصلًا عبر `configure({ liveUpdate: ... })` قبل التهيئة.
+تضبط هذه الحقول المسطحة المسار عند تمريرها إلى `initialize()`. ويمكن تمرير [`LiveUpdateConfig`](../live-update/config.md) منفصلًا عبر `configure({ liveUpdate: ... })` قبل التهيئة.
 
 ### `channel`
 
@@ -132,7 +132,7 @@ UUID الذي يصدره خادم Native Update للتطبيق. يحدد الت�
 | مطلوب | لا |
 | الافتراضي | `true` |
 
-التحديثات الموقعة هي الافتراضية. يتطلب تعطيلها أيضًا `allowUnsignedDevelopmentUpdates: true`، وتتجاهل النسخ الأصلية الإنتاجية هذا الاستثناء التطويري. راجع [`LiveUpdateConfig.requireSignature`](../live-update/config#requiresignature).
+التحديثات الموقعة هي الافتراضية. يتطلب تعطيلها أيضًا `allowUnsignedDevelopmentUpdates: true`، وتتجاهل النسخ الأصلية الإنتاجية هذا الاستثناء التطويري. راجع [`LiveUpdateConfig.requireSignature`](../live-update/config.md#requiresignature).
 
 ### `checksumAlgorithm`
 
@@ -142,7 +142,7 @@ UUID الذي يصدره خادم Native Update للتطبيق. يحدد الت�
 | مطلوب | لا |
 | الافتراضي | `'SHA-256'` |
 
-راجع [`ChecksumAlgorithm`](../live-update/enums#checksumalgorithm).
+راجع [`ChecksumAlgorithm`](../live-update/enums.md#checksumalgorithm).
 
 ### `publicKey`
 
@@ -258,11 +258,11 @@ UUID الذي يصدره خادم Native Update للتطبيق. يحدد الت�
 
 | | |
 |---|---|
-| النوع | [`SecurityConfig`](../security/overview) |
+| النوع | [`SecurityConfig`](../security/overview.md) |
 | مطلوب | لا |
 | الافتراضي | `{ enforceHttps: true, validateInputs: true }` |
 
-إعدادات أمان متداخلة. راجع [الأمان — نظرة عامة](../security/overview).
+إعدادات أمان متداخلة. راجع [الأمان — نظرة عامة](../security/overview.md).
 
 ---
 
@@ -300,7 +300,7 @@ UUID الذي يصدره خادم Native Update للتطبيق. يحدد الت�
 | مطلوب | نعم لتحديث التطبيق ومراجعته على iOS |
 | الافتراضي | — |
 
-معرّف App Store الرقمي لنسخة iOS. راجع [`AppUpdateConfig.appStoreId`](../app-update/config).
+معرّف App Store الرقمي لنسخة iOS. راجع [`AppUpdateConfig.appStoreId`](../app-update/config.md).
 
 ### `packageName`
 
@@ -310,7 +310,7 @@ UUID الذي يصدره خادم Native Update للتطبيق. يحدد الت�
 | مطلوب | نعم لتحديث التطبيق ومراجعته على Android |
 | الافتراضي | لا يوجد؛ اضبط اسم حزمة Android لمسارات المتجر |
 
-اسم حزمة بنمط Java. راجع [`AppUpdateConfig.packageName`](../app-update/config).
+اسم حزمة بنمط Java. راجع [`AppUpdateConfig.packageName`](../app-update/config.md).
 
 ### `webReviewUrl`
 
@@ -320,7 +320,7 @@ UUID الذي يصدره خادم Native Update للتطبيق. يحدد الت�
 | مطلوب | موصى به لتغطية المنصات |
 | الافتراضي | — |
 
-عنوان مراجعة احتياطي للمنصات التي لا تملك واجهة مراجعة أصلية. راجع [`AppReviewConfig.webReviewUrl`](../app-review/config#webreviewurl).
+عنوان مراجعة احتياطي للمنصات التي لا تملك واجهة مراجعة أصلية. راجع [`AppReviewConfig.webReviewUrl`](../app-review/config.md#webreviewurl).
 
 ---
 

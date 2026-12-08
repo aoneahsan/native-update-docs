@@ -33,12 +33,12 @@ import type {
 
 ## `SyncOptions`
 
-وسيط اختياري لـ[`sync()`](./methods#syncoptions). تختار `channel` قناة هذا الفحص؛ تُقبل `updateMode` للتوافق لكنها لا تجعل `sync()` يثبّت حزمة على Android أوiOS.
+وسيط اختياري لـ[`sync()`](./methods.md#syncoptions). تختار `channel` قناة هذا الفحص؛ تُقبل `updateMode` للتوافق لكنها لا تجعل `sync()` يثبّت حزمة على Android أوiOS.
 
 | الحقل | النوع | مطلوب | الوصف |
 |---|---|---|---|
 | `channel` | `string` | لا | يتجاوز القناة المضبوطة لهذا الفحص وحده. |
-| `updateMode` | [`UpdateMode`](./enums#updatemode) | لا | يتجاوز `updateStrategy` لهذا الفحص وحده. |
+| `updateMode` | [`UpdateMode`](./enums.md#updatemode) | لا | يتجاوز `updateStrategy` لهذا الفحص وحده. |
 
 ```typescript
 const opts: SyncOptions = { channel: 'beta', updateMode: UpdateMode.IMMEDIATE };
@@ -48,11 +48,11 @@ const opts: SyncOptions = { channel: 'beta', updateMode: UpdateMode.IMMEDIATE };
 
 ## `SyncResult`
 
-نتيجة [`sync()`](./methods#syncoptions). الحقل `status` هو المؤشر الرئيسي.
+نتيجة [`sync()`](./methods.md#syncoptions). الحقل `status` هو المؤشر الرئيسي.
 
 | الحقل | النوع | مطلوب | الوصف |
 |---|---|---|---|
-| `status` | [`SyncStatus`](./enums#syncstatus) | نعم | إحدى `UP_TO_DATE` أو`UPDATE_AVAILABLE` أو`UPDATE_INSTALLED` أو`ERROR`. |
+| `status` | [`SyncStatus`](./enums.md#syncstatus) | نعم | إحدى `UP_TO_DATE` أو`UPDATE_AVAILABLE` أو`UPDATE_INSTALLED` أو`ERROR`. |
 | `version` | `string` | لا | إصدار الحزمة الجديدة عند انطباقه. |
 | `description` | `string` | لا | ملاحظات الإصدار من الخادم. |
 | `mandatory` | `boolean` | لا | `true` إذا عدّ الخادم التحديث إلزاميًا. |
@@ -67,7 +67,7 @@ const result: SyncResult = await NativeUpdate.sync();
 
 ## `DownloadOptions`
 
-وسيط مطلوب لـ[`download()`](./methods#downloadoptions) عندما تريد التحكم الكامل في الحزمة المختارة، مثل مصدر CDN خارجي.
+وسيط مطلوب لـ[`download()`](./methods.md#downloadoptions) عندما تريد التحكم الكامل في الحزمة المختارة، مثل مصدر CDN خارجي.
 
 | الحقل | النوع | مطلوب | الوصف |
 |---|---|---|---|
@@ -82,7 +82,7 @@ const result: SyncResult = await NativeUpdate.sync();
 
 ## `DownloadUpdateOptions`
 
-وسيط اختياري لـ[`downloadUpdate()`](./methods#downloadupdateoptions). إذا لم تمرّر شيئًا، تُنزّل أحدث نسخة في القناة المضبوطة.
+وسيط اختياري لـ[`downloadUpdate()`](./methods.md#downloadupdateoptions). إذا لم تمرّر شيئًا، تُنزّل أحدث نسخة في القناة المضبوطة.
 
 | الحقل | النوع | مطلوب | الوصف |
 |---|---|---|---|
@@ -105,7 +105,7 @@ const result: SyncResult = await NativeUpdate.sync();
 | `path` | `string` | نعم | مسار مجلد الحزمة المفكوكة على الجهاز. |
 | `downloadTime` | `number` | نعم | وقت انتهاء التنزيل بالمللي ثانية منذ Unix epoch. |
 | `size` | `number` | نعم | حجم الحزمة بالبايت. |
-| `status` | [`BundleStatus`](./enums#bundlestatus) | نعم | `PENDING` أو`DOWNLOADING` أو`READY` أو`ACTIVE` أو`FAILED`. |
+| `status` | [`BundleStatus`](./enums.md#bundlestatus) | نعم | `PENDING` أو`DOWNLOADING` أو`READY` أو`ACTIVE` أو`FAILED`. |
 | `checksum` | `string` | نعم | مجموع التحقق المثبت للحزمة على القرص. |
 | `signature` | `string` | لا | يظهر إذا كانت الحزمة موقعة. |
 | `verified` | `boolean` | نعم | `true` عند نجاح فحص المجموع والتوقيع عند طلبه. |
@@ -131,7 +131,7 @@ const current: BundleInfo = await NativeUpdate.current();
 
 ## `DeleteOptions`
 
-وسيط [`delete()`](./methods#deleteoptions). حدّد حقلًا واحدًا على الأقل؛ الكائن الفارغ لا يفعل شيئًا.
+وسيط [`delete()`](./methods.md#deleteoptions). حدّد حقلًا واحدًا على الأقل؛ الكائن الفارغ لا يفعل شيئًا.
 
 | الحقل | النوع | مطلوب | الوصف |
 |---|---|---|---|
@@ -143,7 +143,7 @@ const current: BundleInfo = await NativeUpdate.current();
 
 ## `LatestVersion`
 
-نتيجة [`getLatest()`](./methods#getlatest). لا تُملأ الحقول الأخرى غير `available` إلا عند وجود تحديث.
+نتيجة [`getLatest()`](./methods.md#getlatest). لا تُملأ الحقول الأخرى غير `available` إلا عند وجود تحديث.
 
 | الحقل | النوع | مطلوب | الوصف |
 |---|---|---|---|
@@ -164,7 +164,7 @@ const current: BundleInfo = await NativeUpdate.current();
 
 ## `CheckForUpdateResult`
 
-نتيجة [`checkForUpdate()`](./methods#checkforupdate). تضيف `currentVersion` لتعرض «X ← Y» دون استدعاء آخر.
+نتيجة [`checkForUpdate()`](./methods.md#checkforupdate). تضيف `currentVersion` لتعرض «X ← Y» دون استدعاء آخر.
 
 | الحقل | النوع | مطلوب | الوصف |
 |---|---|---|---|
@@ -197,7 +197,7 @@ const current: BundleInfo = await NativeUpdate.current();
 
 ## `ValidateOptions`
 
-وسيط [`validateUpdate()`](./methods#validateupdateoptions)، ويفيد في إعادة فحص حزمة مخزنة بين التنزيل والتطبيق.
+وسيط [`validateUpdate()`](./methods.md#validateupdateoptions)، ويفيد في إعادة فحص حزمة مخزنة بين التنزيل والتطبيق.
 
 | الحقل | النوع | مطلوب | الوصف |
 |---|---|---|---|
@@ -210,7 +210,7 @@ const current: BundleInfo = await NativeUpdate.current();
 
 ## `ValidationResult`
 
-نتيجة [`validateUpdate()`](./methods#validateupdateoptions). تفصّل `details` نجاح كل فحص لتوضيح الإخفاق الجزئي، مثل نجاح المجموع وفشل التوقيع بسبب مفتاح خاطئ.
+نتيجة [`validateUpdate()`](./methods.md#validateupdateoptions). تفصّل `details` نجاح كل فحص لتوضيح الإخفاق الجزئي، مثل نجاح المجموع وفشل التوقيع بسبب مفتاح خاطئ.
 
 | الحقل | النوع | مطلوب | الوصف |
 |---|---|---|---|

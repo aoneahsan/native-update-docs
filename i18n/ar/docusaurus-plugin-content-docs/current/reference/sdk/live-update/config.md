@@ -104,7 +104,7 @@ apiKey: 'nu_app_…'
 | مطلوب | لا |
 | الافتراضي | `'production'` بحسب عرف الخادم؛ لا يفرض SDK قائمة |
 
-قناة الإصدار التي يتابعها الجهاز. القيم الشائعة `production` و`staging` و`beta` و`dev`. يمكن التبديل أثناء التشغيل عبر [`setChannel()`](./methods#setchannel).
+قناة الإصدار التي يتابعها الجهاز. القيم الشائعة `production` و`staging` و`beta` و`dev`. يمكن التبديل أثناء التشغيل عبر [`setChannel()`](./methods.md#setchannel).
 
 ---
 
@@ -116,7 +116,7 @@ apiKey: 'nu_app_…'
 | مطلوب | لا |
 | الافتراضي | `false` |
 
-باقٍ في النوع للتوافق. يفحص `sync()` على Android وiOS التوفر فقط مهما كانت قيمته. للتثبيت، استدعِ [`checkForUpdate()`](./methods#checkforupdate) ثم [`downloadUpdate()`](./methods#downloadupdateoptions) ثم [`applyUpdate()`](./methods#applyupdatebundleid) صراحة. أبقه `false` واختر موعد التنزيل في تطبيقك.
+باقٍ في النوع للتوافق. يفحص `sync()` على Android وiOS التوفر فقط مهما كانت قيمته. للتثبيت، استدعِ [`checkForUpdate()`](./methods.md#checkforupdate) ثم [`downloadUpdate()`](./methods.md#downloadupdateoptions) ثم [`applyUpdate()`](./methods.md#applyupdatebundleid) صراحة. أبقه `false` واختر موعد التنزيل في تطبيقك.
 
 ---
 
@@ -124,7 +124,7 @@ apiKey: 'nu_app_…'
 
 | | |
 |---|---|
-| النوع | [`UpdateStrategy`](./enums#updatestrategy) |
+| النوع | [`UpdateStrategy`](./enums.md#updatestrategy) |
 | مطلوب | لا |
 | الافتراضي | `'background'` |
 
@@ -160,7 +160,7 @@ apiKey: 'nu_app_…'
 
 | | |
 |---|---|
-| النوع | [`ChecksumAlgorithm`](./enums#checksumalgorithm) |
+| النوع | [`ChecksumAlgorithm`](./enums.md#checksumalgorithm) |
 | مطلوب | لا |
 | الافتراضي | `'SHA-256'` |
 
@@ -196,7 +196,7 @@ apiKey: 'nu_app_…'
 
 | | |
 |---|---|
-| النوع | [`InstallMode`](./enums#updatemode) |
+| النوع | [`InstallMode`](./enums.md#updatemode) |
 | مطلوب | لا |
 | الافتراضي | `'immediate'` |
 
@@ -208,7 +208,7 @@ apiKey: 'nu_app_…'
 
 | | |
 |---|---|
-| النوع | [`InstallMode`](./enums#updatemode) |
+| النوع | [`InstallMode`](./enums.md#updatemode) |
 | مطلوب | لا |
 | الافتراضي | `'on_next_restart'` |
 

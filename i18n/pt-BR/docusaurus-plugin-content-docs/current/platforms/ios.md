@@ -203,7 +203,7 @@ e -l objc -- (void)[[BGTaskScheduler sharedScheduler] _simulateLaunchForTaskWith
 
 ## Próximos passos {#next-steps}
 
-- Leia o [guia da plataforma Android](./android).
+- Leia o [guia da plataforma Android](./android.md).
 - Consulte a [visão geral das atualizações em segundo plano](/reference/sdk/background-update/overview) para o agendamento nas duas plataformas.
 - Consulte a [referência de avaliações](/reference/sdk/app-review/overview) para o padrão recomendado de chamadas conforme os limites da Apple.
 

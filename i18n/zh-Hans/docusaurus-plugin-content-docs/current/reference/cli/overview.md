@@ -18,15 +18,15 @@ last_update:
 
 | 您想做的事 | 命令 | 说明 |
 |---|---|---|
-| 通过提示生成 `native-update.config.js` | [`init`](./init) | 交互式询问应用 ID、服务器 URL、应用 API 密钥和渠道 |
-| 生成供更新包签名的 RSA 密钥对 | [`keys generate`](./keys-generate) | 写入带时间戳的 `private-*.pem` 和 `public-*.pem` |
-| 将 `./dist` 或 `./www` 打包为 ZIP 和元数据 JSON | [`bundle create`](./bundle-create) | 包含 SHA-256、版本、渠道和额外元数据 |
-| 使用私钥签署更新包 | [`bundle sign`](./bundle-sign) | RSA-SHA256，生成 `.sig` JSON 附属文件 |
-| 使用公钥验证签名 | [`bundle verify`](./bundle-verify) | 签名无效时退出码为 1，适合 CI |
-| 将签名包上传并发布到托管后端 | [`deploy`](./deploy) | 支持灰度比例和等待处理完成 |
-| 运行提供本地更新包的小型 Express 服务器 | [`server start`](./server-start) | 仅供检查文件和元数据，不是 v5 设备更新后端 |
-| 一次性读取实现 `/api/stats` 的后端统计 | [`monitor`](./monitor) | 读取一次后退出 |
-| 为您自己的 HTTPS 主机生成自托管的 Express 更新服务器 | [`backend create`](./backend-create) | 一个应用、一个设备密钥，更新包存于磁盘 |
+| 通过提示生成 `native-update.config.js` | [`init`](./init.md) | 交互式询问应用 ID、服务器 URL、应用 API 密钥和渠道 |
+| 生成供更新包签名的 RSA 密钥对 | [`keys generate`](./keys-generate.md) | 写入带时间戳的 `private-*.pem` 和 `public-*.pem` |
+| 将 `./dist` 或 `./www` 打包为 ZIP 和元数据 JSON | [`bundle create`](./bundle-create.md) | 包含 SHA-256、版本、渠道和额外元数据 |
+| 使用私钥签署更新包 | [`bundle sign`](./bundle-sign.md) | RSA-SHA256，生成 `.sig` JSON 附属文件 |
+| 使用公钥验证签名 | [`bundle verify`](./bundle-verify.md) | 签名无效时退出码为 1，适合 CI |
+| 将签名包上传并发布到托管后端 | [`deploy`](./deploy.md) | 支持灰度比例和等待处理完成 |
+| 运行提供本地更新包的小型 Express 服务器 | [`server start`](./server-start.md) | 仅供检查文件和元数据，不是 v5 设备更新后端 |
+| 一次性读取实现 `/api/stats` 的后端统计 | [`monitor`](./monitor.md) | 读取一次后退出 |
+| 为您自己的 HTTPS 主机生成自托管的 Express 更新服务器 | [`backend create`](./backend-create.md) | 一个应用、一个设备密钥，更新包存于磁盘 |
 
 ## 安装 CLI
 
@@ -76,7 +76,7 @@ npx native-update bundle sign  ./update-bundles/bundle-1.4.0-*.zip --key ./keys/
 npx native-update bundle verify ./update-bundles/bundle-1.4.0-*.signed.zip --key ./keys/public-*.pem
 ```
 
-第 2 步后，使用 [`npx native-update deploy`](./deploy) 发布到托管后端，或按自有后端的流程上传签名 ZIP 与 `.sig`。发布之后由设备端 SDK 接手。
+第 2 步后，使用 [`npx native-update deploy`](./deploy.md) 发布到托管后端，或按自有后端的流程上传签名 ZIP 与 `.sig`。发布之后由设备端 SDK 接手。
 
 ## 退出码
 
@@ -114,7 +114,7 @@ npx native-update bundle verify ./update-bundles/bundle-1.4.0-*.signed.zip --key
 - **`deploy` 会上传到托管后端。**它接收更新包和可选签名，然后创建发布。`bundle create`、`sign` 和 `verify` 则只在本地运行。
 - **不会调用设备端 SDK。**`NativeUpdate.checkForUpdate()` 等方法只在真实设备或浏览器中运行；CLI 运行于 Node。
 - **不会修改 `AndroidManifest.xml` 或 `Info.plist`。**平台设置见[平台指南](/platforms/android)；`init` 只写入 JavaScript 配置。
-- **`backend create` 不会构建多应用服务。**它生成的服务器在一个进程中，用一个设备密钥为一个应用响应更新检测；账户、灰度比例和增量补丁属于托管服务。详见 [`backend create`](./backend-create) 页面。
+- **`backend create` 不会构建多应用服务。**它生成的服务器在一个进程中，用一个设备密钥为一个应用响应更新检测；账户、灰度比例和增量补丁属于托管服务。详见 [`backend create`](./backend-create.md) 页面。
 
 ## 常见问题
 

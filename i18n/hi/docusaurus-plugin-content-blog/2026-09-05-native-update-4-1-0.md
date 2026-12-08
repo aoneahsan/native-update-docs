@@ -2,7 +2,6 @@
 slug: native-update-4-1-0
 title: Native Update 4.1.0
 description: "Native Update 4.1.0 की रिलीज़ जानकारी: स्थानीय रूप से हस्ताक्षरित बंडल हस्ताक्षर सहित भेजा जा सकता है; deploy साथ की .sig फ़ाइल पढ़ता है।"
-tags: [release]
 date: 2026-09-05
 mdx:
   format: md

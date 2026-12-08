@@ -96,7 +96,7 @@ Depois, seu código emite cada gatilho no momento adequado:
 // app's own analytics or storage layer.
 ```
 
-Na implementação nativa atual, `customTriggers` sozinho não faz [`canRequestReview()`](./methods#canrequestreview) esperar esses eventos.
+Na implementação nativa atual, `customTriggers` sozinho não faz [`canRequestReview()`](./methods.md#canrequestreview) esperar esses eventos.
 
 ---
 
@@ -126,7 +126,7 @@ debugMode: import.meta.env.DEV
 | Obrigatório | recomendado para cobrir todas as plataformas |
 | Padrão | — |
 
-URL alternativa para plataformas ou situações sem convite nativo (app web, Huawei sem GMS, iOS com jailbreak e sem StoreKit, dispositivos em modo quiosque). Quando [`requestReview()`](./methods#requestreview) não pode mostrar a folha, o plugin abre essa URL em uma nova aba ou no Safari View Controller.
+URL alternativa para plataformas ou situações sem convite nativo (app web, Huawei sem GMS, iOS com jailbreak e sem StoreKit, dispositivos em modo quiosque). Quando [`requestReview()`](./methods.md#requestreview) não pode mostrar a folha, o plugin abre essa URL em uma nova aba ou no Safari View Controller.
 
 Use o link direto para a tela de avaliação na loja:
 

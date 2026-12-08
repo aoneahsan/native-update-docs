@@ -13,7 +13,7 @@ last_update:
 This walkthrough wires the SDK end-to-end against the hosted service or another HTTPS backend that implements the current update contract. By the end, your Capacitor app will check for updates, download a bundle, verify its signature, and apply it.
 
 :::info Prerequisites
-You have completed [Installation](./installation). You have a working Capacitor 9 project that runs on at least one device or simulator.
+You have completed [Installation](./installation.md). You have a working Capacitor 9 project that runs on at least one device or simulator.
 :::
 
 ## What we are building

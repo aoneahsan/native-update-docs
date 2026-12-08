@@ -106,7 +106,7 @@ Added in 3.3.0, extended to the full app lifecycle in 3.4.0. Everything the dash
 
 **Hosted service.** Sign up at https://nativeupdate.aoneahsan.com. No servers to run; a Free plan and paid plans.
 
-**Your own server (your choice of stack).** The HTTP contract is small enough that an Express / Hono / Fastify / FastAPI / Go-net/http implementation is a same-day exercise. The docs walk through a Node + Express reference server (https://nativeupdate-docs.aoneahsan.com/backend/node-express-minimal), and `native-update backend create express` writes the same server into your project. Switching between the two is a `serverUrl` config change.
+**Your own server (your choice of stack).** The HTTP contract is small enough that an Express / Hono / Fastify / FastAPI / Go-net/http implementation is a same-day exercise. The docs walk through a Node + Express reference server (https://nativeupdate-docs.aoneahsan.com/backend/node-express-minimal/), and `native-update backend create express` writes the same server into your project. Switching between the two is a `serverUrl` config change.
 
 ## Platform requirements
 

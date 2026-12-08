@@ -164,7 +164,7 @@ interface AppUpdateFailedEvent {
 
 ## `appUpdateNotificationClicked`
 
-SDK が表示したシステム通知を利用者がタップしたときに発生します。[バックグラウンド更新](../background-update/overview)と更新通知を有効にした場合に関係します。ペイロードは空で、イベント自体が通知です。
+SDK が表示したシステム通知を利用者がタップしたときに発生します。[バックグラウンド更新](../background-update/overview.md)と更新通知を有効にした場合に関係します。ペイロードは空で、イベント自体が通知です。
 
 ---
 

@@ -2,7 +2,7 @@
 title: ربط Claude أو ChatGPT أو Claude Code أو Cursor
 sidebar_label: تطبيقات الذكاء الاصطناعي (MCP)
 description: اربط تطبيق ذكاء اصطناعي بـ Native Update عبر MCP ليفحص الإصدارات ويغيّر الإتاحة بحسب الأذونات التي تختارها. يتطلب الحذف موافقتك، ويوقف فصل الاتصال وصول التطبيق فورًا.
-tags: [developers, mcp, ai, oauth]
+topics: [developers, mcp, ai, oauth]
 keywords: [Native Update MCP, Claude, ChatGPT, Claude Code, Cursor]
 last_update:
   date: 2026-11-22

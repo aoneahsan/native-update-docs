@@ -44,7 +44,7 @@ Le pont Android conserve la configuration imbriquée, mais Google Play détermin
 
 Appelez `getAppUpdateInfo()` explicitement au démarrage ou à la reprise de l’application. Si une nouvelle version binaire est obligatoire, appliquez cette règle dans votre application et proposez `performImmediateUpdate()` lorsque Play l’autorise, ou `openAppStore({ appId })` avec la bonne destination. Ces champs ne créent pas seuls un blocage des anciennes versions.
 
-Consultez les [méthodes App Update](./methods) et la [comparaison des stratégies](../../../concepts/update-strategies-compared).
+Consultez les [méthodes App Update](./methods.md) et la [comparaison des stratégies](../../../concepts/update-strategies-compared.md).
 
 ## Maintenance
 

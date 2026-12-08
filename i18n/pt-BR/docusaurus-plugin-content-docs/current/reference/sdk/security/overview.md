@@ -10,12 +10,12 @@ last_update:
 
 # Segurança — Visão geral
 
-**A API de segurança do `native-update` expõe as configurações de segurança ativas (`getSecurityInfo()`), permite restringir o transporte por fixação de certificados (`CertificatePinning`) e oferece códigos de erro tipados (`UpdateErrorCode`) para distinguir as falhas.** Assinatura e checksum de pacotes também fazem parte da segurança, mas são configurados em [`LiveUpdateConfig`](../live-update/config), não no bloco de segurança, pois pertencem ao ciclo de vida dos pacotes.
+**A API de segurança do `native-update` expõe as configurações de segurança ativas (`getSecurityInfo()`), permite restringir o transporte por fixação de certificados (`CertificatePinning`) e oferece códigos de erro tipados (`UpdateErrorCode`) para distinguir as falhas.** Assinatura e checksum de pacotes também fazem parte da segurança, mas são configurados em [`LiveUpdateConfig`](../live-update/config.md), não no bloco de segurança, pois pertencem ao ciclo de vida dos pacotes.
 
 Esta página apresenta o modelo geral. Consulte também:
 
-- [Códigos de erro](./error-codes): catálogo completo de `UpdateErrorCode`, seus significados e respostas
-- [Fixação de certificados](./certificate-pinning): tipos `CertificatePinning` e `CertificatePin`, com um exemplo de extração dos hashes
+- [Códigos de erro](./error-codes.md): catálogo completo de `UpdateErrorCode`, seus significados e respostas
+- [Fixação de certificados](./certificate-pinning.md): tipos `CertificatePinning` e `CertificatePin`, com um exemplo de extração dos hashes
 
 ## Modelo em três camadas {#security-model-in-three-layers}
 
@@ -24,8 +24,8 @@ Cada camada protege uma parte diferente e pode ser configurada separadamente:
 | Camada | Proteção | Configuração |
 |---|---|---|
 | **Transporte** (HTTPS e fixação de certificados) | Ataques na rede, como interceptação, sequestro de DNS e Wi-Fi malicioso | [`SecurityConfig.enforceHttps`](#enforcehttps), [`SecurityConfig.certificatePinning`](#certificatepinning) |
-| **Integridade do pacote** (checksum) | Divergência entre os bytes baixados e o checksum nos metadados de atualização | [`LiveUpdateConfig.checksumAlgorithm`](../live-update/config#checksumalgorithm) |
-| **Autenticidade do pacote** (assinatura) | Verificação com a chave de assinatura confiável do aplicativo | [`LiveUpdateConfig.requireSignature`](../live-update/config#requiresignature) e `publicKey` |
+| **Integridade do pacote** (checksum) | Divergência entre os bytes baixados e o checksum nos metadados de atualização | [`LiveUpdateConfig.checksumAlgorithm`](../live-update/config.md#checksumalgorithm) |
+| **Autenticidade do pacote** (assinatura) | Verificação com a chave de assinatura confiável do aplicativo | [`LiveUpdateConfig.requireSignature`](../live-update/config.md#requiresignature) e `publicKey` |
 
 O checksum detecta divergência em relação aos metadados recebidos do backend; por si só, não prova quem escolheu os bytes. Com a verificação de assinatura ativada, a assinatura válida vincula o pacote à chave privada correspondente à chave pública confiável do aplicativo. Se o servidor gerencia a chave de assinatura, ele faz parte desse limite de confiança.
 
@@ -49,7 +49,7 @@ interface SecurityInfo {
 | Campo | Tipo | Descrição |
 |---|---|---|
 | `enforceHttps` | `boolean` | `true` quando URLs HTTP são rejeitadas. |
-| `certificatePinning` | [`CertificatePinning`](./certificate-pinning) | Configuração de hashes fixados; `enabled: false` quando desativada. |
+| `certificatePinning` | [`CertificatePinning`](./certificate-pinning.md) | Configuração de hashes fixados; `enabled: false` quando desativada. |
 | `validateInputs` | `boolean` | Informa a configuração de validação; `true` é o padrão atual, mas não garante que todo valor fornecido foi verificado. |
 | `secureStorage` | `boolean` | Informa a capacidade nativa de armazenamento seguro. O auxiliar Android criptografa com AES-GCM e uma chave AndroidKeyStore antes de gravar nas preferências privadas; iOS tem um auxiliar Keychain. Nem todo estado do SDK usa esses auxiliares. |
 
@@ -97,10 +97,10 @@ security: { enforceHttps: true }
 
 | | |
 |---|---|
-| Tipo | [`CertificatePinning`](./certificate-pinning) |
+| Tipo | [`CertificatePinning`](./certificate-pinning.md) |
 | Padrão | `{ enabled: false, pins: [] }` |
 
-Com `enabled: true`, o SDK nativo compara hashes `sha256/<base64>` das chaves públicas SPKI na cadeia TLS validada com `pins`. Consulte [Fixação de certificados](./certificate-pinning) para extração e rotação.
+Com `enabled: true`, o SDK nativo compara hashes `sha256/<base64>` das chaves públicas SPKI na cadeia TLS validada com `pins`. Consulte [Fixação de certificados](./certificate-pinning.md) para extração e rotação.
 
 ### `validateInputs` {#validateinputs}
 

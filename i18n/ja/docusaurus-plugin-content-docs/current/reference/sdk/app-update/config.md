@@ -44,7 +44,7 @@ Androidブリッジは入れ子の設定を保存しますが、更新の有無�
 
 起動時や復帰時に`getAppUpdateInfo()`を明示的に呼んでください。新しいバイナリが必須なら、ホストアプリでその条件を適用し、Playが許可する場合は`performImmediateUpdate()`、または正しいストアIDを指定した`openAppStore({ appId })`を提示します。上記のフィールドだけで必須更新の制限は作られません。
 
-[アプリ更新のメソッド](./methods)と[更新方法の比較](../../../concepts/update-strategies-compared)も参照してください。
+[アプリ更新のメソッド](./methods.md)と[更新方法の比較](../../../concepts/update-strategies-compared.md)も参照してください。
 
 ## このページの管理
 

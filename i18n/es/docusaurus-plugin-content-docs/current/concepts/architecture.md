@@ -152,8 +152,8 @@ La **versión del backend** cambia cuando usted despliega su servidor o el servi
 
 ## Continúe aquí
 
-- [Cómo funcionan las actualizaciones OTA](./how-ota-updates-work).
-- [Modelo de seguridad](./security-model).
+- [Cómo funcionan las actualizaciones OTA](./how-ota-updates-work.md).
+- [Modelo de seguridad](./security-model.md).
 - [Contrato de API](/backend/api-contract).
 
 ## Mantenimiento

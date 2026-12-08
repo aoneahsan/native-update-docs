@@ -49,7 +49,7 @@ if (update.available) {
 4. استخدم `set({ ...bundle, applyOn: 'next-start' })` للانتقال لاحقًا، أو `applyUpdate()` عندما تكون إعادة التحميل الفورية متوقعة.
 5. استدعِ `notifyAppReady()` بعد عرض التطبيق المحدّث بنجاح، كي يميّز التراجع بعد فشل البدء بين التشغيل السليم والتعطل.
 
-راجع [كيف تعمل تحديثات OTA](./how-ota-updates-work) و[استدعاءات Live Update](/reference/sdk/live-update/methods) و[نظرة عامة على فحوص الخلفية](/reference/sdk/background-update/overview) لدورة الحياة الكاملة.
+راجع [كيف تعمل تحديثات OTA](./how-ota-updates-work.md) و[استدعاءات Live Update](/reference/sdk/live-update/methods) و[نظرة عامة على فحوص الخلفية](/reference/sdk/background-update/overview) لدورة الحياة الكاملة.
 
 ## الصيانة
 

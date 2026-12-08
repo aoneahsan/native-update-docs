@@ -2,7 +2,7 @@
 title: アクセストークンとアプリキー
 sidebar_label: アクセストークン
 description: Native Updateの二種類の認証情報。nu_app_キーはアプリに組み込んで更新確認に使います。nu_pat_アクセストークンはAPIから自分のアプリを管理するためのもので、サーバーやCIの外へ出しません。
-tags: [developers, api, access tokens, app keys, security]
+topics: [developers, api, access tokens, app keys, security]
 keywords: [nu_pat_トークン, nu_app_キー, native-updateアクセストークン, native-update APIキー, CIトークンCapacitor OTA]
 last_update:
   date: 2026-11-22

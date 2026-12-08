@@ -12,7 +12,7 @@ last_update:
 
 **L’API Background Update peut vérifier la disponibilité de nouvelles versions lorsque l’application Capacitor est en arrière-plan ou fermée.** Android utilise `WorkManager` et iOS `BGTaskScheduler`. Le système choisit quand la tâche peut tourner, selon le réseau, la batterie et l’usage de l’appareil. Une notification native peut ensuite signaler une version trouvée.
 
-Cette page donne le principe général. Consultez les [méthodes](./methods), la [configuration](./config) et les [événements](./events) pour les signatures complètes.
+Cette page donne le principe général. Consultez les [méthodes](./methods.md), la [configuration](./config.md) et les [événements](./events.md) pour les signatures complètes.
 
 ## Quand l’utiliser ?
 
@@ -22,7 +22,7 @@ Cette page donne le principe général. Consultez les [méthodes](./methods), la
 | Vérifier seulement sur Wi-Fi avant l’ouverture | Android seulement | `requireWifi: true` impose un réseau non facturé sur Android ; iOS ne l’applique pas. Téléchargez et installez dans un parcours de premier plan. |
 | Signaler une version par notification | Oui | Configurez `notificationPreferences` et demandez `POST_NOTIFICATIONS` sur Android 13 ou plus récent. |
 | Vérifier toutes les 30 secondes | Non | Android impose au moins 15 minutes à la planification périodique ; iOS choisit ses propres créneaux. |
-| Garantir une installation à une heure précise | Non | La planification est opportuniste. Vérifiez aussi au lancement avec [`checkForUpdate()`](../live-update/methods#checkforupdate). |
+| Garantir une installation à une heure précise | Non | La planification est opportuniste. Vérifiez aussi au lancement avec [`checkForUpdate()`](../live-update/methods.md#checkforupdate). |
 
 ## Comportement par plateforme
 
@@ -63,7 +63,7 @@ flowchart TD
 1. Appelez `enableBackgroundUpdates()` au démarrage de l’application. Le SDK conserve la configuration ; un appel par `appId` suffit.
 2. Donnez `checkInterval` en millisecondes et prévoyez des retards. Même `900_000` peut être exécuté plus tard sur Android ; iOS peut attendre plusieurs heures.
 3. Au lancement ou à la reprise, appelez aussi `checkForUpdate()`, puis téléchargez et appliquez explicitement la version au moment adapté.
-4. Avant de dépendre d’une notification, appelez [`requestNotificationPermissions()`](./methods#requestnotificationpermissions) et prévoyez un parcours sans notification si l’accès est refusé.
+4. Avant de dépendre d’une notification, appelez [`requestNotificationPermissions()`](./methods.md#requestnotificationpermissions) et prévoyez un parcours sans notification si l’accès est refusé.
 
 ## Exemple d’intégration
 
@@ -98,7 +98,7 @@ Aucune plateforme ne promet un intervalle fixe. Android peut reporter `WorkManag
 
 ### Puis-je déclencher une vérification immédiate ?
 
-[`triggerBackgroundCheck()`](./methods#triggerbackgroundcheck) demande une vérification. Sur Android, il ajoute une tâche unique à `WorkManager` et retourne avant le résultat. Sur iOS, l’appel attend le contrôle. Pour un bouton « Vérifier les mises à jour » qui attend un résultat immédiat sur les deux plateformes, utilisez `checkForUpdate()`.
+[`triggerBackgroundCheck()`](./methods.md#triggerbackgroundcheck) demande une vérification. Sur Android, il ajoute une tâche unique à `WorkManager` et retourne avant le résultat. Sur iOS, l’appel attend le contrôle. Pour un bouton « Vérifier les mises à jour » qui attend un résultat immédiat sur les deux plateformes, utilisez `checkForUpdate()`.
 
 ### L’autorisation de notification est-elle nécessaire ?
 

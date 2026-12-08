@@ -96,7 +96,7 @@ customTriggers: ['completed_workflow']
 // app's own analytics or storage layer.
 ```
 
-موجودہ native implementation میں صرف `customTriggers` دینے سے [`canRequestReview()`](./methods#canrequestreview) ان واقعات کا انتظار نہیں کرتا۔
+موجودہ native implementation میں صرف `customTriggers` دینے سے [`canRequestReview()`](./methods.md#canrequestreview) ان واقعات کا انتظار نہیں کرتا۔
 
 ---
 
@@ -126,7 +126,7 @@ debugMode: import.meta.env.DEV
 | لازمی | کئی پلیٹ فارم کے لیے تجویز کردہ |
 | ابتدائی قدر | — |
 
-جہاں native prompt دستیاب نہ ہو (web، GMS کے بغیر Huawei، StoreKit کے بغیر jailbroken iOS، kiosk-mode ڈیوائسز)، وہاں کا متبادل URL۔ [`requestReview()`](./methods#requestreview) native sheet نہ دکھا سکے تو پلگ اِن یہ URL نئے tab یا Safari View Controller میں کھولتا ہے۔
+جہاں native prompt دستیاب نہ ہو (web، GMS کے بغیر Huawei، StoreKit کے بغیر jailbroken iOS، kiosk-mode ڈیوائسز)، وہاں کا متبادل URL۔ [`requestReview()`](./methods.md#requestreview) native sheet نہ دکھا سکے تو پلگ اِن یہ URL نئے tab یا Safari View Controller میں کھولتا ہے۔
 
 اپنے اسٹور کے review صفحے کا گہرا لنک دیں:
 

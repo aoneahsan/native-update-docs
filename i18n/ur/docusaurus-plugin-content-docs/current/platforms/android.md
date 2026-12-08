@@ -145,7 +145,7 @@ Background test میں plugin initialize کریں، `NativeUpdate.enableBackgrou
 
 ## اگلے مراحل
 
-- [iOS رہنما](./ios) — متوازی iOS ترتیب۔
+- [iOS رہنما](./ios.md) — متوازی iOS ترتیب۔
 - [Background Update Config](/reference/sdk/background-update/config) — تمام شرائط۔
 - پہلی build کے بعد merged `AndroidManifest.xml` میں دوسرے plugins کی غیر متوقع permissions دیکھیں۔
 

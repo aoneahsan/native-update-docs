@@ -2,7 +2,7 @@
 title: 開発者向けNative Update
 sidebar_label: 概要
 description: アクセストークンとAPI、ClaudeやChatGPTなどのAIアプリ、独自サーバー向けWebhookを使い、ダッシュボードの外からアプリ、ビルド、段階的配信を操作します。
-tags: [developers, api, mcp, webhooks, two-step sign-in]
+topics: [developers, api, mcp, webhooks, two-step sign-in]
 keywords: [Native Update API, Native Update MCP, Native Update Webhook, OTA段階的配信の自動化, Capacitor OTA CI]
 last_update:
   date: 2026-11-22

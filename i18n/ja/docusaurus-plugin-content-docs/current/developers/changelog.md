@@ -2,7 +2,7 @@
 title: 開発者向け変更履歴
 sidebar_label: 変更履歴
 description: Native Updateの公開管理API、MCPサーバー、Webhook、2段階ログインに関する変更を新しい順に掲載します。
-tags: [developers, changelog]
+topics: [developers, changelog]
 keywords: [Native Update APIの変更履歴, Native Update MCPの変更履歴, Native Update Webhookの変更履歴]
 last_update:
   date: 2026-11-22

@@ -120,7 +120,7 @@ Utilisez le service hébergé ou un serveur autohébergé qui respecte le [contr
 - **Aucune authentification.** Toute personne sur votre réseau peut accéder à `http://<your-ip>:3000`. Ne l’exposez pas hors d’un réseau local de confiance.
 - **Aucune limitation de débit.** Il peut être saturé facilement.
 - **Aucun déploiement progressif.** Il sert toujours le bundle le plus récent du canal. Pour un déploiement par étapes, utilisez le service hébergé.
-- **Aucune statistique.** Utilisez [`monitor`](./monitor) avec un backend adapté pour suivre les téléchargements.
+- **Aucune statistique.** Utilisez [`monitor`](./monitor.md) avec un backend adapté pour suivre les téléchargements.
 - **Aucun HTTPS.** Un proxy TLS ne suffit pas à ajouter le point d’accès de vérification v5 manquant.
 - **Aucune persistance au-delà des fichiers.** Le redémarrage ne supprime rien ; supprimer le dossier de bundles supprime tout son contenu.
 

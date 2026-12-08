@@ -153,7 +153,7 @@ For background updates: initialize the plugin, call `NativeUpdate.enableBackgrou
 
 ## Next steps
 
-- Read the [iOS Platform Guide](./ios) — the parallel surface for iOS.
+- Read the [iOS Platform Guide](./ios.md) — the parallel surface for iOS.
 - Read [SDK Reference → Background Update → Config](/reference/sdk/background-update/config) for the full constraint surface.
 - Check the merged `AndroidManifest.xml` after the first build for unexpected permission entries from other plugins (see Play Console rejection rules above).
 

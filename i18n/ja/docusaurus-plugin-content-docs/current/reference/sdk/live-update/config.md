@@ -89,7 +89,7 @@ apiKey: 'nu_app_…'
 |---|---|---|
 | `string` | いいえ | `'production'`（サーバー側の慣例） |
 
-端末が追跡するリリースチャンネルです。`production`、`staging`、`beta`、`dev` などを使えます。SDK は値の一覧を固定しません。実行中の変更には [`setChannel()`](./methods#setchannel) を使います。
+端末が追跡するリリースチャンネルです。`production`、`staging`、`beta`、`dev` などを使えます。SDK は値の一覧を固定しません。実行中の変更には [`setChannel()`](./methods.md#setchannel) を使います。
 
 ### `autoUpdate`
 
@@ -97,13 +97,13 @@ apiKey: 'nu_app_…'
 |---|---|---|
 | `boolean` | いいえ | `false` |
 
-互換性のために残るフィールドです。Android と iOS の `sync()` は値にかかわらず更新の有無だけを確認します。インストールするには [`checkForUpdate()`](./methods#checkforupdate)、[`downloadUpdate()`](./methods#downloadupdateoptions)、[`applyUpdate()`](./methods#applyupdatebundleid) を順に呼びます。`false` のままにし、ダウンロードのタイミングをアプリで決めてください。
+互換性のために残るフィールドです。Android と iOS の `sync()` は値にかかわらず更新の有無だけを確認します。インストールするには [`checkForUpdate()`](./methods.md#checkforupdate)、[`downloadUpdate()`](./methods.md#downloadupdateoptions)、[`applyUpdate()`](./methods.md#applyupdatebundleid) を順に呼びます。`false` のままにし、ダウンロードのタイミングをアプリで決めてください。
 
 ### `updateStrategy`
 
 | 型 | 必須 | 既定値 |
 |---|---|---|
-| [`UpdateStrategy`](./enums#updatestrategy) | いいえ | `'background'` |
+| [`UpdateStrategy`](./enums.md#updatestrategy) | いいえ | `'background'` |
 
 互換性のために残る設定です。現在のネイティブ `sync()` はこの値に従って適用せず、更新の有無を確認するだけです。フォアグラウンドでダウンロードと `applyUpdate()` のタイミングを決めてください。
 
@@ -127,7 +127,7 @@ RSA 公開鍵です。`npx native-update keys generate` で 2048 または 4096 
 
 | 型 | 必須 | 既定値 |
 |---|---|---|
-| [`ChecksumAlgorithm`](./enums#checksumalgorithm) | いいえ | `'SHA-256'` |
+| [`ChecksumAlgorithm`](./enums.md#checksumalgorithm) | いいえ | `'SHA-256'` |
 
 バンドルの完全性を確認するアルゴリズムです。バンドルのメタデータにあるチェックサムと一致させてください。生のZIPバイト列に対するRSA-SHA256署名は別の検証です。
 
@@ -151,7 +151,7 @@ RSA 公開鍵です。`npx native-update keys generate` で 2048 または 4096 
 
 | 型 | 必須 | 既定値 |
 |---|---|---|
-| [`InstallMode`](./enums#updatemode) | いいえ | `'immediate'` |
+| [`InstallMode`](./enums.md#updatemode) | いいえ | `'immediate'` |
 
 互換性のための設定です。現在のネイティブ `sync()` は必須更新でも強制リロードや適用をしません。アプリ側で必須更新の画面と処理を用意し、ダウンロード済みバンドルを明示的に適用します。
 
@@ -159,7 +159,7 @@ RSA 公開鍵です。`npx native-update keys generate` で 2048 または 4096 
 
 | 型 | 必須 | 既定値 |
 |---|---|---|
-| [`InstallMode`](./enums#updatemode) | いいえ | `'on_next_restart'` |
+| [`InstallMode`](./enums.md#updatemode) | いいえ | `'on_next_restart'` |
 
 互換性のための設定です。現在のネイティブ `sync()` は任意の更新をステージングも適用もしません。アプリ側でタイミングを決めます。
 

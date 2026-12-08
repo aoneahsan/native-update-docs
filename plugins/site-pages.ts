@@ -2,10 +2,11 @@
  * The site-pages plugin: the pages people use to find everything on the site (`/sitemap`, `/feed`), and the feed
  * file machines read at the site root (`/feed.xml`).
  *
- * - `allContentLoaded` reads what the docs and blog plugins loaded (each page's title, description and tags, the
+ * - `allContentLoaded` reads what the docs and blog plugins loaded (each page's title, description and topics, the
  *   sidebar's order, the posts), writes it once as JSON and adds both routes. Docusaurus prerenders them, so every
  *   card and post is in the built HTML before any script runs.
- * - `postBuild` copies the blog's RSS feed to `/feed.xml` with its own self link, so the two never disagree.
+ * - `postBuild` copies the blog's RSS feed to `/feed.xml` with its own self link, so the two never disagree, and fails
+ *   the build when a page breaks the link law (`link-law.ts`).
  * - `withLastmod` gives every sitemap URL a date; the sitemap plugin's `createSitemapItems` calls it.
  */
 import { readdirSync, readFileSync } from 'node:fs';
@@ -16,6 +17,7 @@ import type { BlogContent } from '@docusaurus/plugin-content-blog';
 import type { LoadedContent as DocsContent } from '@docusaurus/plugin-content-docs';
 import type { AllContent, LoadContext, Plugin, PluginModule } from '@docusaurus/types';
 import { APPS_LASTMOD } from '../src/data/platforms';
+import { assertLinkLaw } from './link-law';
 
 /**
  * Docusaurus writes every route module's path into the client bundle, so the absolute path createData returns
@@ -36,7 +38,7 @@ function assertNoLocalPaths(outDir: string, siteDir: string): void {
   }
 }
 
-/** One page as its `/sitemap` card shows it: its own title, description and tag labels. */
+/** One page as its `/sitemap` card shows it: its own title, description and topic labels. */
 export interface SitePage {
   readonly permalink: string;
   readonly title: string;
@@ -103,15 +105,27 @@ const RSS_POLL_MS = 25;
  * A doc as its card shows it.
  *
  * @param doc - the docs plugin's metadata for one page
- * @returns the page's permalink, title, description and tag labels
+ * @returns the page's permalink, title, description and topic labels
  */
 function docPage(doc: DocMetadata): SitePage {
   return {
     permalink: doc.permalink,
     title: doc.title,
     description: doc.description,
-    tags: doc.tags.map((tag) => tag.label),
+    tags: topicsOf(doc.frontMatter),
   };
+}
+
+/**
+ * A page's topic labels, from its `topics` front matter. They are chips on its `/sitemap` card and words its search
+ * matches; the docs plugin's own `tags` stay unused, because each tag became a thin generated page (SA-P32).
+ *
+ * @param frontMatter - the page's front matter
+ * @returns the labels, or none
+ */
+function topicsOf(frontMatter: { readonly [key: string]: unknown }): string[] {
+  const topics = frontMatter.topics;
+  return Array.isArray(topics) ? topics.filter((topic): topic is string => typeof topic === 'string') : [];
 }
 
 /**
@@ -329,6 +343,12 @@ export function rootFeed({
   return feed;
 }
 
+/** A sitemap URL's path as the dates are keyed: without the trailing slash (the site root stays `/`). */
+function pathKey(url: string): string {
+  const { pathname } = new URL(url);
+  return pathname.length > 1 ? pathname.replace(/\/$/, '') : pathname;
+}
+
 /**
  * Gives every sitemap URL a lastmod. A page dated by git keeps its own date; a page that lists others takes the newest
  * date of what it lists: `/sitemap` every page, each blog's list pages its own posts, `/feed` the posts of both, and
@@ -348,7 +368,7 @@ export function withLastmod<Item extends { readonly url: string; readonly lastmo
   locales: readonly string[] = ['en']
 ): Item[] {
   const dated = items.flatMap((item) => {
-    const pathname = new URL(item.url).pathname;
+    const pathname = pathKey(item.url);
     const lastmod = item.lastmod ?? provisionalDates?.get(pathname);
     return lastmod ? [{ path: pathname, lastmod }] : [];
   });
@@ -358,7 +378,7 @@ export function withLastmod<Item extends { readonly url: string; readonly lastmo
       .reduce<string | undefined>((max, entry) => (max === undefined || entry.lastmod > max ? entry.lastmod : max), undefined);
   return items.map((item) => {
     if (item.lastmod) return item;
-    const pathname = new URL(item.url).pathname;
+    const pathname = pathKey(item.url);
     const locale = locales.find((code) => code !== 'en' && (pathname === `/${code}` || pathname.startsWith(`/${code}/`)));
     const localized = (route: string): string => locale ? `/${locale}${route}` : route;
     const localBlogPath = localized(blogPath);
@@ -415,6 +435,8 @@ export default function sitePages({ blogPath, postsPath }: SitePagesOptions): Pl
 
       async postBuild({ outDir, siteConfig }) {
         assertNoLocalPaths(outDir, context.siteDir);
+        const { defaultLocale, locales } = context.i18n;
+        assertLinkLaw(outDir, locales.filter((locale) => locale !== defaultLocale));
         // With no post the blog writes no feed, so there is nothing to copy.
         if (!hasPosts) return;
         const rss = await readWrittenRss(path.join(outDir, blogPath, 'rss.xml'));

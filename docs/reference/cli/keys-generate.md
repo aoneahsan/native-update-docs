@@ -10,7 +10,7 @@ last_update:
 
 # `keys generate` — Generate a bundle-signing key pair
 
-**`native-update keys generate` writes a fresh RSA key pair to disk for OTA bundle signing.** The private key is used by your build pipeline (via [`bundle sign`](./bundle-sign)) to sign every release. The public key is shipped inside your app — the SDK uses it to verify every downloaded bundle before applying it.
+**`native-update keys generate` writes a fresh RSA key pair to disk for OTA bundle signing.** The private key is used by your build pipeline (via [`bundle sign`](./bundle-sign.md)) to sign every release. The public key is shipped inside your app — the SDK uses it to verify every downloaded bundle before applying it.
 
 Run this once at project setup, plus whenever you rotate keys (see the "Rotation" section below).
 

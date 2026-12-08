@@ -164,7 +164,7 @@ interface AppUpdateFailedEvent {
 
 ## `appUpdateNotificationClicked`
 
-صارف SDK کے جاری کردہ system notification پر ٹیپ کرے تو آتا ہے۔ یہ تب متعلق ہے جب [Background Updates](../background-update/overview) اور update notifications کھلے ہوں۔ Payload خالی ہے؛ event خود اشارہ ہے۔
+صارف SDK کے جاری کردہ system notification پر ٹیپ کرے تو آتا ہے۔ یہ تب متعلق ہے جب [Background Updates](../background-update/overview.md) اور update notifications کھلے ہوں۔ Payload خالی ہے؛ event خود اشارہ ہے۔
 
 ---
 

@@ -119,7 +119,7 @@ npx native-update deploy patch.zip --app 550e8400-e29b-41d4-a716-446655440000 --
 
 How it behaves:
 
-- **One engine per patch.** [`bundle flutter-patch`](../reference/cli/bundle-flutter-patch) records the SHA-256 of
+- **One engine per patch.** [`bundle flutter-patch`](../reference/cli/bundle-flutter-patch.md) records the SHA-256 of
   the APK's `libflutter.so` in `patch.zip.runtime-keys`. The server offers the patch only to installs running that
   engine and answers `RUNTIME_MISMATCH` to the rest. After a Flutter upgrade, ship a new APK first.
 - **Whole program, not a diff.** A patch is the complete compiled Dart code. Any APK install sets it aside, even one

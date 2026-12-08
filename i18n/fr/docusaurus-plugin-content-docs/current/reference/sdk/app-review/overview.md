@@ -12,7 +12,7 @@ last_update:
 
 **L’API App Review de `native-update` demande l’affichage du panneau d’avis de Google Play sur Android ou de `SKStoreReviewController` sur iOS.** Le plugin vérifie d’abord ses limites locales ; le store décide ensuite si le panneau apparaît réellement. Choisissez un moment pertinent du parcours, sans réserver la demande aux personnes ayant donné un avis positif.
 
-Consultez les [méthodes](./methods), `requestReview()` et `canRequestReview()`, ainsi que la [configuration](./config) de `AppReviewConfig`.
+Consultez les [méthodes](./methods.md), `requestReview()` et `canRequestReview()`, ainsi que la [configuration](./config.md) de `AppReviewConfig`.
 
 ## Quand l’utiliser ?
 
@@ -50,7 +50,7 @@ Appelez `requestReview()` après une étape neutre, par exemple la fin d’une t
 | `minimumDaysSinceLastPrompt` | `90` | Espacer les demandes locales. |
 | `minimumLaunchCount` | `3` | Éviter les tout premiers lancements. |
 
-Ces valeurs sont modifiables dans la [configuration](./config). [`canRequestReview()`](./methods#canrequestreview) renvoie `allowed: false` et `canRequest: false` si une condition native n’est pas remplie. Vérifiez ce résultat avant `requestReview()`.
+Ces valeurs sont modifiables dans la [configuration](./config.md). [`canRequestReview()`](./methods.md#canrequestreview) renvoie `allowed: false` et `canRequest: false` si une condition native n’est pas remplie. Vérifiez ce résultat avant `requestReview()`.
 
 ## Modèle de fonctionnement
 

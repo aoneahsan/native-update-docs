@@ -38,7 +38,7 @@ Upload route ZIP قبول کرکے اس کا SHA-256 checksum اور متعلق�
 - بنڈل پیش کرنے سے پہلے channel، rollout eligibility اور native compatibility چیک کریں؛ مثال صرف ZIP قسم، 100 MB کی حد اور سیمینٹک ورژن چیک کرتی ہے۔
 - HTTPS اور managed certificates، مستقل object storage، monitoring اور آزمودہ recovery رکھیں۔
 
-جواب کا `mandatory`، host ایپ کی update policy کا metadata ہے؛ native `sync()` کو بنڈل download یا apply نہیں کراتا۔ ایپ کو واضح foreground `checkForUpdate()`، `downloadUpdate()` اور `applyUpdate()` flow چلانا، پھر کامیاب render پر `notifyAppReady()` کال کرنا ہوگا۔ مکمل ہوسٹڈ بیک اینڈ کے لیے [Native Update](./overview) اور wire fields کے لیے [API معاہدہ](./api-contract) دیکھیں۔
+جواب کا `mandatory`، host ایپ کی update policy کا metadata ہے؛ native `sync()` کو بنڈل download یا apply نہیں کراتا۔ ایپ کو واضح foreground `checkForUpdate()`، `downloadUpdate()` اور `applyUpdate()` flow چلانا، پھر کامیاب render پر `notifyAppReady()` کال کرنا ہوگا۔ مکمل ہوسٹڈ بیک اینڈ کے لیے [Native Update](./overview.md) اور wire fields کے لیے [API معاہدہ](./api-contract.md) دیکھیں۔
 
 ## دیکھ بھال
 

@@ -10,7 +10,7 @@ last_update:
 
 # Core — configuração (`PluginInitConfig`)
 
-`PluginInitConfig` é o objeto plano passado a [`NativeUpdate.initialize()`](./lifecycle#initialize). Seus campos abrangem conexão com o servidor, segurança, Live Update, atualização do aplicativo e fallback para avaliação. Os campos são opcionais no TypeScript, mas o fluxo hospedado funcional exige `appId`, `serverUrl`, `apiKey` e a chave pública `publicKey` para assinatura.
+`PluginInitConfig` é o objeto plano passado a [`NativeUpdate.initialize()`](./lifecycle.md#initialize). Seus campos abrangem conexão com o servidor, segurança, Live Update, atualização do aplicativo e fallback para avaliação. Os campos são opcionais no TypeScript, mas o fluxo hospedado funcional exige `appId`, `serverUrl`, `apiKey` e a chave pública `publicKey` para assinatura.
 
 ```typescript
 import type { PluginInitConfig } from 'native-update';
@@ -82,7 +82,7 @@ Lista permitida de hosts para baixar bundles e patches delta. Quando não está 
 
 ## Comportamento do Live Update
 
-Estes campos planos configuram o Live Update por `initialize()`. A estrutura separada [`LiveUpdateConfig`](../live-update/config) pode ser passada a `configure({ liveUpdate: ... })` antes da inicialização.
+Estes campos planos configuram o Live Update por `initialize()`. A estrutura separada [`LiveUpdateConfig`](../live-update/config.md) pode ser passada a `configure({ liveUpdate: ... })` antes da inicialização.
 
 ### `channel`
 
@@ -132,7 +132,7 @@ Opção de compatibilidade. O `sync()` nativo apenas verifica disponibilidade; o
 | Obrigatório | não |
 | Padrão | `true` |
 
-Atualizações assinadas são o padrão. Desativá-las também exige `allowUnsignedDevelopmentUpdates: true`; builds nativos de produção ignoram essa permissão de desenvolvimento. Veja [`LiveUpdateConfig.requireSignature`](../live-update/config#requiresignature).
+Atualizações assinadas são o padrão. Desativá-las também exige `allowUnsignedDevelopmentUpdates: true`; builds nativos de produção ignoram essa permissão de desenvolvimento. Veja [`LiveUpdateConfig.requireSignature`](../live-update/config.md#requiresignature).
 
 ### `checksumAlgorithm`
 
@@ -142,7 +142,7 @@ Atualizações assinadas são o padrão. Desativá-las também exige `allowUnsig
 | Obrigatório | não |
 | Padrão | `'SHA-256'` |
 
-Veja [`ChecksumAlgorithm`](../live-update/enums#checksumalgorithm).
+Veja [`ChecksumAlgorithm`](../live-update/enums.md#checksumalgorithm).
 
 ### `publicKey`
 
@@ -258,11 +258,11 @@ Controle geral da validação de assinaturas. Prefira `requireSignature`, acima,
 
 | | |
 |---|---|
-| Tipo | [`SecurityConfig`](../security/overview) |
+| Tipo | [`SecurityConfig`](../security/overview.md) |
 | Obrigatório | não |
 | Padrão | `{ enforceHttps: true, validateInputs: true }` |
 
-Configuração de segurança aninhada. Veja [Segurança — visão geral](../security/overview).
+Configuração de segurança aninhada. Veja [Segurança — visão geral](../security/overview.md).
 
 ---
 
@@ -300,7 +300,7 @@ Equivale a `filesystem`, mas para `@capacitor/preferences`, usado para persistir
 | Obrigatório | para App Update ou App Review no iOS |
 | Padrão | — |
 
-ID numérico da versão iOS na App Store. Veja [`AppUpdateConfig.appStoreId`](../app-update/config).
+ID numérico da versão iOS na App Store. Veja [`AppUpdateConfig.appStoreId`](../app-update/config.md).
 
 ### `packageName`
 
@@ -310,7 +310,7 @@ ID numérico da versão iOS na App Store. Veja [`AppUpdateConfig.appStoreId`](..
 | Obrigatório | para App Update ou App Review no Android |
 | Padrão | nenhum; informe o nome do pacote Android para usar a loja |
 
-Nome do pacote em formato Java. Veja [`AppUpdateConfig.packageName`](../app-update/config).
+Nome do pacote em formato Java. Veja [`AppUpdateConfig.packageName`](../app-update/config.md).
 
 ### `webReviewUrl`
 
@@ -320,7 +320,7 @@ Nome do pacote em formato Java. Veja [`AppUpdateConfig.packageName`](../app-upda
 | Obrigatório | recomendado para cobertura entre plataformas |
 | Padrão | — |
 
-URL alternativa de avaliação para plataformas sem API nativa dentro do aplicativo. Veja [`AppReviewConfig.webReviewUrl`](../app-review/config#webreviewurl).
+URL alternativa de avaliação para plataformas sem API nativa dentro do aplicativo. Veja [`AppReviewConfig.webReviewUrl`](../app-review/config.md#webreviewurl).
 
 ---
 

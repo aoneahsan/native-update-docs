@@ -49,7 +49,7 @@ if (update.available) {
 4. Используйте `set({ ...bundle, applyOn: 'next-start' })` для более позднего переключения или `applyUpdate()` для ожидаемой немедленной перезагрузки.
 5. После успешного отображения обновлённого приложения вызовите `notifyAppReady()`, чтобы механизм отката мог отличить исправный запуск от сбоя.
 
-Подробности: [Как работают OTA-обновления](./how-ota-updates-work), [Методы Live Update](/reference/sdk/live-update/methods), [Обзор фоновых обновлений](/reference/sdk/background-update/overview).
+Подробности: [Как работают OTA-обновления](./how-ota-updates-work.md), [Методы Live Update](/reference/sdk/live-update/methods), [Обзор фоновых обновлений](/reference/sdk/background-update/overview).
 
 ## Поддержка документации
 

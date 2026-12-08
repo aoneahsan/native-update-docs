@@ -23,7 +23,7 @@ import type { ReviewResult, CanRequestReviewResult } from 'native-update';
 canRequestReview(): Promise<CanRequestReviewResult>
 ```
 
-Comprueba sin mostrar una hoja si se cumplen **todos** los límites del plugin descritos en [configuración](./config). No llama a la plataforma y, por tanto, no puede conocer el límite silencioso de Apple de tres solicitudes mostradas en 365 días. Devuelve [`CanRequestReviewResult`](#canrequestreviewresult).
+Comprueba sin mostrar una hoja si se cumplen **todos** los límites del plugin descritos en [configuración](./config.md). No llama a la plataforma y, por tanto, no puede conocer el límite silencioso de Apple de tres solicitudes mostradas en 365 días. Devuelve [`CanRequestReviewResult`](#canrequestreviewresult).
 
 ```typescript
 const { canRequest, reason } = await NativeUpdate.canRequestReview();
@@ -105,7 +105,7 @@ No espere una solicitud de reseña dentro de una operación crítica. Capture su
 | `CONDITIONS_NOT_MET` | Un límite del plugin bloqueó la llamada | Omita la solicitud y respete el límite. |
 | `QUOTA_EXCEEDED` | Algunas plataformas exponen el agotamiento de su cuota interna | Omita la solicitud; la cuota se restablece más adelante. |
 
-Consulte la [lista completa de códigos](../security/error-codes).
+Consulte la [lista completa de códigos](../security/error-codes.md).
 
 ---
 

@@ -2,7 +2,6 @@
 slug: native-update-4-1-0
 title: Native Update 4.1.0
 description: "Заметки о релизе Native Update 4.1.0: пакет, подписанный локально, теперь можно загрузить вместе с подписью; deploy сам находит соседний файл .sig."
-tags: [release]
 date: 2026-09-05
 mdx:
   format: md

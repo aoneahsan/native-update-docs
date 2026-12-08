@@ -60,9 +60,9 @@ npx native-update deploy ./dist \
 | `-n, --notes <text>` | — | Release notes |
 | `-r, --rollout <n>` | 100 | Initial rollout percentage |
 | `--min-native <v>` | — (with `--ota-tag`: `versionName` in `android/app/build.gradle`) | Minimum native app version |
-| `--payload-type <type>` | `web_bundle` | `web_bundle` (Capacitor, React Native) · `assets` (files a native Android or Flutter app reads) · `dart_aot` (a Flutter code patch from [`bundle flutter-patch`](./bundle-flutter-patch)) |
+| `--payload-type <type>` | `web_bundle` | `web_bundle` (Capacitor, React Native) · `assets` (files a native Android or Flutter app reads) · `dart_aot` (a Flutter code patch from [`bundle flutter-patch`](./bundle-flutter-patch.md)) |
 | `--runtime-keys <keys>` | sibling `.runtime-keys` | `dart_aot` only: comma-separated engine hashes the patch runs on |
-| `--signature <file>` | sibling `.sig` | Detached signature from [`bundle sign`](./bundle-sign); without one the server signs with the app's stored key |
+| `--signature <file>` | sibling `.sig` | Detached signature from [`bundle sign`](./bundle-sign.md); without one the server signs with the app's stored key |
 | `-w, --wait` | off | Block until the release is live |
 | `--ota-tag <prefix>` | — | Publish as `<version>-<prefix><N>`; see [OTA version tags](#ota-version-tags) |
 | `--native-version <v>` | `versionName` in `android/app/build.gradle` | The binary version devices run, for `--ota-tag` |

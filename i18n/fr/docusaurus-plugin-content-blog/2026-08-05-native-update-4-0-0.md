@@ -2,7 +2,6 @@
 slug: native-update-4-0-0
 title: Native Update 4.0.0
 description: "Notes de version 4.0.0 : correctifs différentiels, Capacitor 8, signatures RSA-SHA256 et configuration verrouillée."
-tags: [release]
 date: 2026-08-05
 mdx:
   format: md

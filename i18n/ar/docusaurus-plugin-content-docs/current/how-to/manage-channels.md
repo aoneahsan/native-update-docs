@@ -113,7 +113,7 @@ adb logcat | grep native-update    # Android
 
 ## صفحات ذات صلة
 
-- [التراجع عن حزمة معطوبة](./roll-back-bundle): استخدم القنوات للتراجع دون التأثير في مجموعات أخرى.
+- [التراجع عن حزمة معطوبة](./roll-back-bundle.md): استخدم القنوات للتراجع دون التأثير في مجموعات أخرى.
 - [مرجع SDK ← Live Update ← Methods ← setChannel](/reference/sdk/live-update/methods#setchannel): توقيع الاستدعاء الكامل.
 
 ## الصيانة

@@ -141,7 +141,7 @@ Pour les vérifications de fond, initialisez le plugin, appelez `NativeUpdate.en
 
 ## Pour continuer
 
-- [Guide iOS](./ios).
+- [Guide iOS](./ios.md).
 - [Configuration Background Update](/reference/sdk/background-update/config) pour les contraintes complètes.
 - Inspectez le manifeste Android fusionné après le premier build.
 

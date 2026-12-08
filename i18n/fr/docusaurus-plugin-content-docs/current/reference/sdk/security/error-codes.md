@@ -69,7 +69,7 @@ Ces codes peuvent révéler une mauvaise configuration ou une modification malve
 | `CHECKSUM_ERROR` | `'CHECKSUM_ERROR'` | La somme calculée ne correspond pas. | Vérifiez le bundle, les caches et les proxys ; signez et téléversez à nouveau si nécessaire. |
 | `SIGNATURE_ERROR` | `'SIGNATURE_ERROR'` | La clé publique ne valide pas la signature. | Vérifiez la paire de clés utilisée à l’initialisation et par `bundle sign`. |
 | `INSECURE_URL` | `'INSECURE_URL'` | URL HTTP fournie à une méthode de téléchargement. | Utilisez HTTPS. |
-| `INVALID_CERTIFICATE` | `'INVALID_CERTIFICATE'` | Certificat TLS refusé par l’épinglage ou la validation de chaîne. | Renouvelez le certificat et l’épinglage ; voir [Épinglage](./certificate-pinning). |
+| `INVALID_CERTIFICATE` | `'INVALID_CERTIFICATE'` | Certificat TLS refusé par l’épinglage ou la validation de chaîne. | Renouvelez le certificat et l’épinglage ; voir [Épinglage](./certificate-pinning.md). |
 | `PATH_TRAVERSAL` | `'PATH_TRAVERSAL'` | Une entrée ZIP sort du dossier d’installation, comme `../../etc/passwd`. | Alertez votre surveillance ; le bundle est rejeté. |
 
 ## Erreurs d’installation

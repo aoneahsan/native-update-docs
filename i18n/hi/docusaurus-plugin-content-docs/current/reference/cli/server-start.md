@@ -118,7 +118,7 @@ curl 'http://localhost:3000/api/latest?channel=production'
 
 - हस्ताक्षर की जाँच और v5 डिवाइस check उत्तर नहीं देता।
 - नेटवर्क पर कोई भी इस HTTP सर्वर तक पहुँच सकता है; इसे भरोसेमंद LAN से बाहर न खोलें।
-- rate limit, चरणबद्ध rollout और डाउनलोड analytics नहीं हैं। आँकड़ों के लिए वास्तविक बैकेंड पर [`monitor`](./monitor) चलाएँ।
+- rate limit, चरणबद्ध rollout और डाउनलोड analytics नहीं हैं। आँकड़ों के लिए वास्तविक बैकेंड पर [`monitor`](./monitor.md) चलाएँ।
 - TLS proxy लगाने से भी गायब v5 check endpoint नहीं जुड़ता।
 - डेटा फ़ाइलों में है: रीस्टार्ट से नहीं मिटता, बंडल फ़ोल्डर हटाने से मिट जाता है।
 

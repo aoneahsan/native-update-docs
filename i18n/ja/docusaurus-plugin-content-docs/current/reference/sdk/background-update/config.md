@@ -10,7 +10,7 @@ last_update:
 
 # バックグラウンド更新 — 設定
 
-`BackgroundUpdateConfig` は [`enableBackgroundUpdates()`](./methods#enablebackgroundupdates) に渡します。`NotificationPreferences` はバックグラウンド確認で更新が見つかった場合の通知を設定します。
+`BackgroundUpdateConfig` は [`enableBackgroundUpdates()`](./methods.md#enablebackgroundupdates) に渡します。`NotificationPreferences` はバックグラウンド確認で更新が見つかった場合の通知を設定します。
 
 ```typescript
 import type {
@@ -172,7 +172,7 @@ Android での確認に従量制でない接続を要求します。`true` は `
 
 ## `NotificationPreferences` {#notificationpreferences}
 
-バックグラウンド確認後のシステム通知を設定します。`BackgroundUpdateConfig.notificationPreferences` に渡すか、後から [`setNotificationPreferences()`](./methods#setnotificationpreferences) で変更します。
+バックグラウンド確認後のシステム通知を設定します。`BackgroundUpdateConfig.notificationPreferences` に渡すか、後から [`setNotificationPreferences()`](./methods.md#setnotificationpreferences) で変更します。
 
 ### 型の全体
 

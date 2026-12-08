@@ -2,7 +2,7 @@
 title: Histórico de alterações para desenvolvedores
 sidebar_label: Histórico de alterações
 description: Mudanças na API Pública de Gerenciamento, no servidor MCP, nos webhooks e na verificação em duas etapas do Native Update, das mais recentes às mais antigas.
-tags: [desenvolvedores, histórico de alterações]
+topics: [desenvolvedores, histórico de alterações]
 keywords: [histórico api native-update, histórico mcp native-update, histórico webhooks native-update]
 last_update:
   date: 2026-11-22

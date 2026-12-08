@@ -14,11 +14,11 @@ last_update:
 
 このページでは全体像を説明します。詳細は次のページを参照してください。
 
-- [メソッド](./methods) — 公開メソッドのTypeScriptシグネチャ、引数、戻り値、エラー、例
-- [型](./types) — `BundleInfo`、`SyncOptions`、`SyncResult`、`DownloadOptions`など
-- [列挙型](./enums) — `UpdateStrategy`、`UpdateMode`、`BundleStatus`、`SyncStatus`、`ChecksumAlgorithm`
-- [イベント](./events) — `downloadProgress`、`updateStateChanged`
-- [設定](./config) — `LiveUpdateConfig`の各フィールド
+- [メソッド](./methods.md) — 公開メソッドのTypeScriptシグネチャ、引数、戻り値、エラー、例
+- [型](./types.md) — `BundleInfo`、`SyncOptions`、`SyncResult`、`DownloadOptions`など
+- [列挙型](./enums.md) — `UpdateStrategy`、`UpdateMode`、`BundleStatus`、`SyncStatus`、`ChecksumAlgorithm`
+- [イベント](./events.md) — `downloadProgress`、`updateStateChanged`
+- [設定](./config.md) — `LiveUpdateConfig`の各フィールド
 
 ## Live Updateを使う場面
 
@@ -45,7 +45,7 @@ stateDiagram-v2
     Active --> [*]: reset()で元のバンドルへ戻す
 ```
 
-デバイス上のバンドルは五つの状態のいずれかです。定義は[列挙型](./enums#bundlestatus)にあります。メソッドは現在の状態を調べ、次へ進めるか、以前の状態へ戻します。
+デバイス上のバンドルは五つの状態のいずれかです。定義は[列挙型](./enums.md#bundlestatus)にあります。メソッドは現在の状態を調べ、次へ進めるか、以前の状態へ戻します。
 
 ## 更新の流れ
 
@@ -73,7 +73,7 @@ stateDiagram-v2
 
 次の三つは欠かせません。
 
-1. **署名済みバンドル。** [設定](./config)で`requireSignature: true`と`publicKey`を指定します。署名なしのバンドルは開発時だけに限ります。
+1. **署名済みバンドル。** [設定](./config.md)で`requireSignature: true`と`publicKey`を指定します。署名なしのバンドルは開発時だけに限ります。
 2. **最初の意味ある描画後に`notifyAppReady()`を呼ぶこと。** 省くと更新は次の起動でロールバックします。これは意図した安全策で、CodePush、EAS Update、Capacitor Live Updatesと同様の契約です。
 3. **`serverUrl`にHTTPSを使うこと。** 平文HTTPは起動時に拒否されます。iOSのApp Transport Securityも通信を止めますが、プラグインは全プラットフォームで同じエラーを返します。
 
@@ -90,7 +90,7 @@ SDKには第三者へ送るテレメトリー機能はありません。
 
 ### バンドルのサイズ上限は？
 
-既定の`maxBundleSize`は100MB、`maxUncompressedBundleSize`は500MBです。どちらも[Live Updateの設定](./config)で変更できます。OTAリリースに含めるものは、利用者の通信環境も考慮して決めてください。
+既定の`maxBundleSize`は100MB、`maxUncompressedBundleSize`は500MBです。どちらも[Live Updateの設定](./config.md)で変更できます。OTAリリースに含めるものは、利用者の通信環境も考慮して決めてください。
 
 ### Live Updateでネイティブコードを配信できますか？
 
@@ -110,7 +110,7 @@ SDKはチャネル名の一覧を強制しません。`production`、`staging`�
 
 ### エミュレーターやシミュレーターでも更新できますか？
 
-エミュレーターやシミュレーターでテストする場合は、[設定](./config)で`allowEmulator: true`を指定します。既定値は`false`です。
+エミュレーターやシミュレーターでテストする場合は、[設定](./config.md)で`allowEmulator: true`を指定します。既定値は`false`です。
 
 ---
 

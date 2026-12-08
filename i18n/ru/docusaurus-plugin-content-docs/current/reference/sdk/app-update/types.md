@@ -20,18 +20,18 @@ import type { AppUpdateInfo, OpenAppStoreOptions } from 'native-update';
 
 ## `AppUpdateInfo` {#appupdateinfo}
 
-Результат [`getAppUpdateInfo()`](./methods#getappupdateinfo). Большинство полей необязательны: базовые API Play Core и iTunes заполняют их только при определённых условиях.
+Результат [`getAppUpdateInfo()`](./methods.md#getappupdateinfo). Большинство полей необязательны: базовые API Play Core и iTunes заполняют их только при определённых условиях.
 
 | Поле | Тип | Обязательно | Описание |
 |---|---|---|---|
 | `updateAvailable` | `boolean` | да | `true`, если в магазине есть более новая версия бинарного файла. |
 | `currentVersion` | `string` | да | Версия установленного бинарного файла по данным платформы. |
 | `availableVersion` | `string` | нет | Android возвращает код доступной версии Play строкой; iOS возвращает строку версии App Store, когда обновление доступно. |
-| `updatePriority` | `number` | нет | Android возвращает приоритет Play от 0 до 5. iOS может сообщить 5, если установленная версия ниже вложенного `minimumVersion`; иначе поле отсутствует. См. [конфигурацию](./config). |
+| `updatePriority` | `number` | нет | Android возвращает приоритет Play от 0 до 5. iOS может сообщить 5, если установленная версия ниже вложенного `minimumVersion`; иначе поле отсутствует. См. [конфигурацию](./config.md). |
 | `immediateUpdateAllowed` | `boolean` | нет | На Android `true`, если правила приоритета и актуальности разрешают `performImmediateUpdate()`. На iOS и вебе всегда `false`. |
 | `flexibleUpdateAllowed` | `boolean` | нет | На Android `true`, если разрешён `startFlexibleUpdate()`. На iOS и вебе всегда `false`. |
 | `clientVersionStalenessDays` | `number` | нет | Число дней с момента, когда установленная у пользователя версия перестала быть последней. Полезно для сообщения об отставании приложения. |
-| `installStatus` | [`InstallStatus`](./events#installstatus) | нет | Заполняется во время гибкого обновления. |
+| `installStatus` | [`InstallStatus`](./events.md#installstatus) | нет | Заполняется во время гибкого обновления. |
 | `bytesDownloaded` | `number` | нет | Сколько байт уже скачано во время гибкого обновления. |
 | `totalBytesToDownload` | `number` | нет | Общий размер гибкого обновления в байтах. |
 
@@ -71,7 +71,7 @@ function chooseFlow(info: AppUpdateInfo, platform: 'ios' | 'android' | 'web') {
 
 ## `OpenAppStoreOptions`
 
-Необязательный аргумент [`openAppStore()`](./methods#openappstore). Используйте его, чтобы указать страницу магазина, например для другого своего приложения. Нативные значения по умолчанию различаются; см. [конфигурацию](./config).
+Необязательный аргумент [`openAppStore()`](./methods.md#openappstore). Используйте его, чтобы указать страницу магазина, например для другого своего приложения. Нативные значения по умолчанию различаются; см. [конфигурацию](./config.md).
 
 | Поле | Тип | Обязательно | Описание |
 |---|---|---|---|

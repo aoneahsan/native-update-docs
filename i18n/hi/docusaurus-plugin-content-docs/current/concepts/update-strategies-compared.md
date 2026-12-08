@@ -49,7 +49,7 @@ if (update.available) {
 4. बाद में बदलने के लिए `set({ ...bundle, applyOn: 'next-start' })`, या अपेक्षित तत्काल रीलोड के लिए `applyUpdate()` इस्तेमाल करें।
 5. नया ऐप सफलतापूर्वक रेंडर होने पर `notifyAppReady()` बुलाएँ, ताकि असफल शुरुआत के बाद रोलबैक स्वस्थ शुरुआत से अलग पहचाना जा सके।
 
-पूरे क्रम के लिए [OTA अपडेट कैसे काम करते हैं](./how-ota-updates-work), [Live Update मेथड](/reference/sdk/live-update/methods) और [Background Update परिचय](/reference/sdk/background-update/overview) देखें।
+पूरे क्रम के लिए [OTA अपडेट कैसे काम करते हैं](./how-ota-updates-work.md), [Live Update मेथड](/reference/sdk/live-update/methods) और [Background Update परिचय](/reference/sdk/background-update/overview) देखें।
 
 ## रखरखाव
 

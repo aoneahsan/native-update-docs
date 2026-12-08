@@ -30,7 +30,7 @@ This guide does NOT apply if you were running CodePush primarily for its analyti
 | `codePush.checkForUpdate()` | `NativeUpdate.checkForUpdate()`. |
 | Mandatory updates | The bundle's `mandatory` boolean (in the dashboard or via the upload API). |
 | Rollouts (% deployment) | `Rollout %` field on each build. |
-| Stop a bad rollout | Set the build's `Rollout %` to `0` or toggle `Is Active` to prevent new delivery. Devices that already installed it need local rollback or a corrective release; see [Roll back a bad bundle](./roll-back-bundle). |
+| Stop a bad rollout | Set the build's `Rollout %` to `0` or toggle `Is Active` to prevent new delivery. Devices that already installed it need local rollback or a corrective release; see [Roll back a bad bundle](./roll-back-bundle.md). |
 | Diff packages | Delta patches: only the files that changed travel, and a delta that can't apply falls back to the full bundle. |
 | Signing (optional in CodePush) | Supported through a caller signature or a server-managed key; configure device verification with a trusted public key and `requireSignature` when required. |
 
@@ -120,7 +120,7 @@ npx native-update deploy ./update-bundles/bundle-1.0.0-*.signed.zip \
   --app 550e8400-e29b-41d4-a716-446655440000 --version 1.0.0 --wait
 ```
 
-For CI, see [Integrate with CI/CD (GitHub Actions)](./ci-cd-github-actions) — the example automates all three steps plus the upload.
+For CI, see [Integrate with CI/CD (GitHub Actions)](./ci-cd-github-actions.md) — the example automates all three steps plus the upload.
 
 ## Step 6 — Run side-by-side, then remove CodePush
 

@@ -33,7 +33,7 @@ npx native-update bundle flutter-patch build/app/outputs/flutter-apk/app-release
 npx native-update deploy patch.zip --app 550e8400-e29b-41d4-a716-446655440000 --version 1.0.2 --payload-type dart_aot --wait
 ```
 
-يقرأ `deploy` ملف `patch.zip.runtime-keys` تلقائيًا. من دون `--signature`، يوقع الخادم التصحيح بالمفتاح المحفوظ للتطبيق؛ وإذا استخدمت مفتاحك، فشغّل [`bundle sign`](./bundle-sign) أولًا.
+يقرأ `deploy` ملف `patch.zip.runtime-keys` تلقائيًا. من دون `--signature`، يوقع الخادم التصحيح بالمفتاح المحفوظ للتطبيق؛ وإذا استخدمت مفتاحك، فشغّل [`bundle sign`](./bundle-sign.md) أولًا.
 
 ## مفتاح المحرك
 

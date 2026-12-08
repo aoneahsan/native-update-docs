@@ -10,7 +10,7 @@ last_update:
 
 # `keys generate` — 生成更新包签名密钥对
 
-**`native-update keys generate` 会将新的 RSA 密钥对写入磁盘，供 OTA 更新包签名。**构建流水线通过 [`bundle sign`](./bundle-sign) 使用私钥签署每个版本。公钥随应用发布，SDK 在应用下载的更新包前用它验证签名。
+**`native-update keys generate` 会将新的 RSA 密钥对写入磁盘，供 OTA 更新包签名。**构建流水线通过 [`bundle sign`](./bundle-sign.md) 使用私钥签署每个版本。公钥随应用发布，SDK 在应用下载的更新包前用它验证签名。
 
 项目初次设置时运行一次；需要轮换密钥时再运行。轮换注意事项见下文。
 

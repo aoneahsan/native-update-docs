@@ -14,10 +14,10 @@ last_update:
 
 このページは全体像を説明します。詳細は次を参照してください。
 
-- [メソッド](./methods) — 五つのメソッドのTypeScriptシグネチャ
-- [型](./types) — `AppUpdateInfo`、`OpenAppStoreOptions`
-- [イベント](./events) — 七つのライフサイクルイベント
-- [設定](./config) — `AppUpdateConfig`の各フィールド
+- [メソッド](./methods.md) — 五つのメソッドのTypeScriptシグネチャ
+- [型](./types.md) — `AppUpdateInfo`、`OpenAppStoreOptions`
+- [イベント](./events.md) — 七つのライフサイクルイベント
+- [設定](./config.md) — `AppUpdateConfig`の各フィールド
 
 ## App Updateを使う場面
 
@@ -26,7 +26,7 @@ last_update:
 | 重要なネイティブコード修正の更新を促す | ✅ はい | Androidで`immediateUpdateAllowed`なら`performImmediateUpdate()`を使います。iOSではApp Storeを開きます。 |
 | 緊急ではない更新をバックグラウンドでダウンロードする | ✅ はい（Androidのみ） | `startFlexibleUpdate()`を使います。 |
 | ストアページへ案内する | ✅ はい（全プラットフォーム） | `openAppStore()`を使います。 |
-| JavaScriptやWebアセットだけを更新する | ❌ いいえ | [Live Update](../live-update/overview)を使います。 |
+| JavaScriptやWebアセットだけを更新する | ❌ いいえ | [Live Update](../live-update/overview.md)を使います。 |
 | 更新ファイルを自分で配信する | ❌ いいえ | App Updateはストアが管理する更新の流れを開始するだけです。 |
 
 ## プラットフォームごとの動作
@@ -100,7 +100,7 @@ sequenceDiagram
 
 ## App Updateに必要なこと
 
-1. **`appStoreId`と`packageName`を設定する。** [設定](./config)に両方指定すると、対象のストアにかかわらず`openAppStore()`が使えます。
+1. **`appStoreId`と`packageName`を設定する。** [設定](./config.md)に両方指定すると、対象のストアにかかわらず`openAppStore()`が使えます。
 2. **最低バージョンの基準を持つ。** AndroidではPlayの優先度、全プラットフォームでは独自のサーバー設定を使えます。プラグインにはサーバー側のバージョン制限サービスが含まれないため、バックエンドや機能フラグの仕組みで管理します。
 3. **`openAppStore()`への代替経路を用意する。** 即時更新とフレキシブル更新はAndroid専用です。iOSではストアページへ案内するため、その画面の流れも設計してください。
 
@@ -128,7 +128,7 @@ Playから配信したテストビルドと、より新しい利用可能なリ�
 
 ### Appleのアプリ評価依頼の回数制限に含まれますか？
 
-含まれません。App UpdateとApp Reviewは独立しています。評価依頼の制限は[App Review — 概要](../app-review/overview)を参照してください。
+含まれません。App UpdateとApp Reviewは独立しています。評価依頼の制限は[App Review — 概要](../app-review/overview.md)を参照してください。
 
 ---
 

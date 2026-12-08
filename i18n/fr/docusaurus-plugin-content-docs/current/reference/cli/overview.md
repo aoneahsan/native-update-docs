@@ -18,15 +18,15 @@ Une installation globale n’est pas nécessaire. Dès que `native-update` figur
 
 | Besoin | Commande | Précision |
 |---|---|---|
-| Créer `native-update.config.js` en répondant à des questions | [`init`](./init) | ID d’application, URL du serveur, clé API et canal. |
-| Générer une paire RSA | [`keys generate`](./keys-generate) | Fichiers `private-*.pem` et `public-*.pem` horodatés. |
-| Préparer `./dist` ou `./www` | [`bundle create`](./bundle-create) | ZIP et métadonnées, dont la somme SHA-256. |
-| Signer avec une clé privée | [`bundle sign`](./bundle-sign) | Signature RSA-SHA256 et fichier `.sig`. |
-| Vérifier avec une clé publique | [`bundle verify`](./bundle-verify) | Quitte avec `1` si la signature est invalide. |
-| Téléverser et publier sur le service hébergé | [`deploy`](./deploy) | Pourcentage de diffusion et attente du traitement. |
-| Servir localement des fichiers préparés | [`server start`](./server-start) | Inspection locale ; ce serveur n’implémente pas le backend d’appareil v5. |
-| Lire une fois les statistiques d’un backend qui sert `/api/stats` | [`monitor`](./monitor) | Une lecture, puis fin. |
-| Écrire un serveur de mise à jour Express auto-hébergé pour votre propre hôte HTTPS | [`backend create`](./backend-create) | Une application, une clé d’appareil, des bundles sur disque. |
+| Créer `native-update.config.js` en répondant à des questions | [`init`](./init.md) | ID d’application, URL du serveur, clé API et canal. |
+| Générer une paire RSA | [`keys generate`](./keys-generate.md) | Fichiers `private-*.pem` et `public-*.pem` horodatés. |
+| Préparer `./dist` ou `./www` | [`bundle create`](./bundle-create.md) | ZIP et métadonnées, dont la somme SHA-256. |
+| Signer avec une clé privée | [`bundle sign`](./bundle-sign.md) | Signature RSA-SHA256 et fichier `.sig`. |
+| Vérifier avec une clé publique | [`bundle verify`](./bundle-verify.md) | Quitte avec `1` si la signature est invalide. |
+| Téléverser et publier sur le service hébergé | [`deploy`](./deploy.md) | Pourcentage de diffusion et attente du traitement. |
+| Servir localement des fichiers préparés | [`server start`](./server-start.md) | Inspection locale ; ce serveur n’implémente pas le backend d’appareil v5. |
+| Lire une fois les statistiques d’un backend qui sert `/api/stats` | [`monitor`](./monitor.md) | Une lecture, puis fin. |
+| Écrire un serveur de mise à jour Express auto-hébergé pour votre propre hôte HTTPS | [`backend create`](./backend-create.md) | Une application, une clé d’appareil, des bundles sur disque. |
 
 ## Installer la CLI
 
@@ -71,7 +71,7 @@ npx native-update bundle sign ./update-bundles/bundle-1.4.0-*.zip --key ./keys/p
 npx native-update bundle verify ./update-bundles/bundle-1.4.0-*.signed.zip --key ./keys/public-*.pem
 ```
 
-Ensuite, utilisez [`deploy`](./deploy) pour le service hébergé, ou téléversez le ZIP signé et son fichier `.sig` selon le parcours de votre propre serveur. Le SDK prend le relais sur l’appareil après publication.
+Ensuite, utilisez [`deploy`](./deploy.md) pour le service hébergé, ou téléversez le ZIP signé et son fichier `.sig` selon le parcours de votre propre serveur. Le SDK prend le relais sur l’appareil après publication.
 
 ## Codes de sortie
 
@@ -104,7 +104,7 @@ Vous pouvez déplacer ces fichiers. Sur l’appareil, le SDK ne dépend que de l
 - `deploy` publie sur le service hébergé ; `bundle create`, `sign` et `verify` fonctionnent localement.
 - La CLI n’appelle pas le SDK sur l’appareil. `NativeUpdate.checkForUpdate()` s’exécute dans l’application, pas sous Node.
 - `init` n’édite ni `AndroidManifest.xml` ni `Info.plist`. Suivez les [guides de plateforme](/platforms/android).
-- `backend create` **ne crée pas un service multi-applications.** Son serveur répond à la vérification de mise à jour pour une seule application, avec une clé d’appareil et un seul processus ; les comptes, les pourcentages de déploiement et les correctifs delta relèvent du service hébergé. Consultez la [référence de la commande](./backend-create).
+- `backend create` **ne crée pas un service multi-applications.** Son serveur répond à la vérification de mise à jour pour une seule application, avec une clé d’appareil et un seul processus ; les comptes, les pourcentages de déploiement et les correctifs delta relèvent du service hébergé. Consultez la [référence de la commande](./backend-create.md).
 
 ## Questions fréquentes
 

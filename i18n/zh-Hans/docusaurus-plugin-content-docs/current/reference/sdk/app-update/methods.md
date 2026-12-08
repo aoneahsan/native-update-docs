@@ -28,7 +28,7 @@ getAppUpdateInfo(): Promise<AppUpdateInfo>
 
 唯一的只读方法。返回是否有更新、允许使用哪些流程，以及灵活更新进行中的商店下载进度。
 
-**返回：**[`AppUpdateInfo`](./types#appupdateinfo)，包括 `updateAvailable`、`currentVersion` 及视平台而定的可选字段。Android 将 Play 版本**代码**作为 `availableVersion`；iOS 返回 Apple 目录中的版本字符串。
+**返回：**[`AppUpdateInfo`](./types.md#appupdateinfo)，包括 `updateAvailable`、`currentVersion` 及视平台而定的可选字段。Android 将 Play 版本**代码**作为 `availableVersion`；iOS 返回 Apple 目录中的版本字符串。
 
 **可能抛出：**`UPDATE_CHECK_FAILED`（Play 或 App Store 查询失败）。Android 上没有可用的 Play 更新时，返回 `updateAvailable: false`。
 
@@ -77,9 +77,9 @@ if (info.updateAvailable && info.immediateUpdateAllowed && info.updatePriority >
 startFlexibleUpdate(): Promise<void>
 ```
 
-启动 Google Play 的**后台下载**流程。用户接受一个简短的 Play 对话框后，可以继续使用应用，下载在后台进行。下载结束时，SDK 发出 [`appUpdateReady`](./events#appupdateready)；此时应调用 [`completeFlexibleUpdate()`](#completeflexibleupdate)。
+启动 Google Play 的**后台下载**流程。用户接受一个简短的 Play 对话框后，可以继续使用应用，下载在后台进行。下载结束时，SDK 发出 [`appUpdateReady`](./events.md#appupdateready)；此时应调用 [`completeFlexibleUpdate()`](#completeflexibleupdate)。
 
-可以订阅 [`appUpdateProgress`](./events#appupdateprogress) 来显示下载进度。
+可以订阅 [`appUpdateProgress`](./events.md#appupdateprogress) 来显示下载进度。
 
 iOS 原生桥接会拒绝此方法，因为 App Store 下载不使用 Play 灵活更新流程。Web 行为与原生商店流程不同，不应使用此方法更新浏览器部署。
 
@@ -107,7 +107,7 @@ await NativeUpdate.startFlexibleUpdate();
 completeFlexibleUpdate(): Promise<void>
 ```
 
-完成灵活更新：安装已下载 APK 并重新启动应用。只应在收到 [`appUpdateReady`](./events#appupdateready) 事件后调用。
+完成灵活更新：安装已下载 APK 并重新启动应用。只应在收到 [`appUpdateReady`](./events.md#appupdateready) 事件后调用。
 
 **可能抛出：**在 iOS 或 Web 上调用时返回 `PLATFORM_NOT_SUPPORTED`；Play 尚未完成下载时返回 `UPDATE_NOT_AVAILABLE`；Play 无法完成安装时返回 `UPDATE_FAILED`。
 
@@ -125,7 +125,7 @@ await NativeUpdate.completeFlexibleUpdate();
 openAppStore(options?: OpenAppStoreOptions): Promise<void>
 ```
 
-在原生平台打开商店页面。Android 默认使用已安装应用的包名；iOS 需要从 `options.appId`、配置的 `storeUrl.ios` 或 Info.plist 的 `AppStoreId` 取得有效 App Store ID。[配置](./config)中的字段在各平台有不同用途。
+在原生平台打开商店页面。Android 默认使用已安装应用的包名；iOS 需要从 `options.appId`、配置的 `storeUrl.ios` 或 Info.plist 的 `AppStoreId` 取得有效 App Store ID。[配置](./config.md)中的字段在各平台有不同用途。
 
 | 参数 | 类型 | 必填 | 说明 |
 |---|---|---|---|
@@ -151,10 +151,10 @@ iOS 优先打开 `itms-apps://`，失败时使用 HTTPS App Store 链接。Andro
 | `UPDATE_NOT_AVAILABLE` | Play 尚未完成下载就调用 `completeFlexibleUpdate()` | 等待 `appUpdateReady`。 |
 | `UPDATE_FAILED` | Play 无法启动或完成更新 | 记录错误，并提供 `openAppStore()` 作为替代入口。 |
 | `PLATFORM_NOT_SUPPORTED` | 在 iOS 调用 `startFlexibleUpdate()` 或 `completeFlexibleUpdate()` | 在 iOS 使用 `openAppStore()` 安装。 |
-| `APP_ID_REQUIRED` | 没有应用 ID 就打开 iOS App Store | 在[配置](./config)中设置 `appStoreId`。 |
+| `APP_ID_REQUIRED` | 没有应用 ID 就打开 iOS App Store | 在[配置](./config.md)中设置 `appStoreId`。 |
 | `OPEN_STORE_FAILED` | 设备无法打开应用商店页面 | 提供应用商店 URL 作为替代入口。 |
 
-[错误码参考](../security/error-codes)列出公开的 SDK 枚举。原生桥接拒绝调用时，也可能返回本表中的代码。
+[错误码参考](../security/error-codes.md)列出公开的 SDK 枚举。原生桥接拒绝调用时，也可能返回本表中的代码。
 
 ---
 

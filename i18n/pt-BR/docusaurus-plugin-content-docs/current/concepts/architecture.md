@@ -181,8 +181,8 @@ O backend deve atender à versão de SDK mais antiga ainda em uso. Em muitos apl
 
 ## Próximos passos {#where-to-go-next}
 
-- [Como funcionam as atualizações OTA](./how-ota-updates-work) — ciclo de vida mostrado nos diagramas.
-- [Modelo de segurança](./security-model) — ameaças cobertas pela arquitetura.
+- [Como funcionam as atualizações OTA](./how-ota-updates-work.md) — ciclo de vida mostrado nos diagramas.
+- [Modelo de segurança](./security-model.md) — ameaças cobertas pela arquitetura.
 - [Backend → Contrato da API](/backend/api-contract) — formato exato entre SDK e backend.
 
 ## Manutenção {#maintained-by}

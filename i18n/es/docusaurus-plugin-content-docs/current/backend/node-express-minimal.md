@@ -38,7 +38,7 @@ La ruta de carga acepta un ZIP y calcula su suma SHA-256 y su firma RSA-SHA256 c
 - Comprueba los canales, los criterios de despliegue y la compatibilidad nativa antes de ofrecer un paquete; el ejemplo solo comprueba el tipo ZIP, el límite de 100 MB y la versión semántica.
 - Publica el servicio mediante HTTPS, con certificados gestionados, almacenamiento duradero, supervisión y un procedimiento de recuperación probado.
 
-El campo `mandatory` es un dato para la política de actualizaciones de la aplicación. No hace que `sync()` descargue o aplique un paquete en plataformas nativas. La aplicación debe ejecutar explícitamente `checkForUpdate()`, `downloadUpdate()` y `applyUpdate()` en primer plano, y llamar a `notifyAppReady()` tras un render correcto. Para un servicio completo, usa [Native Update](./overview); para los campos de comunicación, consulta el [contrato API](./api-contract).
+El campo `mandatory` es un dato para la política de actualizaciones de la aplicación. No hace que `sync()` descargue o aplique un paquete en plataformas nativas. La aplicación debe ejecutar explícitamente `checkForUpdate()`, `downloadUpdate()` y `applyUpdate()` en primer plano, y llamar a `notifyAppReady()` tras un render correcto. Para un servicio completo, usa [Native Update](./overview.md); para los campos de comunicación, consulta el [contrato API](./api-contract.md).
 
 ## Mantenimiento
 

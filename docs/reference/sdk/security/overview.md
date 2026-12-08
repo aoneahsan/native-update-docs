@@ -10,12 +10,12 @@ last_update:
 
 # Security — Overview
 
-**The Security API of `native-update` exposes the active security posture of the plugin (`getSecurityInfo()`), lets you tighten transport security with certificate pinning (`CertificatePinning`), and surfaces a typed catalogue of error codes (`UpdateErrorCode`) so you can branch on specific failure modes.** Bundle signing and checksum verification are also part of the security story but are configured under [`LiveUpdateConfig`](../live-update/config) — not the security block — because they are bundle-lifecycle concerns.
+**The Security API of `native-update` exposes the active security posture of the plugin (`getSecurityInfo()`), lets you tighten transport security with certificate pinning (`CertificatePinning`), and surfaces a typed catalogue of error codes (`UpdateErrorCode`) so you can branch on specific failure modes.** Bundle signing and checksum verification are also part of the security story but are configured under [`LiveUpdateConfig`](../live-update/config.md) — not the security block — because they are bundle-lifecycle concerns.
 
 This page is the mental model. Follow the linked pages for the full reference:
 
-- [Error codes](./error-codes) — the complete `UpdateErrorCode` catalogue with what each code means and how to react
-- [Certificate pinning](./certificate-pinning) — `CertificatePinning` and `CertificatePin` types with a working pin-extraction recipe
+- [Error codes](./error-codes.md) — the complete `UpdateErrorCode` catalogue with what each code means and how to react
+- [Certificate pinning](./certificate-pinning.md) — `CertificatePinning` and `CertificatePin` types with a working pin-extraction recipe
 
 ## Security model in three layers
 
@@ -24,8 +24,8 @@ The plugin's security posture is layered. Each layer can be configured independe
 | Layer | What it protects | How to configure |
 |---|---|---|
 | **Transport** (HTTPS, certificate pinning) | Network-level attacks — MITM, DNS hijack, malicious Wi-Fi | [`SecurityConfig.enforceHttps`](#enforcehttps), [`SecurityConfig.certificatePinning`](#certificatepinning) |
-| **Bundle integrity** (checksums) | Differences between downloaded bytes and the checksum in update metadata | [`LiveUpdateConfig.checksumAlgorithm`](../live-update/config#checksumalgorithm) |
-| **Bundle authenticity** (signatures) | Verification against the signing key trusted by the host app | [`LiveUpdateConfig.requireSignature`](../live-update/config#requiresignature) + `publicKey` |
+| **Bundle integrity** (checksums) | Differences between downloaded bytes and the checksum in update metadata | [`LiveUpdateConfig.checksumAlgorithm`](../live-update/config.md#checksumalgorithm) |
+| **Bundle authenticity** (signatures) | Verification against the signing key trusted by the host app | [`LiveUpdateConfig.requireSignature`](../live-update/config.md#requiresignature) + `publicKey` |
 
 A checksum detects a mismatch with the metadata received from the backend; it does not independently prove who chose those bytes. When signature verification is enabled, a valid signature ties the bundle to the private key matching the host app's trusted public key. A server-managed signing key puts the backend inside that trust boundary.
 
@@ -49,7 +49,7 @@ interface SecurityInfo {
 | Field | Type | Description |
 |---|---|---|
 | `enforceHttps` | `boolean` | `true` if HTTP URLs are rejected. |
-| `certificatePinning` | [`CertificatePinning`](./certificate-pinning) | Pin configuration. `enabled: false` if disabled. |
+| `certificatePinning` | [`CertificatePinning`](./certificate-pinning.md) | Pin configuration. `enabled: false` if disabled. |
 | `validateInputs` | `boolean` | Reports the input-validation setting; `true` is the current default. It is not a guarantee that every caller-supplied value was checked. |
 | `secureStorage` | `boolean` | Reports the native secure-storage capability. Android's helper encrypts values with an AndroidKeyStore AES-GCM key before storing them in private preferences; iOS has a Keychain helper. This does not mean every SDK state value uses that helper. |
 
@@ -98,10 +98,10 @@ security: { enforceHttps: true }
 
 | | |
 |---|---|
-| Type | [`CertificatePinning`](./certificate-pinning) |
+| Type | [`CertificatePinning`](./certificate-pinning.md) |
 | Default | `{ enabled: false, pins: [] }` |
 
-When `enabled: true`, the native SDK compares `sha256/<base64>` hashes of public keys (SPKI) in the validated TLS certificate chain with `pins`. See [Certificate pinning](./certificate-pinning) for extraction and rotation.
+When `enabled: true`, the native SDK compares `sha256/<base64>` hashes of public keys (SPKI) in the validated TLS certificate chain with `pins`. See [Certificate pinning](./certificate-pinning.md) for extraction and rotation.
 
 ### `validateInputs`
 

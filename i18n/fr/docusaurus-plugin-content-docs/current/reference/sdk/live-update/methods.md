@@ -12,7 +12,7 @@ last_update:
 
 Toutes les méthodes publiques de Live Update, regroupées par usage. Leurs signatures proviennent de `src/definitions.ts` dans le dépôt du plugin et suivent le paquet npm `native-update`.
 
-Toutes renvoient `Promise<T>`. Examinez un rejet avant d’en lire le code d’erreur : les erreurs du pont natif peuvent différer de celles du Web. Voir [Sécurité — codes d’erreur](../security/error-codes). Les exemples supposent :
+Toutes renvoient `Promise<T>`. Examinez un rejet avant d’en lire le code d’erreur : les erreurs du pont natif peuvent différer de celles du Web. Voir [Sécurité — codes d’erreur](../security/error-codes.md). Les exemples supposent :
 
 ```typescript
 import { NativeUpdate } from 'native-update';
@@ -33,9 +33,9 @@ Recherche un bundle plus récent sur le canal configuré. Sur Android et iOS, `s
 | Paramètre | Type | Défaut | Description |
 |---|---|---|---|
 | `options.channel` | `string` | Canal configuré | Remplace le canal uniquement pour cet appel ; ne persiste pas. |
-| `options.updateMode` | [`UpdateMode`](./enums#updatemode) | `updateStrategy` configuré | Conservé pour compatibilité ; `sync()` n’applique pas de bundle sur Android ou iOS. |
+| `options.updateMode` | [`UpdateMode`](./enums.md#updatemode) | `updateStrategy` configuré | Conservé pour compatibilité ; `sync()` n’applique pas de bundle sur Android ou iOS. |
 
-**Résultat** — [`SyncResult`](./types#syncresult). Android et iOS renvoient `UP_TO_DATE`, `UPDATE_AVAILABLE` ou `ERROR`. `UPDATE_AVAILABLE` ne signifie pas qu’une version est installée.
+**Résultat** — [`SyncResult`](./types.md#syncresult). Android et iOS renvoient `UP_TO_DATE`, `UPDATE_AVAILABLE` ou `ERROR`. `UPDATE_AVAILABLE` ne signifie pas qu’une version est installée.
 
 **Erreurs possibles** — généralement `NETWORK_ERROR`, `SERVER_ERROR`, `TIMEOUT_ERROR`. Les échecs de vérification peuvent apparaître dans un `SyncResult` de statut `ERROR` plutôt que sous forme de rejet.
 
@@ -56,7 +56,7 @@ getLatest(): Promise<LatestVersion>
 
 Interroge le serveur sur le dernier bundle du canal configuré et renvoie ses métadonnées, **sans téléchargement**.
 
-**Résultat** — [`LatestVersion`](./types#latestversion), avec `available`, `version`, `url`, `mandatory`, `notes`, `size`, `checksum`, `signature`, `signatureAlgorithm` et, éventuellement, les données `delta`.
+**Résultat** — [`LatestVersion`](./types.md#latestversion), avec `available`, `version`, `url`, `mandatory`, `notes`, `size`, `checksum`, `signature`, `signatureAlgorithm` et, éventuellement, les données `delta`.
 
 ```typescript
 const latest = await NativeUpdate.getLatest();
@@ -73,7 +73,7 @@ checkForUpdate(): Promise<CheckForUpdateResult>
 
 Enveloppe pratique de `getLatest()` qui renvoie aussi la version **actuelle** sur l’appareil. Vous pouvez ainsi afficher « 1.0.3 → 1.0.5 » sans deux appels.
 
-**Résultat** — [`CheckForUpdateResult`](./types#checkforupdateresult).
+**Résultat** — [`CheckForUpdateResult`](./types.md#checkforupdateresult).
 
 ```typescript
 const check = await NativeUpdate.checkForUpdate();
@@ -105,7 +105,7 @@ Téléchargement de bas niveau avec contrôle complet. Fournissez l’URL, la ve
 | `options.maxRetries` | `number` | non | Nombre de tentatives pour ce téléchargement. |
 | `options.timeout` | `number` | non | Délai maximal en millisecondes. |
 
-**Résultat** — [`BundleInfo`](./types#bundleinfo) du bundle téléchargé.
+**Résultat** — [`BundleInfo`](./types.md#bundleinfo) du bundle téléchargé.
 
 **Erreurs** — `NETWORK_ERROR`, `DOWNLOAD_ERROR`, `CHECKSUM_ERROR`, `SIGNATURE_ERROR`, `STORAGE_ERROR`, `SIZE_LIMIT_EXCEEDED`, `INSECURE_URL`.
 
@@ -125,7 +125,7 @@ Téléchargement de haut niveau. Sans argument, la méthode demande la dernière
 | `options.signature` | `string` | Obligatoire si `requireSignature: true`. |
 | `options.onProgress` | `(event: DownloadProgressEvent) => void` | Rappel de progression propre à cet appel, équivalent à un écouteur `downloadProgress` limité à ce téléchargement. |
 
-**Résultat** — [`BundleInfo`](./types#bundleinfo).
+**Résultat** — [`BundleInfo`](./types.md#bundleinfo).
 
 ```typescript
 const bundle = await NativeUpdate.downloadUpdate({
@@ -242,7 +242,7 @@ useEffect(() => {
 current(): Promise<BundleInfo>
 ```
 
-Renvoie les [informations du bundle](./types#bundleinfo) actuellement actif. Le bundle intégré au binaire a `bundleId: 'default'` et une `version` correspondant à sa version Web intégrée.
+Renvoie les [informations du bundle](./types.md#bundleinfo) actuellement actif. Le bundle intégré au binaire a `bundleId: 'default'` et une `version` correspondant à sa version Web intégrée.
 
 ### `list()`
 
@@ -295,7 +295,7 @@ Relance la vérification d’un bundle stocké, par exemple pour détecter une m
 | `options.signature` | `string` | Signature facultative. |
 | `options.maxSize` | `number` | Taille maximale facultative. |
 
-**Résultat** — [`ValidationResult`](./types#validationresult), avec le résultat de chaque contrôle (`checksumValid`, `signatureValid`, `sizeValid`, `versionValid`).
+**Résultat** — [`ValidationResult`](./types.md#validationresult), avec le résultat de chaque contrôle (`checksumValid`, `signatureValid`, `sizeValid`, `versionValid`).
 
 ### `delete(options)`
 
@@ -320,7 +320,7 @@ await NativeUpdate.delete({ keepVersions: 3 });
 
 ## Codes d’erreur courants
 
-Ces codes viennent de `UpdateErrorCode`. La liste complète figure dans [Énumérations](./enums#updateerrorcode).
+Ces codes viennent de `UpdateErrorCode`. La liste complète figure dans [Énumérations](./enums.md#updateerrorcode).
 
 | Code | Situation | Que faire |
 |---|---|---|
@@ -328,7 +328,7 @@ Ces codes viennent de `UpdateErrorCode`. La liste complète figure dans [Énumé
 | `SERVER_ERROR` | Réponse 5xx du serveur | Réessayer ; signaler un échec persistant. |
 | `TIMEOUT_ERROR` | Délai de téléchargement dépassé | Examiner le serveur et le réseau ; augmenter `timeout` si un gros bundle légitime en a besoin. |
 | `CHECKSUM_ERROR` / `VERIFICATION_ERROR` | Somme de contrôle différente | Signer et envoyer de nouveau le bundle avec la CLI ; signaler l’incident. |
-| `SIGNATURE_ERROR` | La clé publique ne valide pas la signature | Vérifier que la clé publique de la [configuration](./config) correspond à la clé privée utilisée par `bundle sign`. |
+| `SIGNATURE_ERROR` | La clé publique ne valide pas la signature | Vérifier que la clé publique de la [configuration](./config.md) correspond à la clé privée utilisée par `bundle sign`. |
 | `INSECURE_URL` | URL HTTP de bundle ou de correctif | Utiliser HTTPS. |
 | `SIZE_LIMIT_EXCEEDED` | Bundle plus grand que `maxBundleSize` ou que la limite de la plateforme | Réduire le bundle ; la v5 utilise un correctif vérifié plus petit lorsqu’il existe. |
 | `STORAGE_ERROR` | Écriture impossible : espace ou autorisations | Libérer de l’espace avec `delete()` et signaler le manque de stockage. |

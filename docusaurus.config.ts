@@ -10,6 +10,10 @@ import type { Options as BlogPluginOptions } from '@docusaurus/plugin-content-bl
 import pluginVersion from './plugin-version.json';
 import sitePages, { withLastmod } from './plugins/site-pages';
 import { provisionalLocaleDates } from './plugins/locale-lastmod';
+import { withAlternates } from './plugins/locale-alternates';
+import { rehypeLinkLaw } from './plugins/link-law';
+import { wordsVcs } from './plugins/words-vcs';
+import ownerProfile from './src/data/owner-profile.json';
 import { OTHER_PLATFORMS } from './src/data/platforms';
 import { POSTS_DESCRIPTION, POSTS_PATH, POSTS_TITLE } from './src/data/posts';
 
@@ -22,6 +26,31 @@ const POSTS_DIR = path.join(__dirname, 'posts');
 const HAS_POSTS = existsSync(POSTS_DIR) && readdirSync(POSTS_DIR).some((name) => name.endsWith('.md') || name.endsWith('.mdx'));
 
 const LOCALES = ['en', 'zh-Hans', 'hi', 'es', 'ar', 'fr', 'pt-BR', 'ru', 'ja', 'ur'] as const;
+
+// The owner and Zaions entity every page states (aoneahsan-cccs-seo-aeo-standard, owner-entity-keywords): values come
+// from the vendored src/data/owner-profile.json, never typed here.
+const { person, organization } = ownerProfile;
+const PERSON_ID = `${person.url}/#person`;
+const ORGANIZATION_ID = `${organization.url}/#organization`;
+
+// Generated tag pages were retired on 2026-12-08: each was a thin list page repeated in ten locales (SA-P32). Topic
+// labels moved to `topics` front matter, which only the /sitemap cards read. Every old tag URL, in each locale's
+// spelling, now points at the page that covered the topic.
+const RETIRED_TAG_PAGES: Record<string, readonly string[]> = {
+  '/developers': ['', 'developers', 'desarrolladores', 'desenvolvedores', 'developpeurs', '开发者'],
+  '/developers/api': ['api', 'openapi'],
+  '/developers/access-tokens': [
+    'access-tokens', 'tokens-de-acceso', 'tokens-de-acesso', 'app-keys', 'claves-de-aplicacion', 'chaves-de-aplicativo',
+    'security', 'seguridad', 'seguranca',
+  ],
+  '/developers/assistants': ['mcp', 'ai', 'ia', 'oauth'],
+  '/developers/changelog': ['changelog', 'cambios', 'historico-de-alteracoes'],
+  '/developers/webhooks': ['webhooks', 'webhook', 'standard-webhooks'],
+  '/developers/two-step-sign-in': [
+    '2-fa', 'two-step-sign-in', 'dos-pasos', 'inicio-de-sesion-en-dos-pasos', 'entrada-em-duas-etapas',
+    'verificacao-em-duas-etapas',
+  ],
+};
 const PROVISIONAL_LOCALE_DATES = provisionalLocaleDates(__dirname, LOCALES);
 const SOURCE_DOCS = path.join(__dirname, 'docs');
 const SOURCE_BLOG = path.join(__dirname, 'blog');
@@ -127,6 +156,7 @@ const POSTS_BLOG: PluginConfig = [
     onInlineAuthors: 'throw',
     onInlineTags: 'throw',
     onUntruncatedBlogPosts: 'throw',
+    rehypePlugins: [rehypeLinkLaw],
     feedOptions: {
       type: ['rss', 'atom'],
       xslt: true,
@@ -200,59 +230,60 @@ const config: Config = {
       },
       innerHTML: JSON.stringify({
         '@context': 'https://schema.org',
-        '@type': 'WebSite',
-        name: 'Native Update Documentation',
-        url: 'https://nativeupdate-docs.aoneahsan.com',
-        description:
-          'Documentation for Native Update: the Capacitor plugin, the React Native, Flutter and native Android SDKs, and the hosted service for over-the-air updates, in-app store update checks and review prompts.',
-        inLanguage: COMPLETE_LOCALES,
-        publisher: {
-          '@type': 'Organization',
-          name: 'Native Update',
-          url: 'https://nativeupdate.aoneahsan.com',
-        },
-      }),
-    },
-    {
-      tagName: 'script',
-      attributes: {
-        type: 'application/ld+json',
-      },
-      innerHTML: JSON.stringify({
-        '@context': 'https://schema.org',
-        '@type': 'SoftwareApplication',
-        name: 'native-update',
-        applicationCategory: 'DeveloperApplication',
-        operatingSystem: 'Android, iOS, Web',
-        offers: {
-          '@type': 'Offer',
-          price: '0',
-          priceCurrency: 'USD',
-        },
-        url: 'https://www.npmjs.com/package/native-update',
-        sameAs: 'https://nativeupdate.aoneahsan.com',
-        author: {
-          '@type': 'Organization',
-          name: 'Native Update',
-          url: 'https://nativeupdate.aoneahsan.com',
-        },
-        description:
-          'Capacitor plugin for over-the-air bundle updates, in-app store update checks, and platform-native review prompts.',
-        softwareVersion: pluginVersion.version,
-        license: 'https://nativeupdate.aoneahsan.com/terms',
-      }),
-    },
-    {
-      tagName: 'script',
-      attributes: {
-        type: 'application/ld+json',
-      },
-      innerHTML: JSON.stringify({
-        '@context': 'https://schema.org',
-        '@type': 'Organization',
-        name: 'Native Update',
-        url: 'https://nativeupdate.aoneahsan.com',
-        sameAs: ['https://www.npmjs.com/package/native-update'],
+        '@graph': [
+          {
+            '@type': 'WebSite',
+            '@id': 'https://nativeupdate-docs.aoneahsan.com/#website',
+            name: 'Native Update Documentation',
+            url: 'https://nativeupdate-docs.aoneahsan.com/',
+            description:
+              'Documentation for Native Update: the Capacitor plugin, the React Native, Flutter and native Android SDKs, and the hosted service for over-the-air updates, in-app store update checks and review prompts.',
+            inLanguage: COMPLETE_LOCALES,
+            publisher: { '@id': ORGANIZATION_ID },
+            author: { '@id': PERSON_ID },
+          },
+          {
+            '@type': 'SoftwareApplication',
+            name: 'Native Update',
+            alternateName: 'native-update',
+            applicationCategory: 'DeveloperApplication',
+            operatingSystem: 'Android, iOS, Web',
+            offers: {
+              '@type': 'Offer',
+              price: '0',
+              priceCurrency: 'USD',
+            },
+            url: 'https://www.npmjs.com/package/native-update',
+            sameAs: 'https://nativeupdate.aoneahsan.com/',
+            author: { '@id': PERSON_ID },
+            creator: { '@id': PERSON_ID },
+            publisher: { '@id': ORGANIZATION_ID },
+            description:
+              'Capacitor plugin for over-the-air bundle updates, in-app store update checks, and platform-native review prompts.',
+            softwareVersion: pluginVersion.version,
+            license: 'https://nativeupdate.aoneahsan.com/terms',
+          },
+          {
+            '@type': 'Organization',
+            '@id': ORGANIZATION_ID,
+            name: organization.name,
+            alternateName: organization.alternateName,
+            url: organization.url,
+            logo: organization.logo,
+            sameAs: organization.sameAs,
+            founder: { '@id': PERSON_ID },
+          },
+          {
+            '@type': 'Person',
+            '@id': PERSON_ID,
+            name: person.name,
+            alternateName: person.alternateName,
+            url: person.url,
+            jobTitle: person.jobTitle,
+            sameAs: person.sameAs,
+            worksFor: { '@id': ORGANIZATION_ID },
+          },
+        ],
       }),
     },
   ],
@@ -266,12 +297,18 @@ const config: Config = {
     },
   },
 
-  trailingSlash: false,
+  // GitHub Pages 301s `/page` to `/page/` only when the build writes `page/index.html`; with `false`, every slashed
+  // address answered 404 (SA-P26).
+  trailingSlash: true,
+  // The site's baseUrl is fixed; the banner only added a hidden followed docusaurus.io link to every page.
+  baseUrlIssueBanner: false,
+  // Page dates come from git, minus commits marked `[no-lastmod]` (link, URL and front-matter passes): plugins/words-vcs.ts.
+  future: { experimental_vcs: wordsVcs },
 
   markdown: {
     mermaid: true,
     hooks: {
-      onBrokenMarkdownLinks: 'warn',
+      onBrokenMarkdownLinks: 'throw',
     },
   },
   themes: [
@@ -312,6 +349,9 @@ const config: Config = {
           showLastUpdateTime: true,
           showLastUpdateAuthor: false,
           breadcrumbs: true,
+          // No generated tag pages (SA-P32): a `tags` line fails the build; topic labels go in `topics`.
+          onInlineTags: 'throw',
+          rehypePlugins: [rehypeLinkLaw],
         },
         // Release notes: one post per published release, its body the changelog entry for that version.
         blog: {
@@ -325,8 +365,10 @@ const config: Config = {
           showLastUpdateTime: true,
           showLastUpdateAuthor: false,
           onInlineAuthors: 'throw',
+          // No blog tags.yml: a `tags` line fails the build (SA-P32).
           onInlineTags: 'throw',
           onUntruncatedBlogPosts: 'throw',
+          rehypePlugins: [rehypeLinkLaw],
           feedOptions: {
             type: ['rss', 'atom'],
             xslt: true,
@@ -335,6 +377,9 @@ const config: Config = {
             copyright: `Copyright © ${new Date().getFullYear()} Native Update.`,
             language: 'en-US',
           },
+        },
+        pages: {
+          rehypePlugins: [rehypeLinkLaw],
         },
         theme: {
           customCss: './src/css/custom.css',
@@ -358,11 +403,16 @@ const config: Config = {
               `${POSTS_PATH}/authors/**`,
               `${POSTS_PATH}/page/**`,
               '/search',
-            ].map((route) => `${prefix}${route}`);
+            ].flatMap((route) => (route.endsWith('**') ? [`${prefix}${route}`] : [`${prefix}${route}`, `${prefix}${route}/`]));
           }),
-          // A page git cannot date (a blog list, a category index, /sitemap, /feed) takes the newest date it lists.
+          // A page git cannot date (a blog list, a category index, /sitemap, /feed) takes the newest date it lists. Each
+          // entry also lists its page in every locale (`<xhtml:link rel="alternate">`), as the page's own head does.
           createSitemapItems: async ({ defaultCreateSitemapItems, ...params }) =>
-            withLastmod(await defaultCreateSitemapItems(params), BLOG_PATH, HAS_POSTS ? POSTS_PATH : undefined, PROVISIONAL_LOCALE_DATES, LOCALES),
+            withAlternates(
+              withLastmod(await defaultCreateSitemapItems(params), BLOG_PATH, HAS_POSTS ? POSTS_PATH : undefined, PROVISIONAL_LOCALE_DATES, LOCALES),
+              LOCALES,
+              'en'
+            ),
         },
       } satisfies Preset.Options,
     ],
@@ -381,6 +431,10 @@ const config: Config = {
           { from: '/backend/nova-admin-overview', to: '/backend/overview' },
           { from: '/tutorials/backend-first-walkthrough', to: '/tutorials/first-ota-update' },
           { from: '/about-the-author', to: '/about' },
+          ...Object.entries(RETIRED_TAG_PAGES).flatMap(([to, slugs]) =>
+            slugs.map((slug) => ({ from: slug ? `/tags/${slug}` : '/tags', to }))),
+          { from: `${BLOG_PATH}/tags`, to: BLOG_PATH },
+          { from: `${BLOG_PATH}/tags/release`, to: BLOG_PATH },
         ],
       },
     ],
@@ -390,8 +444,9 @@ const config: Config = {
     image: 'img/social-card.png',
     metadata: [
       { name: 'description', content: 'Documentation for Native Update — the Capacitor plugin and the React Native, Flutter and native Android SDKs for over-the-air updates, in-app store update checks, and review prompts. Maintained by the Native Update team.' },
-      { name: 'keywords', content: 'capacitor, native-update, OTA, live updates, hot reload, app updates, in-app updates, app review, code-push alternative, mobile updates, capacitor ota, capacitor live update, capacitor hot reload, capacitor over-the-air, capacitor update plugin' },
-      { name: 'author', content: 'Native Update team' },
+      { name: 'keywords', content: `capacitor ota updates, capacitor live updates, native-update, in-app update prompts, app review prompts, code-push alternative, ${ownerProfile.keywords}` },
+      // The form the owner-entity standard fixes: name, then handle.
+      { name: 'author', content: `${person.name} (aoneahsan)` },
       { name: 'robots', content: 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1' },
       { name: 'twitter:card', content: 'summary_large_image' },
       { name: 'twitter:creator', content: '@aoneahsan' },

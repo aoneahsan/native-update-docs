@@ -171,7 +171,7 @@ interface LiveUpdateConfig {
 }
 ```
 
-各セクションの全フィールドは `src/definitions.ts` または[設定ガイド](https://nativeupdate-docs.aoneahsan.com/reference/sdk/core/config)を参照してください。
+各セクションの全フィールドは `src/definitions.ts` または[設定ガイド](https://nativeupdate-docs.aoneahsan.com/reference/sdk/core/config/)を参照してください。
 
 ## イベントリスナー
 
@@ -213,7 +213,7 @@ const stateListener = await NativeUpdate.addListener('updateStateChanged', (even
 
 ## バックエンドの要件
 
-簡単に始めるには、[nativeupdate.aoneahsan.com](https://nativeupdate.aoneahsan.com) のホスト型バックエンドを使います。無料のダッシュボードでアプリを登録し、バンドルをアップロードして `serverUrl` と API キーを取得できます。自分でサーバーを運用する場合は、次の契約を実装する必要があります。詳しくは[サーバー要件](https://nativeupdate-docs.aoneahsan.com/backend/overview)を参照してください。
+簡単に始めるには、[nativeupdate.aoneahsan.com](https://nativeupdate.aoneahsan.com) のホスト型バックエンドを使います。無料のダッシュボードでアプリを登録し、バンドルをアップロードして `serverUrl` と API キーを取得できます。自分でサーバーを運用する場合は、次の契約を実装する必要があります。詳しくは[サーバー要件](https://nativeupdate-docs.aoneahsan.com/backend/overview/)を参照してください。
 
 ### GET {serverUrl}/v1/updates/check?channel={channel}
 
@@ -479,11 +479,11 @@ npx native-update jobs status 01hq2xk8... --wait
 
 ### Android
 
-プラグインの Gradle 設定には Google Play App Update と Play Review が含まれます。古い `com.google.android.play:core` は追加しないでください。バックグラウンド確認には、統合後の権限と worker 設定を [Android ガイド](https://nativeupdate-docs.aoneahsan.com/platforms/android)で確認してください。
+プラグインの Gradle 設定には Google Play App Update と Play Review が含まれます。古い `com.google.android.play:core` は追加しないでください。バックグラウンド確認には、統合後の権限と worker 設定を [Android ガイド](https://nativeupdate-docs.aoneahsan.com/platforms/android/)で確認してください。
 
 ### iOS
 
-ストアへの移動とレビュー依頼にはネイティブ API を使います。バックグラウンド確認にはホストアプリの `BGTaskSchedulerPermittedIdentifiers` と Background fetch 機能が必要です。[iOS ガイド](https://nativeupdate-docs.aoneahsan.com/platforms/ios)を参照してください。
+ストアへの移動とレビュー依頼にはネイティブ API を使います。バックグラウンド確認にはホストアプリの `BGTaskSchedulerPermittedIdentifiers` と Background fetch 機能が必要です。[iOS ガイド](https://nativeupdate-docs.aoneahsan.com/platforms/ios/)を参照してください。
 
 ### Web
 
@@ -539,7 +539,7 @@ async function handleTaskComplete() {
 ## 関連リンク
 
 - [ドキュメント全体](https://nativeupdate-docs.aoneahsan.com/)
-- [API リファレンス](https://nativeupdate-docs.aoneahsan.com/reference/sdk/live-update/methods)
-- [アプリの例](https://nativeupdate-docs.aoneahsan.com/tutorials/first-ota-update)
-- [CLI リファレンス](https://nativeupdate-docs.aoneahsan.com/reference/cli/overview)
-- [セキュリティガイド](https://nativeupdate-docs.aoneahsan.com/concepts/security-model)
+- [API リファレンス](https://nativeupdate-docs.aoneahsan.com/reference/sdk/live-update/methods/)
+- [アプリの例](https://nativeupdate-docs.aoneahsan.com/tutorials/first-ota-update/)
+- [CLI リファレンス](https://nativeupdate-docs.aoneahsan.com/reference/cli/overview/)
+- [セキュリティガイド](https://nativeupdate-docs.aoneahsan.com/concepts/security-model/)

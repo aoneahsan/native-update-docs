@@ -31,12 +31,12 @@ import type {
 
 ## `SyncOptions`
 
-[`sync()`](./methods#syncoptions) کا اختیاری argument۔ `channel` صرف اس check کا چینل بدلتا ہے؛ `updateMode` مطابقت کے لیے قبول ہے مگر Android یا iOS پر `sync()` کو بنڈل نصب نہیں کراتا۔
+[`sync()`](./methods.md#syncoptions) کا اختیاری argument۔ `channel` صرف اس check کا چینل بدلتا ہے؛ `updateMode` مطابقت کے لیے قبول ہے مگر Android یا iOS پر `sync()` کو بنڈل نصب نہیں کراتا۔
 
 | Field | Type | ضروری؟ | وضاحت |
 |---|---|---|---|
 | `channel` | `string` | نہیں | صرف اس sync کے لیے طے شدہ چینل بدلیں۔ |
-| `updateMode` | [`UpdateMode`](./enums#updatemode) | نہیں | صرف اس sync کے لیے `updateStrategy` بدلنے کی قدر۔ |
+| `updateMode` | [`UpdateMode`](./enums.md#updatemode) | نہیں | صرف اس sync کے لیے `updateStrategy` بدلنے کی قدر۔ |
 
 ```typescript
 const opts: SyncOptions = { channel: 'beta', updateMode: UpdateMode.IMMEDIATE };
@@ -46,11 +46,11 @@ const opts: SyncOptions = { channel: 'beta', updateMode: UpdateMode.IMMEDIATE };
 
 ## `SyncResult`
 
-[`sync()`](./methods#syncoptions) کا نتیجہ؛ بنیادی اشارہ `status` ہے۔
+[`sync()`](./methods.md#syncoptions) کا نتیجہ؛ بنیادی اشارہ `status` ہے۔
 
 | Field | Type | ضروری؟ | وضاحت |
 |---|---|---|---|
-| `status` | [`SyncStatus`](./enums#syncstatus) | ہاں | `UP_TO_DATE`، `UPDATE_AVAILABLE`، `UPDATE_INSTALLED`، `ERROR` میں سے ایک۔ |
+| `status` | [`SyncStatus`](./enums.md#syncstatus) | ہاں | `UP_TO_DATE`، `UPDATE_AVAILABLE`، `UPDATE_INSTALLED`، `ERROR` میں سے ایک۔ |
 | `version` | `string` | نہیں | نیا بنڈل version، جب لاگو ہو۔ |
 | `description` | `string` | نہیں | سرور کے release notes۔ |
 | `mandatory` | `boolean` | نہیں | سرور نے لازم نشان زد کیا ہو تو `true`۔ |
@@ -65,7 +65,7 @@ const result: SyncResult = await NativeUpdate.sync();
 
 ## `DownloadOptions`
 
-[`download()`](./methods#downloadoptions) کا ضروری argument۔ مخصوص بنڈل یا بیرونی CDN سے مکمل کنٹرول کے ساتھ download کے لیے۔
+[`download()`](./methods.md#downloadoptions) کا ضروری argument۔ مخصوص بنڈل یا بیرونی CDN سے مکمل کنٹرول کے ساتھ download کے لیے۔
 
 | Field | Type | ضروری؟ | وضاحت |
 |---|---|---|---|
@@ -80,7 +80,7 @@ const result: SyncResult = await NativeUpdate.sync();
 
 ## `DownloadUpdateOptions`
 
-[`downloadUpdate()`](./methods#downloadupdateoptions) کا اختیاری argument۔ کچھ نہ دیں تو طے شدہ چینل کا تازہ version لیا جاتا ہے۔
+[`downloadUpdate()`](./methods.md#downloadupdateoptions) کا اختیاری argument۔ کچھ نہ دیں تو طے شدہ چینل کا تازہ version لیا جاتا ہے۔
 
 | Field | Type | ضروری؟ | وضاحت |
 |---|---|---|---|
@@ -103,7 +103,7 @@ const result: SyncResult = await NativeUpdate.sync();
 | `path` | `string` | ہاں | ڈیوائس پر کھلی بنڈل ڈائریکٹری کا راستہ۔ |
 | `downloadTime` | `number` | ہاں | download مکمل ہونے کا Unix ms۔ |
 | `size` | `number` | ہاں | بنڈل bytes۔ |
-| `status` | [`BundleStatus`](./enums#bundlestatus) | ہاں | `PENDING`، `DOWNLOADING`، `READY`، `ACTIVE` یا `FAILED`۔ |
+| `status` | [`BundleStatus`](./enums.md#bundlestatus) | ہاں | `PENDING`، `DOWNLOADING`، `READY`، `ACTIVE` یا `FAILED`۔ |
 | `checksum` | `string` | ہاں | محفوظ بنڈل کا تصدیق شدہ checksum۔ |
 | `signature` | `string` | نہیں | بنڈل پر دستخط ہوں تو موجود۔ |
 | `verified` | `boolean` | ہاں | checksum اور لازم دستخط کی جانچ کامیاب ہو تو `true`۔ |
@@ -129,7 +129,7 @@ const current: BundleInfo = await NativeUpdate.current();
 
 ## `DeleteOptions`
 
-[`delete()`](./methods#deleteoptions) کا argument۔ کم از کم ایک فیلڈ دیں؛ خالی object کچھ نہیں کرتا۔
+[`delete()`](./methods.md#deleteoptions) کا argument۔ کم از کم ایک فیلڈ دیں؛ خالی object کچھ نہیں کرتا۔
 
 | Field | Type | ضروری؟ | وضاحت |
 |---|---|---|---|
@@ -141,7 +141,7 @@ const current: BundleInfo = await NativeUpdate.current();
 
 ## `LatestVersion`
 
-[`getLatest()`](./methods#getlatest) کا نتیجہ۔ `available` کے سوا باقی فیلڈز صرف update موجود ہونے پر بھری ہوتی ہیں۔
+[`getLatest()`](./methods.md#getlatest) کا نتیجہ۔ `available` کے سوا باقی فیلڈز صرف update موجود ہونے پر بھری ہوتی ہیں۔
 
 | Field | Type | ضروری؟ | وضاحت |
 |---|---|---|---|
@@ -162,7 +162,7 @@ const current: BundleInfo = await NativeUpdate.current();
 
 ## `CheckForUpdateResult`
 
-[`checkForUpdate()`](./methods#checkforupdate) کا نتیجہ۔ `currentVersion` بھی دیتا ہے تاکہ اضافی کال کے بغیر “X → Y” دکھا سکیں۔
+[`checkForUpdate()`](./methods.md#checkforupdate) کا نتیجہ۔ `currentVersion` بھی دیتا ہے تاکہ اضافی کال کے بغیر “X → Y” دکھا سکیں۔
 
 | Field | Type | ضروری؟ | وضاحت |
 |---|---|---|---|
@@ -195,7 +195,7 @@ const current: BundleInfo = await NativeUpdate.current();
 
 ## `ValidateOptions`
 
-[`validateUpdate()`](./methods#validateupdateoptions) کا argument۔ download اور apply کے درمیان محفوظ بنڈل دوبارہ چیک کرنے کے لیے۔
+[`validateUpdate()`](./methods.md#validateupdateoptions) کا argument۔ download اور apply کے درمیان محفوظ بنڈل دوبارہ چیک کرنے کے لیے۔
 
 | Field | Type | ضروری؟ | وضاحت |
 |---|---|---|---|
@@ -208,7 +208,7 @@ const current: BundleInfo = await NativeUpdate.current();
 
 ## `ValidationResult`
 
-[`validateUpdate()`](./methods#validateupdateoptions) کا نتیجہ۔ `details` میں ہر جانچ الگ ہے، مثلاً checksum درست مگر signature غلط ہو تو مناسب UI دے سکیں۔
+[`validateUpdate()`](./methods.md#validateupdateoptions) کا نتیجہ۔ `details` میں ہر جانچ الگ ہے، مثلاً checksum درست مگر signature غلط ہو تو مناسب UI دے سکیں۔
 
 | Field | Type | ضروری؟ | وضاحت |
 |---|---|---|---|

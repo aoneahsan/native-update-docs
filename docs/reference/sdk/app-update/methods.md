@@ -28,7 +28,7 @@ getAppUpdateInfo(): Promise<AppUpdateInfo>
 
 The single read-only call. Returns whether an update is available, what flows are allowed for it, and store-managed download progress (when a flexible update is mid-flight).
 
-**Returns** [`AppUpdateInfo`](./types#appupdateinfo) — `updateAvailable`, `currentVersion` and platform-dependent optional fields. Android reports a Play version **code** as `availableVersion`; iOS reports a version string from Apple's catalogue.
+**Returns** [`AppUpdateInfo`](./types.md#appupdateinfo) — `updateAvailable`, `currentVersion` and platform-dependent optional fields. Android reports a Play version **code** as `availableVersion`; iOS reports a version string from Apple's catalogue.
 
 **Throws** `UPDATE_CHECK_FAILED` when the Play or App Store lookup fails. An Android device without a Play update available returns `updateAvailable: false`.
 
@@ -77,9 +77,9 @@ The immediate flow can interrupt the current screen. Persist edits before starti
 startFlexibleUpdate(): Promise<void>
 ```
 
-Triggers Google Play's **background download** flow. The user accepts a small Play dialog, then the download proceeds in the background while the user keeps using your app. When the download finishes, the SDK fires the [`appUpdateReady`](./events#appupdateready) event — that is your cue to call [`completeFlexibleUpdate()`](#completeflexibleupdate).
+Triggers Google Play's **background download** flow. The user accepts a small Play dialog, then the download proceeds in the background while the user keeps using your app. When the download finishes, the SDK fires the [`appUpdateReady`](./events.md#appupdateready) event — that is your cue to call [`completeFlexibleUpdate()`](#completeflexibleupdate).
 
-Subscribe to [`appUpdateProgress`](./events#appupdateprogress) for a download progress UI.
+Subscribe to [`appUpdateProgress`](./events.md#appupdateprogress) for a download progress UI.
 
 On iOS, the native bridge rejects this method because App Store downloads do not use Play's flexible flow. Web behavior is separate from the native store flow; do not use it to update a browser deployment.
 
@@ -107,7 +107,7 @@ await NativeUpdate.startFlexibleUpdate();
 completeFlexibleUpdate(): Promise<void>
 ```
 
-Finishes a flexible update — applies the downloaded APK and relaunches the app. Call this only after the [`appUpdateReady`](./events#appupdateready) event fires.
+Finishes a flexible update — applies the downloaded APK and relaunches the app. Call this only after the [`appUpdateReady`](./events.md#appupdateready) event fires.
 
 **Throws** `PLATFORM_NOT_SUPPORTED` on iOS / web, `UPDATE_NOT_AVAILABLE` if no flexible update is downloaded, or `UPDATE_FAILED` if Play cannot complete installation.
 
@@ -125,7 +125,7 @@ await NativeUpdate.completeFlexibleUpdate();
 openAppStore(options?: OpenAppStoreOptions): Promise<void>
 ```
 
-Opens a store destination on native platforms. Android defaults to the installed package name; iOS requires a usable App Store ID from `options.appId`, a configured `storeUrl.ios`, or Info.plist `AppStoreId`. The fields in [config](./config) have platform-specific behavior.
+Opens a store destination on native platforms. Android defaults to the installed package name; iOS requires a usable App Store ID from `options.appId`, a configured `storeUrl.ios`, or Info.plist `AppStoreId`. The fields in [config](./config.md) have platform-specific behavior.
 
 | Parameter | Type | Required | Description |
 |---|---|---|---|
@@ -151,10 +151,10 @@ On iOS this opens an `itms-apps://` destination, with an HTTPS App Store fallbac
 | `UPDATE_NOT_AVAILABLE` | `completeFlexibleUpdate()` ran before Play finished downloading | Wait for `appUpdateReady`. |
 | `UPDATE_FAILED` | Play could not start or complete the update | Report the error and offer `openAppStore()`. |
 | `PLATFORM_NOT_SUPPORTED` | Calling `startFlexibleUpdate()` or `completeFlexibleUpdate()` on iOS | Use `openAppStore()` for iOS installation. |
-| `APP_ID_REQUIRED` | Opening the iOS App Store without an app ID | Set `appStoreId` in [config](./config). |
+| `APP_ID_REQUIRED` | Opening the iOS App Store without an app ID | Set `appStoreId` in [config](./config.md). |
 | `OPEN_STORE_FAILED` | The device could not open its store page | Show the store URL as a fallback. |
 
-The [error code reference](../security/error-codes) lists the public SDK enum. Native bridge rejections can also use the codes in this table.
+The [error code reference](../security/error-codes.md) lists the public SDK enum. Native bridge rejections can also use the codes in this table.
 
 ---
 

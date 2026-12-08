@@ -1,7 +1,7 @@
 ---
 title: Connexion en deux étapes
 description: "Activez la connexion en deux étapes, conservez dix codes de récupération, mémorisez un navigateur pendant 7 jours si vous le souhaitez et voyez les actions qui exigent toujours un code."
-tags: [developers, security, two-step sign-in, 2fa]
+topics: [developers, security, two-step sign-in, 2fa]
 keywords: [Native Update connexion deux étapes, 2FA, application authentification, codes récupération]
 last_update:
   date: 2026-11-22

@@ -14,15 +14,15 @@ last_update:
 
 یہ بنیادی تصور کا صفحہ ہے؛ مکمل حوالے کے لیے:
 
-- [Methods](./methods) — `requestReview()` اور `canRequestReview()`
-- [ترتیب](./config) — `AppReviewConfig` کی ہر فیلڈ
+- [Methods](./methods.md) — `requestReview()` اور `canRequestReview()`
+- [ترتیب](./config.md) — `AppReviewConfig` کی ہر فیلڈ
 
 ## App Review کب استعمال کریں
 
 | آپ کا مقصد | کیا App Review موزوں ہے؟ | وضاحت |
 |---|---|---|
 | صارف سے ایپ کے اندر rating مانگنا | ✅ ہاں | بنیادی استعمال؛ مکمل native، براؤزر کی طرف نہیں جاتا۔ |
-| اسٹور صفحے پر review لکھنے بھیجنا | ⚠️ کبھی | in-app prompt دستیاب نہ ہو تو متبادل کے لیے [ترتیب](./config) میں `webReviewUrl` دیں۔ |
+| اسٹور صفحے پر review لکھنے بھیجنا | ⚠️ کبھی | in-app prompt دستیاب نہ ہو تو متبادل کے لیے [ترتیب](./config.md) میں `webReviewUrl` دیں۔ |
 | ایپ شروع ہوتے ہی 5 ستارے مانگنا | ❌ نہیں | دونوں اسٹور بہت جلد prompt دینے کو ناپسند کرتے ہیں۔ پہلے سے 7 دن اور 3 launches کی شرط اسی لیے ہے۔ |
 | ہر اپ ڈیٹ کے بعد پوچھنا | ❌ نہیں | Apple ہر صارف کو **365 دن میں 3 prompts** تک محدود کرتا ہے۔ انہیں بے وقت نہ خرچ کریں۔ |
 | کسی مثبت لمحے کے بعد ہی prompt مانگنا | ✅ ہاں | معنی خیز کام مکمل ہونے کے بعد اپنی ایپ کے کوڈ میں `requestReview()` کال کریں۔ native پلگ اِن `customTriggers` نافذ نہیں کرتا۔ |
@@ -47,7 +47,7 @@ last_update:
 
 ## پلگ اِن کے اضافی وقفے
 
-پلیٹ فارم کی اپنی حد کے باوجود پلگ اِن اپنے وقفے بھی لگاتا ہے۔ [ترتیب](./config) سے بدلنے والے پہلے سے مقرر defaults:
+پلیٹ فارم کی اپنی حد کے باوجود پلگ اِن اپنے وقفے بھی لگاتا ہے۔ [ترتیب](./config.md) سے بدلنے والے پہلے سے مقرر defaults:
 
 | شرط | ابتدائی قدر | وجہ |
 |---|---|---|
@@ -55,7 +55,7 @@ last_update:
 | `minimumDaysSinceLastPrompt` | `90` | Apple کی سہ ماہی حد کے قریب؛ iOS نے حالیہ درخواست نظرانداز کی ہو تب بھی ایک مناسب وقفہ رہتا ہے۔ |
 | `minimumLaunchCount` | `3` | صرف نصب کرکے فوراً چھوڑنے والے صارفین کو الگ کرتا ہے۔ |
 
-native شرط پوری نہ ہو تو [`canRequestReview()`](./methods#canrequestreview)، `allowed: false` اور `canRequest: false` والا object لوٹاتا ہے۔ `requestReview()` سے پہلے اس کا نتیجہ چیک کریں۔
+native شرط پوری نہ ہو تو [`canRequestReview()`](./methods.md#canrequestreview)، `allowed: false` اور `canRequest: false` والا object لوٹاتا ہے۔ `requestReview()` سے پہلے اس کا نتیجہ چیک کریں۔
 
 ## طریقے کا خاکہ
 
@@ -87,7 +87,7 @@ sequenceDiagram
 
 ### Development میں کیسے جانچیں؟
 
-**Android:** Play سے تقسیم شدہ test build، حقیقی ڈیوائس پر استعمال کریں۔ **iOS:** development build حقیقی ڈیوائس پر؛ کامیاب درخواست بھی sheet ظاہر ہونے کی تصدیق نہیں۔ [ترتیب](./config) میں `debugMode: true`، development میں پلگ اِن کے اپنے وقفے ہٹاتا ہے، پلیٹ فارم کے اصول نہیں۔
+**Android:** Play سے تقسیم شدہ test build، حقیقی ڈیوائس پر استعمال کریں۔ **iOS:** development build حقیقی ڈیوائس پر؛ کامیاب درخواست بھی sheet ظاہر ہونے کی تصدیق نہیں۔ [ترتیب](./config.md) میں `debugMode: true`، development میں پلگ اِن کے اپنے وقفے ہٹاتا ہے، پلیٹ فارم کے اصول نہیں۔
 
 ### میری ڈیوائس پر prompt کیوں نہیں دکھتا؟
 

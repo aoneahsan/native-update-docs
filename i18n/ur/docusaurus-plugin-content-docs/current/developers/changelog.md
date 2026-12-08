@@ -2,7 +2,7 @@
 title: "ڈیولپر تبدیلیوں کی تاریخ"
 sidebar_label: "تبدیلیوں کی تاریخ"
 description: "Native Update کی Public Management API، MCP سرور، ویب ہکس اور دو مرحلہ سائن اِن میں تبدیلیاں، تازہ ترین پہلے۔"
-tags: [developers, changelog]
+topics: [developers, changelog]
 keywords: [native-update api changelog, native-update mcp changelog, native-update webhooks changelog]
 last_update:
   date: 2026-11-22

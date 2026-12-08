@@ -104,7 +104,7 @@ apiKey: 'nu_app_…'
 | لازمی | نہیں |
 | پہلے سے طے شدہ | `'production'` (سرور کا اصول؛ SDK فہرست نافذ نہیں کرتا) |
 
-وہ ریلیز چینل جسے ڈیوائس دیکھتی ہے۔ عام قدریں `production`، `staging`، `beta`، `dev` ہیں۔ چلتی ایپ میں [`setChannel()`](./methods#setchannel) سے چینل بدلا جا سکتا ہے۔
+وہ ریلیز چینل جسے ڈیوائس دیکھتی ہے۔ عام قدریں `production`، `staging`، `beta`، `dev` ہیں۔ چلتی ایپ میں [`setChannel()`](./methods.md#setchannel) سے چینل بدلا جا سکتا ہے۔
 
 ---
 
@@ -116,7 +116,7 @@ apiKey: 'nu_app_…'
 | لازمی | نہیں |
 | پہلے سے طے شدہ | `false` |
 
-مطابقت کے لیے یہ اختیار ترتیب میں موجود ہے۔ Android اور iOS پر `sync()` اس کی قدر سے قطع نظر صرف اپ ڈیٹ کی دستیابی دیکھتا ہے۔ تنصیب کے لیے [`checkForUpdate()`](./methods#checkforupdate)، [`downloadUpdate()`](./methods#downloadupdateoptions) اور [`applyUpdate()`](./methods#applyupdatebundleid) واضح طور پر کال کریں۔ اسے `false` رکھیں اور bytes کب ڈاؤن لوڈ ہوں، یہ ایپ میں طے کریں۔
+مطابقت کے لیے یہ اختیار ترتیب میں موجود ہے۔ Android اور iOS پر `sync()` اس کی قدر سے قطع نظر صرف اپ ڈیٹ کی دستیابی دیکھتا ہے۔ تنصیب کے لیے [`checkForUpdate()`](./methods.md#checkforupdate)، [`downloadUpdate()`](./methods.md#downloadupdateoptions) اور [`applyUpdate()`](./methods.md#applyupdatebundleid) واضح طور پر کال کریں۔ اسے `false` رکھیں اور bytes کب ڈاؤن لوڈ ہوں، یہ ایپ میں طے کریں۔
 
 ---
 
@@ -124,7 +124,7 @@ apiKey: 'nu_app_…'
 
 | | |
 |---|---|
-| قسم | [`UpdateStrategy`](./enums#updatestrategy) |
+| قسم | [`UpdateStrategy`](./enums.md#updatestrategy) |
 | لازمی | نہیں |
 | پہلے سے طے شدہ | `'background'` |
 
@@ -160,7 +160,7 @@ PEM میں RSA public key۔ `npx native-update keys generate` سے 2048 یا 409
 
 | | |
 |---|---|
-| قسم | [`ChecksumAlgorithm`](./enums#checksumalgorithm) |
+| قسم | [`ChecksumAlgorithm`](./enums.md#checksumalgorithm) |
 | لازمی | نہیں |
 | پہلے سے طے شدہ | `'SHA-256'` |
 
@@ -196,7 +196,7 @@ PEM میں RSA public key۔ `npx native-update keys generate` سے 2048 یا 409
 
 | | |
 |---|---|
-| قسم | [`InstallMode`](./enums#updatemode) |
+| قسم | [`InstallMode`](./enums.md#updatemode) |
 | لازمی | نہیں |
 | پہلے سے طے شدہ | `'immediate'` |
 
@@ -208,7 +208,7 @@ PEM میں RSA public key۔ `npx native-update keys generate` سے 2048 یا 409
 
 | | |
 |---|---|
-| قسم | [`InstallMode`](./enums#updatemode) |
+| قسم | [`InstallMode`](./enums.md#updatemode) |
 | لازمی | نہیں |
 | پہلے سے طے شدہ | `'on_next_restart'` |
 

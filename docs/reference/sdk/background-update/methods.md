@@ -23,7 +23,7 @@ import type {
 } from 'native-update';
 ```
 
-All methods return `Promise<T>`. Handle rejections and inspect their shape before reading an error code; native bridge rejections and web errors may differ. See [Security — Error Codes](../security/error-codes).
+All methods return `Promise<T>`. Handle rejections and inspect their shape before reading an error code; native bridge rejections and web errors may differ. See [Security — Error Codes](../security/error-codes.md).
 
 ---
 
@@ -35,7 +35,7 @@ enableBackgroundUpdates(config: BackgroundUpdateConfig): Promise<void>
 
 Registers the background-update task with the OS scheduler. Persists `config` so subsequent app launches do not need to re-enable. Idempotent — calling twice with the same config is a no-op; calling twice with different configs replaces the existing schedule.
 
-**Parameters** — see [`BackgroundUpdateConfig`](./config) for every field.
+**Parameters** — see [`BackgroundUpdateConfig`](./config.md) for every field.
 
 Invalid configuration may be rejected by the native platform. WorkManager periodic work is inexact and has a minimum interval; this API does not require `SCHEDULE_EXACT_ALARM` for short requested intervals.
 
@@ -166,7 +166,7 @@ setNotificationPreferences(preferences: NotificationPreferences): Promise<void>
 
 Updates the notification configuration without restarting the background task. Use this when the user changes their preferences in your settings UI.
 
-See [`NotificationPreferences`](./config#notificationpreferences) for every field.
+See [`NotificationPreferences`](./config.md#notificationpreferences) for every field.
 
 ```typescript
 await NativeUpdate.setNotificationPreferences({

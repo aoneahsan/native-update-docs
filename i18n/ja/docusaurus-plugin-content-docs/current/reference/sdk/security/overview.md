@@ -10,12 +10,12 @@ last_update:
 
 # セキュリティ — 概要
 
-**`native-update` のセキュリティ API では、`getSecurityInfo()` で現在の設定を確認し、`CertificatePinning` で通信経路の検証を強め、`UpdateErrorCode` で失敗の種類に応じた処理を行えます。** バンドル署名とチェックサムもセキュリティに関わりますが、バンドルのライフサイクルに属するため、`security` ではなく [`LiveUpdateConfig`](../live-update/config) で設定します。
+**`native-update` のセキュリティ API では、`getSecurityInfo()` で現在の設定を確認し、`CertificatePinning` で通信経路の検証を強め、`UpdateErrorCode` で失敗の種類に応じた処理を行えます。** バンドル署名とチェックサムもセキュリティに関わりますが、バンドルのライフサイクルに属するため、`security` ではなく [`LiveUpdateConfig`](../live-update/config.md) で設定します。
 
 詳しい設定は以下を参照してください。
 
-- [エラーコード](./error-codes) — `UpdateErrorCode` の一覧、意味、対処方法。
-- [証明書ピンニング](./certificate-pinning) — `CertificatePinning` と `CertificatePin` の型、ピンの取得手順。
+- [エラーコード](./error-codes.md) — `UpdateErrorCode` の一覧、意味、対処方法。
+- [証明書ピンニング](./certificate-pinning.md) — `CertificatePinning` と `CertificatePin` の型、ピンの取得手順。
 
 ## 三層のセキュリティ
 
@@ -24,8 +24,8 @@ last_update:
 | 層 | 守る対象 | 設定方法 |
 |---|---|---|
 | **通信**（HTTPS、証明書ピンニング） | 中間者攻撃、DNS の改ざん、悪意ある Wi-Fi など。 | [`SecurityConfig.enforceHttps`](#enforcehttps)、[`SecurityConfig.certificatePinning`](#certificatepinning)。 |
-| **バンドルの完全性**（チェックサム） | データの破損、不完全なダウンロード、保存後の改ざん。 | [`LiveUpdateConfig.checksumAlgorithm`](../live-update/config#checksumalgorithm)。 |
-| **バンドルの真正性**（署名） | 信頼していない配信元によるバンドル。 | [`LiveUpdateConfig.requireSignature`](../live-update/config#requiresignature) と `publicKey`。 |
+| **バンドルの完全性**（チェックサム） | データの破損、不完全なダウンロード、保存後の改ざん。 | [`LiveUpdateConfig.checksumAlgorithm`](../live-update/config.md#checksumalgorithm)。 |
+| **バンドルの真正性**（署名） | 信頼していない配信元によるバンドル。 | [`LiveUpdateConfig.requireSignature`](../live-update/config.md#requiresignature) と `publicKey`。 |
 
 完全性は、取得したバイト列がサーバーの示すものと一致するかを確認します。真正性は、信頼する署名鍵の保持者がそのバイト列に署名したかを確認します。両方を使ってください。
 
@@ -49,7 +49,7 @@ interface SecurityInfo {
 | フィールド | 型 | 説明 |
 |---|---|---|
 | `enforceHttps` | `boolean` | HTTP URL が拒否される場合は `true`。 |
-| `certificatePinning` | [`CertificatePinning`](./certificate-pinning) | ピンの設定。無効な場合は `enabled: false`。 |
+| `certificatePinning` | [`CertificatePinning`](./certificate-pinning.md) | ピンの設定。無効な場合は `enabled: false`。 |
 | `validateInputs` | `boolean` | JavaScript からの入力を SDK が検証する場合は `true`。v2 以降は常に有効で、互換性のためにフィールドが残っています。 |
 | `secureStorage` | `boolean` | 機密設定を OS の暗号化ストレージに保存する場合は `true`。v2 以降は常に有効な読み取り専用フィールドです。 |
 
@@ -97,10 +97,10 @@ security: { enforceHttps: true }
 
 | | |
 |---|---|
-| 型 | [`CertificatePinning`](./certificate-pinning) |
+| 型 | [`CertificatePinning`](./certificate-pinning.md) |
 | 既定値 | `{ enabled: false, pins: [] }` |
 
-`enabled: true` の場合、ネイティブ SDK は検証済み TLS 証明書チェーンの公開鍵（SPKI）の `sha256/<base64>` ハッシュを設定済みの `pins` と照合します。取得と更新の方法は[証明書ピンニング](./certificate-pinning)を参照してください。
+`enabled: true` の場合、ネイティブ SDK は検証済み TLS 証明書チェーンの公開鍵（SPKI）の `sha256/<base64>` ハッシュを設定済みの `pins` と照合します。取得と更新の方法は[証明書ピンニング](./certificate-pinning.md)を参照してください。
 
 ### `validateInputs`
 

@@ -2,7 +2,7 @@
 title: डेवलपर के लिए Native Update
 sidebar_label: अवलोकन
 description: Access token और API, Claude या ChatGPT जैसे AI ऐप, तथा अपने सर्वर पर webhook के ज़रिए डैशबोर्ड के बाहर से Native Update के ऐप, बिल्ड और वितरण संभालें।
-tags: [developers, api, mcp, webhooks, two-step sign-in]
+topics: [developers, api, mcp, webhooks, two-step sign-in]
 keywords: [native-update api, native-update mcp, native-update webhooks, ota rollout automation, capacitor ota ci]
 last_update:
   date: 2026-11-22

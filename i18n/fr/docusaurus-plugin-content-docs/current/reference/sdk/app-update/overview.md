@@ -14,10 +14,10 @@ last_update:
 
 Cette page présente le fonctionnement général. Pour la référence complète, consultez :
 
-- les [méthodes](./methods) et leurs cinq signatures TypeScript ;
-- les [types](./types) `AppUpdateInfo` et `OpenAppStoreOptions` ;
-- les [événements](./events) du cycle de mise à jour ;
-- la [configuration](./config) de `AppUpdateConfig`.
+- les [méthodes](./methods.md) et leurs cinq signatures TypeScript ;
+- les [types](./types.md) `AppUpdateInfo` et `OpenAppStoreOptions` ;
+- les [événements](./events.md) du cycle de mise à jour ;
+- la [configuration](./config.md) de `AppUpdateConfig`.
 
 ## Quand utiliser App Update ?
 
@@ -26,7 +26,7 @@ Cette page présente le fonctionnement général. Pour la référence complète,
 | Proposer une correction urgente du code natif | ✅ Oui | Appelez `performImmediateUpdate()` si Android autorise `immediateUpdateAllowed` ; dirigez les personnes sur iOS vers l’App Store. |
 | Télécharger une mise à jour non urgente en arrière-plan | ✅ Oui, sur Android | Utilisez `startFlexibleUpdate()`. |
 | Ouvrir la page de l’application dans le store | ✅ Oui, sur toutes les plateformes | Utilisez `openAppStore()`. |
-| Mettre à jour seulement JavaScript ou les ressources web | ❌ Non | Utilisez [Live Update](../live-update/overview). |
+| Mettre à jour seulement JavaScript ou les ressources web | ❌ Non | Utilisez [Live Update](../live-update/overview.md). |
 | Distribuer vous-même le fichier de mise à jour du binaire | ❌ Non | App Update lance les parcours gérés par les stores. |
 
 ## Comportement selon la plateforme
@@ -98,7 +98,7 @@ sequenceDiagram
 
 ## Préparer un parcours App Update
 
-1. **Une destination de store utilisable.** Android peut employer le nom du package installé. iOS exige un identifiant App Store fourni à l’appel, dans `storeUrl.ios` ou dans `AppStoreId` de l’application ; voir la [configuration](./config).
+1. **Une destination de store utilisable.** Android peut employer le nom du package installé. iOS exige un identifiant App Store fourni à l’appel, dans `storeUrl.ios` ou dans `AppStoreId` de l’application ; voir la [configuration](./config.md).
 2. **Une règle de version minimale si nécessaire.** La priorité Play et `minimumVersion` sur iOS sont des signaux. L’application hôte doit implémenter elle-même tout blocage d’accès.
 3. **Un recours à `openAppStore()`.** Les mises à jour immédiates et flexibles sont propres à Android. Sur iOS, l’installation passe par l’App Store ; prévoyez ce parcours dans l’interface.
 
@@ -126,7 +126,7 @@ Utilisez un build de test distribué par Play, avec une version plus récente di
 
 ### Ces parcours comptent-ils dans la limite des demandes d’avis Apple ?
 
-Non. Les demandes App Update et App Review sont indépendantes. Consultez [App Review — Présentation](../app-review/overview).
+Non. Les demandes App Update et App Review sont indépendantes. Consultez [App Review — Présentation](../app-review/overview.md).
 
 ---
 

@@ -129,7 +129,7 @@ interface AppUpdateFailedEvent {
 
 ## `appUpdateNotificationClicked`
 
-Se emite cuando se pulsa una notificación del sistema publicada por el SDK. Solo corresponde si activó [Background Update](../background-update/overview) y sus avisos. No contiene datos: el evento es la señal.
+Se emite cuando se pulsa una notificación del sistema publicada por el SDK. Solo corresponde si activó [Background Update](../background-update/overview.md) y sus avisos. No contiene datos: el evento es la señal.
 
 ## `appUpdateInstallClicked`
 

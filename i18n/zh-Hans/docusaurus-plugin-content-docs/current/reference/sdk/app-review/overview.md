@@ -14,15 +14,15 @@ last_update:
 
 本页介绍工作方式；完整参考见：
 
-- [方法](./methods)：`requestReview()` 和 `canRequestReview()`；
-- [配置](./config)：`AppReviewConfig` 各字段。
+- [方法](./methods.md)：`requestReview()` 和 `canRequestReview()`；
+- [配置](./config.md)：`AppReviewConfig` 各字段。
 
 ## 何时使用 App Review
 
 | 您希望…… | 是否适合 | 说明 |
 |---|---|---|
 | 在应用内邀请用户评价 | ✅ 适合 | 标准用途，使用原生界面，无需跳转浏览器。 |
-| 引导用户到商店页面撰写评价 | ⚠️ 有时适合 | 原生提示不可用时，可通过[配置](./config)中的 `webReviewUrl` 后备链接处理。 |
+| 引导用户到商店页面撰写评价 | ⚠️ 有时适合 | 原生提示不可用时，可通过[配置](./config.md)中的 `webReviewUrl` 后备链接处理。 |
 | 启动应用时索要五星评价 | ❌ 不适合 | 应邀请用户诚实评价，而非指定分数；默认的安装天数和启动次数门槛也会生效。 |
 | 每次更新后都请求评价 | ❌ 不适合 | 插件和平台可能抑制重复请求。 |
 | 完成任务后请求评价 | ✅ 适合 | 使用对所有用户一致的中性里程碑，不按先前的好评或问卷答案筛选。 |
@@ -47,7 +47,7 @@ last_update:
 
 ## 额外默认节流
 
-即使平台自身有限制，插件仍提供可通过[配置](./config)覆盖的节流：
+即使平台自身有限制，插件仍提供可通过[配置](./config.md)覆盖的节流：
 
 | 条件 | 默认值 | 作用 |
 |---|---|---|
@@ -55,7 +55,7 @@ last_update:
 | `minimumDaysSinceLastPrompt` | `90` | 拉开插件请求之间的间隔。 |
 | `minimumLaunchCount` | `3` | 避免向安装后很少使用的用户提示。 |
 
-原生门槛未满足时，[`canRequestReview()`](./methods#canrequestreview) 返回 `allowed: false` 和 `canRequest: false`。调用 `requestReview()` 前先检查。
+原生门槛未满足时，[`canRequestReview()`](./methods.md#canrequestreview) 返回 `allowed: false` 和 `canRequest: false`。调用 `requestReview()` 前先检查。
 
 ## 流程图
 
@@ -87,7 +87,7 @@ sequenceDiagram
 
 ### 开发时如何测试？
 
-**Android：**在真实设备上使用通过 Play 分发的测试构建。**iOS：**在真实设备上使用开发构建；请求成功仍不代表界面已显示。[配置](./config)中的 `debugMode: true` 只跳过开发时插件自身的节流，不会绕过平台规则。
+**Android：**在真实设备上使用通过 Play 分发的测试构建。**iOS：**在真实设备上使用开发构建；请求成功仍不代表界面已显示。[配置](./config.md)中的 `debugMode: true` 只跳过开发时插件自身的节流，不会绕过平台规则。
 
 ### 为什么设备没有出现提示？
 

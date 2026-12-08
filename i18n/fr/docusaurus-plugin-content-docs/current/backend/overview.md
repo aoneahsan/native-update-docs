@@ -16,7 +16,7 @@ last_update:
 
 Le SDK de l’appareil ne conserve jamais l’état des versions. Il demande au serveur « un bundle plus récent m’est-il destiné ? » puis « envoie-moi ses octets ». Le choix du bundle par canal, l’admissibilité des appareils, sa signature et le nombre de téléchargements résident sur le serveur.
 
-Le contrat HTTP complet figure dans [Contrat API](./api-contract). Au minimum, le serveur fournit :
+Le contrat HTTP complet figure dans [Contrat API](./api-contract.md). Au minimum, le serveur fournit :
 
 | Route | Méthode | Rôle |
 |---|---|---|
@@ -41,7 +41,7 @@ Le service comprend le tableau de bord, les téléchargements signés, les stati
 
 ### Option B — Votre serveur conforme au contrat
 
-La route de vérification de l’appareil est courte, mais un serveur qui sert plusieurs applications doit aussi authentifier chaque application, stocker durablement les bundles, sélectionner les appareils admissibles et fournir des moyens d’exploitation. Le [serveur de référence Node et Express](./node-express-minimal) répond à la vérification v5 pour une application, signe chaque téléversement et garde son index dans un fichier JSON local ; [`backend create express`](/reference/cli/backend-create) écrit ce même serveur dans votre projet.
+La route de vérification de l’appareil est courte, mais un serveur qui sert plusieurs applications doit aussi authentifier chaque application, stocker durablement les bundles, sélectionner les appareils admissibles et fournir des moyens d’exploitation. Le [serveur de référence Node et Express](./node-express-minimal.md) répond à la vérification v5 pour une application, signe chaque téléversement et garde son index dans un fichier JSON local ; [`backend create express`](/reference/cli/backend-create) écrit ce même serveur dans votre projet.
 
 Choisissez cette voie si vous voulez contrôler intégralement stockage, authentification et observabilité, par exemple en ajoutant l’OTA à un service existant. En contrepartie, les fonctions au-delà du contrat minimal — rotation des clés, diffusion progressive, tableau de bord statistique, administration — restent à construire par vos soins.
 
@@ -52,7 +52,7 @@ La question centrale est « voulez-vous exploiter un serveur ? »
 | Votre réponse | Choix |
 |---|---|
 | « Non, je veux simplement utiliser l’OTA. » | **Service hébergé** (option A). |
-| « Oui, et je peux exploiter le contrat complet des appareils en sécurité. » | **Votre serveur**, avec le [contrat API](./api-contract) et l’exemple Express comme référence (option B). |
+| « Oui, et je peux exploiter le contrat complet des appareils en sécurité. » | **Votre serveur**, avec le [contrat API](./api-contract.md) et l’exemple Express comme référence (option B). |
 | « Je dois tester l’intégration sur appareil. » | **Canal de test** du service hébergé ou serveur HTTPS autonome complet. La commande CLI `server start` sert uniquement à examiner les bundles locaux. |
 
 Changer de serveur exige de vérifier l’identifiant de l’application, l’URL du serveur, la clé API de l’application, la clé publique de signature et la correspondance entre versions et canaux dans un nouveau binaire. Contrôlez la sélection du serveur et l’installation sur appareil avant de basculer le trafic de production.
@@ -72,7 +72,7 @@ Les statistiques s’écrivent sans bloquer l’appareil. Si un `POST` analytiqu
 ## Étapes suivantes
 
 - Pour le **service hébergé**, passez au [guide de démarrage](/getting-started/quick-start).
-- Pour **votre serveur**, lisez l’[exemple minimal Node + Express](./node-express-minimal), puis le [contrat API](./api-contract) pour compléter ses fonctions manquantes.
+- Pour **votre serveur**, lisez l’[exemple minimal Node + Express](./node-express-minimal.md), puis le [contrat API](./api-contract.md) pour compléter ses fonctions manquantes.
 
 ## Maintenance
 

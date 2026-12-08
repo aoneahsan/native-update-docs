@@ -113,7 +113,7 @@ curl https://your-backend.example.com/api/v1/updates/check \
 ## संबंधित पेज
 
 - [SDK Reference → Live Update → Methods → reset](/reference/sdk/live-update/methods#reset) — ऐप के साथ आया बंडल लौटाएँ।
-- [रिलीज़ चैनल सँभालें](./manage-channels) — एक समूह की डिलीवरी दूसरों को प्रभावित किए बिना रोकें।
+- [रिलीज़ चैनल सँभालें](./manage-channels.md) — एक समूह की डिलीवरी दूसरों को प्रभावित किए बिना रोकें।
 
 ## रखरखाव
 

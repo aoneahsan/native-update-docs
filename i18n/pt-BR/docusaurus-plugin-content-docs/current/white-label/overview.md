@@ -27,10 +27,10 @@ Os preços, o desconto por conjunto e os planos de renovação estão na [págin
 
 ## Nesta seção
 
-- [O que é entregue](./delivery): as partes licenciáveis e a função de cada uma.
-- [Configuração](./setup): do pagamento à primeira versão dos seus clientes.
-- [Atualizações e renovações](./updates): o que é uma atualização e o que acontece após o período incluído.
-- [Verificar uma licença](./verify): o arquivo servido por cada implantação e como consultá-lo.
-- [Perguntas frequentes](./faq): código-fonte, hospedagem, exclusividade e pagamento.
+- [O que é entregue](./delivery.md): as partes licenciáveis e a função de cada uma.
+- [Configuração](./setup.md): do pagamento à primeira versão dos seus clientes.
+- [Atualizações e renovações](./updates.md): o que é uma atualização e o que acontece após o período incluído.
+- [Verificar uma licença](./verify.md): o arquivo servido por cada implantação e como consultá-lo.
+- [Perguntas frequentes](./faq.md): código-fonte, hospedagem, exclusividade e pagamento.
 
 O acordo completo está nos [Termos de Serviço](https://nativeupdate.aoneahsan.com/terms#white-label); a [página de condições da licença](https://nativeupdate.aoneahsan.com/white-label/license-terms) traz um resumo.

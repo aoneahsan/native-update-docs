@@ -33,12 +33,12 @@ import type {
 
 ## `SyncOptions`
 
-Optional argument to [`sync()`](./methods#syncoptions). `channel` selects the channel for this check; `updateMode` is accepted for compatibility but does not cause Android or iOS `sync()` to install a bundle.
+Optional argument to [`sync()`](./methods.md#syncoptions). `channel` selects the channel for this check; `updateMode` is accepted for compatibility but does not cause Android or iOS `sync()` to install a bundle.
 
 | Field | Type | Required | Description |
 |---|---|---|---|
 | `channel` | `string` | no | Override the configured channel for this sync only. |
-| `updateMode` | [`UpdateMode`](./enums#updatemode) | no | Override the configured `updateStrategy` for this sync only. |
+| `updateMode` | [`UpdateMode`](./enums.md#updatemode) | no | Override the configured `updateStrategy` for this sync only. |
 
 ```typescript
 const opts: SyncOptions = { channel: 'beta', updateMode: UpdateMode.IMMEDIATE };
@@ -48,11 +48,11 @@ const opts: SyncOptions = { channel: 'beta', updateMode: UpdateMode.IMMEDIATE };
 
 ## `SyncResult`
 
-Return value of [`sync()`](./methods#syncoptions). The `status` field is the primary signal.
+Return value of [`sync()`](./methods.md#syncoptions). The `status` field is the primary signal.
 
 | Field | Type | Required | Description |
 |---|---|---|---|
-| `status` | [`SyncStatus`](./enums#syncstatus) | yes | One of `UP_TO_DATE`, `UPDATE_AVAILABLE`, `UPDATE_INSTALLED`, `ERROR`. |
+| `status` | [`SyncStatus`](./enums.md#syncstatus) | yes | One of `UP_TO_DATE`, `UPDATE_AVAILABLE`, `UPDATE_INSTALLED`, `ERROR`. |
 | `version` | `string` | no | Version of the new bundle (when applicable). |
 | `description` | `string` | no | Server-provided release notes. |
 | `mandatory` | `boolean` | no | `true` if the server marked this update mandatory. |
@@ -67,7 +67,7 @@ const result: SyncResult = await NativeUpdate.sync();
 
 ## `DownloadOptions`
 
-Required argument to [`download()`](./methods#downloadoptions). Use this when you want full control of which bundle gets fetched (typical for CI flows or external CDN sources).
+Required argument to [`download()`](./methods.md#downloadoptions). Use this when you want full control of which bundle gets fetched (typical for CI flows or external CDN sources).
 
 | Field | Type | Required | Description |
 |---|---|---|---|
@@ -82,7 +82,7 @@ Required argument to [`download()`](./methods#downloadoptions). Use this when yo
 
 ## `DownloadUpdateOptions`
 
-Optional argument to [`downloadUpdate()`](./methods#downloadupdateoptions). All fields are optional; with no args the call defaults to "the latest version on the configured channel".
+Optional argument to [`downloadUpdate()`](./methods.md#downloadupdateoptions). All fields are optional; with no args the call defaults to "the latest version on the configured channel".
 
 | Field | Type | Required | Description |
 |---|---|---|---|
@@ -105,7 +105,7 @@ The canonical "what is this bundle?" object. Returned by `download()`, `download
 | `path` | `string` | yes | Filesystem path to the unpacked bundle directory on the device. |
 | `downloadTime` | `number` | yes | Unix milliseconds when the download completed. |
 | `size` | `number` | yes | Bundle size in bytes. |
-| `status` | [`BundleStatus`](./enums#bundlestatus) | yes | `PENDING`, `DOWNLOADING`, `READY`, `ACTIVE`, or `FAILED`. |
+| `status` | [`BundleStatus`](./enums.md#bundlestatus) | yes | `PENDING`, `DOWNLOADING`, `READY`, `ACTIVE`, or `FAILED`. |
 | `checksum` | `string` | yes | The verified checksum of the on-disk bundle. |
 | `signature` | `string` | no | Present when the bundle was signed. |
 | `verified` | `boolean` | yes | `true` when checksum (and signature, if required) verification passed. |
@@ -131,7 +131,7 @@ const current: BundleInfo = await NativeUpdate.current();
 
 ## `DeleteOptions`
 
-Argument to [`delete()`](./methods#deleteoptions). At least one field should be set; passing an empty object is a no-op.
+Argument to [`delete()`](./methods.md#deleteoptions). At least one field should be set; passing an empty object is a no-op.
 
 | Field | Type | Required | Description |
 |---|---|---|---|
@@ -143,7 +143,7 @@ Argument to [`delete()`](./methods#deleteoptions). At least one field should be 
 
 ## `LatestVersion`
 
-Return value of [`getLatest()`](./methods#getlatest). All fields except `available` are populated only when an update exists.
+Return value of [`getLatest()`](./methods.md#getlatest). All fields except `available` are populated only when an update exists.
 
 | Field | Type | Required | Description |
 |---|---|---|---|
@@ -164,7 +164,7 @@ Return value of [`getLatest()`](./methods#getlatest). All fields except `availab
 
 ## `CheckForUpdateResult`
 
-Return value of [`checkForUpdate()`](./methods#checkforupdate). Adds the device's `currentVersion` so you can render a "X → Y" banner without an extra call.
+Return value of [`checkForUpdate()`](./methods.md#checkforupdate). Adds the device's `currentVersion` so you can render a "X → Y" banner without an extra call.
 
 | Field | Type | Required | Description |
 |---|---|---|---|
@@ -197,7 +197,7 @@ Return value of [`checkForUpdate()`](./methods#checkforupdate). Adds the device'
 
 ## `ValidateOptions`
 
-Argument to [`validateUpdate()`](./methods#validateupdateoptions). Useful for re-checking a bundle on disk between download and apply.
+Argument to [`validateUpdate()`](./methods.md#validateupdateoptions). Useful for re-checking a bundle on disk between download and apply.
 
 | Field | Type | Required | Description |
 |---|---|---|---|
@@ -210,7 +210,7 @@ Argument to [`validateUpdate()`](./methods#validateupdateoptions). Useful for re
 
 ## `ValidationResult`
 
-Return value of [`validateUpdate()`](./methods#validateupdateoptions). The per-aspect `details` lets you surface partial-failure UIs (e.g. "checksum OK but signature failed — was the wrong key used?").
+Return value of [`validateUpdate()`](./methods.md#validateupdateoptions). The per-aspect `details` lets you surface partial-failure UIs (e.g. "checksum OK but signature failed — was the wrong key used?").
 
 | Field | Type | Required | Description |
 |---|---|---|---|

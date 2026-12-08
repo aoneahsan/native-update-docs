@@ -2,7 +2,6 @@
 slug: native-update-4-1-0
 title: Native Update 4.1.0
 description: "ملاحظات إصدار Native Update 4.1.0: يمكن رفع حزمة موقّعة محليًا مع توقيعها، ويلتقط deploy ملف .sig المجاور تلقائيًا."
-tags: [release]
 date: 2026-09-05
 mdx:
   format: md

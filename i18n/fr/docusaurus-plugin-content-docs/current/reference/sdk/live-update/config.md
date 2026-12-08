@@ -98,7 +98,7 @@ apiKey: 'nu_app_…'
 | Obligatoire | non |
 | Valeur par défaut | `'production'` par convention du serveur ; le SDK n’impose pas une liste |
 
-Canal de publication suivi par l’appareil. Valeurs courantes : `production`, `staging`, `beta`, `dev`. [`setChannel()`](./methods#setchannel) permet de le modifier pendant l’exécution.
+Canal de publication suivi par l’appareil. Valeurs courantes : `production`, `staging`, `beta`, `dev`. [`setChannel()`](./methods.md#setchannel) permet de le modifier pendant l’exécution.
 
 ### `autoUpdate`
 
@@ -108,13 +108,13 @@ Canal de publication suivi par l’appareil. Valeurs courantes : `production`,
 | Obligatoire | non |
 | Valeur par défaut | `false` |
 
-Conservé pour compatibilité. Sur Android et iOS, `sync()` vérifie seulement la disponibilité, quelle que soit cette valeur. Pour installer, appelez explicitement [`checkForUpdate()`](./methods#checkforupdate), [`downloadUpdate()`](./methods#downloadupdateoptions), puis [`applyUpdate()`](./methods#applyupdatebundleid). Laissez `false` et choisissez quand télécharger.
+Conservé pour compatibilité. Sur Android et iOS, `sync()` vérifie seulement la disponibilité, quelle que soit cette valeur. Pour installer, appelez explicitement [`checkForUpdate()`](./methods.md#checkforupdate), [`downloadUpdate()`](./methods.md#downloadupdateoptions), puis [`applyUpdate()`](./methods.md#applyupdatebundleid). Laissez `false` et choisissez quand télécharger.
 
 ### `updateStrategy`
 
 | | |
 |---|---|
-| Type | [`UpdateStrategy`](./enums#updatestrategy) |
+| Type | [`UpdateStrategy`](./enums.md#updatestrategy) |
 | Obligatoire | non |
 | Valeur par défaut | `'background'` |
 
@@ -144,7 +144,7 @@ Chaque bundle téléchargé doit porter une signature RSA-SHA256 valide pour `pu
 
 | | |
 |---|---|
-| Type | [`ChecksumAlgorithm`](./enums#checksumalgorithm) |
+| Type | [`ChecksumAlgorithm`](./enums.md#checksumalgorithm) |
 | Obligatoire | non |
 | Valeur par défaut | `'SHA-256'` |
 
@@ -174,7 +174,7 @@ Avec `false`, les appels `sync()` sur émulateur ou simulateur échouent avec `P
 
 | | |
 |---|---|
-| Type | [`InstallMode`](./enums#updatemode) |
+| Type | [`InstallMode`](./enums.md#updatemode) |
 | Obligatoire | non |
 | Valeur par défaut | `'immediate'` |
 
@@ -184,7 +184,7 @@ Conservé pour compatibilité. Le `sync()` natif actuel ne force pas un recharge
 
 | | |
 |---|---|
-| Type | [`InstallMode`](./enums#updatemode) |
+| Type | [`InstallMode`](./enums.md#updatemode) |
 | Obligatoire | non |
 | Valeur par défaut | `'on_next_restart'` |
 

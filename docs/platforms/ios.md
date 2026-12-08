@@ -203,7 +203,7 @@ e -l objc -- (void)[[BGTaskScheduler sharedScheduler] _simulateLaunchForTaskWith
 
 ## Next steps
 
-- Read the [Android Platform Guide](./android) — the parallel surface for Android.
+- Read the [Android Platform Guide](./android.md) — the parallel surface for Android.
 - Read [SDK Reference → Background Update → Overview](/reference/sdk/background-update/overview) for the cross-platform scheduling model.
 - Read [SDK Reference → App Review → Overview](/reference/sdk/app-review/overview) for the recommended call-site pattern around Apple's review-prompt throttle.
 

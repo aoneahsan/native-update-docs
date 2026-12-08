@@ -50,4 +50,4 @@ if (result.held) {
 ```
 
 `available` stays `false` while the update is held, so nothing is downloaded. Older plugin versions read the
-same answer as "no update". The wire shape is in the [API contract](./api-contract).
+same answer as "no update". The wire shape is in the [API contract](./api-contract.md).

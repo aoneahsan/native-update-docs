@@ -75,7 +75,7 @@ These are the codes you should treat as alerts — they often indicate either mi
 | `CHECKSUM_ERROR` | `'CHECKSUM_ERROR'` | Computed checksum did not match expected | The bundle was modified after signing. Re-sign and re-upload. Investigate intermediate caches / proxies. |
 | `SIGNATURE_ERROR` | `'SIGNATURE_ERROR'` | Public key did not verify the signature of the signed bundle bytes | Confirm the public key supplied at initialization matches the private key used by `bundle sign`. |
 | `INSECURE_URL` | `'INSECURE_URL'` | HTTP (not HTTPS) URL passed to a download method | Use HTTPS. iOS App Transport Security would block plain HTTP anyway. |
-| `INVALID_CERTIFICATE` | `'INVALID_CERTIFICATE'` | TLS certificate failed pinning check or chain validation | Renew + re-pin. See [Certificate pinning](./certificate-pinning). |
+| `INVALID_CERTIFICATE` | `'INVALID_CERTIFICATE'` | TLS certificate failed pinning check or chain validation | Renew + re-pin. See [Certificate pinning](./certificate-pinning.md). |
 | `PATH_TRAVERSAL` | `'PATH_TRAVERSAL'` | Bundle ZIP contained an entry that resolves outside the install directory (e.g. `../../etc/passwd`) | Treat as adversarial — alert your monitoring. The bundle is rejected before any byte is written. |
 
 ---

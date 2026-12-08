@@ -1,7 +1,7 @@
 ---
 title: إشعارات Webhooks
 description: ترسل Native Update طلب POST موقّعًا إلى خادمك عند تغيّر بناء أو تطبيق أو مفتاح. يشرح الدليل الأحداث والتحقق من التوقيع وإعادة المحاولة والإيقاف والروابط المرفوضة.
-tags: [developers, webhooks, standard webhooks]
+topics: [developers, webhooks, standard webhooks]
 keywords: [native-update webhooks, ota webhook, build rolled out webhook, standard webhooks verify node, standard webhooks verify php]
 last_update:
   date: 2026-11-22

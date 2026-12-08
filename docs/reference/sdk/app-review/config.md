@@ -96,7 +96,7 @@ Then your code emits each trigger once at the right moment:
 // app's own analytics or storage layer.
 ```
 
-`customTriggers` alone does not make [`canRequestReview()`](./methods#canrequestreview) wait for those events in the current native implementation.
+`customTriggers` alone does not make [`canRequestReview()`](./methods.md#canrequestreview) wait for those events in the current native implementation.
 
 ---
 
@@ -126,7 +126,7 @@ debugMode: import.meta.env.DEV
 | Required | recommended for cross-platform coverage |
 | Default | — |
 
-Fallback URL for platforms / scenarios where the native prompt is unavailable (web app, Huawei without GMS, jailbroken iOS without StoreKit, kiosk-mode devices). When [`requestReview()`](./methods#requestreview) cannot show the native sheet, the plugin opens this URL in a new tab / Safari View Controller.
+Fallback URL for platforms / scenarios where the native prompt is unavailable (web app, Huawei without GMS, jailbroken iOS without StoreKit, kiosk-mode devices). When [`requestReview()`](./methods.md#requestreview) cannot show the native sheet, the plugin opens this URL in a new tab / Safari View Controller.
 
 Use the deep link to your store's review screen:
 

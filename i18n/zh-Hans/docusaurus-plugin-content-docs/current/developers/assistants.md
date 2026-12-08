@@ -2,7 +2,7 @@
 title: 连接 Claude、ChatGPT、Claude Code 或 Cursor
 sidebar_label: AI 应用（MCP）
 description: 通过 MCP 将 AI 应用连接到 Native Update，并勾选它可以使用的权限。删除操作须经您确认；断开连接立即终止其访问。
-tags: [developers, mcp, ai, oauth]
+topics: [developers, mcp, ai, oauth]
 keywords: [native-update mcp, claude connector native update, chatgpt mcp ota, claude code mcp capacitor, cursor mcp native update]
 last_update:
   date: 2026-11-22

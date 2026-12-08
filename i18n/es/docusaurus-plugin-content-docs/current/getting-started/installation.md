@@ -62,7 +62,7 @@ Abra el espacio de trabajo después de ejecutar `cap sync`:
 cd ios/App && open App.xcworkspace
 ```
 
-La dependencia ya está incorporada. La función de actualizaciones en vivo normalmente no requiere cambios en `Info.plist`. Las **actualizaciones en segundo plano** sí necesitan estas capacidades y claves; consulta la [guía de iOS](../platforms/ios):
+La dependencia ya está incorporada. La función de actualizaciones en vivo normalmente no requiere cambios en `Info.plist`. Las **actualizaciones en segundo plano** sí necesitan estas capacidades y claves; consulta la [guía de iOS](../platforms/ios.md):
 
 - Capacidad **Background Modes** con **Background fetch**. La implementación actual registra `BGAppRefreshTask`, no `BGProcessingTask`.
 - Una lista `BGTaskSchedulerPermittedIdentifiers` en `Info.plist` con el identificador de la tarea del plugin.
@@ -76,7 +76,7 @@ La dependencia ya está incorporada. La función de actualizaciones en vivo norm
 - `POST_NOTIFICATIONS` en Android 13 o posterior, solo si habilita los avisos de actualizaciones en segundo plano.
 - `FOREGROUND_SERVICE` figura en el manifiesto del plugin. Los trabajadores actuales de segundo plano solo comprueban si hay actualizaciones: no descargan paquetes ni inician un servicio en primer plano. Revise el manifiesto combinado según el comportamiento real de su aplicación.
 
-Después de compilar, inspeccione el manifiesto combinado en `android/app/build/intermediates/merged_manifests/*/AndroidManifest.xml`. La [guía de Android](../platforms/android) explica cada permiso.
+Después de compilar, inspeccione el manifiesto combinado en `android/app/build/intermediates/merged_manifests/*/AndroidManifest.xml`. La [guía de Android](../platforms/android.md) explica cada permiso.
 
 ## Paso 5: verifica la instalación
 
@@ -100,7 +100,7 @@ Ejecute la aplicación:
 npx cap run ios     # o: npx cap run android
 ```
 
-Una instalación correcta muestra `[native-update] ¿inicializado? false`. El valor es `false` porque todavía no llamó a `initialize()`; eso se hace en el [inicio rápido](../getting-started/quick-start). Si ve «Plugin not implemented on android/ios», vuelva a ejecutar `npx cap sync` y limpie la compilación nativa (`./gradlew clean` en Android o **Product → Clean Build Folder** en iOS).
+Una instalación correcta muestra `[native-update] ¿inicializado? false`. El valor es `false` porque todavía no llamó a `initialize()`; eso se hace en el [inicio rápido](./quick-start.md). Si ve «Plugin not implemented on android/ios», vuelva a ejecutar `npx cap sync` y limpie la compilación nativa (`./gradlew clean` en Android o **Product → Clean Build Folder** en iOS).
 
 ## Paso 6: instala la CLI globalmente, si lo necesita
 
@@ -112,7 +112,7 @@ npm install -g native-update
 native-update --help
 ```
 
-En el [inicio rápido](../getting-started/quick-start) usará la CLI para generar las claves de firma y crear el primer paquete.
+En el [inicio rápido](./quick-start.md) usará la CLI para generar las claves de firma y crear el primer paquete.
 
 ---
 
@@ -142,9 +142,9 @@ Compruebe el tamaño de la versión que instale en la compilación de producció
 
 ## Sigue por aquí
 
-- [Inicio rápido](../getting-started/quick-start): prepara su primera actualización OTA en cinco minutos.
-- [Referencia de la CLI](../reference/cli/overview): comandos `keys generate`, `bundle create` y `bundle sign`.
-- [Visión general del backend](../backend/overview): el servicio alojado y la opción de usar su propio servidor.
+- [Inicio rápido](./quick-start.md): prepara su primera actualización OTA en cinco minutos.
+- [Referencia de la CLI](../reference/cli/overview.md): comandos `keys generate`, `bundle create` y `bundle sign`.
+- [Visión general del backend](../backend/overview.md): el servicio alojado y la opción de usar su propio servidor.
 
 ---
 

@@ -23,7 +23,7 @@ CI ジョブでは、コミットごとに公開することなく Web バンド
 | `NATIVE_UPDATE_TOKEN` | リリースジョブ | `native-update deploy` 用の管理アクセストークン。 |
 | アプリ API キー | インストール済みアプリ | `/v1/updates/check` を許可します。管理者の配布操作には使えません。 |
 
-秘密鍵と管理トークンは CI の秘密情報ストアに保存し、リリースジョブだけが使えるようにします。`bundle verify` で使う公開鍵は、対象アプリバイナリに組み込んだものと一致させてください。署名鍵を変えるには新しいバイナリが必要です。[署名鍵の更新](./rotate-signing-keys)を参照してください。
+秘密鍵と管理トークンは CI の秘密情報ストアに保存し、リリースジョブだけが使えるようにします。`bundle verify` で使う公開鍵は、対象アプリバイナリに組み込んだものと一致させてください。署名鍵を変えるには新しいバイナリが必要です。[署名鍵の更新](./rotate-signing-keys.md)を参照してください。
 
 ## ビルドと検証
 
@@ -61,8 +61,8 @@ npx native-update deploy ./update-bundles/bundle-1.0.1-*.signed.zip \
 ## 関連ページ
 
 - [CLI の deploy](/reference/cli/deploy)
-- [開発中のバンドルテスト](./test-bundles-locally)
-- [問題のあるバンドルを戻す](./roll-back-bundle)
+- [開発中のバンドルテスト](./test-bundles-locally.md)
+- [問題のあるバンドルを戻す](./roll-back-bundle.md)
 
 ## 管理者
 

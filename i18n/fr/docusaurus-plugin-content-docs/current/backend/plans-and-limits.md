@@ -41,4 +41,4 @@ if (result.held) {
 }
 ```
 
-`available` reste à `false` tant que la mise à jour est suspendue ; aucun téléchargement ne démarre. Les anciennes versions du plugin interprètent la même réponse comme « aucune mise à jour ». Le format de réponse figure dans le [contrat API](./api-contract).
+`available` reste à `false` tant que la mise à jour est suspendue ; aucun téléchargement ne démarre. Les anciennes versions du plugin interprètent la même réponse comme « aucune mise à jour ». Le format de réponse figure dans le [contrat API](./api-contract.md).

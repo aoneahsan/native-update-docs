@@ -75,7 +75,7 @@ try {
 | `CHECKSUM_ERROR` | `'CHECKSUM_ERROR'` | निकला checksum अपेक्षित मान से अलग | हस्ताक्षर के बाद बंडल बदला है। फिर हस्ताक्षर और अपलोड करें; बीच के cache/proxy जाँचें। |
 | `SIGNATURE_ERROR` | `'SIGNATURE_ERROR'` | Public key, हस्ताक्षर किए बंडल bytes को सत्यापित नहीं कर पाई | पुष्टि करें कि शुरू में दी public key, `bundle sign` में इस्तेमाल private key से मेल खाती है। |
 | `INSECURE_URL` | `'INSECURE_URL'` | डाउनलोड विधि को HTTP URL मिली, HTTPS नहीं | HTTPS इस्तेमाल करें; iOS App Transport Security भी HTTP रोक देता है। |
-| `INVALID_CERTIFICATE` | `'INVALID_CERTIFICATE'` | TLS प्रमाणपत्र की pin या chain जाँच विफल | प्रमाणपत्र नवीनीकृत करें और pin बदलें। [Certificate pinning](./certificate-pinning) देखें। |
+| `INVALID_CERTIFICATE` | `'INVALID_CERTIFICATE'` | TLS प्रमाणपत्र की pin या chain जाँच विफल | प्रमाणपत्र नवीनीकृत करें और pin बदलें। [Certificate pinning](./certificate-pinning.md) देखें। |
 | `PATH_TRAVERSAL` | `'PATH_TRAVERSAL'` | ZIP में ऐसी entry जो इंस्टॉल फ़ोल्डर से बाहर पहुँचे, जैसे `../../etc/passwd` | संभावित हमला मानें और monitoring को बताएँ। कोई byte लिखने से पहले बंडल अस्वीकार होता है। |
 
 ---

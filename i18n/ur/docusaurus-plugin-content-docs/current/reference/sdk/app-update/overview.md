@@ -14,10 +14,10 @@ last_update:
 
 مکمل حوالہ یہاں پڑھیں:
 
-- [Methods](./methods) — پانچوں methods اور TypeScript signatures
-- [اقسام](./types) — `AppUpdateInfo`، `OpenAppStoreOptions`
-- [Events](./events) — lifecycle کے سات events
-- [ترتیب](./config) — `AppUpdateConfig` کی ہر فیلڈ
+- [Methods](./methods.md) — پانچوں methods اور TypeScript signatures
+- [اقسام](./types.md) — `AppUpdateInfo`، `OpenAppStoreOptions`
+- [Events](./events.md) — lifecycle کے سات events
+- [ترتیب](./config.md) — `AppUpdateConfig` کی ہر فیلڈ
 
 ## App Update کب استعمال کریں
 
@@ -26,7 +26,7 @@ last_update:
 | native code کی فوری درستگی کے لیے صارف کو کہنا | ✅ ہاں | Android پر `immediateUpdateAllowed` ملے تو `performImmediateUpdate()`؛ iOS صارف کو App Store بھیجیں۔ |
 | غیر فوری اپ ڈیٹ پس منظر میں ڈاؤن لوڈ کروانا | ✅ صرف Android | `startFlexibleUpdate()` استعمال کریں۔ |
 | صارف کو اسٹور صفحے پر بھیجنا | ✅ سب پلیٹ فارم | `openAppStore()` ہر جگہ چلتا ہے۔ |
-| صرف JavaScript یا ویب assets بدلنا | ❌ نہیں | اس کے لیے [Live Update](../live-update/overview) ہے۔ |
+| صرف JavaScript یا ویب assets بدلنا | ❌ نہیں | اس کے لیے [Live Update](../live-update/overview.md) ہے۔ |
 | اپ ڈیٹ فائل خود پہنچانا | ❌ نہیں | App Update صرف اسٹور کے update flows شروع کرتا ہے۔ |
 
 ## پلیٹ فارم کے لحاظ سے رویہ
@@ -98,7 +98,7 @@ sequenceDiagram
 
 ## ہر App Update flow کی ضرورتیں
 
-1. [ترتیب](./config) میں **`appStoreId` اور `packageName` دونوں دیں**، تاکہ `openAppStore()` دونوں پلیٹ فارم پر چلے۔
+1. [ترتیب](./config.md) میں **`appStoreId` اور `packageName` دونوں دیں**، تاکہ `openAppStore()` دونوں پلیٹ فارم پر چلے۔
 2. **`minimumVersion` کا معتبر ماخذ رکھیں۔** Android میں Play priority یا دونوں پلیٹ فارم کے لیے اپنے سرور کی ترتیب۔ پلگ اِن خود server-side version gate نہیں دیتا۔
 3. **`openAppStore()` کا متبادل راستہ رکھیں۔** Immediate اور flexible flows صرف Android پر ہیں؛ iOS پر صارف کو App Store بھیجنا ہوتا ہے۔
 
@@ -126,7 +126,7 @@ Play کے بغیر ڈیوائس (مثلاً GMS کے بغیر Huawei یا F-Droi
 
 ### کیا یہ Apple کے review prompt limit میں شمار ہوتا ہے؟
 
-نہیں۔ App Update اور App Review prompts الگ ہیں؛ [App Review کا تعارف](../app-review/overview) دیکھیں۔
+نہیں۔ App Update اور App Review prompts الگ ہیں؛ [App Review کا تعارف](../app-review/overview.md) دیکھیں۔
 
 ---
 

@@ -41,7 +41,7 @@ npx native-update bundle verify ./update-bundles/bundle-test.signed.zip \
   --key ~/.secrets/native-update/my-app-next/public-*.pem
 ```
 
-Después usa un canal de prueba y un dispositivo con esa versión para consultar, descargar y aplicar el paquete. Confirma que a una versión antigua nunca se le ofrece un paquete firmado con la clave nueva. Consulta [Probar paquetes durante el desarrollo](./test-bundles-locally) y [Resumen de seguridad](/reference/sdk/security/overview).
+Después usa un canal de prueba y un dispositivo con esa versión para consultar, descargar y aplicar el paquete. Confirma que a una versión antigua nunca se le ofrece un paquete firmado con la clave nueva. Consulta [Probar paquetes durante el desarrollo](./test-bundles-locally.md) y [Resumen de seguridad](/reference/sdk/security/overview).
 
 ## Mantenimiento
 

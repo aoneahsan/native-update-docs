@@ -32,7 +32,7 @@ Sí, hasta que alguien compre el código fuente en exclusiva.
 
 ## ¿Qué instalan mis clientes?
 
-El plugin `native-update` de npm, configurado para su servidor. Consulta [qué se entrega](./delivery).
+El plugin `native-update` de npm, configurado para su servidor. Consulta [qué se entrega](./delivery.md).
 
 ## ¿Hay una aplicación Android o iOS para licenciar?
 

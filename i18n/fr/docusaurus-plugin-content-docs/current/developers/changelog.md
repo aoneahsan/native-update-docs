@@ -2,7 +2,7 @@
 title: Journal des modifications pour les développeurs
 sidebar_label: Modifications
 description: "Évolutions de l’API publique de gestion, du serveur MCP, des webhooks et de la connexion en deux étapes, de la plus récente à la plus ancienne."
-tags: [developers, changelog]
+topics: [developers, changelog]
 keywords: [Native Update API modifications, Native Update MCP modifications, Native Update webhooks modifications]
 last_update:
   date: 2026-11-22

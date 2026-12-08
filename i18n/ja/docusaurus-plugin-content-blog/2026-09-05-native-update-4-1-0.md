@@ -2,7 +2,6 @@
 slug: native-update-4-1-0
 title: Native Update 4.1.0
 description: "Native Update 4.1.0のリリースノート。ローカルで署名したバンドルを署名とともにアップロードでき、deployが同じ場所の.sigファイルを自動で読み取ります。"
-tags: [release]
 date: 2026-09-05
 mdx:
   format: md

@@ -22,7 +22,7 @@ import { NativeUpdate } from 'native-update';
 getAppUpdateInfo(): Promise<AppUpdateInfo>
 ```
 
-Consulta sin modificar la instalación si hay otra versión, qué flujos permite la tienda y el progreso de una descarga flexible en curso. Devuelve [`AppUpdateInfo`](./types#appupdateinfo) con `updateAvailable`, `currentVersion` y campos opcionales según la plataforma. Android informa el **código** de versión de Play como `availableVersion`; iOS informa la cadena de versión del catálogo de Apple.
+Consulta sin modificar la instalación si hay otra versión, qué flujos permite la tienda y el progreso de una descarga flexible en curso. Devuelve [`AppUpdateInfo`](./types.md#appupdateinfo) con `updateAvailable`, `currentVersion` y campos opcionales según la plataforma. Android informa el **código** de versión de Play como `availableVersion`; iOS informa la cadena de versión del catálogo de Apple.
 
 Puede rechazar con `UPDATE_CHECK_FAILED` si falla la consulta a Play o App Store. En Android, cuando no hay una actualización de Play disponible, devuelve `updateAvailable: false`. Llámelo al iniciar o reanudar cuando su aplicación necesite decidir sobre versiones; evite un temporizador de consultas.
 
@@ -61,7 +61,7 @@ El flujo inmediato puede interrumpir la pantalla actual. Guarde las ediciones an
 startFlexibleUpdate(): Promise<void>
 ```
 
-Inicia una **descarga en segundo plano** gestionada por Play. Tras aceptar una hoja breve, la persona puede seguir usando la aplicación. Al terminar se emite [`appUpdateReady`](./events#appupdateready); entonces ofrezca reiniciar con [`completeFlexibleUpdate()`](#completeflexibleupdate). [`appUpdateProgress`](./events#appupdateprogress) permite mostrar el avance. Corresponde a mejoras y correcciones no críticas, con prioridad 1–4.
+Inicia una **descarga en segundo plano** gestionada por Play. Tras aceptar una hoja breve, la persona puede seguir usando la aplicación. Al terminar se emite [`appUpdateReady`](./events.md#appupdateready); entonces ofrezca reiniciar con [`completeFlexibleUpdate()`](#completeflexibleupdate). [`appUpdateProgress`](./events.md#appupdateprogress) permite mostrar el avance. Corresponde a mejoras y correcciones no críticas, con prioridad 1–4.
 
 En iOS se rechaza porque App Store no utiliza el flujo flexible de Play. El comportamiento web es distinto del flujo nativo de tienda; no lo use para actualizar un despliegue web.
 
@@ -85,7 +85,7 @@ await NativeUpdate.startFlexibleUpdate();
 completeFlexibleUpdate(): Promise<void>
 ```
 
-Instala el APK ya descargado y reinicia la aplicación. Llámelo **solo después** del evento [`appUpdateReady`](./events#appupdateready). Puede rechazar con `PLATFORM_NOT_SUPPORTED` en iOS o web, `UPDATE_NOT_AVAILABLE` si Play todavía no ha terminado la descarga, o `UPDATE_FAILED` si Play no puede completar la instalación.
+Instala el APK ya descargado y reinicia la aplicación. Llámelo **solo después** del evento [`appUpdateReady`](./events.md#appupdateready). Puede rechazar con `PLATFORM_NOT_SUPPORTED` en iOS o web, `UPDATE_NOT_AVAILABLE` si Play todavía no ha terminado la descarga, o `UPDATE_FAILED` si Play no puede completar la instalación.
 
 ```typescript
 await NativeUpdate.completeFlexibleUpdate();
@@ -98,7 +98,7 @@ await NativeUpdate.completeFlexibleUpdate();
 openAppStore(options?: OpenAppStoreOptions): Promise<void>
 ```
 
-Abre un destino de tienda en plataformas nativas. Android usa por defecto el paquete instalado. iOS necesita un ID válido de App Store de `options.appId`, `storeUrl.ios` configurado o `AppStoreId` en Info.plist. `options.appId` es opcional: ID numérico en iOS o nombre de paquete Java en Android. Consulte las diferencias de [configuración](./config).
+Abre un destino de tienda en plataformas nativas. Android usa por defecto el paquete instalado. iOS necesita un ID válido de App Store de `options.appId`, `storeUrl.ios` configurado o `AppStoreId` en Info.plist. `options.appId` es opcional: ID numérico en iOS o nombre de paquete Java en Android. Consulte las diferencias de [configuración](./config.md).
 
 ```typescript
 await NativeUpdate.openAppStore({ appId: '1234567890' });
@@ -115,10 +115,10 @@ iOS abre un destino `itms-apps://` con alternativa HTTPS; Android abre `market:/
 | `UPDATE_NOT_AVAILABLE` | Se llamó a `completeFlexibleUpdate()` antes de que Play terminara la descarga. | Espere el evento `appUpdateReady`. |
 | `UPDATE_FAILED` | Play no pudo iniciar o completar la actualización. | Informe del error y ofrezca `openAppStore()`. |
 | `PLATFORM_NOT_SUPPORTED` | Se llama a `startFlexibleUpdate()` o `completeFlexibleUpdate()` en iOS. | Use `openAppStore()` para instalar desde iOS. |
-| `APP_ID_REQUIRED` | Se abre App Store en iOS sin ID de aplicación. | Configure `appStoreId` en la [configuración](./config). |
+| `APP_ID_REQUIRED` | Se abre App Store en iOS sin ID de aplicación. | Configure `appStoreId` en la [configuración](./config.md). |
 | `OPEN_STORE_FAILED` | El dispositivo no pudo abrir la ficha de la tienda. | Muestre la URL de la tienda como alternativa. |
 
-La [referencia de códigos de error](../security/error-codes) enumera los valores públicos del SDK. Los rechazos del puente nativo también pueden usar los códigos de esta tabla.
+La [referencia de códigos de error](../security/error-codes.md) enumera los valores públicos del SDK. Los rechazos del puente nativo también pueden usar los códigos de esta tabla.
 
 ---
 

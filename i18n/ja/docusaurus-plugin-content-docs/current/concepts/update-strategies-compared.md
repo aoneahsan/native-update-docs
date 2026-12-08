@@ -49,7 +49,7 @@ if (update.available) {
 4. 後で切り替えるなら`set({ ...bundle, applyOn: 'next-start' })`、予期したタイミングで今すぐ再読み込みするなら`applyUpdate()`を使います。
 5. 更新後のアプリが正常に描画されたら`notifyAppReady()`を呼びます。これにより、起動失敗時のロールバックが正常起動とクラッシュを区別できます。
 
-一連の流れは[OTA更新の仕組み](./how-ota-updates-work)、[Live Updateのメソッド](/reference/sdk/live-update/methods)、[Background Updateの概要](/reference/sdk/background-update/overview)を参照してください。
+一連の流れは[OTA更新の仕組み](./how-ota-updates-work.md)、[Live Updateのメソッド](/reference/sdk/live-update/methods)、[Background Updateの概要](/reference/sdk/background-update/overview)を参照してください。
 
 ## 保守担当
 

@@ -84,11 +84,11 @@ OTA gives you offline support for the update itself — bundles are staged ahead
 
 This page is the conceptual model. For the details:
 
-- [Bundle integrity and signing](./bundle-integrity-and-signing) — what the SHA-256 + RSA-SHA256 layers protect against.
-- [Update strategies compared](./update-strategies-compared) — immediate vs background vs manual.
-- [Architecture](./architecture) — system diagrams of how the five moving parts connect.
-- [Security model](./security-model) — the threat model and what's in scope.
-- [Error handling philosophy](./error-handling-philosophy) — why the SDK fails open on analytics and fails closed on signatures.
+- [Bundle integrity and signing](./bundle-integrity-and-signing.md) — what the SHA-256 + RSA-SHA256 layers protect against.
+- [Update strategies compared](./update-strategies-compared.md) — immediate vs background vs manual.
+- [Architecture](./architecture.md) — system diagrams of how the five moving parts connect.
+- [Security model](./security-model.md) — the threat model and what's in scope.
+- [Error handling philosophy](./error-handling-philosophy.md) — why the SDK fails open on analytics and fails closed on signatures.
 
 ## Maintained by
 

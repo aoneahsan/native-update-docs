@@ -2,7 +2,7 @@
 title: "رسائی کے ٹوکن اور ایپ کلیدیں"
 sidebar_label: "رسائی کے ٹوکن"
 description: "Native Update کی دو قسم کی اسناد۔ nu_app_ کلید ایپ کے اندر جاتی ہے اور صرف اپ ڈیٹس چیک کرتی ہے؛ nu_pat_ ٹوکن سرور یا CI سے آپ کی ایپس کا انتظام کرتا ہے اور کبھی براؤزر تک نہیں جانا چاہیے۔"
-tags: [developers, api, access tokens, app keys, security]
+topics: [developers, api, access tokens, app keys, security]
 keywords: [nu_pat_ token, nu_app_ key, native-update access token, native-update api key, ci token capacitor ota]
 last_update:
   date: 2026-11-22

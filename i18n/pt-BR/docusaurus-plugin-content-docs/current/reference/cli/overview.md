@@ -18,15 +18,15 @@ Não é necessária uma instalação global. O executável vem no campo `bin` do
 
 | Objetivo | Comando | Observações |
 |---|---|---|
-| Criar `native-update.config.js` com perguntas interativas | [`init`](./init) | Solicita ID do aplicativo, URL do servidor, chave de API do aplicativo e canal. |
-| Gerar um par de chaves RSA | [`keys generate`](./keys-generate) | Cria `private-*.pem` e `public-*.pem` com carimbo de data e hora. |
-| Empacotar `./dist` ou `./www` em ZIP e JSON de metadados | [`bundle create`](./bundle-create) | Inclui SHA-256, versão, canal e metadados extras. |
-| Assinar um pacote com uma chave privada | [`bundle sign`](./bundle-sign) | RSA-SHA256; cria um arquivo JSON `.sig`. |
-| Verificar a assinatura com a chave pública | [`bundle verify`](./bundle-verify) | Encerra com código 1 se a assinatura for inválida. |
-| Enviar e publicar um pacote assinado | [`deploy`](./deploy) | Permite definir a porcentagem de distribuição e aguardar o processamento. |
-| Servir pacotes gerados localmente com Express | [`server start`](./server-start) | Para inspecionar arquivos e metadados; não é um backend v5 de atualização de dispositivos. |
-| Ler uma vez as estatísticas de um backend que serve `/api/stats` | [`monitor`](./monitor) | Uma leitura e encerra. |
-| Gerar um servidor de atualizações Express próprio para o seu host HTTPS | [`backend create`](./backend-create) | Um aplicativo, uma chave de dispositivo, pacotes em disco |
+| Criar `native-update.config.js` com perguntas interativas | [`init`](./init.md) | Solicita ID do aplicativo, URL do servidor, chave de API do aplicativo e canal. |
+| Gerar um par de chaves RSA | [`keys generate`](./keys-generate.md) | Cria `private-*.pem` e `public-*.pem` com carimbo de data e hora. |
+| Empacotar `./dist` ou `./www` em ZIP e JSON de metadados | [`bundle create`](./bundle-create.md) | Inclui SHA-256, versão, canal e metadados extras. |
+| Assinar um pacote com uma chave privada | [`bundle sign`](./bundle-sign.md) | RSA-SHA256; cria um arquivo JSON `.sig`. |
+| Verificar a assinatura com a chave pública | [`bundle verify`](./bundle-verify.md) | Encerra com código 1 se a assinatura for inválida. |
+| Enviar e publicar um pacote assinado | [`deploy`](./deploy.md) | Permite definir a porcentagem de distribuição e aguardar o processamento. |
+| Servir pacotes gerados localmente com Express | [`server start`](./server-start.md) | Para inspecionar arquivos e metadados; não é um backend v5 de atualização de dispositivos. |
+| Ler uma vez as estatísticas de um backend que serve `/api/stats` | [`monitor`](./monitor.md) | Uma leitura e encerra. |
+| Gerar um servidor de atualizações Express próprio para o seu host HTTPS | [`backend create`](./backend-create.md) | Um aplicativo, uma chave de dispositivo, pacotes em disco |
 
 ## Instalação {#installing-the-cli}
 
@@ -76,7 +76,7 @@ npx native-update bundle sign  ./update-bundles/bundle-1.4.0-*.zip --key ./keys/
 npx native-update bundle verify ./update-bundles/bundle-1.4.0-*.signed.zip --key ./keys/public-*.pem
 ```
 
-Depois, execute [`npx native-update deploy`](./deploy) para o backend hospedado ou envie o ZIP assinado e o `.sig` pelo fluxo de publicação do seu backend. A partir da publicação, o SDK no dispositivo assume o processo.
+Depois, execute [`npx native-update deploy`](./deploy.md) para o backend hospedado ou envie o ZIP assinado e o `.sig` pelo fluxo de publicação do seu backend. A partir da publicação, o SDK no dispositivo assume o processo.
 
 ## Códigos de saída {#exit-codes}
 
@@ -114,7 +114,7 @@ Você pode mover ou renomear esses arquivos. O SDK no dispositivo só precisa sa
 - **`deploy` envia arquivos ao backend hospedado.** Aceita um pacote e uma assinatura opcional e cria a versão. `bundle create`, `sign` e `verify` operam localmente.
 - **Ela não chama o SDK do dispositivo.** Métodos como `NativeUpdate.checkForUpdate()` existem no dispositivo ou navegador; a CLI roda no Node.
 - **Ela não altera `AndroidManifest.xml` nem `Info.plist`.** Os [guias de plataforma](/platforms/android) cobrem essas configurações. `init` escreve apenas a configuração JavaScript.
-- **`backend create` não cria um serviço para vários aplicativos.** O servidor dele responde à consulta de atualização de um único aplicativo, com uma chave de dispositivo, em um único processo; contas, porcentagens de lançamento gradual e patches delta pertencem ao serviço hospedado. Consulte a página de [`backend create`](./backend-create).
+- **`backend create` não cria um serviço para vários aplicativos.** O servidor dele responde à consulta de atualização de um único aplicativo, com uma chave de dispositivo, em um único processo; contas, porcentagens de lançamento gradual e patches delta pertencem ao serviço hospedado. Consulte a página de [`backend create`](./backend-create.md).
 
 ## Perguntas frequentes {#faq}
 

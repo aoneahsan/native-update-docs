@@ -20,18 +20,18 @@ import type { AppUpdateInfo, OpenAppStoreOptions } from 'native-update';
 
 ## `AppUpdateInfo` {#appupdateinfo}
 
-The result of [`getAppUpdateInfo()`](./methods#getappupdateinfo). Most fields are optional because the underlying Play Core / iTunes lookup APIs only populate them in certain conditions.
+The result of [`getAppUpdateInfo()`](./methods.md#getappupdateinfo). Most fields are optional because the underlying Play Core / iTunes lookup APIs only populate them in certain conditions.
 
 | Field | Type | Required | Description |
 |---|---|---|---|
 | `updateAvailable` | `boolean` | yes | `true` if a newer binary version exists in the store. |
 | `currentVersion` | `string` | yes | Version of the currently installed binary, as reported by the platform. |
 | `availableVersion` | `string` | no | Android reports Play's available version **code** as a string; iOS reports the App Store version string when available. |
-| `updatePriority` | `number` | no | Android reports Play priority 0–5. iOS can report 5 when the installed version is below a nested `minimumVersion`; otherwise it omits this field. See [configuration](./config). |
+| `updatePriority` | `number` | no | Android reports Play priority 0–5. iOS can report 5 when the installed version is below a nested `minimumVersion`; otherwise it omits this field. See [configuration](./config.md). |
 | `immediateUpdateAllowed` | `boolean` | no | Android: `true` if the priority + freshness rules permit `performImmediateUpdate()`. Always `false` on iOS / web. |
 | `flexibleUpdateAllowed` | `boolean` | no | Android: `true` if `startFlexibleUpdate()` is permitted. Always `false` on iOS / web. |
 | `clientVersionStalenessDays` | `number` | no | Days since the user's installed version was the latest. Useful for "your app is N days behind" UI. |
-| `installStatus` | [`InstallStatus`](./events#installstatus) | no | Populated when a flexible update is mid-flight. |
+| `installStatus` | [`InstallStatus`](./events.md#installstatus) | no | Populated when a flexible update is mid-flight. |
 | `bytesDownloaded` | `number` | no | Cumulative bytes downloaded for an in-progress flexible update. |
 | `totalBytesToDownload` | `number` | no | Total bytes for the in-progress flexible update. |
 
@@ -71,7 +71,7 @@ function chooseFlow(info: AppUpdateInfo, platform: 'ios' | 'android' | 'web') {
 
 ## `OpenAppStoreOptions`
 
-Optional argument to [`openAppStore()`](./methods#openappstore). Use it to specify the store destination — for example, when opening a sister app's page. Native defaults and configuration vary by platform; see [configuration](./config).
+Optional argument to [`openAppStore()`](./methods.md#openappstore). Use it to specify the store destination — for example, when opening a sister app's page. Native defaults and configuration vary by platform; see [configuration](./config.md).
 
 | Field | Type | Required | Description |
 |---|---|---|---|

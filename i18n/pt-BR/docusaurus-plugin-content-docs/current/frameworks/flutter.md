@@ -110,7 +110,7 @@ npx native-update deploy patch.zip --app 550e8400-e29b-41d4-a716-446655440000 --
 
 Comportamento:
 
-- **Um mecanismo por patch.** [`bundle flutter-patch`](../reference/cli/bundle-flutter-patch) registra o SHA-256 de `libflutter.so` do APK em `patch.zip.runtime-keys`. O servidor só oferece o patch a instalações com esse mecanismo; para as demais, responde `RUNTIME_MISMATCH`. Depois de atualizar o Flutter, distribua primeiro um novo APK.
+- **Um mecanismo por patch.** [`bundle flutter-patch`](../reference/cli/bundle-flutter-patch.md) registra o SHA-256 de `libflutter.so` do APK em `patch.zip.runtime-keys`. O servidor só oferece o patch a instalações com esse mecanismo; para as demais, responde `RUNTIME_MISMATCH`. Depois de atualizar o Flutter, distribua primeiro um novo APK.
 - **Programa completo, não diff.** O patch contém todo o código Dart compilado. Instalar qualquer APK o desativa, mesmo que `versionCode` e `versionName` não mudem. Assim, ele nunca sobrevive ao APK a partir do qual foi criado.
 - **As mesmas verificações dos pacotes de arquivos.** SHA-256 e RSA-SHA256 antes de iniciar o mecanismo; reversão após duas inicializações sem `notifyAppReady()`; versões revertidas não são oferecidas novamente ao dispositivo.
 - `NativeUpdate.codeUpdatesActive()` informa se o código Dart em execução veio de um patch.

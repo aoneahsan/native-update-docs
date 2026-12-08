@@ -10,12 +10,12 @@ last_update:
 
 # 安全性 — 概览
 
-**`native-update` 的安全 API 可通过 `getSecurityInfo()` 查看插件报告的安全设置，通过 `CertificatePinning` 收紧传输安全要求，并提供 `UpdateErrorCode` 错误代码目录，方便针对具体失败原因采取措施。**更新包签名和校验和验证也是安全机制的一部分，但它们配置在 [`LiveUpdateConfig`](../live-update/config) 中，而不是安全配置块中，因为它们属于更新包生命周期。
+**`native-update` 的安全 API 可通过 `getSecurityInfo()` 查看插件报告的安全设置，通过 `CertificatePinning` 收紧传输安全要求，并提供 `UpdateErrorCode` 错误代码目录，方便针对具体失败原因采取措施。**更新包签名和校验和验证也是安全机制的一部分，但它们配置在 [`LiveUpdateConfig`](../live-update/config.md) 中，而不是安全配置块中，因为它们属于更新包生命周期。
 
 本页介绍整体模型。完整参考见：
 
-- [错误代码](./error-codes)：全部 `UpdateErrorCode`，包括含义与处理建议
-- [证书固定](./certificate-pinning)：`CertificatePinning` 和 `CertificatePin` 类型，以及提取固定值的方法
+- [错误代码](./error-codes.md)：全部 `UpdateErrorCode`，包括含义与处理建议
+- [证书固定](./certificate-pinning.md)：`CertificatePinning` 和 `CertificatePin` 类型，以及提取固定值的方法
 
 ## 三层安全模型
 
@@ -24,8 +24,8 @@ last_update:
 | 层级 | 保护范围 | 配置方式 |
 |---|---|---|
 | **传输**（HTTPS、证书固定） | 网络层攻击，包括中间人攻击、DNS 劫持和恶意 Wi-Fi | [`SecurityConfig.enforceHttps`](#enforcehttps)、[`SecurityConfig.certificatePinning`](#certificatepinning) |
-| **更新包完整性**（校验和） | 下载字节与更新元数据中的校验和不一致 | [`LiveUpdateConfig.checksumAlgorithm`](../live-update/config#checksumalgorithm) |
-| **更新包真实性**（签名） | 通过宿主应用信任的签名公钥验证来源 | [`LiveUpdateConfig.requireSignature`](../live-update/config#requiresignature) 和 `publicKey` |
+| **更新包完整性**（校验和） | 下载字节与更新元数据中的校验和不一致 | [`LiveUpdateConfig.checksumAlgorithm`](../live-update/config.md#checksumalgorithm) |
+| **更新包真实性**（签名） | 通过宿主应用信任的签名公钥验证来源 | [`LiveUpdateConfig.requireSignature`](../live-update/config.md#requiresignature) 和 `publicKey` |
 
 校验和能发现下载内容与后端元数据不符，但不能独立证明是谁决定了这些字节。启用签名验证后，有效签名将更新包与宿主应用信任公钥对应的私钥绑定。若使用服务器托管的签名密钥，后端也处于这一信任边界之内。
 
@@ -49,7 +49,7 @@ interface SecurityInfo {
 | 字段 | 类型 | 说明 |
 |---|---|---|
 | `enforceHttps` | `boolean` | 为 `true` 时拒绝 HTTP URL。 |
-| `certificatePinning` | [`CertificatePinning`](./certificate-pinning) | 固定值配置；停用时 `enabled: false`。 |
+| `certificatePinning` | [`CertificatePinning`](./certificate-pinning.md) | 固定值配置；停用时 `enabled: false`。 |
 | `validateInputs` | `boolean` | 报告输入验证设置；当前默认值为 `true`。这不保证每个调用者提供的值都经过检查。 |
 | `secureStorage` | `boolean` | 报告原生安全存储能力。Android 辅助方法使用 AndroidKeyStore 中的 AES-GCM 密钥加密值，再存入私有偏好设置；iOS 提供 Keychain 辅助方法。这不代表 SDK 的每个状态值都使用该方法。 |
 
@@ -97,10 +97,10 @@ security: { enforceHttps: true }
 
 | | |
 |---|---|
-| 类型 | [`CertificatePinning`](./certificate-pinning) |
+| 类型 | [`CertificatePinning`](./certificate-pinning.md) |
 | 默认值 | `{ enabled: false, pins: [] }` |
 
-启用后，原生 SDK 会比较经验证的 TLS 证书链中公钥（SPKI）的 `sha256/<base64>` 哈希值与 `pins`。提取及轮换方法见[证书固定](./certificate-pinning)。
+启用后，原生 SDK 会比较经验证的 TLS 证书链中公钥（SPKI）的 `sha256/<base64>` 哈希值与 `pins`。提取及轮换方法见[证书固定](./certificate-pinning.md)。
 
 ### `validateInputs`
 

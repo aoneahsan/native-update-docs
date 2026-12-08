@@ -31,12 +31,12 @@ import type {
 
 ## `SyncOptions`
 
-Argument facultatif de [`sync()`](./methods#syncoptions). `channel` sélectionne le canal de cette vérification. `updateMode` est accepté pour compatibilité, mais ne fait installer aucun bundle par `sync()` sur Android ou iOS.
+Argument facultatif de [`sync()`](./methods.md#syncoptions). `channel` sélectionne le canal de cette vérification. `updateMode` est accepté pour compatibilité, mais ne fait installer aucun bundle par `sync()` sur Android ou iOS.
 
 | Champ | Type | Obligatoire | Description |
 |---|---|---|---|
 | `channel` | `string` | non | Remplace le canal configuré pour cette vérification seulement. |
-| `updateMode` | [`UpdateMode`](./enums#updatemode) | non | Remplace la stratégie configurée pour cette vérification seulement. |
+| `updateMode` | [`UpdateMode`](./enums.md#updatemode) | non | Remplace la stratégie configurée pour cette vérification seulement. |
 
 ```typescript
 const opts: SyncOptions = { channel: 'beta', updateMode: UpdateMode.IMMEDIATE };
@@ -44,11 +44,11 @@ const opts: SyncOptions = { channel: 'beta', updateMode: UpdateMode.IMMEDIATE };
 
 ## `SyncResult`
 
-Résultat de [`sync()`](./methods#syncoptions). `status` est le signal principal.
+Résultat de [`sync()`](./methods.md#syncoptions). `status` est le signal principal.
 
 | Champ | Type | Obligatoire | Description |
 |---|---|---|---|
-| `status` | [`SyncStatus`](./enums#syncstatus) | oui | `UP_TO_DATE`, `UPDATE_AVAILABLE`, `UPDATE_INSTALLED` ou `ERROR`. |
+| `status` | [`SyncStatus`](./enums.md#syncstatus) | oui | `UP_TO_DATE`, `UPDATE_AVAILABLE`, `UPDATE_INSTALLED` ou `ERROR`. |
 | `version` | `string` | non | Version du nouveau bundle, si disponible. |
 | `description` | `string` | non | Notes de version fournies par le serveur. |
 | `mandatory` | `boolean` | non | `true` si le serveur marque la mise à jour obligatoire. |
@@ -61,7 +61,7 @@ const result: SyncResult = await NativeUpdate.sync();
 
 ## `DownloadOptions`
 
-Argument obligatoire de [`download()`](./methods#downloadoptions), pour choisir directement le bundle à récupérer, notamment depuis un CDN externe.
+Argument obligatoire de [`download()`](./methods.md#downloadoptions), pour choisir directement le bundle à récupérer, notamment depuis un CDN externe.
 
 | Champ | Type | Obligatoire | Description |
 |---|---|---|---|
@@ -74,7 +74,7 @@ Argument obligatoire de [`download()`](./methods#downloadoptions), pour choisir 
 
 ## `DownloadUpdateOptions`
 
-Argument facultatif de [`downloadUpdate()`](./methods#downloadupdateoptions). Sans argument, la méthode choisit la dernière version du canal configuré.
+Argument facultatif de [`downloadUpdate()`](./methods.md#downloadupdateoptions). Sans argument, la méthode choisit la dernière version du canal configuré.
 
 | Champ | Type | Obligatoire | Description |
 |---|---|---|---|
@@ -95,7 +95,7 @@ Objet principal décrivant un bundle. Il est renvoyé par `download()`, `downloa
 | `path` | `string` | oui | Chemin du dossier de bundle extrait sur l’appareil. |
 | `downloadTime` | `number` | oui | Date de fin de téléchargement en millisecondes Unix. |
 | `size` | `number` | oui | Taille du bundle en octets. |
-| `status` | [`BundleStatus`](./enums#bundlestatus) | oui | `PENDING`, `DOWNLOADING`, `READY`, `ACTIVE` ou `FAILED`. |
+| `status` | [`BundleStatus`](./enums.md#bundlestatus) | oui | `PENDING`, `DOWNLOADING`, `READY`, `ACTIVE` ou `FAILED`. |
 | `checksum` | `string` | oui | Somme de contrôle vérifiée du bundle. |
 | `signature` | `string` | non | Présente si le bundle est signé. |
 | `verified` | `boolean` | oui | `true` si la somme et, lorsque exigée, la signature ont été validées. |
@@ -119,7 +119,7 @@ const current: BundleInfo = await NativeUpdate.current();
 
 ## `DeleteOptions`
 
-Argument de [`delete()`](./methods#deleteoptions). Renseignez au moins un champ ; un objet vide n’a aucun effet.
+Argument de [`delete()`](./methods.md#deleteoptions). Renseignez au moins un champ ; un objet vide n’a aucun effet.
 
 | Champ | Type | Obligatoire | Description |
 |---|---|---|---|
@@ -129,7 +129,7 @@ Argument de [`delete()`](./methods#deleteoptions). Renseignez au moins un champ�
 
 ## `LatestVersion`
 
-Résultat de [`getLatest()`](./methods#getlatest). En général, les champs autres que `available` ne sont présents que si une mise à jour existe.
+Résultat de [`getLatest()`](./methods.md#getlatest). En général, les champs autres que `available` ne sont présents que si une mise à jour existe.
 
 | Champ | Type | Obligatoire | Description |
 |---|---|---|---|
@@ -148,7 +148,7 @@ Résultat de [`getLatest()`](./methods#getlatest). En général, les champs autr
 
 ## `CheckForUpdateResult`
 
-Résultat de [`checkForUpdate()`](./methods#checkforupdate). Il ajoute `currentVersion` pour afficher « X → Y » sans autre appel.
+Résultat de [`checkForUpdate()`](./methods.md#checkforupdate). Il ajoute `currentVersion` pour afficher « X → Y » sans autre appel.
 
 | Champ | Type | Obligatoire | Description |
 |---|---|---|---|
@@ -179,7 +179,7 @@ Résultat de [`checkForUpdate()`](./methods#checkforupdate). Il ajoute `currentV
 
 ## `ValidateOptions`
 
-Argument de [`validateUpdate()`](./methods#validateupdateoptions) pour revérifier un bundle avant de l’appliquer.
+Argument de [`validateUpdate()`](./methods.md#validateupdateoptions) pour revérifier un bundle avant de l’appliquer.
 
 | Champ | Type | Obligatoire | Description |
 |---|---|---|---|
@@ -190,7 +190,7 @@ Argument de [`validateUpdate()`](./methods#validateupdateoptions) pour revérifi
 
 ## `ValidationResult`
 
-Résultat de [`validateUpdate()`](./methods#validateupdateoptions). `details` aide à distinguer les étapes échouées.
+Résultat de [`validateUpdate()`](./methods.md#validateupdateoptions). `details` aide à distinguer les étapes échouées.
 
 | Champ | Type | Obligatoire | Description |
 |---|---|---|---|

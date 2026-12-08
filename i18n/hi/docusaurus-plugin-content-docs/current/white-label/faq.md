@@ -32,7 +32,7 @@ Native Update बनाने वाले सभी repositories का स्�
 
 ## मेरे ग्राहक क्या इंस्टॉल करेंगे?
 
-npm का `native-update` प्लगइन, जो आपके सर्वर से जुड़ा होगा। [क्या दिया जाता है](./delivery#plugin-and-cli) देखें।
+npm का `native-update` प्लगइन, जो आपके सर्वर से जुड़ा होगा। [क्या दिया जाता है](./delivery.md#plugin-and-cli) देखें।
 
 ## क्या लाइसेंस के लिए Android या iOS ऐप है?
 

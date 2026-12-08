@@ -2,7 +2,6 @@
 slug: native-update-4-1-1
 title: Native Update 4.1.1
 description: "Notas de Native Update 4.1.1: actualización de las dependencias de Capacitor 8, la CLI, la compilación, el lint y las pruebas, sin cambios en la API pública del plugin."
-tags: [release]
 date: 2026-10-21
 mdx:
   format: md

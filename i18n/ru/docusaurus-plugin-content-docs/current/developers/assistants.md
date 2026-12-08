@@ -2,7 +2,7 @@
 title: Подключить Claude, ChatGPT, Claude Code или Cursor
 sidebar_label: Приложения ИИ (MCP)
 description: Подключите приложение ИИ к Native Update по MCP, чтобы оно проверяло релизы и меняло охват с выбранными вами разрешениями. Удаления ждут вашего подтверждения; отключение сразу прекращает доступ.
-tags: [developers, mcp, ai, oauth]
+topics: [developers, mcp, ai, oauth]
 keywords: [MCP Native Update, подключение Claude к Native Update, MCP ChatGPT для OTA, MCP Claude Code для Capacitor, MCP Cursor Native Update]
 last_update:
   date: 2026-11-22

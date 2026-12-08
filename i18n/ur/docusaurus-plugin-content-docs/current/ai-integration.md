@@ -172,7 +172,7 @@ interface LiveUpdateConfig {
 }
 ```
 
-ہر حصے کی مکمل فیلڈز `src/definitions.ts` یا [ترتیب کی رہنمائی](https://nativeupdate-docs.aoneahsan.com/reference/sdk/core/config) میں دیکھیں۔
+ہر حصے کی مکمل فیلڈز `src/definitions.ts` یا [ترتیب کی رہنمائی](https://nativeupdate-docs.aoneahsan.com/reference/sdk/core/config/) میں دیکھیں۔
 
 ## Event listeners
 
@@ -214,7 +214,7 @@ const stateListener = await NativeUpdate.addListener('updateStateChanged', (even
 
 ## بیک اینڈ کی شرائط
 
-آسان راستہ [nativeupdate.aoneahsan.com](https://nativeupdate.aoneahsan.com) پر ہوسٹڈ بیک اینڈ ہے؛ مفت dashboard میں ایپ درج کریں، بنڈل اپ لوڈ کریں، اور `serverUrl` و API key حاصل کریں۔ اپنا سرور چلا رہے ہیں تو اسے یہی معاہدہ نافذ کرنا ہوگا؛ مکمل تفصیل [سرور کی شرائط](https://nativeupdate-docs.aoneahsan.com/backend/overview) میں ہے۔
+آسان راستہ [nativeupdate.aoneahsan.com](https://nativeupdate.aoneahsan.com) پر ہوسٹڈ بیک اینڈ ہے؛ مفت dashboard میں ایپ درج کریں، بنڈل اپ لوڈ کریں، اور `serverUrl` و API key حاصل کریں۔ اپنا سرور چلا رہے ہیں تو اسے یہی معاہدہ نافذ کرنا ہوگا؛ مکمل تفصیل [سرور کی شرائط](https://nativeupdate-docs.aoneahsan.com/backend/overview/) میں ہے۔
 
 ### GET {serverUrl}/v1/updates/check?channel={channel}
 
@@ -479,11 +479,11 @@ npx native-update jobs status 01hq2xk8... --wait
 
 ### Android
 
-پلگ اِن کی Gradle ترتیب میں Google Play App Update اور Play Review libraries شامل ہیں؛ پرانا `com.google.android.play:core` شامل نہ کریں۔ پس منظر جانچ کے لیے مشترکہ permissions اور worker ترتیب [Android رہنما](https://nativeupdate-docs.aoneahsan.com/platforms/android) میں دیکھیں۔
+پلگ اِن کی Gradle ترتیب میں Google Play App Update اور Play Review libraries شامل ہیں؛ پرانا `com.google.android.play:core` شامل نہ کریں۔ پس منظر جانچ کے لیے مشترکہ permissions اور worker ترتیب [Android رہنما](https://nativeupdate-docs.aoneahsan.com/platforms/android/) میں دیکھیں۔
 
 ### iOS
 
-اسٹور کھولنے اور review کے لیے مقامی APIs استعمال ہوتی ہیں۔ پس منظر جانچ کے لیے میزبان ایپ میں `BGTaskSchedulerPermittedIdentifiers` اور Background fetch صلاحیت درکار ہے؛ [iOS رہنما](https://nativeupdate-docs.aoneahsan.com/platforms/ios) دیکھیں۔
+اسٹور کھولنے اور review کے لیے مقامی APIs استعمال ہوتی ہیں۔ پس منظر جانچ کے لیے میزبان ایپ میں `BGTaskSchedulerPermittedIdentifiers` اور Background fetch صلاحیت درکار ہے؛ [iOS رہنما](https://nativeupdate-docs.aoneahsan.com/platforms/ios/) دیکھیں۔
 
 ### Web
 
@@ -539,7 +539,7 @@ async function handleTaskComplete() {
 ## روابط
 
 - [مکمل دستاویزات](https://nativeupdate-docs.aoneahsan.com/)
-- [API حوالہ](https://nativeupdate-docs.aoneahsan.com/reference/sdk/live-update/methods)
-- [مثالی ایپس](https://nativeupdate-docs.aoneahsan.com/tutorials/first-ota-update)
-- [CLI حوالہ](https://nativeupdate-docs.aoneahsan.com/reference/cli/overview)
-- [سلامتی کی رہنمائی](https://nativeupdate-docs.aoneahsan.com/concepts/security-model)
+- [API حوالہ](https://nativeupdate-docs.aoneahsan.com/reference/sdk/live-update/methods/)
+- [مثالی ایپس](https://nativeupdate-docs.aoneahsan.com/tutorials/first-ota-update/)
+- [CLI حوالہ](https://nativeupdate-docs.aoneahsan.com/reference/cli/overview/)
+- [سلامتی کی رہنمائی](https://nativeupdate-docs.aoneahsan.com/concepts/security-model/)

@@ -42,7 +42,7 @@ A pinagem é opcional porque girar todas as chaves fixadas sem um período de so
 
 Em uma versão de lançamento com chave pública confiável e assinatura obrigatória, o dispositivo verifica o SHA-256 dos bytes do pacote e sua assinatura RSA-SHA256 antes de aplicá-lo. Versões de desenvolvimento podem permitir explicitamente atualizações sem assinatura. Um checksum sozinho não autentica a origem: um invasor que controla os bytes e os metadados pode alterar ambos.
 
-Veja [Integridade e assinatura dos pacotes](./bundle-integrity-and-signing) para saber o que cada verificação protege e quais são seus limites.
+Veja [Integridade e assinatura dos pacotes](./bundle-integrity-and-signing.md) para saber o que cada verificação protege e quais são seus limites.
 
 ### Camada 3 — Segurança na execução
 
@@ -116,8 +116,8 @@ Apps de finanças, saúde ou governo costumam ter requisitos formais além deste
 
 ## Próximos passos
 
-- [Integridade e assinatura dos pacotes](./bundle-integrity-and-signing) — análise das duas camadas de integridade.
-- [Arquitetura](./architecture) — diagramas dos limites de confiança.
+- [Integridade e assinatura dos pacotes](./bundle-integrity-and-signing.md) — análise das duas camadas de integridade.
+- [Arquitetura](./architecture.md) — diagramas dos limites de confiança.
 - [Referência do SDK → Segurança → Visão geral](/reference/sdk/security/overview) — API em execução para consultar a segurança no dispositivo.
 - [Como girar chaves de assinatura](/how-to/rotate-signing-keys) — prática operacional necessária ao modelo.
 - [Verificação em duas etapas](/developers/two-step-sign-in) — o código solicitado após o Google para proteger sua conta e as ações que ainda exigem confirmação.

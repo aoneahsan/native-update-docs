@@ -10,7 +10,7 @@ last_update:
 
 # Background Update — Config
 
-`BackgroundUpdateConfig` is the configuration object passed to [`enableBackgroundUpdates()`](./methods#enablebackgroundupdates). `NotificationPreferences` controls notifications when a background check finds an available update.
+`BackgroundUpdateConfig` is the configuration object passed to [`enableBackgroundUpdates()`](./methods.md#enablebackgroundupdates). `NotificationPreferences` controls notifications when a background check finds an available update.
 
 ```typescript
 import type {
@@ -220,7 +220,7 @@ Pass as an array. `[BackgroundUpdateType.BOTH]` is shorthand for `[BackgroundUpd
 
 ## `NotificationPreferences` {#notificationpreferences}
 
-Configures the system notification posted by background checks. Pass under `BackgroundUpdateConfig.notificationPreferences` or update later via [`setNotificationPreferences()`](./methods#setnotificationpreferences).
+Configures the system notification posted by background checks. Pass under `BackgroundUpdateConfig.notificationPreferences` or update later via [`setNotificationPreferences()`](./methods.md#setnotificationpreferences).
 
 ### Full type
 

@@ -88,7 +88,7 @@ last_update:
 
 ## الخطوة التالية
 
-- [نموذج الأمان](./security-model) لبنية الحماية كاملة.
+- [نموذج الأمان](./security-model.md) لبنية الحماية كاملة.
 - [مرجع SDK ← الأمان ← تثبيت الشهادة](/reference/sdk/security/certificate-pinning) لطبقة حماية النقل.
 - [تدوير مفاتيح التوقيع](/how-to/rotate-signing-keys) لإدارة المفاتيح عمليًا.
 

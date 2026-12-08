@@ -39,7 +39,7 @@ import {
 
 ## `UpdateMode`
 
-Сохраняется для совместимости в [`SyncOptions.updateMode`](./types#syncoptions). На Android и iOS `sync()` не применяет пакет ни при одном из этих значений.
+Сохраняется для совместимости в [`SyncOptions.updateMode`](./types.md#syncoptions). На Android и iOS `sync()` не применяет пакет ни при одном из этих значений.
 
 | Элемент | Значение | Поведение |
 |---|---|---|
@@ -51,7 +51,7 @@ import {
 
 ## `ChecksumAlgorithm`
 
-Хеш-алгоритм проверки целостности пакета. Настройка [`LiveUpdateConfig.checksumAlgorithm`](./config#checksumalgorithm) должна соответствовать метаданным пакета. Подпись проверяется отдельно: RSA-SHA256 применяется к исходным байтам ZIP.
+Хеш-алгоритм проверки целостности пакета. Настройка [`LiveUpdateConfig.checksumAlgorithm`](./config.md#checksumalgorithm) должна соответствовать метаданным пакета. Подпись проверяется отдельно: RSA-SHA256 применяется к исходным байтам ZIP.
 
 | Элемент | Значение | Примечание |
 |---|---|---|
@@ -62,7 +62,7 @@ import {
 
 ## `SyncStatus`
 
-Возвращается в [`SyncResult.status`](./types#syncresult). Используйте значение для выбора действия после проверки.
+Возвращается в [`SyncResult.status`](./types.md#syncresult). Используйте значение для выбора действия после проверки.
 
 | Элемент | Значение | Значение статуса |
 |---|---|---|
@@ -75,7 +75,7 @@ import {
 
 ## `BundleStatus`
 
-Состояние пакета на устройстве. Доступно в [`BundleInfo.status`](./types#bundleinfo) и событиях [`updateStateChanged`](./events#updatestatechanged).
+Состояние пакета на устройстве. Доступно в [`BundleInfo.status`](./types.md#bundleinfo) и событиях [`updateStateChanged`](./events.md#updatestatechanged).
 
 | Элемент | Значение | Значение статуса |
 |---|---|---|
@@ -89,7 +89,7 @@ import {
 
 ## `UpdateErrorCode` для Live Update {#updateerrorcode}
 
-`UpdateErrorCode` используется всем плагином. Ниже коды, наиболее вероятные при работе с Live Update; полный список — в [справочнике ошибок](../security/error-codes).
+`UpdateErrorCode` используется всем плагином. Ниже коды, наиболее вероятные при работе с Live Update; полный список — в [справочнике ошибок](../security/error-codes.md).
 
 ### Сеть
 
@@ -130,7 +130,7 @@ import {
 
 | Код | Значение | Причина |
 |---|---|---|
-| `INVALID_CONFIG` | `'INVALID_CONFIG'` | В [`LiveUpdateConfig`](./config) отсутствует обязательное поле. |
+| `INVALID_CONFIG` | `'INVALID_CONFIG'` | В [`LiveUpdateConfig`](./config.md) отсутствует обязательное поле. |
 | `NOT_CONFIGURED` | `'NOT_CONFIGURED'` | Метод вызван до завершения `initialize()`. |
 
 ---

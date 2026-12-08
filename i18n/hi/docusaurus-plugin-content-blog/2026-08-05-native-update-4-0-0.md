@@ -2,7 +2,6 @@
 slug: native-update-4-0-0
 title: Native Update 4.0.0
 description: "Native Update 4.0.0 की रिलीज़ जानकारी: वास्तविक delta वितरण, Capacitor 8, नए toolchain नियम, RSA-SHA256 हस्ताक्षर और लॉक की गई configuration।"
-tags: [release]
 date: 2026-08-05
 mdx:
   format: md

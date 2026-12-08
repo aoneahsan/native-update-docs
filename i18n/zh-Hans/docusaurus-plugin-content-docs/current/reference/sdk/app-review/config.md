@@ -96,7 +96,7 @@ customTriggers: ['completed_workflow']
 // app's own analytics or storage layer.
 ```
 
-仅设置 `customTriggers` 不会让当前原生实现中的 [`canRequestReview()`](./methods#canrequestreview) 等待这些事件。
+仅设置 `customTriggers` 不会让当前原生实现中的 [`canRequestReview()`](./methods.md#canrequestreview) 等待这些事件。
 
 ---
 
@@ -126,7 +126,7 @@ debugMode: import.meta.env.DEV
 | 必填 | 建议配置，以覆盖更多平台 |
 | 默认值 | — |
 
-原生评价提示不可用时的后备 URL，例如 Web 应用、没有 GMS 的 Huawei 设备、缺少 StoreKit 的越狱 iOS 设备或自助终端。[`requestReview()`](./methods#requestreview) 无法显示原生界面时，插件会在新标签页或 Safari View Controller 中打开此 URL。
+原生评价提示不可用时的后备 URL，例如 Web 应用、没有 GMS 的 Huawei 设备、缺少 StoreKit 的越狱 iOS 设备或自助终端。[`requestReview()`](./methods.md#requestreview) 无法显示原生界面时，插件会在新标签页或 Safari View Controller 中打开此 URL。
 
 使用应用商店评价页面的深层链接：
 

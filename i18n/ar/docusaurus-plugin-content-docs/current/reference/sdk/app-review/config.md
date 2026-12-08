@@ -96,7 +96,7 @@ customTriggers: ['completed_workflow']
 // app's own analytics or storage layer.
 ```
 
-لا تجعل `customTriggers` وحدها [`canRequestReview()`](./methods#canrequestreview) تنتظر هذه الأحداث في التنفيذ الأصلي الحالي.
+لا تجعل `customTriggers` وحدها [`canRequestReview()`](./methods.md#canrequestreview) تنتظر هذه الأحداث في التنفيذ الأصلي الحالي.
 
 ---
 
@@ -126,7 +126,7 @@ debugMode: import.meta.env.DEV
 | مطلوب | موصى به لتغطية المنصات المختلفة |
 | الافتراضي | — |
 
-رابط احتياطي عند عدم توفر النافذة الأصلية، مثل تطبيق الويب أو Huawei بلا GMS أو iOS بلا StoreKit أو أجهزة وضع الكشك. عندما يتعذر على [`requestReview()`](./methods#requestreview) عرض النافذة الأصلية، تفتح الإضافة الرابط في تبويب جديد أو Safari View Controller.
+رابط احتياطي عند عدم توفر النافذة الأصلية، مثل تطبيق الويب أو Huawei بلا GMS أو iOS بلا StoreKit أو أجهزة وضع الكشك. عندما يتعذر على [`requestReview()`](./methods.md#requestreview) عرض النافذة الأصلية، تفتح الإضافة الرابط في تبويب جديد أو Safari View Controller.
 
 استخدم الرابط المباشر لشاشة كتابة المراجعة في المتجر:
 

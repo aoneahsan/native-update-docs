@@ -16,7 +16,7 @@ last_update:
 
 O SDK no dispositivo não guarda o estado das versões. Ele pergunta ao backend se existe um pacote mais recente e onde baixá-lo. O restante — pacote atual de cada canal, dispositivos elegíveis, assinatura e contagem de downloads — fica no servidor.
 
-O contrato HTTP completo está em [Contrato da API](./api-contract). No mínimo, o backend precisa servir:
+O contrato HTTP completo está em [Contrato da API](./api-contract.md). No mínimo, o backend precisa servir:
 
 | Rota | Método | Finalidade |
 |---|---|---|
@@ -41,7 +41,7 @@ Você recebe painel, downloads assinados, métricas, troca de chaves de assinatu
 
 ### Opção B — Servidor próprio que implementa o contrato
 
-A rota de consulta é pequena, mas um backend que atende vários aplicativos também precisa de autenticação por aplicativo, armazenamento durável, seleção para lançamento gradual e controles operacionais. O [backend de referência em Node e Express](./node-express-minimal) responde à consulta da versão 5 para um aplicativo, assina cada envio e guarda seu índice em um arquivo JSON local; [`backend create express`](/reference/cli/backend-create) grava esse mesmo servidor no seu projeto.
+A rota de consulta é pequena, mas um backend que atende vários aplicativos também precisa de autenticação por aplicativo, armazenamento durável, seleção para lançamento gradual e controles operacionais. O [backend de referência em Node e Express](./node-express-minimal.md) responde à consulta da versão 5 para um aplicativo, assina cada envio e guarda seu índice em um arquivo JSON local; [`backend create express`](/reference/cli/backend-create) grava esse mesmo servidor no seu projeto.
 
 Escolha este caminho se precisa controlar armazenamento, autenticação e observabilidade, por exemplo ao incorporar OTA a um serviço existente. Em troca, você implementa cada recurso além do contrato mínimo: troca de chaves, lançamentos graduais, painéis de métricas e interface administrativa.
 
@@ -52,7 +52,7 @@ A pergunta central é se você quer operar um servidor.
 | Se sua resposta for… | Escolha |
 |---|---|
 | “Não, só quero o OTA funcionando.” | **Serviço hospedado** (opção A). |
-| “Sim, posso operar todo o contrato do dispositivo com segurança.” | **Servidor próprio**, seguindo o [contrato da API](./api-contract) e usando o exemplo Express como referência (opção B). |
+| “Sim, posso operar todo o contrato do dispositivo com segurança.” | **Servidor próprio**, seguindo o [contrato da API](./api-contract.md) e usando o exemplo Express como referência (opção B). |
 | “Preciso testar a integração no dispositivo.” | **Canal de teste** do serviço hospedado ou backend HTTPS próprio completo. `server start` da CLI apenas inspeciona pacotes locais. |
 
 Trocar de backend exige conferir ID do aplicativo, URL do servidor, chave API do aplicativo, chave pública de assinatura e relação entre versões e canais em um novo binário. Teste a seleção do backend e a instalação no dispositivo antes de mudar o tráfego de produção.
@@ -72,7 +72,7 @@ As métricas são somente de gravação e não exigem que o dispositivo espere p
 ## Próximos passos
 
 - Se escolheu o **serviço hospedado**, siga para [Início rápido](/getting-started/quick-start).
-- Se escolheu o **servidor próprio**, leia [Backend mínimo Node e Express](./node-express-minimal) e depois [Contrato da API](./api-contract) para completar o que o exemplo não faz.
+- Se escolheu o **servidor próprio**, leia [Backend mínimo Node e Express](./node-express-minimal.md) e depois [Contrato da API](./api-contract.md) para completar o que o exemplo não faz.
 
 ## Manutenção
 

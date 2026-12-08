@@ -1,7 +1,7 @@
 ---
 title: वेबहुक
 description: बिल्ड, ऐप या ऐप कुंजी बदलने पर Native Update आपके सर्वर को हस्ताक्षरित POST भेजता है। हर इवेंट का उदाहरण, Node/PHP सत्यापन, पुनः प्रयास, रोकना और अस्वीकार पते समझें।
-tags: [developers, webhooks, standard webhooks]
+topics: [developers, webhooks, standard webhooks]
 keywords: [native-update webhooks, ota webhook, build rolled out webhook, standard webhooks verify node, standard webhooks verify php]
 last_update:
   date: 2026-11-22

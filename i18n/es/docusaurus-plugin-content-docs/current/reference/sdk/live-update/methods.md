@@ -10,7 +10,7 @@ last_update:
 
 # Live Update — Métodos
 
-Esta referencia agrupa los métodos públicos de Live Update. Las firmas proceden de `src/definitions.ts` del repositorio del plugin y se mantienen alineadas con el paquete `native-update` publicado en npm. Todos devuelven `Promise<T>`. Inspeccione el rechazo antes de leer un código de error: los rechazos del puente nativo y los errores web pueden diferir. Consulte [Seguridad — Códigos de error](../security/error-codes).
+Esta referencia agrupa los métodos públicos de Live Update. Las firmas proceden de `src/definitions.ts` del repositorio del plugin y se mantienen alineadas con el paquete `native-update` publicado en npm. Todos devuelven `Promise<T>`. Inspeccione el rechazo antes de leer un código de error: los rechazos del puente nativo y los errores web pueden diferir. Consulte [Seguridad — Códigos de error](../security/error-codes.md).
 
 ```typescript
 import { NativeUpdate } from 'native-update';
@@ -29,9 +29,9 @@ Comprueba si hay un paquete más reciente en el canal configurado. En Android e 
 | Parámetro | Tipo | Valor predeterminado | Descripción |
 |---|---|---|---|
 | `options.channel` | `string` | Canal configurado | Sustituye el canal solo para esta llamada; no se guarda. |
-| `options.updateMode` | [`UpdateMode`](./enums#updatemode) | `updateStrategy` configurado | Se acepta por compatibilidad; `sync()` no aplica un paquete en Android ni iOS. |
+| `options.updateMode` | [`UpdateMode`](./enums.md#updatemode) | `updateStrategy` configurado | Se acepta por compatibilidad; `sync()` no aplica un paquete en Android ni iOS. |
 
-**Resultado:** [`SyncResult`](./types#syncresult). En Android e iOS, `UP_TO_DATE`, `UPDATE_AVAILABLE` o `ERROR`. `UPDATE_AVAILABLE` no significa que la actualización esté instalada. **Errores habituales:** `NETWORK_ERROR`, `SERVER_ERROR`, `TIMEOUT_ERROR`. Un fallo de verificación se comunica mediante `SyncResult` con `status: ERROR`.
+**Resultado:** [`SyncResult`](./types.md#syncresult). En Android e iOS, `UP_TO_DATE`, `UPDATE_AVAILABLE` o `ERROR`. `UPDATE_AVAILABLE` no significa que la actualización esté instalada. **Errores habituales:** `NETWORK_ERROR`, `SERVER_ERROR`, `TIMEOUT_ERROR`. Un fallo de verificación se comunica mediante `SyncResult` con `status: ERROR`.
 
 ```typescript
 const result = await NativeUpdate.sync();
@@ -47,7 +47,7 @@ if (result.status === 'UPDATE_AVAILABLE') {
 getLatest(): Promise<LatestVersion>
 ```
 
-Consulta los metadatos del paquete más reciente del canal configurado **sin descargarlo**. Devuelve [`LatestVersion`](./types#latestversion): `available`, `version`, `url`, `mandatory`, `notes`, `size`, `checksum`, `signature`, `signatureAlgorithm` y, si existe, `delta`.
+Consulta los metadatos del paquete más reciente del canal configurado **sin descargarlo**. Devuelve [`LatestVersion`](./types.md#latestversion): `available`, `version`, `url`, `mandatory`, `notes`, `size`, `checksum`, `signature`, `signatureAlgorithm` y, si existe, `delta`.
 
 ```typescript
 const latest = await NativeUpdate.getLatest();
@@ -62,7 +62,7 @@ if (latest.available) {
 checkForUpdate(): Promise<CheckForUpdateResult>
 ```
 
-Envuelve `getLatest()` y añade la versión **actual** del dispositivo. Puede mostrar «1.0.3 → 1.0.5» sin una segunda llamada. Devuelve [`CheckForUpdateResult`](./types#checkforupdateresult).
+Envuelve `getLatest()` y añade la versión **actual** del dispositivo. Puede mostrar «1.0.3 → 1.0.5» sin una segunda llamada. Devuelve [`CheckForUpdateResult`](./types.md#checkforupdateresult).
 
 ```typescript
 const check = await NativeUpdate.checkForUpdate();
@@ -92,7 +92,7 @@ Descarga de bajo nivel para una fuente externa, como una CDN. Usted proporciona 
 | `options.maxRetries` | `number` | No | Sustituye el número de reintentos. |
 | `options.timeout` | `number` | No | Sustituye el tiempo de espera en ms. |
 
-**Resultado:** [`BundleInfo`](./types#bundleinfo). **Puede rechazar con:** `NETWORK_ERROR`, `DOWNLOAD_ERROR`, `CHECKSUM_ERROR`, `SIGNATURE_ERROR`, `STORAGE_ERROR`, `SIZE_LIMIT_EXCEEDED` o `INSECURE_URL`.
+**Resultado:** [`BundleInfo`](./types.md#bundleinfo). **Puede rechazar con:** `NETWORK_ERROR`, `DOWNLOAD_ERROR`, `CHECKSUM_ERROR`, `SIGNATURE_ERROR`, `STORAGE_ERROR`, `SIZE_LIMIT_EXCEEDED` o `INSECURE_URL`.
 
 ### `downloadUpdate(options?)`
 
@@ -110,7 +110,7 @@ Sin argumentos, consulta y descarga la versión más reciente del canal configur
 | `options.signature` | `string` | Obligatoria si `requireSignature: true`. |
 | `options.onProgress` | `(event: DownloadProgressEvent) => void` | Función de progreso limitada a esta llamada; equivale al evento `downloadProgress`. |
 
-**Resultado:** [`BundleInfo`](./types#bundleinfo).
+**Resultado:** [`BundleInfo`](./types.md#bundleinfo).
 
 ```typescript
 const bundle = await NativeUpdate.downloadUpdate({
@@ -218,7 +218,7 @@ useEffect(() => {
 current(): Promise<BundleInfo>
 ```
 
-Devuelve el [`BundleInfo`](./types#bundleinfo) activo. El paquete original incluido en el binario tiene `bundleId: 'default'` y una `version` que coincide con la versión web incluida en la aplicación.
+Devuelve el [`BundleInfo`](./types.md#bundleinfo) activo. El paquete original incluido en el binario tiene `bundleId: 'default'` y una `version` que coincide con la versión web incluida en la aplicación.
 
 ### `list()`
 
@@ -267,7 +267,7 @@ Vuelve a verificar un paquete almacenado. Resulta útil para detectar cambios en
 | `options.signature` | `string` | Firma opcional. |
 | `options.maxSize` | `number` | Tamaño máximo opcional. |
 
-Devuelve [`ValidationResult`](./types#validationresult), con resultados separados para `checksumValid`, `signatureValid`, `sizeValid` y `versionValid`.
+Devuelve [`ValidationResult`](./types.md#validationresult), con resultados separados para `checksumValid`, `signatureValid`, `sizeValid` y `versionValid`.
 
 ### `delete(options)`
 
@@ -289,7 +289,7 @@ await NativeUpdate.delete({ keepVersions: 3 });
 
 ## Códigos de error frecuentes
 
-Proceden de `UpdateErrorCode`. La lista completa está en [Enumeraciones](./enums#updateerrorcode).
+Proceden de `UpdateErrorCode`. La lista completa está en [Enumeraciones](./enums.md#updateerrorcode).
 
 | Código | Cuándo aparece | Qué hacer |
 |---|---|---|
@@ -297,7 +297,7 @@ Proceden de `UpdateErrorCode`. La lista completa está en [Enumeraciones](./enum
 | `SERVER_ERROR` | Respuesta 5xx del servidor. | Reintente y avise si persiste. |
 | `TIMEOUT_ERROR` | Se agotó el tiempo de descarga. | Revise servidor y red; aumente `timeout` si el paquete grande lo justifica. |
 | `CHECKSUM_ERROR` / `VERIFICATION_ERROR` | Sumas distintas. | Firme y suba de nuevo mediante la CLI; notifíquelo a la supervisión. |
-| `SIGNATURE_ERROR` | La clave pública no verifica la firma. | Compruebe que la [clave configurada](./config) corresponda a la privada usada por `bundle sign`. |
+| `SIGNATURE_ERROR` | La clave pública no verifica la firma. | Compruebe que la [clave configurada](./config.md) corresponda a la privada usada por `bundle sign`. |
 | `INSECURE_URL` | URL HTTP del paquete o parche. | Use HTTPS; iOS también la bloquearía. |
 | `SIZE_LIMIT_EXCEEDED` | Se superó `maxBundleSize` o el límite de la plataforma. | Reduzca el paquete; v5 usa automáticamente un delta verificado más pequeño cuando existe. |
 | `STORAGE_ERROR` | Error de escritura: disco lleno o permisos. | Libere espacio con `delete()` y muestre un mensaje de almacenamiento insuficiente. |

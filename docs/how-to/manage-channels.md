@@ -113,7 +113,7 @@ If the device shows `channel=production` in the request, the `setChannel()` call
 
 ## Related
 
-- [Roll back a bad bundle](./roll-back-bundle) — use channels to roll back without affecting other cohorts.
+- [Roll back a bad bundle](./roll-back-bundle.md) — use channels to roll back without affecting other cohorts.
 - [SDK Reference → Live Update → Methods → setChannel](/reference/sdk/live-update/methods#setchannel) — full method signature.
 
 ## Maintained by

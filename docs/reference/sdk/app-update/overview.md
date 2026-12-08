@@ -14,10 +14,10 @@ last_update:
 
 This page is the mental model. Follow the linked pages for the full reference:
 
-- [Methods](./methods) — all 5 methods with TypeScript signatures
-- [Types](./types) — `AppUpdateInfo`, `OpenAppStoreOptions`
-- [Events](./events) — 7 lifecycle events
-- [Config](./config) — `AppUpdateConfig` field-by-field
+- [Methods](./methods.md) — all 5 methods with TypeScript signatures
+- [Types](./types.md) — `AppUpdateInfo`, `OpenAppStoreOptions`
+- [Events](./events.md) — 7 lifecycle events
+- [Config](./config.md) — `AppUpdateConfig` field-by-field
 
 ## When to use App Update
 
@@ -26,7 +26,7 @@ This page is the mental model. Follow the linked pages for the full reference:
 | Prompt for a critical native-code fix | ✅ Yes | Use `performImmediateUpdate()` when Android reports `immediateUpdateAllowed`; send iOS users to the App Store. |
 | Let users download a non-critical update in the background | ✅ Yes (Android only) | Use `startFlexibleUpdate()`. |
 | Send users to the store page | ✅ Yes (cross-platform) | `openAppStore()` works everywhere. |
-| Update only JavaScript / web assets | ❌ No | Use [Live Update](../live-update/overview) for that. |
+| Update only JavaScript / web assets | ❌ No | Use [Live Update](../live-update/overview.md) for that. |
 | Push the update file yourself | ❌ No | App Update only triggers store-managed update flows. |
 
 ## Platform behaviour matrix
@@ -100,7 +100,7 @@ sequenceDiagram
 
 ## What every App Update flow needs
 
-1. **A usable store destination.** Android can use the installed package name. iOS needs an App Store ID from the call, `storeUrl.ios`, or the app's `AppStoreId` setting; see [config](./config).
+1. **A usable store destination.** Android can use the installed package name. iOS needs an App Store ID from the call, `storeUrl.ios`, or the app's `AppStoreId` setting; see [config](./config.md).
 2. **A minimum-version policy if you need one.** Play priority and the iOS `minimumVersion` setting provide signals. The host app must implement any access block itself.
 3. **A fallback to `openAppStore()`.** Immediate / flexible updates are Android-only. On iOS you always end up sending users to the App Store page — design your UI for that path first.
 
@@ -128,7 +128,7 @@ Use a Play-distributed test build with an available higher-version release and e
 
 ### Do these flows count toward Apple's app-review prompt limit?
 
-No. App Update prompts and App Review prompts are independent. See [App Review — Overview](../app-review/overview) for review throttling.
+No. App Update prompts and App Review prompts are independent. See [App Review — Overview](../app-review/overview.md) for review throttling.
 
 ---
 

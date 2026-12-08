@@ -74,11 +74,11 @@ last_update:
 
 ## الخطوة التالية
 
-- [سلامة الحزم وتوقيعها](./bundle-integrity-and-signing): ما الذي تحميه SHA-256 وRSA-SHA256.
-- [مقارنة استراتيجيات التحديث](./update-strategies-compared): التحديث الفوري والخلفي واليدوي.
-- [البنية](./architecture): كيف ترتبط المكوّنات الخمسة.
-- [نموذج الأمان](./security-model): التهديدات والحدود.
-- [منهج معالجة الأخطاء](./error-handling-philosophy): متى تواصل SDK العمل ومتى ترفض الحزمة.
+- [سلامة الحزم وتوقيعها](./bundle-integrity-and-signing.md): ما الذي تحميه SHA-256 وRSA-SHA256.
+- [مقارنة استراتيجيات التحديث](./update-strategies-compared.md): التحديث الفوري والخلفي واليدوي.
+- [البنية](./architecture.md): كيف ترتبط المكوّنات الخمسة.
+- [نموذج الأمان](./security-model.md): التهديدات والحدود.
+- [منهج معالجة الأخطاء](./error-handling-philosophy.md): متى تواصل SDK العمل ومتى ترفض الحزمة.
 
 ## الصيانة
 

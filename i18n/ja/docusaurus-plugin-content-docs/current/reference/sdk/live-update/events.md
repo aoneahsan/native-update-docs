@@ -72,7 +72,7 @@ await handle.remove();
 
 ## `updateStateChanged`
 
-バンドルの[`BundleStatus`](./enums#bundlestatus)が変わるたびに発生します。「新しいバンドルが有効になったか」を知るうえで特に役立ちます。
+バンドルの[`BundleStatus`](./enums.md#bundlestatus)が変わるたびに発生します。「新しいバンドルが有効になったか」を知るうえで特に役立ちます。
 
 ### データ形式
 
@@ -86,7 +86,7 @@ interface UpdateStateChangedEvent {
 
 | フィールド | 型 | 説明 |
 |---|---|---|
-| `status` | [`BundleStatus`](./enums#bundlestatus) | 新しい状態。 |
+| `status` | [`BundleStatus`](./enums.md#bundlestatus) | 新しい状態。 |
 | `bundleId` | `string` | バンドルのID。 |
 | `version` | `string` | 状態が変わったバンドルのSemVer。 |
 

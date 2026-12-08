@@ -74,11 +74,11 @@ Una actualización OTA puede descargarse antes del momento de aplicación. Si pr
 
 ## Seguir leyendo
 
-- [Integridad y firma de paquetes](./bundle-integrity-and-signing): qué protegen SHA-256 y RSA-SHA256.
-- [Estrategias de actualización](./update-strategies-compared): inmediata, en segundo plano o manual.
-- [Arquitectura](./architecture): cómo se relacionan los cinco componentes.
-- [Modelo de seguridad](./security-model): amenazas y límites de protección.
-- [Gestión de errores](./error-handling-philosophy): por qué los fallos de métricas no bloquean una instalación, pero los de firma sí.
+- [Integridad y firma de paquetes](./bundle-integrity-and-signing.md): qué protegen SHA-256 y RSA-SHA256.
+- [Estrategias de actualización](./update-strategies-compared.md): inmediata, en segundo plano o manual.
+- [Arquitectura](./architecture.md): cómo se relacionan los cinco componentes.
+- [Modelo de seguridad](./security-model.md): amenazas y límites de protección.
+- [Gestión de errores](./error-handling-philosophy.md): por qué los fallos de métricas no bloquean una instalación, pero los de firma sí.
 
 ## Mantenimiento
 

@@ -57,9 +57,9 @@ npx native-update deploy ./dist \
 | `-n, --notes <text>` | — | ملاحظات الإصدار |
 | `-r, --rollout <n>` | 100 | نسبة الإطلاق الأولية |
 | `--min-native <v>` | —؛ ومع `--ota-tag` تصبح `versionName` في `android/app/build.gradle` | الحد الأدنى لإصدار التطبيق الأصلي |
-| `--payload-type <type>` | `web_bundle` | `web_bundle` لتطبيقات Capacitor وReact Native؛ `assets` للملفات التي يقرأها Android أو Flutter؛ `dart_aot` لترقيع Flutter من [`bundle flutter-patch`](./bundle-flutter-patch) |
+| `--payload-type <type>` | `web_bundle` | `web_bundle` لتطبيقات Capacitor وReact Native؛ `assets` للملفات التي يقرأها Android أو Flutter؛ `dart_aot` لترقيع Flutter من [`bundle flutter-patch`](./bundle-flutter-patch.md) |
 | `--runtime-keys <keys>` | ملف `.runtime-keys` مجاور | لـ`dart_aot` فقط: بصمات محرك مفصولة بفواصل يدعمها الترقيع |
-| `--signature <file>` | ملف `.sig` مجاور | توقيع منفصل من [`bundle sign`](./bundle-sign)؛ بدونه يوقع الخادم بمفتاح التطبيق المحفوظ |
+| `--signature <file>` | ملف `.sig` مجاور | توقيع منفصل من [`bundle sign`](./bundle-sign.md)؛ بدونه يوقع الخادم بمفتاح التطبيق المحفوظ |
 | `-w, --wait` | معطل | ينتظر حتى يصبح الإصدار منشورًا |
 | `--ota-tag <prefix>` | — | ينشر بالإصدار `<version>-<prefix><N>`؛ راجع [وسوم إصدار OTA](#ota-version-tags) |
 | `--native-version <v>` | `versionName` في `android/app/build.gradle` | إصدار النسخة الأصلية على الأجهزة، لاستخدامه مع `--ota-tag` |

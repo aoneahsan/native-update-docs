@@ -28,7 +28,7 @@ getAppUpdateInfo(): Promise<AppUpdateInfo>
 
 دالة القراءة الوحيدة. تعيد توفر التحديث والتدفقات المسموحة له وتقدم التنزيل الذي يديره المتجر عندما يكون تحديث مرن جاريًا.
 
-**النتيجة:** [`AppUpdateInfo`](./types#appupdateinfo) مع `updateAvailable` و`currentVersion` وحقول اختيارية بحسب المنصة. يعيد Android **رمز** إصدار Play في `availableVersion`، بينما يعيد iOS سلسلة إصدار من قائمة Apple.
+**النتيجة:** [`AppUpdateInfo`](./types.md#appupdateinfo) مع `updateAvailable` و`currentVersion` وحقول اختيارية بحسب المنصة. يعيد Android **رمز** إصدار Play في `availableVersion`، بينما يعيد iOS سلسلة إصدار من قائمة Apple.
 
 **الأخطاء:** `UPDATE_CHECK_FAILED` عند فشل البحث في Google Play أو App Store. إذا لم يتوفر تحديث عبر Play على Android، تُعاد القيمة `updateAvailable: false`.
 
@@ -77,9 +77,9 @@ if (info.updateAvailable && info.immediateUpdateAllowed && info.updatePriority >
 startFlexibleUpdate(): Promise<void>
 ```
 
-تبدأ تدفق **التنزيل الخلفي** في Google Play. يوافق المستخدم على نافذة Play صغيرة، ثم يستمر التنزيل في الخلفية أثناء استخدام التطبيق. عند اكتماله، تصدر SDK حدث [`appUpdateReady`](./events#appupdateready)، وعندها تستدعي [`completeFlexibleUpdate()`](#completeflexibleupdate).
+تبدأ تدفق **التنزيل الخلفي** في Google Play. يوافق المستخدم على نافذة Play صغيرة، ثم يستمر التنزيل في الخلفية أثناء استخدام التطبيق. عند اكتماله، تصدر SDK حدث [`appUpdateReady`](./events.md#appupdateready)، وعندها تستدعي [`completeFlexibleUpdate()`](#completeflexibleupdate).
 
-اشترك في [`appUpdateProgress`](./events#appupdateprogress) لعرض تقدم التنزيل.
+اشترك في [`appUpdateProgress`](./events.md#appupdateprogress) لعرض تقدم التنزيل.
 
 يرفض جسر iOS الأصلي الدالة لأن تنزيلات App Store لا تستخدم تدفق Play المرن. يختلف سلوك الويب عن مسار المتجر الأصلي؛ فلا تستخدمها لتحديث ملفات موقع منشور.
 
@@ -107,7 +107,7 @@ await NativeUpdate.startFlexibleUpdate();
 completeFlexibleUpdate(): Promise<void>
 ```
 
-تكمل التحديث المرن بتثبيت APK المنزّل وإعادة فتح التطبيق. لا تستدعها إلا بعد حدث [`appUpdateReady`](./events#appupdateready).
+تكمل التحديث المرن بتثبيت APK المنزّل وإعادة فتح التطبيق. لا تستدعها إلا بعد حدث [`appUpdateReady`](./events.md#appupdateready).
 
 **الأخطاء:** `PLATFORM_NOT_SUPPORTED` على iOS والويب، و`UPDATE_NOT_AVAILABLE` إذا لم يكتمل تنزيل تحديث مرن، و`UPDATE_FAILED` إذا عجز Google Play عن إتمام التثبيت.
 
@@ -125,7 +125,7 @@ await NativeUpdate.completeFlexibleUpdate();
 openAppStore(options?: OpenAppStoreOptions): Promise<void>
 ```
 
-تفتح صفحة المتجر على المنصات الأصلية. يستخدم Android اسم حزمة التطبيق المثبت افتراضيًا. يحتاج iOS معرّف App Store صالحًا من `options.appId` أو `storeUrl.ios` المضبوط أو `AppStoreId` في Info.plist. تختلف وظائف حقول [الإعدادات](./config) بحسب المنصة.
+تفتح صفحة المتجر على المنصات الأصلية. يستخدم Android اسم حزمة التطبيق المثبت افتراضيًا. يحتاج iOS معرّف App Store صالحًا من `options.appId` أو `storeUrl.ios` المضبوط أو `AppStoreId` في Info.plist. تختلف وظائف حقول [الإعدادات](./config.md) بحسب المنصة.
 
 | الوسيط | النوع | مطلوب | الوصف |
 |---|---|---|---|
@@ -151,10 +151,10 @@ await NativeUpdate.openAppStore({ appId: '1234567890' });
 | `UPDATE_NOT_AVAILABLE` | استُدعيت `completeFlexibleUpdate()` قبل اكتمال التنزيل في Play | انتظر حدث `appUpdateReady`. |
 | `UPDATE_FAILED` | تعذّر بدء تحديث Play أو إتمامه | سجّل الخطأ وأتِح للمستخدم فتح صفحة المتجر عبر `openAppStore()`. |
 | `PLATFORM_NOT_SUPPORTED` | استدعاء `startFlexibleUpdate()` أو `completeFlexibleUpdate()` على iOS | استخدم `openAppStore()` لتثبيت تحديث iOS. |
-| `APP_ID_REQUIRED` | محاولة فتح App Store على iOS بلا معرّف للتطبيق | اضبط `appStoreId` في [الإعدادات](./config). |
+| `APP_ID_REQUIRED` | محاولة فتح App Store على iOS بلا معرّف للتطبيق | اضبط `appStoreId` في [الإعدادات](./config.md). |
 | `OPEN_STORE_FAILED` | عجز الجهاز عن فتح صفحة التطبيق في المتجر | اعرض رابط المتجر بديلًا. |
 
-يسرد [مرجع رموز الأخطاء](../security/error-codes) تعداد SDK العام. وقد تستخدم أخطاء الجسر الأصلي أيضًا الرموز الواردة في هذا الجدول.
+يسرد [مرجع رموز الأخطاء](../security/error-codes.md) تعداد SDK العام. وقد تستخدم أخطاء الجسر الأصلي أيضًا الرموز الواردة في هذا الجدول.
 
 ---
 

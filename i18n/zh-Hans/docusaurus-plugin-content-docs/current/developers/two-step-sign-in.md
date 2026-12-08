@@ -1,7 +1,7 @@
 ---
 title: 两步登录
 description: 为 Native Update 账户启用两步登录，保存 10 个恢复代码，可选择记住浏览器 7 天，并了解哪些操作仍要验证码。涵盖控制台和 Nova 管理后台。
-tags: [developers, security, two-step sign-in, 2fa]
+topics: [developers, security, two-step sign-in, 2fa]
 keywords: [native-update two-step sign-in, native-update 2fa, authenticator app native update, recovery codes, remember this browser]
 last_update:
   date: 2026-11-22

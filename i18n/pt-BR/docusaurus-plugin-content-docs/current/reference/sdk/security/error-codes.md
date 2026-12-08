@@ -75,7 +75,7 @@ Esses erros merecem alertas: podem indicar configuração incorreta ou tentativa
 | `CHECKSUM_ERROR` | `'CHECKSUM_ERROR'` | Checksum calculado diferente do esperado. | O pacote mudou depois de assinado. Assine e envie novamente; investigue caches e proxies intermediários. |
 | `SIGNATURE_ERROR` | `'SIGNATURE_ERROR'` | Chave pública não validou a assinatura dos bytes do pacote. | Confirme que a chave pública da inicialização corresponde à chave privada usada em `bundle sign`. |
 | `INSECURE_URL` | `'INSECURE_URL'` | URL HTTP em vez de HTTPS no download. | Use HTTPS. O App Transport Security do iOS também bloquearia HTTP simples. |
-| `INVALID_CERTIFICATE` | `'INVALID_CERTIFICATE'` | Certificado TLS reprovado na fixação ou na validação da cadeia. | Renove e atualize os hashes fixados. Consulte [Fixação de certificados](./certificate-pinning). |
+| `INVALID_CERTIFICATE` | `'INVALID_CERTIFICATE'` | Certificado TLS reprovado na fixação ou na validação da cadeia. | Renove e atualize os hashes fixados. Consulte [Fixação de certificados](./certificate-pinning.md). |
 | `PATH_TRAVERSAL` | `'PATH_TRAVERSAL'` | Entrada do ZIP sai do diretório de instalação, como `../../etc/passwd`. | Trate como potencial ataque e alerte o monitoramento. O pacote é rejeitado antes da gravação. |
 
 ---

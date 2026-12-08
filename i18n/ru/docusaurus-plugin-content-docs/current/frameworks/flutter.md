@@ -110,7 +110,7 @@ npx native-update deploy patch.zip --app 550e8400-e29b-41d4-a716-446655440000 --
 
 Поведение:
 
-- **Один движок на патч.** [`bundle flutter-patch`](../reference/cli/bundle-flutter-patch) записывает SHA-256 файла `libflutter.so` из APK в `patch.zip.runtime-keys`. Сервер выдаёт патч только устройствам с тем же движком, а остальным отвечает `RUNTIME_MISMATCH`. После обновления Flutter сначала выпустите новый APK.
+- **Один движок на патч.** [`bundle flutter-patch`](../reference/cli/bundle-flutter-patch.md) записывает SHA-256 файла `libflutter.so` из APK в `patch.zip.runtime-keys`. Сервер выдаёт патч только устройствам с тем же движком, а остальным отвечает `RUNTIME_MISMATCH`. После обновления Flutter сначала выпустите новый APK.
 - **Вся программа, а не разница.** Патч содержит весь скомпилированный Dart-код. Любая установка APK выводит патч из обращения, даже если `versionCode` и `versionName` не изменились. Патч не переживает APK, для которого собран.
 - **Проверки как для ресурсов.** SHA-256 и RSA-SHA256 проверяются до запуска движка. После двух запусков без `notifyAppReady()` происходит откат, и тот же патч больше не предлагается устройству.
 - `NativeUpdate.codeUpdatesActive()` сообщает, выполняется ли сейчас Dart-код из патча.

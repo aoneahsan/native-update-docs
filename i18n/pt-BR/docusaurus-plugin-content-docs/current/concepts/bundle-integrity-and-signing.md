@@ -106,7 +106,7 @@ A assinatura ajuda o dispositivo a rejeitar bytes que não foram assinados por q
 
 ## Próximos passos
 
-- [Modelo de segurança](./security-model) — a arquitetura completa de segurança em três camadas.
+- [Modelo de segurança](./security-model.md) — a arquitetura completa de segurança em três camadas.
 - [Referência do SDK → Segurança → Pinagem de certificado](/reference/sdk/security/certificate-pinning) — acrescenta integridade na camada de transporte à integridade do pacote.
 - [Girar chaves de assinatura sem quebrar pacotes ativos](/how-to/rotate-signing-keys) — os procedimentos de gerenciamento de chaves.
 

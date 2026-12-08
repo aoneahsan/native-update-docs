@@ -14,11 +14,11 @@ last_update:
 
 Use esta página para entender o funcionamento. Consulte as páginas relacionadas para a referência completa:
 
-- [Métodos](./methods) — todos os métodos públicos, com assinatura TypeScript, parâmetros, retorno, erros e exemplos
-- [Tipos](./types) — `BundleInfo`, `SyncOptions`, `SyncResult`, `DownloadOptions` e outros
-- [Enums](./enums) — `UpdateStrategy`, `UpdateMode`, `BundleStatus`, `SyncStatus`, `ChecksumAlgorithm`
-- [Eventos](./events) — `downloadProgress`, `updateStateChanged`
-- [Configuração](./config) — os campos de `LiveUpdateConfig`
+- [Métodos](./methods.md) — todos os métodos públicos, com assinatura TypeScript, parâmetros, retorno, erros e exemplos
+- [Tipos](./types.md) — `BundleInfo`, `SyncOptions`, `SyncResult`, `DownloadOptions` e outros
+- [Enums](./enums.md) — `UpdateStrategy`, `UpdateMode`, `BundleStatus`, `SyncStatus`, `ChecksumAlgorithm`
+- [Eventos](./events.md) — `downloadProgress`, `updateStateChanged`
+- [Configuração](./config.md) — os campos de `LiveUpdateConfig`
 
 ## Quando usar Live Update
 
@@ -45,7 +45,7 @@ stateDiagram-v2
     Active --> [*]: reset() rolls back to the original
 ```
 
-Cada pacote no dispositivo está em um de cinco estados (definições na página de [Enums](./enums#bundlestatus)). Os métodos consultam o estado atual, avançam o processo ou revertem uma atualização.
+Cada pacote no dispositivo está em um de cinco estados (definições na página de [Enums](./enums.md#bundlestatus)). Os métodos consultam o estado atual, avançam o processo ou revertem uma atualização.
 
 ## O ciclo em linguagem simples
 
@@ -73,7 +73,7 @@ Os 20 métodos se organizam em seis grupos:
 
 Três pontos são indispensáveis em produção:
 
-1. **Um pacote assinado.** Defina `requireSignature: true` na [configuração](./config) e configure `publicKey`. Pacotes sem assinatura só são adequados ao desenvolvimento.
+1. **Um pacote assinado.** Defina `requireSignature: true` na [configuração](./config.md) e configure `publicKey`. Pacotes sem assinatura só são adequados ao desenvolvimento.
 2. **`notifyAppReady()` após a primeira renderização significativa.** Sem essa confirmação, o novo pacote pode ser considerado uma inicialização malsucedida e revertido após falhas repetidas.
 3. **HTTPS em `serverUrl`.** HTTP simples é rejeitado na inicialização. O App Transport Security do iOS também bloquearia a solicitação; o plugin informa o mesmo erro em todas as plataformas para manter a consistência.
 
@@ -90,7 +90,7 @@ O SDK não tem ganchos de telemetria que enviem dados a terceiros.
 
 ### Qual é o tamanho máximo de um pacote?
 
-O padrão de `maxBundleSize` é 100 MB e o de `maxUncompressedBundleSize` é 500 MB; ambos podem ser alterados na [configuração do Live Update](./config). Considere também as condições de rede dos usuários ao decidir o que incluir em uma versão OTA.
+O padrão de `maxBundleSize` é 100 MB e o de `maxUncompressedBundleSize` é 500 MB; ambos podem ser alterados na [configuração do Live Update](./config.md). Considere também as condições de rede dos usuários ao decidir o que incluir em uma versão OTA.
 
 ### Posso enviar código nativo pelo Live Update?
 
@@ -110,7 +110,7 @@ O SDK não impõe uma lista de nomes de canais. Convenções comuns são `produc
 
 ### Posso atualizar em emuladores e simuladores?
 
-Defina `allowEmulator: true` na [configuração](./config) ao testar em um emulador ou simulador. O padrão é `false`.
+Defina `allowEmulator: true` na [configuração](./config.md) ao testar em um emulador ou simulador. O padrão é `false`.
 
 ---
 

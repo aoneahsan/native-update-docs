@@ -110,7 +110,7 @@ npx native-update deploy patch.zip --app 550e8400-e29b-41d4-a716-446655440000 --
 
 اس کا رویہ:
 
-- **ہر patch کے لیے ایک engine۔** [`bundle flutter-patch`](../reference/cli/bundle-flutter-patch)، APK کے `libflutter.so` کا SHA-256، `patch.zip.runtime-keys` میں محفوظ کرتا ہے۔ سرور صرف اسی engine والی تنصیبات کو patch دیتا ہے؛ باقی کو `RUNTIME_MISMATCH`۔ Flutter اپ گریڈ کے بعد پہلے نئی APK جاری کریں۔
+- **ہر patch کے لیے ایک engine۔** [`bundle flutter-patch`](../reference/cli/bundle-flutter-patch.md)، APK کے `libflutter.so` کا SHA-256، `patch.zip.runtime-keys` میں محفوظ کرتا ہے۔ سرور صرف اسی engine والی تنصیبات کو patch دیتا ہے؛ باقی کو `RUNTIME_MISMATCH`۔ Flutter اپ گریڈ کے بعد پہلے نئی APK جاری کریں۔
 - **مکمل پروگرام، فرق کی فائل نہیں۔** patch پورا compiled Dart code ہے۔ کوئی بھی نئی APK تنصیب اسے کنارے رکھ دیتی ہے، خواہ `versionCode` اور `versionName` نہ بدلے ہوں؛ patch اپنی اصل APK سے آگے نہیں چلتا۔
 - **Asset بنڈل جیسی جانچیں۔** engine شروع ہونے سے پہلے SHA-256 اور RSA-SHA256؛ دو آغاز `notifyAppReady()` کے بغیر گزرنے پر واپسی؛ واپس بدلا ورژن اس ڈیوائس کو دوبارہ پیش نہیں کیا جاتا۔
 - `NativeUpdate.codeUpdatesActive()` بتاتا ہے کہ چلتا Dart code patch سے آیا ہے یا نہیں۔

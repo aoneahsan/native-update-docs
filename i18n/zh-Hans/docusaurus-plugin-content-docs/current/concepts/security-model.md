@@ -42,7 +42,7 @@ OTA 系统主要面对三类攻击者，防护措施分别针对其能力设计�
 
 如果正式构建配置了可信公钥并强制要求签名，设备会在应用更新包前检查包字节的 SHA-256 完整性，以及这些字节上的 RSA-SHA256 签名来源。开发构建可以明确允许未签名更新。单独的校验和不能验证来源，因为能同时控制字节和元数据的攻击者可以把两者一起修改。
 
-各项检查的保障和边界详见[更新包完整性与签名](./bundle-integrity-and-signing)。
+各项检查的保障和边界详见[更新包完整性与签名](./bundle-integrity-and-signing.md)。
 
 ### 第三层 — 运行时安全
 
@@ -116,8 +116,8 @@ OTA 系统主要面对三类攻击者，防护措施分别针对其能力设计�
 
 ## 继续阅读
 
-- [更新包完整性与签名](./bundle-integrity-and-signing)：两层完整性模型的详细说明。
-- [架构](./architecture)：展示信任边界的图。
+- [更新包完整性与签名](./bundle-integrity-and-signing.md)：两层完整性模型的详细说明。
+- [架构](./architecture.md)：展示信任边界的图。
 - [SDK 参考 → 安全 → 概览](/reference/sdk/security/overview)：在设备上检查安全状态的运行时 API。
 - [操作指南：轮换签名密钥](/how-to/rotate-signing-keys)：该模型所依赖的运维实践。
 - [两步验证](/developers/two-step-sign-in)：Google 登录之后保护账户的验证码，以及仍需验证码的操作。

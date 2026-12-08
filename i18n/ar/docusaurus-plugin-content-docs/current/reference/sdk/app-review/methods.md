@@ -25,7 +25,7 @@ import type { ReviewResult, CanRequestReviewResult } from 'native-update';
 canRequestReview(): Promise<CanRequestReviewResult>
 ```
 
-فحص أولي سريع يحدد إن كانت حدود الإضافة المحلية في [الإعدادات](./config) تسمح بطلب التقييم الآن. لا تسأل الدالة المنصة إن كانت ستعرض النافذة بالفعل.
+فحص أولي سريع يحدد إن كانت حدود الإضافة المحلية في [الإعدادات](./config.md) تسمح بطلب التقييم الآن. لا تسأل الدالة المنصة إن كانت ستعرض النافذة بالفعل.
 
 **النتيجة:** [`CanRequestReviewResult`](#canrequestreviewresult).
 
@@ -122,7 +122,7 @@ void maybeAskForReview().catch(() => {}); // review never blocks the task UI
 | `CONDITIONS_NOT_MET` | منع حد الإضافة المحلي الطلب | تجاوز الطلب بهدوء واحترم الحد. |
 | `QUOTA_EXCEEDED` | تكشف بعض المنصات استنفاد حدها الداخلي | تجاوز الطلب بهدوء حتى تتجدد الحصة. |
 
-القائمة الكاملة في [مرجع رموز الأخطاء](../security/error-codes).
+القائمة الكاملة في [مرجع رموز الأخطاء](../security/error-codes.md).
 
 ---
 

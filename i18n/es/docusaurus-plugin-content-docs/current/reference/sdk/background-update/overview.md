@@ -10,9 +10,9 @@ last_update:
 
 # Background Update — Descripción general
 
-**La API Background Update de `native-update` consulta si hay actualizaciones mientras su aplicación Capacitor está en segundo plano o cerrada.** Usa `WorkManager` en Android y `BGTaskScheduler` en iOS. Si lo configura, puede publicar una notificación cuando encuentra una actualización. Combina las consultas de [Live Update](../live-update/overview) y [App Update](../app-update/overview) en una tarea sujeta a las restricciones de red, batería y programación del sistema operativo.
+**La API Background Update de `native-update` consulta si hay actualizaciones mientras su aplicación Capacitor está en segundo plano o cerrada.** Usa `WorkManager` en Android y `BGTaskScheduler` en iOS. Si lo configura, puede publicar una notificación cuando encuentra una actualización. Combina las consultas de [Live Update](../live-update/overview.md) y [App Update](../app-update/overview.md) en una tarea sujeta a las restricciones de red, batería y programación del sistema operativo.
 
-Consulte [métodos](./methods) para las ocho llamadas, [configuración](./config) para `BackgroundUpdateConfig` y `NotificationPreferences`, y [eventos](./events) para `backgroundUpdateProgress` y `backgroundUpdateNotification`.
+Consulte [métodos](./methods.md) para las ocho llamadas, [configuración](./config.md) para `BackgroundUpdateConfig` y `NotificationPreferences`, y [eventos](./events.md) para `backgroundUpdateProgress` y `backgroundUpdateNotification`.
 
 ## Cuándo usarlo
 
@@ -22,7 +22,7 @@ Consulte [métodos](./methods) para las ocho llamadas, [configuración](./config
 | Consultar por Wi-Fi antes de abrir la aplicación | Solo Android | `requireWifi: true` exige una red no medida para la consulta. Descargue y aplique en primer plano. iOS no impone esa opción. |
 | Avisar con una notificación nativa | Sí | Configure `notificationPreferences`; en Android 13 o posterior solicite `POST_NOTIFICATIONS`. |
 | Consultar cada 30 segundos | No | Android impone un mínimo efectivo de unos 15 minutos; iOS puede esperar horas. |
-| Garantizar una actualización a una hora concreta | No | La programación depende del sistema. Consulte también en primer plano con [`checkForUpdate()`](../live-update/methods#checkforupdate) al abrir la aplicación. |
+| Garantizar una actualización a una hora concreta | No | La programación depende del sistema. Consulte también en primer plano con [`checkForUpdate()`](../live-update/methods.md#checkforupdate) al abrir la aplicación. |
 
 ## Comportamiento por plataforma
 
@@ -62,8 +62,8 @@ flowchart TD
 
 1. Llame a `enableBackgroundUpdates()` al iniciar la aplicación. El SDK conserva la configuración y basta con habilitarla una vez por `appId`.
 2. Indique `checkInterval` en **milisegundos** y acepte que la ejecución real puede ocurrir más tarde. Incluso `900_000` (15 minutos) puede retrasarse en Android, y iOS puede esperar horas.
-3. Al abrir o reanudar la aplicación, llame a [`checkForUpdate()`](../live-update/methods#checkforupdate). Si corresponde, descargue y aplique el bundle explícitamente. Esto cubre los dispositivos cuya tarea en segundo plano no se ejecutó.
-4. Antes de depender de las notificaciones, solicite permiso con [`requestNotificationPermissions()`](./methods#requestnotificationpermissions). Si se deniega, mantenga la consulta sin notificación.
+3. Al abrir o reanudar la aplicación, llame a [`checkForUpdate()`](../live-update/methods.md#checkforupdate). Si corresponde, descargue y aplique el bundle explícitamente. Esto cubre los dispositivos cuya tarea en segundo plano no se ejecutó.
+4. Antes de depender de las notificaciones, solicite permiso con [`requestNotificationPermissions()`](./methods.md#requestnotificationpermissions). Si se deniega, mantenga la consulta sin notificación.
 
 ## Ejemplo
 
@@ -100,7 +100,7 @@ Ninguna plataforma garantiza un intervalo fijo. Android puede retrasar `WorkMana
 
 ### ¿Puedo iniciar una consulta inmediata?
 
-[`triggerBackgroundCheck()`](./methods#triggerbackgroundcheck) solicita una consulta. Android pone una tarea única en cola y responde antes de conocer el resultado; iOS espera el resultado. Para un botón de «Buscar actualizaciones» que necesite respuesta inmediata en ambas plataformas, llame a [`checkForUpdate()`](../live-update/methods#checkforupdate).
+[`triggerBackgroundCheck()`](./methods.md#triggerbackgroundcheck) solicita una consulta. Android pone una tarea única en cola y responde antes de conocer el resultado; iOS espera el resultado. Para un botón de «Buscar actualizaciones» que necesite respuesta inmediata en ambas plataformas, llame a [`checkForUpdate()`](../live-update/methods.md#checkforupdate).
 
 ### ¿Necesito permiso de notificaciones?
 

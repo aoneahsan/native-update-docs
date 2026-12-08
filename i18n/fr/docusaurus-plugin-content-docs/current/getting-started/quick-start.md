@@ -13,7 +13,7 @@ last_update:
 Ce guide relie le SDK au service hébergé ou à un autre backend HTTPS qui respecte le contrat actuel de mise à jour. À la fin, votre application Capacitor saura chercher une mise à jour, télécharger un bundle, vérifier sa signature et l’appliquer.
 
 :::info Prérequis
-Vous avez suivi le guide d’[installation](./installation). Votre projet Capacitor 9 fonctionne sur au moins un appareil ou simulateur.
+Vous avez suivi le guide d’[installation](./installation.md). Votre projet Capacitor 9 fonctionne sur au moins un appareil ou simulateur.
 :::
 
 ## Ce que nous allons mettre en place

@@ -2,7 +2,7 @@
 title: Jetons d’accès et clés d’application
 sidebar_label: Jetons d’accès
 description: "Les deux types d’identifiants Native Update. Une clé nu_app_ accompagne une application et vérifie ses mises à jour ; un jeton nu_pat_ gère vos applications depuis votre serveur ou votre CI."
-tags: [developers, api, access tokens, app keys, security]
+topics: [developers, api, access tokens, app keys, security]
 keywords: [jeton nu_pat_, clé nu_app_, jeton d’accès Native Update, clé API Native Update, jeton CI OTA Capacitor]
 last_update:
   date: 2026-11-22

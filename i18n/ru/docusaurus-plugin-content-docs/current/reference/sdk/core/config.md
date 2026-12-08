@@ -10,7 +10,7 @@ last_update:
 
 # Core — конфигурация (`PluginInitConfig`)
 
-`PluginInitConfig` — **плоский** объект для [`NativeUpdate.initialize()`](./lifecycle#initialize). Поля TypeScript необязательны, но для работающего сценария с размещённым сервером понадобятся `appId`, `serverUrl`, `apiKey` и открытый ключ подписи `publicKey`.
+`PluginInitConfig` — **плоский** объект для [`NativeUpdate.initialize()`](./lifecycle.md#initialize). Поля TypeScript необязательны, но для работающего сценария с размещённым сервером понадобятся `appId`, `serverUrl`, `apiKey` и открытый ключ подписи `publicKey`.
 
 Настройки отдельных функций (`LiveUpdateConfig`, `AppUpdateConfig`, `AppReviewConfig`, `BackgroundUpdateConfig`, `SecurityConfig`) описаны на своих страницах. До инициализации `configure()` может преобразовать отдельную форму `UpdateConfig`.
 
@@ -62,11 +62,11 @@ last_update:
 
 ### `requireSignature`
 
-Необязательный `boolean`, по умолчанию `true`. Для отключения также нужно `allowUnsignedDevelopmentUpdates: true`, а нативные релизные сборки игнорируют это исключение. См. [конфигурацию Live Update](../live-update/config#requiresignature).
+Необязательный `boolean`, по умолчанию `true`. Для отключения также нужно `allowUnsignedDevelopmentUpdates: true`, а нативные релизные сборки игнорируют это исключение. См. [конфигурацию Live Update](../live-update/config.md#requiresignature).
 
 ### `checksumAlgorithm`
 
-Необязательный `ChecksumAlgorithm`, по умолчанию `'SHA-256'`; см. [перечисление](../live-update/enums#checksumalgorithm).
+Необязательный `ChecksumAlgorithm`, по умолчанию `'SHA-256'`; см. [перечисление](../live-update/enums.md#checksumalgorithm).
 
 ### `publicKey`
 
@@ -96,7 +96,7 @@ last_update:
 
 ### `security`
 
-Необязательный [`SecurityConfig`](../security/overview), по умолчанию `{ enforceHttps: true, validateInputs: true }`. Содержит сетевую безопасность и проверку входных данных.
+Необязательный [`SecurityConfig`](../security/overview.md), по умолчанию `{ enforceHttps: true, validateInputs: true }`. Содержит сетевую безопасность и проверку входных данных.
 
 ## Подмена файловой системы и настроек
 
@@ -110,7 +110,7 @@ last_update:
 | `packageName` | `string`; без значения по умолчанию | Укажите имя Java-пакета Android для обновления и оценки. |
 | `webReviewUrl` | `string`; нет значения | Адрес оценки для платформ без нативного API. |
 
-См. [App Update](../app-update/config) и [App Review](../app-review/config).
+См. [App Update](../app-update/config.md) и [App Review](../app-review/config.md).
 
 ## Журнал
 

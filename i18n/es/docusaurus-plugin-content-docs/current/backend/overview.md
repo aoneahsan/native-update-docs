@@ -16,7 +16,7 @@ El SDK de `native-update` necesita un backend al que consultar. El contrato incl
 
 El SDK del dispositivo no guarda el estado de las publicaciones. Pregunta si hay un paquete más reciente y, si lo hay, solicita su descarga. El servidor decide qué paquete corresponde a cada canal, qué dispositivos pueden recibirlo y cuántos lo han descargado.
 
-El contrato HTTP completo está en [Contrato de la API](./api-contract). Como mínimo, el backend ofrece:
+El contrato HTTP completo está en [Contrato de la API](./api-contract.md). Como mínimo, el backend ofrece:
 
 | Endpoint | Método | Función |
 |---|---|---|
@@ -41,7 +41,7 @@ El servicio incluye panel, descargas firmadas, métricas, rotación de claves de
 
 ### Opción B: su propio servidor
 
-La ruta de consulta para dispositivos es pequeña, pero un backend que atiende muchas aplicaciones también necesita autenticación por aplicación, almacenamiento duradero, selección del despliegue y controles operativos. El [servidor de referencia con Node y Express](./node-express-minimal) responde la consulta v5 de una aplicación, firma cada carga y guarda su índice en un archivo JSON local; [`backend create express`](/reference/cli/backend-create) escribe ese mismo servidor en su proyecto.
+La ruta de consulta para dispositivos es pequeña, pero un backend que atiende muchas aplicaciones también necesita autenticación por aplicación, almacenamiento duradero, selección del despliegue y controles operativos. El [servidor de referencia con Node y Express](./node-express-minimal.md) responde la consulta v5 de una aplicación, firma cada carga y guarda su índice en un archivo JSON local; [`backend create express`](/reference/cli/backend-create) escribe ese mismo servidor en su proyecto.
 
 Esta opción conviene cuando necesita controlar almacenamiento, autenticación y observabilidad, por ejemplo si integra la distribución OTA en un servicio existente. También tendrá que construir las funciones que necesite más allá del contrato básico.
 
@@ -52,7 +52,7 @@ La pregunta principal es si quiere administrar un servidor.
 | Si su respuesta es… | Elige |
 |---|---|
 | «No, solo quiero publicar actualizaciones OTA». | **El servicio alojado**. |
-| «Sí, y puedo operar de forma segura todo el contrato v5 para dispositivos». | **Su servidor**, con el [contrato API](./api-contract) y el ejemplo Express como referencia. |
+| «Sí, y puedo operar de forma segura todo el contrato v5 para dispositivos». | **Su servidor**, con el [contrato API](./api-contract.md) y el ejemplo Express como referencia. |
 | «Necesito pruebas de integración en dispositivos». | **Un canal de prueba** del servicio alojado o de un servidor HTTPS completo. `native-update server start` solo permite inspeccionar paquetes locales. |
 
 Cambiar de servidor exige revisar el identificador de aplicación, la URL, la clave API, la clave pública de firma y los canales de la nueva versión binaria. Comprueba la selección del servidor y la instalación en el dispositivo antes de cambiar el tráfico de producción.
@@ -72,7 +72,7 @@ Para el dispositivo, los registros de actividad se envían sin esperar su result
 ## Siguientes pasos
 
 - Si eligió **el servicio alojado**, lee la [guía de inicio rápido](/getting-started/quick-start).
-- Si eligió **su servidor**, empieza por el [backend mínimo con Node y Express](./node-express-minimal) y usa el [contrato de la API](./api-contract) para completar la implementación.
+- Si eligió **su servidor**, empieza por el [backend mínimo con Node y Express](./node-express-minimal.md) y usa el [contrato de la API](./api-contract.md) para completar la implementación.
 
 ## Mantenimiento
 

@@ -201,7 +201,7 @@ e -l objc -- (void)[[BGTaskScheduler sharedScheduler] _simulateLaunchForTaskWith
 
 ## 次に読むもの
 
-- [Android 向け導入ガイド](./android)。
+- [Android 向け導入ガイド](./android.md)。
 - [バックグラウンド更新の概要](/reference/sdk/background-update/overview) — プラットフォームごとのスケジュール。
 - [アプリレビューの概要](/reference/sdk/app-review/overview) — Apple の表示制限を考慮した呼び出し方。
 

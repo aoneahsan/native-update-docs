@@ -38,7 +38,7 @@ last_update:
 - 在提供更新包之前检查渠道、灰度资格和原生版本兼容性；示例只检查 ZIP 类型、100 MB 上限和语义化版本号。
 - 通过 HTTPS 提供服务，配备托管证书、持久化对象存储、监控和经过测试的恢复流程。
 
-响应中的 `mandatory` 是供宿主应用制定更新策略的元数据，不会使原生 `sync()` 自动下载或应用更新包。应用需要明确执行前台 `checkForUpdate()`、`downloadUpdate()` 和 `applyUpdate()` 流程，并在成功呈现后调用 `notifyAppReady()`。完整的托管后端请参见 [Native Update](./overview)；网络字段请参见 [API 契约](./api-contract)。
+响应中的 `mandatory` 是供宿主应用制定更新策略的元数据，不会使原生 `sync()` 自动下载或应用更新包。应用需要明确执行前台 `checkForUpdate()`、`downloadUpdate()` 和 `applyUpdate()` 流程，并在成功呈现后调用 `notifyAppReady()`。完整的托管后端请参见 [Native Update](./overview.md)；网络字段请参见 [API 契约](./api-contract.md)。
 
 ## 维护者
 

@@ -33,7 +33,7 @@ npx native-update bundle flutter-patch build/app/outputs/flutter-apk/app-release
 npx native-update deploy patch.zip --app 550e8400-e29b-41d4-a716-446655440000 --version 1.0.2 --payload-type dart_aot --wait
 ```
 
-`deploy` 会自动读取 `patch.zip.runtime-keys`。不传 `--signature` 时，服务器使用应用存储的密钥签署补丁；若使用您自己的密钥，请先运行 [`bundle sign`](./bundle-sign)。
+`deploy` 会自动读取 `patch.zip.runtime-keys`。不传 `--signature` 时，服务器使用应用存储的密钥签署补丁；若使用您自己的密钥，请先运行 [`bundle sign`](./bundle-sign.md)。
 
 ## 引擎密钥
 

@@ -18,15 +18,15 @@ last_update:
 
 | काम | कमांड | ध्यान दें |
 |---|---|---|
-| सवालों के साथ `native-update.config.js` बनाना | [`init`](./init) | ऐप UUID, सर्वर URL, ऐप API कुंजी और चैनल पूछता है। |
-| RSA कुंजी जोड़ी बनाना | [`keys generate`](./keys-generate) | टाइमस्टैम्प वाली निजी और सार्वजनिक PEM फ़ाइलें। |
-| `./dist` या `./www` से ZIP और मेटाडेटा बनाना | [`bundle create`](./bundle-create) | SHA-256, संस्करण, चैनल और अतिरिक्त मेटाडेटा। |
-| निजी कुंजी से साइन करना | [`bundle sign`](./bundle-sign) | RSA-SHA256 और `.sig` JSON साइडकार। |
-| सार्वजनिक कुंजी से जाँचना | [`bundle verify`](./bundle-verify) | गलत हस्ताक्षर पर exit code `1`। |
-| होस्टेड सेवा पर रिलीज़ भेजना | [`deploy`](./deploy) | rollout प्रतिशत और प्रोसेसिंग तक रुकने का विकल्प। |
-| स्थानीय फ़ाइलें और मेटाडेटा देखना | [`server start`](./server-start) | पूरा v5 डिवाइस अपडेट बैकेंड नहीं है। |
-| `/api/stats` देने वाले बैकेंड के आँकड़े एक बार पढ़ना | [`monitor`](./monitor) | एक बार पढ़कर बंद। |
-| अपने HTTPS होस्ट के लिए अपना Express अपडेट सर्वर बनाएँ | [`backend create`](./backend-create) | एक ऐप, एक डिवाइस कुंजी, बंडल डिस्क पर। |
+| सवालों के साथ `native-update.config.js` बनाना | [`init`](./init.md) | ऐप UUID, सर्वर URL, ऐप API कुंजी और चैनल पूछता है। |
+| RSA कुंजी जोड़ी बनाना | [`keys generate`](./keys-generate.md) | टाइमस्टैम्प वाली निजी और सार्वजनिक PEM फ़ाइलें। |
+| `./dist` या `./www` से ZIP और मेटाडेटा बनाना | [`bundle create`](./bundle-create.md) | SHA-256, संस्करण, चैनल और अतिरिक्त मेटाडेटा। |
+| निजी कुंजी से साइन करना | [`bundle sign`](./bundle-sign.md) | RSA-SHA256 और `.sig` JSON साइडकार। |
+| सार्वजनिक कुंजी से जाँचना | [`bundle verify`](./bundle-verify.md) | गलत हस्ताक्षर पर exit code `1`। |
+| होस्टेड सेवा पर रिलीज़ भेजना | [`deploy`](./deploy.md) | rollout प्रतिशत और प्रोसेसिंग तक रुकने का विकल्प। |
+| स्थानीय फ़ाइलें और मेटाडेटा देखना | [`server start`](./server-start.md) | पूरा v5 डिवाइस अपडेट बैकेंड नहीं है। |
+| `/api/stats` देने वाले बैकेंड के आँकड़े एक बार पढ़ना | [`monitor`](./monitor.md) | एक बार पढ़कर बंद। |
+| अपने HTTPS होस्ट के लिए अपना Express अपडेट सर्वर बनाएँ | [`backend create`](./backend-create.md) | एक ऐप, एक डिवाइस कुंजी, बंडल डिस्क पर। |
 
 ## CLI चलाना
 
@@ -68,7 +68,7 @@ npx native-update bundle sign  ./update-bundles/bundle-1.4.0-*.zip --key ./keys/
 npx native-update bundle verify ./update-bundles/bundle-1.4.0-*.signed.zip --key ./keys/public-*.pem
 ```
 
-फिर होस्टेड सेवा के लिए [`deploy`](./deploy) चलाएँ, या अपने बैकेंड के रिलीज़ फ़्लो से साइन किया ZIP और `.sig` भेजें। प्रकाशन के बाद डिवाइस का SDK आगे काम करता है।
+फिर होस्टेड सेवा के लिए [`deploy`](./deploy.md) चलाएँ, या अपने बैकेंड के रिलीज़ फ़्लो से साइन किया ZIP और `.sig` भेजें। प्रकाशन के बाद डिवाइस का SDK आगे काम करता है।
 
 ## Exit code और आउटपुट
 
@@ -97,7 +97,7 @@ npx native-update bundle verify ./update-bundles/bundle-1.4.0-*.signed.zip --key
 - `deploy` बंडल और वैकल्पिक हस्ताक्षर होस्टेड बैकेंड पर भेजकर रिलीज़ बनाता है। `bundle create`, `sign` और `verify` स्थानीय फ़ाइलों पर चलते हैं।
 - CLI डिवाइस का SDK नहीं चलाता। `NativeUpdate.checkForUpdate()` जैसे तरीके डिवाइस या ब्राउज़र में हैं।
 - `init` नेटिव `AndroidManifest.xml`, `Info.plist` या `capacitor.config.ts` नहीं बदलता; [प्लेटफ़ॉर्म गाइड](/platforms/android) देखें।
-- `backend create` कई ऐप वाली सेवा नहीं बनाता। इसका सर्वर एक प्रोसेस से, एक डिवाइस कुंजी के साथ, एक ऐप की अपडेट जाँच का जवाब देता है; खाते, रोलआउट प्रतिशत और डेल्टा पैच होस्टेड सेवा में हैं। [उसका पेज](./backend-create) देखें।
+- `backend create` कई ऐप वाली सेवा नहीं बनाता। इसका सर्वर एक प्रोसेस से, एक डिवाइस कुंजी के साथ, एक ऐप की अपडेट जाँच का जवाब देता है; खाते, रोलआउट प्रतिशत और डेल्टा पैच होस्टेड सेवा में हैं। [उसका पेज](./backend-create.md) देखें।
 
 ## आम सवाल
 
