@@ -4,7 +4,7 @@ title: "Public API — تعارف"
 description: "ذاتی access token کے ذریعے HTTP سے اپنی ایپس، builds اور releases سنبھالیں۔ CI، script یا AI agent سے dashboard والے کام کریں۔"
 keywords: [native-update public api, access token, ota deploy api, ci deploy capacitor, native update rest api]
 last_update:
-  date: 2026-11-22
+  date: 2026-12-08
   author: Native Update team
 ---
 
@@ -104,7 +104,7 @@ Scripts میں `code` پڑھیں؛ انسان کو `message` دکھائیں، ک
 ## آگے
 
 - [Endpoints](/public-api/endpoints) — ہر route اور curl مثالیں
-- [قطار میں چلنے والے کام](/public-api/async-jobs) — اپ لوڈ پر 202 کیوں آتا ہے اور حالت کیسے دیکھیں
+- [قطار میں چلنے والے کام](/public-api/async-jobs) — اپ لوڈ پر 202 کیوں آتا ہے اور جاب مکمل ہونے کی خبر کیسے ملتی ہے
 - [OpenAPI spec](https://nativeupdate-docs.aoneahsan.com/openapi/public-api.json) — machine-readable؛ backend اپنے routes سے بنا document [`openapi.json`](https://nativeupdatebe.aoneahsan.com/api/public/v1/openapi.json) پر بھی دیتا ہے
 - [Developers](/developers) — access tokens، MCP کے ذریعے AI apps، webhooks اور two-step sign-in
 - [AI integration guide](/ai-integration) — coding agents کے لیے مختصر حوالہ

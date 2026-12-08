@@ -126,7 +126,7 @@ Exceeding either returns **429** with a `Retry-After` header.
 ## Next
 
 - [Endpoints](/public-api/endpoints) — every route, with curl examples
-- [Queued jobs](/public-api/async-jobs) — why uploads return 202, and how to poll
+- [Queued jobs](/public-api/async-jobs) — why uploads return 202, and how to hear a job finish
 - [OpenAPI spec](https://nativeupdate-docs.aoneahsan.com/openapi/public-api.json) — machine-readable; the backend also
   serves the document it generates from its own routes at
   [`openapi.json`](https://nativeupdatebe.aoneahsan.com/api/public/v1/openapi.json)

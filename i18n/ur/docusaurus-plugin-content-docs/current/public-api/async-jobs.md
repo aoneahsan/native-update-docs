@@ -1,16 +1,16 @@
 ---
 sidebar_position: 3
 title: "Public API — قطار میں چلنے والی جابز"
-description: "اپ لوڈ، job id کے ساتھ 202 لوٹاتا ہے۔ جاب کی lifecycle، اس کی حالت معلوم کرنے کا طریقہ اور processing ناکام ہونے کا نتیجہ۔"
-keywords: [native-update async jobs, 202 accepted, poll job status, ci deploy wait, ota build processing]
+description: "اپ لوڈ، job id کے ساتھ 202 لوٹاتا ہے۔ جاب کی lifecycle، بار بار پوچھے بغیر اس کے مکمل ہونے کی خبر پانے کا طریقہ اور processing ناکام ہونے کا نتیجہ۔"
+keywords: [native-update async jobs, 202 accepted, job status signal, ci deploy wait, ota build processing]
 last_update:
-  date: 2026-07-16
+  date: 2026-12-08
   author: Native Update team
 ---
 
 # قطار میں چلنے والی جابز
 
-بنڈل اپ لوڈ کرنے میں وقت لگتا ہے: سرور اس کا hash بناتا، ایپ کی کلید سے دستخط کرتا اور محفوظ کرتا ہے۔ سست رابطے پر بڑے بنڈل کے لیے HTTP درخواست کھلی رکھنے سے timeout ہو سکتا ہے، اس لیے public API **ہر اپ لوڈ کو قطار میں رکھتی ہے** اور اس کی جاب دیتی ہے جس کی حالت معلوم کی جا سکے۔
+بنڈل اپ لوڈ کرنے میں وقت لگتا ہے: سرور اس کا hash بناتا، ایپ کی کلید سے دستخط کرتا اور محفوظ کرتا ہے۔ سست رابطے پر بڑے بنڈل کے لیے HTTP درخواست کھلی رکھنے سے timeout ہو سکتا ہے، اس لیے public API **ہر اپ لوڈ کو قطار میں رکھتی ہے** اور ایک جاب دیتی ہے جس کی پیش رفت کی خبر ملتی رہے۔
 
 ```
 POST /apps/{app}/builds   →  202 Accepted
@@ -25,9 +25,9 @@ GET /jobs/{job_id}        →  pending → processing → completed
 
 یہ فرق اہم ہے۔ `202` بتاتا ہے کہ سرور نے بنڈل لے لیا۔ build فوراً `processing` حالت میں موجود ہوتی ہے، مگر **ڈیوائسز کو دکھائی نہیں دیتی**؛ اپ ڈیٹ چیک صرف `active` builds دیتی ہے۔ جاب `completed` بتائے تب ریلیز فعال ہوتی ہے۔
 
-اس لیے `202` کو کامیاب ریلیز نہ سمجھیں؛ جاب کا نتیجہ دیکھیں۔
+اس لیے `202` کو کامیاب ریلیز نہ سمجھیں؛ جاب کے نتیجے کا انتظار کریں۔
 
-## جاب کی حالت دیکھیں
+## پہلے پڑھیں، پھر سنیں
 
 ```bash
 curl -H "Authorization: Bearer $NATIVE_UPDATE_TOKEN" \
@@ -45,18 +45,22 @@ curl -H "Authorization: Bearer $NATIVE_UPDATE_TOKEN" \
   "error": null,
   "queued_at": "2026-07-16T09:00:00+00:00",
   "started_at": "2026-07-16T09:00:03+00:00",
-  "finished_at": "2026-07-16T09:00:12+00:00"
+  "finished_at": "2026-07-16T09:00:12+00:00",
+  "live": { "socket": "wss://<ref>.supabase.co/realtime/v1/websocket", "key": "sb_publishable_…",
+            "topic": "u:…", "event": "signal", "kind": "jobs" }
 } }
 ```
 
 | حالت | مطلب | قدم |
 |---|---|---|
-| `pending` | قطار میں، ابھی شروع نہیں | نتیجہ چیک کرتے رہیں |
-| `processing` | دستخط اور storage جاری | نتیجہ چیک کرتے رہیں |
+| `pending` | قطار میں، ابھی شروع نہیں | اگلے سگنل کا انتظار کریں |
+| `processing` | دستخط اور storage جاری | اگلے سگنل کا انتظار کریں |
 | `completed` | **فعال۔** `result` میں build ہے | رکیں؛ کامیابی |
 | `failed` | دوبارہ کوششوں کے بعد ناکام؛ `error` میں وجہ | رکیں؛ build ناکام نشان زد کریں |
 
-تقریباً ہر 5 سیکنڈ بعد حالت دیکھیں۔ processing عموماً ایک منٹ سے بہت کم لیتی ہے؛ worker ہر منٹ جاب اٹھاتا ہے، اس لیے پریشانی سمجھنے سے پہلے کچھ اضافی وقت دیں۔ `completed` یا `failed` پر رکیں؛ دونوں آخری حالتیں ہیں۔
+`live` بتاتا ہے کہ سروس اس جاب کی ہر تبدیلی کا اعلان کہاں کرتی ہے: آپ کے اکاؤنٹ کا ایک Supabase Realtime Broadcast topic۔ `socket` پر `key` (ایک publishable کلید، جو صرف عوامی سگنل topics کھولتی ہے) کے ساتھ `realtime:<topic>` سے جڑیں، جڑنے کے بعد جاب ایک بار پڑھیں، اور جب بھی `kind: "jobs"` والا `signal` آئے تو اسے دوبارہ پڑھیں۔ پیغام صرف دوبارہ پڑھنے کا اشارہ ہے؛ اصل جواب جاب پڑھنے سے ملتا ہے۔ processing عموماً ایک منٹ سے بہت کم لیتی ہے۔ `completed` یا `failed` پر رکیں؛ دونوں آخری حالتیں ہیں۔
+
+جب ٹوکن اس اکاؤنٹ کا نہ ہو جس نے جاب شروع کی، یا سرور سگنل نہ بھیجتا ہو (Realtime کے بغیر اپنے سرور پر چلنے والا بیک اینڈ)، تو `live` کی قدر `null` ہوتی ہے۔ ایسے میں جاب کو بڑھتے وقفوں پر پڑھیں — 2 سیکنڈ، پھر 4 سیکنڈ، زیادہ سے زیادہ 30 سیکنڈ — اور ایک آخری حد رکھیں، جیسا نیچے والا shell loop کرتا ہے۔
 
 ## ناکامی کی صورت میں
 
@@ -81,27 +85,29 @@ npx native-update deploy ./dist \
   --wait
 ```
 
-`--wait` جاب مکمل ہونے تک دیکھتا ہے؛ `completed` پر exit `0` اور `failed` پر `1`۔ اس کے بغیر کمانڈ اپ لوڈ قبول ہوتے ہی بند ہوتی ہے اور بعد میں ناکام ریلیز بھی کامیاب build جیسی دکھ سکتی ہے۔
+`--wait` جاب کے `live` topic سے جڑتا ہے، ہر سگنل پر جاب دوبارہ پڑھتا ہے، اور `completed` پر exit `0` اور `failed` پر `1` دیتا ہے۔ CI مشین socket تک نہ پہنچ سکے تو کمانڈ اسی دس منٹ کی حد کے اندر بڑھتے وقفوں پر پڑھتی ہے۔ `--wait` کے بغیر کمانڈ اپ لوڈ قبول ہوتے ہی بند ہو جاتی ہے اور بعد میں ناکام ہونے والی ریلیز بھی کامیاب build جیسی دکھ سکتی ہے۔
 
-اپنا طریقہ لکھ رہے ہوں تو یہی صورت اپنائیں:
+WebSocket کے بغیر سادہ shell میں اپنا کلائنٹ لکھنا ہو تو بڑھتے وقفوں پر پڑھیں اور آخری حد پوری ہونے پر رک جائیں:
 
 ```bash
 JOB=$(curl -sf -X POST -H "Authorization: Bearer $NATIVE_UPDATE_TOKEN" \
   -F "file=@./bundle.zip" -F "version=1.2.0" -F "channel=production" \
   "$NU/apps/550e8400-e29b-41d4-a716-446655440000/builds" | jq -r '.data.job_id')
 
+gap=2; deadline=$(( $(date +%s) + 600 ))
 while :; do
   STATUS=$(curl -sf -H "Authorization: Bearer $NATIVE_UPDATE_TOKEN" \
     "$NU/jobs/$JOB" | jq -r '.data.status')
   case "$STATUS" in
     completed) echo "live"; break ;;
     failed)    echo "release failed"; exit 1 ;;
-    *)         sleep 5 ;;
   esac
+  [ "$(date +%s)" -ge "$deadline" ] && { echo "timed out"; exit 1; }
+  sleep "$gap"; gap=$(( gap * 2 > 30 ? 30 : gap * 2 ))
 done
 ```
 
-Loop کے لیے timeout رکھیں۔ کبھی ختم نہ ہونے والی جاب pipeline کو لٹکانے کے بجائے ناکام کرے۔
+آخری حد برقرار رکھیں۔ کبھی ختم نہ ہونے والی جاب pipeline کو لٹکانے کے بجائے ناکام کرے۔
 
 ## رسائی
 

@@ -4,7 +4,7 @@ title: 'Public API — Endpoints'
 description: 'Public Management API کے تمام راستے اور curl مثالیں: token کی شناخت، app CRUD، API keys، دستخطی keys، keystore backup، builds، upload، promote، rollout، حذف اور کام کی حالت۔'
 keywords: [native-update api endpoints, ota upload api, create app api, api key management api, signing key api, keystore backup api, promote build api, rollout api, curl native update]
 last_update:
-  date: 2026-07-23
+  date: 2026-12-08
   author: Native Update team
 ---
 
@@ -167,7 +167,7 @@ curl -H "Authorization: Bearer $NATIVE_UPDATE_TOKEN" \
 
 ### `POST /apps/{app}/builds` — اپ لوڈ
 
-ہمیشہ queue میں جاتا ہے۔ جانچنے کے لیے job کے ساتھ **202** دیتا ہے؛ [قطار میں کام](/public-api/async-jobs) دیکھیں۔
+ہمیشہ queue میں جاتا ہے۔ ایک job کے ساتھ **202** دیتا ہے جس کی پیش رفت دیکھی جا سکتی ہے؛ [قطار میں کام](/public-api/async-jobs) دیکھیں۔
 
 ```bash
 curl -X POST \

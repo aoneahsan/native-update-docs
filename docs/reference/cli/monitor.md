@@ -1,18 +1,20 @@
 ---
 sidebar_position: 8
-title: monitor — Watch live deployment stats
-description: native-update monitor polls a backend's /api/stats endpoint every 5 seconds and renders a terminal dashboard with current version, channel, download totals, and recent activity. Useful for tracking a rollout in real time.
-keywords: [native-update monitor, ota deployment dashboard, capacitor update stats cli, native-update terminal dashboard]
+title: monitor — Read deployment stats once
+description: native-update monitor reads the /api/stats route of a backend you run, prints the current version, channel, downloads, active installs and recent activity once, and exits.
+keywords: [native-update monitor, ota deployment stats, capacitor update stats cli, native-update self-hosted backend]
 last_update:
-  date: 2026-05-11
+  date: 2026-12-08
   author: Native Update team
 ---
 
-# `monitor` — Watch live deployment stats from your terminal
+# `monitor` — Read deployment stats from your own backend
 
-**`native-update monitor` polls your backend's `/api/stats` endpoint every 5 seconds and renders a small terminal dashboard showing the current version, channel, total / today downloads, active installs, and recent activity.** Useful for keeping an eye on a rollout in real time without opening a browser.
+**`native-update monitor` reads the `/api/stats` route of a backend you run, prints the current version, channel, total and today's downloads, active installs and recent activity, and exits.** Run it again for fresh numbers.
 
-The command is read-only and side-effect-free — it makes HTTP `GET` requests, prints to your terminal, and exits cleanly on `Ctrl+C`.
+The route is yours to serve, in the shape below. The hosted service, `native-update server start` and the `backend create` templates have no `/api/stats` route; on the hosted service the dashboard shows these numbers and updates itself as builds and jobs move.
+
+The command is read-only: one HTTP `GET`, output to your terminal, exit code `0` on success and `1` on any failure.
 
 ## Synopsis
 
@@ -24,21 +26,19 @@ npx native-update monitor --server <url> [options]
 
 | Flag | Required | Default | Description |
 |---|---|---|---|
-| `-s, --server <url>` | **Yes** | — | Backend base URL. The command appends `/api/stats` and polls every 5 seconds. |
-| `-k, --key <key>` | No | — | API key. Sent as `Authorization: Bearer <key>`. Required if your backend protects `/api/stats`. |
+| `-s, --server <url>` | **Yes** | — | Backend base URL. The command appends `/api/stats`. |
+| `-k, --key <key>` | No | — | API key, sent as `Authorization: Bearer <key>`. Needed when your backend protects `/api/stats`. |
 | `-h, --help` | — | — | Print help and exit. |
 
 ## Examples
 
-### Monitor a local dev server
+### A backend on your machine
 
 ```bash
 npx native-update monitor --server http://localhost:3000
 ```
 
-(Note: the dev server shipped with `native-update server start` does **not** implement `/api/stats` — `monitor` is intended for real backends. A production backend that implements the contract should expose this endpoint.)
-
-### Monitor a production backend with auth
+### A protected production backend
 
 ```bash
 npx native-update monitor \
@@ -46,39 +46,34 @@ npx native-update monitor \
   --key "$NATIVE_UPDATE_API_KEY"
 ```
 
-The `Authorization: Bearer …` header is only sent when `--key` is passed.
+The `Authorization: Bearer …` header is sent only when `--key` is passed.
 
-## What the dashboard looks like
-
-The terminal clears on each successful tick and prints something like:
+## What it prints
 
 ```
-📊 Update Monitor - 14:35:22
+📊 Update statistics — 12/8/2026, 2:35:22 PM
 ──────────────────────────────────────────────────
 
-Current Version:
+Current version:
   Latest: 1.4.0
   Channel: production
 
-Download Statistics:
-  Total Downloads: 12,847
-  Downloads Today: 1,203
-  Active Installs: 9,512
+Downloads:
+  Total: 12847
+  Today: 1203
+  Active installs: 9512
 
-Recent Activity:
+Recent activity:
   14:35:18 - downloaded (1.4.0)
   14:34:55 - applied (1.4.0)
   14:34:30 - rolled-back (1.3.9 -> 1.3.8)
-
-Press Ctrl+C to stop
-⠋ Updating...
 ```
 
-Numbers, channel, and activity are whatever your backend returns from `/api/stats`.
+The numbers, channel and activity are whatever your backend returns. The recent-activity block appears only when the list has entries.
 
-## Expected `/api/stats` response shape
+## The `/api/stats` response shape
 
-The CLI is permissive — every field is optional. Missing fields show as `N/A` or `0`. Pass back JSON shaped like this:
+Every field is optional: a missing version prints `N/A`, a missing channel `production`, a missing count `0`.
 
 ```json
 {
@@ -95,34 +90,25 @@ The CLI is permissive — every field is optional. Missing fields show as `N/A` 
 }
 ```
 
-A production backend that implements the update contract should implement this one too.
+## Why it reads once
 
-## Polling, retries, and failure handling
-
-- **Poll interval:** 5 seconds (5000 ms). Not configurable today.
-- **First tick is immediate** — the dashboard appears within ~1 second on a healthy server.
-- **Failure tolerance:** 5 consecutive failures before the command gives up. Failures show as `Failed to fetch stats (N/5): <reason>`.
-- **Bail-out:** After 5 consecutive failures the CLI prints `Giving up after 5 consecutive failures.` and exits `1`. Reset the count by getting any successful response (network blip recoverable).
-- **Signal handling:** `SIGINT` (Ctrl+C) and `SIGTERM` are caught and the CLI shuts the spinner + interval down cleanly before exiting `0`.
+Until version 5.0.3, `monitor` asked again every five seconds. A timer is late by up to its interval and costs every open terminal all day, so from 5.0.4 the command reads once. When you want numbers that change as releases happen, the hosted dashboard re-reads the moment the service announces a change.
 
 ## Common errors
 
 | Error | Cause | Fix |
 |---|---|---|
-| `Error: --server URL is required` | Forgot `--server`. | Pass it: `--server https://your-backend.example.com`. |
-| `Failed to fetch stats (N/5): fetch failed` | Network error, DNS failure, server unreachable, TLS handshake failed. | Check the URL is correct and reachable; `curl` the same URL from the same machine to isolate. |
-| `Failed to fetch stats (N/5): Server returned 401` | Backend requires auth and `--key` is missing or invalid. | Pass `--key <api-key>`; check the backend's API-key format. |
-| `Failed to fetch stats (N/5): Server returned 404` | The backend does not expose `/api/stats`. | Either implement the endpoint or skip `monitor` for that backend. |
-| `Failed to fetch stats (N/5): Server returned 500` | Backend error. | Look at the backend logs. |
-| `Giving up after 5 consecutive failures.` | 5 fails in a row, no successful response. | Fix the underlying issue and re-run `monitor`. |
+| `Error: --server URL is required` | `--server` is missing. | Pass it: `--server https://your-backend.example.com`. |
+| `<url> has no /api/stats route.` | The backend answered 404. The hosted service, `server start` and the `backend create` templates have no such route. | Serve the route from your backend, or use the hosted dashboard. |
+| `Could not read the statistics: fetch failed` | Network error, DNS failure, unreachable server or a TLS failure. | Check the URL; `curl` it from the same machine. |
+| `Could not read the statistics: the server answered 401` | The backend wants a key and `--key` is missing or wrong. | Pass `--key <api-key>`. |
+| `Could not read the statistics: the server answered 500` | Backend error. | Read the backend's logs. |
 
 ## Notes and limitations
 
-- **Polling, not streaming.** The CLI polls every 5 s; it does not subscribe to webhooks or SSE. Stats are at most 5 seconds stale.
-- **Single endpoint.** The CLI fetches `/api/stats` only. There is no flag to override the path.
-- **No filtering.** Want stats for a specific channel? The backend has to implement the filter (e.g. `/api/stats?channel=staging`) and you would need to either run two `monitor` instances or change your backend. We will accept a `--channel` flag patch if you want to send one.
-- **No colour-blind mode.** The dashboard uses `chalk` with default colour assumptions. Set `NO_COLOR=1` to strip colours entirely.
-- **No headless mode.** Stats render with `console.clear()` between ticks — fine for an interactive terminal, not great for log aggregation. For log shipping, hit `/api/stats` with `curl` on a cron instead.
+- **One route.** The CLI reads `/api/stats` only; no flag changes the path.
+- **No filtering.** Numbers per channel need your backend to accept a filter such as `/api/stats?channel=staging`; the CLI has no `--channel` flag.
+- **Colour.** Set `NO_COLOR=1` to print without colours.
 
 ## Maintained by
 

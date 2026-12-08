@@ -4,7 +4,7 @@ title: CLI — deploy & remote commands
 description: Deploy a bundle from CI or your terminal with an access token — deploy, apps list, builds list/promote/rollout/status/delete, jobs status, and token info.
 keywords: [native-update deploy, ota ci deploy, native-update cli access token, promote build cli, rollout cli]
 last_update:
-  date: 2026-11-20
+  date: 2026-12-08
   author: Native Update team
 ---
 
@@ -92,7 +92,7 @@ Use `ota-tag` when you sign bundles yourself, so `bundle create --version` and `
 
 Uploads are queued, so without `--wait` the command exits as soon as the bundle
 is *accepted* — a failed release would look like a green build. With `--wait` it
-polls the job and exits **1** if processing fails.
+listens for the job and exits **1** if processing fails.
 
 ```yaml
 # .github/workflows/release.yml
@@ -157,7 +157,7 @@ npx native-update builds delete 550e8400-e29b-41d4-a716-446655440000 42 --yes
 npx native-update jobs status 01hq2xk8… --wait
 ```
 
-Poll a job from an upload. `--wait` blocks until it resolves and exits 1 on
+Show a job from an upload. `--wait` blocks until it resolves and exits 1 on
 failure. Handy when a `deploy` ran without `--wait`.
 
 ## Exit codes

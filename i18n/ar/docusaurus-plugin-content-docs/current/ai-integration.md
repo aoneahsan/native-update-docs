@@ -368,7 +368,7 @@ curl -H "Authorization: Bearer $NATIVE_UPDATE_TOKEN" \
 
 ### الرفع: تعود 202 أولًا ثم يكتمل النشر
 
-قد يستغرق توقيع الحزمة وتخزينها أكثر من مهلة طلب HTTP، لذلك يدخل الرفع **طابور العمل دائمًا**. تحصل على معرّف عمل، ثم تفحص حالته حتى يصبح البناء متاحًا.
+قد يستغرق توقيع الحزمة وتخزينها أكثر من مهلة طلب HTTP، لذلك يدخل الرفع **طابور العمل دائمًا**. يعيد الرفع معرّف عمل، ثم يُقرأ العمل حتى يبلغ `completed` أو `failed`. وتحدّد كتلة `live` في جواب العمل المكان الذي تعلن فيه الخدمة عن كل تغيّر، فيستمع العميل بدل القراءة على مؤقّت.
 
 ```bash
 # 1. Upload → 202
@@ -390,9 +390,17 @@ curl -X POST \
 ```
 
 ```bash
-# 2. Poll until status is "completed" or "failed"
+# 2. Read the job: once now, then again after each signal its `live` block announces
 curl -H "Authorization: Bearer $NATIVE_UPDATE_TOKEN" \
   https://nativeupdatebe.aoneahsan.com/api/public/v1/jobs/01hq2xk8...
+```
+
+```json
+{ "data": {
+  "status": "processing",
+  "live": { "socket": "wss://<ref>.supabase.co/realtime/v1/websocket", "key": "sb_publishable_…",
+            "topic": "u:…", "event": "signal", "kind": "jobs" }
+} }
 ```
 
 ```json
@@ -402,7 +410,7 @@ curl -H "Authorization: Bearer $NATIVE_UPDATE_TOKEN" \
 } }
 ```
 
-**للمساعدات: افحص الحالة ولا تفترض اكتمال النشر.** تعني `202` قبول الطلب، لا إتاحة البناء للأجهزة. يظل البناء `processing` حتى يعيد العمل `completed`. عند `failed`، اقرأ `error`؛ فلن يصبح البناء متاحًا، وتُرسل رسالة إلى المالك. افحص الحالة كل نحو 5 ثوانٍ؛ ويكتمل العمل عادةً في أقل من دقيقة.
+**للمساعدات: انتظار `completed` بدل افتراض اكتمال النشر.** تعني `202` قبول الطلب، لا إتاحة البناء للأجهزة. يظل البناء `processing` ولا تراه الأجهزة حتى يعيد العمل `completed`. عند `failed` يُقرأ `error`؛ فلن يصبح البناء متاحًا، وتُرسل رسالة إلى المالك. كتلة `live` قناة Supabase Realtime Broadcast: يكون الانضمام إلى `realtime:<topic>` بالمفتاح القابل للنشر `key`، ثم يُقرأ العمل مرة واحدة بعد الانضمام، ومرة أخرى مع كل `signal` قيمة `kind` فيها `jobs`. الرسالة مجرد تنبيه؛ والجواب هو قراءة العمل نفسه. تكون قيمة `live` هي `null` لرمز يخص حسابًا آخر أو لخادم لا يرسل إشارات؛ وعندها يُقرأ العمل على فترات متزايدة (ثانيتان، 4 ثوانٍ … 30 ثانية). يكتمل العمل عادةً في أقل من دقيقة، ويتولّى `npx native-update jobs status <id> --wait` كل ذلك تلقائيًا.
 
 ### أوامر CLI المقابلة
 

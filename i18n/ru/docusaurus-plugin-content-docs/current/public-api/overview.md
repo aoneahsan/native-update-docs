@@ -4,7 +4,7 @@ title: Публичный API — обзор
 description: Управляйте приложениями, сборками и релизами по HTTP с личным токеном доступа. Выпускайте релизы из CI, скрипта или агента ИИ — те же действия, что доступны в панели управления.
 keywords: [публичный API Native Update, токен доступа, API выпуска OTA, CI для Capacitor, REST API Native Update]
 last_update:
-  date: 2026-11-22
+  date: 2026-12-08
   author: Native Update team
 ---
 
@@ -104,7 +104,7 @@ curl -H "Authorization: Bearer $NATIVE_UPDATE_TOKEN" \
 ## Далее
 
 - [Конечные точки](/public-api/endpoints) — каждый маршрут с примерами curl
-- [Задания в очереди](/public-api/async-jobs) — почему загрузки возвращают 202 и как проверять их состояние
+- [Задания в очереди](/public-api/async-jobs) — почему загрузки возвращают 202 и как узнать, что задача завершилась
 - [Спецификация OpenAPI](https://nativeupdate-docs.aoneahsan.com/openapi/public-api.json) — машиночитаемый документ; сервер также публикует документ, который строит по своим маршрутам, по адресу [`openapi.json`](https://nativeupdatebe.aoneahsan.com/api/public/v1/openapi.json)
 - [Разработчикам](/developers) — токены доступа, приложения ИИ через MCP, вебхуки и двухэтапный вход
 - [Руководство по интеграции ИИ](/ai-integration) — краткий справочник для агентов разработки

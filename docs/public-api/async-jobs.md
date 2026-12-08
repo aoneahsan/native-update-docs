@@ -1,10 +1,10 @@
 ---
 sidebar_position: 3
 title: Public API — Queued jobs
-description: Uploads return 202 with a job id. How the job lifecycle works, how to poll it, and what happens when processing fails.
-keywords: [native-update async jobs, 202 accepted, poll job status, ci deploy wait, ota build processing]
+description: Uploads return 202 with a job id. How the job lifecycle works, how to hear it finish without asking on a timer, and what happens when processing fails.
+keywords: [native-update async jobs, 202 accepted, job status signal, ci deploy wait, ota build processing]
 last_update:
-  date: 2026-07-16
+  date: 2026-12-08
   author: Native Update team
 ---
 
@@ -13,7 +13,7 @@ last_update:
 Uploading a bundle is slow work: the server hashes it, signs it with your app's
 key, and stores it. Holding an HTTP request open for that would time out on a
 large bundle over a slow link, so the public API **queues every upload** and
-hands you a job to poll.
+hands you a job to follow.
 
 ```
 POST /apps/{app}/builds   →  202 Accepted
@@ -31,9 +31,9 @@ build exists immediately with status `processing`, and **devices never see it**
 — update checks only serve `active` builds. It goes live when the job reports
 `completed`.
 
-So never treat a 202 as a successful release. Poll the job.
+So never treat a 202 as a successful release. Wait for the job.
 
-## Poll it
+## Read it, then listen
 
 ```bash
 curl -H "Authorization: Bearer $NATIVE_UPDATE_TOKEN" \
@@ -51,20 +51,31 @@ curl -H "Authorization: Bearer $NATIVE_UPDATE_TOKEN" \
   "error": null,
   "queued_at": "2026-07-16T09:00:00+00:00",
   "started_at": "2026-07-16T09:00:03+00:00",
-  "finished_at": "2026-07-16T09:00:12+00:00"
+  "finished_at": "2026-07-16T09:00:12+00:00",
+  "live": { "socket": "wss://<ref>.supabase.co/realtime/v1/websocket", "key": "sb_publishable_…",
+            "topic": "u:…", "event": "signal", "kind": "jobs" }
 } }
 ```
 
 | Status | Means | Do |
 |---|---|---|
-| `pending` | Queued, not started | Keep polling |
-| `processing` | Being signed and stored | Keep polling |
+| `pending` | Queued, not started | Wait for the next signal |
+| `processing` | Being signed and stored | Wait for the next signal |
 | `completed` | **Live.** `result` holds the build | Stop — success |
 | `failed` | Gave up after retries. `error` says why | Stop — fail the build |
 
-Poll every ~5 seconds. Processing normally finishes in well under a minute; the
-worker picks jobs up each minute, so allow a little slack before assuming
-trouble. Stop at `completed` or `failed` — those are final.
+`live` says where the service announces this job's moves: a Supabase Realtime
+Broadcast topic that belongs to your account. Join `realtime:<topic>` on
+`socket` with `key` (a publishable key that opens public signal topics and
+nothing else), read the job once after joining, and again each time a `signal`
+with `kind: "jobs"` arrives. The message only says "look again"; the job read is
+the answer. Processing normally finishes in well under a minute. Stop at
+`completed` or `failed` — those are final.
+
+`live` is `null` when your token belongs to a different account from the one
+that started the job, or when the server sends no signals (a self-hosted backend
+without Realtime). Then read the job at widening gaps — 2 s, 4 s, up to 30 s —
+under a ceiling, as the shell loop below does.
 
 ## When it fails
 
@@ -92,30 +103,35 @@ npx native-update deploy ./dist \
   --wait
 ```
 
-`--wait` polls until the job resolves, then exits 0 on `completed` and 1 on
-`failed`. Without it the command exits as soon as the upload is accepted, and a
-failed release would look like a green build.
+`--wait` joins the job's `live` topic, re-reads the job on each signal, then
+exits 0 on `completed` and 1 on `failed`. If the runner cannot reach the socket,
+it reads at widening gaps instead, under the same ten-minute ceiling. Without
+`--wait` the command exits as soon as the upload is accepted, and a failed
+release would look like a green build.
 
-Rolling your own? Mirror the same shape:
+Rolling your own in plain shell, which has no WebSocket? Read at widening gaps
+and give up at a ceiling:
 
 ```bash
 JOB=$(curl -sf -X POST -H "Authorization: Bearer $NATIVE_UPDATE_TOKEN" \
   -F "file=@./bundle.zip" -F "version=1.2.0" -F "channel=production" \
   "$NU/apps/550e8400-e29b-41d4-a716-446655440000/builds" | jq -r '.data.job_id')
 
+gap=2; deadline=$(( $(date +%s) + 600 ))
 while :; do
   STATUS=$(curl -sf -H "Authorization: Bearer $NATIVE_UPDATE_TOKEN" \
     "$NU/jobs/$JOB" | jq -r '.data.status')
   case "$STATUS" in
     completed) echo "live"; break ;;
     failed)    echo "release failed"; exit 1 ;;
-    *)         sleep 5 ;;
   esac
+  [ "$(date +%s)" -ge "$deadline" ] && { echo "timed out"; exit 1; }
+  sleep "$gap"; gap=$(( gap * 2 > 30 ? 30 : gap * 2 ))
 done
 ```
 
-Give the loop a timeout. A job that never resolves should fail your pipeline, not
-hang it.
+Keep the ceiling. A job that never resolves should fail your pipeline, not hang
+it.
 
 ## Visibility
 

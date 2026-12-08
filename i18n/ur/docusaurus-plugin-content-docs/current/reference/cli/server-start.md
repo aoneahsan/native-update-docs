@@ -4,7 +4,7 @@ title: "server start — مقامی dev اپ ڈیٹ سرور"
 description: "native-update server start، بنڈل کی metadata اور فائلیں دیکھنے کے لیے مقامی Express سرور چلاتا ہے۔ یہ v5 ڈیوائس کی update-check API نافذ نہیں کرتا۔"
 keywords: [native-update server start, local ota dev server, capacitor update test server, native-update express dev]
 last_update:
-  date: 2026-05-11
+  date: 2026-12-08
   author: Native Update team
 ---
 
@@ -126,7 +126,7 @@ curl 'http://localhost:3000/api/latest?channel=production'
 
 ## سرور روکنا
 
-`Ctrl+C` استعمال کریں؛ Express، `SIGINT` درست سنبھالتا ہے۔ خود CLI اس کمانڈ کے لیے `monitor` کے برعکس الگ signal handler نہیں لگاتا۔
+`Ctrl+C` سے سرور رک جاتا ہے۔ CLI اس کمانڈ کے لیے کوئی signal handler نہیں لگاتا، اس لیے Node کا طے شدہ رویہ process ختم کر دیتا ہے اور port خالی ہو جاتا ہے۔
 
 ## ذمہ دار ٹیم
 

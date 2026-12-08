@@ -4,7 +4,7 @@ title: server start — Executar servidor local de desenvolvimento
 description: native-update server start executa um servidor Express local para inspecionar metadados e arquivos de pacotes gerados. Ele não implementa o contrato de verificação de atualização de dispositivos do v5.
 keywords: [native-update server start, servidor local de desenvolvimento ota, servidor de teste de atualização capacitor, desenvolvimento express native-update]
 last_update:
-  date: 2026-05-11
+  date: 2026-12-08
   author: Native Update team
 ---
 
@@ -126,7 +126,7 @@ Use o serviço hospedado ou um servidor próprio que implemente o [contrato da A
 
 ## Encerrar o servidor
 
-`Ctrl+C`: o Express trata `SIGINT` normalmente. A CLI não instala handlers de sinal próprios para este comando, ao contrário de `monitor`.
+`Ctrl+C` interrompe o servidor. A CLI não instala handlers de sinal para este comando; o comportamento padrão do Node encerra o processo e libera a porta.
 
 ## Mantido por
 

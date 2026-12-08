@@ -4,7 +4,7 @@ title: CLI — deploy e comandos remotos
 description: Publique um pacote pelo CI ou terminal com um token de acesso — deploy, apps list, builds list/promote/rollout/status/delete, jobs status e token info.
 keywords: [native-update deploy, publicação ota ci, token de acesso cli native-update, promover build cli, distribuição cli]
 last_update:
-  date: 2026-11-20
+  date: 2026-12-08
   author: Native Update team
 ---
 
@@ -79,7 +79,7 @@ Uma tag é ordenada **abaixo** de sua versão base (`1.16.1-nu3` < `1.16.1`), po
 
 ### Use sempre `--wait` no CI
 
-Os envios entram em fila. Sem `--wait`, o comando termina quando o pacote é *aceito*; uma publicação com falha pareceria uma build bem-sucedida. Com `--wait`, a CLI consulta o trabalho e retorna **1** se o processamento falhar.
+Os envios entram em fila. Sem `--wait`, o comando termina quando o pacote é *aceito*; uma publicação com falha pareceria uma build bem-sucedida. Com `--wait`, a CLI escuta o trabalho e retorna **1** se o processamento falhar.
 
 ```yaml
 # .github/workflows/release.yml
@@ -144,7 +144,7 @@ npx native-update builds delete 550e8400-e29b-41d4-a716-446655440000 42 --yes
 npx native-update jobs status 01hq2xk8… --wait
 ```
 
-Consulta o trabalho de um envio. `--wait` aguarda o término e retorna 1 em caso de falha. Útil quando `deploy` foi executado sem `--wait`.
+Mostra o trabalho de um envio. `--wait` aguarda o término e retorna 1 em caso de falha. Útil quando `deploy` foi executado sem `--wait`.
 
 ## Códigos de saída
 

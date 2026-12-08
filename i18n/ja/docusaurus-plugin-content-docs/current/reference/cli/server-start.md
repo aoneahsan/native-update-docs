@@ -4,7 +4,7 @@ title: server start — ローカル開発用の更新サーバーを起動す�
 description: native-update server startは、生成済みバンドルのメタデータとファイルを確認するためのローカルExpressサーバーを起動します。v5デバイスの更新確認契約は実装していません。
 keywords: [native-update server start, ローカルOTA開発サーバー, Capacitor更新テストサーバー, native-update Express開発]
 last_update:
-  date: 2026-05-11
+  date: 2026-12-08
   author: Native Update team
 ---
 
@@ -126,7 +126,7 @@ curl 'http://localhost:3000/api/latest?channel=production'
 
 ## サーバーを止める
 
-`Ctrl+C`を押します。Expressは`SIGINT`で終了します。このコマンドには、`monitor`と異なりCLI独自のシグナルハンドラーはありません。
+`Ctrl+C`を押すと停止します。このコマンドにはCLI独自のシグナルハンドラーがないため、Nodeの既定の動作でプロセスが終了し、ポートが解放されます。
 
 ## 保守担当
 

@@ -409,7 +409,9 @@ implement against the API without scraping rendered HTML.
 ### Upload: 202 now, live in a moment
 
 Signing and storing a bundle takes too long to hold a request open, so an upload
-is **always queued**. You get a job id; poll it until the build goes live.
+is **always queued**. You get a job id; read the job until it reports `completed` or `failed`. The
+job answer's `live` block names where the service announces each move, so a client listens instead of
+reading on a timer.
 
 ```bash
 # 1. Upload → 202
@@ -431,9 +433,17 @@ curl -X POST \
 ```
 
 ```bash
-# 2. Poll until status is "completed" or "failed"
+# 2. Read the job: once now, then again after each signal its `live` block announces
 curl -H "Authorization: Bearer $NATIVE_UPDATE_TOKEN" \
   https://nativeupdatebe.aoneahsan.com/api/public/v1/jobs/01hq2xk8...
+```
+
+```json
+{ "data": {
+  "status": "processing",
+  "live": { "socket": "wss://<ref>.supabase.co/realtime/v1/websocket", "key": "sb_publishable_…",
+            "topic": "u:…", "event": "signal", "kind": "jobs" }
+} }
 ```
 
 ```json
@@ -443,10 +453,15 @@ curl -H "Authorization: Bearer $NATIVE_UPDATE_TOKEN" \
 } }
 ```
 
-**Agents: poll, don't assume.** A 202 means *accepted*, not *live*. The build
-stays `processing` and devices never see it until the job reports `completed`.
+**Agents: wait for `completed`, don't assume.** A 202 means *accepted*, not *live*. The
+build stays `processing` and devices never see it until the job reports `completed`.
 On `failed`, read `error` — the build never goes live and the owner is emailed.
-Poll every ~5s; processing normally finishes in well under a minute.
+`live` is a Supabase Realtime Broadcast channel: join `realtime:<topic>` with the
+publishable `key`, read the job once after joining and again on each `signal` whose
+`kind` is `jobs`. The message is only a nudge; the job read is the answer. `live` is
+`null` for a token of another account or a server without signals: then read at
+widening gaps (2 s, 4 s … 30 s). Processing normally finishes in well under a minute,
+and `npx native-update jobs status <id> --wait` does all of this for you.
 
 ### CLI equivalents
 

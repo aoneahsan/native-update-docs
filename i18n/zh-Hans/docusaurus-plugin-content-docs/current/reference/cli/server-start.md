@@ -4,7 +4,7 @@ title: server start — 运行本地开发更新服务器
 description: native-update server start 运行本地 Express 服务，用于检查生成的更新包元数据和文件；它不实现 v5 设备更新检测契约。
 keywords: [native-update server start, 本地 ota 开发服务器, capacitor 更新测试服务器, native-update express 开发]
 last_update:
-  date: 2026-05-11
+  date: 2026-12-08
   author: Native Update team
 ---
 
@@ -126,7 +126,7 @@ curl 'http://localhost:3000/api/latest?channel=production'
 
 ## 停止服务器
 
-按 `Ctrl+C`。Express 会正常处理 `SIGINT`。与 `monitor` 不同，CLI 不会为该命令安装自定义信号处理器。
+按 `Ctrl+C` 即可停止服务器。CLI 不会为该命令安装信号处理器，Node 的默认行为会结束进程并释放端口。
 
 ## 维护者
 

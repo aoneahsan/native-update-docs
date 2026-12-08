@@ -4,7 +4,7 @@ title: CLI — deploy et commandes distantes
 description: "Déployez un bundle depuis la CI ou le terminal avec un jeton d’accès ; listez les applications et les builds, gérez les déploiements et suivez les tâches."
 keywords: [native-update deploy, déploiement OTA CI, jeton accès CLI native-update, promotion build, déploiement progressif]
 last_update:
-  date: 2026-11-20
+  date: 2026-12-08
   author: Native Update team
 ---
 
@@ -81,7 +81,7 @@ Sans `--version`, si la version de `package.json` ne dépasse pas celle du binai
 
 ### Utiliser `--wait` dans la CI
 
-Les téléversements passent par une file. Sans `--wait`, la commande quitte dès l’**acceptation** du bundle ; une publication échouée pourrait sembler réussie. Avec `--wait`, elle suit la tâche et quitte avec le code **1** si son traitement échoue.
+Les téléversements passent par une file. Sans `--wait`, la commande quitte dès l’**acceptation** du bundle ; une publication échouée pourrait sembler réussie. Avec `--wait`, elle écoute la tâche et quitte avec le code **1** si son traitement échoue.
 
 ```yaml
 # .github/workflows/release.yml
@@ -146,7 +146,7 @@ npx native-update builds delete 550e8400-e29b-41d4-a716-446655440000 42 --yes
 npx native-update jobs status 01hq2xk8… --wait
 ```
 
-Suit une tâche de téléversement. `--wait` attend sa fin et quitte avec `1` en cas d’échec. C’est utile après un `deploy` exécuté sans `--wait`.
+Affiche une tâche de téléversement. `--wait` attend sa fin et quitte avec `1` en cas d’échec. C’est utile après un `deploy` exécuté sans `--wait`.
 
 ## Codes de sortie
 

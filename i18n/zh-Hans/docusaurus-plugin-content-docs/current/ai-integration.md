@@ -367,7 +367,7 @@ curl -H "Authorization: Bearer $NATIVE_UPDATE_TOKEN" \
 
 ### 上传：立即返回 202，随后上线
 
-签名和存储更新包不能长期占用请求，因此上传**始终进入队列**。先取得任务 ID，再查询到构建上线。
+签名和存储更新包不能长期占用请求，因此上传**始终进入队列**。先取得任务 ID，再读取任务，直到它报告 `completed` 或 `failed`。任务响应中的 `live` 块指明服务在哪里公布每次变化，因此客户端只需监听，无须定时读取。
 
 ```bash
 # 1. Upload → 202
@@ -389,9 +389,17 @@ curl -X POST \
 ```
 
 ```bash
-# 2. Poll until status is "completed" or "failed"
+# 2. Read the job: once now, then again after each signal its `live` block announces
 curl -H "Authorization: Bearer $NATIVE_UPDATE_TOKEN" \
   https://nativeupdatebe.aoneahsan.com/api/public/v1/jobs/01hq2xk8...
+```
+
+```json
+{ "data": {
+  "status": "processing",
+  "live": { "socket": "wss://<ref>.supabase.co/realtime/v1/websocket", "key": "sb_publishable_…",
+            "topic": "u:…", "event": "signal", "kind": "jobs" }
+} }
 ```
 
 ```json
@@ -401,7 +409,7 @@ curl -H "Authorization: Bearer $NATIVE_UPDATE_TOKEN" \
 } }
 ```
 
-**代理必须轮询，不能直接假定上线。**202 只表示*已接受*，不是*已上线*。任务报告 `completed` 前，构建会保持 `processing`，设备看不到它。若任务 `failed`，应读取 `error`；构建不会上线，所有者也会收到邮件。可约每 5 秒查询一次；正常处理通常不到一分钟。
+**代理必须等待 `completed`，不能直接假定上线。**202 只表示*已接受*，不是*已上线*。任务报告 `completed` 前，构建会保持 `processing`，设备看不到它。若任务 `failed`，应读取 `error`；构建不会上线，所有者也会收到邮件。`live` 是一个 Supabase Realtime Broadcast 频道：用可发布密钥 `key` 加入 `realtime:<topic>`，加入后读取一次任务，之后每收到一条 `kind` 为 `jobs` 的 `signal` 就再读取一次。消息只是提醒，真正的答案是读取到的任务。若令牌属于其他账户，或服务器不发送信号，`live` 为 `null`：这时请以逐渐加大的间隔读取（2 秒、4 秒……30 秒）。正常处理通常不到一分钟，`npx native-update jobs status <id> --wait` 会替您完成这一切。
 
 ### 对应的 CLI 命令
 

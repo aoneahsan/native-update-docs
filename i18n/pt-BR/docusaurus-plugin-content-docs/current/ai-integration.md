@@ -374,7 +374,7 @@ Especificação legível por máquina (OpenAPI 3.1):
 
 ### Envio: 202 agora, publicação depois
 
-Assinar e armazenar um pacote leva tempo demais para manter uma requisição aberta. Por isso, todo envio **entra na fila**. Você recebe um ID de trabalho e consulta seu estado até a build ficar disponível.
+Assinar e armazenar um pacote leva tempo demais para manter uma requisição aberta. Por isso, todo envio **entra na fila**. Você recebe um ID de trabalho e lê o trabalho até ele informar `completed` ou `failed`. A resposta traz um bloco `live` que indica onde o serviço anuncia cada mudança, então o cliente escuta em vez de ler em intervalos fixos.
 
 ```bash
 # 1. Upload → 202
@@ -396,9 +396,17 @@ curl -X POST \
 ```
 
 ```bash
-# 2. Poll until status is "completed" or "failed"
+# 2. Read the job: once now, then again after each signal its `live` block announces
 curl -H "Authorization: Bearer $NATIVE_UPDATE_TOKEN" \
   https://nativeupdatebe.aoneahsan.com/api/public/v1/jobs/01hq2xk8...
+```
+
+```json
+{ "data": {
+  "status": "processing",
+  "live": { "socket": "wss://<ref>.supabase.co/realtime/v1/websocket", "key": "sb_publishable_…",
+            "topic": "u:…", "event": "signal", "kind": "jobs" }
+} }
 ```
 
 ```json
@@ -408,7 +416,7 @@ curl -H "Authorization: Bearer $NATIVE_UPDATE_TOKEN" \
 } }
 ```
 
-**Agentes: consultem o estado, não presumam.** 202 significa *aceito*, não *publicado*. A build permanece em `processing` e os dispositivos não a recebem até o trabalho informar `completed`. Em `failed`, leia `error`; a build não fica disponível e o proprietário recebe um e-mail. Consulte a cada cerca de cinco segundos; o processamento normalmente termina em bem menos de um minuto.
+**Agentes: esperem `completed`, não presumam.** 202 significa *aceito*, não *publicado*. A build permanece em `processing` e os dispositivos não a recebem até o trabalho informar `completed`. Em `failed`, leia `error`; a build não fica disponível e quem é dono do app recebe um e-mail. `live` é um canal do Supabase Realtime Broadcast: entre em `realtime:<topic>` com a chave publicável `key`, leia o trabalho uma vez depois de entrar e de novo a cada `signal` cujo `kind` seja `jobs`. A mensagem é só um aviso; a resposta é a leitura do trabalho. `live` vem como `null` para um token de outra conta ou um servidor sem sinais: nesse caso, leia em intervalos crescentes (2 s, 4 s… 30 s). O processamento normalmente termina em bem menos de um minuto, e `npx native-update jobs status <id> --wait` faz tudo isso por você.
 
 ### Comandos equivalentes na CLI
 

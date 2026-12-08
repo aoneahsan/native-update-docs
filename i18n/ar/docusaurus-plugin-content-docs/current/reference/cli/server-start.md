@@ -4,7 +4,7 @@ title: server start — تشغيل خادم تطوير محلي
 description: يشغّل native-update server start خادم Express محليًا لفحص الحزم وبياناتها، ولا يطبق عقد فحص التحديث في SDK v5.
 keywords: [native-update server start, local ota dev server, capacitor update test server, native-update express dev]
 last_update:
-  date: 2026-05-11
+  date: 2026-12-08
   author: Native Update team
 ---
 
@@ -126,7 +126,7 @@ curl 'http://localhost:3000/api/latest?channel=production'
 
 ## إيقاف الخادم
 
-اضغط `Ctrl+C`. يتعامل Express مع `SIGINT`، ولا يثبّت CLI معالج إشارات مخصصًا لهذا الأمر، خلافًا لـ`monitor`.
+يوقف `Ctrl+C` الخادم. لا يثبّت CLI أي معالج إشارات لهذا الأمر، فينهي سلوك Node الافتراضي العملية ويحرّر المنفذ.
 
 ## الجهة المشرفة
 

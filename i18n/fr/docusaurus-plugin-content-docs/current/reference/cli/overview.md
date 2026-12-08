@@ -4,7 +4,7 @@ title: CLI — présentation
 description: "La CLI incluse dans native-update prépare les projets, les clés, les bundles, leur signature et leur vérification, ainsi que les mises à jour du service hébergé."
 keywords: [CLI native-update, CLI Capacitor, bundle OTA, commandes native-update, signature bundle]
 last_update:
-  date: 2026-05-11
+  date: 2026-12-08
   author: Native Update team
 ---
 
@@ -25,7 +25,7 @@ Une installation globale n’est pas nécessaire. Dès que `native-update` figur
 | Vérifier avec une clé publique | [`bundle verify`](./bundle-verify) | Quitte avec `1` si la signature est invalide. |
 | Téléverser et publier sur le service hébergé | [`deploy`](./deploy) | Pourcentage de diffusion et attente du traitement. |
 | Servir localement des fichiers préparés | [`server start`](./server-start) | Inspection locale ; ce serveur n’implémente pas le backend d’appareil v5. |
-| Afficher les statistiques d’un serveur avec `/api/stats` | [`monitor`](./monitor) | Interroge cette route toutes les 5 secondes. |
+| Lire une fois les statistiques d’un backend qui sert `/api/stats` | [`monitor`](./monitor) | Une lecture, puis fin. |
 | Créer une ébauche Express, Firebase ou Vercel | [`backend create`](./backend-create) | Point de départ à compléter, pas un service prêt à publier. |
 
 ## Installer la CLI
@@ -84,7 +84,7 @@ Les chemins d’erreur connus affichent un message lisible avant `process.exit(1
 
 ## Sortie de la CLI
 
-Les lignes de statut portent un pictogramme coloré : `🔨` pour la création, `🔏` pour la signature, `🔍` pour la vérification, `🔑` pour les clés, `🚀` pour le serveur ou l’initialisation, `📊` pour la surveillance. Une réussite se termine par `✅`, souvent suivie d’une prochaine étape ; un échec écrit `❌` sur `stderr`. `server start` et `monitor` continuent à tourner jusqu’à `Ctrl+C`.
+Les lignes de statut portent un pictogramme coloré : `🔨` pour la création, `🔏` pour la signature, `🔍` pour la vérification, `🔑` pour les clés, `🚀` pour le serveur ou l’initialisation, `📊` pour la surveillance. Une réussite se termine par `✅`, souvent suivie d’une prochaine étape ; un échec écrit `❌` sur `stderr`. `server start` continue à tourner jusqu’à `Ctrl+C` ; `monitor` lit une fois, puis se termine.
 
 ## Emplacements initiaux
 
@@ -118,7 +118,7 @@ Oui pour la lecture seule, comme `bundle verify` et `monitor`. Évitez de lancer
 
 ### La CLI envoie-t-elle des données sans action de ma part ?
 
-Elle n’a ni télémétrie ni vérification automatique de version. `deploy` téléverse vers l’API configurée et `monitor --server <url>` interroge le serveur demandé. `bundle create` ne fait aucun appel réseau.
+Elle n’a ni télémétrie ni vérification automatique de version. `deploy` téléverse vers l’API configurée et `monitor --server <url>` lit une seule fois l’URL fournie. `bundle create` ne fait aucun appel réseau.
 
 ### Quelle version de Node faut-il ?
 

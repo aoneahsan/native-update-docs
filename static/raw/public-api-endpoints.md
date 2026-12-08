@@ -166,7 +166,7 @@ filter.
 
 ### `POST /apps/{app}/builds` — upload
 
-Always queued. Returns **202** with a job to poll — see
+Always queued. Returns **202** with a job to follow — see
 [Queued jobs](/public-api/async-jobs).
 
 ```bash

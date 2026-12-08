@@ -4,7 +4,7 @@ title: "CLI — deploy اور remote کمانڈز"
 description: "Access token سے CI یا terminal پر بنڈل شائع کریں؛ deploy، apps، builds، jobs اور token کی کمانڈز۔"
 keywords: [native-update deploy, ota ci deploy, native-update cli access token, promote build cli, rollout cli]
 last_update:
-  date: 2026-11-20
+  date: 2026-12-08
   author: Native Update team
 ---
 
@@ -77,7 +77,7 @@ Tag اپنے اصل version سے **نیچے** مرتب ہوتا ہے (`1.16.1-nu
 
 ### CI میں ہمیشہ `--wait` رکھیں
 
-Uploads قطار میں جاتے ہیں۔ `--wait` نہ ہو تو بنڈل **قبول** ہوتے ہی کمانڈ کامیاب بند ہو جاتی ہے، چاہے processing بعد میں ناکام ہو۔ `--wait` job دیکھتا اور ناکامی پر exit code **1** دیتا ہے۔
+Uploads قطار میں جاتے ہیں۔ `--wait` نہ ہو تو بنڈل **قبول** ہوتے ہی کمانڈ کامیاب بند ہو جاتی ہے، چاہے processing بعد میں ناکام ہو۔ `--wait` job کے سگنل سنتا اور ناکامی پر exit code **1** دیتا ہے۔
 
 ```yaml
 # .github/workflows/release.yml

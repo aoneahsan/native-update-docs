@@ -4,7 +4,7 @@ title: Public API — एंडपॉइंट
 description: सार्वजनिक मैनेजमेंट API के सभी रूट और curl उदाहरण—टोकन, ऐप, API कुंजी, हस्ताक्षर कुंजी, कीस्टोर, बिल्ड, अपलोड, प्रमोशन, रोलआउट, हटाना और जॉब।
 keywords: [native-update api endpoints, ota upload api, create app api, api key management api, signing key api, keystore backup api, promote build api, rollout api, curl native update]
 last_update:
-  date: 2026-07-23
+  date: 2026-12-08
   author: Native Update team
 ---
 
@@ -168,7 +168,7 @@ curl -H "Authorization: Bearer $NATIVE_UPDATE_TOKEN" \
 
 ### `POST /apps/{app}/builds` — अपलोड
 
-हमेशा कतार में जाता है। पूछने योग्य जॉब के साथ **202** लौटता है; [कतार वाले जॉब](/public-api/async-jobs) देखें।
+हमेशा कतार में जाता है। एक जॉब के साथ **202** लौटता है, जिसकी प्रगति देखी जा सकती है; [कतार वाले जॉब](/public-api/async-jobs) देखें।
 
 ```bash
 curl -X POST \

@@ -1,10 +1,10 @@
 ---
 sidebar_position: 3
 title: API publique — Tâches en attente
-description: "Les téléversements renvoient 202 avec un identifiant de tâche. Suivez son cycle de vie et traitez les échecs de préparation."
-keywords: [Native Update tâches asynchrones, 202 accepted, état tâche, déploiement CI]
+description: "Les téléversements renvoient 202 avec un identifiant de tâche. Suivez son cycle de vie sans interroger à intervalle fixe et traitez les échecs de préparation."
+keywords: [Native Update tâches asynchrones, 202 accepted, signal d’état de tâche, déploiement CI]
 last_update:
-  date: 2026-07-16
+  date: 2026-12-08
   author: Native Update team
 ---
 
@@ -27,7 +27,7 @@ Une réponse 202 signifie que le serveur a reçu votre bundle. La version existe
 
 Ne considérez donc jamais 202 comme une publication réussie. Suivez la tâche jusqu’à son résultat.
 
-## Consulter la tâche
+## La lire, puis écouter
 
 ```bash
 curl -H "Authorization: Bearer $NATIVE_UPDATE_TOKEN" \
@@ -45,18 +45,22 @@ curl -H "Authorization: Bearer $NATIVE_UPDATE_TOKEN" \
   "error": null,
   "queued_at": "2026-07-16T09:00:00+00:00",
   "started_at": "2026-07-16T09:00:03+00:00",
-  "finished_at": "2026-07-16T09:00:12+00:00"
+  "finished_at": "2026-07-16T09:00:12+00:00",
+  "live": { "socket": "wss://<ref>.supabase.co/realtime/v1/websocket", "key": "sb_publishable_…",
+            "topic": "u:…", "event": "signal", "kind": "jobs" }
 } }
 ```
 
 | État | Sens | Action |
 |---|---|---|
-| `pending` | En attente, pas encore commencée | Continuer à consulter |
-| `processing` | Signature et stockage en cours | Continuer à consulter |
+| `pending` | En attente, pas encore commencée | Attendre le signal suivant |
+| `processing` | Signature et stockage en cours | Attendre le signal suivant |
 | `completed` | **Disponible.** `result` contient la version | Arrêter : réussite |
 | `failed` | Toutes les tentatives ont échoué ; `error` explique pourquoi | Arrêter : faire échouer la compilation |
 
-Consultez l’état environ toutes les 5 secondes. Le traitement prend généralement bien moins d’une minute ; le worker récupère les tâches chaque minute, laissez donc un peu de marge avant de conclure à un problème. Arrêtez-vous à `completed` ou `failed` : ces états sont finaux.
+`live` indique où le service annonce les changements de cette tâche : un sujet Supabase Realtime Broadcast propre à votre compte. Rejoignez `realtime:<topic>` sur `socket` avec `key` (une clé publiable qui n’ouvre que des sujets de signal publics), lisez la tâche une fois après la connexion, puis à chaque `signal` dont `kind` vaut `"jobs"`. Le message dit seulement « relisez » ; la réponse, c’est la lecture de la tâche. Le traitement prend généralement bien moins d’une minute. Arrêtez-vous à `completed` ou `failed` : ces états sont finaux.
+
+`live` vaut `null` lorsque votre jeton appartient à un autre compte que celui qui a lancé la tâche, ou lorsque le serveur n’envoie aucun signal (un backend auto-hébergé sans Realtime). Lisez alors la tâche à intervalles croissants — 2 s, 4 s, jusqu’à 30 s — avec une limite de temps, comme la boucle shell ci-dessous.
 
 ## En cas d’échec
 
@@ -76,32 +80,34 @@ Utilisez `--wait` et fiez-vous au code de sortie :
 export NATIVE_UPDATE_TOKEN=${{ secrets.NATIVE_UPDATE_TOKEN }}
 
 npx native-update deploy ./dist \
-  --app com.example.app \
+  --app 550e8400-e29b-41d4-a716-446655440000 \
   --version 1.2.0 \
   --wait
 ```
 
-`--wait` consulte l’état jusqu’à la fin : la commande sort avec 0 pour `completed` et 1 pour `failed`. Sans cet indicateur, elle se termine dès l’acceptation du téléversement, et un échec ultérieur pourrait paraître réussi.
+`--wait` rejoint le sujet `live` de la tâche, relit la tâche à chaque signal, puis sort avec 0 pour `completed` et 1 pour `failed`. Si la machine CI ne peut pas joindre le socket, la commande lit à intervalles croissants, avec la même limite de dix minutes. Sans cet indicateur, elle se termine dès l’acceptation du téléversement, et un échec ultérieur pourrait paraître réussi.
 
-Si vous écrivez votre propre client, suivez la même forme :
+Vous écrivez votre propre client en shell, sans WebSocket ? Lisez à intervalles croissants et abandonnez à une limite de temps :
 
 ```bash
 JOB=$(curl -sf -X POST -H "Authorization: Bearer $NATIVE_UPDATE_TOKEN" \
   -F "file=@./bundle.zip" -F "version=1.2.0" -F "channel=production" \
-  "$NU/apps/com.example.app/builds" | jq -r '.data.job_id')
+  "$NU/apps/550e8400-e29b-41d4-a716-446655440000/builds" | jq -r '.data.job_id')
 
+gap=2; deadline=$(( $(date +%s) + 600 ))
 while :; do
   STATUS=$(curl -sf -H "Authorization: Bearer $NATIVE_UPDATE_TOKEN" \
     "$NU/jobs/$JOB" | jq -r '.data.status')
   case "$STATUS" in
     completed) echo "live"; break ;;
     failed)    echo "release failed"; exit 1 ;;
-    *)         sleep 5 ;;
   esac
+  [ "$(date +%s)" -ge "$deadline" ] && { echo "timed out"; exit 1; }
+  sleep "$gap"; gap=$(( gap * 2 > 30 ? 30 : gap * 2 ))
 done
 ```
 
-Donnez une limite de temps à la boucle. Une tâche qui ne se termine jamais doit faire échouer la chaîne CI, pas la bloquer sans fin.
+Gardez la limite. Une tâche qui ne se termine jamais doit faire échouer la chaîne CI, pas la bloquer sans fin.
 
 ## Visibilité
 

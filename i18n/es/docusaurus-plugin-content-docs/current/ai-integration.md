@@ -351,7 +351,7 @@ La especificación [OpenAPI 3.1](https://nativeupdate-docs.aoneahsan.com/openapi
 
 ### Subida: `202` ahora, publicación al completar
 
-Firmar y almacenar lleva tiempo, por eso la subida siempre entra en cola. Recibe un ID de trabajo; consulte su estado hasta `completed` o `failed`.
+Firmar y almacenar lleva tiempo, por eso la subida siempre entra en cola. Recibe un ID de trabajo; lea el trabajo hasta que llegue a `completed` o `failed`. Su respuesta incluye un bloque `live` que indica dónde anuncia el servicio cada cambio, de modo que un cliente escucha en lugar de leer a intervalos fijos.
 
 ```bash
 # 1. Upload → 202
@@ -373,9 +373,17 @@ curl -X POST \
 ```
 
 ```bash
-# 2. Poll until status is "completed" or "failed"
+# 2. Read the job: once now, then again after each signal its `live` block announces
 curl -H "Authorization: Bearer $NATIVE_UPDATE_TOKEN" \
   https://nativeupdatebe.aoneahsan.com/api/public/v1/jobs/01hq2xk8...
+```
+
+```json
+{ "data": {
+  "status": "processing",
+  "live": { "socket": "wss://<ref>.supabase.co/realtime/v1/websocket", "key": "sb_publishable_…",
+            "topic": "u:…", "event": "signal", "kind": "jobs" }
+} }
 ```
 
 ```json
@@ -385,7 +393,7 @@ curl -H "Authorization: Bearer $NATIVE_UPDATE_TOKEN" \
 } }
 ```
 
-`202` significa **aceptado**, no publicado. Mientras el trabajo esté `processing`, los dispositivos no ven el paquete. Si falla, lea `error`; no se publica y se avisa al propietario por correo. Consulte cada unos cinco segundos; normalmente termina en menos de un minuto.
+`202` significa **aceptado**, no publicado. Mientras el trabajo esté `processing`, los dispositivos no ven el paquete. Si falla, lea `error`; no se publica y se avisa por correo a la persona propietaria. `live` es un canal de Supabase Realtime Broadcast: únase a `realtime:<topic>` con la clave publicable `key`, lea el trabajo una vez después de unirse y otra vez con cada `signal` cuyo `kind` sea `jobs`. El mensaje es solo un aviso; la respuesta es la lectura del trabajo. `live` es `null` para un token de otra cuenta o un servidor sin señales: en ese caso, lea a intervalos crecientes (2 s, 4 s… 30 s). Normalmente termina en menos de un minuto, y `npx native-update jobs status <id> --wait` hace todo esto por usted.
 
 ### Equivalentes de CLI
 

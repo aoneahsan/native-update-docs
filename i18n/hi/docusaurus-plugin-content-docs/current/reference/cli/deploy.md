@@ -4,7 +4,7 @@ title: CLI — deploy और दूरस्थ कमांड
 description: एक्सेस टोकन से रिलीज़ भेजें, ऐप और बिल्ड देखें, चैनल बदलें, rollout नियंत्रित करें, job स्थिति और टोकन अधिकार जाँचें।
 keywords: [native-update deploy, ota ci deploy, native-update cli access token, promote build cli, rollout cli]
 last_update:
-  date: 2026-11-20
+  date: 2026-12-08
   author: Native Update team
 ---
 
@@ -77,7 +77,7 @@ npx native-update ota-tag --app 550e8400-e29b-41d4-a716-446655440000            
 
 ### CI में हमेशा `--wait` दें
 
-अपलोड queue में जाता है। `--wait` न हो तो बंडल *स्वीकार* होते ही कमांड सफल बंद हो सकती है, भले प्रोसेसिंग बाद में असफल हो। `--wait` job जाँचकर विफलता पर exit code `1` देता है।
+अपलोड queue में जाता है। `--wait` न हो तो बंडल *स्वीकार* होते ही कमांड सफल बंद हो सकती है, भले प्रोसेसिंग बाद में असफल हो। `--wait` job को सुनता है और विफलता पर exit code `1` देता है।
 
 ```yaml
 # .github/workflows/release.yml

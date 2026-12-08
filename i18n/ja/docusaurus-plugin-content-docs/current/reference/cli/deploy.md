@@ -4,7 +4,7 @@ title: CLI — deploy とリモート操作
 description: アクセストークンを使って端末や CI からバンドルを配布する deploy、apps、builds、jobs、token コマンドを説明します。
 keywords: [native-update deploy, OTA CI 配布, CLI アクセストークン, ビルド昇格, 段階的配信]
 last_update:
-  date: 2026-11-20
+  date: 2026-12-08
   author: Native Update team
 ---
 
@@ -79,7 +79,7 @@ npx native-update ota-tag --app 550e8400-e29b-41d4-a716-446655440000            
 
 ### CI では `--wait` を使う
 
-アップロードはキューに入るため、`--wait` を省くとバンドルが**受理**された時点でコマンドが終了します。その後に処理が失敗しても CI が成功と見なすおそれがあります。`--wait` を指定するとジョブを確認し、処理が失敗した場合は終了コード **1** を返します。
+アップロードはキューに入るため、`--wait` を省くとバンドルが**受理**された時点でコマンドが終了します。その後に処理が失敗しても CI が成功と見なすおそれがあります。`--wait` を指定するとジョブを待ち受け、処理が失敗した場合は終了コード **1** を返します。
 
 ```yaml
 # .github/workflows/release.yml
@@ -144,7 +144,7 @@ npx native-update builds delete 550e8400-e29b-41d4-a716-446655440000 42 --yes
 npx native-update jobs status 01hq2xk8… --wait
 ```
 
-アップロードジョブを確認します。`--wait` を指定すると完了まで待ち、失敗時には終了コード 1 を返します。`--wait` なしで `deploy` したジョブの確認にも使えます。
+アップロードジョブを表示します。`--wait` を指定すると完了まで待ち、失敗時には終了コード 1 を返します。`--wait` なしで `deploy` したジョブの確認にも使えます。
 
 ## 終了コード
 

@@ -4,7 +4,7 @@ title: Public API — Overview
 description: Manage your apps, builds, and releases over HTTP with a personal access token. Deploy from CI, a script, or an AI agent — the same things the dashboard does.
 keywords: [native-update public api, access token, ota deploy api, ci deploy capacitor, native update rest api]
 last_update:
-  date: 2026-11-22
+  date: 2026-12-08
   author: Native Update team
 ---
 
@@ -136,7 +136,7 @@ Exceeding either returns **429** with a `Retry-After` header.
 ## Next
 
 - [Endpoints](/public-api/endpoints) — every route, with curl examples
-- [Queued jobs](/public-api/async-jobs) — why uploads return 202, and how to poll
+- [Queued jobs](/public-api/async-jobs) — why uploads return 202, and how to hear a job finish
 - [OpenAPI spec](https://nativeupdate-docs.aoneahsan.com/openapi/public-api.json) — machine-readable; the backend also
   serves the document it generates from its own routes at
   [`openapi.json`](https://nativeupdatebe.aoneahsan.com/api/public/v1/openapi.json)

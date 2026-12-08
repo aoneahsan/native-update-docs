@@ -4,7 +4,7 @@ title: server start — स्थानीय जाँच सर्वर
 description: native-update server start से बने बंडल और मेटाडेटा को देखने का Express सर्वर चलता है। यह v5 डिवाइस अपडेट अनुबंध लागू नहीं करता।
 keywords: [native-update server start, local ota dev server, capacitor update test server, native-update express dev]
 last_update:
-  date: 2026-05-11
+  date: 2026-12-08
   author: Native Update team
 ---
 
@@ -124,7 +124,7 @@ curl 'http://localhost:3000/api/latest?channel=production'
 
 ## बंद करना
 
-`Ctrl+C` दबाएँ। Express `SIGINT` सँभालता है; `monitor` के विपरीत इस कमांड में अलग CLI signal handler नहीं है।
+`Ctrl+C` दबाएँ। इस कमांड में CLI का कोई signal handler नहीं है, इसलिए Node का डिफ़ॉल्ट व्यवहार प्रक्रिया बंद कर देता है और पोर्ट खाली हो जाता है।
 
 ## रखरखाव
 

@@ -4,7 +4,7 @@ title: CLI — Visão geral
 description: A CLI do native-update acompanha o pacote npm e configura projetos, gera chaves, cria, assina e verifica pacotes, inicia um servidor local, acompanha implantações e gera esqueletos de backend.
 keywords: [native-update cli, capacitor cli, ota bundle cli, native-update commands, bundle signing cli]
 last_update:
-  date: 2026-05-11
+  date: 2026-12-08
   author: Native Update team
 ---
 
@@ -25,7 +25,7 @@ Não é necessária uma instalação global. O executável vem no campo `bin` do
 | Verificar a assinatura com a chave pública | [`bundle verify`](./bundle-verify) | Encerra com código 1 se a assinatura for inválida. |
 | Enviar e publicar um pacote assinado | [`deploy`](./deploy) | Permite definir a porcentagem de distribuição e aguardar o processamento. |
 | Servir pacotes gerados localmente com Express | [`server start`](./server-start) | Para inspecionar arquivos e metadados; não é um backend v5 de atualização de dispositivos. |
-| Acompanhar estatísticas em `/api/stats` | [`monitor`](./monitor) | Consulta `/api/stats` a cada 5 segundos e exibe um painel no terminal. |
+| Ler uma vez as estatísticas de um backend que serve `/api/stats` | [`monitor`](./monitor) | Uma leitura e encerra. |
 | Gerar um esqueleto Express, Firebase ou Vercel | [`backend create`](./backend-create) | **Esqueleto, não solução pronta**; leia os avisos da página. |
 
 ## Instalação {#installing-the-cli}
@@ -94,7 +94,7 @@ Em produção, a CLI captura os erros e mostra uma mensagem legível antes de `p
 - **Estado:** linhas com emoji colorido: `🔨` criar, `🔏` assinar, `🔍` verificar, `🔑` chaves, `🚀` servidor/inicialização e `📊` monitoramento.
 - **Sucesso:** linha verde `✅`, muitas vezes seguida dos próximos passos.
 - **Falha:** linha vermelha `❌` em `stderr`; `<cmd> 2>error.log` captura apenas os erros.
-- **Comandos contínuos:** `server start` e `monitor` mostram um cabeçalho e continuam executando. Encerre com `Ctrl+C`; ambos tratam `SIGINT`.
+- **Comando contínuo:** `server start` mostra um cabeçalho e continua executando até você encerrar com `Ctrl+C`. O `monitor` lê uma vez e encerra.
 
 ## Locais padrão dos arquivos {#where-bundles-keys-and-configs-land-by-default}
 
@@ -128,7 +128,7 @@ Sim, para comandos somente de leitura, como `bundle verify` e `monitor`. Evite e
 
 ### A CLI envia dados automaticamente?
 
-Não há telemetria, análise de uso nem verificação automática de atualização. As chamadas de rede ocorrem nos comandos que você executa: `deploy` envia ao serviço hospedado configurado e `monitor --server <url>` consulta a URL fornecida. `bundle create` não usa a rede.
+Não há telemetria, análise de uso nem verificação automática de atualização. As chamadas de rede ocorrem nos comandos que você executa: `deploy` envia ao serviço hospedado configurado e `monitor --server <url>` lê a URL fornecida uma única vez. `bundle create` não usa a rede.
 
 ### Qual versão do Node é necessária?
 

@@ -4,7 +4,7 @@ title: CLI — deploy 与远程命令
 description: 使用访问令牌从 CI 或终端部署更新包，并管理应用、构建、灰度、作业和令牌信息。
 keywords: [native-update deploy, ota ci 部署, native-update cli 访问令牌, cli 推广构建, cli 灰度发布]
 last_update:
-  date: 2026-11-20
+  date: 2026-12-08
   author: Native Update team
 ---
 
@@ -77,7 +77,7 @@ npx native-update ota-tag --app 550e8400-e29b-41d4-a716-446655440000            
 
 ### CI 中始终使用 `--wait`
 
-上传会进入队列。如果不加 `--wait`，服务器一**接收**更新包，命令便退出；后续处理失败也可能让构建显示成功。加上 `--wait` 后，命令会轮询作业，处理失败时以退出码 **1** 结束。
+上传会进入队列。如果不加 `--wait`，服务器一**接收**更新包，命令便退出；后续处理失败也可能让构建显示成功。加上 `--wait` 后，命令会监听作业，处理失败时以退出码 **1** 结束。
 
 ```yaml
 # .github/workflows/release.yml
@@ -142,7 +142,7 @@ npx native-update builds delete 550e8400-e29b-41d4-a716-446655440000 42 --yes
 npx native-update jobs status 01hq2xk8… --wait
 ```
 
-轮询上传作业。`--wait` 会一直等待到作业结束，失败时退出码为 1；适用于此前没有使用 `--wait` 的部署。
+显示上传作业。`--wait` 会一直等待到作业结束，失败时退出码为 1；适用于此前没有使用 `--wait` 的部署。
 
 ## 退出码
 

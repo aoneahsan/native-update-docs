@@ -4,7 +4,7 @@ title: واجهة API العامة — نظرة عامة
 description: أدِر تطبيقاتك وحزمك وإصداراتك عبر HTTP باستخدام رمز وصول شخصي. انشر من نظام التكامل المستمر أو برنامج نصي أو وكيل AI، بالوظائف نفسها المتاحة في لوحة التحكم.
 keywords: [واجهة native-update العامة, رمز وصول, نشر ota عبر api, ci deploy capacitor]
 last_update:
-  date: 2026-11-22
+  date: 2026-12-08
   author: Native Update team
 ---
 
@@ -104,7 +104,7 @@ curl -H "Authorization: Bearer $NATIVE_UPDATE_TOKEN" \
 ## الخطوة التالية
 
 - [نقاط النهاية](/public-api/endpoints): كل المسارات مع أمثلة `curl`.
-- [المهام في قائمة الانتظار](/public-api/async-jobs): سبب استجابة الرفع برمز 202 وكيفية متابعة المهمة.
+- [المهام في قائمة الانتظار](/public-api/async-jobs): سبب استجابة الرفع برمز 202، وكيفية معرفة انتهاء المهمة.
 - [مواصفة OpenAPI](https://nativeupdate-docs.aoneahsan.com/openapi/public-api.json): وصف مقروء آليًا؛ ويقدم الخادم أيضًا المستند الذي يولّده من مساراته في [`openapi.json`](https://nativeupdatebe.aoneahsan.com/api/public/v1/openapi.json).
 - [أدوات المطورين](/developers): رموز الوصول وتطبيقات AI عبر MCP وخطافات الويب والدخول بخطوتين.
 - [دليل تكامل AI](/ai-integration): مرجع موجز لوكلاء البرمجة.

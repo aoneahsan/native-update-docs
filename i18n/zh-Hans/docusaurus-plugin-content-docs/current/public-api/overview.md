@@ -4,7 +4,7 @@ title: 公共 API 概览
 description: 使用个人访问令牌通过 HTTP 管理应用、构建和发布；可从 CI、脚本或 AI 代理执行与控制台相同的操作。
 keywords: [native-update 公共 api, 访问令牌, ota 部署 api, ci 部署 capacitor, native update rest api]
 last_update:
-  date: 2026-11-22
+  date: 2026-12-08
   author: Native Update team
 ---
 
@@ -104,7 +104,7 @@ curl -H "Authorization: Bearer $NATIVE_UPDATE_TOKEN" \
 ## 继续阅读
 
 - [端点](/public-api/endpoints)：所有路由及 curl 示例。
-- [队列作业](/public-api/async-jobs)：为何上传返回 202，以及如何轮询。
+- [队列作业](/public-api/async-jobs)：为何上传返回 202，以及如何得知作业结束。
 - [OpenAPI 规范](https://nativeupdate-docs.aoneahsan.com/openapi/public-api.json)：机器可读版本；后端也在 [`openapi.json`](https://nativeupdatebe.aoneahsan.com/api/public/v1/openapi.json) 提供从自身路由生成的文档。
 - [开发者](/developers)：访问令牌、MCP AI 应用、Webhook 和两步验证。
 - [AI 集成指南](/ai-integration)：面向编程代理的精简参考。

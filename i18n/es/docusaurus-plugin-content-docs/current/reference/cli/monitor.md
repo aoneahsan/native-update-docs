@@ -1,44 +1,79 @@
 ---
 sidebar_position: 8
-title: monitor — Consultar estadísticas desde la terminal
-description: native-update monitor consulta /api/stats cada cinco segundos y muestra la versión, el canal, las descargas y la actividad reciente.
-keywords: [native-update monitor, ota deployment dashboard, capacitor update stats cli, native-update terminal dashboard]
+title: monitor — Leer las estadísticas una vez
+description: "native-update monitor lee la ruta /api/stats de un backend que usted opera, muestra una vez la versión, el canal, las descargas, las instalaciones activas y la actividad reciente, y termina."
+keywords: [native-update monitor, estadísticas de despliegue ota, estadísticas de actualizaciones capacitor, backend propio native-update]
 last_update:
-  date: 2026-05-11
+  date: 2026-12-08
   author: Native Update team
 ---
 
-# `monitor` — Consultar estadísticas desde la terminal
+# `monitor` — Leer las estadísticas de su propio backend
 
-**`native-update monitor` consulta `/api/stats` de su backend cada cinco segundos.** Muestra versión y canal actuales, descargas totales y del día, instalaciones activas y actividad reciente. Solo hace solicitudes HTTP `GET` y escribe en la terminal; se detiene con `Ctrl+C`.
+**`native-update monitor` lee la ruta `/api/stats` de un backend que usted opera, muestra la versión y el canal actuales, las descargas totales y del día, las instalaciones activas y la actividad reciente, y termina.** Vuelva a ejecutarlo para obtener cifras nuevas.
 
-## Sintaxis y opciones
+Esa ruta la sirve usted, con el formato que se indica más abajo. El servicio alojado, `native-update server start` y las plantillas de `backend create` no tienen una ruta `/api/stats`; en el servicio alojado, el panel muestra estas cifras y se actualiza solo a medida que avanzan los paquetes y los trabajos.
+
+El comando solo lee: una solicitud HTTP `GET`, la salida en su terminal, código de salida `0` si todo sale bien y `1` ante cualquier fallo.
+
+## Sintaxis
 
 ```bash
 npx native-update monitor --server <url> [options]
 ```
 
-| Opción | Obligatoria | Predeterminado | Función |
+## Opciones
+
+| Opción | Obligatoria | Predeterminado | Descripción |
 |---|---|---|---|
-| `-s, --server <url>` | Sí | Ninguno | URL base; el CLI añade `/api/stats` y consulta cada cinco segundos. |
-| `-k, --key <key>` | No | Ninguno | Envía `Authorization: Bearer <key>` si el servidor protege la ruta. |
-| `-h, --help` | No | — | Muestra la ayuda. |
+| `-s, --server <url>` | **Sí** | — | URL base del backend. El comando añade `/api/stats`. |
+| `-k, --key <key>` | No | — | Clave de API, enviada como `Authorization: Bearer <key>`. Necesaria si su backend protege `/api/stats`. |
+| `-h, --help` | — | — | Muestra la ayuda y termina. |
 
 ## Ejemplos
 
+### Un backend en su máquina
+
 ```bash
 npx native-update monitor --server http://localhost:3000
+```
 
+### Un backend de producción protegido
+
+```bash
 npx native-update monitor \
   --server https://updates.example.com \
   --key "$NATIVE_UPDATE_API_KEY"
 ```
 
-El servidor incluido en `native-update server start` **no implementa** `/api/stats`; `monitor` está pensado para otro backend que sí la exponga. Solo envía el encabezado de autorización cuando pasa `--key`.
+El encabezado `Authorization: Bearer …` solo se envía cuando se pasa `--key`.
 
-## Datos mostrados
+## Qué muestra
 
-En cada respuesta correcta, el CLI limpia la terminal y presenta un panel con la hora, última versión, canal, descargas totales y del día, instalaciones activas y actividades recientes. Los valores proceden directamente de su backend. Una respuesta de ejemplo:
+```
+📊 Update statistics — 12/8/2026, 2:35:22 PM
+──────────────────────────────────────────────────
+
+Current version:
+  Latest: 1.4.0
+  Channel: production
+
+Downloads:
+  Total: 12847
+  Today: 1203
+  Active installs: 9512
+
+Recent activity:
+  14:35:18 - downloaded (1.4.0)
+  14:34:55 - applied (1.4.0)
+  14:34:30 - rolled-back (1.3.9 -> 1.3.8)
+```
+
+Las cifras, el canal y la actividad son los que devuelve su backend. El bloque de actividad reciente solo aparece cuando la lista tiene entradas.
+
+## Formato de la respuesta de `/api/stats`
+
+Todos los campos son opcionales: una versión ausente aparece como `N/A`, un canal ausente como `production` y un contador ausente como `0`.
 
 ```json
 {
@@ -55,24 +90,25 @@ En cada respuesta correcta, el CLI limpia la terminal y presenta un panel con la
 }
 ```
 
-Todos los campos son opcionales; los ausentes aparecen como `N/A` o `0`. Un backend de producción que quiera ofrecer esta función debe implementar la ruta además del contrato de actualización.
+## Por qué lee una sola vez
 
-## Frecuencia y fallos
+Hasta la versión 5.0.3, `monitor` volvía a consultar cada cinco segundos. Un temporizador llega tarde hasta en todo su intervalo y le cuesta a cada terminal abierta durante todo el día; por eso, desde la versión 5.0.4, el comando lee una sola vez. Si quiere cifras que cambien a medida que ocurren las publicaciones, el panel alojado vuelve a leer en el momento en que el servicio anuncia un cambio.
 
-La primera consulta ocurre inmediatamente y, en un servidor sano, el panel aparece en torno a un segundo después. La frecuencia posterior es fija: cinco segundos, sin opción para cambiarla. Los fallos muestran `Failed to fetch stats (N/5): <reason>`; una respuesta correcta reinicia el contador. Tras **cinco fallos consecutivos**, imprime `Giving up after 5 consecutive failures.` y termina con código `1`. `SIGINT` y `SIGTERM` detienen el indicador y el intervalo antes de terminar con `0`.
+## Errores frecuentes
 
-| Error | Motivo | Acción |
+| Error | Causa | Solución |
 |---|---|---|
-| `--server URL is required` | Falta la URL. | Pase `--server https://your-backend.example.com`. |
-| `fetch failed` | Red, DNS, servidor o TLS. | Compruebe la URL con `curl` desde la misma máquina. |
-| `Server returned 401` | Falta `--key` o la clave es incorrecta. | Proporcione la clave aceptada por ese backend. |
-| `Server returned 404` | El backend no expone `/api/stats`. | Implemente la ruta o no use `monitor`. |
-| `Server returned 500` | Fallo del backend. | Revise sus registros. |
-| Cinco fallos seguidos | No hubo recuperación. | Corrija el motivo y vuelva a ejecutar el comando. |
+| `Error: --server URL is required` | Falta `--server`. | Páselo: `--server https://your-backend.example.com`. |
+| `<url> has no /api/stats route.` | El backend respondió 404. El servicio alojado, `server start` y las plantillas de `backend create` no tienen esa ruta. | Sirva la ruta desde su backend o use el panel alojado. |
+| `Could not read the statistics: fetch failed` | Error de red, fallo de DNS, servidor inalcanzable o fallo de TLS. | Revise la URL; pruébela con `curl` desde la misma máquina. |
+| `Could not read the statistics: the server answered 401` | El backend exige una clave y `--key` falta o es incorrecta. | Pase `--key <api-key>`. |
+| `Could not read the statistics: the server answered 500` | Error del backend. | Revise los registros del backend. |
 
-## Límites
+## Notas y límites
 
-El CLI consulta cada cinco segundos; no usa webhooks ni SSE, de modo que las cifras pueden tener hasta cinco segundos de retraso. Solo consulta `/api/stats`; no puede cambiar la ruta ni filtrar por canal desde el CLI. Para estadísticas de un canal concreto, el backend debe ofrecer el filtro. `NO_COLOR=1` quita los colores; no existe modo sin interfaz interactiva porque se usa `console.clear()` entre consultas. Para registrar cifras, consulte la ruta directamente con `curl` desde su propio sistema de operaciones.
+- **Una sola ruta.** El CLI solo lee `/api/stats`; ninguna opción cambia la ruta.
+- **Sin filtros.** Para cifras por canal, su backend debe aceptar un filtro como `/api/stats?channel=staging`; el CLI no tiene opción `--channel`.
+- **Color.** Defina `NO_COLOR=1` para una salida sin colores.
 
 ## Mantenimiento
 

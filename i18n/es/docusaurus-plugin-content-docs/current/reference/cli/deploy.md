@@ -4,7 +4,7 @@ title: CLI — deploy y comandos remotos
 description: Publique un bundle desde CI o su terminal con un token de acceso; gestione aplicaciones, versiones y trabajos.
 keywords: [native-update deploy, ota ci deploy, native-update cli access token, promote build cli, rollout cli]
 last_update:
-  date: 2026-11-20
+  date: 2026-12-08
   author: Native Update team
 ---
 
@@ -79,7 +79,7 @@ Si no indica `--version` y la versión de `package.json` no supera la nativa, el
 
 ### Use `--wait` en CI
 
-La carga entra en una cola. Sin `--wait`, el comando termina cuando se **acepta** el archivo, incluso si falla su procesamiento. Con `--wait`, espera el trabajo y termina con código `1` si falla.
+La carga entra en una cola. Sin `--wait`, el comando termina cuando se **acepta** el archivo, incluso si falla su procesamiento. Con `--wait`, escucha el trabajo y termina con código `1` si falla.
 
 ```yaml
 # Ejemplo de paso de CI
@@ -125,7 +125,7 @@ npx native-update builds delete 550e8400-e29b-41d4-a716-446655440000 42 --yes
 npx native-update jobs status 01hq2xk8… --wait
 ```
 
-Consulta un trabajo de carga. `--wait` espera el resultado y termina con `1` si falla; sirve cuando `deploy` se ejecutó sin esa opción.
+Muestra un trabajo de carga. `--wait` espera el resultado y termina con `1` si falla; sirve cuando `deploy` se ejecutó sin esa opción.
 
 ## Códigos de salida
 

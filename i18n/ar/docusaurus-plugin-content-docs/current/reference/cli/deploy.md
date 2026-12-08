@@ -4,7 +4,7 @@ title: CLI — النشر والأوامر البعيدة
 description: انشر حزمة من CI أو الطرفية برمز وصول، وأدرج التطبيقات والبناءات وعدّل القنوات ونسب الإطلاق وحالة المهام.
 keywords: [native-update deploy, ota ci deploy, native-update cli access token, promote build cli, rollout cli]
 last_update:
-  date: 2026-11-20
+  date: 2026-12-08
   author: Native Update team
 ---
 
@@ -79,7 +79,7 @@ npx native-update ota-tag --app 550e8400-e29b-41d4-a716-446655440000            
 
 ### استخدم `--wait` دائمًا في CI
 
-تدخل الملفات المرفوعة قائمة معالجة. من دون `--wait` يخرج الأمر بمجرد **قبول** الحزمة، وقد يبدو إصدار فاشل ناجحًا. مع `--wait` يتابع المهمة ويخرج بالرمز **1** إذا فشلت المعالجة.
+تدخل الملفات المرفوعة قائمة معالجة. من دون `--wait` يخرج الأمر بمجرد **قبول** الحزمة، وقد يبدو إصدار فاشل ناجحًا. مع `--wait` يستمع إلى إشارات المهمة ويخرج بالرمز **1** إذا فشلت المعالجة.
 
 ```yaml
 # .github/workflows/release.yml
@@ -144,7 +144,7 @@ npx native-update builds delete 550e8400-e29b-41d4-a716-446655440000 42 --yes
 npx native-update jobs status 01hq2xk8… --wait
 ```
 
-يتابع مهمة رفع. ينتظر `--wait` اكتمالها ويخرج بالرمز 1 عند الفشل؛ يفيد إذا شغّلت `deploy` دون `--wait`.
+يعرض مهمة رفع. ينتظر `--wait` حتى تنتهي ويخرج بالرمز 1 عند الفشل؛ ويفيد عند تشغيل `deploy` دون `--wait`.
 
 ## رموز الخروج
 

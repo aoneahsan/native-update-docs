@@ -4,7 +4,7 @@ title: CLI 概览
 description: native-update CLI 随 npm 软件包提供，可初始化项目、生成密钥、创建并签署更新包、验证签名、部署版本及检查后端。
 keywords: [native-update cli, capacitor cli, ota 更新包 cli, native-update 命令, 更新包签名 cli]
 last_update:
-  date: 2026-05-11
+  date: 2026-12-08
   author: Native Update team
 ---
 
@@ -25,7 +25,7 @@ last_update:
 | 使用公钥验证签名 | [`bundle verify`](./bundle-verify) | 签名无效时退出码为 1，适合 CI |
 | 将签名包上传并发布到托管后端 | [`deploy`](./deploy) | 支持灰度比例和等待处理完成 |
 | 运行提供本地更新包的小型 Express 服务器 | [`server start`](./server-start) | 仅供检查文件和元数据，不是 v5 设备更新后端 |
-| 观察实现 `/api/stats` 的后端统计 | [`monitor`](./monitor) | 每 5 秒轮询，并在终端显示 |
+| 一次性读取实现 `/api/stats` 的后端统计 | [`monitor`](./monitor) | 读取一次后退出 |
 | 生成 Express、Firebase 或 Vercel 后端骨架 | [`backend create`](./backend-create) | **只是骨架，不能直接用于生产**；参见该页说明 |
 
 ## 安装 CLI
@@ -94,7 +94,7 @@ npx native-update bundle verify ./update-bundles/bundle-1.4.0-*.signed.zip --key
 - **状态行**用彩色表情前缀区分：`🔨` 创建、`🔏` 签名、`🔍` 验证、`🔑` 密钥、`🚀` 服务器或初始化、`📊` 监控。
 - **成功**以绿色 `✅` 行结束，通常附有「后续步骤」。
 - **失败**以写向 `stderr` 的红色 `❌` 行结束；`<cmd> 2>error.log` 只会捕获错误输出。
-- **持续运行的命令**（`server start`、`monitor`）会打印标题并继续运行；按 `Ctrl+C` 停止，它们会正常处理 `SIGINT`。
+- **持续运行的命令**：`server start` 会打印标题并持续运行，直到您按 `Ctrl+C` 停止。`monitor` 读取一次后即退出。
 
 ## 默认文件位置
 
@@ -128,7 +128,7 @@ npx native-update bundle verify ./update-bundles/bundle-1.4.0-*.signed.zip --key
 
 ### CLI 会自行联网吗？
 
-CLI 没有遥测、分析或自动更新检测。只有您明确运行的命令才发出网络请求：`deploy` 上传到配置的托管 API；`monitor --server <url>` 轮询指定 URL。`bundle create` 不联网。
+CLI 没有遥测、分析或自动更新检测。只有您明确运行的命令才发出网络请求：`deploy` 上传到配置的托管 API；`monitor --server <url>` 只读取一次指定的 URL。`bundle create` 不联网。
 
 ### 需要哪个 Node 版本？
 

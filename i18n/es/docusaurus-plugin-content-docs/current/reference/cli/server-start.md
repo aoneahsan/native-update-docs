@@ -4,7 +4,7 @@ title: server start — Servidor local de inspección
 description: native-update server start permite inspeccionar bundles y metadatos con Express; no implementa el contrato de consulta para dispositivos v5.
 keywords: [native-update server start, local ota dev server, capacitor update test server, native-update express dev]
 last_update:
-  date: 2026-05-11
+  date: 2026-12-08
   author: Native Update team
 ---
 
@@ -104,7 +104,7 @@ Use el servicio alojado o un backend propio con HTTPS, metadatos firmados y el [
 - No ofrece HTTPS; un proxy TLS por sí solo tampoco añade `/v1/updates/check`.
 - Solo conserva los archivos del disco: reiniciar no los borra, pero eliminar el directorio sí.
 
-`Ctrl+C` detiene Express mediante `SIGINT`. A diferencia de `monitor`, el CLI no instala un manejador propio para esta señal.
+`Ctrl+C` detiene el servidor. El CLI no instala ningún manejador de señales para este comando, así que el comportamiento predeterminado de Node termina el proceso y libera el puerto.
 
 ## Mantenimiento
 

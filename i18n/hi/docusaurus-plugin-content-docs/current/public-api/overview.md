@@ -4,7 +4,7 @@ title: Public API — परिचय
 description: निजी एक्सेस टोकन से HTTP पर ऐप, बिल्ड और रिलीज़ सँभालें। CI, स्क्रिप्ट या AI एजेंट से डैशबोर्ड वाले ही काम करें।
 keywords: [native-update public api, access token, ota deploy api, ci deploy capacitor, native update rest api]
 last_update:
-  date: 2026-11-22
+  date: 2026-12-08
   author: Native Update team
 ---
 
@@ -104,7 +104,7 @@ curl -H "Authorization: Bearer $NATIVE_UPDATE_TOKEN" \
 ## आगे पढ़ें
 
 - [एंडपॉइंट](/public-api/endpoints) — हर रूट और curl उदाहरण।
-- [कतार वाले जॉब](/public-api/async-jobs) — अपलोड 202 क्यों देता है और स्थिति कैसे पूछें।
+- [कतार वाले जॉब](/public-api/async-jobs) — अपलोड 202 क्यों देता है और जॉब पूरा होने की खबर कैसे मिलती है।
 - [OpenAPI विवरण](https://nativeupdate-docs.aoneahsan.com/openapi/public-api.json) — मशीन द्वारा पढ़ा जा सकता है; बैकएंड अपने रूट से बना दस्तावेज़ [`openapi.json`](https://nativeupdatebe.aoneahsan.com/api/public/v1/openapi.json) पर भी देता है।
 - [Developers](/developers) — एक्सेस टोकन, MCP से AI ऐप, वेबहुक और दो-चरण वाला साइन-इन।
 - [AI एकीकरण गाइड](/ai-integration) — कोडिंग एजेंटों के लिए छोटा संदर्भ।

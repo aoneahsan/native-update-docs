@@ -4,7 +4,7 @@ title: server start — локальный сервер для просмотр�
 description: native-update server start запускает локальный сервер Express для просмотра созданных пакетов и метаданных. Он не реализует контракт проверки обновлений SDK v5.
 keywords: [native-update server start, локальный сервер ota, просмотр пакетов capacitor, сервер express native-update]
 last_update:
-  date: 2026-05-11
+  date: 2026-12-08
   author: Native Update team
 ---
 
@@ -126,7 +126,7 @@ curl 'http://localhost:3000/api/latest?channel=production'
 
 ## Остановка сервера
 
-`Ctrl+C` — Express корректно завершает работу по `SIGINT`. Сам CLI не устанавливает для этой команды специальных обработчиков, в отличие от `monitor`.
+`Ctrl+C` останавливает сервер. CLI не устанавливает для этой команды обработчиков сигналов, поэтому процесс завершается штатным поведением Node и порт освобождается.
 
 ## Поддержка документации
 

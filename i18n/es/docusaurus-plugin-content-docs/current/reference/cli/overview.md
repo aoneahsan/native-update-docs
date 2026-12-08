@@ -4,7 +4,7 @@ title: CLI — Descripción general
 description: Comandos de native-update para configurar proyectos, crear y firmar bundles, publicar versiones, inspeccionar archivos y generar estructuras de backend.
 keywords: [native-update cli, capacitor cli, ota bundle cli, native-update commands, bundle signing cli]
 last_update:
-  date: 2026-05-11
+  date: 2026-12-08
   author: Native Update team
 ---
 
@@ -25,7 +25,7 @@ No necesita una instalación global. Si `native-update` figura en `package.json`
 | Verificar con clave pública | [`bundle verify`](./bundle-verify) | Termina con `1` si no coincide. |
 | Subir y publicar en el backend alojado | [`deploy`](./deploy) | Porcentaje de distribución y espera opcional al procesamiento. |
 | Servir bundles locales para inspección | [`server start`](./server-start) | **No** implementa el backend de consulta v5 para dispositivos. |
-| Consultar estadísticas `/api/stats` | [`monitor`](./monitor) | Actualiza la terminal cada cinco segundos. |
+| Leer una vez las estadísticas de un backend que sirve `/api/stats` | [`monitor`](./monitor) | Una lectura y termina. |
 | Generar archivos Express, Firebase o Vercel | [`backend create`](./backend-create) | Estructura ilustrativa que requiere implementación antes de publicar. |
 
 ## Instalación y ayuda
@@ -71,7 +71,7 @@ Después, use [`deploy`](./deploy) para el backend alojado o suba ZIP y `.sig` m
 
 Los comandos terminan con `0` si concluyen correctamente y con `1` ante argumentos inválidos, archivos ausentes, JSON erróneo, firma distinta o servidor inaccesible. Los errores controlados se explican en `stderr`. Un stack trace de Node en producción indica un fallo que merece informe.
 
-La salida usa indicadores como `🔨` para crear, `🔏` para firmar, `🔍` para verificar, `🔑` para claves, `🚀` para iniciar y `📊` para monitorizar. Un resultado correcto termina en `✅`; un fallo, en `❌` escrito en `stderr`. `server start` y `monitor` siguen activos hasta `Ctrl+C` y gestionan `SIGINT`.
+La salida usa indicadores como `🔨` para crear, `🔏` para firmar, `🔍` para verificar, `🔑` para claves, `🚀` para iniciar y `📊` para monitorizar. Un resultado correcto termina en `✅`; un fallo, en `❌` escrito en `stderr`. `server start` sigue activo hasta `Ctrl+C`; `monitor` lee una vez y termina.
 
 | Artefacto | Ubicación predeterminada | Cambio posible |
 |---|---|---|
@@ -94,7 +94,7 @@ Puede mover estos archivos. Al SDK solo le importa la URL desde la que el servid
 
 **¿Puedo ejecutar dos comandos a la vez?** Los de lectura, como `bundle verify` y `monitor`, sí. Evite ejecutar a la vez dos comandos que escriben en el mismo directorio (`bundle create`, `keys generate`): los nombres basados en la marca de tiempo podrían coincidir en el mismo milisegundo.
 
-**¿Llama a servidores sin que yo se lo pida?** No tiene telemetría ni consultas automáticas de actualización. Solo hacen solicitudes de red los comandos que elija: `deploy` sube a la API configurada y `monitor --server <url>` consulta esa URL. `bundle create` no usa la red.
+**¿Llama a servidores sin que yo se lo pida?** No tiene telemetría ni consultas automáticas de actualización. Solo hacen solicitudes de red los comandos que elija: `deploy` sube a la API configurada y `monitor --server <url>` lee esa URL una sola vez. `bundle create` no usa la red.
 
 **¿Qué versión de Node necesito?** Node 24.16 o posterior. El CLI usa ESM y `fetch`.
 

@@ -4,7 +4,7 @@ title: API pública — Visão geral
 description: Gerencie apps, builds e versões por HTTP com um token de acesso pessoal. Publique pelo CI, script ou agente de IA, com as mesmas ações do painel.
 keywords: [api pública native-update, token de acesso, api de publicação ota, publicação capacitor no ci, api rest native update]
 last_update:
-  date: 2026-11-22
+  date: 2026-12-08
   author: Native Update team
 ---
 
@@ -104,7 +104,7 @@ Ultrapassar um limite retorna **429** com o cabeçalho `Retry-After`.
 ## Próximos passos
 
 - [Endpoints](/public-api/endpoints) — todas as rotas, com exemplos curl.
-- [Trabalhos em fila](/public-api/async-jobs) — por que envios retornam 202 e como consultar o estado.
+- [Trabalhos em fila](/public-api/async-jobs) — por que envios retornam 202 e como saber quando o trabalho termina.
 - [Especificação OpenAPI](https://nativeupdate-docs.aoneahsan.com/openapi/public-api.json) — legível por máquina; o backend também disponibiliza o documento gerado a partir das próprias rotas em [`openapi.json`](https://nativeupdatebe.aoneahsan.com/api/public/v1/openapi.json).
 - [Desenvolvedores](/developers) — tokens de acesso, apps de IA via MCP, webhooks e verificação em duas etapas.
 - [Guia de integração com IA](/ai-integration) — referência resumida para agentes de programação.

@@ -367,7 +367,7 @@ curl -H "Authorization: Bearer $NATIVE_UPDATE_TOKEN" \
 
 ### अपलोड: अभी 202, थोड़ी देर में लाइव {#upload-202-now-live-in-a-moment}
 
-बंडल पर हस्ताक्षर करने और उसे रखने में अनुरोध को खुला रखने से अधिक समय लगता है, इसलिए अपलोड **हमेशा कतार में जाता है**। आपको job ID मिलती है; बिल्ड के लाइव होने तक उसकी स्थिति जाँचें।
+बंडल पर हस्ताक्षर करने और उसे रखने में अनुरोध को खुला रखने से अधिक समय लगता है, इसलिए अपलोड **हमेशा कतार में जाता है**। आपको job ID मिलती है; job को तब तक पढ़ें जब तक वह `completed` या `failed` न बताए। Job के जवाब में `live` ब्लॉक होता है, जो बताता है कि सेवा हर बदलाव की घोषणा कहाँ करती है, इसलिए क्लाइंट तय अंतराल पर पढ़ने के बजाय सुनता है।
 
 ```bash
 # 1. Upload → 202
@@ -389,9 +389,17 @@ curl -X POST \
 ```
 
 ```bash
-# 2. Poll until status is "completed" or "failed"
+# 2. Read the job: once now, then again after each signal its `live` block announces
 curl -H "Authorization: Bearer $NATIVE_UPDATE_TOKEN" \
   https://nativeupdatebe.aoneahsan.com/api/public/v1/jobs/01hq2xk8...
+```
+
+```json
+{ "data": {
+  "status": "processing",
+  "live": { "socket": "wss://<ref>.supabase.co/realtime/v1/websocket", "key": "sb_publishable_…",
+            "topic": "u:…", "event": "signal", "kind": "jobs" }
+} }
 ```
 
 ```json
@@ -401,7 +409,7 @@ curl -H "Authorization: Bearer $NATIVE_UPDATE_TOKEN" \
 } }
 ```
 
-**एजेंट: स्थिति जाँचें, अनुमान न लगाएँ।** `202` का मतलब *स्वीकार किया गया* है, *लाइव* नहीं। Job के `completed` होने तक बिल्ड `processing` रहता है और डिवाइस उसे नहीं देखते। `failed` पर `error` पढ़ें; बिल्ड लाइव नहीं होगा और मालिक को ईमेल भेजा जाएगा। लगभग हर 5 सेकंड में जाँचें; आम तौर पर काम एक मिनट से कम में पूरा होता है।
+**एजेंट: `completed` का इंतज़ार करें, अनुमान न लगाएँ।** `202` का मतलब *स्वीकार किया गया* है, *लाइव* नहीं। Job के `completed` होने तक बिल्ड `processing` रहता है और डिवाइस उसे नहीं देखते। `failed` पर `error` पढ़ें; बिल्ड लाइव नहीं होगा और मालिक को ईमेल भेजा जाएगा। `live` एक Supabase Realtime Broadcast चैनल है: publishable कुंजी `key` के साथ `realtime:<topic>` से जुड़ें, जुड़ने के बाद job एक बार पढ़ें और हर उस `signal` पर फिर पढ़ें जिसका `kind` `jobs` हो। संदेश केवल इशारा है; जवाब job को पढ़ने से मिलता है। किसी दूसरे खाते के टोकन या सिग्नल न भेजने वाले सर्वर के लिए `live` का मान `null` होता है: तब बढ़ते अंतराल पर पढ़ें (2 सेकंड, 4 सेकंड … 30 सेकंड)। आम तौर पर काम एक मिनट से कम में पूरा होता है, और `npx native-update jobs status <id> --wait` यह सब आपके लिए करता है।
 
 ### CLI में वही काम {#cli-equivalents}
 

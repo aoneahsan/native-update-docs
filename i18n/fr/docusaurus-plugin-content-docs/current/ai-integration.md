@@ -365,7 +365,7 @@ Spécification OpenAPI 3.1 : <https://nativeupdate-docs.aoneahsan.com/openapi/
 
 ### Envoi : 202 immédiatement, publication après traitement
 
-La signature et le stockage d’un bundle prennent du temps : chaque envoi est **mis en file**. La réponse contient un identifiant de tâche ; vérifiez-la jusqu’à publication ou échec.
+La signature et le stockage d’un bundle prennent du temps : chaque envoi est **mis en file**. La réponse contient un identifiant de tâche ; lisez la tâche jusqu’à `completed` ou `failed`. Sa réponse porte un bloc `live` qui indique où le service annonce chaque changement : un client écoute au lieu de relire à intervalle fixe.
 
 ```bash
 # 1. Envoi → 202
@@ -387,9 +387,17 @@ curl -X POST \
 ```
 
 ```bash
-# 2. Attendre « completed » ou « failed »
+# 2. Lire la tâche : une fois maintenant, puis après chaque signal annoncé par son bloc `live`
 curl -H "Authorization: Bearer $NATIVE_UPDATE_TOKEN" \
   https://nativeupdatebe.aoneahsan.com/api/public/v1/jobs/01hq2xk8...
+```
+
+```json
+{ "data": {
+  "status": "processing",
+  "live": { "socket": "wss://<ref>.supabase.co/realtime/v1/websocket", "key": "sb_publishable_…",
+            "topic": "u:…", "event": "signal", "kind": "jobs" }
+} }
 ```
 
 ```json
@@ -399,7 +407,7 @@ curl -H "Authorization: Bearer $NATIVE_UPDATE_TOKEN" \
 } }
 ```
 
-**Agents : vérifiez, ne supposez pas.** Un 202 signifie *accepté*, pas *en ligne*. Tant que la tâche ne renvoie pas `completed`, la version reste `processing` et les appareils ne la voient pas. Avec `failed`, lisez `error` ; la version n’est pas publiée et le propriétaire reçoit un courriel. Vérifiez environ toutes les cinq secondes ; le traitement prend habituellement moins d’une minute.
+**Agents : attendez `completed`, ne supposez rien.** Un 202 signifie *accepté*, pas *en ligne*. Tant que la tâche ne renvoie pas `completed`, la version reste `processing` et les appareils ne la voient pas. Avec `failed`, lisez `error` ; la version n’est pas publiée et le propriétaire reçoit un courriel. `live` est un canal Supabase Realtime Broadcast : rejoignez `realtime:<topic>` avec la clé publiable `key`, lisez la tâche une fois après la connexion, puis à chaque `signal` dont `kind` vaut `jobs`. Le message n’est qu’un signal ; la réponse, c’est la lecture de la tâche. `live` vaut `null` pour un jeton d’un autre compte ou un serveur sans signaux : lisez alors à intervalles croissants (2 s, 4 s … 30 s). Le traitement prend habituellement moins d’une minute, et `npx native-update jobs status <id> --wait` fait tout cela pour vous.
 
 ### Équivalents CLI
 
@@ -461,7 +469,7 @@ Chaque erreur a la même enveloppe :
 | 422 | `VERSION_NOT_NEWER`, `ALREADY_IN_CHANNEL`, `APP_LIMIT_REACHED`, `MAX_KEYS_REACHED`, `BUILD_NOT_READY`, `KEYSTORE_MUST_BE_ZIP` | Opération refusée : incrémenter la version, libérer une place ou fournir un ZIP, selon le code. |
 | 429 | `KEY_ACTION_RATE_LIMITED`, — | Limites de fréquence : 120 requêtes/minute, 30 envois/heure et limite par action de clé ; respecter `Retry-After`. |
 
-Un 404 ne signifie pas toujours « supprimé ». L’API masque volontairement les applications hors de la portée du jeton. Si un identifiant connu renvoie 404, vérifiez d’abord la liste de `GET /token`.
+Un 404 ne signifie pas toujours « supprimé ». L’API masque volontairement les applications hors de la portée du jeton. Si un identifiant connu renvoie 404, vérifiez d’abord la liste de `GET /token`.
 
 ## Configuration propre aux plateformes
 

@@ -367,7 +367,7 @@ curl -H "Authorization: Bearer $NATIVE_UPDATE_TOKEN" \
 
 ### アップロード: まず 202、公開は処理完了後
 
-バンドルの署名と保存には時間がかかるため、アップロードは**必ずキューに登録**されます。ジョブ ID を受け取り、ビルドが公開されるまで状態を確認してください。
+バンドルの署名と保存には時間がかかるため、アップロードは**必ずキューに登録**されます。ジョブ ID を受け取り、ジョブが `completed` か `failed` になるまで読み取ってください。ジョブの応答には `live` ブロックがあり、サービスが各変化を知らせる場所を示すので、クライアントは一定間隔で読み取らずに待ち受けられます。
 
 ```bash
 # 1. Upload → 202
@@ -389,9 +389,17 @@ curl -X POST \
 ```
 
 ```bash
-# 2. Poll until status is "completed" or "failed"
+# 2. Read the job: once now, then again after each signal its `live` block announces
 curl -H "Authorization: Bearer $NATIVE_UPDATE_TOKEN" \
   https://nativeupdatebe.aoneahsan.com/api/public/v1/jobs/01hq2xk8...
+```
+
+```json
+{ "data": {
+  "status": "processing",
+  "live": { "socket": "wss://<ref>.supabase.co/realtime/v1/websocket", "key": "sb_publishable_…",
+            "topic": "u:…", "event": "signal", "kind": "jobs" }
+} }
 ```
 
 ```json
@@ -401,7 +409,7 @@ curl -H "Authorization: Bearer $NATIVE_UPDATE_TOKEN" \
 } }
 ```
 
-**エージェントは状態を確認してください。** 202 は*受け付けた*ことを示し、*公開済み*ではありません。ジョブが `completed` を返すまでビルドは `processing` のままで、端末には見えません。`failed` なら `error` を読み取ってください。ビルドは公開されず、所有者へメールが送られます。約 5 秒間隔で確認します。通常、処理は 1 分より短い時間で終わります。
+**エージェントは `completed` を待ってください。** 202 は*受け付けた*ことを示し、*公開済み*ではありません。ジョブが `completed` を返すまでビルドは `processing` のままで、端末には見えません。`failed` なら `error` を読み取ってください。ビルドは公開されず、所有者へメールが送られます。`live` は Supabase Realtime Broadcast のチャネルです。公開可能キー `key` で `realtime:<topic>` に参加し、参加後にジョブを一度読み取り、`kind` が `jobs` の `signal` を受け取るたびにもう一度読み取ります。メッセージは合図にすぎず、答えはジョブを読み取った結果です。別アカウントのトークンや、シグナルを送らないサーバーでは `live` が `null` になります。その場合は間隔を広げながら（2 秒、4 秒…30 秒）読み取ってください。通常、処理は 1 分より短い時間で終わり、`npx native-update jobs status <id> --wait` がこれをすべて代わりに行います。
 
 ### 対応する CLI コマンド
 

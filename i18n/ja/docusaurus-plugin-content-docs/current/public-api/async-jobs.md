@@ -1,16 +1,16 @@
 ---
 sidebar_position: 3
 title: 公開API — キューに入るジョブ
-description: アップロードはジョブID付きの202を返します。ジョブの状態遷移、状態確認、処理失敗時の動作を説明します。
-keywords: [Native Updateの非同期ジョブ, 202 Accepted, ジョブ状態の確認, CI deploy wait, OTAビルド処理]
+description: "アップロードはジョブID付きの202を返します。ジョブの状態遷移、一定間隔で問い合わせずに完了を知る方法、処理失敗時の動作を説明します。"
+keywords: [Native Updateの非同期ジョブ, 202 Accepted, ジョブ状態のシグナル, CI deploy wait, OTAビルド処理]
 last_update:
-  date: 2026-07-16
+  date: 2026-12-08
   author: Native Update team
 ---
 
 # キューに入るジョブ
 
-バンドルのアップロードには、ハッシュ計算、アプリの鍵による署名、保存などの時間がかかります。遅い回線で大きなバンドルを送る間ずっとHTTPリクエストを開いているとタイムアウトするため、公開APIは**すべてのアップロードをキューに入れ**、状態を確認するためのジョブを返します。
+バンドルのアップロードには、ハッシュ計算、アプリの鍵による署名、保存などの時間がかかります。遅い回線で大きなバンドルを送る間ずっとHTTPリクエストを開いているとタイムアウトするため、公開APIは**すべてのアップロードをキューに入れ**、進行を追うためのジョブを返します。
 
 ```
 POST /apps/{app}/builds   →  202 Accepted
@@ -25,9 +25,9 @@ GET /jobs/{job_id}        →  pending → processing → completed
 
 ここを取り違えないでください。202はサーバーがバンドルを受け取ったことを示します。ビルドは直ちに`processing`状態で作成されますが、**端末にはまだ届きません**。更新確認では`active`のビルドだけが配信されます。ジョブが`completed`を返したときに公開されます。
 
-そのため、202を成功したリリースとして扱わず、ジョブの状態を確認してください。
+そのため、202を成功したリリースとして扱わず、ジョブの結果を待ってください。
 
-## 状態を確認する
+## 読み取ってから待ち受ける
 
 ```bash
 curl -H "Authorization: Bearer $NATIVE_UPDATE_TOKEN" \
@@ -45,18 +45,22 @@ curl -H "Authorization: Bearer $NATIVE_UPDATE_TOKEN" \
   "error": null,
   "queued_at": "2026-07-16T09:00:00+00:00",
   "started_at": "2026-07-16T09:00:03+00:00",
-  "finished_at": "2026-07-16T09:00:12+00:00"
+  "finished_at": "2026-07-16T09:00:12+00:00",
+  "live": { "socket": "wss://<ref>.supabase.co/realtime/v1/websocket", "key": "sb_publishable_…",
+            "topic": "u:…", "event": "signal", "kind": "jobs" }
 } }
 ```
 
 | 状態 | 意味 | 操作 |
 |---|---|---|
-| `pending` | キューに入り、未開始 | 状態確認を続ける |
-| `processing` | 署名と保存の処理中 | 状態確認を続ける |
+| `pending` | キューに入り、未開始 | 次のシグナルを待つ |
+| `processing` | 署名と保存の処理中 | 次のシグナルを待つ |
 | `completed` | **公開済み。** `result`にビルドの情報が入る | 停止。成功 |
 | `failed` | 再試行後も失敗。`error`に理由が入る | 停止。ビルドを失敗とする |
 
-約5秒ごとに状態を確認します。処理自体は通常1分もかかりませんが、ワーカーは1分ごとにジョブを拾うため、問題と判断する前に少し余裕を持ってください。`completed`か`failed`で確認を止めます。どちらも最終状態です。
+`live`は、このジョブの変化をサービスがどこで知らせるかを示します。お使いのアカウントに属するSupabase Realtime Broadcastのトピックです。`key`（公開シグナルのトピックだけを開ける公開可能キー）を使って`socket`で`realtime:<topic>`に参加し、参加後にジョブを一度読み取り、`kind: "jobs"`の`signal`が届くたびにもう一度読み取ります。メッセージは「もう一度読んでください」と伝えるだけで、答えはジョブを読み取った結果です。処理は通常1分よりずっと短く終わります。`completed`か`failed`で止めます。どちらも最終状態です。
+
+トークンがジョブを開始したアカウントとは別のアカウントのものである場合や、サーバーがシグナルを送らない場合（Realtimeのないセルフホストのバックエンドなど）は、`live`が`null`になります。その場合は、下のシェルのループのように、間隔を2秒、4秒、最大30秒まで広げながら、上限時間を決めてジョブを読み取ってください。
 
 ## 失敗した場合
 
@@ -81,27 +85,29 @@ npx native-update deploy ./dist \
   --wait
 ```
 
-`--wait`はジョブの最終状態まで待機し、`completed`で0、`failed`で1を返します。付けない場合、アップロードの受付直後にコマンドが終了し、失敗したリリースも成功したビルドに見えてしまいます。
+`--wait`はジョブの`live`トピックに参加し、シグナルのたびにジョブを読み直して、`completed`で0、`failed`で1を返します。CIのマシンからソケットに接続できない場合は、同じ10分の上限内で間隔を広げながら読み取ります。付けない場合、アップロードの受付直後にコマンドが終了し、失敗したリリースも成功したビルドに見えてしまいます。
 
-独自に実装する場合も、同じ流れにします。
+WebSocketのない素のシェルで独自に実装する場合は、間隔を広げながら読み取り、上限時間に達したら打ち切ります。
 
 ```bash
 JOB=$(curl -sf -X POST -H "Authorization: Bearer $NATIVE_UPDATE_TOKEN" \
   -F "file=@./bundle.zip" -F "version=1.2.0" -F "channel=production" \
   "$NU/apps/550e8400-e29b-41d4-a716-446655440000/builds" | jq -r '.data.job_id')
 
+gap=2; deadline=$(( $(date +%s) + 600 ))
 while :; do
   STATUS=$(curl -sf -H "Authorization: Bearer $NATIVE_UPDATE_TOKEN" \
     "$NU/jobs/$JOB" | jq -r '.data.status')
   case "$STATUS" in
     completed) echo "live"; break ;;
     failed)    echo "release failed"; exit 1 ;;
-    *)         sleep 5 ;;
   esac
+  [ "$(date +%s)" -ge "$deadline" ] && { echo "timed out"; exit 1; }
+  sleep "$gap"; gap=$(( gap * 2 > 30 ? 30 : gap * 2 ))
 done
 ```
 
-ループにはタイムアウトを設けてください。いつまでも終わらないジョブでパイプラインを止め続けず、失敗として扱います。
+上限時間は必ず設けてください。いつまでも終わらないジョブでパイプラインを止め続けず、失敗として扱います。
 
 ## 表示できる範囲
 

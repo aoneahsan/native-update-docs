@@ -4,7 +4,7 @@ title: "CLI — تعارف"
 description: "native-update CLI، npm پیکیج کے ساتھ آتا ہے۔ یہ پروجیکٹ ترتیب، کلیدیں، بنڈل بنانا، دستخط اور تصدیق، مقامی dev سرور، تعیناتی کی نگرانی اور بیک اینڈ کی ابتدائی فائلیں فراہم کرتا ہے۔"
 keywords: [native-update cli, capacitor cli, ota bundle cli, native-update commands, bundle signing cli]
 last_update:
-  date: 2026-05-11
+  date: 2026-12-08
   author: Native Update team
 ---
 
@@ -25,7 +25,7 @@ last_update:
 | عوامی کلید سے دستخط کی تصدیق | [`bundle verify`](./bundle-verify) | دستخط غلط ہو تو exit code `1` |
 | دستخط شدہ بنڈل ہوسٹڈ بیک اینڈ پر شائع کرنا | [`deploy`](./deploy) | ترسیل کا فیصد اور processing کے انتظار کی سہولت |
 | بنے ہوئے بنڈل مقامی طور پر فراہم کرنے والا چھوٹا Express سرور | [`server start`](./server-start) | فائلوں اور metadata کے معائنے کے لیے؛ یہ v5 ڈیوائس اپ ڈیٹ بیک اینڈ نہیں |
-| `/api/stats` والے بیک اینڈ کی تعیناتی کے اعداد دیکھنا | [`monitor`](./monitor) | ہر 5 سیکنڈ `/api/stats` چیک کرتا ہے؛ terminal dashboard |
+| `/api/stats` والے بیک اینڈ سے تعیناتی کے اعداد ایک بار پڑھنا | [`monitor`](./monitor) | ایک بار پڑھ کر بند |
 | Express، Firebase یا Vercel بیک اینڈ کی ابتدائی فائلیں | [`backend create`](./backend-create) | **صرف ابتدائی ڈھانچا**؛ صفحے کی احتیاطی ہدایات دیکھیں |
 
 ## CLI نصب کرنا
@@ -94,7 +94,7 @@ production راستوں میں CLI stack trace کے ساتھ نہیں گرتا؛
 - **حالت کی سطریں** رنگین emoji سے شروع ہوتی ہیں: `🔨` بنانا، `🔏` دستخط، `🔍` تصدیق، `🔑` کلیدیں، `🚀` سرور/init، `📊` نگرانی۔
 - **کامیابی** آخر میں سبز `✅` دکھاتی ہے، اکثر «اگلے مراحل» کے ساتھ۔
 - **ناکامی** آخر میں سرخ `❌`، `stderr` پر لکھتی ہے۔ `<cmd> 2>error.log` صرف خرابیاں محفوظ کرے گا۔
-- **طویل کمانڈز** (`server start`، `monitor`) عنوان کے بعد چلتی رہتی ہیں۔ انہیں `Ctrl+C` سے روکیں؛ `SIGINT` درست سنبھالا جاتا ہے۔
+- **طویل کمانڈز:** `server start` عنوان دکھانے کے بعد چلتا رہتا ہے، یہاں تک کہ اسے `Ctrl+C` سے روکا جائے۔ `monitor` ایک بار پڑھتا ہے اور بند ہو جاتا ہے۔
 
 ## فائلیں پہلے سے کہاں بنتی ہیں
 
@@ -130,7 +130,7 @@ production راستوں میں CLI stack trace کے ساتھ نہیں گرتا؛
 
 ### کیا CLI خود کسی سرور سے رابطہ کرتا ہے؟
 
-اس میں telemetry، analytics یا خودکار update check نہیں۔ صرف آپ کی واضح طور پر چلائی ہوئی network کمانڈز رابطہ کرتی ہیں: `monitor --server <url>` دیے گئے URL کو وقفے سے چیک کرتا ہے، جبکہ `bundle create` نیٹ ورک استعمال نہیں کرتا۔
+اس میں telemetry، analytics یا خودکار update check نہیں۔ صرف آپ کی واضح طور پر چلائی ہوئی network کمانڈز رابطہ کرتی ہیں: `deploy` طے شدہ ہوسٹڈ API پر اپ لوڈ کرتا ہے اور `monitor --server <url>` دیے گئے URL کو ایک بار پڑھتا ہے، جبکہ `bundle create` نیٹ ورک استعمال نہیں کرتا۔
 
 ### Node کا کون سا ورژن چاہیے؟
 

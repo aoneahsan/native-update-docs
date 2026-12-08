@@ -4,7 +4,7 @@ title: CLI — 概要
 description: native-updateのCLIはnpmパッケージに含まれ、初期設定、鍵ペアの生成、バンドル作成、署名と検証、ローカル開発サーバー、配信状況の監視、バックエンドのひな形作成に使えます。
 keywords: [native-update CLI, Capacitor CLI, OTAバンドルCLI, native-updateコマンド, バンドル署名CLI]
 last_update:
-  date: 2026-05-11
+  date: 2026-12-08
   author: Native Update team
 ---
 
@@ -25,7 +25,7 @@ last_update:
 | 公開鍵で署名を検証する | [`bundle verify`](./bundle-verify) | 署名が無効なら終了コード1を返します。CIの確認に使えます。 |
 | ホスト型バックエンドに署名済みバンドルをアップロード・公開する | [`deploy`](./deploy) | 配信率の指定と処理完了までの待機に対応します。 |
 | ローカルでバンドルを配信する小さなExpressサーバーを動かす | [`server start`](./server-start) | 開発専用。デバイス側の流れをテストします。 |
-| `/api/stats`を持つバックエンドの配信状況を見る | [`monitor`](./monitor) | 5秒ごとに取得してターミナルに表示します。 |
+| `/api/stats`を持つバックエンドの統計を一度だけ読み取る | [`monitor`](./monitor) | 1回読み取って終了します。 |
 | Express、Firebase、Vercelバックエンドのひな形を作る | [`backend create`](./backend-create) | **完成済みサービスではありません。** 詳細はリンク先の注意事項を参照。 |
 
 ## CLIのインストール
@@ -94,7 +94,7 @@ npx native-update bundle verify ./update-bundles/bundle-1.4.0-*.signed.zip --key
 - **状態表示**には色付きの絵文字が付きます。`🔨`は作成、`🔏`は署名、`🔍`は検証、`🔑`は鍵、`🚀`はサーバーや初期設定、`📊`は監視です。
 - **成功**時は緑の`✅`で終わり、続けて「Next steps」が表示されることがあります。
 - **失敗**時は赤い`❌`を`stderr`に書き出します。`<cmd> 2>error.log`ならエラーだけを保存できます。
-- **長時間動く**`server start`と`monitor`は、見出しを表示して動き続けます。`Ctrl+C`で止めると`SIGINT`を処理して終了します。
+- **長時間動く**`server start`は、見出しを表示して動き続け、`Ctrl+C`で止めるまで終了しません。`monitor`は1回読み取って終了します。
 
 ## バンドル、鍵、設定ファイルの既定の保存先
 
@@ -130,7 +130,7 @@ npx native-update bundle verify ./update-bundles/bundle-1.4.0-*.signed.zip --key
 
 ### CLIは外部へ通信しますか？
 
-テレメトリー、分析、自動更新確認はありません。明示的に実行したコマンドだけが通信します。`deploy`は設定されたホスト型APIへアップロードし、`monitor --server <url>`は指定したURLを定期取得します。`bundle create`はネットワーク通信を行いません。
+テレメトリー、分析、自動更新確認はありません。明示的に実行したコマンドだけが通信します。`deploy`は設定されたホスト型APIへアップロードし、`monitor --server <url>`は指定したURLを1回だけ読み取ります。`bundle create`はネットワーク通信を行いません。
 
 ### 必要なNodeのバージョンは？
 

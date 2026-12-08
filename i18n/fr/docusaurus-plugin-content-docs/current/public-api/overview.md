@@ -4,7 +4,7 @@ title: API publique — présentation
 description: "Gérez les applications, versions et diffusions par HTTP avec un jeton d’accès personnel, depuis une CI, un script ou un serveur."
 keywords: [API publique Native Update, jeton d’accès, API OTA, publication CI Capacitor, API REST]
 last_update:
-  date: 2026-11-22
+  date: 2026-12-08
   author: Native Update team
 ---
 
@@ -102,7 +102,7 @@ Un dépassement renvoie **429** avec `Retry-After`.
 ## Pour continuer
 
 - [Routes](/public-api/endpoints) : chaque opération et ses exemples `curl`.
-- [Tâches en attente](/public-api/async-jobs) : traitement des téléversements et réponse 202.
+- [Tâches en attente](/public-api/async-jobs) : pourquoi un téléversement renvoie 202, et comment savoir quand la tâche se termine.
 - [Spécification OpenAPI](https://nativeupdate-docs.aoneahsan.com/openapi/public-api.json) : version lisible par les outils ; le backend sert aussi son propre [`openapi.json`](https://nativeupdatebe.aoneahsan.com/api/public/v1/openapi.json).
 - [Espace Développeur](/developers) : jetons, MCP, webhooks et connexion en deux étapes.
 - [Guide d’intégration IA](/ai-integration) : repères pour les agents de programmation.

@@ -4,7 +4,7 @@ title: نقاط اتصال واجهة الإدارة العامة
 description: جميع مسارات واجهة الإدارة العامة مع أمثلة curl؛ فحص الرمز وإدارة التطبيقات والمفاتيح والنسخ الاحتياطية والبنى والنشر والإتاحة وحالة الأعمال.
 keywords: [native-update api endpoints, ota upload api, create app api, api key management api, signing key api, keystore backup api, promote build api, rollout api, curl native update]
 last_update:
-  date: 2026-07-23
+  date: 2026-12-08
   author: Native Update team
 ---
 
@@ -168,7 +168,7 @@ curl -H "Authorization: Bearer $NATIVE_UPDATE_TOKEN" \
 
 ### `POST /apps/{app}/builds` — رفع
 
-يدخل الرفع طابور العمل دائمًا، ويعيد **202** مع عمل تفحص حالته؛ راجع [الأعمال المدرجة في الطابور](/public-api/async-jobs).
+يدخل الرفع طابور العمل دائمًا، ويعيد **202** مع عمل يمكن متابعته؛ راجع [الأعمال المدرجة في الطابور](/public-api/async-jobs).
 
 ```bash
 curl -X POST \

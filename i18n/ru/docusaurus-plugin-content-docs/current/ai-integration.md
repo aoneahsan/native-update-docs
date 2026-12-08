@@ -275,7 +275,7 @@ curl -H "Authorization: Bearer $NATIVE_UPDATE_TOKEN" \
 
 ### Загрузка: сначала 202, затем публикация
 
-Подпись и сохранение пакета занимают время, поэтому загрузка всегда ставится в очередь. Ответ **202 означает «принято», а не «уже доступно»**. Получите `job_id` и `status_url`, затем проверяйте задание до `completed` или `failed`. Пока статус пакета `processing`, устройства его не видят. При `failed` прочитайте `error`: выпуск не появляется, владелец получает письмо. Обычно обработка занимает меньше минуты; интервал проверок около пяти секунд достаточен.
+Подпись и сохранение пакета занимают время, поэтому загрузка всегда ставится в очередь. Ответ **202 означает «принято», а не «уже доступно»**. Получите `job_id` и `status_url`, затем читайте задание, пока оно не дойдёт до `completed` или `failed`. Пока статус пакета `processing`, устройства его не видят. При `failed` прочитайте `error`: выпуск не появляется, владелец получает письмо. Ответ задания содержит блок `live` — канал Supabase Realtime Broadcast: подключитесь к `realtime:<topic>` с публикуемым ключом `key`, прочитайте задание один раз после подключения и снова при каждом `signal`, у которого `kind` равно `jobs`. Сообщение — только сигнал перечитать; ответ даёт само чтение задания. `live` равно `null` для токена другого аккаунта или сервера без сигналов: тогда читайте с растущими интервалами (2 с, 4 с … 30 с). Обычно обработка занимает меньше минуты, а `npx native-update jobs status <id> --wait` делает всё это за вас.
 
 ```bash
 curl -X POST -H "Authorization: Bearer $NATIVE_UPDATE_TOKEN" \
@@ -285,6 +285,14 @@ curl -X POST -H "Authorization: Bearer $NATIVE_UPDATE_TOKEN" \
 
 curl -H "Authorization: Bearer $NATIVE_UPDATE_TOKEN" \
   https://nativeupdatebe.aoneahsan.com/api/public/v1/jobs/01hq2xk8...
+```
+
+```json
+{ "data": {
+  "status": "processing",
+  "live": { "socket": "wss://<ref>.supabase.co/realtime/v1/websocket", "key": "sb_publishable_…",
+            "topic": "u:…", "event": "signal", "kind": "jobs" }
+} }
 ```
 
 ### Эквивалентные команды CLI

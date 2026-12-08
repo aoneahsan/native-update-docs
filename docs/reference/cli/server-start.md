@@ -4,7 +4,7 @@ title: server start — Run a local dev update server
 description: native-update server start runs a local Express server for inspecting generated bundle metadata and files. It does not implement the v5 device update-check contract.
 keywords: [native-update server start, local ota dev server, capacitor update test server, native-update express dev]
 last_update:
-  date: 2026-05-11
+  date: 2026-12-08
   author: Native Update team
 ---
 
@@ -126,7 +126,7 @@ Use the hosted service or a self-hosted server that implements the [v5 API contr
 
 ## Stopping the server
 
-`Ctrl+C` — Express handles `SIGINT` cleanly. The CLI itself does not install custom signal handlers for this command (unlike `monitor`).
+`Ctrl+C` stops it. The CLI installs no signal handler for this command, so Node's default ends the process and frees the port.
 
 ## Maintained by
 

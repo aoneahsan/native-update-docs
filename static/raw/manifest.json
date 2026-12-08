@@ -3,25 +3,25 @@
     "name": "public-api-overview",
     "path": "/raw/public-api-overview.md",
     "title": "Public API — Overview",
-    "bytes": 5719
+    "bytes": 5732
   },
   {
     "name": "public-api-endpoints",
     "path": "/raw/public-api-endpoints.md",
     "title": "Public API — Endpoints",
-    "bytes": 18569
+    "bytes": 18571
   },
   {
     "name": "public-api-async-jobs",
     "path": "/raw/public-api-async-jobs.md",
     "title": "Public API — Queued jobs",
-    "bytes": 3908
+    "bytes": 5039
   },
   {
     "name": "ai-integration",
     "path": "/raw/ai-integration.md",
     "title": "AI Integration Guide",
-    "bytes": 25829
+    "bytes": 26671
   },
   {
     "name": "developers-index",

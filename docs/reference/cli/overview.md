@@ -4,7 +4,7 @@ title: CLI — Overview
 description: The native-update CLI ships with the npm package and provides project bootstrap, key-pair generation, bundle creation, signing, verification, a local dev server, deployment monitoring, and backend scaffolds. Read this first.
 keywords: [native-update cli, capacitor cli, ota bundle cli, native-update commands, bundle signing cli]
 last_update:
-  date: 2026-05-11
+  date: 2026-12-08
   author: Native Update team
 ---
 
@@ -25,7 +25,7 @@ You do not need a global install. The CLI ships in the `native-update` package's
 | Verify a signature with a public key (CI safety net) | [`bundle verify`](./bundle-verify) | Exits 1 if signature is invalid |
 | Upload and publish a signed bundle to the hosted backend | [`deploy`](./deploy) | Supports rollout percentage and waiting for processing |
 | Run a small Express server that serves generated bundles locally | [`server start`](./server-start) | For inspecting files and metadata; it is not a v5 device update backend |
-| Watch live deployment stats from a backend that serves `/api/stats` | [`monitor`](./monitor) | Polls `/api/stats` every 5 s, terminal dashboard |
+| Read deployment stats once from a backend that serves `/api/stats` | [`monitor`](./monitor) | One read, then exit |
 | Generate an Express / Firebase / Vercel backend scaffold | [`backend create`](./backend-create) | **Scaffold, not turn-key** — see warnings on that page |
 
 ## Installing the CLI
@@ -94,7 +94,7 @@ The CLI never throws to a stack trace in production paths — every error path c
 - **Status lines** are printed with a coloured emoji prefix: `🔨` create, `🔏` sign, `🔍` verify, `🔑` keys, `🚀` server/init, `📊` monitor.
 - **Success** ends with a green `✅` line, often followed by a "Next steps" hint.
 - **Failure** ends with a red `❌` line written to `stderr`. Pipe-friendly: `<cmd> 2>error.log` will capture errors only.
-- **Long-running** commands (`server start`, `monitor`) print a header, then keep running. Stop them with `Ctrl+C` — they handle `SIGINT` cleanly.
+- **Long-running:** `server start` prints a header, then keeps running until you stop it with `Ctrl+C`. `monitor` reads once and exits.
 
 ## Where bundles, keys, and configs land by default
 
@@ -130,7 +130,7 @@ Yes for the read-only ones (`bundle verify`, `monitor`). No for ones that write 
 
 ### Will the CLI ever phone home?
 
-The CLI has no telemetry, analytics, or automatic update check. Network calls are made by commands you explicitly run: `deploy` uploads to the configured hosted API and `monitor --server <url>` polls the URL you provide. `bundle create` does no network I/O.
+The CLI has no telemetry, analytics, or automatic update check. Network calls are made by commands you explicitly run: `deploy` uploads to the configured hosted API and `monitor --server <url>` reads the URL you provide once. `bundle create` does no network I/O.
 
 ### What Node version do I need?
 

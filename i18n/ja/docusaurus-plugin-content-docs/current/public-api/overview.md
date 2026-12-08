@@ -4,7 +4,7 @@ title: 公開API — 概要
 description: 個人アクセストークンを使い、HTTPでアプリ、ビルド、リリースを管理します。CI、スクリプト、AIエージェントからダッシュボードと同じ操作を実行できます。
 keywords: [native-update公開API, アクセストークン, OTAデプロイAPI, CIでCapacitorをデプロイ, Native Update REST API]
 last_update:
-  date: 2026-11-22
+  date: 2026-12-08
   author: Native Update team
 ---
 
@@ -104,7 +104,7 @@ curl -H "Authorization: Bearer $NATIVE_UPDATE_TOKEN" \
 ## 次に読むページ
 
 - [エンドポイント](/public-api/endpoints) — 全ルートとcurlの例
-- [キューで実行するジョブ](/public-api/async-jobs) — アップロードが202を返す理由と、状態の確認方法
+- [キューで実行するジョブ](/public-api/async-jobs) — アップロードが202を返す理由と、ジョブの完了を知る方法
 - [OpenAPI仕様](https://nativeupdate-docs.aoneahsan.com/openapi/public-api.json) — 機械可読版。バックエンドも自身のルートから生成した仕様を[`openapi.json`](https://nativeupdatebe.aoneahsan.com/api/public/v1/openapi.json)で公開しています。
 - [開発者向け資料](/developers) — アクセストークン、MCP経由のAIアプリ、Webhook、二段階認証
 - [AI連携ガイド](/ai-integration) — コーディングエージェント向けの要約

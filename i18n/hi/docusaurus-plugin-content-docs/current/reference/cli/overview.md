@@ -4,7 +4,7 @@ title: CLI — परिचय
 description: native-update CLI से कॉन्फ़िगरेशन, कुंजियाँ, बंडल, हस्ताक्षर, जाँच, होस्टेड रिलीज़ और स्थानीय निरीक्षण कैसे चलाएँ।
 keywords: [native-update cli, capacitor cli, ota bundle cli, native-update commands, bundle signing cli]
 last_update:
-  date: 2026-05-11
+  date: 2026-12-08
   author: Native Update team
 ---
 
@@ -25,7 +25,7 @@ last_update:
 | सार्वजनिक कुंजी से जाँचना | [`bundle verify`](./bundle-verify) | गलत हस्ताक्षर पर exit code `1`। |
 | होस्टेड सेवा पर रिलीज़ भेजना | [`deploy`](./deploy) | rollout प्रतिशत और प्रोसेसिंग तक रुकने का विकल्प। |
 | स्थानीय फ़ाइलें और मेटाडेटा देखना | [`server start`](./server-start) | पूरा v5 डिवाइस अपडेट बैकेंड नहीं है। |
-| वास्तविक बैकेंड के `/api/stats` आँकड़े देखना | [`monitor`](./monitor) | हर 5 सेकंड टर्मिनल में जाँच। |
+| `/api/stats` देने वाले बैकेंड के आँकड़े एक बार पढ़ना | [`monitor`](./monitor) | एक बार पढ़कर बंद। |
 | Express, Firebase, Vercel आरंभिक ढाँचा | [`backend create`](./backend-create) | उत्पादन के लिए तैयार सेवा नहीं। |
 
 ## CLI चलाना
@@ -77,7 +77,7 @@ npx native-update bundle verify ./update-bundles/bundle-1.4.0-*.signed.zip --key
 | `0` | सफलता। |
 | `1` | संभाली गई त्रुटि: गलत तर्क, गायब फ़ाइल, JSON समस्या, हस्ताक्षर न मिलना या सर्वर न पहुँचना। संदेश `stderr` पर आता है। |
 
-उत्पादन कमांड त्रुटि पर पढ़ने योग्य संदेश देती हैं; Node stack trace दिखे तो वह दर्ज करने योग्य बग है। स्थिति की पंक्ति में `🔨` बनाना, `🔏` साइन, `🔍` जाँच, `🔑` कुंजियाँ, `🚀` सर्वर/init और `📊` monitor दिखता है। सफलता `✅`, विफलता `❌` से आती है। त्रुटियाँ अलग लेने को `<cmd> 2>error.log` चलाएँ। `server start` और `monitor` चलते रहते हैं; `Ctrl+C` से बंद करें।
+उत्पादन कमांड त्रुटि पर पढ़ने योग्य संदेश देती हैं; Node stack trace दिखे तो वह दर्ज करने योग्य बग है। स्थिति की पंक्ति में `🔨` बनाना, `🔏` साइन, `🔍` जाँच, `🔑` कुंजियाँ, `🚀` सर्वर/init और `📊` monitor दिखता है। सफलता `✅`, विफलता `❌` से आती है। त्रुटियाँ अलग लेने को `<cmd> 2>error.log` चलाएँ। `server start` चलता रहता है; `Ctrl+C` से बंद करें। `monitor` एक बार पढ़कर बंद हो जाता है।
 
 ## फ़ाइलें कहाँ बनती हैं
 
@@ -111,7 +111,7 @@ npx native-update bundle verify ./update-bundles/bundle-1.4.0-*.signed.zip --key
 
 ### क्या CLI अपने आप नेटवर्क पर संपर्क करता है?
 
-कोई telemetry, analytics या अपने आप अपडेट जाँच नहीं है। केवल स्पष्ट नेटवर्क कमांड संपर्क करती हैं: `deploy` होस्टेड API पर अपलोड और `monitor --server <url>` दिए URL को पढ़ता है। `bundle create` नेटवर्क नहीं लेता।
+कोई telemetry, analytics या अपने आप अपडेट जाँच नहीं है। केवल स्पष्ट नेटवर्क कमांड संपर्क करती हैं: `deploy` होस्टेड API पर अपलोड और `monitor --server <url>` दिए URL को एक बार पढ़ता है। `bundle create` नेटवर्क नहीं लेता।
 
 ### कौन-सा Node संस्करण चाहिए?
 

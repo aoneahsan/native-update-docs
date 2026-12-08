@@ -4,7 +4,7 @@ title: server start — Lancer un serveur local d’inspection
 description: "native-update server start lance un serveur Express local pour consulter les bundles et leurs métadonnées. Il ne fournit pas le contrat de vérification des mises à jour v5 sur appareil."
 keywords: [native-update server start, serveur local OTA, inspection bundles Capacitor, serveur Express native-update]
 last_update:
-  date: 2026-05-11
+  date: 2026-12-08
   author: Native Update team
 ---
 
@@ -126,7 +126,7 @@ Utilisez le service hébergé ou un serveur autohébergé qui respecte le [contr
 
 ## Arrêter le serveur
 
-`Ctrl+C` arrête le serveur Express. Contrairement à `monitor`, la CLI n’installe pas de gestionnaire de signaux personnalisé pour cette commande.
+`Ctrl+C` arrête le serveur. La CLI n’installe aucun gestionnaire de signaux pour cette commande : le comportement par défaut de Node termine le processus et libère le port.
 
 ## Maintenance
 
