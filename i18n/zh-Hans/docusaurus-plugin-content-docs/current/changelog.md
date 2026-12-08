@@ -10,6 +10,25 @@ mdx:
 
 标为“开发草稿”的条目从未发布到 npm。已发布版本的日期以 npm 注册表为准；1.0.6、1.0.7 和 1.4.0 的日期已修正。
 
+## [5.0.4] - 2026-12-08
+
+### 变更
+
+- `native-update jobs status --wait` 和 `deploy --wait` 改为监听作业，不再按定时器反复询问。托管服务返回的作业信息带有 `live` 字段（Supabase Realtime，账户自己的主题）；CLI 通过 Node 内置的 WebSocket 加入该主题，在加入时和每次收到信号时重新读取作业，并像以前一样在十分钟上限处停止。如果服务器不返回这个字段，或本机连不上该套接字，CLI 会改为间隔读取：间隔从 2 秒开始，每次翻倍，最长 30 秒。
+- README 和 AI 集成指南中指向文档的链接都以斜杠结尾，与文档站实际提供的地址一致，因此不会再经过重定向。
+- `native-update monitor` 只读取一次自托管后端的 `/api/stats` 就退出，不再每五秒重新读取。如果服务器没有这个路由，会显示一条提示，引导您改用控制台。
+- `example-apps/node-express` 中的参考服务器默认监听 `127.0.0.1`，除非 `HOST` 另有设置（以前它监听所有网络接口，日志却写着回环地址）。它以恒定时间比较密钥：缺少密钥时返回 401 `MISSING_API_KEY`，密钥不符时返回 401 `API_KEY_INVALID`，缺少 `X-Device-ID` 时返回 400 `MISSING_DEVICE_ID`。它返回的更新信息带有 `payloadType: web_bundle`。被拒绝的上传或格式错误的请求体会得到各自的状态码和说明，而不是笼统的 `Invalid upload`；磁盘上缺失的更新包文件返回 404。
+
+### 修复
+
+- `native-update backend create express` 生成的服务器现在能够启动，并能响应插件的更新检测。在 5.0.3 及更早的版本中，生成的 `server.js` 会导入该命令从未写出的文件，所以 `node server.js` 会因 `ERR_MODULE_NOT_FOUND` 而停止，它的路由返回的也是编造的数据。现在该命令会写出 `example-apps/node-express` 中的参考服务器，连同它的 `package.json`、`.env.example`、`.gitignore` 和 README；两份副本不一致时，`yarn test` 会失败（ISSUE-33）。
+
+### 移除
+
+- `backend create firebase` 和 `backend create vercel`：这两个模板都无法响应插件的更新检测。现在两者都会以退出码 1 停止，并引导您使用 `backend create express` 或托管服务。`--with-monitoring` 和 `--with-admin` 只打印一条提示，不做任何改动；它们原先添加的路由返回的是编造的数字。
+
+- `dist/esm/web.js` 及其类型文件：一份没有任何代码导入的闲置 Web 实现副本。已注册的 Web 实现没有变化。
+
 ## [5.0.3] - 2026-12-03
 
 ### 修复

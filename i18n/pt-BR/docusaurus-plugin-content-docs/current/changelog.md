@@ -13,6 +13,25 @@ O formato segue o [Keep a Changelog](https://keepachangelog.com/en/1.0.0/), e o 
 
 As entradas marcadas como “rascunho de desenvolvimento” nunca foram publicadas no npm. As datas dos lançamentos publicados seguem o registro do npm, inclusive as datas corrigidas das versões 1.0.6, 1.0.7 e 1.4.0.
 
+## [5.0.4] - 2026-12-08
+
+### Alterado
+
+- `native-update jobs status --wait` e `deploy --wait` escutam o trabalho em vez de consultá-lo com um temporizador. A resposta do serviço hospedado sobre o trabalho traz um bloco `live` (Supabase Realtime, o canal da própria conta); a CLI entra nele pelo WebSocket nativo do Node, lê o trabalho de novo ao entrar e a cada sinal, e para no limite de dez minutos, como antes. Quando o servidor não envia esse bloco, ou quando a máquina não alcança o socket, a CLI faz leituras espaçadas que começam em 2 s e dobram até 30 s.
+- Os links do README e do guia de integração com IA para a documentação terminam em barra, o endereço que o site de documentação serve, então nenhum deles passa por um redirecionamento.
+- `native-update monitor` lê uma única vez o `/api/stats` de um servidor próprio e encerra; ele não relê mais a cada cinco segundos. Um servidor sem essa rota recebe uma mensagem que aponta para o painel.
+- O servidor de referência em `example-apps/node-express` escuta em `127.0.0.1`, a menos que `HOST` diga outra coisa (antes ele escutava em todas as interfaces enquanto o log dizia loopback), compara as chaves em tempo constante e responde 401 `MISSING_API_KEY` para chave ausente, 401 `API_KEY_INVALID` para uma chave diferente e 400 `MISSING_DEVICE_ID` quando falta o `X-Device-ID`. As ofertas de atualização trazem `payloadType: web_bundle`. Um envio recusado ou um corpo malformado recebe status e mensagem próprios em vez de um `Invalid upload` genérico, e um arquivo de bundle ausente no disco responde 404.
+
+### Corrigido
+
+- `native-update backend create express` gera um servidor que inicia e responde à consulta de atualização do plugin. Até a 5.0.3, o `server.js` gerado importava arquivos que o comando nunca gravava, então `node server.js` parava com `ERR_MODULE_NOT_FOUND`, e as rotas devolviam dados inventados. Agora o comando grava o servidor de referência de `example-apps/node-express` com o `package.json`, o `.env.example`, o `.gitignore` e o README dele; `yarn test` falha quando as duas cópias diferem (ISSUE-33).
+
+### Removido
+
+- `backend create firebase` e `backend create vercel`: nenhum dos dois modelos respondia à consulta de atualização do plugin. Agora os dois param com o código de saída 1 e indicam `backend create express` ou o serviço hospedado. `--with-monitoring` e `--with-admin` exibem um aviso e não mudam nada; eles adicionavam rotas que devolviam números inventados.
+
+- `dist/esm/web.js` e o arquivo de tipos dele: uma cópia sem uso da implementação web, que nada importava. A implementação web registrada não muda.
+
 ## [5.0.3] - 2026-12-03
 
 ### Corrigido

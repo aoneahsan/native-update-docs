@@ -10,6 +10,25 @@ Ce fichier retrace les changements notables du projet. Il suit le format [Keep a
 
 Les entrées marquées « brouillon de développement » n’ont jamais été publiées sur npm. Les dates des versions publiées suivent le registre npm ; celles de 1.0.6, 1.0.7 et 1.4.0 ont été corrigées.
 
+## [5.0.4] - 2026-12-08
+
+### Modifié
+
+- `native-update jobs status --wait` et `deploy --wait` écoutent la tâche au lieu de l’interroger à intervalles fixes. La réponse du service hébergé sur la tâche contient un bloc `live` (Supabase Realtime, le canal propre au compte) ; la CLI le rejoint par le WebSocket intégré de Node, relit la tâche en le rejoignant puis à chaque signal, et s’arrête au plafond de dix minutes, comme avant. Si le serveur n’envoie pas ce bloc, ou si la machine ne peut pas joindre le socket, la CLI relit la tâche à des intervalles qui partent de 2 s et doublent jusqu’à 30 s.
+- Les liens du README et du guide d’intégration IA vers la documentation se terminent par une barre oblique, l’adresse que sert le site de documentation, si bien qu’aucun ne passe par une redirection.
+- `native-update monitor` lit une seule fois le `/api/stats` d’un backend auto-hébergé, puis s’arrête ; il ne le relit plus toutes les cinq secondes. Un serveur sans cette route reçoit un message qui renvoie au tableau de bord.
+- Le serveur de référence de `example-apps/node-express` écoute sur `127.0.0.1`, sauf si `HOST` indique autre chose (il écoutait auparavant sur toutes les interfaces alors que son journal annonçait la boucle locale), compare les clés en temps constant et répond 401 `MISSING_API_KEY` à une clé absente, 401 `API_KEY_INVALID` à une autre clé et 400 `MISSING_DEVICE_ID` à un `X-Device-ID` absent. Les offres de mise à jour portent `payloadType: web_bundle`. Un téléversement refusé ou un corps de requête mal formé reçoit son propre statut et son propre message au lieu d’un `Invalid upload` générique, et un fichier de bundle absent du disque répond 404.
+
+### Corrigé
+
+- `native-update backend create express` crée un serveur qui démarre et répond à la vérification de mise à jour du plugin. Jusqu’à la version 5.0.3, le `server.js` généré importait des fichiers que la commande n’écrivait jamais : `node server.js` s’arrêtait donc avec `ERR_MODULE_NOT_FOUND`, et ses routes renvoyaient des données inventées. La commande écrit désormais le serveur de référence de `example-apps/node-express` avec son `package.json`, son `.env.example`, son `.gitignore` et son README ; `yarn test` échoue quand les deux copies diffèrent (ISSUE-33).
+
+### Retiré
+
+- `backend create firebase` et `backend create vercel` : aucun de ces deux modèles ne répondait à la vérification de mise à jour du plugin. Les deux s’arrêtent désormais avec le code de sortie 1 et renvoient vers `backend create express` ou le service hébergé. `--with-monitoring` et `--with-admin` affichent un avis et ne changent rien ; ils ajoutaient des routes qui renvoyaient des chiffres inventés.
+
+- `dist/esm/web.js` et son fichier de types : une copie inutilisée de l’implémentation web, que rien n’importait. L’implémentation web enregistrée ne change pas.
+
 ## [5.0.3] - 2026-12-03
 
 ### Corrections

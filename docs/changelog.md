@@ -14,6 +14,25 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 Entries labelled “development draft” were never published to npm. Published release dates below follow the npm registry, including the corrected 1.0.6, 1.0.7 and 1.4.0 dates.
 
+## [5.0.4] - 2026-12-08
+
+### Changed
+
+- `native-update jobs status --wait` and `deploy --wait` listen for the job instead of asking on a timer. The hosted service's job answer carries a `live` block (Supabase Realtime, the account's own topic); the CLI joins it over Node's built-in WebSocket, re-reads the job on joining and on each signal, and stops at the ten-minute ceiling as before. A server without that block, or a socket the machine cannot reach, gets reads spaced 2 s doubling to 30 s.
+- Links from the README and the AI integration guide to the documentation end in a slash, the address the docs site serves, so none of them goes through a redirect.
+- `native-update monitor` reads a self-hosted backend's `/api/stats` once and exits; it no longer re-reads every five seconds. A server without that route gets a message pointing to the dashboard.
+- The reference server in `example-apps/node-express` listens on `127.0.0.1` unless `HOST` says otherwise (it used to listen on every interface while its log said loopback), compares keys in constant time, and answers a missing key with 401 `MISSING_API_KEY`, a different key with 401 `API_KEY_INVALID` and a missing `X-Device-ID` with 400 `MISSING_DEVICE_ID`. Offers carry `payloadType: web_bundle`. A rejected upload or a malformed body gets its own status and message instead of a generic `Invalid upload`, and a bundle file missing from disk answers 404.
+
+### Fixed
+
+- `native-update backend create express` writes a server that starts and answers the plugin's update check. Up to 5.0.3 the generated `server.js` imported files the command never wrote, so `node server.js` stopped with `ERR_MODULE_NOT_FOUND`, and its routes returned made-up data. The command now writes the reference server from `example-apps/node-express` with its `package.json`, `.env.example`, `.gitignore` and README; `yarn test` fails when the two copies differ (ISSUE-33).
+
+### Removed
+
+- `backend create firebase` and `backend create vercel`: neither template answered the plugin's update check. Both now stop with exit code 1 and point to `backend create express` or the hosted service. `--with-monitoring` and `--with-admin` print a notice and change nothing; they added routes that returned made-up numbers.
+
+- `dist/esm/web.js` and its type file: an unused copy of the web implementation that nothing imported. The registered web implementation is unchanged.
+
 ## [5.0.3] - 2026-12-03
 
 ### Fixed
