@@ -5,8 +5,9 @@
  * - `allContentLoaded` reads what the docs and blog plugins loaded (each page's title, description and topics, the
  *   sidebar's order, the posts), writes it once as JSON and adds both routes. Docusaurus prerenders them, so every
  *   card and post is in the built HTML before any script runs.
- * - `postBuild` copies the blog's RSS feed to `/feed.xml` with its own self link, so the two never disagree, and fails
- *   the build when a page breaks the link law (`link-law.ts`).
+ * - `postBuild` copies the blog's RSS feed to `/feed.xml` with its own self link, so the two never disagree, fails
+ *   the build when a page breaks the link law (`link-law.ts`), and gives `404.html` a not-found head
+ *   (`not-found-head.ts`).
  * - `withLastmod` gives every sitemap URL a date; the sitemap plugin's `createSitemapItems` calls it.
  */
 import { readdirSync, readFileSync } from 'node:fs';
@@ -18,6 +19,7 @@ import type { LoadedContent as DocsContent } from '@docusaurus/plugin-content-do
 import type { AllContent, LoadContext, Plugin, PluginModule } from '@docusaurus/types';
 import { APPS_LASTMOD } from '../src/data/platforms';
 import { assertLinkLaw } from './link-law';
+import { notFoundHead } from './not-found-head';
 
 /**
  * Docusaurus writes every route module's path into the client bundle, so the absolute path createData returns
@@ -437,6 +439,10 @@ export default function sitePages({ blogPath, postsPath }: SitePagesOptions): Pl
         assertNoLocalPaths(outDir, context.siteDir);
         const { defaultLocale, locales } = context.i18n;
         assertLinkLaw(outDir, locales.filter((locale) => locale !== defaultLocale));
+        // Each locale's build has its own 404.html: noindex, with no canonical, og:url or hreflang (not-found-head.ts).
+        // This plugin is the one writer of 404.html, because every plugin's postBuild runs at the same time.
+        const notFoundPath = path.join(outDir, '404.html');
+        await writeFile(notFoundPath, notFoundHead(await readFile(notFoundPath, 'utf8')), 'utf8');
         // With no post the blog writes no feed, so there is nothing to copy.
         if (!hasPosts) return;
         const rss = await readWrittenRss(path.join(outDir, blogPath, 'rss.xml'));
