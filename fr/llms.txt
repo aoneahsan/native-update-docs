@@ -5,9 +5,11 @@
 
 ## Get Native Update
 
-- [All apps](https://nativeupdate-docs.aoneahsan.com/apps/): every released surface of Native Update.
-- [npm](https://www.npmjs.com/package/native-update)
-- [Dashboard](https://nativeupdate.aoneahsan.com)
+- [All places](https://nativeupdate-docs.aoneahsan.com/apps/): every released surface of Native Update.
+- [Capacitor plugin](https://www.npmjs.com/package/native-update): `npm install native-update`.
+- [Flutter SDK](https://pub.dev/packages/native_update): `flutter pub add native_update`. Assets such as images and config update over the air on Android; Dart code in a Google Play app still ships through the store.
+- [React Native SDK](https://www.npmjs.com/package/native-update-react-native): `npm install native-update-react-native`. The JavaScript bundle updates over the air on Android, signed and checked like every release.
+- [Dashboard](https://nativeupdate.aoneahsan.com): apps, channels, bundles, releases and keys.
 
 ## About
 
@@ -18,6 +20,9 @@ This `llms.txt` follows the [llmstxt.org](https://llmstxt.org) spec — a struct
 ## Who builds this
 
 Native Update is made by the Native Update team at Zaions (https://zaions.com), founded by Ahsan Mahmood (aoneahsan, https://aoneahsan.com).
+
+- [About the developer](https://nativeupdate-docs.aoneahsan.com/about-developer/): why Ahsan built Native Update, his plan for it and its dated journey.
+- [More from Zaions](https://nativeupdate-docs.aoneahsan.com/ecosystem/): the other products from the Zaions team, each with its own page.
 
 ## Getting Started
 
