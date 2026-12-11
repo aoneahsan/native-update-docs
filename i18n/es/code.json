@@ -3,10 +3,10 @@
     "message": "Obtener Native Update"
   },
   "apps.description": {
-    "message": "Todas las plataformas en las que está disponible Native Update: el paquete npm, el panel y esta documentación."
+    "message": "Todos los lugares donde se publica Native Update: el plugin de Capacitor y el SDK de React Native en npm, el SDK de Flutter en pub.dev, el panel para las versiones y esta documentación."
   },
   "apps.lead": {
-    "message": "Instale el plugin desde npm, publique versiones desde el panel y tenga esta documentación a mano."
+    "message": "El SDK para su tecnología llega a su aplicación desde npm o pub.dev, las versiones salen desde el panel y esta documentación explica ambos procesos."
   },
   "apps.npm.text": {
     "message": "El plugin de Capacitor: actualizaciones OTA firmadas, actualizaciones dentro de Play y reseñas desde su aplicación."
@@ -14,8 +14,29 @@
   "apps.npm.cta": {
     "message": "Ver en npm"
   },
+  "apps.npm.name": {
+    "message": "Plugin de Capacitor"
+  },
+  "apps.flutter.name": {
+    "message": "SDK de Flutter"
+  },
+  "apps.flutter.text": {
+    "message": "Para aplicaciones Flutter: los recursos, como imágenes y configuración, se actualizan por OTA. El código Dart de una aplicación de Google Play sigue publicándose a través de la tienda."
+  },
+  "apps.flutter.cta": {
+    "message": "Ver en pub.dev"
+  },
+  "apps.react-native.name": {
+    "message": "SDK de React Native"
+  },
+  "apps.react-native.text": {
+    "message": "Para aplicaciones React Native: el paquete de JavaScript se actualiza por OTA, firmado y verificado como cada versión."
+  },
+  "apps.react-native.cta": {
+    "message": "Ver en npm"
+  },
   "apps.web.name": {
-    "message": "Panel de Native Update"
+    "message": "Panel"
   },
   "apps.web.title": {
     "message": "El panel"
@@ -89,11 +110,8 @@
   "home.npm": {
     "message": "Ver en npm"
   },
-  "home.dashboard": {
-    "message": "Panel de Native Update"
-  },
   "home.allApps": {
-    "message": "Todas las plataformas →"
+    "message": "Todas las opciones →"
   },
   "home.builtBy": {
     "message": "Creado y mantenido por el equipo de Native Update —"
@@ -517,6 +535,26 @@
   "theme.NotFound.p2": {
     "message": "Comuníquese con el dueño del sitio que le proporcionó la URL original y hágale saber que su vínculo está roto.",
     "description": "The 2nd paragraph of the 404 page"
+  },
+  "docs.notFound.title": {
+    "message": "No encontramos esa página",
+    "description": "The title of the not-found page"
+  },
+  "docs.notFound.body": {
+    "message": "Puede que el enlace sea antiguo o que la página se haya movido. Busque en la documentación o vuelva a empezar desde la portada de la documentación.",
+    "description": "What probably happened, on the not-found page"
+  },
+  "docs.notFound.search": {
+    "message": "Buscar en la documentación",
+    "description": "The not-found page's link to the search page"
+  },
+  "docs.notFound.home": {
+    "message": "Ir a la portada de la documentación",
+    "description": "The not-found page's link to the docs home"
+  },
+  "docs.language.current": {
+    "message": "Idioma: {language}",
+    "description": "The accessible name of the header and footer language controls; {language} is the language in use"
   },
   "theme.TOCCollapsible.toggleButtonLabel": {
     "message": "En esta página",

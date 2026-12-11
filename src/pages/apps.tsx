@@ -7,15 +7,30 @@ import Heading from '@theme/Heading';
 import Translate, {translate} from '@docusaurus/Translate';
 import pluginVersion from '@site/plugin-version.json';
 import ownerProfile from '@site/src/data/owner-profile.json';
+import {platformCopy} from '@site/src/components/platformCopy';
 import {CURRENT_SURFACE, PLATFORMS, type Platform} from '@site/src/data/platforms';
 import styles from './apps.module.css';
 
 const PERSON_ID = `${ownerProfile.person.url}/#person`;
 const ZAIONS_ID = `${ownerProfile.organization.url}/#organization`;
+const FREE = {'@type': 'Offer', price: '0', priceCurrency: 'USD'} as const;
 
-/** One released surface as the schema type it is. A new platform id fails the typecheck here until it has one. */
+/**
+ * One released surface as the schema type it is. A new platform id fails the typecheck here until it has one. The SDKs
+ * name Android only: their update features run on Android today (each README's platform table).
+ */
 function surfaceSchema(platform: Platform, description: string): Record<string, unknown> {
   const credit = {author: {'@id': PERSON_ID}, publisher: {'@id': ZAIONS_ID}};
+  const sdk = (name: string): Record<string, unknown> => ({
+    '@type': 'SoftwareApplication',
+    name,
+    url: platform.href,
+    description,
+    applicationCategory: 'DeveloperApplication',
+    operatingSystem: 'Android',
+    offers: FREE,
+    ...credit,
+  });
   switch (platform.id) {
     case 'npm':
       return {
@@ -26,9 +41,13 @@ function surfaceSchema(platform: Platform, description: string): Record<string, 
         applicationCategory: 'DeveloperApplication',
         operatingSystem: 'Android, iOS, Web',
         softwareVersion: pluginVersion.version,
-        offers: {'@type': 'Offer', price: '0', priceCurrency: 'USD'},
+        offers: FREE,
         ...credit,
       };
+    case 'flutter':
+      return sdk('native_update');
+    case 'react-native':
+      return sdk('native-update-react-native');
     case 'web':
       return {'@type': 'WebApplication', name: 'Native Update', url: `${platform.href}/`, description, applicationCategory: 'DeveloperApplication', ...credit};
     case 'docs':
@@ -43,25 +62,9 @@ function surfaceSchema(platform: Platform, description: string): Record<string, 
 /** `/apps` — "Get {Product}": every released surface, from `src/data/platforms.ts`, with one schema entry each. */
 export default function Apps(): ReactNode {
   const title = translate({id: 'apps.title', message: 'Get Native Update'});
-  const description = translate({id: 'apps.description', message: 'Every place Native Update is released: the npm package, the dashboard and these docs.'});
-  const lead = translate({id: 'apps.lead', message: 'Install the plugin from npm, ship releases from the dashboard, and keep these docs a tab away.'});
-  const platformCopy = {
-    npm: {
-      text: translate({id: 'apps.npm.text', message: 'The Capacitor plugin: signed over-the-air updates, Play in-app updates and in-app review in your app.'}),
-      cta: translate({id: 'apps.npm.cta', message: 'View on npm'}),
-    },
-    web: {
-      name: translate({id: 'apps.web.name', message: 'Native Update dashboard'}),
-      title: translate({id: 'apps.web.title', message: 'The dashboard'}),
-      text: translate({id: 'apps.web.text', message: 'Your apps, channels, bundles and releases, the plans, and your keys.'}),
-      cta: translate({id: 'apps.web.cta', message: 'Open the dashboard'}),
-    },
-    docs: {
-      name: translate({id: 'apps.docs.name', message: 'Documentation'}),
-      title: translate({id: 'apps.docs.title', message: 'These docs'}),
-      text: translate({id: 'apps.docs.text', message: 'A quick start, the SDK reference, and the CLI.'}),
-    },
-  } as const;
+  const description = translate({id: 'apps.description', message: 'Every place Native Update is released: the Capacitor plugin and the React Native SDK on npm, the Flutter SDK on pub.dev, the dashboard for releases, and these docs.'});
+  const lead = translate({id: 'apps.lead', message: 'The SDK for your stack goes into your app from npm or pub.dev, releases go out from the dashboard, and these docs cover both.'});
+  const copy = platformCopy();
   const pageUrl = useBaseUrl('/apps/', {absolute: true});
   const schema = {
     '@context': 'https://schema.org',
@@ -70,21 +73,18 @@ export default function Apps(): ReactNode {
     name: title,
     mainEntity: {
       '@type': 'ItemList',
-      itemListElement: PLATFORMS.map((platform, index) => {
-        const copy = platformCopy[platform.id];
-        return {
-          '@type': 'ListItem',
-          position: index + 1,
-          name: 'name' in copy ? copy.name : platform.name,
-          item: surfaceSchema(platform, copy.text),
-        };
-      }),
+      itemListElement: PLATFORMS.map((platform, index) => ({
+        '@type': 'ListItem',
+        position: index + 1,
+        name: copy[platform.id].name,
+        item: surfaceSchema(platform, copy[platform.id].text),
+      })),
     },
   };
   return (
     <Layout title={title} description={description}>
       <Head>
-        <script type="application/ld+json">{JSON.stringify(schema).replace(/</g, '\u003c')}</script>
+        <script type="application/ld+json">{JSON.stringify(schema).replace(/</g, '\\u003c')}</script>
       </Head>
       <main className="container margin-vert--xl">
         <Heading as="h1">{title}</Heading>
@@ -92,15 +92,17 @@ export default function Apps(): ReactNode {
         <div className={styles.grid}>
           {PLATFORMS.map((platform) => {
             const current = platform.id === CURRENT_SURFACE;
-            const copy = platformCopy[platform.id];
+            const words = copy[platform.id];
             return (
               <article key={platform.id} className={styles.card}>
-                <span className={styles.kicker}>{'name' in copy ? copy.name : platform.name}</span>
-                <Heading as="h2" className={styles.title}>{'title' in copy ? copy.title : platform.title}</Heading>
-                <p>{copy.text}</p>
+                <span className={styles.kicker}>{words.name}</span>
+                <Heading as="h2" className={styles.title}>
+                  {words.title ?? <code className={styles.install}>{platform.title}</code>}
+                </Heading>
+                <p>{words.text}</p>
                 {current
-                  ? <span className={styles.here}><Translate id="apps.current">You're reading it</Translate></span>
-                  : <Link className={platform.primary ? 'button button--primary' : 'button button--secondary'} href={platform.href}>{'cta' in copy ? copy.cta : platform.cta}</Link>}
+                  ? <span className={styles.here}><Translate id="apps.current">You’re reading it</Translate></span>
+                  : <Link className={platform.primary ? 'button button--primary' : 'button button--outline button--primary'} href={platform.href}>{words.cta ?? platform.cta}</Link>}
               </article>
             );
           })}

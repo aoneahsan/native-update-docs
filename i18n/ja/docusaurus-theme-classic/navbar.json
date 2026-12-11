@@ -23,16 +23,24 @@
     "message": "Native Updateを入手",
     "description": "Navbar item with label Get Native Update"
   },
-  "item.label.npm": {
-    "message": "npm",
-    "description": "Navbar item with label npm"
+  "item.label.Capacitor plugin": {
+    "message": "Capacitor プラグイン",
+    "description": "Navbar item with label Capacitor plugin"
   },
-  "item.label.Native Update dashboard": {
-    "message": "Native Updateダッシュボード",
-    "description": "Navbar item with label Native Update dashboard"
+  "item.label.Flutter SDK": {
+    "message": "Flutter SDK",
+    "description": "Navbar item with label Flutter SDK"
   },
-  "item.label.All apps": {
-    "message": "すべての入手先",
-    "description": "Navbar item with label All apps"
+  "item.label.React Native SDK": {
+    "message": "React Native SDK",
+    "description": "Navbar item with label React Native SDK"
+  },
+  "item.label.Dashboard": {
+    "message": "ダッシュボード",
+    "description": "Navbar item with label Dashboard"
+  },
+  "item.label.All places": {
+    "message": "入手先一覧",
+    "description": "Navbar item with label All places"
   }
 }

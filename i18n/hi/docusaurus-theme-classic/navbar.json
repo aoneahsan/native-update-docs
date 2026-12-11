@@ -23,16 +23,24 @@
     "message": "Native Update पाएँ",
     "description": "Navbar item with label Get Native Update"
   },
-  "item.label.npm": {
-    "message": "npm",
-    "description": "Navbar item with label npm"
+  "item.label.Capacitor plugin": {
+    "message": "Capacitor प्लगइन",
+    "description": "Navbar item with label Capacitor plugin"
   },
-  "item.label.Native Update dashboard": {
-    "message": "Native Update डैशबोर्ड",
-    "description": "Navbar item with label Native Update dashboard"
+  "item.label.Flutter SDK": {
+    "message": "Flutter SDK",
+    "description": "Navbar item with label Flutter SDK"
   },
-  "item.label.All apps": {
-    "message": "सभी ऐप",
-    "description": "Navbar item with label All apps"
+  "item.label.React Native SDK": {
+    "message": "React Native SDK",
+    "description": "Navbar item with label React Native SDK"
+  },
+  "item.label.Dashboard": {
+    "message": "डैशबोर्ड",
+    "description": "Navbar item with label Dashboard"
+  },
+  "item.label.All places": {
+    "message": "सभी विकल्प",
+    "description": "Navbar item with label All places"
   }
 }

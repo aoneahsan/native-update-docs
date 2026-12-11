@@ -23,16 +23,24 @@
     "message": "Native Update حاصل کریں",
     "description": "Navbar item with label Get Native Update"
   },
-  "item.label.npm": {
-    "message": "npm",
-    "description": "Navbar item with label npm"
+  "item.label.Capacitor plugin": {
+    "message": "Capacitor پلگ اِن",
+    "description": "Navbar item with label Capacitor plugin"
   },
-  "item.label.Native Update dashboard": {
-    "message": "Native Update ڈیش بورڈ",
-    "description": "Navbar item with label Native Update dashboard"
+  "item.label.Flutter SDK": {
+    "message": "Flutter SDK",
+    "description": "Navbar item with label Flutter SDK"
   },
-  "item.label.All apps": {
-    "message": "تمام ایپس",
-    "description": "Navbar item with label All apps"
+  "item.label.React Native SDK": {
+    "message": "React Native SDK",
+    "description": "Navbar item with label React Native SDK"
+  },
+  "item.label.Dashboard": {
+    "message": "ڈیش بورڈ",
+    "description": "Navbar item with label Dashboard"
+  },
+  "item.label.All places": {
+    "message": "تمام جگہیں",
+    "description": "Navbar item with label All places"
   }
 }

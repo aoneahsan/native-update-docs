@@ -1,6 +1,6 @@
 {
   "apps.current": {
-    "message": "You're reading it"
+    "message": "You’re reading it"
   },
   "home.feature.ota.title": {
     "message": "Live OTA bundle updates"
@@ -51,7 +51,7 @@
     "message": "View on npm"
   },
   "home.allApps": {
-    "message": "All apps →"
+    "message": "All places →"
   },
   "home.builtBy": {
     "message": "Built and maintained by the Native Update team —"
@@ -527,6 +527,26 @@
     "message": "Please contact the owner of the site that linked you to the original URL and let them know their link is broken.",
     "description": "The 2nd paragraph of the 404 page"
   },
+  "docs.notFound.title": {
+    "message": "We can’t find that page",
+    "description": "The title of the not-found page"
+  },
+  "docs.notFound.body": {
+    "message": "The link may be old, or the page may have moved. Search the docs, or start again from the docs home.",
+    "description": "What probably happened, on the not-found page"
+  },
+  "docs.notFound.search": {
+    "message": "Search the docs",
+    "description": "The not-found page's link to the search page"
+  },
+  "docs.notFound.home": {
+    "message": "Go to the docs home",
+    "description": "The not-found page's link to the docs home"
+  },
+  "docs.language.current": {
+    "message": "Language: {language}",
+    "description": "The accessible name of the header and footer language controls; {language} is the language in use"
+  },
   "theme.TOCCollapsible.toggleButtonLabel": {
     "message": "On this page",
     "description": "The label used by the button on the collapsible TOC component"
@@ -698,10 +718,10 @@
     "message": "Get Native Update"
   },
   "apps.description": {
-    "message": "Every place Native Update is released: the npm package, the dashboard and these docs."
+    "message": "Every place Native Update is released: the Capacitor plugin and the React Native SDK on npm, the Flutter SDK on pub.dev, the dashboard for releases, and these docs."
   },
   "apps.lead": {
-    "message": "Install the plugin from npm, ship releases from the dashboard, and keep these docs a tab away."
+    "message": "The SDK for your stack goes into your app from npm or pub.dev, releases go out from the dashboard, and these docs cover both."
   },
   "apps.npm.text": {
     "message": "The Capacitor plugin: signed over-the-air updates, Play in-app updates and in-app review in your app."
@@ -709,8 +729,29 @@
   "apps.npm.cta": {
     "message": "View on npm"
   },
+  "apps.npm.name": {
+    "message": "Capacitor plugin"
+  },
+  "apps.flutter.name": {
+    "message": "Flutter SDK"
+  },
+  "apps.flutter.text": {
+    "message": "For Flutter apps: assets such as images and config update over the air. Dart code in a Google Play app still ships through the store."
+  },
+  "apps.flutter.cta": {
+    "message": "View on pub.dev"
+  },
+  "apps.react-native.name": {
+    "message": "React Native SDK"
+  },
+  "apps.react-native.text": {
+    "message": "For React Native apps: the JavaScript bundle updates over the air, signed and checked like every release."
+  },
+  "apps.react-native.cta": {
+    "message": "View on npm"
+  },
   "apps.web.name": {
-    "message": "Native Update dashboard"
+    "message": "Dashboard"
   },
   "apps.web.title": {
     "message": "The dashboard"
@@ -732,9 +773,6 @@
   },
   "home.brand": {
     "message": "Native Update Docs"
-  },
-  "home.dashboard": {
-    "message": "Native Update dashboard"
   },
   "docs.compare.plan.capgo.solo": {
     "message": "Solo"

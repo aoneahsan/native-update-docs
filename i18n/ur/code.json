@@ -3,10 +3,10 @@
     "message": "Native Update حاصل کریں"
   },
   "apps.description": {
-    "message": "Native Update کی ہر شائع شدہ جگہ: npm پیکیج، ڈیش بورڈ اور یہ دستاویزات۔"
+    "message": "ہر وہ جگہ جہاں Native Update شائع ہوتا ہے: npm پر Capacitor پلگ اِن اور React Native SDK، pub.dev پر Flutter SDK، ریلیزز کے لیے ڈیش بورڈ، اور یہ دستاویزات۔"
   },
   "apps.lead": {
-    "message": "پلگ اِن npm سے انسٹال کریں، ریلیزز ڈیش بورڈ سے بھیجیں، اور یہ دستاویزات قریب رکھیں۔"
+    "message": "آپ کے فریم ورک کا SDK npm یا pub.dev سے آپ کی ایپ میں آتا ہے، ریلیزز ڈیش بورڈ سے جاتی ہیں، اور یہ دستاویزات دونوں کی رہنمائی کرتی ہیں۔"
   },
   "apps.npm.text": {
     "message": "Capacitor پلگ اِن: آپ کی ایپ میں دستخط شدہ OTA اپ ڈیٹس، Play کے اندر اپ ڈیٹس اور جائزے کی سہولت۔"
@@ -14,8 +14,29 @@
   "apps.npm.cta": {
     "message": "npm پر دیکھیں"
   },
+  "apps.npm.name": {
+    "message": "Capacitor پلگ اِن"
+  },
+  "apps.flutter.name": {
+    "message": "Flutter SDK"
+  },
+  "apps.flutter.text": {
+    "message": "Flutter ایپس کے لیے: ایسٹس، جیسے تصاویر اور کنفیگریشن، OTA سے اپ ڈیٹ ہوتے ہیں۔ Google Play پر موجود ایپ کا Dart کوڈ اب بھی اسٹور ہی سے جاتا ہے۔"
+  },
+  "apps.flutter.cta": {
+    "message": "pub.dev پر دیکھیں"
+  },
+  "apps.react-native.name": {
+    "message": "React Native SDK"
+  },
+  "apps.react-native.text": {
+    "message": "React Native ایپس کے لیے: JavaScript بنڈل OTA سے اپ ڈیٹ ہوتا ہے، ہر ریلیز کی طرح دستخط شدہ اور جانچا ہوا۔"
+  },
+  "apps.react-native.cta": {
+    "message": "npm پر دیکھیں"
+  },
   "apps.web.name": {
-    "message": "Native Update ڈیش بورڈ"
+    "message": "ڈیش بورڈ"
   },
   "apps.web.title": {
     "message": "ڈیش بورڈ"
@@ -89,11 +110,8 @@
   "home.npm": {
     "message": "npm پر دیکھیں"
   },
-  "home.dashboard": {
-    "message": "Native Update ڈیش بورڈ"
-  },
   "home.allApps": {
-    "message": "تمام ایپس ←"
+    "message": "تمام جگہیں ←"
   },
   "home.builtBy": {
     "message": "Native Update ٹیم نے بنایا اور برقرار رکھا —"
@@ -513,6 +531,26 @@
   "theme.NotFound.p2": {
     "message": "براہ کرم اس سائٹ کے مالک سے رابطہ کریں جس نے آپ کو اصل URL کا لنک دیا تھا اور انہیں بتائیں کہ ان کا لنک کام نہیں کر رہا۔",
     "description": "The 2nd paragraph of the 404 page"
+  },
+  "docs.notFound.title": {
+    "message": "یہ صفحہ نہیں مل سکا",
+    "description": "The title of the not-found page"
+  },
+  "docs.notFound.body": {
+    "message": "ہو سکتا ہے لنک پرانا ہو، یا صفحہ کہیں اور منتقل ہو گیا ہو۔ دستاویزات میں تلاش کریں، یا دستاویزات کے ہوم پیج سے دوبارہ شروع کریں۔",
+    "description": "What probably happened, on the not-found page"
+  },
+  "docs.notFound.search": {
+    "message": "دستاویزات میں تلاش کریں",
+    "description": "The not-found page's link to the search page"
+  },
+  "docs.notFound.home": {
+    "message": "دستاویزات کے ہوم پیج پر جائیں",
+    "description": "The not-found page's link to the docs home"
+  },
+  "docs.language.current": {
+    "message": "زبان: {language}",
+    "description": "The accessible name of the header and footer language controls; {language} is the language in use"
   },
   "theme.navbar.mobileLanguageDropdown.label": {
     "message": "زبانیں",

@@ -15,17 +15,25 @@
     "message": "فريق Native Update",
     "description": "The title of the footer links column with title=Native Update team in the footer"
   },
-  "link.item.label.npm": {
-    "message": "npm",
-    "description": "The label of footer link with label=npm linking to https://www.npmjs.com/package/native-update"
+  "link.item.label.Capacitor plugin": {
+    "message": "إضافة Capacitor",
+    "description": "The label of footer link with label=Capacitor plugin linking to https://www.npmjs.com/package/native-update"
   },
-  "link.item.label.Native Update dashboard": {
-    "message": "لوحة تحكم Native Update",
-    "description": "The label of footer link with label=Native Update dashboard linking to https://nativeupdate.aoneahsan.com"
+  "link.item.label.Flutter SDK": {
+    "message": "Flutter SDK",
+    "description": "The label of footer link with label=Flutter SDK linking to https://pub.dev/packages/native_update"
   },
-  "link.item.label.All apps": {
-    "message": "كل التطبيقات",
-    "description": "The label of footer link with label=All apps linking to /apps"
+  "link.item.label.React Native SDK": {
+    "message": "React Native SDK",
+    "description": "The label of footer link with label=React Native SDK linking to https://www.npmjs.com/package/native-update-react-native"
+  },
+  "link.item.label.Dashboard": {
+    "message": "لوحة التحكم",
+    "description": "The label of footer link with label=Dashboard linking to https://nativeupdate.aoneahsan.com"
+  },
+  "link.item.label.All places": {
+    "message": "جميع الخيارات",
+    "description": "The label of footer link with label=All places linking to /apps"
   },
   "link.item.label.Introduction": {
     "message": "مقدمة",
@@ -75,6 +83,14 @@
     "message": "عن Native Update",
     "description": "The label of footer link with label=About Native Update linking to /about"
   },
+  "link.item.label.About the developer": {
+    "message": "عن المطوّر",
+    "description": "The label of footer link with label=About the developer linking to /about-developer"
+  },
+  "link.item.label.More from Zaions": {
+    "message": "المزيد من Zaions",
+    "description": "The label of footer link with label=More from Zaions linking to /ecosystem"
+  },
   "link.item.label.Contact": {
     "message": "اتصل بنا",
     "description": "The label of footer link with label=Contact linking to https://nativeupdate.aoneahsan.com/contact"
@@ -84,7 +100,7 @@
     "description": "The label of footer link with label=Terms of Service linking to https://nativeupdate.aoneahsan.com/terms"
   },
   "copyright": {
-    "message": "حقوق النشر © 2026 Native Update. بُني باستخدام Docusaurus.",
+    "message": "© {year} Native Update",
     "description": "The footer copyright"
   }
 }

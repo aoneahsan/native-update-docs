@@ -1,9 +1,10 @@
 /**
  * Every place Native Update is released — the ONLY place a store or surface URL lives in this docs site
  * (standard aoneahsan-cccs-platform-links). Each surface passed its release proof on `verified`:
- * npm answers `npm view native-update version` (4.4.x), the dashboard and this site answered 200.
+ * npm answers `npm view native-update version` (4.4.x), the dashboard and this site answered 200; on 2026-12-11 the pub.dev
+ * API answered native_update 1.2.0 and the npm registry native-update-react-native 1.2.0.
  */
-export type PlatformId = 'npm' | 'web' | 'docs';
+export type PlatformId = 'npm' | 'flutter' | 'react-native' | 'web' | 'docs';
 
 export interface Platform {
   id: PlatformId;
@@ -19,8 +20,10 @@ export interface Platform {
 }
 
 export const PLATFORMS: readonly Platform[] = [
-  {id: 'npm', name: 'npm', href: 'https://www.npmjs.com/package/native-update', title: 'npm install native-update', text: 'The Capacitor plugin: signed over-the-air updates, Play in-app updates and in-app review in your app.', cta: 'View on npm', primary: true, verified: '2026-11-20'},
-  {id: 'web', name: 'Native Update dashboard', href: 'https://nativeupdate.aoneahsan.com', title: 'The dashboard', text: 'Your apps, channels, bundles and releases, the plans, and your keys.', cta: 'Open the dashboard', verified: '2026-11-20'},
+  {id: 'npm', name: 'Capacitor plugin', href: 'https://www.npmjs.com/package/native-update', title: 'npm install native-update', text: 'The Capacitor plugin: signed over-the-air updates, Play in-app updates and in-app review in your app.', cta: 'View on npm', primary: true, verified: '2026-11-20'},
+  {id: 'flutter', name: 'Flutter SDK', href: 'https://pub.dev/packages/native_update', title: 'flutter pub add native_update', text: 'For Flutter apps: assets such as images and config update over the air. Dart code in a Google Play app still ships through the store.', cta: 'View on pub.dev', verified: '2026-12-11'},
+  {id: 'react-native', name: 'React Native SDK', href: 'https://www.npmjs.com/package/native-update-react-native', title: 'npm install native-update-react-native', text: 'For React Native apps: the JavaScript bundle updates over the air, signed and checked like every release.', cta: 'View on npm', verified: '2026-12-11'},
+  {id: 'web', name: 'Dashboard', href: 'https://nativeupdate.aoneahsan.com', title: 'The dashboard', text: 'Your apps, channels, bundles and releases, the plans, and your keys.', cta: 'Open the dashboard', verified: '2026-11-20'},
   {id: 'docs', name: 'Documentation', href: 'https://nativeupdate-docs.aoneahsan.com', title: 'These docs', text: 'A quick start, the SDK reference, and the CLI.', cta: 'Read the docs', verified: '2026-11-20'},
 ];
 

@@ -3,10 +3,10 @@
     "message": "Obter Native Update"
   },
   "apps.description": {
-    "message": "Todos os lugares em que Native Update está disponível: pacote npm, painel e documentação."
+    "message": "Todos os lugares onde o Native Update é publicado: o plugin Capacitor e o SDK React Native no npm, o SDK Flutter no pub.dev, o painel para as versões e esta documentação."
   },
   "apps.lead": {
-    "message": "Instale o plugin pelo npm, publique versões pelo painel e mantenha esta documentação por perto."
+    "message": "O SDK da sua tecnologia entra no seu aplicativo pelo npm ou pelo pub.dev, as versões saem do painel e esta documentação cobre os dois."
   },
   "apps.npm.text": {
     "message": "O plugin Capacitor: atualizações OTA assinadas, atualizações pelo Google Play e pedidos de avaliação dentro do app."
@@ -14,8 +14,29 @@
   "apps.npm.cta": {
     "message": "Ver no npm"
   },
+  "apps.npm.name": {
+    "message": "Plugin Capacitor"
+  },
+  "apps.flutter.name": {
+    "message": "SDK Flutter"
+  },
+  "apps.flutter.text": {
+    "message": "Para aplicativos Flutter: os recursos, como imagens e configuração, se atualizam pelo ar. O código Dart de um aplicativo no Google Play continua passando pela loja."
+  },
+  "apps.flutter.cta": {
+    "message": "Ver no pub.dev"
+  },
+  "apps.react-native.name": {
+    "message": "SDK React Native"
+  },
+  "apps.react-native.text": {
+    "message": "Para aplicativos React Native: o bundle JavaScript se atualiza pelo ar, assinado e verificado como toda versão."
+  },
+  "apps.react-native.cta": {
+    "message": "Ver no npm"
+  },
   "apps.web.name": {
-    "message": "Painel do Native Update"
+    "message": "Painel"
   },
   "apps.web.title": {
     "message": "O painel"
@@ -89,11 +110,8 @@
   "home.npm": {
     "message": "Ver no npm"
   },
-  "home.dashboard": {
-    "message": "Painel do Native Update"
-  },
   "home.allApps": {
-    "message": "Todos os apps →"
+    "message": "Todas as opções →"
   },
   "home.builtBy": {
     "message": "Criado e mantido pela equipe Native Update —"
@@ -513,6 +531,26 @@
   "theme.NotFound.p2": {
     "message": "Por favor, entre em contato com o dono do site que ligou você à URL original e informe que o link está quebrado.",
     "description": "The 2nd paragraph of the 404 page"
+  },
+  "docs.notFound.title": {
+    "message": "Não encontramos essa página",
+    "description": "The title of the not-found page"
+  },
+  "docs.notFound.body": {
+    "message": "O link pode estar desatualizado, ou a página pode ter mudado de lugar. Pesquise na documentação ou recomece pela página inicial da documentação.",
+    "description": "What probably happened, on the not-found page"
+  },
+  "docs.notFound.search": {
+    "message": "Pesquisar na documentação",
+    "description": "The not-found page's link to the search page"
+  },
+  "docs.notFound.home": {
+    "message": "Ir para a página inicial da documentação",
+    "description": "The not-found page's link to the docs home"
+  },
+  "docs.language.current": {
+    "message": "Idioma: {language}",
+    "description": "The accessible name of the header and footer language controls; {language} is the language in use"
   },
   "theme.navbar.mobileLanguageDropdown.label": {
     "message": "Línguas",

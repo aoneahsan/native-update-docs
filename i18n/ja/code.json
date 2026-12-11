@@ -3,10 +3,10 @@
     "message": "Native Updateを入手"
   },
   "apps.description": {
-    "message": "Native Updateの公開先をご案内します。npmパッケージ、ダッシュボード、そしてこのドキュメントです。"
+    "message": "Native Update の公開先をすべてまとめました。npm の Capacitor プラグインと React Native SDK、pub.dev の Flutter SDK、リリース用のダッシュボード、そしてこのドキュメントです。"
   },
   "apps.lead": {
-    "message": "プラグインをnpmからインストールし、ダッシュボードからリリースを配信できます。このドキュメントもすぐ参照できます。"
+    "message": "お使いのフレームワーク向けの SDK を npm か pub.dev からアプリに追加し、リリースはダッシュボードから配信します。使い方はどちらもこのドキュメントで確認できます。"
   },
   "apps.npm.text": {
     "message": "Capacitorプラグインです。アプリ内で署名付きOTA更新、Playのアプリ内更新、アプリ内レビューを利用できます。"
@@ -14,8 +14,29 @@
   "apps.npm.cta": {
     "message": "npmで見る"
   },
+  "apps.npm.name": {
+    "message": "Capacitor プラグイン"
+  },
+  "apps.flutter.name": {
+    "message": "Flutter SDK"
+  },
+  "apps.flutter.text": {
+    "message": "Flutter アプリ向けです。画像や設定などのアセットを OTA で更新できます。Google Play で配布するアプリの Dart コードは、引き続きストア経由で配信します。"
+  },
+  "apps.flutter.cta": {
+    "message": "pub.dev で見る"
+  },
+  "apps.react-native.name": {
+    "message": "React Native SDK"
+  },
+  "apps.react-native.text": {
+    "message": "React Native アプリ向けです。JavaScript バンドルを OTA で更新でき、どのリリースとも同じく署名と検証を経ます。"
+  },
+  "apps.react-native.cta": {
+    "message": "npm で見る"
+  },
   "apps.web.name": {
-    "message": "Native Updateダッシュボード"
+    "message": "ダッシュボード"
   },
   "apps.web.title": {
     "message": "ダッシュボード"
@@ -89,11 +110,8 @@
   "home.npm": {
     "message": "npmで見る"
   },
-  "home.dashboard": {
-    "message": "Native Updateダッシュボード"
-  },
   "home.allApps": {
-    "message": "すべての入手先 →"
+    "message": "入手先一覧 →"
   },
   "home.builtBy": {
     "message": "Native Updateチームが開発・保守しています —"
@@ -517,6 +535,26 @@
   "theme.NotFound.p2": {
     "message": "このページにリンクしているサイトの所有者にリンクが壊れていることを伝えてください",
     "description": "The 2nd paragraph of the 404 page"
+  },
+  "docs.notFound.title": {
+    "message": "ページが見つかりません",
+    "description": "The title of the not-found page"
+  },
+  "docs.notFound.body": {
+    "message": "リンクが古いか、ページが移動した可能性があります。ドキュメント内を検索するか、ドキュメントのトップページからやり直してください。",
+    "description": "What probably happened, on the not-found page"
+  },
+  "docs.notFound.search": {
+    "message": "ドキュメントを検索",
+    "description": "The not-found page's link to the search page"
+  },
+  "docs.notFound.home": {
+    "message": "ドキュメントのトップへ",
+    "description": "The not-found page's link to the docs home"
+  },
+  "docs.language.current": {
+    "message": "言語：{language}",
+    "description": "The accessible name of the header and footer language controls; {language} is the language in use"
   },
   "theme.TOCCollapsible.toggleButtonLabel": {
     "message": "このページの見出し",

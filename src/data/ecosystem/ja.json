@@ -1,0 +1,660 @@
+{
+  "words": {
+    "ecosystem": {
+      "band.title": "Zaions のほかの製品",
+      "band.lede": "Zaions が作っているのは Native Update だけではありません。ここでは、アプリを公開する人の目線で、それぞれの製品を紹介します。",
+      "band.controls": "スライドの操作",
+      "band.previous": "前の製品",
+      "band.next": "次の製品",
+      "band.pause": "スライドを一時停止",
+      "band.play": "スライドを再生",
+      "band.position": "{current} / {total}",
+      "seeAll": "Zaions のすべての製品を見る",
+      "visit": "{name} のサイトを開く",
+      "details": "詳細",
+      "detailsAbout": "{name} の詳細",
+      "list.seo.title": "Zaions の製品一覧：Native Update を作る会社",
+      "list.seo.description": "AchatAI、Strata Storage、ZTools をはじめとする Zaions の製品を、アプリを公開する人向けに一つずつ紹介し、各製品のサイトへのリンクを載せています。",
+      "list.crumb": "Zaions のほかの製品",
+      "list.title": "Zaions の製品",
+      "list.lede": "Native Update は、Ahsan Mahmood が創業した Zaions から生まれました。ここでは Zaions のほかの製品を、アプリを公開する人の目線で一つずつ紹介します。",
+      "view.label": "表示",
+      "view.grid": "グリッド",
+      "view.list": "リスト",
+      "view.table": "表",
+      "count": {
+        "other": "{count}件の製品"
+      },
+      "table.caption": "Zaions の製品",
+      "table.region": "Zaions の製品（表形式）",
+      "table.product": "製品",
+      "table.what": "内容",
+      "table.where": "入手先",
+      "table.links": "リンク",
+      "detail.crumbs": "パンくずリスト",
+      "detail.where": "入手先",
+      "detail.docs": "ドキュメントを読む",
+      "detail.sources": "参照した情報",
+      "detail.source": "{date}に Zaions の製品一覧から転記しました。",
+      "detail.closing": "Zaions が作っているのは Native Update だけではありません。",
+      "detail.missing.title": "この製品のページはありません",
+      "detail.missing.body": "リンクが古い可能性があります。<link>Zaions のすべての製品を見る</link>。",
+      "detail.seo.title": "{title} · Native Update",
+      "detail.missing.seo": "この製品のページはありません · Native Update",
+      "category.web-app": "ウェブアプリ",
+      "category.mobile-app": "モバイルアプリ",
+      "category.package": "パッケージ",
+      "category.wordpress-plugin": "WordPress プラグイン",
+      "category.desktop-cli": "デスクトップアプリと CLI",
+      "category.browser-extension": "ブラウザ拡張機能",
+      "place.website": "ウェブサイト",
+      "place.docs": "ドキュメント",
+      "place.desktop": "デスクトップ版のダウンロード",
+      "place.play": "Google Play",
+      "place.npm": "npm",
+      "place.github": "GitHub",
+      "place.chrome": "Chrome Web Store",
+      "card.achat": "アカウントなしで匿名ルームを開けます。ユーザー名、招待リンク、QR コードでテスターを見つけることもでき、電話番号は一切いりません。",
+      "card.callvault": "ユーザーが電話でバグを説明してくれたとき、CallVault はその通話をお使いの Android 端末に保存します。あとから聞き直し、検索し、メモを付けて書き出せます。",
+      "card.capacitor-auth-manager": "4.x 系の役目は一つ、Google ログインだけです。ウェブ、Android、iOS を一つの呼び出しで扱い、依存関係に Firebase は入りません。",
+      "card.clearhire": "クライアント案件の合間に、これまでの仕事を ATS 対応の履歴書にまとめられます。裏付けは確認済みの職歴です。",
+      "card.eatthis": "デスクで過ごす長い一日に、欲しい栄養素、気分、時間帯から食べ物を探し、1食分でどれだけ摂れるかを確かめられます。",
+      "card.empora": "WooCommerce のストア構築も手がけているなら、Empora がストア用のモジュールを一つの WordPress プラグインにまとめます。販売者は使うものだけを有効にします。",
+      "card.habitforge": "毎日少しずつリリースする、といった習慣を一つ決めます。記録するたびにロープが太くなり、途切れたところでほつれます。",
+      "card.labflow": "署名付きの Native Update バンドルは、端末にインストールされる前に署名を検証されます。LabFlow の検査結果も、発行される前に承認を経ます。",
+      "card.lifewell": "バイタル、水分、薬、睡眠のメモが複数のアプリに散らばっているなら、LifeWell がウェブと Android で使える一つのアプリにまとめます。",
+      "card.linux-cleanup": "小さく始める段階的配信のように、linux-cleanup は本番の前にドライランを見せ、終わったあとに記録を残します。",
+      "card.macleanup": "飛ばしてはいけない確認もあります。macleanup は個人用フォルダーへの操作を例外なく拒み、何かを削除する前に本物のドライランを行います。",
+      "card.netcage": "モバイルデータだけのとき、あるいは通信がまったくないとき、アプリはどう動くでしょうか。NetCage は Android アプリ一つだけを Wi-Fi、モバイルデータ、またはその両方から遮断できます。",
+      "card.pregnancypal": "妊娠の各週に、栄養と運動のメモがあります。その横には、バイタル、症状、気分、健診の記録が並びます。",
+      "card.rentparty": "誰も都合がつかない夜でも、コンピューターが操作するキャラクターを相手に RentParty を遊べます。友だちが集まったら、オンラインルームを開いて一緒に遊べます。銀行役はゲームが務めます。",
+      "card.smsapp": "Android 端末を登録して有志の端末グループとして管理し、単発・一括・予約の SMS をその端末から送れます。",
+      "card.strata-storage": "依存関係ゼロのストレージパッケージです。localStorage、IndexedDB、Cookie、ネイティブストレージを一つの API で扱い、スマートフォンでは Keychain と Keystore を使います。",
+      "card.tilawah": "タジュウィードとタフスィールの録画レッスンが進み具合を記録し、一対一のライブ読誦セッションはご自身のタイムゾーンで予約できます。",
+      "card.trizlink": "リリースノートにブランド付きの短縮リンクを置けば、クリック数がわかります。カスタムスラッグ、独自ドメイン、プロフィール用のリンクページも使えます。",
+      "card.video-controls-plus": "バグ報告が画面録画で届いたら、0.1倍まで速度を落とし、壊れる瞬間をループさせて、1コマずつ送れます。",
+      "card.waylock": "Waylock は、ドライバーと配達員のために Google Maps の上に重ねる計画レイヤーです。動かせない停車地を固定すれば、残りは自動で並びます。",
+      "card.windowsweep": "ターミナルで npx windowsweep を実行するか、Windows のデスクトップアプリを開きます。どちらでもすべてのパスが明示され、本物のドライランが先に行われます。",
+      "card.ztools": "デバッグ中のデータの整形、変換、エンコードを、ブラウザの中で直接行えます。ZTools は何もアップロードしません。"
+    },
+    "site": {
+      "sitemap.page.aboutDev.title": "開発者について",
+      "sitemap.page.aboutDev.desc": "Ahsan Mahmood が開発しました。",
+      "sitemap.page.ecosystem.title": "Zaions の製品",
+      "sitemap.page.ecosystem.desc": "チームが手がけるそのほかの製品。",
+      "sitemap.cat.Product": "製品",
+      "sitemap.cat.Company": "運営情報",
+      "aboutDev.seo.title": "開発者について：Ahsan Mahmood · Native Update",
+      "aboutDev.seo.description": "Ahsan Mahmood は Zaions で Native Update を開発しました。すべてのモバイル技術を一つの更新サービスで支えるという構想、日付入りのこれまでの歩み、そして作り方を紹介します。",
+      "aboutDev.crumb": "開発者について",
+      "aboutDev.eyebrow": "aoneahsan · Zaions 創業者・開発者",
+      "aboutDev.title": "Ahsan Mahmood が開発",
+      "aboutDev.lede": "Ahsan が Native Update を作ったのは、アプリがどのモバイル技術で書かれていても、一つのプランでライブ更新、ストア更新の案内、アプリ内レビューをまかなえるようにするためです。",
+      "aboutDev.portfolio": "Ahsan のポートフォリオを見る",
+      "aboutDev.zaions": "zaions.com",
+      "aboutDev.vision.title": "どのフレームワークでも、一つのプラットフォーム",
+      "aboutDev.vision.p1": "Ahsan が描く Native Update は、OTA 更新、アプリ内アップデート、アプリ内レビューを、すべてのモバイル技術で一つのプランのもとに提供するサービスです。",
+      "aboutDev.vision.p2": "アプリを Capacitor から React Native や Flutter に移しても、変わるのはパッケージだけです。プラン、ダッシュボード、リリースの手順はそのまま使えます。",
+      "aboutDev.vision.p3": "最初は Capacitor でした。Flutter と React Native の SDK は2026年11月に加わりました。",
+      "aboutDev.journey.title": "これまでの歩み",
+      "aboutDev.journey.firstCommit": "最初のコミット。プラグインの出発点です。",
+      "aboutDev.journey.v1": "native-update 1.0.0 が npm で公開されます。",
+      "aboutDev.journey.v2": "バージョン 2.0.0：コールドスタートのたびにアクティブなバンドル（チェックサムと、署名付きなら署名）を検証し直し、一致しなければロールバックします。",
+      "aboutDev.journey.docs": "ドキュメントサイトの制作が始まります。",
+      "aboutDev.journey.v4": "バージョン 4.0.0 で差分配信が加わります。端末は差分だけをダウンロードでき、失敗したときは署名付きの完全なバンドルに戻ります。",
+      "aboutDev.journey.sdks": "Flutter SDK（pub.dev の native_update）と React Native SDK が公開され、プラグインには npm で2つ目の名前 native-update-capacitor が付きます。",
+      "aboutDev.journey.v5": "バージョン 5.0.0 でプラグインが Capacitor 9 に移行します。",
+      "aboutDev.journey.note": "日付は、リポジトリの履歴と npm・pub.dev のレジストリから取っています。",
+      "aboutDev.built.title": "Native Update の作り方",
+      "aboutDev.built.signed.title": "署名して、2回検証",
+      "aboutDev.built.signed.body": "バンドルは、独自の鍵か、当社サーバー上にあるアプリの鍵で署名します。プラグインはダウンロード時と、コールドスタートのたびに、SHA-256 と署名を検証します。",
+      "aboutDev.built.stack.title": "すべてのフレームワークに一つのサービス",
+      "aboutDev.built.stack.body": "Capacitor プラグイン、Flutter SDK、React Native SDK は、どれも同じサービスと同じダッシュボードにつながります。",
+      "aboutDev.built.ads.title": "広告ネットワークなし",
+      "aboutDev.built.ads.body": "広告ネットワークも広告用 Cookie もありません。",
+      "aboutDev.built.access.title": "10言語、すべての操作をキーボードで",
+      "aboutDev.built.access.body": "サイトとダッシュボードは10言語で利用でき、すべての操作部品が React Aria で作られているため、キーボードでもスクリーンリーダーでも使えます。",
+      "aboutDev.more.title": "Ahsan と Zaions のほかの取り組み",
+      "aboutDev.more.ecosystem.title": "Zaions の製品",
+      "aboutDev.more.ecosystem.body": "チームが手がけるそのほかの製品。",
+      "aboutDev.more.projects.title": "Ahsan のプロジェクト",
+      "aboutDev.more.projects.body": "ポートフォリオで、プロジェクトを一つずつ紹介しています。",
+      "aboutDev.more.zaions.title": "Zaions",
+      "aboutDev.more.zaions.body": "Native Update を作っている会社です。",
+      "aboutDev.more.github.title": "GitHub",
+      "aboutDev.more.github.body": "公開しているコードの置き場所です。",
+      "aboutDev.more.linkedin.title": "LinkedIn",
+      "aboutDev.more.linkedin.body": "これまでの職歴です。",
+      "aboutDev.contact.title": "Native Update についてのご質問は",
+      "aboutDev.contact.body": "お問い合わせページからチームにご連絡ください。いただいたアドレスに返信します。",
+      "aboutDev.contact.cta": "チームに問い合わせる"
+    },
+    "shell": {
+      "nav.home": "ホーム",
+      "footer.credit": "Native Update — Zaions チームが心を込めて開発"
+    },
+    "common": {
+      "link.newTab": "（新しいタブで開きます）"
+    }
+  },
+  "pages": {
+    "achat": {
+      "title": "AchatAI：アカウント登録の前からテスターと話せる",
+      "intro": "AchatAI は、選んだ相手とやり取りするための Zaions のメッセンジャーで、ウェブと Android で使えます。見つけてもらうのに電話番号はいりません。匿名ルームなら、アカウントさえ不要です。",
+      "sections": [
+        {
+          "heading": "アプリのチームが使う理由は？",
+          "body": "ベータ版は、一度も会うことのない人たちの手にも届きます。AchatAI では誰でもアカウントなしで匿名ルームを開けるので、誰かが何かに登録する前から、そのバージョンについての最初の会話を始められます。"
+        },
+        {
+          "heading": "テスターはどうやってこちらを見つけるのですか？",
+          "body": "ユーザー名、招待リンク、QR コードのいずれかです。どれも電話番号を求めません。知らない相手とのやり取りでは、これが大切です。"
+        },
+        {
+          "heading": "どこで手に入りますか？",
+          "body": "AchatAI はブラウザで使うか、Google Play から Android にインストールできます。ドキュメントは専用のサイトにあります。"
+        }
+      ],
+      "facts": [
+        "achat-1",
+        "achat-2",
+        "achat-3"
+      ]
+    },
+    "callvault": {
+      "title": "CallVault：電話で届いたバグ報告",
+      "intro": "CallVault は、端末が提供する音声ソースを使って通話を録音する Zaions の Android アプリです。プライベートなクラウドバックアップを有効にしない限り、録音は端末の中に残ります。",
+      "sections": [
+        {
+          "heading": "録音がアプリのチームの役に立つのはどんなときですか？",
+          "body": "文章を書くより電話をかけたいユーザーもいます。何をタップして何がおかしくなったかを話してくれますが、通話が終わるとその細部は簡単に抜け落ちます。ちょうどバグを再現しようと腰を据えたときに、です。保存した通話には、その人の言葉がそのまま残ります。"
+        },
+        {
+          "heading": "録音で何ができますか？",
+          "body": "聞き直す、ライブラリを検索する、メモを付ける、書き出す。どれも端末の中で行います。"
+        },
+        {
+          "heading": "どこで手に入りますか？",
+          "body": "まずは CallVault のウェブサイトへ。ドキュメントは別のサイトにあります。"
+        }
+      ],
+      "facts": [
+        "callvault-1",
+        "callvault-2",
+        "callvault-3"
+      ]
+    },
+    "capacitor-auth-manager": {
+      "title": "Capacitor Auth Manager：一つの呼び出しで Google ログイン",
+      "intro": "Capacitor Auth Manager は、Capacitor アプリにウェブ、Android、iOS 共通の Google ログインの呼び出しを一つだけ提供する Zaions のパッケージです。依存関係として Firebase は必要ありません。",
+      "sections": [
+        {
+          "heading": "範囲が狭いと何がよいのですか？",
+          "body": "あらゆるプロバイダーをうたうログインプラグインでは、すべてのユーザーが最初に目にする画面を任せる前に、細かな条件を読み込む手間がかかります。4.x 系が有効にするプロバイダーは Google の一つだけなので、何を追加するのかがはっきりわかります。"
+        },
+        {
+          "heading": "ビルドに入らないものは何ですか？",
+          "body": "Firebase です。Google ログインしか必要のないアプリが、そのために Firebase を抱える必要はありません。同じ呼び出しで3つのプラットフォームをすべて扱えます。"
+        },
+        {
+          "heading": "どこで手に入りますか？",
+          "body": "npm からインストールできます。ドキュメントは専用のサイトにあります。"
+        }
+      ],
+      "facts": [
+        "capacitor-auth-manager-1",
+        "capacitor-auth-manager-2",
+        "capacitor-auth-manager-3"
+      ]
+    },
+    "clearhire": {
+      "title": "ClearHire：これまでの仕事から作る履歴書",
+      "intro": "ClearHire は Zaions の履歴書作成ツールで、構造化されたプロフィール、ATS 対応の履歴書、50以上のキャリア向けツールをそろえています。",
+      "sections": [
+        {
+          "heading": "アプリを公開する人に、なぜ必要なのですか？",
+          "body": "契約が終わると、次のクライアントは履歴書を求めます。公開してきたアプリがその証拠です。それをうまく言葉にするには時間がかかるため、ClearHire はこれまでの仕事を構造化されたプロフィールに残し、次の応募のたびにそこから履歴書を組み立てます。"
+        },
+        {
+          "heading": "何を確認してくれますか？",
+          "body": "箇条書きの書き方から ATS のチェックまで、ツールが幅広くそろっています。確認済みの職歴を使う流れが、信頼をさらに高めます。"
+        },
+        {
+          "heading": "どこで手に入りますか？",
+          "body": "ClearHire はウェブと Google Play の Android アプリで使え、ドキュメントは別のサイトにあります。"
+        }
+      ],
+      "facts": [
+        "clearhire-1",
+        "clearhire-2",
+        "clearhire-3",
+        "clearhire-4"
+      ]
+    },
+    "eatthis": {
+      "title": "Eat This：栄養素、気分、時間帯から選ぶ食べ物",
+      "intro": "Eat This は、求める栄養素、気分、時間帯から食べ物を探し、1食分でその栄養素がどれだけ摂れるかを示す Zaions のアプリです。",
+      "sections": [
+        {
+          "heading": "リリースのサイトに、なぜこのアプリが？",
+          "body": "リリースの日は長引きがちです。昼食は一番近くにあるもので済ませることになります。Eat This は、もっと小さな問いから始めます。求める栄養素がとれる食べ物はどれか、そして1食分にどれだけ含まれているか、です。"
+        },
+        {
+          "heading": "ほかに何を教えてくれますか？",
+          "body": "手頃な選択肢を示し、アプリではなく医師に聞くべき質問のときは、そう伝えてくれます。"
+        },
+        {
+          "heading": "どこで手に入りますか？",
+          "body": "Eat This のウェブサイトへどうぞ。ドキュメントは専用のサイトにあります。"
+        }
+      ],
+      "facts": [
+        "eatthis-1",
+        "eatthis-2",
+        "eatthis-3"
+      ]
+    },
+    "empora": {
+      "title": "Empora：WooCommerce のストア用モジュールを一つのプラグインに",
+      "intro": "Empora は、WooCommerce のストア用モジュールを一か所にまとめる Zaions の WordPress プラグインです。どれを有効にするかは販売者が決めます。",
+      "sections": [
+        {
+          "heading": "誰のためのものですか？",
+          "body": "アプリを作る人の多くは、クライアントのためにストアも構築しています。いくつかの機能が必要なストアは、機能ごとに別々のプラグインを入れることになりがちです。Empora はそれらを一つにまとめます。ストアで動くのは、販売者が有効にしたモジュールだけです。"
+        },
+        {
+          "heading": "ダッシュボードでは何をしますか？",
+          "body": "Empora のウェブダッシュボードでは、ライセンスと、希望するストアの接続を管理します。プラグイン本体は、ストアがすでにある WordPress の中にとどまります。"
+        },
+        {
+          "heading": "どこで手に入りますか？",
+          "body": "まずは Empora のウェブサイトへ。ドキュメントは専用のサイトにあります。"
+        }
+      ],
+      "facts": [
+        "empora-1",
+        "empora-2",
+        "empora-3"
+      ]
+    },
+    "habitforge": {
+      "title": "HabitForge：ロープで見える習慣",
+      "intro": "HabitForge は、続けてきたことをロープで表す Zaions の習慣トラッカーです。記録するたびにロープは太くなり、記録が途切れたところでほつれます。",
+      "sections": [
+        {
+          "heading": "アプリのチームなら何を記録しますか？",
+          "body": "毎日少しずつリリースするのも、ほかと同じ一つの習慣です。HabitForge で記録すれば、連続記録がどれだけ続いたか、どこで切れたかをロープがそのまま見せてくれます。"
+        },
+        {
+          "heading": "ほかの人と一緒にできますか？",
+          "body": "できます。フレンド、チャレンジ、ランキングがあります。ランキングからはいつでも抜けられます。"
+        },
+        {
+          "heading": "どこで手に入りますか？",
+          "body": "一つのアカウントでウェブと Android の両方を使え、Android 版は Google Play からインストールできます。ドキュメントは別のサイトにあります。"
+        }
+      ],
+      "facts": [
+        "habitforge-1",
+        "habitforge-2",
+        "habitforge-3",
+        "habitforge-4"
+      ]
+    },
+    "labflow": {
+      "title": "LabFlow：検査室のすべてを一つのシステムで",
+      "intro": "LabFlow は、患者、依頼、検体、結果を一つのシステムで扱い、臨床検査室の業務を最初から最後まで管理する Zaions の検査室向けソフトウェアです。",
+      "sections": [
+        {
+          "heading": "リリースツールのサイトに、なぜ検査室のソフトが？",
+          "body": "どちらも確認の関門に支えられているからです。署名付きの Native Update バンドルは、インストールの前に端末上で検証されます。LabFlow の結果は、検証の流れを通ってはじめて下書きから発行済みに変わります。検査室の仕事と、結果を読む人とのあいだにある段階です。"
+        },
+        {
+          "heading": "ほかに何を扱えますか？",
+          "body": "請求、在庫、品質管理が、患者、依頼、検体と並んで組み込まれています。"
+        },
+        {
+          "heading": "どこで手に入りますか？",
+          "body": "LabFlow はウェブと Google Play の Android アプリで使え、ドキュメントは別のサイトにあります。"
+        }
+      ],
+      "facts": [
+        "labflow-1",
+        "labflow-2",
+        "labflow-3",
+        "labflow-4"
+      ]
+    },
+    "lifewell": {
+      "title": "LifeWell：バイタル、水分、薬、睡眠を一つのアプリで",
+      "intro": "LifeWell は、バイタル、水分、薬、睡眠、栄養を記録する Zaions の健康管理アプリです。ウェブと Android で動き、端末どうしで同期するので、一方で測った値がもう一方にも表示されます。",
+      "sections": [
+        {
+          "heading": "いくつものアプリではなく、一つにまとめる理由は？",
+          "body": "健康のメモは、記録するものごとに別のアプリへ散らばりがちです。LifeWell はそれらをまとめて同期するので、スマートフォンでもブラウザでも同じ記録を見られます。"
+        },
+        {
+          "heading": "ほかに何を記録できますか？",
+          "body": "月経周期と妊よう性も記録できます。赤ちゃんの発達の目安も含まれています。"
+        },
+        {
+          "heading": "どこで手に入りますか？",
+          "body": "ブラウザで使うか、Google Play から Android にインストールできます。ドキュメントは別のサイトにあります。"
+        }
+      ],
+      "facts": [
+        "lifewell-1",
+        "lifewell-2",
+        "lifewell-3",
+        "lifewell-4"
+      ]
+    },
+    "linux-cleanup": {
+      "title": "linux-cleanup：削除の前に、まずドライラン",
+      "intro": "linux-cleanup は、MIT ライセンスのデスクトップアプリとコマンドラインツールとして提供される、Zaions の Linux 向けクリーンアップツールです。削除できるキャッシュのパスを事前に示し、実際に削除する前にドライランを行います。",
+      "sections": [
+        {
+          "heading": "なぜ順番が大切なのですか？",
+          "body": "リリースを一度にすべての端末へ送ることはしないはずです。linux-cleanup も同じ慎重さでディスクを扱います。まずスキャン、次にドライラン、それから本番の実行、最後に記録。プレビューなしには何も消えません。スキャンとドライランでは、何も削除されません。"
+        },
+        {
+          "heading": "どのマシンで動きますか？",
+          "body": "デスクトップアプリは Linux x86_64 向けで、AppImage または .deb パッケージで提供されます。コマンドラインは npx で実行します。"
+        },
+        {
+          "heading": "どこで手に入りますか？",
+          "body": "デスクトップ版のダウンロードは GitHub、コマンドラインは npm にあります。ウェブサイトとドキュメントには、それぞれ専用のアドレスがあります。"
+        }
+      ],
+      "facts": [
+        "linux-cleanup-1",
+        "linux-cleanup-2",
+        "linux-cleanup-3",
+        "linux-cleanup-4"
+      ]
+    },
+    "macleanup": {
+      "title": "macleanup：個人用フォルダーに触れない Mac のクリーンアップ",
+      "intro": "macleanup は、初期設定のままで安全に使える Zaions の macOS 向けクリーンアップ・メンテナンスツールです。個人用フォルダーへの操作は例外なく拒み、何かを削除する前に本物のドライランを行います。",
+      "sections": [
+        {
+          "heading": "拒否が機能になるのはなぜですか？",
+          "body": "急いでいるときでも守られるべきルールがあります。どれほど急ぎのリリースでも、Native Update は署名の検証に失敗した署名付きバンドルをインストールしません。macleanup は個人用フォルダーに同じ基準を当てはめます。答えはいつも「いいえ」です。"
+        },
+        {
+          "heading": "何をクリーンアップしますか？",
+          "body": "linux-cleanup と同じセクションの一覧を、macOS 向けに合わせて順にたどります。本番の実行の前に、ドライランの結果を確認できます。"
+        },
+        {
+          "heading": "どこで手に入りますか？",
+          "body": "macleanup は GitHub にあります。まずはリポジトリから始めてください。"
+        }
+      ],
+      "facts": [
+        "macleanup-1",
+        "macleanup-2",
+        "macleanup-3",
+        "macleanup-4"
+      ]
+    },
+    "netcage": {
+      "title": "NetCage：Android アプリ一つだけを通信から切り離す",
+      "intro": "NetCage は、選んだアプリ一つだけを Wi-Fi、モバイルデータ、またはその両方から遮断し、端末のほかの部分はオンラインのままにする Zaions の Android アプリです。",
+      "sections": [
+        {
+          "heading": "アプリのテストにどう役立ちますか？",
+          "body": "更新チェックは、通信が不安定なときにも正しく動く必要があります。自分のアプリだけを通信から切り離せば、ほかのアプリの接続はそのままに、オフラインやモバイルデータだけのときの動きを確かめられます。"
+        },
+        {
+          "heading": "ルールをスケジュールに沿って動かせますか？",
+          "body": "できます。プロファイルで複数のアプリをまとめ、選んだ曜日と時間にルールを適用できるので、テスト用の設定がひとりでに切り替わります。"
+        },
+        {
+          "heading": "どこで手に入りますか？",
+          "body": "NetCage にはウェブサイトがあり、ドキュメントは別のサイトにあります。"
+        }
+      ],
+      "facts": [
+        "netcage-1",
+        "netcage-2",
+        "netcage-3"
+      ]
+    },
+    "pregnancypal": {
+      "title": "PregnancyPal：一週ずつ、穏やかに寄り添う",
+      "intro": "PregnancyPal は Zaions の妊娠記録アプリです。毎週の栄養と運動のメモに加え、バイタル、症状、気分、健診の記録をつけられます。",
+      "sections": [
+        {
+          "heading": "毎週、何が届きますか？",
+          "body": "その週の栄養と運動のメモが、つけている記録のすぐ横に並びます。アプリを開けば、その週のことと記録したことが同じ場所で見られます。毎週そっと寄り添う存在を目指しています。"
+        },
+        {
+          "heading": "健診には何を持っていけますか？",
+          "body": "記録した内容を、医師が読みやすいように整えた PDF で書き出せます。"
+        },
+        {
+          "heading": "どこで手に入りますか？",
+          "body": "PregnancyPal はウェブと Google Play の Android アプリで使えます。ドキュメントは別のサイトにあります。"
+        }
+      ],
+      "facts": [
+        "pregnancypal-1",
+        "pregnancypal-2",
+        "pregnancypal-3",
+        "pregnancypal-4"
+      ]
+    },
+    "rentparty": {
+      "title": "RentParty：途中で止められる不動産トレードゲーム",
+      "intro": "RentParty は、途中で一時停止できる Zaions の不動産トレードゲームです。再開すると、どの権利書も置いたときのままです。",
+      "sections": [
+        {
+          "heading": "一緒に遊ぶ人がいないときは？",
+          "body": "コンピューターが操作するキャラクターを相手に遊べます。友だちがそろったら、全員でオンラインルームを開くか、1台のスマートフォンを順番に回して同じ部屋で一緒に遊べます。"
+        },
+        {
+          "heading": "お金の計算は誰がするのですか？",
+          "body": "ゲームそのものです。全プレイヤーの銀行役をゲームが務めるので、テーブルの誰も帳簿をつけたり、ほかの人の計算を確かめたりする必要はありません。"
+        },
+        {
+          "heading": "どこで手に入りますか？",
+          "body": "ウェブで遊ぶか、Google Play から Android にインストールでき、一時停止したゲームはあとから再開できます。ドキュメントは専用のサイトにあります。"
+        }
+      ],
+      "facts": [
+        "rentparty-1",
+        "rentparty-2",
+        "rentparty-3"
+      ]
+    },
+    "smsapp": {
+      "title": "SMS App：手持ちの Android 端末から送る SMS",
+      "intro": "SMS App は、手持ちの Android 端末から SMS をまとめて送るための Zaions の Android アプリです。1通ずつでも、一括でも、予約でも送れます。",
+      "sections": [
+        {
+          "heading": "メッセージはどうやって送られるのですか？",
+          "body": "Android 端末を登録し、有志の端末グループとして管理します。メッセージは、そのうちの1台を通って送られます。送信するのは端末そのものです。"
+        },
+        {
+          "heading": "アプリのチームが使うのはどんなときですか？",
+          "body": "テスターのグループなど、SMS で届けたい相手がいて、前もって決めた時刻に送るとき、あるいは今すぐ一括で送るときです。"
+        },
+        {
+          "heading": "どこで手に入りますか？",
+          "body": "まずはウェブサイトへ。Google Play からインストールすることもできます。ドキュメントは専用のサイトにあります。"
+        }
+      ],
+      "facts": [
+        "smsapp-1",
+        "smsapp-2",
+        "smsapp-3"
+      ]
+    },
+    "strata-storage": {
+      "title": "Strata Storage：一つのストレージ API、依存関係ゼロ",
+      "intro": "Strata Storage は、依存関係を一つも持たない Zaions のストレージパッケージです。localStorage、IndexedDB、Cookie、ネイティブストレージの上に一つの API を置き、ウェブでも iOS と Android でも使えます。",
+      "sections": [
+        {
+          "heading": "ライブ更新で依存関係ゼロが効くのはなぜですか？",
+          "body": "ウェブ層が依存するパッケージは、公開するライブ更新のたびに一緒に運ばれます。依存関係のないパッケージなら、そのバンドルに加わるのは自分自身だけです。"
+        },
+        {
+          "heading": "その一つの API で何を扱えますか？",
+          "body": "ブラウザの localStorage、IndexedDB、Cookie、そして iOS と Android のネイティブストレージを、一つのインターフェースで扱えます。スマートフォンでは、値は iOS なら Keychain、Android なら Keystore に保存されます。"
+        },
+        {
+          "heading": "どこで手に入りますか？",
+          "body": "npm からインストールできます。ドキュメントは専用のサイトにあります。"
+        }
+      ],
+      "facts": [
+        "strata-storage-1",
+        "strata-storage-2",
+        "strata-storage-3",
+        "strata-storage-4"
+      ]
+    },
+    "tilawah": {
+      "title": "Tilawah：前回の続きから学べるクルアーンのレッスン",
+      "intro": "Tilawah は Zaions のクルアーン学習サイトで、タジュウィードとタフスィールの録画レッスンと、一対一のライブ読誦セッションがあります。",
+      "sections": [
+        {
+          "heading": "忙しい一週間にどう組み込めますか？",
+          "body": "学びは、ほかの用事の合間の短い時間になりがちです。録画レッスンは自分のペースで進められ、進み具合も記録されるので、毎回前回の続きから始められます。どこまで進んだかを見失うことはありません。"
+        },
+        {
+          "heading": "先生について学べますか？",
+          "body": "学べます。一対一のライブ読誦セッションはご自身のタイムゾーンで予約するので、選んだ時刻がそのまま待ち合わせの時刻になります。先生がどこにいても同じです。"
+        },
+        {
+          "heading": "どこで手に入りますか？",
+          "body": "Tilawah は専用のウェブサイトでブラウザから使えるので、インストールは必要ありません。"
+        }
+      ],
+      "facts": [
+        "tilawah-1",
+        "tilawah-2",
+        "tilawah-3"
+      ]
+    },
+    "trizlink": {
+      "title": "Trizlink：クリック数がわかる、ブランド付きの短縮リンク",
+      "intro": "Trizlink は、ブランド付きの短縮リンク、プロフィール用のリンクページ、クリック分析をそろえた Zaions のリンクサービスです。",
+      "sections": [
+        {
+          "heading": "リリースのどこで役立ちますか？",
+          "body": "リリースノート、ストアの説明文、変更履歴には、どれもリンクが入ります。それぞれに独自のスラッグを付けた短縮リンクを置けば、どこから何人来たかがクリック数でわかります。ブランド付きのリンクは送り主がはっきりわかるので、クリックするかどうか迷う人の後押しにもなります。"
+        },
+        {
+          "heading": "何がついてきますか？",
+          "body": "カスタムスラッグ、独自ドメイン、プロフィール用のリンクページ、そして50種類以上の組み込みユーティリティです。すべてが一つのサービスに収まっています。"
+        },
+        {
+          "heading": "どこで手に入りますか？",
+          "body": "Trizlink はウェブの trizlink.com と、Google Play の Android アプリで使えます。ドキュメントは別のサイトにあります。"
+        }
+      ],
+      "facts": [
+        "trizlink-1",
+        "trizlink-2",
+        "trizlink-3",
+        "trizlink-4"
+      ]
+    },
+    "video-controls-plus": {
+      "title": "Video Controls Plus：画面録画を0.1倍まで遅く",
+      "intro": "Video Controls Plus は、あらゆる HTML5 動画で使える Zaions のブラウザ拡張機能です。0.1倍から16倍までの速度調整、A–B リピート、コマ送りができます。",
+      "sections": [
+        {
+          "heading": "バグ報告にどう役立ちますか？",
+          "body": "ユーザーからは画面録画が届きます。壊れる瞬間は、まばたきする間に過ぎてしまうことも少なくありません。A と B の間でリピートし、速度を落とし、1コマずつ送ってください。そのあと、時刻入りのメモを付けたスクリーンショットを撮ってチケットに添えられます。"
+        },
+        {
+          "heading": "ほかに何ができますか？",
+          "body": "音量を400%まで上げられ、フィルターと色補正も使えます。キーボードショートカットは40種類以上あります。"
+        },
+        {
+          "heading": "どこで手に入りますか？",
+          "body": "Chrome Web Store からインストールできます。ウェブサイトとドキュメントには、それぞれ専用のアドレスがあります。"
+        }
+      ],
+      "facts": [
+        "video-controls-plus-1",
+        "video-controls-plus-2",
+        "video-controls-plus-3",
+        "video-controls-plus-4"
+      ]
+    },
+    "waylock": {
+      "title": "Waylock：動かせない停車地を押さえる",
+      "intro": "Waylock は、ドライバーと配達員のために Google Maps の上へ計画のレイヤーを重ねる Zaions の Android アプリです。",
+      "sections": [
+        {
+          "heading": "なぜ Google Maps の上に重ねるのですか？",
+          "body": "ドライバーはもう Google Maps を使い慣れています。だから Waylock は Google Maps をそのまま残し、その上に計画を加えます。動かせない停車地を固定すれば、ほかの停車地はその周りに並びます。固定した停車地は固定されたままです。"
+        },
+        {
+          "heading": "道を間違えたらどうなりますか？",
+          "body": "選んだルートは、そこへ戻るか新しいルートを取るかの選択肢と一緒に、画面に残ります。出口を一つ逃しても、計画は何も失われません。"
+        },
+        {
+          "heading": "どこで手に入りますか？",
+          "body": "Waylock にはウェブサイトがあります。ドキュメントは別のサイトにあります。"
+        }
+      ],
+      "facts": [
+        "waylock-1",
+        "waylock-2",
+        "waylock-3"
+      ]
+    },
+    "windowsweep": {
+      "title": "windowsweep：すべてのパスを明示する Windows のクリーンアップ",
+      "intro": "windowsweep は Zaions の Windows 向けクリーンアップツールです。ターミナルで npx windowsweep として、またはデスクトップアプリとして動き、手を付ける前にすべてのパスを明示します。",
+      "sections": [
+        {
+          "heading": "ターミナルとウィンドウ、どちらを使いますか？",
+          "body": "そのマシンに合うほうです。コマンドラインはインストールがいらないので、ビルド用のマシンで重宝します。ノートパソコンでは、デスクトップアプリが同じ仕事をします。どちらもすべてのパスを明示し、まずドライランを行います。"
+        },
+        {
+          "heading": "削除の前に何が起きますか？",
+          "body": "30のセクションを順にたどってまず本物のドライランを行い、個人用ファイルは1行ずつ選べます。どの段階でもネットワークには接続しません。"
+        },
+        {
+          "heading": "どこで手に入りますか？",
+          "body": "まずは windowsweep のウェブサイトへ。"
+        }
+      ],
+      "facts": [
+        "windowsweep-1",
+        "windowsweep-2",
+        "windowsweep-3",
+        "windowsweep-4"
+      ]
+    },
+    "ztools": {
+      "title": "ZTools：ブラウザの中で完結する開発者向けユーティリティ",
+      "intro": "ZTools は、開発者やクリエイターのための Zaions のツールボックスです。整形、変換、エンコード、生成のツールを一か所にそろえ、ブラウザの中で動かします。",
+      "sections": [
+        {
+          "heading": "何もアップロードしないことが、なぜ大切なのですか？",
+          "body": "リリースのペイロードや設定ファイルには、見知らぬサイトに貼り付けたくないものが含まれがちです。そこで ZTools はすべてのユーティリティをブラウザの中で動かし、調べているファイルは手元のマシンから出ません。"
+        },
+        {
+          "heading": "オフラインでも使えますか？",
+          "body": "使えます。オフラインで動き、検索もでき、ダークモードが標準です。"
+        },
+        {
+          "heading": "どこで手に入りますか？",
+          "body": "ウェブの ztools.zaions.com で開くか、Google Play から Android にインストールするか、Chrome Web Store から追加できます。ドキュメントは専用のサイトにあります。"
+        }
+      ],
+      "facts": [
+        "ztools-1",
+        "ztools-2",
+        "ztools-3",
+        "ztools-4"
+      ]
+    }
+  }
+}

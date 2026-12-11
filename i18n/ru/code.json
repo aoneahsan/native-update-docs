@@ -3,10 +3,10 @@
     "message": "Получить Native Update"
   },
   "apps.description": {
-    "message": "Все места, где доступен Native Update: пакет npm, панель управления и эта документация."
+    "message": "Все места, где выходит Native Update: плагин Capacitor и SDK для React Native в npm, SDK для Flutter на pub.dev, панель управления для релизов и эта документация."
   },
   "apps.lead": {
-    "message": "Установите плагин из npm, выпускайте релизы через панель управления и держите документацию под рукой."
+    "message": "SDK для вашего стека попадает в приложение из npm или pub.dev, релизы выпускаются из панели управления, а эта документация объясняет и то и другое."
   },
   "apps.npm.text": {
     "message": "Плагин Capacitor: подписанные OTA-обновления, обновления через Google Play и запросы оценки в вашем приложении."
@@ -14,8 +14,29 @@
   "apps.npm.cta": {
     "message": "Открыть в npm"
   },
+  "apps.npm.name": {
+    "message": "Плагин Capacitor"
+  },
+  "apps.flutter.name": {
+    "message": "SDK для Flutter"
+  },
+  "apps.flutter.text": {
+    "message": "Для приложений на Flutter: ресурсы, например изображения и конфигурация, обновляются через OTA. Код Dart в приложении из Google Play по-прежнему выходит через магазин."
+  },
+  "apps.flutter.cta": {
+    "message": "Открыть на pub.dev"
+  },
+  "apps.react-native.name": {
+    "message": "SDK для React Native"
+  },
+  "apps.react-native.text": {
+    "message": "Для приложений на React Native: JS-бандл обновляется через OTA — подписанный и проверенный, как любой релиз."
+  },
+  "apps.react-native.cta": {
+    "message": "Открыть в npm"
+  },
   "apps.web.name": {
-    "message": "Панель управления Native Update"
+    "message": "Панель управления"
   },
   "apps.web.title": {
     "message": "Панель управления"
@@ -89,11 +110,8 @@
   "home.npm": {
     "message": "Открыть в npm"
   },
-  "home.dashboard": {
-    "message": "Панель управления Native Update"
-  },
   "home.allApps": {
-    "message": "Все приложения →"
+    "message": "Все варианты →"
   },
   "home.builtBy": {
     "message": "Создано и поддерживается командой Native Update —"
@@ -517,6 +535,26 @@
   "theme.NotFound.p2": {
     "message": "Пожалуйста, обратитесь к владельцу сайта, с которого вы перешли на эту ссылку, чтобы сообщить ему, что ссылка не работает.",
     "description": "The 2nd paragraph of the 404 page"
+  },
+  "docs.notFound.title": {
+    "message": "Не удаётся найти эту страницу",
+    "description": "The title of the not-found page"
+  },
+  "docs.notFound.body": {
+    "message": "Возможно, ссылка устарела или страница переехала. Поищите в документации или начните заново с главной страницы документации.",
+    "description": "What probably happened, on the not-found page"
+  },
+  "docs.notFound.search": {
+    "message": "Искать в документации",
+    "description": "The not-found page's link to the search page"
+  },
+  "docs.notFound.home": {
+    "message": "Перейти на главную страницу документации",
+    "description": "The not-found page's link to the docs home"
+  },
+  "docs.language.current": {
+    "message": "Язык: {language}",
+    "description": "The accessible name of the header and footer language controls; {language} is the language in use"
   },
   "theme.TOCCollapsible.toggleButtonLabel": {
     "message": "Содержание этой страницы",

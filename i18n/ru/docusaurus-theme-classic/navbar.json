@@ -23,16 +23,24 @@
     "message": "Получить Native Update",
     "description": "Navbar item with label Get Native Update"
   },
-  "item.label.npm": {
-    "message": "npm",
-    "description": "Navbar item with label npm"
+  "item.label.Capacitor plugin": {
+    "message": "Плагин Capacitor",
+    "description": "Navbar item with label Capacitor plugin"
   },
-  "item.label.Native Update dashboard": {
-    "message": "Панель управления Native Update",
-    "description": "Navbar item with label Native Update dashboard"
+  "item.label.Flutter SDK": {
+    "message": "SDK для Flutter",
+    "description": "Navbar item with label Flutter SDK"
   },
-  "item.label.All apps": {
-    "message": "Все приложения",
-    "description": "Navbar item with label All apps"
+  "item.label.React Native SDK": {
+    "message": "SDK для React Native",
+    "description": "Navbar item with label React Native SDK"
+  },
+  "item.label.Dashboard": {
+    "message": "Панель управления",
+    "description": "Navbar item with label Dashboard"
+  },
+  "item.label.All places": {
+    "message": "Все варианты",
+    "description": "Navbar item with label All places"
   }
 }

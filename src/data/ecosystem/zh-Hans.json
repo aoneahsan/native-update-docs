@@ -1,0 +1,660 @@
+{
+  "words": {
+    "ecosystem": {
+      "band.title": "Zaions 的更多产品",
+      "band.lede": "Zaions 打造的不只是 Native Update。这里的每款产品，都从发布应用的您出发来介绍。",
+      "band.controls": "轮播控制",
+      "band.previous": "上一款产品",
+      "band.next": "下一款产品",
+      "band.pause": "暂停轮播",
+      "band.play": "播放轮播",
+      "band.position": "第 {current} 款，共 {total} 款",
+      "seeAll": "查看 Zaions 的全部产品",
+      "visit": "访问 {name}",
+      "details": "详情",
+      "detailsAbout": "{name} 详情",
+      "list.seo.title": "Zaions 的产品：Native Update 背后的公司",
+      "list.seo.description": "AchatAI、Strata Storage、ZTools 以及 Zaions 打造的其他产品，每款都面向发布应用的人来介绍，并附有各自网站的链接。",
+      "list.crumb": "Zaions 的更多产品",
+      "list.title": "Zaions 的产品",
+      "list.lede": "Native Update 出自 Zaions，这家公司由 Ahsan Mahmood 创立。以下是 Zaions 打造的其他产品，每款都从发布应用的您出发来介绍。",
+      "view.label": "视图",
+      "view.grid": "网格",
+      "view.list": "列表",
+      "view.table": "表格",
+      "count": {
+        "other": "{count} 款产品"
+      },
+      "table.caption": "Zaions 的产品",
+      "table.region": "Zaions 的产品（表格）",
+      "table.product": "产品",
+      "table.what": "用途",
+      "table.where": "获取渠道",
+      "table.links": "链接",
+      "detail.crumbs": "面包屑导航",
+      "detail.where": "获取渠道",
+      "detail.docs": "阅读文档",
+      "detail.sources": "本页依据",
+      "detail.source": "摘自 Zaions 产品名册，复制于 {date}。",
+      "detail.closing": "Zaions 打造的不只是 Native Update。",
+      "detail.missing.title": "我们没有这款产品的页面",
+      "detail.missing.body": "链接可能已过时。<link>查看 Zaions 的全部产品</link>。",
+      "detail.seo.title": "{title} · Native Update",
+      "detail.missing.seo": "没有这款产品的页面 · Native Update",
+      "category.web-app": "网页应用",
+      "category.mobile-app": "移动应用",
+      "category.package": "软件包",
+      "category.wordpress-plugin": "WordPress 插件",
+      "category.desktop-cli": "桌面应用和命令行",
+      "category.browser-extension": "浏览器扩展",
+      "place.website": "网站",
+      "place.docs": "文档",
+      "place.desktop": "桌面版下载",
+      "place.play": "Google Play",
+      "place.npm": "npm",
+      "place.github": "GitHub",
+      "place.chrome": "Chrome Web Store",
+      "card.achat": "无需账户即可开设匿名聊天室，也可以通过用户名、邀请链接或二维码找到测试者，全程不涉及手机号码。",
+      "card.callvault": "用户在电话里描述 bug 时，CallVault 会把通话保存在您的 Android 手机上，方便回放、搜索、添加注释和导出。",
+      "card.capacitor-auth-manager": "4.x 版本只做一件事：Google 登录。网页、Android 和 iOS 共用一个调用，依赖中也不需要 Firebase。",
+      "card.clearhire": "在两个客户项目之间，把您的工作经历整理成适合 ATS 的简历，并附上经过验证的雇佣记录。",
+      "card.eatthis": "在伏案工作的漫长一天里，按所需营养素、当下感受或时段找食物，并查看一份能提供多少营养。",
+      "card.empora": "如果您也搭建 WooCommerce 网店，Empora 把店铺模块集中在一个 WordPress 插件中，商家只开启自己用得到的模块。",
+      "card.habitforge": "选一个习惯，比如每天发布一点点。每次打卡都会让绳子变粗，在您中断的地方，绳子会磨损。",
+      "card.labflow": "经过签名的 Native Update 更新包在设备安装前要通过签名校验。LabFlow 的化验结果在发布前要通过验证。",
+      "card.lifewell": "如果您的生命体征、饮水、用药和睡眠记录分散在好几个应用里，LifeWell 把它们集中到一处，网页和 Android 都能用。",
+      "card.linux-cleanup": "就像先推送给少量设备的发布，linux-cleanup 会先试运行再正式运行，完成后留下一份回执。",
+      "card.macleanup": "有些检查不该被绕过。macleanup 无条件拒绝处理个人文件夹，并在删除任何内容之前做一次真正的试运行。",
+      "card.netcage": "想看看您的应用只用移动数据或完全断网时表现如何？NetCage 可以对单个 Android 应用禁用 Wi-Fi、移动数据或两者。",
+      "card.pregnancypal": "孕期的每一周都有对应的营养和运动建议，旁边还能记录生命体征、症状、情绪和产检预约。",
+      "card.rentparty": "今晚没人有空？就和电脑角色玩 RentParty；朋友在的时候，开一个在线房间。银行由游戏来管。",
+      "card.smsapp": "登记 Android 手机，管理由志愿者设备组成的设备池，并通过它们发送单条、批量或定时短信。",
+      "card.strata-storage": "零依赖的存储软件包：一套 API 覆盖 localStorage、IndexedDB、cookie 和原生存储，在手机上使用 Keychain 和 Keystore。",
+      "card.tilawah": "录播的 Tajweed 和 Tafseer 课程会记录您的学习进度，一对一的在线诵读课按您所在的时区预约。",
+      "card.trizlink": "在版本说明里放一个品牌短链接，统计点击次数。自定义短链后缀、自定义域名和个人简介链接页都包含在内。",
+      "card.video-controls-plus": "当 bug 报告是一段录屏时，把它放慢到 0.1×，循环播放出问题的片段，再逐帧查看。",
+      "card.waylock": "Waylock 是叠加在 Google Maps 之上的路线规划层，面向司机和快递员：固定那些不能变动的站点，其余站点会自动排好顺序。",
+      "card.windowsweep": "在终端运行 npx windowsweep，或打开 Windows 桌面应用。无论哪种方式，每条路径都会列出，并先做一次真正的试运行。",
+      "card.ztools": "直接在浏览器里格式化、转换或编码您正在调试的内容。ZTools 不上传任何东西。"
+    },
+    "site": {
+      "sitemap.page.aboutDev.title": "关于开发者",
+      "sitemap.page.aboutDev.desc": "由 Ahsan Mahmood 打造。",
+      "sitemap.page.ecosystem.title": "Zaions 的产品",
+      "sitemap.page.ecosystem.desc": "团队打造的其他产品。",
+      "sitemap.cat.Product": "产品",
+      "sitemap.cat.Company": "公司",
+      "aboutDev.seo.title": "关于开发者：Ahsan Mahmood · Native Update",
+      "aboutDev.seo.description": "Ahsan Mahmood 在 Zaions 打造了 Native Update：他希望用一个更新服务覆盖各种移动技术栈。本页介绍这一愿景、迄今有日期可查的历程，以及产品的构建方式。",
+      "aboutDev.crumb": "关于开发者",
+      "aboutDev.eyebrow": "aoneahsan · Zaions 创始人兼开发者",
+      "aboutDev.title": "由 Ahsan Mahmood 打造",
+      "aboutDev.lede": "Ahsan 打造 Native Update，是为了让一个方案同时涵盖实时更新、商店更新提示和应用内评价，无论您的应用使用哪种移动技术栈。",
+      "aboutDev.portfolio": "访问 Ahsan 的作品集",
+      "aboutDev.zaions": "zaions.com",
+      "aboutDev.vision.title": "一个平台，适配您发布的任何技术栈",
+      "aboutDev.vision.p1": "Ahsan 对 Native Update 的规划，是用一个服务、一个方案，覆盖各移动技术栈的 OTA 更新、应用内更新和应用内评价。",
+      "aboutDev.vision.p2": "如果您的应用从 Capacitor 迁移到 React Native 或 Flutter，只需更换软件包。您的方案、控制台和发布方式都保持不变。",
+      "aboutDev.vision.p3": "Capacitor 最先支持。Flutter 和 React Native SDK 于 2026 年 11 月相继推出。",
+      "aboutDev.journey.title": "迄今的历程",
+      "aboutDev.journey.firstCommit": "第一次提交：插件的起点。",
+      "aboutDev.journey.v1": "native-update 1.0.0 在 npm 上发布。",
+      "aboutDev.journey.v2": "2.0.0 版本：每次冷启动都会重新检查当前更新包（校验和，以及签名包的签名），不匹配时自动回滚。",
+      "aboutDev.journey.docs": "文档网站开始建设。",
+      "aboutDev.journey.v4": "4.0.0 版本加入增量交付：设备可以只下载差异部分，任何失败都会回退到经过签名的完整更新包。",
+      "aboutDev.journey.sdks": "Flutter SDK（pub.dev 上的 native_update）和 React Native SDK 发布，插件也有了第二个 npm 名称：native-update-capacitor。",
+      "aboutDev.journey.v5": "5.0.0 版本将插件升级到 Capacitor 9。",
+      "aboutDev.journey.note": "日期来自代码仓库历史以及 npm 和 pub.dev 注册表。",
+      "aboutDev.built.title": "Native Update 的构建方式",
+      "aboutDev.built.signed.title": "先签名，再两次校验",
+      "aboutDev.built.signed.body": "更新包用您自己的密钥签名，或用我们服务器上该应用的密钥签名。插件在下载时检查其 SHA-256 和签名，每次冷启动时还会再检查一次。",
+      "aboutDev.built.stack.title": "一个服务，支持所有技术栈",
+      "aboutDev.built.stack.body": "Capacitor 插件以及 Flutter 和 React Native SDK 都连接同一个服务和同一个控制台。",
+      "aboutDev.built.ads.title": "没有广告网络",
+      "aboutDev.built.ads.body": "这里没有广告网络，也没有广告 cookie。",
+      "aboutDev.built.access.title": "十种语言，所有控件都能用键盘操作",
+      "aboutDev.built.access.body": "网站和控制台提供十种语言，所有控件都基于 React Aria 构建，因此可以用键盘和屏幕阅读器操作。",
+      "aboutDev.more.title": "Ahsan 和 Zaions 的更多内容",
+      "aboutDev.more.ecosystem.title": "Zaions 的产品",
+      "aboutDev.more.ecosystem.body": "团队打造的其他产品。",
+      "aboutDev.more.projects.title": "Ahsan 的项目",
+      "aboutDev.more.projects.body": "他的作品集，按项目逐一介绍。",
+      "aboutDev.more.zaions.title": "Zaions",
+      "aboutDev.more.zaions.body": "Native Update 背后的公司。",
+      "aboutDev.more.github.title": "GitHub",
+      "aboutDev.more.github.body": "他的公开代码所在地。",
+      "aboutDev.more.linkedin.title": "LinkedIn",
+      "aboutDev.more.linkedin.body": "他的工作经历。",
+      "aboutDev.contact.title": "对 Native Update 有疑问？",
+      "aboutDev.contact.body": "请通过联系页面写信给团队。我们会回复到您留下的地址。",
+      "aboutDev.contact.cta": "联系团队"
+    },
+    "shell": {
+      "nav.home": "首页",
+      "footer.credit": "Native Update——由 Zaions 团队用心打造"
+    },
+    "common": {
+      "link.newTab": "（在新标签页中打开）"
+    }
+  },
+  "pages": {
+    "achat": {
+      "title": "AchatAI：在测试者注册账户之前就和他们聊起来",
+      "intro": "AchatAI 是 Zaions 推出的即时通讯应用，面向您选择的人，支持网页和 Android。别人找到您不需要手机号码，匿名聊天室更是完全不需要账户。",
+      "sections": [
+        {
+          "heading": "应用团队为什么会用它？",
+          "body": "Beta 版本会发给您可能永远见不到的人。AchatAI 让任何人无需账户就能开设匿名聊天室，所以关于某个版本的第一次对话，可以在任何人注册之前就开始。"
+        },
+        {
+          "heading": "测试者怎样找到您？",
+          "body": "通过您的用户名、邀请链接或二维码。这三种方式都不需要手机号码。面对陌生人时，这一点很重要。"
+        },
+        {
+          "heading": "在哪里获取？",
+          "body": "在浏览器中使用 AchatAI，或在 Android 上从 Google Play 安装。文档有独立的网站。"
+        }
+      ],
+      "facts": [
+        "achat-1",
+        "achat-2",
+        "achat-3"
+      ]
+    },
+    "callvault": {
+      "title": "CallVault：以电话形式送来的 bug 报告",
+      "intro": "CallVault 是 Zaions 推出的 Android 应用，通过手机提供的音频源录制通话。除非您开启私有云备份，录音都只保存在手机上。",
+      "sections": [
+        {
+          "heading": "录音什么时候能帮到应用团队？",
+          "body": "有些用户宁愿打电话也不愿写字。他们会描述自己点了什么、哪里出了错，而通话一结束，这些细节就很容易丢失，偏偏这正是您坐下来复现 bug 的时候。保存下来的通话会留住他们的原话。"
+        },
+        {
+          "heading": "录音可以拿来做什么？",
+          "body": "回放、在录音库中搜索、添加注释并导出。所有操作都在手机上完成。"
+        },
+        {
+          "heading": "在哪里获取？",
+          "body": "从 CallVault 的网站开始。它的文档在另一个独立网站上。"
+        }
+      ],
+      "facts": [
+        "callvault-1",
+        "callvault-2",
+        "callvault-3"
+      ]
+    },
+    "capacitor-auth-manager": {
+      "title": "Capacitor Auth Manager：一次调用完成 Google 登录",
+      "intro": "Capacitor Auth Manager 是 Zaions 推出的软件包，为 Capacitor 应用提供一个适用于网页、Android 和 iOS 的 Google 登录调用。它不依赖 Firebase。",
+      "sections": [
+        {
+          "heading": "范围窄为什么是好事？",
+          "body": "一个号称支持所有登录方式的插件，会让您先去读完细则，才敢把每位用户第一眼看到的页面交给它。4.x 版本只启用 Google 这一种方式，所以您清楚自己加进来的是什么。"
+        },
+        {
+          "heading": "什么不会进入您的构建？",
+          "body": "Firebase。只需要 Google 登录的应用，不必为此引入 Firebase，而且同一个调用就能覆盖三个平台。"
+        },
+        {
+          "heading": "在哪里获取？",
+          "body": "从 npm 安装。它的文档有独立的网站。"
+        }
+      ],
+      "facts": [
+        "capacitor-auth-manager-1",
+        "capacitor-auth-manager-2",
+        "capacitor-auth-manager-3"
+      ]
+    },
+    "clearhire": {
+      "title": "ClearHire：从您的工作经历生成简历",
+      "intro": "ClearHire 是 Zaions 推出的简历工具，提供结构化个人档案、适合 ATS 的简历和 50 多种职业工具。",
+      "sections": [
+        {
+          "heading": "发布应用的人为什么需要它？",
+          "body": "合同工作结束了，下一个客户要看简历。您发布过的应用就是证明。可要把它们写好很花时间，所以 ClearHire 把您的经历保存在结构化档案里，每次有新的申请时，都从档案生成简历。"
+        },
+        {
+          "heading": "它会检查什么？",
+          "body": "它的工具从撰写要点到 ATS 检查都有。经过验证的雇佣记录流程能增加可信度。"
+        },
+        {
+          "heading": "在哪里获取？",
+          "body": "ClearHire 支持网页，也可以在 Android 上通过 Google Play 使用，它的文档在另一个独立网站上。"
+        }
+      ],
+      "facts": [
+        "clearhire-1",
+        "clearhire-2",
+        "clearhire-3",
+        "clearhire-4"
+      ]
+    },
+    "eatthis": {
+      "title": "Eat This：按营养素、心情或时段找食物",
+      "intro": "Eat This 是 Zaions 推出的应用，可以按您想要的营养素、您的感受或一天中的时段找食物，并显示一份食物能提供多少该营养素。",
+      "sections": [
+        {
+          "heading": "它为什么出现在一个讲发布的网站上？",
+          "body": "发布日总是很漫长，午饭往往就是离得最近的那一顿。Eat This 从一个更小的问题出发：哪种食物能提供您想要的营养素，一份里又有多少。"
+        },
+        {
+          "heading": "它还会告诉您什么？",
+          "body": "它会指出实惠的选择，也会说明什么时候这个问题应该去问医生，而不是问应用。"
+        },
+        {
+          "heading": "在哪里获取？",
+          "body": "前往 Eat This 网站。文档有独立的网站。"
+        }
+      ],
+      "facts": [
+        "eatthis-1",
+        "eatthis-2",
+        "eatthis-3"
+      ]
+    },
+    "empora": {
+      "title": "Empora：把 WooCommerce 店铺模块装进一个插件",
+      "intro": "Empora 是 Zaions 推出的 WordPress 插件，把 WooCommerce 店铺模块集中在一处，由商家决定开启哪些。",
+      "sections": [
+        {
+          "heading": "它适合谁？",
+          "body": "很多应用开发者也会为客户搭建网店。一家只需要几项店铺功能的网店，常常每项功能都要装一个插件。Empora 把它们集中在一个插件里，网店只运行商家开启的模块。"
+        },
+        {
+          "heading": "控制台负责什么？",
+          "body": "Empora 的网页控制台负责许可证管理，并为需要的网店提供店铺连接。插件本身留在 WordPress 中，也就是网店本来所在的地方。"
+        },
+        {
+          "heading": "在哪里获取？",
+          "body": "从 Empora 的网站开始。文档有独立的网站。"
+        }
+      ],
+      "facts": [
+        "empora-1",
+        "empora-2",
+        "empora-3"
+      ]
+    },
+    "habitforge": {
+      "title": "HabitForge：把习惯看成一根绳子",
+      "intro": "HabitForge 是 Zaions 推出的习惯追踪应用，用一根绳子来呈现坚持程度。每次打卡都让它变粗，而在您中断的地方，它会磨损。",
+      "sections": [
+        {
+          "heading": "应用团队会追踪什么？",
+          "body": "每天发布一点点，和其他习惯没什么两样。用 HabitForge 追踪它，绳子会显示这段连续记录持续了多久，以及具体在哪里断开。"
+        },
+        {
+          "heading": "可以和别人一起吗？",
+          "body": "可以。有好友、挑战和排行榜。您可以随时退出排行榜。"
+        },
+        {
+          "heading": "在哪里获取？",
+          "body": "一个账户同时适用于网页和 Android，Android 版可从 Google Play 安装。文档有独立的网站。"
+        }
+      ],
+      "facts": [
+        "habitforge-1",
+        "habitforge-2",
+        "habitforge-3",
+        "habitforge-4"
+      ]
+    },
+    "labflow": {
+      "title": "LabFlow：用一个系统运行诊断实验室",
+      "intro": "LabFlow 是 Zaions 推出的实验室软件，从头到尾运行诊断实验室，患者、医嘱、样本和结果都在一个系统里。",
+      "sections": [
+        {
+          "heading": "一个发布工具的网站上为什么会有实验室？",
+          "body": "两者都依赖一道关卡。经过签名的 Native Update 更新包要在设备上通过校验才会安装。在 LabFlow 中，结果只有经过验证流程才能从草稿变为已发布，这一步横在实验室的工作和阅读结果的人之间。"
+        },
+        {
+          "heading": "它还涵盖哪些内容？",
+          "body": "计费、库存和质量控制都已内置，与患者、医嘱和样本放在一起。"
+        },
+        {
+          "heading": "在哪里获取？",
+          "body": "LabFlow 支持网页，也可以在 Android 上从 Google Play 安装，它的文档在另一个独立网站上。"
+        }
+      ],
+      "facts": [
+        "labflow-1",
+        "labflow-2",
+        "labflow-3",
+        "labflow-4"
+      ]
+    },
+    "lifewell": {
+      "title": "LifeWell：生命体征、饮水、用药和睡眠，集中在一个应用里",
+      "intro": "LifeWell 是 Zaions 推出的健康追踪应用，记录生命体征、饮水、用药、睡眠和营养。它支持网页和 Android，并在您的设备间同步，在一台设备上记下的读数会出现在另一台上。",
+      "sections": [
+        {
+          "heading": "为什么用一个应用，而不是好几个？",
+          "body": "健康记录往往会分散到不同的应用里，每追踪一样东西就多一个应用。LifeWell 把它们放在一起并同步，手机和浏览器显示的是同一份记录。"
+        },
+        {
+          "heading": "它还能追踪什么？",
+          "body": "还有经期和生育。宝宝的成长里程碑也包含在内。"
+        },
+        {
+          "heading": "在哪里获取？",
+          "body": "在浏览器中使用，或在 Android 上从 Google Play 安装。文档有独立的网站。"
+        }
+      ],
+      "facts": [
+        "lifewell-1",
+        "lifewell-2",
+        "lifewell-3",
+        "lifewell-4"
+      ]
+    },
+    "linux-cleanup": {
+      "title": "linux-cleanup：删除任何内容之前先试运行",
+      "intro": "linux-cleanup 是 Zaions 推出的 Linux 清理工具，有桌面应用和采用 MIT 许可的命令行两种形式。它会预览可以删除的缓存路径，并在任何真正删除之前先试运行。",
+      "sections": [
+        {
+          "heading": "顺序为什么重要？",
+          "body": "您不会一次就把新版本推送给所有设备。linux-cleanup 对待您的磁盘也同样谨慎：先扫描，再试运行，然后才正式运行，完成后还会留下一份回执。没有预览，什么都不会删除。扫描和试运行从不删除任何东西。"
+        },
+        {
+          "heading": "它能在哪些机器上运行？",
+          "body": "桌面应用面向 x86_64 Linux 构建，提供 AppImage 或 .deb 软件包。命令行通过 npx 运行。"
+        },
+        {
+          "heading": "在哪里获取？",
+          "body": "桌面版在 GitHub 下载，命令行在 npm 上。网站和文档各有自己的地址。"
+        }
+      ],
+      "facts": [
+        "linux-cleanup-1",
+        "linux-cleanup-2",
+        "linux-cleanup-3",
+        "linux-cleanup-4"
+      ]
+    },
+    "macleanup": {
+      "title": "macleanup：不碰个人文件夹的 Mac 清理工具",
+      "intro": "macleanup 是 Zaions 推出的 macOS 清理和维护工具，默认安全。它无一例外地拒绝处理个人文件夹，并在删除任何内容之前做一次真正的试运行。",
+      "sections": [
+        {
+          "heading": "拒绝为什么是一项功能？",
+          "body": "有些规则即使在有人赶时间的时候也应该守住。无论发布多么紧急，Native Update 都不会安装签名校验失败的更新包；macleanup 对个人文件夹也守着同样的标准。答案永远是不。"
+        },
+        {
+          "heading": "它清理什么？",
+          "body": "它使用与 linux-cleanup 相同的分区目录，并针对 macOS 做了调整。您会先看到试运行，再看到正式运行。"
+        },
+        {
+          "heading": "在哪里获取？",
+          "body": "macleanup 在 GitHub 上。从代码仓库开始。"
+        }
+      ],
+      "facts": [
+        "macleanup-1",
+        "macleanup-2",
+        "macleanup-3",
+        "macleanup-4"
+      ]
+    },
+    "netcage": {
+      "title": "NetCage：让一个 Android 应用断网",
+      "intro": "NetCage 是 Zaions 推出的 Android 应用，可以对您选择的某一个应用禁用 Wi-Fi、移动数据或两者，手机上的其他应用照常联网。",
+      "sections": [
+        {
+          "heading": "测试应用时，这有什么用？",
+          "body": "网络不正常时，更新检查也必须表现正常。切断您自己应用的网络，看看它在离线或只有移动数据时怎么表现，同时其他应用都保持连接。"
+        },
+        {
+          "heading": "规则能按计划生效吗？",
+          "body": "可以。配置方案可以把多个应用分为一组，在您选定的日期和时间应用规则，测试环境就能自动开启。"
+        },
+        {
+          "heading": "在哪里获取？",
+          "body": "NetCage 有自己的网站，它的文档在另一个独立网站上。"
+        }
+      ],
+      "facts": [
+        "netcage-1",
+        "netcage-2",
+        "netcage-3"
+      ]
+    },
+    "pregnancypal": {
+      "title": "PregnancyPal：每周陪伴您的平静伙伴",
+      "intro": "PregnancyPal 是 Zaions 推出的孕期追踪应用。它按周提供营养和运动建议，旁边还能记录生命体征、症状、情绪和产检预约。",
+      "sections": [
+        {
+          "heading": "每一周会带来什么？",
+          "body": "当周的营养和运动建议就放在您的记录旁边，打开时，这一周的变化和您记下的内容都在同一个地方。它的初衷是在每一周都做一个平静的伙伴。"
+        },
+        {
+          "heading": "产检时可以带上什么？",
+          "body": "一份 PDF 导出文件，包含您记录的内容，排版方便医生阅读。"
+        },
+        {
+          "heading": "在哪里获取？",
+          "body": "PregnancyPal 支持网页，也可以在 Android 上通过 Google Play 使用。文档在另一个独立网站上。"
+        }
+      ],
+      "facts": [
+        "pregnancypal-1",
+        "pregnancypal-2",
+        "pregnancypal-3",
+        "pregnancypal-4"
+      ]
+    },
+    "rentparty": {
+      "title": "RentParty：可以暂停的房产交易游戏",
+      "intro": "RentParty 是 Zaions 推出的房产交易游戏，可以随时暂停。继续游戏时，每张地契都还在您离开时的位置。",
+      "sections": [
+        {
+          "heading": "没人有空一起玩怎么办？",
+          "body": "和电脑角色对战。朋友在的时候，为大家开一个在线房间，或者在同一个房间里轮流传递一部手机一起玩。"
+        },
+        {
+          "heading": "谁来管账？",
+          "body": "游戏来管。它为每位玩家处理银行事务，所以桌上没人需要记账，也没人需要核对别人的算数。"
+        },
+        {
+          "heading": "在哪里获取？",
+          "body": "在网页上玩，或在 Android 上从 Google Play 安装，暂停的游戏可以稍后继续。文档有独立的网站。"
+        }
+      ],
+      "facts": [
+        "rentparty-1",
+        "rentparty-2",
+        "rentparty-3"
+      ]
+    },
+    "smsapp": {
+      "title": "SMS App：从您自己的 Android 手机发出短信",
+      "intro": "SMS App 是 Zaions 推出的 Android 应用，通过您自己的 Android 设备大规模发送短信：单条、批量或定时发送。",
+      "sections": [
+        {
+          "heading": "短信是怎样发出去的？",
+          "body": "您登记 Android 手机，并把它们作为志愿者设备池来管理。发送短信时，短信会从其中一部手机发出。真正发送的是手机。"
+        },
+        {
+          "heading": "应用团队什么时候会用到它？",
+          "body": "当一条消息必须通过短信送达某些人时，比如一组测试者，可以在您提前选好的时间发送，也可以马上作为一批发出。"
+        },
+        {
+          "heading": "在哪里获取？",
+          "body": "从它的网站开始，或从 Google Play 安装。文档有独立的网站。"
+        }
+      ],
+      "facts": [
+        "smsapp-1",
+        "smsapp-2",
+        "smsapp-3"
+      ]
+    },
+    "strata-storage": {
+      "title": "Strata Storage：一套存储 API，零依赖",
+      "intro": "Strata Storage 是 Zaions 推出的零依赖存储软件包。它用一套 API 覆盖 localStorage、IndexedDB、cookie 和原生存储，支持网页以及 iOS 和 Android。",
+      "sections": [
+        {
+          "heading": "零依赖对实时更新为什么重要？",
+          "body": "您的网页层所依赖的软件包，会随着您发布的每一次实时更新一起传输，所以一个零依赖的软件包只会把它自己加进更新包，别无他物。"
+        },
+        {
+          "heading": "这一套 API 覆盖哪些存储？",
+          "body": "浏览器中的 localStorage、IndexedDB 和 cookie，以及 iOS 和 Android 上的原生存储，都在同一个接口之后。在手机上，数据在 iOS 上存入 Keychain，在 Android 上存入 Keystore。"
+        },
+        {
+          "heading": "在哪里获取？",
+          "body": "从 npm 安装。文档有独立的网站。"
+        }
+      ],
+      "facts": [
+        "strata-storage-1",
+        "strata-storage-2",
+        "strata-storage-3",
+        "strata-storage-4"
+      ]
+    },
+    "tilawah": {
+      "title": "Tilawah：从您上次停下的地方继续的《古兰经》课程",
+      "intro": "Tilawah 是 Zaions 推出的《古兰经》学习网站，提供 Tajweed 和 Tafseer 录播课程，以及一对一的在线诵读课。",
+      "sections": [
+        {
+          "heading": "它怎样融入忙碌的一周？",
+          "body": "学习常常是在其他工作之间的零碎时间里进行的。录播课程按您自己的节奏进行并记录进度，每次学习都从上一次结束的地方开始。您不会找不到自己学到哪里。"
+        },
+        {
+          "heading": "可以跟老师学吗？",
+          "body": "可以。一对一的在线诵读课按您所在的时区预约，您选的时间就是上课时间，无论老师身在何处。"
+        },
+        {
+          "heading": "在哪里获取？",
+          "body": "Tilawah 在它的网站上运行，直接在浏览器中使用，无需安装任何东西。"
+        }
+      ],
+      "facts": [
+        "tilawah-1",
+        "tilawah-2",
+        "tilawah-3"
+      ]
+    },
+    "trizlink": {
+      "title": "Trizlink：会统计点击的品牌短链接",
+      "intro": "Trizlink 是 Zaions 推出的链接服务，提供品牌短链接、个人简介链接页和点击分析。",
+      "sections": [
+        {
+          "heading": "发布时会在哪里用到它？",
+          "body": "版本说明、商店描述和更新日志里都有链接。在每一处都放一个带您自己后缀的短链接，点击数就能显示每个地方带来了多少人。品牌链接看起来也像是出自您之手，人们决定要不要点开时，这一点很有帮助。"
+        },
+        {
+          "heading": "它包含哪些功能？",
+          "body": "自定义短链后缀、自定义域名、个人简介链接页，以及 50 多种内置工具。全部都在一个服务里。"
+        },
+        {
+          "heading": "在哪里获取？",
+          "body": "Trizlink 的网页版在 trizlink.com，Android 版可通过 Google Play 获取。文档有独立的网站。"
+        }
+      ],
+      "facts": [
+        "trizlink-1",
+        "trizlink-2",
+        "trizlink-3",
+        "trizlink-4"
+      ]
+    },
+    "video-controls-plus": {
+      "title": "Video Controls Plus：把录屏放慢到 0.1×",
+      "intro": "Video Controls Plus 是 Zaions 推出的浏览器扩展，适用于任何 HTML5 视频，速度从 0.1× 到 16×，支持 A–B 循环和逐帧播放。",
+      "sections": [
+        {
+          "heading": "它对 bug 报告有什么帮助？",
+          "body": "用户会发来录屏。出问题的那一刻往往一眨眼就过去了。在 A 和 B 之间循环播放，放慢速度，再逐帧查看。然后截一张附带时间戳备注的截图，贴到工单里。"
+        },
+        {
+          "heading": "它还能做什么？",
+          "body": "它能把音量提升到 400%，还提供滤镜和色彩校正。键盘快捷键超过 40 个。"
+        },
+        {
+          "heading": "在哪里获取？",
+          "body": "从 Chrome Web Store 安装。网站和文档各有自己的地址。"
+        }
+      ],
+      "facts": [
+        "video-controls-plus-1",
+        "video-controls-plus-2",
+        "video-controls-plus-3",
+        "video-controls-plus-4"
+      ]
+    },
+    "waylock": {
+      "title": "Waylock：守住那些不能变动的站点",
+      "intro": "Waylock 是 Zaions 推出的 Android 应用，为司机和快递员在 Google Maps 之上加了一层路线规划。",
+      "sections": [
+        {
+          "heading": "为什么是叠加在 Google Maps 之上的一层？",
+          "body": "司机本来就熟悉 Google Maps，所以 Waylock 不改动它，只在上面加上规划：您固定那些不能变动的站点，其余站点会围绕它们排好顺序。固定的站点始终不变。"
+        },
+        {
+          "heading": "走错路之后会怎样？",
+          "body": "您选择的路线会留在屏幕上，旁边是两个选项：回到原路线，或者走一条新路线。错过一个出口，不会让您的计划有任何丢失。"
+        },
+        {
+          "heading": "在哪里获取？",
+          "body": "Waylock 有自己的网站。文档在另一个独立网站上。"
+        }
+      ],
+      "facts": [
+        "waylock-1",
+        "waylock-2",
+        "waylock-3"
+      ]
+    },
+    "windowsweep": {
+      "title": "windowsweep：会列出每条路径的 Windows 清理工具",
+      "intro": "windowsweep 是 Zaions 推出的 Windows 清理工具。它可以在终端中以 npx windowsweep 运行，也可以作为桌面应用运行，并且在处理任何路径之前都会先把它列出来。",
+      "sections": [
+        {
+          "heading": "终端还是窗口？",
+          "body": "看哪种适合这台机器。命令行无需安装，在构建机上很方便。在笔记本电脑上，桌面应用做的是同样的事。两者都会列出每条路径，并先试运行。"
+        },
+        {
+          "heading": "删除任何内容之前会发生什么？",
+          "body": "它会逐一检查 30 个分区，先做一次真正的试运行，然后让您逐行选择个人文件；整个过程中它不进行任何网络调用。"
+        },
+        {
+          "heading": "在哪里获取？",
+          "body": "从 windowsweep 网站开始。"
+        }
+      ],
+      "facts": [
+        "windowsweep-1",
+        "windowsweep-2",
+        "windowsweep-3",
+        "windowsweep-4"
+      ]
+    },
+    "ztools": {
+      "title": "ZTools：留在您浏览器里的开发者工具",
+      "intro": "ZTools 是 Zaions 推出的开发者和创作者工具箱，格式化、转换、编码和生成工具都集中在一处，并在您的浏览器中运行。",
+      "sections": [
+        {
+          "heading": "什么都不上传，为什么重要？",
+          "body": "发布用的数据和配置文件里，常常有您不愿粘贴到陌生网站上的内容，所以 ZTools 在浏览器中运行每一个工具，您正在检查的文件始终留在您的电脑上。"
+        },
+        {
+          "heading": "它能离线使用吗？",
+          "body": "能。它可以离线使用，也支持搜索，并且以深色模式为先。"
+        },
+        {
+          "heading": "在哪里获取？",
+          "body": "在网页上打开 ztools.zaions.com，在 Android 上从 Google Play 安装，或从 Chrome Web Store 添加。文档有独立的网站。"
+        }
+      ],
+      "facts": [
+        "ztools-1",
+        "ztools-2",
+        "ztools-3",
+        "ztools-4"
+      ]
+    }
+  }
+}

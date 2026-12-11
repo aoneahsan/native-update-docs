@@ -1,0 +1,808 @@
+{
+  "sourceCommit": "c947b6d",
+  "vendored": "2026-12-10",
+  "currentProductId": "native-update",
+  "products": [
+    {
+      "id": "achat",
+      "name": "AchatAI",
+      "category": "web-app",
+      "url": "https://achat.aoneahsan.com",
+      "docs": "https://achat-docs.aoneahsan.com",
+      "logo": "/ecosystem/achat.svg",
+      "places": [
+        {
+          "id": "website",
+          "href": "https://achat.aoneahsan.com"
+        },
+        {
+          "id": "play",
+          "href": "https://play.google.com/store/apps/details?id=com.aoneahsan.achat"
+        },
+        {
+          "id": "docs",
+          "href": "https://achat-docs.aoneahsan.com"
+        }
+      ],
+      "facts": [
+        {
+          "id": "achat-1",
+          "text": "AChat is a messaging app on the web and Android for chosen people."
+        },
+        {
+          "id": "achat-2",
+          "text": "People can find a user by username, invite link or QR code without a phone number."
+        },
+        {
+          "id": "achat-3",
+          "text": "Anonymous rooms can be opened without an account."
+        }
+      ]
+    },
+    {
+      "id": "callvault",
+      "name": "CallVault",
+      "category": "mobile-app",
+      "url": "https://callvault.aoneahsan.com",
+      "docs": "https://callvault-docs.aoneahsan.com",
+      "logo": "/ecosystem/callvault.svg",
+      "places": [
+        {
+          "id": "website",
+          "href": "https://callvault.aoneahsan.com"
+        },
+        {
+          "id": "docs",
+          "href": "https://callvault-docs.aoneahsan.com"
+        }
+      ],
+      "facts": [
+        {
+          "id": "callvault-1",
+          "text": "CallVault records calls on Android through the audio source a phone makes available."
+        },
+        {
+          "id": "callvault-2",
+          "text": "Its phone library supports playback, search, notes and export."
+        },
+        {
+          "id": "callvault-3",
+          "text": "Recordings stay on the phone unless the user enables private cloud backup."
+        }
+      ]
+    },
+    {
+      "id": "capacitor-auth-manager",
+      "name": "Capacitor Auth Manager",
+      "category": "package",
+      "url": "https://www.npmjs.com/package/capacitor-auth-manager",
+      "docs": "https://capacitor-auth-manager-docs.aoneahsan.com",
+      "logo": "/ecosystem/capacitor-auth-manager.svg",
+      "places": [
+        {
+          "id": "npm",
+          "href": "https://www.npmjs.com/package/capacitor-auth-manager"
+        },
+        {
+          "id": "docs",
+          "href": "https://capacitor-auth-manager-docs.aoneahsan.com"
+        }
+      ],
+      "facts": [
+        {
+          "id": "capacitor-auth-manager-1",
+          "text": "Capacitor Auth Manager offers one Google sign-in call for web, Android and iOS."
+        },
+        {
+          "id": "capacitor-auth-manager-2",
+          "text": "It does not require Firebase as a dependency."
+        },
+        {
+          "id": "capacitor-auth-manager-3",
+          "text": "Google is the only enabled provider in version 4.x."
+        }
+      ]
+    },
+    {
+      "id": "clearhire",
+      "name": "ClearHire",
+      "category": "web-app",
+      "url": "https://clearhire.aoneahsan.com",
+      "docs": "https://clearhire-docs.aoneahsan.com",
+      "logo": "/ecosystem/clearhire.svg",
+      "places": [
+        {
+          "id": "website",
+          "href": "https://clearhire.aoneahsan.com"
+        },
+        {
+          "id": "play",
+          "href": "https://play.google.com/store/apps/details?id=com.aoneahsan.clearhire"
+        },
+        {
+          "id": "docs",
+          "href": "https://clearhire-docs.aoneahsan.com"
+        }
+      ],
+      "facts": [
+        {
+          "id": "clearhire-1",
+          "text": "Build a sharper resume and get discovered."
+        },
+        {
+          "id": "clearhire-2",
+          "text": "ATS-friendly resume builder with structured profiles"
+        },
+        {
+          "id": "clearhire-3",
+          "text": "50+ career tools — from bullet writing to ATS checks"
+        },
+        {
+          "id": "clearhire-4",
+          "text": "Verified-employment workflows that add trust"
+        }
+      ]
+    },
+    {
+      "id": "eatthis",
+      "name": "Eat This",
+      "category": "mobile-app",
+      "url": "https://eatthis.aoneahsan.com/",
+      "docs": "https://eatthis-docs.aoneahsan.com/",
+      "logo": "/ecosystem/eatthis.svg",
+      "places": [
+        {
+          "id": "website",
+          "href": "https://eatthis.aoneahsan.com/"
+        },
+        {
+          "id": "docs",
+          "href": "https://eatthis-docs.aoneahsan.com/"
+        }
+      ],
+      "facts": [
+        {
+          "id": "eatthis-1",
+          "text": "Eat This lets a person look for food by nutrient, feeling or time of day."
+        },
+        {
+          "id": "eatthis-2",
+          "text": "It shows how much of a nutrient one serving gives."
+        },
+        {
+          "id": "eatthis-3",
+          "text": "It identifies a cheap pick and when a question belongs with a doctor."
+        }
+      ]
+    },
+    {
+      "id": "empora",
+      "name": "Empora",
+      "category": "wordpress-plugin",
+      "url": "https://empora.aoneahsan.com",
+      "docs": "https://empora-docs.aoneahsan.com",
+      "logo": "/ecosystem/empora.svg",
+      "places": [
+        {
+          "id": "website",
+          "href": "https://empora.aoneahsan.com"
+        },
+        {
+          "id": "docs",
+          "href": "https://empora-docs.aoneahsan.com"
+        }
+      ],
+      "facts": [
+        {
+          "id": "empora-1",
+          "text": "Empora puts WooCommerce store modules in one WordPress plugin."
+        },
+        {
+          "id": "empora-2",
+          "text": "A merchant chooses which modules to switch on."
+        },
+        {
+          "id": "empora-3",
+          "text": "Its web dashboard handles licences and optional store connections."
+        }
+      ]
+    },
+    {
+      "id": "habitforge",
+      "name": "HabitForge",
+      "category": "web-app",
+      "url": "https://habitforge.aoneahsan.com",
+      "docs": "https://habitforge-docs.aoneahsan.com",
+      "logo": "/ecosystem/habitforge.svg",
+      "places": [
+        {
+          "id": "website",
+          "href": "https://habitforge.aoneahsan.com"
+        },
+        {
+          "id": "play",
+          "href": "https://play.google.com/store/apps/details?id=com.aoneahsan.habitforge"
+        },
+        {
+          "id": "docs",
+          "href": "https://habitforge-docs.aoneahsan.com"
+        }
+      ],
+      "facts": [
+        {
+          "id": "habitforge-1",
+          "text": "Turns consistency into a rope you can see."
+        },
+        {
+          "id": "habitforge-2",
+          "text": "A rope that thickens with every check-in and frays where you stopped"
+        },
+        {
+          "id": "habitforge-3",
+          "text": "Friends, challenges and a leaderboard you can leave"
+        },
+        {
+          "id": "habitforge-4",
+          "text": "Web and Android, from one account"
+        }
+      ]
+    },
+    {
+      "id": "labflow",
+      "name": "LabFlow",
+      "category": "web-app",
+      "url": "https://labflow.aoneahsan.com",
+      "docs": "https://labflow-docs.aoneahsan.com",
+      "logo": "/ecosystem/labflow.svg",
+      "places": [
+        {
+          "id": "website",
+          "href": "https://labflow.aoneahsan.com"
+        },
+        {
+          "id": "play",
+          "href": "https://play.google.com/store/apps/details?id=com.aoneahsan.labflow"
+        },
+        {
+          "id": "docs",
+          "href": "https://labflow-docs.aoneahsan.com"
+        }
+      ],
+      "facts": [
+        {
+          "id": "labflow-1",
+          "text": "Run your diagnostic lab end to end."
+        },
+        {
+          "id": "labflow-2",
+          "text": "Patients, orders, samples and results in one system"
+        },
+        {
+          "id": "labflow-3",
+          "text": "Validation workflow from draft to released"
+        },
+        {
+          "id": "labflow-4",
+          "text": "Billing, inventory and quality control built in"
+        }
+      ]
+    },
+    {
+      "id": "lifewell",
+      "name": "LifeWell",
+      "category": "web-app",
+      "url": "https://lifewell.aoneahsan.com",
+      "docs": "https://lifewell-docs.aoneahsan.com",
+      "logo": "/ecosystem/lifewell.svg",
+      "places": [
+        {
+          "id": "website",
+          "href": "https://lifewell.aoneahsan.com"
+        },
+        {
+          "id": "play",
+          "href": "https://play.google.com/store/apps/details?id=com.aoneahsan.lifewell"
+        },
+        {
+          "id": "docs",
+          "href": "https://lifewell-docs.aoneahsan.com"
+        }
+      ],
+      "facts": [
+        {
+          "id": "lifewell-1",
+          "text": "Track your health, your way."
+        },
+        {
+          "id": "lifewell-2",
+          "text": "Vitals, water, meds, sleep and nutrition in one app"
+        },
+        {
+          "id": "lifewell-3",
+          "text": "Periods, fertility and baby milestones included"
+        },
+        {
+          "id": "lifewell-4",
+          "text": "Works on web and Android, syncs across devices"
+        }
+      ]
+    },
+    {
+      "id": "linux-cleanup",
+      "name": "linux-cleanup",
+      "category": "desktop-cli",
+      "url": "https://linux-cleanup.aoneahsan.com/",
+      "docs": "https://linux-cleanup-docs.aoneahsan.com/",
+      "logo": "/ecosystem/linux-cleanup.svg",
+      "places": [
+        {
+          "id": "website",
+          "href": "https://linux-cleanup.aoneahsan.com/"
+        },
+        {
+          "id": "desktop",
+          "href": "https://github.com/aoneahsan/linux-cleanup/releases/latest"
+        },
+        {
+          "id": "npm",
+          "href": "https://www.npmjs.com/package/linux-cleanup"
+        },
+        {
+          "id": "github",
+          "href": "https://github.com/aoneahsan/linux-cleanup"
+        },
+        {
+          "id": "docs",
+          "href": "https://linux-cleanup-docs.aoneahsan.com/"
+        }
+      ],
+      "facts": [
+        {
+          "id": "linux-cleanup-1",
+          "text": "See what stays before anything goes."
+        },
+        {
+          "id": "linux-cleanup-2",
+          "text": "Preview the cache paths it can remove, inspect the limits and run a dry run before a real removal."
+        },
+        {
+          "id": "linux-cleanup-3",
+          "text": "A desktop app for x86_64 Linux (AppImage and .deb) with a dry run before every real run and a receipt after it."
+        },
+        {
+          "id": "linux-cleanup-4",
+          "text": "The MIT-licensed command line runs with npx; scan and dry run never delete."
+        }
+      ]
+    },
+    {
+      "id": "macleanup",
+      "name": "macleanup",
+      "category": "desktop-cli",
+      "url": "https://github.com/aoneahsan/macleanup",
+      "logo": "/ecosystem/macleanup.svg",
+      "places": [
+        {
+          "id": "website",
+          "href": "https://github.com/aoneahsan/macleanup"
+        }
+      ],
+      "facts": [
+        {
+          "id": "macleanup-1",
+          "text": "Safe-by-default macOS cleanup and maintenance."
+        },
+        {
+          "id": "macleanup-2",
+          "text": "The same section catalogue, for macOS"
+        },
+        {
+          "id": "macleanup-3",
+          "text": "Refuses personal folders unconditionally"
+        },
+        {
+          "id": "macleanup-4",
+          "text": "A real dry-run before anything is removed"
+        }
+      ]
+    },
+    {
+      "id": "netcage",
+      "name": "NetCage",
+      "category": "mobile-app",
+      "url": "https://netcage.aoneahsan.com",
+      "docs": "https://netcage-docs.aoneahsan.com",
+      "logo": "/ecosystem/netcage.svg",
+      "places": [
+        {
+          "id": "website",
+          "href": "https://netcage.aoneahsan.com"
+        },
+        {
+          "id": "docs",
+          "href": "https://netcage-docs.aoneahsan.com"
+        }
+      ],
+      "facts": [
+        {
+          "id": "netcage-1",
+          "text": "NetCage can refuse Wi-Fi and mobile connections for a selected Android app while the rest of the phone stays online."
+        },
+        {
+          "id": "netcage-2",
+          "text": "A rule can target Wi-Fi, mobile data or both."
+        },
+        {
+          "id": "netcage-3",
+          "text": "Profiles can group apps and apply rules on chosen days and times."
+        }
+      ]
+    },
+    {
+      "id": "pregnancypal",
+      "name": "PregnancyPal",
+      "category": "web-app",
+      "url": "https://pregnancypal.aoneahsan.com",
+      "docs": "https://pregnancypal-docs.aoneahsan.com",
+      "logo": "/ecosystem/pregnancypal.svg",
+      "places": [
+        {
+          "id": "website",
+          "href": "https://pregnancypal.aoneahsan.com"
+        },
+        {
+          "id": "play",
+          "href": "https://play.google.com/store/apps/details?id=com.aoneahsan.pregnancypal"
+        },
+        {
+          "id": "docs",
+          "href": "https://pregnancypal-docs.aoneahsan.com"
+        }
+      ],
+      "facts": [
+        {
+          "id": "pregnancypal-1",
+          "text": "A calm companion through every week."
+        },
+        {
+          "id": "pregnancypal-2",
+          "text": "Week-by-week tracking with nutrition and exercise"
+        },
+        {
+          "id": "pregnancypal-3",
+          "text": "Log vitals, symptoms, mood and appointments"
+        },
+        {
+          "id": "pregnancypal-4",
+          "text": "Doctor-friendly PDF export"
+        }
+      ]
+    },
+    {
+      "id": "rentparty",
+      "name": "RentParty",
+      "category": "web-app",
+      "url": "https://rentparty.aoneahsan.com",
+      "docs": "https://rentparty-docs.aoneahsan.com",
+      "logo": "/ecosystem/rentparty.svg",
+      "places": [
+        {
+          "id": "website",
+          "href": "https://rentparty.aoneahsan.com"
+        },
+        {
+          "id": "play",
+          "href": "https://play.google.com/store/apps/details?id=com.aoneahsan.rentparty"
+        },
+        {
+          "id": "docs",
+          "href": "https://rentparty-docs.aoneahsan.com"
+        }
+      ],
+      "facts": [
+        {
+          "id": "rentparty-1",
+          "text": "Rent Party is a property-trading game that can be paused."
+        },
+        {
+          "id": "rentparty-2",
+          "text": "Players can pass one phone around, play against CPU characters or open an online room."
+        },
+        {
+          "id": "rentparty-3",
+          "text": "The game handles the bank and keeps deeds in place when play resumes."
+        }
+      ]
+    },
+    {
+      "id": "smsapp",
+      "name": "SMS App",
+      "category": "mobile-app",
+      "url": "https://smsapp.aoneahsan.com",
+      "docs": "https://smsapp-docs.aoneahsan.com",
+      "logo": "/ecosystem/smsapp.svg",
+      "places": [
+        {
+          "id": "website",
+          "href": "https://smsapp.aoneahsan.com"
+        },
+        {
+          "id": "play",
+          "href": "https://play.google.com/store/apps/details?id=com.aoneahsan.smsapp"
+        },
+        {
+          "id": "docs",
+          "href": "https://smsapp-docs.aoneahsan.com"
+        }
+      ],
+      "facts": [
+        {
+          "id": "smsapp-1",
+          "text": "Send SMS at scale from your own Android device."
+        },
+        {
+          "id": "smsapp-2",
+          "text": "Single, batch and scheduled messages"
+        },
+        {
+          "id": "smsapp-3",
+          "text": "Device registration and volunteer-pool management"
+        },
+        {
+          "id": "smsapp-4",
+          "text": "Android-native and privacy-first"
+        }
+      ]
+    },
+    {
+      "id": "strata-storage",
+      "name": "Strata Storage",
+      "category": "package",
+      "url": "https://www.npmjs.com/package/strata-storage",
+      "docs": "https://stratastorage-docs.aoneahsan.com",
+      "logo": "/ecosystem/strata-storage.svg",
+      "places": [
+        {
+          "id": "npm",
+          "href": "https://www.npmjs.com/package/strata-storage"
+        },
+        {
+          "id": "docs",
+          "href": "https://stratastorage-docs.aoneahsan.com"
+        }
+      ],
+      "facts": [
+        {
+          "id": "strata-storage-1",
+          "text": "One storage API over localStorage, IndexedDB, cookies and native."
+        },
+        {
+          "id": "strata-storage-2",
+          "text": "Zero dependencies, web plus iOS and Android"
+        },
+        {
+          "id": "strata-storage-3",
+          "text": "One interface over every storage layer"
+        },
+        {
+          "id": "strata-storage-4",
+          "text": "Keychain and Keystore on native"
+        }
+      ]
+    },
+    {
+      "id": "tilawah",
+      "name": "Tilawah",
+      "category": "web-app",
+      "url": "https://tilawah.aoneahsan.com",
+      "logo": "/ecosystem/tilawah.svg",
+      "places": [
+        {
+          "id": "website",
+          "href": "https://tilawah.aoneahsan.com"
+        }
+      ],
+      "facts": [
+        {
+          "id": "tilawah-1",
+          "text": "Tilawah offers recorded Tajweed and Tafseer lessons."
+        },
+        {
+          "id": "tilawah-2",
+          "text": "Learners can track progress through self-paced lessons."
+        },
+        {
+          "id": "tilawah-3",
+          "text": "It offers live one-on-one recitation sessions booked in the learner’s timezone."
+        }
+      ]
+    },
+    {
+      "id": "trizlink",
+      "name": "Trizlink",
+      "category": "web-app",
+      "url": "https://trizlink.com",
+      "docs": "https://docs.trizlink.com",
+      "logo": "/ecosystem/trizlink.svg",
+      "places": [
+        {
+          "id": "website",
+          "href": "https://trizlink.com"
+        },
+        {
+          "id": "play",
+          "href": "https://play.google.com/store/apps/details?id=com.trizlink.app"
+        },
+        {
+          "id": "docs",
+          "href": "https://docs.trizlink.com"
+        }
+      ],
+      "facts": [
+        {
+          "id": "trizlink-1",
+          "text": "Short links, link-in-bio and click analytics."
+        },
+        {
+          "id": "trizlink-2",
+          "text": "Branded short links with custom slugs"
+        },
+        {
+          "id": "trizlink-3",
+          "text": "Link-in-bio pages and custom domains"
+        },
+        {
+          "id": "trizlink-4",
+          "text": "50+ built-in utilities"
+        }
+      ]
+    },
+    {
+      "id": "video-controls-plus",
+      "name": "Video Controls Plus",
+      "category": "browser-extension",
+      "url": "https://vcpeai.aoneahsan.com",
+      "docs": "https://vcpeai-docs.aoneahsan.com",
+      "logo": "/ecosystem/video-controls-plus.svg",
+      "places": [
+        {
+          "id": "website",
+          "href": "https://vcpeai.aoneahsan.com"
+        },
+        {
+          "id": "chrome",
+          "href": "https://chromewebstore.google.com/detail/ihafdbecgnhendhckoknblmcminoikdb"
+        },
+        {
+          "id": "docs",
+          "href": "https://vcpeai-docs.aoneahsan.com"
+        }
+      ],
+      "facts": [
+        {
+          "id": "video-controls-plus-1",
+          "text": "Take complete control of any HTML5 video."
+        },
+        {
+          "id": "video-controls-plus-2",
+          "text": "Speed 0.1×–16×, A–B loop and frame-step"
+        },
+        {
+          "id": "video-controls-plus-3",
+          "text": "Audio boost to 400%, filters and color correction"
+        },
+        {
+          "id": "video-controls-plus-4",
+          "text": "Screenshots, timestamped notes and 40+ shortcuts"
+        }
+      ]
+    },
+    {
+      "id": "waylock",
+      "name": "Waylock",
+      "category": "mobile-app",
+      "url": "https://waylock.aoneahsan.com",
+      "docs": "https://waylock-docs.aoneahsan.com",
+      "logo": "/ecosystem/waylock.svg",
+      "places": [
+        {
+          "id": "website",
+          "href": "https://waylock.aoneahsan.com"
+        },
+        {
+          "id": "docs",
+          "href": "https://waylock-docs.aoneahsan.com"
+        }
+      ],
+      "facts": [
+        {
+          "id": "waylock-1",
+          "text": "Waylock is an Android planning layer over Google Maps for drivers and couriers."
+        },
+        {
+          "id": "waylock-2",
+          "text": "A driver can hold chosen stops in place and order the rest around them."
+        },
+        {
+          "id": "waylock-3",
+          "text": "After a wrong turn, the chosen route stays visible beside the option to return or take a new route."
+        }
+      ]
+    },
+    {
+      "id": "windowsweep",
+      "name": "windowsweep",
+      "category": "desktop-cli",
+      "url": "https://windowsweep.aoneahsan.com",
+      "logo": "/ecosystem/windowsweep.svg",
+      "places": [
+        {
+          "id": "website",
+          "href": "https://windowsweep.aoneahsan.com"
+        }
+      ],
+      "facts": [
+        {
+          "id": "windowsweep-1",
+          "text": "Windows cleanup CLI: dry-run first, personal files chosen row by row, zero install via npx."
+        },
+        {
+          "id": "windowsweep-2",
+          "text": "Names every path before it touches one"
+        },
+        {
+          "id": "windowsweep-3",
+          "text": "30 sections, a real dry-run, and no network calls"
+        },
+        {
+          "id": "windowsweep-4",
+          "text": "Runs as npx windowsweep or as a Windows desktop app"
+        }
+      ]
+    },
+    {
+      "id": "ztools",
+      "name": "ZTools",
+      "category": "web-app",
+      "url": "https://ztools.zaions.com",
+      "docs": "https://ztools-docs.zaions.com",
+      "logo": "/ecosystem/ztools.svg",
+      "places": [
+        {
+          "id": "website",
+          "href": "https://ztools.zaions.com"
+        },
+        {
+          "id": "play",
+          "href": "https://play.google.com/store/apps/details?id=com.zaions.ztools"
+        },
+        {
+          "id": "chrome",
+          "href": "https://chromewebstore.google.com/detail/ztools-text-utility-tools/olkionpeobbpgmlfigafppbkniomelle"
+        },
+        {
+          "id": "docs",
+          "href": "https://ztools-docs.zaions.com"
+        }
+      ],
+      "facts": [
+        {
+          "id": "ztools-1",
+          "text": "A toolbox of developer and creator utilities, one click away."
+        },
+        {
+          "id": "ztools-2",
+          "text": "Formatters, converters, encoders and generators in one place"
+        },
+        {
+          "id": "ztools-3",
+          "text": "Everything runs in your browser — nothing is uploaded"
+        },
+        {
+          "id": "ztools-4",
+          "text": "Searchable, dark-mode-first, works offline"
+        }
+      ]
+    }
+  ]
+}

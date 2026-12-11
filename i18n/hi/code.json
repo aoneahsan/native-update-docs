@@ -3,10 +3,10 @@
     "message": "Native Update कहाँ उपलब्ध है"
   },
   "apps.description": {
-    "message": "Native Update के उपलब्ध स्थान: npm पैकेज, डैशबोर्ड और ये दस्तावेज़।"
+    "message": "Native Update जहाँ-जहाँ प्रकाशित है: npm पर Capacitor प्लगइन और React Native SDK, pub.dev पर Flutter SDK, रिलीज़ के लिए डैशबोर्ड, और ये दस्तावेज़।"
   },
   "apps.lead": {
-    "message": "npm से प्लगइन इंस्टॉल करें, डैशबोर्ड से रिलीज़ भेजें और इन दस्तावेज़ों को पास रखें।"
+    "message": "आपके स्टैक का SDK npm या pub.dev से आपके ऐप में जाता है, डैशबोर्ड से रिलीज़ भेजी जाती हैं और ये दस्तावेज़ दोनों समझाते हैं।"
   },
   "apps.npm.text": {
     "message": "Capacitor प्लगइन: हस्ताक्षरित OTA अपडेट, ऐप में Play अपडेट और समीक्षा का अनुरोध।"
@@ -14,8 +14,29 @@
   "apps.npm.cta": {
     "message": "npm पर देखें"
   },
+  "apps.npm.name": {
+    "message": "Capacitor प्लगइन"
+  },
+  "apps.flutter.name": {
+    "message": "Flutter SDK"
+  },
+  "apps.flutter.text": {
+    "message": "Flutter ऐप के लिए: इमेज और कॉन्फ़िग जैसे एसेट OTA से अपडेट होते हैं। Google Play ऐप का Dart कोड अब भी स्टोर से ही जाता है।"
+  },
+  "apps.flutter.cta": {
+    "message": "pub.dev पर देखें"
+  },
+  "apps.react-native.name": {
+    "message": "React Native SDK"
+  },
+  "apps.react-native.text": {
+    "message": "React Native ऐप के लिए: JavaScript बंडल OTA से अपडेट होता है, हर रिलीज़ की तरह हस्ताक्षरित और जाँचा हुआ।"
+  },
+  "apps.react-native.cta": {
+    "message": "npm पर देखें"
+  },
   "apps.web.name": {
-    "message": "Native Update डैशबोर्ड"
+    "message": "डैशबोर्ड"
   },
   "apps.web.title": {
     "message": "डैशबोर्ड"
@@ -89,11 +110,8 @@
   "home.npm": {
     "message": "npm पर देखें"
   },
-  "home.dashboard": {
-    "message": "Native Update डैशबोर्ड"
-  },
   "home.allApps": {
-    "message": "सभी ऐप →"
+    "message": "सभी विकल्प →"
   },
   "home.builtBy": {
     "message": "Native Update टीम ने बनाया और बनाए रखा है —"
@@ -517,6 +535,26 @@
   "theme.NotFound.p2": {
     "message": "कृपया उस साइट के मालिक से संपर्क करें जिसने आपको मूल URL से जोड़ा है और उन्हें बताएं कि उनका लिंक टूट गया है।",
     "description": "The 2nd paragraph of the 404 page"
+  },
+  "docs.notFound.title": {
+    "message": "यह पेज नहीं मिला",
+    "description": "The title of the not-found page"
+  },
+  "docs.notFound.body": {
+    "message": "लिंक पुराना हो सकता है, या पेज कहीं और चला गया हो। दस्तावेज़ों में खोजें, या दस्तावेज़ों के होम पेज से फिर शुरू करें।",
+    "description": "What probably happened, on the not-found page"
+  },
+  "docs.notFound.search": {
+    "message": "दस्तावेज़ों में खोजें",
+    "description": "The not-found page's link to the search page"
+  },
+  "docs.notFound.home": {
+    "message": "दस्तावेज़ों के होम पेज पर जाएँ",
+    "description": "The not-found page's link to the docs home"
+  },
+  "docs.language.current": {
+    "message": "भाषा: {language}",
+    "description": "The accessible name of the header and footer language controls; {language} is the language in use"
   },
   "theme.TOCCollapsible.toggleButtonLabel": {
     "message": "इस पेज पर",

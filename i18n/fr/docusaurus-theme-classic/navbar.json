@@ -23,16 +23,24 @@
     "message": "Obtenir Native Update",
     "description": "Navbar item with label Get Native Update"
   },
-  "item.label.npm": {
-    "message": "npm",
-    "description": "Navbar item with label npm"
+  "item.label.Capacitor plugin": {
+    "message": "Plugin Capacitor",
+    "description": "Navbar item with label Capacitor plugin"
   },
-  "item.label.Native Update dashboard": {
-    "message": "Tableau de bord Native Update",
-    "description": "Navbar item with label Native Update dashboard"
+  "item.label.Flutter SDK": {
+    "message": "SDK Flutter",
+    "description": "Navbar item with label Flutter SDK"
   },
-  "item.label.All apps": {
-    "message": "Toutes les plateformes",
-    "description": "Navbar item with label All apps"
+  "item.label.React Native SDK": {
+    "message": "SDK React Native",
+    "description": "Navbar item with label React Native SDK"
+  },
+  "item.label.Dashboard": {
+    "message": "Tableau de bord",
+    "description": "Navbar item with label Dashboard"
+  },
+  "item.label.All places": {
+    "message": "Toutes les options",
+    "description": "Navbar item with label All places"
   }
 }

@@ -1,4 +1,4 @@
-import { existsSync, readFileSync, readdirSync } from 'node:fs';
+import { existsSync, readdirSync } from 'node:fs';
 import path from 'node:path';
 import { themes as prismThemes } from 'prism-react-renderer';
 import type { Config, PluginConfig } from '@docusaurus/types';
@@ -8,11 +8,14 @@ import type { Options as BlogPluginOptions } from '@docusaurus/plugin-content-bl
 // mirrored into this committed file by `yarn sync:from-plugin` (CI cannot read
 // the private plugin repo). Never hardcode the version anywhere in this repo.
 import pluginVersion from './plugin-version.json';
+import ecosystemPages, { ecosystemSitemapItems } from './plugins/ecosystem-pages';
 import sitePages, { withLastmod } from './plugins/site-pages';
 import { provisionalLocaleDates } from './plugins/locale-lastmod';
 import { withAlternates } from './plugins/locale-alternates';
 import { rehypeLinkLaw } from './plugins/link-law';
 import { wordsVcs } from './plugins/words-vcs';
+import { siteRedirects } from './plugins/redirects';
+import { completeLocales } from './plugins/translation-gate';
 import ownerProfile from './src/data/owner-profile.json';
 import { OTHER_PLATFORMS } from './src/data/platforms';
 import { POSTS_DESCRIPTION, POSTS_PATH, POSTS_TITLE } from './src/data/posts';
@@ -33,106 +36,9 @@ const { person, organization } = ownerProfile;
 const PERSON_ID = `${person.url}/#person`;
 const ORGANIZATION_ID = `${organization.url}/#organization`;
 
-// Generated tag pages were retired on 2026-12-08: each was a thin list page repeated in ten locales (SA-P32). Topic
-// labels moved to `topics` front matter, which only the /sitemap cards read. Every old tag URL, in each locale's
-// spelling, now points at the page that covered the topic.
-const RETIRED_TAG_PAGES: Record<string, readonly string[]> = {
-  '/developers': ['', 'developers', 'desarrolladores', 'desenvolvedores', 'developpeurs', '开发者'],
-  '/developers/api': ['api', 'openapi'],
-  '/developers/access-tokens': [
-    'access-tokens', 'tokens-de-acceso', 'tokens-de-acesso', 'app-keys', 'claves-de-aplicacion', 'chaves-de-aplicativo',
-    'security', 'seguridad', 'seguranca',
-  ],
-  '/developers/assistants': ['mcp', 'ai', 'ia', 'oauth'],
-  '/developers/changelog': ['changelog', 'cambios', 'historico-de-alteracoes'],
-  '/developers/webhooks': ['webhooks', 'webhook', 'standard-webhooks'],
-  '/developers/two-step-sign-in': [
-    '2-fa', 'two-step-sign-in', 'dos-pasos', 'inicio-de-sesion-en-dos-pasos', 'entrada-em-duas-etapas',
-    'verificacao-em-duas-etapas',
-  ],
-};
 const PROVISIONAL_LOCALE_DATES = provisionalLocaleDates(__dirname, LOCALES);
-const SOURCE_DOCS = path.join(__dirname, 'docs');
-const SOURCE_BLOG = path.join(__dirname, 'blog');
-const SOURCE_I18N = path.join(__dirname, 'i18n', 'en');
-const comparisonData = JSON.parse(readFileSync(path.join(__dirname, 'src', 'data', 'competitors.json'), 'utf8')) as {
-  competitors: { slug: string; prices: { id: string; plan: string; note?: string }[] }[];
-};
-const englishCode = JSON.parse(readFileSync(path.join(SOURCE_I18N, 'code.json'), 'utf8')) as Record<string, { message: string }>;
-const comparisonFactIds = new Set<string>();
-for (const rival of comparisonData.competitors) {
-  for (const price of rival.prices) {
-    const fields: Array<'plan' | 'note'> = ['plan'];
-    if (price.note) fields.push('note');
-    for (const field of fields) {
-      const id = `docs.compare.${field}.${rival.slug}.${price.id}`;
-      comparisonFactIds.add(id);
-      if (englishCode[id]?.message !== price[field]) {
-        throw new Error(`Comparison fact translation source is stale: ${id}`);
-      }
-    }
-  }
-}
-for (const id of Object.keys(englishCode).filter((key) => /^docs\.compare\.(note|plan)\./.test(key))) {
-  if (!comparisonFactIds.has(id)) throw new Error(`Comparison fact no longer exists in source data: ${id}`);
-}
-const UI_TRANSLATIONS = [
-  'code.json',
-  'docusaurus-theme-classic/navbar.json',
-  'docusaurus-theme-classic/footer.json',
-  'docusaurus-plugin-content-blog/options.json',
-  'docusaurus-plugin-content-docs/current.json',
-] as const;
-const docFiles = readdirSync(SOURCE_DOCS, { recursive: true, encoding: 'utf8' }).map(String).filter((name) =>
-  /\.mdx?$/.test(name) && name !== 'MANUAL-TASKS.md' && name !== 'PACKAGES.md');
-const blogFiles = readdirSync(SOURCE_BLOG, { recursive: true, encoding: 'utf8' }).map(String).filter((name) => /\.mdx?$/.test(name));
-
-/** Ignore fenced examples, then catch source paragraphs left inside a partial translation. */
-function hasCopiedProse(source: string, translation: string): boolean {
-  const prose = (value: string): string => value
-    .replace(/^---[\s\S]*?---\s*/u, '')
-    .replace(/^[ \t]*(```|~~~)[^\n]*\n[\s\S]*?^[ \t]*\1[^\n]*$/gmu, '')
-    .replace(/\s+/gu, ' ')
-    .trim();
-  const translated = prose(translation);
-  return source
-    .replace(/^---[\s\S]*?---\s*/u, '')
-    .replace(/^[ \t]*(```|~~~)[^\n]*\n[\s\S]*?^[ \t]*\1[^\n]*$/gmu, '')
-    .split(/\n\s*\n/u)
-    .map(prose)
-    .some((paragraph) => paragraph.length >= 120 && /[A-Za-z]{5}/u.test(paragraph) && translated.includes(paragraph));
-}
-
-/** Docusaurus otherwise serves English source pages at untranslated locale URLs. */
-function localeDocsComplete(locale: string): boolean {
-  if (locale === 'en') return true;
-  const folder = path.join(__dirname, 'i18n', locale, 'docusaurus-plugin-content-docs', 'current');
-  const blogFolder = path.join(__dirname, 'i18n', locale, 'docusaurus-plugin-content-blog');
-  const uiRoot = path.join(__dirname, 'i18n', locale);
-  const translated = (source: string, target: string, file: string): boolean => {
-    const translation = path.join(target, file);
-    if (!existsSync(translation)) return false;
-    const sourceText = readFileSync(path.join(source, file), 'utf8');
-    const translatedText = readFileSync(translation, 'utf8');
-    return translatedText.trim() !== sourceText.trim() && !hasCopiedProse(sourceText, translatedText);
-  };
-  const uiComplete = UI_TRANSLATIONS.every((file) => {
-    const sourcePath = path.join(SOURCE_I18N, file);
-    const targetPath = path.join(uiRoot, file);
-    if (!existsSync(sourcePath) || !existsSync(targetPath)) return false;
-    const source = JSON.parse(readFileSync(sourcePath, 'utf8')) as Record<string, {message: string}>;
-    const target = JSON.parse(readFileSync(targetPath, 'utf8')) as Record<string, {message: string}>;
-    return Object.keys(source).length === Object.keys(target).length
-      && Object.keys(source).every((key) => typeof target[key]?.message === 'string' && target[key].message.trim())
-      && (file !== 'code.json' || Object.keys(source).every((key) =>
-        !key.startsWith('docs.compare.note.') || source[key].message !== target[key]?.message))
-      && Object.keys(source).some((key) => source[key].message !== target[key].message);
-  });
-  return uiComplete && docFiles.every((file) => translated(SOURCE_DOCS, folder, file))
-    && blogFiles.every((file) => translated(SOURCE_BLOG, blogFolder, file));
-}
-
-const COMPLETE_LOCALES = LOCALES.filter(localeDocsComplete);
+// Docusaurus otherwise serves English source pages at untranslated locale URLs (plugins/translation-gate.ts).
+const COMPLETE_LOCALES = completeLocales(__dirname, LOCALES);
 if (process.env.NU_DOCS_TRANSLATIONS_REQUIRED === '1' && COMPLETE_LOCALES.length !== LOCALES.length) {
   throw new Error(`Docs translations incomplete: ${LOCALES.filter((locale) => !COMPLETE_LOCALES.includes(locale)).join(', ')}`);
 }
@@ -413,9 +319,16 @@ const config: Config = {
           }),
           // A page git cannot date (a blog list, a category index, /sitemap, /feed) takes the newest date it lists. Each
           // entry also lists its page in every locale (`<xhtml:link rel="alternate">`), as the page's own head does.
+          // The `/ecosystem/<id>` pages leave: each repeats a website page and names it as canonical (ecosystem-pages.ts).
           createSitemapItems: async ({ defaultCreateSitemapItems, ...params }) =>
             withAlternates(
-              withLastmod(await defaultCreateSitemapItems(params), BLOG_PATH, HAS_POSTS ? POSTS_PATH : undefined, PROVISIONAL_LOCALE_DATES, LOCALES),
+              withLastmod(
+                await ecosystemSitemapItems(await defaultCreateSitemapItems(params), __dirname, LOCALES),
+                BLOG_PATH,
+                HAS_POSTS ? POSTS_PATH : undefined,
+                PROVISIONAL_LOCALE_DATES,
+                LOCALES
+              ),
               LOCALES,
               'en'
             ),
@@ -427,21 +340,14 @@ const config: Config = {
   // `/sitemap` and `/feed` for people, and `/feed.xml` beside `/sitemap.xml` for machines.
   plugins: [
     sitePages({ blogPath: BLOG_PATH, postsPath: HAS_POSTS ? POSTS_PATH : undefined }),
+    // More from Zaions: the band above the footer, /ecosystem, its product pages and /about-developer.
+    ecosystemPages,
     ...(HAS_POSTS ? [POSTS_BLOG] : []),
     [
       '@docusaurus/plugin-client-redirects',
       {
-        // Pages removed or moved on 2026-10-26: the backend is a hosted service, not self-hostable.
-        redirects: [
-          { from: '/backend/laravel-nova-self-host', to: '/backend/overview' },
-          { from: '/backend/nova-admin-overview', to: '/backend/overview' },
-          { from: '/tutorials/backend-first-walkthrough', to: '/tutorials/first-ota-update' },
-          { from: '/about-the-author', to: '/about' },
-          ...Object.entries(RETIRED_TAG_PAGES).flatMap(([to, slugs]) =>
-            slugs.map((slug) => ({ from: slug ? `/tags/${slug}` : '/tags', to }))),
-          { from: `${BLOG_PATH}/tags`, to: BLOG_PATH },
-          { from: `${BLOG_PATH}/tags/release`, to: BLOG_PATH },
-        ],
+        // Every redirect, with its reason, lives in plugins/redirects.ts.
+        redirects: siteRedirects(BLOG_PATH),
       },
     ],
   ],
@@ -507,7 +413,7 @@ const config: Config = {
           position: 'right',
           items: [
             ...OTHER_PLATFORMS.map((platform) => ({ label: platform.name, href: platform.href })),
-            { label: 'All apps', to: '/apps' },
+            { label: 'All places', to: '/apps' },
           ],
         },
       ],
@@ -519,7 +425,7 @@ const config: Config = {
           title: 'Get Native Update',
           items: [
             ...OTHER_PLATFORMS.map((platform) => ({ label: platform.name, href: platform.href })),
-            { label: 'All apps', to: '/apps' },
+            { label: 'All places', to: '/apps' },
           ],
         },
         {
@@ -550,12 +456,15 @@ const config: Config = {
           title: 'Native Update team',
           items: [
             { label: 'About Native Update', to: '/about' },
+            { label: 'About the developer', to: '/about-developer' },
+            { label: 'More from Zaions', to: '/ecosystem' },
             { label: 'Contact', href: 'https://nativeupdate.aoneahsan.com/contact' },
             { label: 'Terms of Service', href: 'https://nativeupdate.aoneahsan.com/terms' },
           ],
         },
       ],
-      copyright: `Copyright © ${new Date().getFullYear()} Native Update. Built with Docusaurus.`,
+      // FooterCopyright (src/theme) puts the build year in, under the credit line.
+      copyright: '© {year} Native Update',
     },
     prism: {
       theme: prismThemes.github,

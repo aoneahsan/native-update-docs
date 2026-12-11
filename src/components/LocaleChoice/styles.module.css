@@ -1,0 +1,33 @@
+/* The footer's language button and its list, which opens upward and starts at the button's start edge. */
+.language { position: relative; display: inline-block; margin-bottom: 1rem; text-align: start; }
+
+.button {
+  display: inline-flex; align-items: center; gap: .45rem; min-height: 2.75rem; padding: .4rem .9rem;
+  border: 1px solid rgba(226, 232, 240, .35); border-radius: .6rem; color: var(--ifm-footer-link-color);
+  font-weight: 600; list-style: none; cursor: pointer; user-select: none;
+  transition: border-color 150ms ease, color 150ms ease;
+}
+.button::-webkit-details-marker { display: none; }
+.button:hover { border-color: var(--ifm-footer-link-hover-color); color: var(--ifm-footer-link-hover-color); }
+.button:focus-visible { outline: 2px solid var(--ifm-footer-link-hover-color); outline-offset: 2px; }
+.chevron { transition: transform 150ms ease; }
+.language[open] .chevron { transform: rotate(180deg); }
+
+.list {
+  position: absolute; inset-inline-start: 0; bottom: calc(100% + .4rem); z-index: 20;
+  width: max-content; min-width: 12rem; max-height: min(70vh, 30rem); overflow-y: auto;
+  margin: 0; padding: .35rem; list-style: none;
+  border: 1px solid var(--ifm-color-emphasis-300); border-radius: .6rem;
+  background: var(--ifm-dropdown-background-color); box-shadow: var(--ifm-global-shadow-md);
+}
+.choice {
+  display: block; min-height: 2.75rem; padding: .55rem .8rem; border-radius: .4rem;
+  color: var(--ifm-font-color-base); text-decoration: none;
+}
+.choice:hover { background: var(--ifm-color-emphasis-200); color: var(--ifm-font-color-base); text-decoration: none; }
+.choice:focus-visible { outline: 2px solid var(--ifm-color-primary); outline-offset: -2px; }
+.chosen { font-weight: 700; color: var(--ifm-color-primary); }
+
+@media (prefers-reduced-motion: reduce) {
+  .button, .chevron { transition: none; }
+}

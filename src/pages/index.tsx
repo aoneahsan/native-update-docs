@@ -4,6 +4,7 @@ import Link from '@docusaurus/Link';
 import Layout from '@theme/Layout';
 import Translate, {translate} from '@docusaurus/Translate';
 
+import { platformCopy } from '@site/src/components/platformCopy';
 import { OTHER_PLATFORMS } from '@site/src/data/platforms';
 import styles from './index.module.css';
 
@@ -40,6 +41,7 @@ const FEATURES: Feature[] = [
 ];
 
 function HomepageHeader(): ReactNode {
+  const copy = platformCopy();
   return (
     <header className={clsx('hero', styles.heroBanner)}>
       <div className="container">
@@ -68,9 +70,9 @@ function HomepageHeader(): ReactNode {
         <p className={styles.also}>
           <code>npm install native-update</code>
           {OTHER_PLATFORMS.filter((platform) => !platform.primary).map((platform) => (
-            <Link key={platform.id} href={platform.href}>{translate({id: 'home.dashboard', message: 'Native Update dashboard'})}</Link>
+            <Link key={platform.id} href={platform.href}>{copy[platform.id].name}</Link>
           ))}
-          <Link to="/apps"><Translate id="home.allApps">All apps →</Translate></Link>
+          <Link to="/apps"><Translate id="home.allApps">All places →</Translate></Link>
         </p>
       </div>
     </header>

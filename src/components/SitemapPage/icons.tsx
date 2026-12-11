@@ -1,7 +1,8 @@
 import React, { type ReactNode } from 'react';
 
-/** Which picture sits beside a group's heading: the guides, the API and SDK reference, or the posts. */
-export type GroupIconName = 'docs' | 'code' | 'posts';
+/** Which picture sits beside a group's heading: the guides, the API and SDK reference, the posts, the ways to get the
+ * product, or the people behind it. */
+export type GroupIconName = 'docs' | 'code' | 'posts' | 'product' | 'company';
 
 /** Each icon's shapes, drawn on a 24-unit grid with a round 1.75 stroke in the text's own colour. */
 const SHAPES: Record<GroupIconName, ReactNode> = {
@@ -15,6 +16,19 @@ const SHAPES: Record<GroupIconName, ReactNode> = {
     <>
       <rect x="3" y="4" width="18" height="16" rx="2.5" />
       <path d="M9.5 9.5 7 12l2.5 2.5M14.5 9.5 17 12l-2.5 2.5" />
+    </>
+  ),
+  product: (
+    <>
+      <path d="M12 3 20 7.5v9L12 21l-8-4.5v-9z" />
+      <path d="M4 7.5 12 12l8-4.5M12 12v9" />
+    </>
+  ),
+  company: (
+    <>
+      <circle cx="9" cy="8.5" r="3" />
+      <path d="M3.5 19a5.5 5.5 0 0 1 11 0" />
+      <path d="M15.5 5.8a3 3 0 0 1 0 5.4M17.5 14.2A5.5 5.5 0 0 1 20.5 19" />
     </>
   ),
   posts: (

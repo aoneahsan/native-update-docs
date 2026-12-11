@@ -1,0 +1,3 @@
+/* The two ways on, side by side, wrapping on a phone. */
+.actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.5rem; }
+.actions :global(.button) { display: inline-flex; align-items: center; min-height: 2.75rem; }

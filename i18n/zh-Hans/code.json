@@ -3,10 +3,10 @@
     "message": "获取 Native Update"
   },
   "apps.description": {
-    "message": "Native Update 已发布的入口：npm 软件包、控制台和本文档。"
+    "message": "Native Update 的所有发布渠道：npm 上的 Capacitor 插件和 React Native SDK、pub.dev 上的 Flutter SDK、用于发布更新的控制台，以及本文档。"
   },
   "apps.lead": {
-    "message": "从 npm 安装插件，在控制台发布版本，并随时查阅本文档。"
+    "message": "从 npm 或 pub.dev 将适合您技术栈的 SDK 安装到应用中，在控制台发布更新，并在本文档中了解两者。"
   },
   "apps.npm.text": {
     "message": "Capacitor 插件：在应用内提供已签名 OTA 更新、Play 应用内更新和评价提示。"
@@ -14,8 +14,29 @@
   "apps.npm.cta": {
     "message": "在 npm 查看"
   },
+  "apps.npm.name": {
+    "message": "Capacitor 插件"
+  },
+  "apps.flutter.name": {
+    "message": "Flutter SDK"
+  },
+  "apps.flutter.text": {
+    "message": "适用于 Flutter 应用：图片和配置等资源可通过 OTA 更新。Google Play 应用中的 Dart 代码仍需通过商店发布。"
+  },
+  "apps.flutter.cta": {
+    "message": "在 pub.dev 查看"
+  },
+  "apps.react-native.name": {
+    "message": "React Native SDK"
+  },
+  "apps.react-native.text": {
+    "message": "适用于 React Native 应用：JavaScript 包通过 OTA 更新，和每次发布一样经过签名和校验。"
+  },
+  "apps.react-native.cta": {
+    "message": "在 npm 查看"
+  },
   "apps.web.name": {
-    "message": "Native Update 控制台"
+    "message": "控制台"
   },
   "apps.web.title": {
     "message": "控制台"
@@ -89,11 +110,8 @@
   "home.npm": {
     "message": "在 npm 查看"
   },
-  "home.dashboard": {
-    "message": "Native Update 控制台"
-  },
   "home.allApps": {
-    "message": "所有入口 →"
+    "message": "所有获取方式 →"
   },
   "home.builtBy": {
     "message": "由 Native Update 团队构建和维护 —"
@@ -564,6 +582,26 @@
   "theme.NotFound.p2": {
     "message": "请联系原始链接来源网站的所有者，并告知他们链接已损坏。",
     "description": "The 2nd paragraph of the 404 page"
+  },
+  "docs.notFound.title": {
+    "message": "找不到这个页面",
+    "description": "The title of the not-found page"
+  },
+  "docs.notFound.body": {
+    "message": "链接可能已过时，或者页面已经移动。您可以搜索文档，或从文档首页重新开始。",
+    "description": "What probably happened, on the not-found page"
+  },
+  "docs.notFound.search": {
+    "message": "搜索文档",
+    "description": "The not-found page's link to the search page"
+  },
+  "docs.notFound.home": {
+    "message": "前往文档首页",
+    "description": "The not-found page's link to the docs home"
+  },
+  "docs.language.current": {
+    "message": "语言：{language}",
+    "description": "The accessible name of the header and footer language controls; {language} is the language in use"
   },
   "theme.navbar.mobileLanguageDropdown.label": {
     "message": "选择语言",

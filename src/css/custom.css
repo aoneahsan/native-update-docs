@@ -1,17 +1,18 @@
 /**
- * Native Update — brand palette
- * Primary: sky blue (matches website/ src/index.css color-brand-* scale)
+ * Native Update — docs palette
+ * Primary: sky blue. On the light theme it is sky-700 (#0369a1): links and white button text read 5.9:1, where
+ * sky-600 (#0284c7) gave 4.1:1, under WCAG AA. The steps are Infima's (lightness x0.9, x0.85, x0.7, x1.1, x1.15, x1.3).
  * Accent: fuchsia (decorative; used for hover/focus rings)
  */
 
 :root {
-  --ifm-color-primary: #0284c7;
-  --ifm-color-primary-dark: #0270aa;
-  --ifm-color-primary-darker: #036ba0;
-  --ifm-color-primary-darkest: #025884;
-  --ifm-color-primary-light: #0e96d9;
-  --ifm-color-primary-lighter: #169fe2;
-  --ifm-color-primary-lightest: #38b2eb;
+  --ifm-color-primary: #0369a1;
+  --ifm-color-primary-dark: #035e91;
+  --ifm-color-primary-darker: #035989;
+  --ifm-color-primary-darkest: #024971;
+  --ifm-color-primary-light: #0373b1;
+  --ifm-color-primary-lighter: #0379b9;
+  --ifm-color-primary-lightest: #0488d1;
 
   --ifm-color-secondary: #d946ef;
   --ifm-color-success: #10b981;
@@ -84,4 +85,24 @@
 
 .nu-author-card a {
   font-weight: 600;
+}
+
+/* Read by screen readers, never shown: the "(opens in a new tab)" hint, a table's caption. */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* The dark footer: Infima colours its text and links with --ifm-color-secondary, the fuchsia accent here (3.4:1 on
+   #303846), and its hover with the primary (2:1). Slate text and a light sky hover read 9.4:1 and 7:1. */
+.footer--dark {
+  --ifm-footer-link-color: #e2e8f0;
+  --ifm-footer-link-hover-color: #7dd3fc;
 }

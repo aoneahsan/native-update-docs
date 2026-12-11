@@ -23,16 +23,24 @@
     "message": "获取 Native Update",
     "description": "Navbar item with label Get Native Update"
   },
-  "item.label.npm": {
-    "message": "npm",
-    "description": "Navbar item with label npm"
+  "item.label.Capacitor plugin": {
+    "message": "Capacitor 插件",
+    "description": "Navbar item with label Capacitor plugin"
   },
-  "item.label.Native Update dashboard": {
-    "message": "Native Update 控制台",
-    "description": "Navbar item with label Native Update dashboard"
+  "item.label.Flutter SDK": {
+    "message": "Flutter SDK",
+    "description": "Navbar item with label Flutter SDK"
   },
-  "item.label.All apps": {
-    "message": "所有入口",
-    "description": "Navbar item with label All apps"
+  "item.label.React Native SDK": {
+    "message": "React Native SDK",
+    "description": "Navbar item with label React Native SDK"
+  },
+  "item.label.Dashboard": {
+    "message": "控制台",
+    "description": "Navbar item with label Dashboard"
+  },
+  "item.label.All places": {
+    "message": "所有获取方式",
+    "description": "Navbar item with label All places"
   }
 }

@@ -1,0 +1,662 @@
+{
+  "words": {
+    "ecosystem": {
+      "band.title": "Plus de Zaions",
+      "band.lede": "Zaions fait plus que Native Update. Chaque produit est présenté ici de votre point de vue : celui de quelqu’un qui publie des applications.",
+      "band.controls": "Commandes du carrousel",
+      "band.previous": "Produit précédent",
+      "band.next": "Produit suivant",
+      "band.pause": "Mettre le carrousel en pause",
+      "band.play": "Lancer le carrousel",
+      "band.position": "{current} sur {total}",
+      "seeAll": "Voir tous les produits Zaions",
+      "visit": "Visiter {name}",
+      "details": "Détails",
+      "detailsAbout": "Détails sur {name}",
+      "list.seo.title": "Les produits Zaions, l’entreprise derrière Native Update",
+      "list.seo.description": "AchatAI, Strata Storage, ZTools et les autres produits de Zaions, chacun présenté pour les personnes qui publient des applications, avec des liens vers leurs sites.",
+      "list.crumb": "Plus de Zaions",
+      "list.title": "Les produits Zaions",
+      "list.lede": "Native Update vient de Zaions, l’entreprise fondée par Ahsan Mahmood. Voici les autres produits de Zaions, chacun raconté de votre point de vue : celui de quelqu’un qui publie des applications.",
+      "view.label": "Affichage",
+      "view.grid": "Grille",
+      "view.list": "Liste",
+      "view.table": "Tableau",
+      "count": {
+        "one": "{count} produit",
+        "many": "{count} de produits",
+        "other": "{count} produits"
+      },
+      "table.caption": "Les produits Zaions",
+      "table.region": "Les produits Zaions, sous forme de tableau",
+      "table.product": "Produit",
+      "table.what": "Ce qu’il fait",
+      "table.where": "Où l’obtenir",
+      "table.links": "Liens",
+      "detail.crumbs": "Fil d’Ariane",
+      "detail.where": "Où l’obtenir",
+      "detail.docs": "Lire la documentation",
+      "detail.sources": "Sur quoi nous nous appuyons",
+      "detail.source": "D’après le catalogue de produits Zaions, copié le {date}.",
+      "detail.closing": "Zaions fait plus que Native Update.",
+      "detail.missing.title": "Nous n’avons pas de page pour ce produit",
+      "detail.missing.body": "Le lien est peut-être ancien. <link>Voir tous les produits Zaions</link>.",
+      "detail.seo.title": "{title} · Native Update",
+      "detail.missing.seo": "Aucune page pour ce produit · Native Update",
+      "category.web-app": "Application web",
+      "category.mobile-app": "Application mobile",
+      "category.package": "Paquet",
+      "category.wordpress-plugin": "Extension WordPress",
+      "category.desktop-cli": "Application de bureau et CLI",
+      "category.browser-extension": "Extension de navigateur",
+      "place.website": "Site web",
+      "place.docs": "Documentation",
+      "place.desktop": "Téléchargement pour ordinateur",
+      "place.play": "Google Play",
+      "place.npm": "npm",
+      "place.github": "GitHub",
+      "place.chrome": "Chrome Web Store",
+      "card.achat": "Ouvrez un salon anonyme sans compte, ou trouvez un testeur par nom d’utilisateur, lien d’invitation ou code QR, sans aucun numéro de téléphone.",
+      "card.callvault": "Quand un utilisateur vous explique un bug au téléphone, CallVault conserve l’appel sur votre téléphone Android pour le réécouter, le rechercher, l’annoter et l’exporter.",
+      "card.capacitor-auth-manager": "La version 4.x fait une seule chose : la connexion avec Google, en un seul appel pour le web, Android et iOS, et sans Firebase dans vos dépendances.",
+      "card.clearhire": "Entre deux projets clients, transformez votre parcours en CV compatible ATS, appuyé sur des emplois vérifiés.",
+      "card.eatthis": "Pendant une longue journée au bureau, cherchez un aliment selon le nutriment dont vous avez besoin, votre humeur ou l’heure, et voyez ce qu’apporte une portion.",
+      "card.empora": "Si vous créez aussi des boutiques WooCommerce, Empora réunit les modules de boutique dans une seule extension WordPress, et le marchand n’active que ceux dont il se sert.",
+      "card.habitforge": "Choisissez une habitude, par exemple publier un peu chaque jour. Chaque pointage épaissit la corde, et elle s’effiloche là où la série s’est interrompue.",
+      "card.labflow": "Un bundle Native Update signé passe une vérification de signature avant que l’appareil ne l’installe. Un résultat de laboratoire LabFlow passe une validation avant d’être publié.",
+      "card.lifewell": "Si vos constantes, votre hydratation, vos médicaments et vos notes de sommeil sont répartis entre plusieurs applications, LifeWell les réunit dans une seule, sur le web et Android.",
+      "card.linux-cleanup": "Comme un déploiement qui commence petit, linux-cleanup montre une simulation avant l’exécution réelle, puis laisse un reçu.",
+      "card.macleanup": "Certaines vérifications ne devraient pas pouvoir être contournées. macleanup refuse les dossiers personnels sans condition et lance une vraie simulation avant de supprimer quoi que ce soit.",
+      "card.netcage": "Vous voulez voir comment votre application se comporte en données mobiles seulement, ou sans réseau du tout ? NetCage peut couper le Wi-Fi, les données mobiles ou les deux à une seule application Android.",
+      "card.pregnancypal": "Chaque semaine de grossesse a ses propres notes de nutrition et d’exercice, à côté d’un journal des constantes, des symptômes, de l’humeur et des rendez-vous.",
+      "card.rentparty": "Personne de libre ce soir ? Jouez à RentParty contre des personnages contrôlés par l’ordinateur, ou ouvrez un salon en ligne quand vos amis sont là. Le jeu tient la banque.",
+      "card.smsapp": "Enregistrez des téléphones Android, gérez un groupe d’appareils bénévoles et envoyez par leur intermédiaire des SMS uniques, groupés ou programmés.",
+      "card.strata-storage": "Un paquet de stockage sans aucune dépendance : une seule API pour localStorage, IndexedDB, les cookies et le stockage natif, avec Keychain et Keystore sur les téléphones.",
+      "card.tilawah": "Les leçons enregistrées de tajwid et de tafsir suivent votre progression, et les séances de récitation en direct, en tête-à-tête, se réservent dans votre fuseau horaire.",
+      "card.trizlink": "Placez un lien court à votre marque dans vos notes de version et comptez les clics. Slugs personnalisés, domaines personnalisés et pages « lien en bio » inclus.",
+      "card.video-controls-plus": "Quand un rapport de bug arrive sous forme d’enregistrement d’écran, ralentissez-le à 0,1×, faites boucler le moment où ça casse et avancez image par image.",
+      "card.waylock": "Waylock est une couche de planification au-dessus de Google Maps pour les chauffeurs et les livreurs : épinglez les arrêts qui ne peuvent pas bouger, et les autres se mettent en ordre.",
+      "card.windowsweep": "Lancez npx windowsweep dans un terminal ou ouvrez l’application de bureau Windows. Dans les deux cas, chaque chemin est nommé et une vraie simulation passe en premier.",
+      "card.ztools": "Formatez, convertissez ou encodez ce que vous déboguez, directement dans votre navigateur. ZTools n’envoie rien."
+    },
+    "site": {
+      "sitemap.page.aboutDev.title": "À propos du développeur",
+      "sitemap.page.aboutDev.desc": "Conçu par Ahsan Mahmood.",
+      "sitemap.page.ecosystem.title": "Les produits Zaions",
+      "sitemap.page.ecosystem.desc": "Tout ce que l’équipe fait d’autre.",
+      "sitemap.cat.Product": "Produit",
+      "sitemap.cat.Company": "Entreprise",
+      "aboutDev.seo.title": "À propos du développeur : Ahsan Mahmood · Native Update",
+      "aboutDev.seo.description": "Ahsan Mahmood a créé Native Update chez Zaions : sa vision d’un seul service de mise à jour pour toutes les technologies mobiles, le parcours daté jusqu’ici et la façon dont le produit est construit.",
+      "aboutDev.crumb": "À propos du développeur",
+      "aboutDev.eyebrow": "aoneahsan · Fondateur et développeur, Zaions",
+      "aboutDev.title": "Conçu par Ahsan Mahmood",
+      "aboutDev.lede": "Ahsan a créé Native Update pour qu’une seule offre couvre les mises à jour en direct, les invitations à mettre à jour depuis le store et les demandes d’avis, quelle que soit la technologie mobile de votre application.",
+      "aboutDev.portfolio": "Voir le portfolio d’Ahsan",
+      "aboutDev.zaions": "zaions.com",
+      "aboutDev.vision.title": "Une plateforme, quelle que soit votre technologie",
+      "aboutDev.vision.p1": "Le projet d’Ahsan pour Native Update : un seul service pour les mises à jour OTA, les mises à jour dans l’application et les demandes d’avis, sur toutes les technologies mobiles, avec une seule offre.",
+      "aboutDev.vision.p2": "Si votre application passe de Capacitor à React Native ou à Flutter, vous changez de paquet. Votre offre, votre tableau de bord et votre façon de publier restent les mêmes.",
+      "aboutDev.vision.p3": "Capacitor est venu en premier. Les SDK Flutter et React Native ont suivi en novembre 2026.",
+      "aboutDev.journey.title": "Le parcours jusqu’ici",
+      "aboutDev.journey.firstCommit": "Le premier commit : le point de départ du plugin.",
+      "aboutDev.journey.v1": "native-update 1.0.0 arrive sur npm.",
+      "aboutDev.journey.v2": "Version 2.0.0 : chaque démarrage à froid revérifie le bundle actif (sa somme de contrôle, et sa signature s’il est signé) et revient en arrière en cas d’écart.",
+      "aboutDev.journey.docs": "Le travail commence sur le site de documentation.",
+      "aboutDev.journey.v4": "La version 4.0.0 ajoute la livraison delta : un appareil peut ne télécharger que la différence, et tout échec se rabat sur le bundle complet signé.",
+      "aboutDev.journey.sdks": "Le SDK Flutter (native_update sur pub.dev) et le SDK React Native sont publiés, et le plugin reçoit un second nom sur npm : native-update-capacitor.",
+      "aboutDev.journey.v5": "La version 5.0.0 fait passer le plugin à Capacitor 9.",
+      "aboutDev.journey.note": "Les dates viennent de l’historique du dépôt et des registres npm et pub.dev.",
+      "aboutDev.built.title": "Comment Native Update est construit",
+      "aboutDev.built.signed.title": "Signé, puis vérifié deux fois",
+      "aboutDev.built.signed.body": "Un bundle est signé avec votre propre clé ou avec la clé de l’application sur notre serveur. Le plugin vérifie son SHA-256 et sa signature au téléchargement, puis à chaque démarrage à froid.",
+      "aboutDev.built.stack.title": "Un seul service pour toutes les technologies",
+      "aboutDev.built.stack.body": "Le plugin Capacitor et les SDK Flutter et React Native communiquent tous avec le même service et le même tableau de bord.",
+      "aboutDev.built.ads.title": "Aucune régie publicitaire",
+      "aboutDev.built.ads.body": "Il n’y a ni régie publicitaire ni cookie publicitaire.",
+      "aboutDev.built.access.title": "Dix langues, chaque commande au clavier",
+      "aboutDev.built.access.body": "Le site et le tableau de bord existent en dix langues, et chaque commande repose sur React Aria : tout fonctionne au clavier et avec un lecteur d’écran.",
+      "aboutDev.more.title": "Plus d’Ahsan et de Zaions",
+      "aboutDev.more.ecosystem.title": "Les produits Zaions",
+      "aboutDev.more.ecosystem.body": "Tout ce que l’équipe fait d’autre.",
+      "aboutDev.more.projects.title": "Les projets d’Ahsan",
+      "aboutDev.more.projects.body": "Son portfolio, projet par projet.",
+      "aboutDev.more.zaions.title": "Zaions",
+      "aboutDev.more.zaions.body": "L’entreprise derrière Native Update.",
+      "aboutDev.more.github.title": "GitHub",
+      "aboutDev.more.github.body": "Là où se trouve son code public.",
+      "aboutDev.more.linkedin.title": "LinkedIn",
+      "aboutDev.more.linkedin.body": "Son parcours professionnel.",
+      "aboutDev.contact.title": "Des questions sur Native Update ?",
+      "aboutDev.contact.body": "Écrivez à l’équipe depuis la page de contact. Nous répondons à l’adresse que vous indiquez.",
+      "aboutDev.contact.cta": "Contacter l’équipe"
+    },
+    "shell": {
+      "nav.home": "Accueil",
+      "footer.credit": "Native Update — développé avec amour par l’équipe Zaions"
+    },
+    "common": {
+      "link.newTab": "(s’ouvre dans un nouvel onglet)"
+    }
+  },
+  "pages": {
+    "achat": {
+      "title": "AchatAI : parlez à vos testeurs avant qu’ils ne créent un compte",
+      "intro": "AchatAI est une messagerie de Zaions pour les personnes que vous choisissez, sur le web et sur Android. Personne n’a besoin d’un numéro de téléphone pour être trouvé. Un salon anonyme ne demande aucun compte.",
+      "sections": [
+        {
+          "heading": "Pourquoi une équipe d’application l’utiliserait-elle ?",
+          "body": "Une version bêta part chez des gens que vous ne rencontrerez peut-être jamais. AchatAI permet à n’importe qui d’ouvrir un salon anonyme sans compte, si bien que la première conversation sur une version peut commencer avant que quiconque se soit inscrit à quoi que ce soit."
+        },
+        {
+          "heading": "Comment les testeurs vous trouvent-ils ?",
+          "body": "Par votre nom d’utilisateur, un lien d’invitation ou un code QR. Aucun des trois ne demande de numéro de téléphone. Avec des inconnus, ça compte."
+        },
+        {
+          "heading": "Où l’obtenir ?",
+          "body": "Utilisez AchatAI dans le navigateur, ou installez l’application sur Android depuis Google Play. La documentation a son propre site."
+        }
+      ],
+      "facts": [
+        "achat-1",
+        "achat-2",
+        "achat-3"
+      ]
+    },
+    "callvault": {
+      "title": "CallVault : le rapport de bug arrivé par téléphone",
+      "intro": "CallVault est une application Android de Zaions qui enregistre les appels via la source audio que le téléphone met à disposition. Les enregistrements restent sur le téléphone, sauf si vous activez la sauvegarde privée dans le cloud.",
+      "sections": [
+        {
+          "heading": "Quand un enregistrement aide-t-il une équipe d’application ?",
+          "body": "Certains utilisateurs préfèrent appeler plutôt qu’écrire. Ils décrivent ce qu’ils ont touché et ce qui a mal tourné, et une fois l’appel terminé, ces détails se perdent facilement, justement au moment où vous vous installez pour reproduire le bug. Les appels enregistrés gardent leurs mots."
+        },
+        {
+          "heading": "Que faire d’un enregistrement ?",
+          "body": "Le réécouter, chercher dans la bibliothèque, ajouter des notes et l’exporter. Tout se passe sur le téléphone."
+        },
+        {
+          "heading": "Où l’obtenir ?",
+          "body": "Commencez par le site web de CallVault. Sa documentation se trouve sur un site distinct."
+        }
+      ],
+      "facts": [
+        "callvault-1",
+        "callvault-2",
+        "callvault-3"
+      ]
+    },
+    "capacitor-auth-manager": {
+      "title": "Capacitor Auth Manager : la connexion Google en un seul appel",
+      "intro": "Capacitor Auth Manager est un paquet de Zaions qui donne à une application Capacitor un seul appel de connexion Google pour le web, Android et iOS. Il n’a pas besoin de Firebase comme dépendance.",
+      "sections": [
+        {
+          "heading": "Pourquoi un périmètre restreint aide-t-il ?",
+          "body": "Un plugin de connexion qui promet tous les fournisseurs vous renvoie aux petits caractères avant que vous puissiez lui confier l’écran que chaque utilisateur voit en premier. La version 4.x n’active qu’un fournisseur, Google : vous savez donc ce que vous ajoutez."
+        },
+        {
+          "heading": "Qu’est-ce qui reste hors de votre build ?",
+          "body": "Firebase. Une application qui n’a besoin que de la connexion Google n’a pas à embarquer Firebase pour l’obtenir, et le même appel couvre les trois plateformes."
+        },
+        {
+          "heading": "Où l’obtenir ?",
+          "body": "Installez-le depuis npm. Sa documentation a son propre site."
+        }
+      ],
+      "facts": [
+        "capacitor-auth-manager-1",
+        "capacitor-auth-manager-2",
+        "capacitor-auth-manager-3"
+      ]
+    },
+    "clearhire": {
+      "title": "ClearHire : un CV construit à partir de votre parcours",
+      "intro": "ClearHire est un créateur de CV de Zaions, avec des profils structurés, des CV compatibles ATS et plus de 50 outils de carrière.",
+      "sections": [
+        {
+          "heading": "Pourquoi quelqu’un qui publie des applications en aurait-il besoin ?",
+          "body": "Une mission se termine, et le client suivant demande un CV. Les applications que vous avez publiées en sont la preuve. Bien les présenter prend du temps, alors ClearHire garde votre parcours dans un profil structuré et en tire chaque CV quand la candidature suivante arrive."
+        },
+        {
+          "heading": "Que vérifie-t-il ?",
+          "body": "Ses outils vont de la rédaction des puces aux vérifications ATS. Les parcours d’emploi vérifié renforcent la confiance."
+        },
+        {
+          "heading": "Où l’obtenir ?",
+          "body": "ClearHire fonctionne sur le web et sur Android via Google Play, et sa documentation se trouve sur un site distinct."
+        }
+      ],
+      "facts": [
+        "clearhire-1",
+        "clearhire-2",
+        "clearhire-3",
+        "clearhire-4"
+      ]
+    },
+    "eatthis": {
+      "title": "Eat This : des aliments selon le nutriment, l’humeur ou l’heure",
+      "intro": "Eat This est une application de Zaions qui trouve des aliments selon le nutriment voulu, votre humeur ou le moment de la journée, puis indique combien de ce nutriment apporte une portion.",
+      "sections": [
+        {
+          "heading": "Que fait-elle sur un site consacré aux versions ?",
+          "body": "Les jours de livraison s’étirent. Le déjeuner devient ce qui est le plus proche. Eat This part d’une question plus modeste : quel aliment vous apporte le nutriment recherché, et combien une portion en contient."
+        },
+        {
+          "heading": "Que vous dit-elle d’autre ?",
+          "body": "Elle signale une option bon marché, et elle précise quand une question relève d’un médecin plutôt que d’une application."
+        },
+        {
+          "heading": "Où l’obtenir ?",
+          "body": "Rendez-vous sur le site web d’Eat This. La documentation a son propre site."
+        }
+      ],
+      "facts": [
+        "eatthis-1",
+        "eatthis-2",
+        "eatthis-3"
+      ]
+    },
+    "empora": {
+      "title": "Empora : les modules de boutique WooCommerce dans une seule extension",
+      "intro": "Empora est une extension WordPress de Zaions qui regroupe les modules de boutique WooCommerce au même endroit, et le marchand décide lesquels activer.",
+      "sections": [
+        {
+          "heading": "À qui s’adresse-t-elle ?",
+          "body": "Beaucoup de développeurs d’applications créent aussi des boutiques pour leurs clients. Une boutique qui a besoin de quelques fonctions finit souvent avec une extension différente pour chacune. Empora les réunit en une seule. La boutique n’exécute que les modules que le marchand a activés."
+        },
+        {
+          "heading": "Que fait le tableau de bord ?",
+          "body": "Le tableau de bord web d’Empora gère les licences, ainsi que les connexions de boutique pour celles qui en veulent. L’extension elle-même reste dans WordPress, là où la boutique se trouve déjà."
+        },
+        {
+          "heading": "Où l’obtenir ?",
+          "body": "Commencez par le site web d’Empora. La documentation a son propre site."
+        }
+      ],
+      "facts": [
+        "empora-1",
+        "empora-2",
+        "empora-3"
+      ]
+    },
+    "habitforge": {
+      "title": "HabitForge : une habitude que l’on voit comme une corde",
+      "intro": "HabitForge est un suivi d’habitudes de Zaions qui représente la régularité par une corde. Chaque pointage l’épaissit, et elle s’effiloche à l’endroit où la série s’est arrêtée.",
+      "sections": [
+        {
+          "heading": "Que suivrait une équipe d’application ?",
+          "body": "Publier un peu chaque jour est une habitude comme une autre : suivez-la dans HabitForge, et la corde montre combien de temps la série a duré et exactement où elle a cassé."
+        },
+        {
+          "heading": "Peut-on le faire avec d’autres personnes ?",
+          "body": "Oui. Il y a des amis, des défis et un classement. Vous pouvez quitter le classement quand vous voulez."
+        },
+        {
+          "heading": "Où l’obtenir ?",
+          "body": "Un seul compte fonctionne sur le web et sur Android, que vous pouvez installer depuis Google Play. La documentation a un site distinct."
+        }
+      ],
+      "facts": [
+        "habitforge-1",
+        "habitforge-2",
+        "habitforge-3",
+        "habitforge-4"
+      ]
+    },
+    "labflow": {
+      "title": "LabFlow : tout un laboratoire d’analyses dans un seul système",
+      "intro": "LabFlow est un logiciel de laboratoire de Zaions qui gère un laboratoire d’analyses de bout en bout, avec les patients, les demandes, les échantillons et les résultats dans un seul système.",
+      "sections": [
+        {
+          "heading": "Que fait un laboratoire sur le site d’un outil de publication ?",
+          "body": "Les deux reposent sur un contrôle. Un bundle Native Update signé est vérifié sur l’appareil avant d’être installé. Dans LabFlow, un résultat ne passe de brouillon à publié qu’à travers son circuit de validation, l’étape qui se tient entre le travail du laboratoire et les personnes qui lisent le résultat."
+        },
+        {
+          "heading": "Que couvre-t-il d’autre ?",
+          "body": "La facturation, les stocks et le contrôle qualité sont intégrés, à côté des patients, des demandes et des échantillons."
+        },
+        {
+          "heading": "Où l’obtenir ?",
+          "body": "LabFlow fonctionne sur le web et sur Android depuis Google Play, et sa documentation se trouve sur un site distinct."
+        }
+      ],
+      "facts": [
+        "labflow-1",
+        "labflow-2",
+        "labflow-3",
+        "labflow-4"
+      ]
+    },
+    "lifewell": {
+      "title": "LifeWell : constantes, hydratation, médicaments et sommeil dans une seule application",
+      "intro": "LifeWell est une application de suivi santé de Zaions pour les constantes, l’hydratation, les médicaments, le sommeil et la nutrition. Elle fonctionne sur le web et sur Android et se synchronise entre vos appareils : une mesure prise sur l’un apparaît sur l’autre.",
+      "sections": [
+        {
+          "heading": "Pourquoi une seule application plutôt que plusieurs ?",
+          "body": "Les notes de santé finissent souvent dans une application différente pour chaque chose suivie, alors que LifeWell les garde ensemble et les synchronise, pour que le téléphone et le navigateur affichent le même dossier."
+        },
+        {
+          "heading": "Que peut-elle suivre d’autre ?",
+          "body": "Les règles et la fertilité aussi. Les étapes du développement de bébé sont également incluses."
+        },
+        {
+          "heading": "Où l’obtenir ?",
+          "body": "Utilisez-la dans le navigateur, ou installez-la sur Android depuis Google Play. La documentation a un site distinct."
+        }
+      ],
+      "facts": [
+        "lifewell-1",
+        "lifewell-2",
+        "lifewell-3",
+        "lifewell-4"
+      ]
+    },
+    "linux-cleanup": {
+      "title": "linux-cleanup : une simulation avant toute suppression",
+      "intro": "linux-cleanup est un outil de nettoyage Linux de Zaions, disponible en application de bureau et en ligne de commande sous licence MIT. Il prévisualise les chemins de cache qu’il peut supprimer et lance une simulation avant toute suppression réelle.",
+      "sections": [
+        {
+          "heading": "Pourquoi l’ordre compte-t-il ?",
+          "body": "Vous n’enverriez pas une version à tous les appareils d’un coup. linux-cleanup prend le même soin de votre disque : d’abord une analyse, puis une simulation, puis l’exécution réelle, avec un reçu à la fin. Rien ne part sans aperçu. L’analyse et la simulation ne suppriment jamais rien."
+        },
+        {
+          "heading": "Sur quelles machines fonctionne-t-il ?",
+          "body": "L’application de bureau est conçue pour Linux x86_64, en AppImage ou en paquet .deb. La ligne de commande se lance avec npx."
+        },
+        {
+          "heading": "Où l’obtenir ?",
+          "body": "Le téléchargement pour ordinateur est sur GitHub et la ligne de commande sur npm. Le site web et la documentation ont chacun leur propre adresse."
+        }
+      ],
+      "facts": [
+        "linux-cleanup-1",
+        "linux-cleanup-2",
+        "linux-cleanup-3",
+        "linux-cleanup-4"
+      ]
+    },
+    "macleanup": {
+      "title": "macleanup : un nettoyage du Mac qui ne touche pas aux dossiers personnels",
+      "intro": "macleanup est un outil de nettoyage et de maintenance pour macOS de Zaions, sûr par défaut. Il refuse les dossiers personnels sans exception et lance une vraie simulation avant de supprimer quoi que ce soit.",
+      "sections": [
+        {
+          "heading": "Pourquoi un refus est-il une fonctionnalité ?",
+          "body": "Certaines règles doivent tenir même quand quelqu’un est pressé. Aussi urgente que soit la version, Native Update n’installe pas un bundle signé dont la signature ne se vérifie pas ; macleanup applique la même exigence aux dossiers personnels. La réponse est toujours non."
+        },
+        {
+          "heading": "Que nettoie-t-il ?",
+          "body": "Il parcourt le même catalogue de sections que linux-cleanup, adapté à macOS. Vous voyez la simulation avant l’exécution réelle."
+        },
+        {
+          "heading": "Où l’obtenir ?",
+          "body": "macleanup est sur GitHub. Le dépôt est le point de départ."
+        }
+      ],
+      "facts": [
+        "macleanup-1",
+        "macleanup-2",
+        "macleanup-3",
+        "macleanup-4"
+      ]
+    },
+    "netcage": {
+      "title": "NetCage : couper le réseau d’une seule application Android",
+      "intro": "NetCage est une application Android de Zaions qui refuse le Wi-Fi, les données mobiles ou les deux à une application de votre choix, pendant que le reste du téléphone reste en ligne.",
+      "sections": [
+        {
+          "heading": "En quoi cela aide-t-il quand on teste une application ?",
+          "body": "Une vérification de mise à jour doit bien se comporter même quand le réseau se comporte mal. Coupez votre propre application et observez ce qu’elle fait hors ligne, ou en données mobiles seulement, pendant que toutes les autres applications gardent leur connexion."
+        },
+        {
+          "heading": "Les règles peuvent-elles suivre un calendrier ?",
+          "body": "Oui. Les profils regroupent plusieurs applications et appliquent leurs règles les jours et aux heures que vous choisissez, pour qu’une configuration de test s’active toute seule."
+        },
+        {
+          "heading": "Où l’obtenir ?",
+          "body": "NetCage a un site web, et sa documentation se trouve sur un site distinct."
+        }
+      ],
+      "facts": [
+        "netcage-1",
+        "netcage-2",
+        "netcage-3"
+      ]
+    },
+    "pregnancypal": {
+      "title": "PregnancyPal : un compagnon serein, semaine après semaine",
+      "intro": "PregnancyPal est une application de suivi de grossesse de Zaions. Elle accompagne chaque semaine de notes sur la nutrition et l’exercice, à côté d’un journal des constantes, des symptômes, de l’humeur et des rendez-vous.",
+      "sections": [
+        {
+          "heading": "Qu’apporte chaque semaine ?",
+          "body": "Les notes de nutrition et d’exercice de la semaine se trouvent à côté du journal que vous tenez : ce que la semaine apporte et ce que vous avez noté sont au même endroit quand vous l’ouvrez. Elle se veut un compagnon serein, chaque semaine."
+        },
+        {
+          "heading": "Que pouvez-vous apporter à un rendez-vous ?",
+          "body": "Un export PDF de ce que vous avez noté, mis en page pour que votre médecin le lise."
+        },
+        {
+          "heading": "Où l’obtenir ?",
+          "body": "PregnancyPal fonctionne sur le web et sur Android via Google Play. La documentation se trouve sur un site distinct."
+        }
+      ],
+      "facts": [
+        "pregnancypal-1",
+        "pregnancypal-2",
+        "pregnancypal-3",
+        "pregnancypal-4"
+      ]
+    },
+    "rentparty": {
+      "title": "RentParty : un jeu d’échange de propriétés que l’on peut mettre en pause",
+      "intro": "RentParty est un jeu d’échange de propriétés de Zaions que l’on peut mettre en pause. Quand la partie reprend, chaque titre de propriété est là où vous l’avez laissé.",
+      "sections": [
+        {
+          "heading": "Et si personne n’est libre pour jouer ?",
+          "body": "Jouez contre des personnages contrôlés par l’ordinateur. Quand des amis sont là, ouvrez un salon en ligne pour tout le monde, ou faites passer un téléphone autour de la table pour jouer ensemble dans la même pièce."
+        },
+        {
+          "heading": "Qui tient les comptes ?",
+          "body": "Le jeu. Il gère la banque pour chaque joueur, si bien que personne autour de la table n’a à tenir les livres ni à vérifier les calculs des autres."
+        },
+        {
+          "heading": "Où l’obtenir ?",
+          "body": "Jouez sur le web ou installez-le sur Android depuis Google Play, et reprenez plus tard une partie en pause. La documentation a son propre site."
+        }
+      ],
+      "facts": [
+        "rentparty-1",
+        "rentparty-2",
+        "rentparty-3"
+      ]
+    },
+    "smsapp": {
+      "title": "SMS App : des SMS envoyés depuis vos propres téléphones Android",
+      "intro": "SMS App est une application Android de Zaions pour envoyer des SMS à grande échelle depuis vos propres appareils Android : un message, un lot ou une programmation.",
+      "sections": [
+        {
+          "heading": "Comment les messages partent-ils ?",
+          "body": "Vous enregistrez des téléphones Android et les gérez comme un groupe de bénévoles, et quand un message part, il passe par l’un de ces téléphones. Ce sont les téléphones qui envoient."
+        },
+        {
+          "heading": "Quand une équipe d’application s’en servirait-elle ?",
+          "body": "Quand un message doit atteindre des personnes par SMS, un groupe de testeurs par exemple, à une heure choisie à l’avance ou en un seul lot tout de suite."
+        },
+        {
+          "heading": "Où l’obtenir ?",
+          "body": "Commencez par son site web, ou installez-la depuis Google Play. La documentation a son propre site."
+        }
+      ],
+      "facts": [
+        "smsapp-1",
+        "smsapp-2",
+        "smsapp-3"
+      ]
+    },
+    "strata-storage": {
+      "title": "Strata Storage : une API de stockage, zéro dépendance",
+      "intro": "Strata Storage est un paquet de stockage de Zaions sans aucune dépendance. Il place une seule API au-dessus de localStorage, IndexedDB, des cookies et du stockage natif, sur le web comme sur iOS et Android.",
+      "sections": [
+        {
+          "heading": "Pourquoi l’absence de dépendances compte-t-elle pour les mises à jour en direct ?",
+          "body": "Les paquets dont dépend votre couche web voyagent dans chaque mise à jour en direct que vous publiez : un paquet sans dépendance n’ajoute donc que lui-même à ce bundle, et rien d’autre."
+        },
+        {
+          "heading": "Que couvre cette API unique ?",
+          "body": "localStorage, IndexedDB et les cookies dans le navigateur, et le stockage natif sur iOS et Android, derrière une seule interface. Sur un téléphone, les valeurs vont dans le Keychain sur iOS et dans le Keystore sur Android."
+        },
+        {
+          "heading": "Où l’obtenir ?",
+          "body": "Installez-le depuis npm. La documentation a son propre site."
+        }
+      ],
+      "facts": [
+        "strata-storage-1",
+        "strata-storage-2",
+        "strata-storage-3",
+        "strata-storage-4"
+      ]
+    },
+    "tilawah": {
+      "title": "Tilawah : des leçons de Coran qui reprennent là où vous en étiez",
+      "intro": "Tilawah est un site d’apprentissage du Coran de Zaions, avec des leçons enregistrées de tajwid et de tafsir et des séances de récitation en direct, en tête-à-tête.",
+      "sections": [
+        {
+          "heading": "Comment s’intègre-t-il dans une semaine chargée ?",
+          "body": "On étudie souvent par courtes séances entre deux tâches ; les leçons enregistrées suivent votre rythme et votre progression, si bien que chaque séance reprend là où la précédente s’est arrêtée. Vous ne perdez jamais le fil."
+        },
+        {
+          "heading": "Peut-on apprendre avec un enseignant ?",
+          "body": "Oui. Les séances de récitation en direct, en tête-à-tête, se réservent dans votre propre fuseau horaire : l’heure que vous choisissez est l’heure du rendez-vous, où que se trouve l’enseignant."
+        },
+        {
+          "heading": "Où l’obtenir ?",
+          "body": "Tilawah fonctionne sur son site web, dans le navigateur : il n’y a rien à installer."
+        }
+      ],
+      "facts": [
+        "tilawah-1",
+        "tilawah-2",
+        "tilawah-3"
+      ]
+    },
+    "trizlink": {
+      "title": "Trizlink : des liens courts à votre marque qui comptent leurs clics",
+      "intro": "Trizlink est un service de liens de Zaions pour les liens courts à votre marque, les pages « lien en bio » et l’analyse des clics.",
+      "sections": [
+        {
+          "heading": "Où s’en servir lors d’une publication ?",
+          "body": "Les notes de version, les descriptions sur les stores et les journaux des modifications contiennent tous des liens. Placez dans chacun un lien court avec votre propre slug, et le nombre de clics montre combien de personnes sont venues de chaque endroit. Un lien à votre marque a aussi l’air de venir de vous, ce qui aide quand on décide de cliquer ou non."
+        },
+        {
+          "heading": "Qu’est-ce qui est inclus ?",
+          "body": "Des slugs personnalisés, des domaines personnalisés, des pages « lien en bio » et plus de 50 utilitaires intégrés. Le tout dans un seul service."
+        },
+        {
+          "heading": "Où l’obtenir ?",
+          "body": "Trizlink est sur le web à l’adresse trizlink.com et sur Android via Google Play. La documentation a un site distinct."
+        }
+      ],
+      "facts": [
+        "trizlink-1",
+        "trizlink-2",
+        "trizlink-3",
+        "trizlink-4"
+      ]
+    },
+    "video-controls-plus": {
+      "title": "Video Controls Plus : ralentir un enregistrement d’écran à 0,1×",
+      "intro": "Video Controls Plus est une extension de navigateur de Zaions pour toute vidéo HTML5, avec des vitesses de 0,1× à 16×, une boucle A–B et l’avance image par image.",
+      "sections": [
+        {
+          "heading": "En quoi aide-t-elle avec les rapports de bug ?",
+          "body": "Les utilisateurs envoient des enregistrements d’écran. Le moment qui casse passe souvent en un clin d’œil. Faites-le boucler entre A et B, ralentissez-le et avancez image par image. Puis faites une capture d’écran avec une note horodatée pour le ticket."
+        },
+        {
+          "heading": "Que peut-elle faire d’autre ?",
+          "body": "Elle pousse le son jusqu’à 400 % et ajoute des filtres et une correction des couleurs. Il y a plus de 40 raccourcis clavier."
+        },
+        {
+          "heading": "Où l’obtenir ?",
+          "body": "Installez-la depuis le Chrome Web Store. Le site web et la documentation ont chacun leur propre adresse."
+        }
+      ],
+      "facts": [
+        "video-controls-plus-1",
+        "video-controls-plus-2",
+        "video-controls-plus-3",
+        "video-controls-plus-4"
+      ]
+    },
+    "waylock": {
+      "title": "Waylock : tenir les arrêts qui ne peuvent pas bouger",
+      "intro": "Waylock est une application Android de Zaions qui ajoute une couche de planification au-dessus de Google Maps pour les chauffeurs et les livreurs.",
+      "sections": [
+        {
+          "heading": "Pourquoi une couche au-dessus de Google Maps ?",
+          "body": "Les chauffeurs connaissent déjà Google Maps : Waylock le laisse tel quel et ajoute la planification par-dessus. Vous fixez les arrêts qui ne peuvent pas bouger, et les autres se mettent en ordre autour. Les arrêts fixes restent fixes."
+        },
+        {
+          "heading": "Que se passe-t-il après une erreur de direction ?",
+          "body": "L’itinéraire que vous avez choisi reste à l’écran, à côté du choix d’y revenir ou de prendre un nouvel itinéraire. Une sortie manquée ne fait rien perdre à votre plan."
+        },
+        {
+          "heading": "Où l’obtenir ?",
+          "body": "Waylock a un site web. La documentation se trouve sur un site distinct."
+        }
+      ],
+      "facts": [
+        "waylock-1",
+        "waylock-2",
+        "waylock-3"
+      ]
+    },
+    "windowsweep": {
+      "title": "windowsweep : un nettoyage Windows qui nomme chaque chemin",
+      "intro": "windowsweep est un outil de nettoyage Windows de Zaions. Il se lance avec npx windowsweep dans un terminal ou comme application de bureau, et il nomme chaque chemin avant d’y toucher.",
+      "sections": [
+        {
+          "heading": "Terminal ou fenêtre ?",
+          "body": "Celui qui convient à la machine. La ligne de commande ne demande aucune installation, ce qui aide sur une machine de build. Sur un portable, l’application de bureau fait le même travail. Les deux nomment chaque chemin et lancent d’abord la simulation."
+        },
+        {
+          "heading": "Que se passe-t-il avant toute suppression ?",
+          "body": "Il parcourt 30 sections et lance d’abord une vraie simulation, puis vous laisse choisir les fichiers personnels ligne par ligne ; il ne fait aucun appel réseau, à aucun moment."
+        },
+        {
+          "heading": "Où l’obtenir ?",
+          "body": "Commencez par le site web de windowsweep."
+        }
+      ],
+      "facts": [
+        "windowsweep-1",
+        "windowsweep-2",
+        "windowsweep-3",
+        "windowsweep-4"
+      ]
+    },
+    "ztools": {
+      "title": "ZTools : des utilitaires de développeur qui restent dans votre navigateur",
+      "intro": "ZTools est une boîte à outils de Zaions pour les développeurs et les créateurs, avec des outils de mise en forme, de conversion, d’encodage et de génération réunis au même endroit et exécutés dans votre navigateur.",
+      "sections": [
+        {
+          "heading": "Pourquoi est-ce important que rien ne soit envoyé ?",
+          "body": "Les charges utiles de vos versions et vos fichiers de configuration contiennent souvent des choses que vous ne colleriez pas sur un site inconnu : ZTools exécute donc chaque utilitaire dans le navigateur, et le fichier que vous inspectez reste sur votre machine."
+        },
+        {
+          "heading": "Fonctionne-t-il hors ligne ?",
+          "body": "Oui. Il fonctionne hors ligne. On peut aussi y faire des recherches, et le mode sombre passe en premier."
+        },
+        {
+          "heading": "Où l’obtenir ?",
+          "body": "Ouvrez-le sur le web à l’adresse ztools.zaions.com, installez-le sur Android depuis Google Play, ou ajoutez-le depuis le Chrome Web Store. La documentation a son propre site."
+        }
+      ],
+      "facts": [
+        "ztools-1",
+        "ztools-2",
+        "ztools-3",
+        "ztools-4"
+      ]
+    }
+  }
+}

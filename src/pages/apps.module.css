@@ -2,7 +2,10 @@
 .lead { max-width: 42rem; font-size: 1.15rem; color: var(--ifm-color-emphasis-700); }
 .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: 1.25rem; margin-top: 2rem; }
 .card { display: flex; flex-direction: column; gap: .75rem; padding: 1.5rem; border: 1px solid var(--ifm-color-emphasis-300); border-radius: var(--ifm-card-border-radius); background: var(--ifm-card-background-color); }
-.card :global(.button) { align-self: flex-start; margin-top: auto; }
+.card :global(.button) { display: inline-flex; align-items: center; align-self: flex-start; min-height: 2.75rem; margin-top: auto; }
 .kicker { font-size: .8rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--ifm-color-primary-darker); }
 .title { margin: 0; font-size: 1.35rem; }
 .here { margin-top: auto; font-weight: 700; color: var(--ifm-color-primary-darker); }
+.install { font-size: 1.05rem; direction: ltr; unicode-bidi: isolate; overflow-wrap: anywhere; }
+/* Spaced capitals break Arabic, Urdu and Devanagari joins and mean nothing in Chinese and Japanese. */
+.kicker:is(:lang(ar), :lang(ur), :lang(hi), :lang(ja), :lang(zh)) { letter-spacing: normal; text-transform: none; }

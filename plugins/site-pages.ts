@@ -25,7 +25,7 @@ import { notFoundHead } from './not-found-head';
  * Docusaurus writes every route module's path into the client bundle, so the absolute path createData returns
  * would publish this machine's folders and give each machine different chunk names. addRoute gets the alias.
  */
-function generatedModule(generatedFilesDir: string, file: string): string {
+export function generatedModule(generatedFilesDir: string, file: string): string {
   return `@generated/${path.relative(generatedFilesDir, file).split(path.sep).join('/')}`;
 }
 

@@ -3,10 +3,10 @@
     "message": "احصل على Native Update"
   },
   "apps.description": {
-    "message": "أماكن توفر Native Update: حزمة npm ولوحة التحكم وهذا التوثيق."
+    "message": "كل مكان يُنشر فيه Native Update: إضافة Capacitor وReact Native SDK على npm، وFlutter SDK على pub.dev، ولوحة التحكم للإصدارات، وهذا التوثيق."
   },
   "apps.lead": {
-    "message": "ثبّت الإضافة من npm، وأصدر التحديثات من لوحة التحكم، واحتفظ بالتوثيق قريبًا."
+    "message": "تصل حزمة SDK الخاصة بتقنيتك إلى تطبيقك من npm أو pub.dev، وتخرج الإصدارات من لوحة التحكم، ويشرح هذا التوثيق الأمرين."
   },
   "apps.npm.text": {
     "message": "إضافة Capacitor للتحديثات المباشرة الموقّعة، وتحديثات Play داخل التطبيق، وطلبات التقييم."
@@ -14,8 +14,29 @@
   "apps.npm.cta": {
     "message": "عرضها على npm"
   },
+  "apps.npm.name": {
+    "message": "إضافة Capacitor"
+  },
+  "apps.flutter.name": {
+    "message": "Flutter SDK"
+  },
+  "apps.flutter.text": {
+    "message": "لتطبيقات Flutter: تتحدّث الأصول، مثل الصور والإعدادات، عبر الهواء. أما شيفرة Dart في تطبيق منشور على Google Play فما زالت تُنشر عبر المتجر."
+  },
+  "apps.flutter.cta": {
+    "message": "عرض على pub.dev"
+  },
+  "apps.react-native.name": {
+    "message": "React Native SDK"
+  },
+  "apps.react-native.text": {
+    "message": "لتطبيقات React Native: تتحدّث حزمة JavaScript عبر الهواء، موقّعة ومفحوصة مثل كل إصدار."
+  },
+  "apps.react-native.cta": {
+    "message": "عرض على npm"
+  },
   "apps.web.name": {
-    "message": "لوحة تحكم Native Update"
+    "message": "لوحة التحكم"
   },
   "apps.web.title": {
     "message": "لوحة التحكم"
@@ -89,11 +110,8 @@
   "home.npm": {
     "message": "عرضها على npm"
   },
-  "home.dashboard": {
-    "message": "لوحة تحكم Native Update"
-  },
   "home.allApps": {
-    "message": "كل التطبيقات ←"
+    "message": "جميع الخيارات ←"
   },
   "home.builtBy": {
     "message": "يطوّرها ويصونها فريق Native Update —"
@@ -517,6 +535,26 @@
   "theme.NotFound.p2": {
     "message": "يُـرجى الإتصال بمالك الموقع الذي ربطك بعنوان URL الأصلي وإخباره بأن الارتباط الخاص به مُعطل.",
     "description": "The 2nd paragraph of the 404 page"
+  },
+  "docs.notFound.title": {
+    "message": "تعذّر العثور على هذه الصفحة",
+    "description": "The title of the not-found page"
+  },
+  "docs.notFound.body": {
+    "message": "ربما يكون الرابط قديمًا، أو ربما نُقلت الصفحة. يمكنك البحث في التوثيق، أو البدء من جديد من الصفحة الرئيسية للتوثيق.",
+    "description": "What probably happened, on the not-found page"
+  },
+  "docs.notFound.search": {
+    "message": "البحث في التوثيق",
+    "description": "The not-found page's link to the search page"
+  },
+  "docs.notFound.home": {
+    "message": "الانتقال إلى الصفحة الرئيسية للتوثيق",
+    "description": "The not-found page's link to the docs home"
+  },
+  "docs.language.current": {
+    "message": "اللغة: {language}",
+    "description": "The accessible name of the header and footer language controls; {language} is the language in use"
   },
   "theme.TOCCollapsible.toggleButtonLabel": {
     "message": "مُحتويات هذه الصفحة",

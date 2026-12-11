@@ -1,9 +1,11 @@
 import React, { useEffect, useRef, useState, type ReactNode } from 'react';
 import Link from '@docusaurus/Link';
 import { interpolate } from '@docusaurus/Interpolate';
+import { translate } from '@docusaurus/Translate';
 import { usePluralForm, useQueryString } from '@docusaurus/theme-common';
 import Layout from '@theme/Layout';
 import type { SitePage, SitePagesData } from '@site/plugins/site-pages';
+import { useEcosystem } from '@site/src/components/Ecosystem/useEcosystem';
 import { feedWords } from '@site/src/components/FeedPage/words';
 import { GroupIcon, type GroupIconName } from './icons';
 import { matches, queryTerms } from './match';
@@ -102,6 +104,7 @@ function SitemapCard({ card }: { readonly card: Card }): ReactNode {
 export default function SitemapPage({ site }: SitemapPageProps): ReactNode {
   const words = sitemapWords();
   const feed = feedWords();
+  const { site: siteWords } = useEcosystem();
   const { selectMessage } = usePluralForm();
   const [query, setQuery] = useQueryString(QUERY_PARAM);
   const [text, setText] = useState(query);
@@ -142,6 +145,32 @@ export default function SitemapPage({ site }: SitemapPageProps): ReactNode {
         cards: group.pages.map(cardOf),
       })
     ),
+    {
+      key: 'product',
+      label: siteWords('sitemap.cat.Product'),
+      icon: 'product',
+      cards: [
+        {
+          permalink: '/apps',
+          title: translate({ id: 'apps.title', message: 'Get Native Update' }),
+          description: translate({
+            id: 'apps.description',
+            message:
+              'Every place Native Update is released: the Capacitor plugin and the React Native SDK on npm, the Flutter SDK on pub.dev, the dashboard for releases, and these docs.',
+          }),
+          tags: [],
+        },
+      ].map(cardOf),
+    },
+    {
+      key: 'company',
+      label: siteWords('sitemap.cat.Company'),
+      icon: 'company',
+      cards: [
+        { permalink: '/about-developer', title: siteWords('sitemap.page.aboutDev.title'), description: siteWords('sitemap.page.aboutDev.desc'), tags: [] },
+        { permalink: '/ecosystem', title: siteWords('sitemap.page.ecosystem.title'), description: siteWords('sitemap.page.ecosystem.desc'), tags: [] },
+      ].map(cardOf),
+    },
     { key: 'posts', label: words.groupPosts, icon: 'posts', cards: [site.blog, feedPage, ...site.posts].map(cardOf) },
     ...(teamPosts === null
       ? []
