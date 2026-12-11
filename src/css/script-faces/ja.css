@@ -1,0 +1,9 @@
+/**
+ * Japanese build only: docusaurus.config.ts adds this file to that locale's CSS.
+ * Noto Sans JP, self-hosted, in Google's unicode-range slices, so a page downloads only the slices its text uses.
+ */
+@import '@fontsource/noto-sans-jp/400.css';
+
+:root {
+  --ifm-font-family-base: 'Noto Sans JP', var(--nu-font-latin);
+}

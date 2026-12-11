@@ -2929,6 +2929,41 @@ __metadata:
   languageName: node
   linkType: hard
 
+"@fontsource/noto-nastaliq-urdu@npm:^5.3.1":
+  version: 5.3.1
+  resolution: "@fontsource/noto-nastaliq-urdu@npm:5.3.1"
+  checksum: 10c0/8b45cefc12de148b91b8dade30d690583ccc5414d603fc6e41cc680b65b37d658130d31c47e3fc24b611b725df03648f90231b933db911a670af385669e13aee
+  languageName: node
+  linkType: hard
+
+"@fontsource/noto-sans-arabic@npm:^5.3.1":
+  version: 5.3.1
+  resolution: "@fontsource/noto-sans-arabic@npm:5.3.1"
+  checksum: 10c0/dd76cc2bfa67c5d0dccb27c5837b281cc5d924afd6dd784e76a36c20780909045f3d827147a31f1569f72ded0c2c63e1323d047b51ed288ab10aa4e8c4222b94
+  languageName: node
+  linkType: hard
+
+"@fontsource/noto-sans-devanagari@npm:^5.3.2":
+  version: 5.3.2
+  resolution: "@fontsource/noto-sans-devanagari@npm:5.3.2"
+  checksum: 10c0/482457a5131d456b8a16e2db6cf5e259586c59b942ec9188124f520237447ff4a98756dead88dd82676cf9a18f4ba4f9b753489a1561e459ade2a6197f2d8c53
+  languageName: node
+  linkType: hard
+
+"@fontsource/noto-sans-jp@npm:^5.3.2":
+  version: 5.3.2
+  resolution: "@fontsource/noto-sans-jp@npm:5.3.2"
+  checksum: 10c0/c05cf123d732228b6d79cbc499dc6905d781c34fd5b3c1bf6f943da48e5a62484ce3db274a6028a6b2c23f00d8dc7d166cb147540b1e95f627345528ca1191d4
+  languageName: node
+  linkType: hard
+
+"@fontsource/noto-sans-sc@npm:^5.3.2":
+  version: 5.3.2
+  resolution: "@fontsource/noto-sans-sc@npm:5.3.2"
+  checksum: 10c0/98166a868aa7d3c93d48c0316aa10f437310336e9a5ba85944317612666a4d03811bcb0f3965fe596e6599d47e1268c87e0673bd440753464ca976c03abdb193
+  languageName: node
+  linkType: hard
+
 "@hapi/hoek@npm:^9.0.0, @hapi/hoek@npm:^9.3.0":
   version: 9.3.0
   resolution: "@hapi/hoek@npm:9.3.0"
@@ -10437,6 +10472,11 @@ __metadata:
     "@docusaurus/theme-mermaid": "npm:^3.10.2"
     "@docusaurus/types": "npm:^3.10.2"
     "@easyops-cn/docusaurus-search-local": "npm:^0.55.3"
+    "@fontsource/noto-nastaliq-urdu": "npm:^5.3.1"
+    "@fontsource/noto-sans-arabic": "npm:^5.3.1"
+    "@fontsource/noto-sans-devanagari": "npm:^5.3.2"
+    "@fontsource/noto-sans-jp": "npm:^5.3.2"
+    "@fontsource/noto-sans-sc": "npm:^5.3.2"
     "@mdx-js/react": "npm:^3.1.1"
     "@types/node": "npm:^26.6.11"
     "@types/react": "npm:^19.3.3"

@@ -1,0 +1,11 @@
+/**
+ * Arabic build only: docusaurus.config.ts adds this file to that locale's CSS.
+ * Noto Sans Arabic, self-hosted, one small file holding only the script, so Latin text keeps the base stack.
+ */
+@import '@fontsource/noto-sans-arabic/arabic-400.css';
+
+:root {
+  --ifm-font-family-base: 'Noto Sans Arabic', var(--nu-font-latin);
+  /* Arabic needs taller lines than Latin. */
+  --ifm-line-height-base: 1.75;
+}

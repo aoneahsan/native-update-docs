@@ -1,0 +1,19 @@
+/**
+ * Urdu build only: docusaurus.config.ts adds this file to that locale's CSS.
+ * Noto Nastaliq Urdu, self-hosted, one small file holding only the script, so Latin text keeps the base stack.
+ */
+@import '@fontsource/noto-nastaliq-urdu/arabic-400.css';
+
+:root {
+  --ifm-font-family-base: 'Noto Nastaliq Urdu', var(--nu-font-latin);
+  /* Nastaliq sets each word on a slanting baseline: lines need about twice the type size, headings a little less. */
+  --ifm-line-height-base: 2.1;
+  --ifm-heading-line-height: 1.7;
+}
+
+/* Infima fixes the line height of sidebar links (1.25) and buttons (1.5) for Latin text; a Nastaliq label that wraps
+   needs the heading value, or its lines run into each other. */
+.menu__link,
+.button {
+  line-height: var(--ifm-heading-line-height);
+}

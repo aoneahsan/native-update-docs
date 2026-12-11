@@ -30,6 +30,11 @@ const HAS_POSTS = existsSync(POSTS_DIR) && readdirSync(POSTS_DIR).some((name) =>
 
 const LOCALES = ['en', 'zh-Hans', 'hi', 'es', 'ar', 'fr', 'pt-BR', 'ru', 'ja', 'ur'] as const;
 
+// Docusaurus builds each locale on its own and names it in this variable before it loads this file (core's
+// buildLocale and start), so only a non-Latin build carries its script face (src/css/script-faces/<locale>.css).
+const BUILD_LOCALE = process.env.DOCUSAURUS_CURRENT_LOCALE ?? 'en';
+const SCRIPT_FACE_LOCALES: ReadonlySet<string> = new Set(['zh-Hans', 'hi', 'ar', 'ja', 'ur']);
+
 // The owner and Zaions entity every page states (aoneahsan-cccs-seo-aeo-standard, owner-entity-keywords): values come
 // from the vendored src/data/owner-profile.json, never typed here.
 const { person, organization } = ownerProfile;
@@ -294,7 +299,10 @@ const config: Config = {
           rehypePlugins: [rehypeLinkLaw],
         },
         theme: {
-          customCss: './src/css/custom.css',
+          customCss: [
+            './src/css/custom.css',
+            ...(SCRIPT_FACE_LOCALES.has(BUILD_LOCALE) ? [`./src/css/script-faces/${BUILD_LOCALE}.css`] : []),
+          ],
         },
         sitemap: {
           // Every URL carries a truthful lastmod and nothing else: search engines ignore changefreq and priority.

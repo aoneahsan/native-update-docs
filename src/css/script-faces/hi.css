@@ -1,0 +1,9 @@
+/**
+ * Hindi build only: docusaurus.config.ts adds this file to that locale's CSS.
+ * Noto Sans Devanagari, self-hosted, one small file holding only the script, so Latin text keeps the base stack.
+ */
+@import '@fontsource/noto-sans-devanagari/devanagari-400.css';
+
+:root {
+  --ifm-font-family-base: 'Noto Sans Devanagari', var(--nu-font-latin);
+}
