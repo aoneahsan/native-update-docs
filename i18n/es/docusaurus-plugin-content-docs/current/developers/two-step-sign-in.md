@@ -4,7 +4,7 @@ description: Protege su cuenta de Native Update con códigos de un autenticador,
 topics: [desarrolladores, seguridad, inicio de sesión en dos pasos, 2fa]
 keywords: [inicio de sesión en dos pasos native update, autenticador native update, códigos de recuperación, recordar navegador]
 last_update:
-  date: 2026-11-22
+  date: 2026-12-12
   author: Equipo de Native Update
 ---
 
@@ -46,7 +46,7 @@ Para cambiar de teléfono puede usar el código del autenticador o un código de
 
 ## Administradores de la plataforma {#admins}
 
-Los administradores deben usar el segundo paso y no pueden desactivarlo. Un navegador recordado no abre el área de administración: cada inicio de sesión como administrador pide un código.
+Los administradores deben usar el segundo paso y no pueden desactivarlo. En el panel, el área de administración se abre con un código del autenticador, y los administradores también pueden [recordar un navegador durante 7 días](#remember). Un código de recuperación abre la cuenta, pero no el área de administración.
 
 El panel Nova también lo solicita. Después de Google, pide un código del autenticador o uno de recuperación y ofrece la misma opción, desmarcada, de **Recordar este navegador durante 7 días**. Para mostrar un secreto o restablecer el segundo paso de otra persona vuelve a pedir un código. Si un administrador todavía no lo ha configurado, primero debe activarlo en el panel principal.
 

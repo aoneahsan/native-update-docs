@@ -4,7 +4,7 @@ description: "Activez la connexion en deux étapes, conservez dix codes de récu
 topics: [developers, security, two-step sign-in, 2fa]
 keywords: [Native Update connexion deux étapes, 2FA, application authentification, codes récupération]
 last_update:
-  date: 2026-11-22
+  date: 2026-12-12
   author: Native Update team
 ---
 
@@ -46,7 +46,7 @@ Pour passer sur un nouveau téléphone, le code de cette connexion peut provenir
 
 ## Administrateurs de la plateforme {#admins}
 
-Les administrateurs doivent toujours utiliser la connexion en deux étapes et ne peuvent pas la désactiver. Dans le tableau de bord, un navigateur mémorisé n’ouvre jamais l’administration : chaque connexion administrateur exige un code.
+Les administrateurs doivent toujours utiliser la connexion en deux étapes et ne peuvent pas la désactiver. Dans le tableau de bord, l’administration s’ouvre avec un code de l’application d’authentification, et les administrateurs peuvent eux aussi [mémoriser un navigateur pendant 7 jours](#remember). Un code de récupération ouvre le compte, mais pas l’administration.
 
 Le panneau Nova demande également un code après Google : celui de l’application d’authentification ou un code de récupération. Il propose la même case, décochée par défaut, **Mémoriser ce navigateur pendant 7 jours**. Afficher un secret ou réinitialiser la connexion en deux étapes d’une autre personne exige encore un code. Un administrateur qui n’a pas activé cette protection doit d’abord le faire dans le tableau de bord.
 

@@ -4,7 +4,7 @@ description: 为 Native Update 账户启用两步登录，保存 10 个恢复代
 topics: [developers, security, two-step sign-in, 2fa]
 keywords: [native-update two-step sign-in, native-update 2fa, authenticator app native update, recovery codes, remember this browser]
 last_update:
-  date: 2026-11-22
+  date: 2026-12-12
   author: Native Update team
 ---
 
@@ -46,7 +46,7 @@ last_update:
 
 ## 平台管理员 {#admins}
 
-平台管理员必须使用两步登录，不能关闭。控制台中，已记住浏览器也不能直接进入管理区；管理员每次登录都需验证码。
+平台管理员必须使用两步登录，不能关闭。控制台的管理区需要验证器应用的验证码才能进入；和其他人一样，管理员也可以[记住浏览器 7 天](#remember)。恢复代码可以进入账户，但不能进入管理区。
 
 Nova 管理后台同样要求第二步。Google 登录后，输入验证器验证码或恢复代码，也可以主动勾选**记住此浏览器 7 天**。再次显示机密或重置别人的两步登录仍要验证码。尚未启用两步登录的管理员须先在控制台完成设置。
 

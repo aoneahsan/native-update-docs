@@ -4,7 +4,7 @@ description: Ative a entrada em duas etapas na sua conta Native Update, guarde d
 topics: [desenvolvedores, segurança, entrada em duas etapas, 2fa]
 keywords: [native-update entrada em duas etapas, native-update 2fa, aplicativo autenticador native update, códigos de recuperação, lembrar navegador]
 last_update:
-  date: 2026-11-22
+  date: 2026-12-12
   author: Equipe Native Update
 ---
 
@@ -46,7 +46,7 @@ Para mudar para outro telefone, vale um código do autenticador ou de recuperaç
 
 ## Administradores da plataforma {#admins}
 
-Administradores da plataforma sempre usam a entrada em duas etapas e não podem desativá-la. No painel, um navegador lembrado não abre a área administrativa: todo acesso de administrador pede um código.
+Administradores da plataforma sempre usam a entrada em duas etapas e não podem desativá-la. No painel, a área administrativa abre com um código do autenticador, e administradores também podem [lembrar um navegador por 7 dias](#remember). Um código de recuperação abre a conta, mas não a área administrativa.
 
 O painel Nova também pede. Depois do Google, solicita um código do autenticador ou de recuperação e oferece a mesma opção desmarcada **Lembrar este navegador por 7 dias**. Exibir um segredo ou redefinir a entrada em duas etapas de outra pessoa ainda pede um código. Um administrador que ainda não configurou o recurso deve ativá-lo primeiro no painel.
 
