@@ -1,4 +1,4 @@
-import React, { type ReactNode } from 'react';
+import React, { type ReactNode, useId } from 'react';
 import { translate } from '@docusaurus/Translate';
 import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
 import data from '@site/src/data/competitors.json';
@@ -105,12 +105,22 @@ export function CheckedLine({ slug }: { slug: string }) {
   );
 }
 
+/** A table wider than a phone scrolls inside its own named, focusable region, never the page. */
+function Scroller({ labelId, children }: { labelId: string; children: ReactNode }) {
+  return (
+    <div className={styles.scroller} role="region" aria-labelledby={labelId} tabIndex={0}>
+      {children}
+    </div>
+  );
+}
+
 /**
  * The dated fact table: their prices, ours from the plan rows, and the feature rows with their sources.
  * `hideNotStated` drops the rows the rival's pages did not state; the page then says once which those were.
  */
 export function CompareFacts({ slug, hideNotStated = false }: { slug: string; hideNotStated?: boolean }) {
   const { i18n: { currentLocale } } = useDocusaurusContext();
+  const id = useId();
   const rival = find(slug);
   const w = words();
   const labels = featureLabels();
@@ -122,86 +132,92 @@ export function CompareFacts({ slug, hideNotStated = false }: { slug: string; hi
   };
   return (
     <div className={styles.facts}>
-      <p className={styles.label}>{w.costsTitle(rival.name)}</p>
-      <table>
-        <thead>
-          <tr>
-            <th scope="col">{w.plan}</th>
-            <th scope="col">{w.price}</th>
-            <th scope="col">{w.terms}</th>
-            <th scope="col">{w.source}</th>
-          </tr>
-        </thead>
-        <tbody>
-          {rival.prices.map((price) => (
-            <tr key={price.id}>
-              <td>{translate({ id: `docs.compare.plan.${rival.slug}.${price.id}`, message: price.plan })}</td>
-              <td>{priceText(price)}</td>
-              <td>{price.note ? translate({ id: `docs.compare.note.${rival.slug}.${price.id}`, message: price.note }) : null}</td>
-              <td>
-                <RivalLink href={price.source}>{w.source}</RivalLink>
-              </td>
+      <p className={styles.label} id={`${id}-theirs`}>{w.costsTitle(rival.name)}</p>
+      <Scroller labelId={`${id}-theirs`}>
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">{w.plan}</th>
+              <th scope="col">{w.price}</th>
+              <th scope="col">{w.terms}</th>
+              <th scope="col">{w.source}</th>
             </tr>
-          ))}
-        </tbody>
-      </table>
-      <p className={styles.label}>{w.ourCostsTitle}</p>
-      <table>
-        <thead>
-          <tr>
-            <th scope="col">{w.plan}</th>
-            <th scope="col">{w.price}</th>
-            <th scope="col">{w.terms}</th>
-          </tr>
-        </thead>
-        <tbody>
-          {ourPlans.map((plan) => {
-            const amount = money((plan.price_month_cents ?? 0) / 100, plan.currency, currentLocale);
-            const count = (value: number) => new Intl.NumberFormat(currentLocale).format(value);
-            return (
-              <tr key={plan.key}>
-                <td>{plan.name}</td>
-                <td>{plan.price_month_cents === null ? amount : plan.is_per_seat ? w.perSeat(amount, plan.seat_min ?? 3) : w.perMonth(amount)}</td>
+          </thead>
+          <tbody>
+            {rival.prices.map((price) => (
+              <tr key={price.id}>
+                <td>{translate({ id: `docs.compare.plan.${rival.slug}.${price.id}`, message: price.plan })}</td>
+                <td>{priceText(price)}</td>
+                <td>{price.note ? translate({ id: `docs.compare.note.${rival.slug}.${price.id}`, message: price.note }) : null}</td>
                 <td>
-                  {plan.limits.apps === null ? w.appsUnlimited : w.apps(count(plan.limits.apps))}, {(plan.is_per_seat ? w.mauPerMember : w.mau)(count(plan.limits.mau ?? 0))}
+                  <RivalLink href={price.source}>{w.source}</RivalLink>
                 </td>
               </tr>
-            );
-          })}
-        </tbody>
-      </table>
-      <p className={styles.label}>{w.featuresTitle}</p>
-      <table>
-        <thead>
-          <tr>
-            <th scope="col">{w.feature}</th>
-            <th scope="col">{rival.name}</th>
-            <th scope="col">{w.ours}</th>
-          </tr>
-        </thead>
-        <tbody>
-          {data.features.map((feature) => {
-            if (!labels[feature.key]) throw new Error(`CompareFacts: missing translated feature label for ${feature.key}`);
-            const theirs = rival.features[feature.key];
-            if (hideNotStated && theirs.status === 'not-stated') return null;
-            return (
-              <tr key={feature.key}>
-                <td>{labels[feature.key]}</td>
-                <td>
-                  {w.status[theirs.status as Status]}
-                  {theirs.source ? (
-                    <>
-                      {' · '}
-                      <RivalLink href={theirs.source}>{w.source}</RivalLink>
-                    </>
-                  ) : null}
-                </td>
-                <td>{w.status[ourFeatures[feature.key].status as Status]}</td>
-              </tr>
-            );
-          })}
-        </tbody>
-      </table>
+            ))}
+          </tbody>
+        </table>
+      </Scroller>
+      <p className={styles.label} id={`${id}-ours`}>{w.ourCostsTitle}</p>
+      <Scroller labelId={`${id}-ours`}>
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">{w.plan}</th>
+              <th scope="col">{w.price}</th>
+              <th scope="col">{w.terms}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {ourPlans.map((plan) => {
+              const amount = money((plan.price_month_cents ?? 0) / 100, plan.currency, currentLocale);
+              const count = (value: number) => new Intl.NumberFormat(currentLocale).format(value);
+              return (
+                <tr key={plan.key}>
+                  <td>{plan.name}</td>
+                  <td>{plan.price_month_cents === null ? amount : plan.is_per_seat ? w.perSeat(amount, plan.seat_min ?? 3) : w.perMonth(amount)}</td>
+                  <td>
+                    {plan.limits.apps === null ? w.appsUnlimited : w.apps(count(plan.limits.apps))}, {(plan.is_per_seat ? w.mauPerMember : w.mau)(count(plan.limits.mau ?? 0))}
+                  </td>
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
+      </Scroller>
+      <p className={styles.label} id={`${id}-features`}>{w.featuresTitle}</p>
+      <Scroller labelId={`${id}-features`}>
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">{w.feature}</th>
+              <th scope="col">{rival.name}</th>
+              <th scope="col">{w.ours}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {data.features.map((feature) => {
+              if (!labels[feature.key]) throw new Error(`CompareFacts: missing translated feature label for ${feature.key}`);
+              const theirs = rival.features[feature.key];
+              if (hideNotStated && theirs.status === 'not-stated') return null;
+              return (
+                <tr key={feature.key}>
+                  <td>{labels[feature.key]}</td>
+                  <td>
+                    {w.status[theirs.status as Status]}
+                    {theirs.source ? (
+                      <>
+                        {' · '}
+                        <RivalLink href={theirs.source}>{w.source}</RivalLink>
+                      </>
+                    ) : null}
+                  </td>
+                  <td>{w.status[ourFeatures[feature.key].status as Status]}</td>
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
+      </Scroller>
       <p className={styles.checked}>
         <time dateTime={rival.lastChecked}>{w.checked(shortDate(rival.lastChecked, currentLocale))}</time>
       </p>

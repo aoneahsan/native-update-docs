@@ -103,7 +103,7 @@
 
 .postDate {
   margin-bottom: 0.5rem;
-  font-size: 0.9375rem;
+  font-size: 1rem;
   color: var(--ifm-color-content-secondary);
 }
 
@@ -194,4 +194,9 @@
 /* The posts blog's part of the page, once it has a post: set apart from the release notes above it. */
 .postsBlog {
   margin-top: 3rem;
+}
+
+/* Phones read the date at 16 px; from 48rem it is the smaller size. */
+@media (min-width: 48rem) {
+  .postDate { font-size: 0.9375rem; }
 }

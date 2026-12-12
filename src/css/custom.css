@@ -6,6 +6,8 @@
  */
 
 :root {
+  /* The reading measure, set in the text's own size: about 69 characters of Latin a line. */
+  --nu-measure: min(38rem, 32em);
   --ifm-color-primary: #0369a1;
   --ifm-color-primary-dark: #035e91;
   --ifm-color-primary-darker: #035989;
@@ -107,4 +109,80 @@
 .footer--dark {
   --ifm-footer-link-color: #e2e8f0;
   --ifm-footer-link-hover-color: #7dd3fc;
+}
+
+/* Chinese and Japanese break between any two characters (clreq, jlreq), but strictly: no line starts with 。、！？,
+   a small kana or ー */
+html:is([lang='zh-Hans'], [lang='ja']) { line-break: strict; }
+
+/* On a touch screen everything a finger aims at is a 44 px target: the menu button, the brand, search, the sidebar and
+   page-contents links, breadcrumbs, the colour toggle, the header links on a tablet, footer links, blog titles and
+   "Read more", and the links that start a list item or sit alone in a table cell. A link inside a running sentence keeps
+   its text height (WCAG 2.5.8's inline exception). */
+@media (pointer: coarse) {
+  .navbar__toggle,
+  .navbar__items [class*='colorModeToggle'] button,
+  .breadcrumbs__link,
+  .markdown li > a:first-child,
+  .markdown table a {
+    min-inline-size: 2.75rem;
+    min-block-size: 2.75rem;
+  }
+  .navbar__toggle,
+  .navbar__items [class*='colorModeToggle'] button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .breadcrumbs__link,
+  .footer__link-item,
+  .markdown li > a:first-child,
+  .markdown table a,
+  article header h2 a,
+  article footer a {
+    display: inline-flex;
+    align-items: center;
+    min-block-size: 2.75rem;
+  }
+  .navbar__brand,
+  .navbar__link,
+  .navbar__search-input,
+  .menu__link,
+  .theme-doc-toc-mobile > button,
+  [class*='collapseSidebarButton'],
+  input[type='search'] {
+    min-block-size: 2.75rem;
+  }
+  .table-of-contents__link,
+  .dropdown__link,
+  [class*='sidebarItemLink'] {
+    display: flex;
+    align-items: center;
+    min-block-size: 2.75rem;
+  }
+}
+
+/* Arabic and Urdu fit about a third more letters to the em than Latin: 26em keeps their lines near 70 (measured
+   2026-12-12). */
+html:is([lang='ar'], [lang='ur']) {
+  --nu-measure: min(38rem, 26em);
+}
+
+/* Doc prose keeps the reading measure; tables, code and images keep the whole column. A list item holding a code block
+   or a table keeps the column for them, and its words sit in their own paragraph, which keeps the measure. */
+.markdown :where(p, li:not(:has(pre, table)), dd, blockquote) {
+  max-inline-size: var(--nu-measure);
+}
+
+/* A markdown table cell wraps its text inside the same measure (src/theme/MDXComponents.tsx), so a description column
+   stays readable however wide the docs column grows. */
+.nu-cell {
+  display: block;
+  max-inline-size: var(--nu-measure);
+}
+
+/* From 1920 px the page column grows with the screen, so a 2560 screen is not left half empty; the reading measure
+   keeps every line short (every-device: width use). */
+@media (min-width: 1920px) {
+  :root { --ifm-container-width-xl: clamp(1320px, 60vw, 1600px); }
 }

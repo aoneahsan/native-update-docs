@@ -1,9 +1,12 @@
-.facts table { width: 100%; display: table; font-size: 0.875rem; overflow-wrap: break-word; }
+/* Phones read the tables at 16 px inside a named, focusable scroller, so the page itself never scrolls sideways; from
+   48rem they fit the column at 14 px. */
+.scroller { overflow-x: auto; margin-bottom: var(--ifm-spacing-vertical); }
+.scroller:focus-visible { outline: 2px solid var(--ifm-color-primary); outline-offset: 2px; }
+.facts table { display: table; width: 100%; min-width: 34rem; margin: 0; font-size: 1rem; }
 .label { margin: 1.5rem 0 0.5rem; font-weight: 700; }
-.checked { color: var(--ifm-color-emphasis-700); font-size: 0.875rem; font-weight: 600; }
+.checked { color: var(--ifm-color-emphasis-700); font-size: 1rem; font-weight: 600; }
 
-/* Below 576 px a table cell may wrap anywhere it must, so the page itself never scrolls sideways. */
-@media (max-width: 576px) {
-  .facts table { font-size: 0.8125rem; table-layout: fixed; }
-  .facts th, .facts td { padding: 0.375rem; }
+@media (min-width: 48rem) {
+  .facts table { min-width: 0; font-size: 0.875rem; }
+  .checked { font-size: 0.875rem; }
 }

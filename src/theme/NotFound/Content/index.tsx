@@ -13,14 +13,14 @@ import styles from './styles.module.css';
 export default function NotFoundContent({ className }: Props): ReactNode {
   return (
     <main className={clsx('container margin-vert--xl', className)}>
-      <div className="row">
-        <div className="col col--6 col--offset-3">
+      <div className={clsx('row', styles.row)}>
+        <div className="col col--7">
           <Heading as="h1" className="hero__title">
             <Translate id="docs.notFound.title" description="The title of the not-found page">
               We can’t find that page
             </Translate>
           </Heading>
-          <p>
+          <p className={styles.text}>
             <Translate id="docs.notFound.body" description="What probably happened, on the not-found page">
               The link may be old, or the page may have moved. Search the docs, or start again from the docs home.
             </Translate>
@@ -38,6 +38,9 @@ export default function NotFoundContent({ className }: Props): ReactNode {
             </Link>
           </div>
         </div>
+        <p className={clsx('col col--4 col--offset-1', styles.code)} aria-hidden="true">
+          404
+        </p>
       </div>
     </main>
   );

@@ -2,7 +2,7 @@
 .main > section { margin-top: 3rem; }
 .eyebrow { margin: 0 0 .5rem; font-weight: 600; color: var(--ifm-color-primary-darkest); }
 [data-theme='dark'] .eyebrow { color: var(--ifm-color-primary); }
-.prose { max-width: 46rem; font-size: 1.05rem; }
+.prose { max-width: var(--nu-measure); font-size: 1.05rem; }
 
 .journey { margin: 1.5rem 0 0; padding: 0; list-style: none; border-inline-start: 2px solid var(--ifm-color-emphasis-300); }
 .journey li { position: relative; padding-block: 0 1.5rem; padding-inline-start: 1.5rem; }
@@ -10,9 +10,11 @@
   content: ''; position: absolute; inset-inline-start: -.45rem; top: .3rem; width: .8rem; height: .8rem;
   border-radius: 50%; background: var(--ifm-color-primary); box-shadow: 0 0 0 3px var(--ifm-background-color);
 }
-.journey p { max-width: 46rem; margin: .25rem 0 0; }
+.journey p { max-width: var(--nu-measure); margin: .25rem 0 0; }
 .when { display: block; font-family: var(--ifm-font-family-monospace); font-size: .9rem; color: var(--ifm-color-emphasis-700); }
-.note { font-size: .9rem; color: var(--ifm-color-emphasis-700); }
+/* Phones read the note at 16 px; from 48rem it is the smaller size. */
+.note { font-size: 1rem; color: var(--ifm-color-emphasis-700); }
+@media (min-width: 48rem) { .note { font-size: .9rem; } }
 
 .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr)); gap: 1.25rem; margin: 1.5rem 0 0; padding: 0; list-style: none; }
 .card { padding: 1.5rem; border: 1px solid var(--ifm-color-emphasis-300); border-radius: var(--ifm-card-border-radius); background: var(--ifm-card-background-color); }

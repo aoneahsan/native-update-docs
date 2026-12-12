@@ -1,3 +1,24 @@
+/* The message keeps a reading measure in its own size. */
+.text { max-inline-size: var(--nu-measure); }
+
 /* The two ways on, side by side, wrapping on a phone. */
 .actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.5rem; }
 .actions :global(.button) { display: inline-flex; align-items: center; min-height: 2.75rem; }
+
+/* The words and a large 404 side by side from 997 px, so a wide screen is not left half empty; a phone shows the 404
+   above the words. */
+.row { align-items: center; row-gap: 1.5rem; }
+.code {
+  order: -1;
+  margin: 0;
+  font-family: var(--ifm-heading-font-family);
+  font-size: clamp(4rem, 2rem + 6vw, 9rem);
+  font-weight: 800;
+  line-height: 0.9;
+  letter-spacing: -0.03em;
+  color: var(--ifm-color-primary-darkest);
+}
+[data-theme='dark'] .code { color: var(--ifm-color-primary); }
+@media (min-width: 997px) {
+  .code { order: 0; text-align: end; }
+}

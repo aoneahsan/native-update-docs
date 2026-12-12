@@ -172,7 +172,7 @@
 
 .cardText {
   margin: 0;
-  font-size: 0.9375rem;
+  font-size: 1rem;
   color: var(--ifm-color-content-secondary);
 }
 
@@ -239,4 +239,9 @@
   --nu-cta-bg: var(--ifm-color-primary);
   --nu-cta-bg-hover: var(--ifm-color-primary-lighter);
   --nu-cta-ink: #0b1220;
+}
+
+/* Phones read card text at 16 px; from 48rem it is the smaller size. */
+@media (min-width: 48rem) {
+  .cardText { font-size: 0.9375rem; }
 }
