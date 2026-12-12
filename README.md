@@ -8,7 +8,7 @@ Public documentation site for the [`native-update`](https://www.npmjs.com/packag
 - **Marketing site + dashboard**: https://nativeupdate.aoneahsan.com
 - **Maintained by**: the Native Update team
 
-Built with [Docusaurus 3](https://docusaurus.io/). Every push to `main` deploys automatically to GitHub Pages via `.github/workflows/deploy-pages.yml` (see `DEPLOY.md`).
+Built with [Docusaurus 3](https://docusaurus.io/). Deploys are manual: the locally built site is published to the `gh-pages` branch, which GitHub Pages serves (steps in `DEPLOY.md`).
 
 ---
 
