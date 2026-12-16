@@ -21,7 +21,7 @@
     "name": "ai-integration",
     "path": "/raw/ai-integration.md",
     "title": "AI Integration Guide",
-    "bytes": 26679
+    "bytes": 30434
   },
   {
     "name": "developers-index",
@@ -57,7 +57,7 @@
     "name": "developers-two-step-sign-in",
     "path": "/raw/developers-two-step-sign-in.md",
     "title": "Two-step sign-in",
-    "bytes": 3642
+    "bytes": 3753
   },
   {
     "name": "developers-changelog",
@@ -69,6 +69,6 @@
     "name": "changelog",
     "path": "/raw/changelog.md",
     "title": "Changelog",
-    "bytes": 61239
+    "bytes": 63669
   }
 ]

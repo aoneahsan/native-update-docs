@@ -23,6 +23,7 @@ Public Docusaurus documentation for the `native-update` Capacitor plugin. This i
 - The header globe and the footer language button list the same ten locales (`src/components/LocaleChoice/`); a locale link is a full page load. A footer link carrying `hreflang` fails the 404 head gate.
 - Run `yarn typecheck` and `yarn build`. The build refuses a locale with a missing key or copied English prose (`plugins/translation-gate.ts`). Preview the built site with `yarn serve` before pushing visible changes.
 - Deploy is manual: publish the local `build/` to the `gh-pages` branch (GitHub Pages serves it; no Actions). Steps in `DEPLOY.md`. The custom domain is carried by `static/CNAME`; see `DEPLOY.md`. Confirm the live site serves the new build before calling the deploy complete.
+- Main context only: no sub-agent unless the owner approves it in the current session, and never a default one (2026-12-16).
 - Do not put secrets in this public repository.
 
 **Last updated:** 2026-12-11. Plugin 5.0.4 docs live since 2026-12-10; More from Zaions, `/about-developer`, both SDKs on `/apps` and the language switcher added, rendered in en and ar at 1440 and 390.
