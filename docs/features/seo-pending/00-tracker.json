@@ -1,0 +1,127 @@
+{
+  "$schema": "seo-pending-tracker",
+  "description": "Resumable tracker of pending SEO/AEO work for this repo, filled from the daily Google Search Console, Bing Webmaster Tools and Yandex Webmaster audit. The first sub-task with status 'pending' or 'in_progress' is the next thing to work on.",
+  "module": "seo-pending",
+  "repo": "aoneahsan/native-update-docs",
+  "createdAt": "2026-11-30",
+  "lastUpdated": "2026-12-18",
+  "priority": "urgent",
+  "sourceIssues": [
+    "aoneahsan/native-update#1",
+    "aoneahsan/native-update-docs#1",
+    "aoneahsan/projects-finalization-record#2"
+  ],
+  "masterTracker": "aoneahsan/projects-finalization-record#1",
+  "userDecisions": {
+    "scope": "Production pages only. Owner wants every end-user page crawlable, in the sitemap and indexed, with JSON-LD and llms.txt kept current.",
+    "aiCrawlers": "Keep GPTBot, OAI-SearchBot, ClaudeBot, PerplexityBot, Google-Extended and Bingbot allowed in robots.txt."
+  },
+  "knownRisks": [
+    "Some items may already be fixed by a deploy after the report date: check the live page first, and if it is fixed just mark the sub-task complete with the evidence."
+  ],
+  "phases": [
+    {
+      "id": "phase01",
+      "title": "Tasks (aoneahsan/native-update#1)",
+      "status": "pending",
+      "subTasks": [
+        {
+          "id": "phase01.1",
+          "title": "1. Docs home page not in Google's index (repo: `aoneahsan/native-update-docs`)",
+          "status": "pending",
+          "note": "`https://nativeupdate-docs.aoneahsan.com/` — Crawled - currently not indexed (indexing requested in Search Console on 2026-11-26). 84 docs URLs are discovered but never crawled: Google doesn't think they're worth fetching yet. Strengthen internal links from nativeupdate.aoneahsan.com and the npm/GitHub README into the docs. Source: aoneahsan/native-update#1, reported 2026-11-26.",
+          "awaitingUser": false
+        }
+      ]
+    },
+    {
+      "id": "phase02",
+      "title": "nativeupdate-docs.aoneahsan.com (aoneahsan/native-update-docs#1)",
+      "status": "pending",
+      "subTasks": [
+        {
+          "id": "phase02.1",
+          "title": "1. 84 docs pages Google discovered but never fetched (mostly API/SDK reference). Make sure every reference page is linked from server-rendered HTML, add related-page links at the bottom of each, and link the top 10 reference pages from nativeupdate.aoneahsan.com and the npm/GitHub README.",
+          "status": "pending",
+          "note": "Source: aoneahsan/native-update-docs#1, reported 2026-11-27.",
+          "awaitingUser": false
+        },
+        {
+          "id": "phase02.2",
+          "title": "2. Home page is not indexed (Crawled - currently not indexed: fetched and rejected). Strengthen it first: unique, specific copy above the fold, links in from the product site / docs / aoneahsan.com project page.",
+          "status": "pending",
+          "note": "Source: aoneahsan/native-update-docs#1, reported 2026-11-27.",
+          "awaitingUser": false
+        },
+        {
+          "id": "phase02.3",
+          "title": "3. 14 /compare pages not indexed. Google treats template-like comparison pages as low value. For each one: add verified specifics (price, limits, platforms, a who-should-pick-which section, the date checked, and a link to the competitor's own page), or merge the weak ones into the /compare hub and 3",
+          "status": "pending",
+          "note": "Source: aoneahsan/native-update-docs#1, reported 2026-11-27.",
+          "awaitingUser": false
+        },
+        {
+          "id": "phase02.4",
+          "title": "4. 6 /white-label pages not indexed. They are boilerplate repeated across ~25 products. Add <meta name=\"robots\" content=\"noindex,follow\"> and drop them from sitemap.xml (or move the white-label offer to one hub on aoneahsan.com and 301).",
+          "status": "pending",
+          "note": "Source: aoneahsan/native-update-docs#1, reported 2026-11-27.",
+          "awaitingUser": false
+        },
+        {
+          "id": "phase02.5",
+          "title": "5. 64 other content pages not indexed (full list below). For each: make sure it says something no sister site says, link to it from at least 2 related pages with descriptive anchor text, and keep its lastmod honest.",
+          "status": "pending",
+          "note": "<details><summary>Discovered - currently not indexed (84)</summary> Source: aoneahsan/native-update-docs#1, reported 2026-11-27.",
+          "awaitingUser": false
+        }
+      ]
+    },
+    {
+      "id": "phase-2026-12-04",
+      "title": "Daily audit 2026-12-04: canonical signals for nativeupdate /pricing (aoneahsan/native-update-docs#1)",
+      "status": "pending",
+      "subTasks": [
+        {
+          "id": "phase-2026-12-04.1",
+          "title": "Link to the product pricing page without the trailing slash",
+          "status": "pending",
+          "note": "Google URL Inspection 2026-12-04 for https://nativeupdate.aoneahsan.com/pricing: 'Duplicate, Google chose different canonical than user'. The user-declared canonical is /pricing, but Google picked https://nativeupdate.aoneahsan.com/pricing/ and lists /pricing/ as the referring page (last crawl 2026-12-03). The site itself is right (/pricing/ answers 308 to /pricing). The one stray link found across 510 nativeupdate + nativeupdate-docs pages is on https://nativeupdate-docs.aoneahsan.com/developers, which links to https://nativeupdate.aoneahsan.com/pricing/. Change it to /pricing (no slash) and check the docs build for any other cross-site links that end in a slash. Google indexing for /pricing was re-requested 2026-12-04. Source: aoneahsan/native-update-docs#1, reported 2026-12-04.",
+          "awaitingUser": false
+        }
+      ]
+    },
+    {
+      "id": "phase-2026-12-18-homes",
+      "title": "Home pages Google won't index: (A) content, (B) cross-linking (aoneahsan/projects-finalization-record#2)",
+      "status": "pending",
+      "subTasks": [
+        {
+          "id": "phase-2026-12-18-homes.1",
+          "title": "(A) Make the docs home distinct from the product home: unique intro, 'Start here' steps, 'Popular guides' list, FAQ + FAQPage JSON-LD",
+          "status": "pending",
+          "note": "Word count is fine, links are fine, still not indexed: check the docs home isn't repeating the product home's copy and acts as a real hub. Spec in projects-finalization-record#2 section (A). Page: https://nativeupdate-docs.aoneahsan.com/. Source: aoneahsan/projects-finalization-record#2.",
+          "awaitingUser": false
+        },
+        {
+          "id": "phase-2026-12-18-homes.2",
+          "title": "(B) Docs footer/sidebar: links to the product home, /pricing and the download page",
+          "status": "pending",
+          "note": "Page: https://nativeupdate-docs.aoneahsan.com/. Source: aoneahsan/projects-finalization-record#2.",
+          "awaitingUser": false
+        }
+      ]
+    }
+  ],
+  "runHistory": [
+    {
+      "date": "2026-12-04",
+      "summary": "Daily SEO run (Claude): added phase-2026-12-04 (/developers links to nativeupdate /pricing/ with a trailing slash; Google picked /pricing/ as canonical)."
+    },
+    {
+      "date": "2026-12-18",
+      "phase": "phase-2026-12-18-homes",
+      "summary": "Owner decision: fix unindexed home pages via content, then cross-linking, then off-page; master issue aoneahsan/projects-finalization-record#2."
+    }
+  ],
+  "resumeInstructions": "1) git pull. 2) Find the first pending sub-task here. 3) Check the live URL; fix it if still broken. 4) Run the project's typecheck/lint/build, deploy, and re-check the live HTML (view-source, not the rendered DOM). 5) Mark the sub-task complete with a one-line note of what changed, tick the matching checkbox in the source issue and comment there with the evidence. 6) When every sub-task is complete, close the source issue(s). One commit per session."
+}
