@@ -4,7 +4,7 @@ title: React Native
 description: Actualizaciones OTA firmadas del paquete JavaScript con reversión, actualización inmediata de Google Play y reseñas integradas para aplicaciones React Native 0.80 o posteriores con native-update-react-native.
 keywords: [ota para react native, alternativa a code push en react native, actualización de paquetes react native, actualización ota de hermes, native-update-react-native]
 last_update:
-  date: 2026-11-20
+  date: 2026-12-18
   author: Equipo de Native Update
 ---
 
@@ -15,10 +15,10 @@ last_update:
 | | Requisito |
 |---|---|
 | Paquete | `native-update-react-native` |
-| Versión | 1.2.0 |
+| Versión | 1.4.0 |
 | React Native | 0.80 o posterior, Nueva Arquitectura (TurboModule) |
 | Android | minSdk 26 |
-| iOS | Aún no disponible: el paquete solo se integra en Android |
+| iOS | 16.0, mediante CocoaPods |
 
 ## Instalar
 
@@ -54,6 +54,33 @@ class MainApplication : Application(), ReactApplication {
 }
 ```
 
+En iOS el paquete necesita iOS 16. La plantilla 0.88 empieza en 15.1, así que sube las dos cosas: `platform :ios, '16.0'` en el `Podfile` y Minimum Deployments del target de la app en Xcode. Inicia el SDK en `AppDelegate`, devuelve el paquete activo desde `bundleURL()` en las compilaciones de release y ejecuta `pod install`:
+
+```swift
+// ios/<App>/AppDelegate.swift
+import native_update_react_native
+
+func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: …) -> Bool {
+  NativeUpdateReactNative.initialize(
+    try! NativeUpdateConfig.Builder(
+      serverUrl: "https://nativeupdatebe.aoneahsan.com/api",
+      apiKey: Secrets.nuApiKey,      // the app's nu_app_ key
+      publicKey: Secrets.nuPublicKey // verifies every bundle
+    ).build()
+  )
+  return true
+}
+
+// ios/<App>/SceneDelegate.swift, the React Native factory delegate in the 0.88 template
+override func bundleURL() -> URL? {
+#if DEBUG
+  RCTBundleURLProvider.sharedSettings().jsBundleURL(forBundleRoot: "index")
+#else
+  NativeUpdateReactNative.bundleURL() ?? Bundle.main.url(forResource: "main", withExtension: "jsbundle")
+#endif
+}
+```
+
 ## Usarlo desde JavaScript
 
 ```ts
@@ -84,6 +111,8 @@ npx native-update deploy ./out --app 550e8400-e29b-41d4-a716-446655440000 --vers
 ```
 
 Pon en `--min-native` la versión de la aplicación con la que se generó el paquete. El JavaScript solo puede llamar a los módulos nativos incluidos en ese binario, así que cualquier versión que añada o cambie código nativo debe pasar por la tienda.
+
+Para iOS, genera el paquete con `--platform ios --bundle-output out/main.jsbundle` y compílalo con `node_modules/hermes-compiler/hermesc/osx-bin/hermesc`. Un paquete Hermes solo funciona en la plataforma para la que se compiló, así que da a cada plataforma su propia app de Native Update (con su propia clave `nu_app_`) y despliega en ella el paquete de esa plataforma.
 
 ## Garantías
 

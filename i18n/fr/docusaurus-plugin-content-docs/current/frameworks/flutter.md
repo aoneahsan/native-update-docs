@@ -4,7 +4,7 @@ title: Flutter
 description: "Mises à jour OTA signées des ressources avec retour arrière, correctifs Dart pour les builds Android distribués hors Play, mises à jour intégrées et avis pour Flutter."
 keywords: [OTA Flutter, ressources Flutter, correctif code Dart, mise à jour intégrée Flutter, native_update pub.dev]
 last_update:
-  date: 2026-11-20
+  date: 2026-12-18
   author: Native Update team
 ---
 
@@ -17,15 +17,15 @@ last_update:
 | Élément | Valeur |
 |---|---|
 | Package | `native_update` |
-| Version | 1.2.0 |
+| Version | 1.4.0 |
 | Android | minSdk 26 ; prise en charge complète |
-| iOS | Fonctions initiales seulement : la demande d’avis fonctionne, mais les mises à jour de ressources renvoient actuellement `UNAVAILABLE_ON_IOS`. |
+| iOS | 16.0 : mises à jour de ressources, retour arrière, téléchargements différentiels, version minimale et demande d’avis. Les mises à jour du code Dart restent réservées à Android |
 
 ## Installation
 
 ```yaml
 dependencies:
-  native_update: ^1.2.0
+  native_update: ^1.4.0
 ```
 
 Réglez le `minSdk` Android de l’application sur 26 ou plus. Le plugin déclare lui-même l’autorisation INTERNET.

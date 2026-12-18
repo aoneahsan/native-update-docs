@@ -4,7 +4,7 @@ title: iOS प्लेटफ़ॉर्म गाइड
 description: iOS Capacitor ऐप में native-update जोड़ने के लिए Info.plist, BGTaskScheduler पहचानकर्ता, बैकग्राउंड क्षमता, ATS, समीक्षा सीमाएँ, keychain, App Store नियम और privacy manifest समझें।
 keywords: [native-update ios, capacitor ios ota, bgtaskscheduler permitted identifiers, skstorereviewcontroller throttling, ios background app refresh native update, app store review guidelines ota]
 last_update:
-  date: 2026-12-01
+  date: 2026-12-18
   author: Native Update team
 ---
 
@@ -16,9 +16,9 @@ iOS पर `native-update` Swift में लिखा Capacitor प्लग�
 
 ## लक्ष्य संस्करण और निर्भरताएँ
 
-प्लगइन की `NativeUpdate.podspec` में `ios.deployment_target = '16.0'` आवश्यक है। होस्ट ऐप का `ios/App/Podfile` कम से कम यही रखे। नया नेटिव शेल जारी करने से पहले Mac पर iOS बिल्ड जाँचें।
+प्लगइन की `NativeUpdate.podspec` में `ios.deployment_target = '16.0'` आवश्यक है। होस्ट ऐप का `ios/App/Podfile` कम से कम यही रखे। संस्करण 5.2.0 की जाँच iOS सिम्युलेटर पर हुई है; अपडेट किया गया ऐप जारी करने से पहले उसे किसी डिवाइस पर आज़माएँ।
 
-प्लगइन अपनी कोई तीसरे पक्ष की Swift package या pod नहीं लाता। Xcode 15+ का Swift Package Manager रास्ता (`File → Add Package Dependencies`) और पुराना CocoaPods, दोनों चलते हैं। Capacitor 9 SPM को प्राथमिकता देता है; प्लगइन दोनों का समर्थन करता है। SPM के लिए:
+प्लगइन एक ही package पर निर्भर है, [ZIPFoundation](https://github.com/weichsel/ZIPFoundation) 0.9, जो bundles खोलता है; SPM और CocoaPods इसे अपने आप ले आते हैं। Xcode 15+ का Swift Package Manager रास्ता (`File → Add Package Dependencies`) और पुराना CocoaPods, दोनों चलते हैं। Capacitor 9 SPM को प्राथमिकता देता है; प्लगइन दोनों का समर्थन करता है। SPM के लिए:
 
 ```
 File → Add Package Dependencies → choose the `native-update` package
@@ -79,7 +79,7 @@ CLI `server start` स्थानीय निरीक्षण सर्व�
 
 ## Privacy manifest (iOS 17.4+)
 
-Apple को कुछ API इस्तेमाल के कारण बताने वाला privacy manifest चाहिए। वर्तमान Native Update स्रोत में अलग `PrivacyInfo.xcprivacy` नहीं है। App Store भेजने से पहले बने ऐप की privacy report देखें और होस्ट ऐप के manifest में SDK का उपयोग घोषित करें। [Apple की गाइड](https://developer.apple.com/documentation/bundleresources/privacy-manifest-files) देखें।
+Apple को कुछ API इस्तेमाल के कारण बताने वाला privacy manifest चाहिए। 5.2.0 से प्लगइन नीचे दी गई दोनों प्रविष्टियों के साथ अपना `PrivacyInfo.xcprivacy` साथ लाता है, और Xcode उसे ऐप की privacy report में जोड़ देता है। पुराने संस्करण वाला ऐप इन्हें अपने manifest में घोषित करता है। [Apple की गाइड](https://developer.apple.com/documentation/bundleresources/privacy-manifest-files) देखें।
 
 iOS स्रोत में इस उदाहरण से संबंधित दो required-reason API श्रेणियाँ हैं:
 
@@ -121,7 +121,7 @@ iOS स्रोत में इस उदाहरण से संबंध�
 
 ## SKStoreReviewController की सीमा
 
-प्लगइन का `requestReview()`, `SKStoreReviewController.requestReview(in:)` बुलाता है। Apple की बताई सीमा प्रति ऐप, प्रति उपयोगकर्ता, 365 दिनों में 3 अनुरोध है। iOS इसे लागू करता है; आपका कोड अधिक बार बुलाए तो चौथा और आगे का अनुरोध चुपचाप कुछ न करेगा।
+प्लगइन का `requestReview()`, `AppStore.requestReview(in:)` बुलाता है। Apple की बताई सीमा प्रति ऐप, प्रति उपयोगकर्ता, 365 दिनों में 3 अनुरोध है। iOS इसे लागू करता है; आपका कोड अधिक बार बुलाए तो चौथा और आगे का अनुरोध चुपचाप कुछ न करेगा।
 
 प्लगइन `AppReviewConfig` से अपनी सीमाएँ भी लगाता है:
 

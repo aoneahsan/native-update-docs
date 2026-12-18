@@ -4,7 +4,7 @@ title: React Native
 description: 面向 React Native 0.80+ 应用，通过 native-update-react-native 提供带签名和回滚的 JavaScript 更新包，以及 Google Play 应用内更新与评价。
 keywords: [react native ota, react native code push 替代方案, react native 更新包, hermes ota 更新, native-update-react-native]
 last_update:
-  date: 2026-11-20
+  date: 2026-12-18
   author: Native Update team
 ---
 
@@ -15,10 +15,10 @@ last_update:
 | 项目 | 要求 |
 |---|---|
 | 软件包 | `native-update-react-native` |
-| 版本 | 1.2.0 |
+| 版本 | 1.4.0 |
 | React Native | 0.80 或更新版本，New Architecture（TurboModule） |
 | Android | minSdk 26 |
-| iOS | 尚不支持；目前仅在 Android 上链接 |
+| iOS | 16.0，通过 CocoaPods |
 
 ## 安装
 
@@ -54,6 +54,33 @@ class MainApplication : Application(), ReactApplication {
 }
 ```
 
+在 iOS 上，此包需要 iOS 16。0.88 模板从 15.1 起步，所以两处都要提高：`Podfile` 中的 `platform :ios, '16.0'`，以及 Xcode 中应用目标的 Minimum Deployments。在 `AppDelegate` 中启动 SDK，发布构建中由 `bundleURL()` 返回当前生效的包，然后运行 `pod install`：
+
+```swift
+// ios/<App>/AppDelegate.swift
+import native_update_react_native
+
+func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: …) -> Bool {
+  NativeUpdateReactNative.initialize(
+    try! NativeUpdateConfig.Builder(
+      serverUrl: "https://nativeupdatebe.aoneahsan.com/api",
+      apiKey: Secrets.nuApiKey,      // the app's nu_app_ key
+      publicKey: Secrets.nuPublicKey // verifies every bundle
+    ).build()
+  )
+  return true
+}
+
+// ios/<App>/SceneDelegate.swift, the React Native factory delegate in the 0.88 template
+override func bundleURL() -> URL? {
+#if DEBUG
+  RCTBundleURLProvider.sharedSettings().jsBundleURL(forBundleRoot: "index")
+#else
+  NativeUpdateReactNative.bundleURL() ?? Bundle.main.url(forResource: "main", withExtension: "jsbundle")
+#endif
+}
+```
+
 ## 在 JavaScript 中使用
 
 ```ts
@@ -84,6 +111,8 @@ npx native-update deploy ./out --app 550e8400-e29b-41d4-a716-446655440000 --vers
 ```
 
 将 `--min-native` 设为构建此包所针对的应用版本。JavaScript 只能调用二进制文件已有的原生模块，因此增加或修改原生代码时，必须通过应用商店发布新版本。
+
+iOS 上用 `--platform ios --bundle-output out/main.jsbundle` 生成包，再用 `node_modules/hermes-compiler/hermesc/osx-bin/hermesc` 编译。Hermes 包只能在构建它的平台上运行，所以请为每个平台建立单独的 Native Update 应用（各用自己的 `nu_app_` 密钥），并把各平台的包部署到对应的应用。
 
 ## 提供的保障
 

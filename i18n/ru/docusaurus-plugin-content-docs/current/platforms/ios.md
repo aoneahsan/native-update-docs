@@ -4,7 +4,7 @@ title: Руководство по iOS
 description: Подключение native-update к Capacitor на iOS — Info.plist, BGTaskScheduler, ATS, манифест конфиденциальности, оценки App Store и проверка в TestFlight.
 keywords: [native-update iOS, OTA Capacitor, BGTaskScheduler, SKStoreReviewController, App Store Review]
 last_update:
-  date: 2026-12-01
+  date: 2026-12-18
   author: Native Update team
 ---
 
@@ -14,9 +14,9 @@ last_update:
 
 ## Минимальная версия и зависимости
 
-`NativeUpdate.podspec` требует `ios.deployment_target = '16.0'`; в `ios/App/Podfile` приложения задайте не меньшую версию. Перед выпуском обновлённой нативной оболочки проверьте сборку на Mac.
+`NativeUpdate.podspec` требует `ios.deployment_target = '16.0'`; в `ios/App/Podfile` приложения задайте не меньшую версию. Версия 5.2.0 проверена в симуляторе iOS; перед выпуском проверьте обновлённое приложение на устройстве.
 
-Плагин не подключает сторонние Swift-пакеты или pods. Поддерживаются Swift Package Manager и CocoaPods; Capacitor 9 предпочитает SPM. Для SPM в Xcode выберите File → Add Package Dependencies и пакет `native-update`. Для CocoaPods:
+Плагин зависит от одного пакета, [ZIPFoundation](https://github.com/weichsel/ZIPFoundation) 0.9, который распаковывает бандлы; SPM и CocoaPods загружают его сами. Поддерживаются Swift Package Manager и CocoaPods; Capacitor 9 предпочитает SPM. Для SPM в Xcode выберите File → Add Package Dependencies и пакет `native-update`. Для CocoaPods:
 
 ```bash
 cd ios/App
@@ -65,7 +65,7 @@ pod install
 
 ## Манифест конфиденциальности (iOS 17.4+)
 
-Apple требует декларировать использование некоторых Required Reason API в манифесте конфиденциальности. В текущем дереве исходников Native Update нет отдельного `PrivacyInfo.xcprivacy`. Перед отправкой в App Store проверьте отчёт о конфиденциальности собранного приложения и отразите использование SDK в манифесте приложения. См. [документацию Apple](https://developer.apple.com/documentation/bundleresources/privacy-manifest-files). Для этого примера важны `NSPrivacyAccessedAPICategoryUserDefaults` с причиной `CA92.1` и `NSPrivacyAccessedAPICategoryFileTimestamp` с причиной `C617.1`.
+Apple требует декларировать использование некоторых Required Reason API в манифесте конфиденциальности. Начиная с 5.2.0 плагин поставляет собственный `PrivacyInfo.xcprivacy` с двумя записями ниже, и Xcode включает его в отчёт о конфиденциальности приложения. Приложение на более ранней версии объявляет их в своём манифесте. См. [документацию Apple](https://developer.apple.com/documentation/bundleresources/privacy-manifest-files). Для этого примера важны `NSPrivacyAccessedAPICategoryUserDefaults` с причиной `CA92.1` и `NSPrivacyAccessedAPICategoryFileTimestamp` с причиной `C617.1`.
 
 Разместите `PrivacyInfo.xcprivacy` в `ios/App/App/`:
 

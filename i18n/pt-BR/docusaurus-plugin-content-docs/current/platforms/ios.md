@@ -4,7 +4,7 @@ title: Guia da plataforma iOS
 description: "Configure o native-update em um aplicativo Capacitor para iOS: Info.plist, BGTaskScheduler, modos de segundo plano, ATS, avaliações, Keychain, diretrizes da App Store e manifesto de privacidade."
 keywords: [native-update ios, capacitor ios ota, bgtaskscheduler permitted identifiers, skstorereviewcontroller throttling, ios background app refresh native update, app store review guidelines ota]
 last_update:
-  date: 2026-12-01
+  date: 2026-12-18
   author: Native Update team
 ---
 
@@ -16,9 +16,9 @@ O trabalho segue cinco áreas na ordem de integração: versão mínima do iOS e
 
 ## Versão mínima e dependências {#deployment-target-and-dependencies}
 
-`NativeUpdate.podspec` exige `ios.deployment_target = '16.0'`. O `ios/App/Podfile` do aplicativo deve usar essa versão ou uma superior. Compile e valide no Mac antes de publicar a nova camada nativa.
+`NativeUpdate.podspec` exige `ios.deployment_target = '16.0'`. O `ios/App/Podfile` do aplicativo deve usar essa versão ou uma superior. A versão 5.2.0 foi testada no simulador de iOS; teste o aplicativo atualizado em um dispositivo antes de publicá-lo.
 
-O plugin não depende de outros pacotes Swift ou pods. Swift Package Manager (`File → Add Package Dependencies` no Xcode 15+) e CocoaPods funcionam. Capacitor 9 prefere SPM, mas o plugin aceita ambos. Para SPM:
+O plugin depende de um único pacote, o [ZIPFoundation](https://github.com/weichsel/ZIPFoundation) 0.9, que descompacta os pacotes; o SPM e o CocoaPods o baixam para você. Swift Package Manager (`File → Add Package Dependencies` no Xcode 15+) e CocoaPods funcionam. Capacitor 9 prefere SPM, mas o plugin aceita ambos. Para SPM:
 
 ```
 File → Add Package Dependencies → choose the `native-update` package
@@ -79,7 +79,7 @@ Para avaliações, o plugin usa `SKStoreReviewController`, e o sistema cuida do 
 
 ## Manifesto de privacidade (iOS 17.4+) {#privacy-manifest-ios-174}
 
-A Apple exige um manifesto de privacidade para APIs que precisam de uma justificativa declarada. A árvore atual do Native Update não inclui um `PrivacyInfo.xcprivacy` separado. Confira o relatório de privacidade do binário e declare o uso do SDK no manifesto do aplicativo antes do envio. Veja a [documentação da Apple](https://developer.apple.com/documentation/bundleresources/privacy-manifest-files).
+A Apple exige um manifesto de privacidade para APIs que precisam de uma justificativa declarada. Desde a 5.2.0, o plugin traz o próprio `PrivacyInfo.xcprivacy` com as duas entradas abaixo, e o Xcode o inclui no relatório de privacidade do aplicativo. Um aplicativo em uma versão anterior as declara no próprio manifesto. Veja a [documentação da Apple](https://developer.apple.com/documentation/bundleresources/privacy-manifest-files).
 
 O código iOS usa duas categorias relevantes para este exemplo:
 
@@ -121,7 +121,7 @@ Revise o aplicativo e todos os SDKs incluídos para encontrar outras APIs que ex
 
 ## Limites do SKStoreReviewController {#skstorereviewcontroller-throttling}
 
-`requestReview()` chama `SKStoreReviewController.requestReview(in:)`. A Apple documenta o limite de três convites por pessoa, por aplicativo, em 365 dias. O próprio iOS o aplica: chamadas adicionais podem terminar sem mostrar nada.
+`requestReview()` chama `AppStore.requestReview(in:)`. A Apple documenta o limite de três convites por pessoa, por aplicativo, em 365 dias. O próprio iOS o aplica: chamadas adicionais podem terminar sem mostrar nada.
 
 O plugin acrescenta limites configuráveis em `AppReviewConfig`:
 

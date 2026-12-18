@@ -4,7 +4,7 @@ title: iOS 平台指南
 description: 在 iOS Capacitor 应用中接入 native-update：Info.plist、BGTaskScheduler、后台模式、ATS、应用内评价节流、Keychain、App Store 审核及隐私清单。
 keywords: [native-update iOS, Capacitor iOS OTA, BGTaskScheduler 标识符, SKStoreReviewController, iOS 后台应用刷新, App Store 审核]
 last_update:
-  date: 2026-12-01
+  date: 2026-12-18
   author: Native Update team
 ---
 
@@ -16,9 +16,9 @@ last_update:
 
 ## 部署目标与依赖
 
-插件的 `NativeUpdate.podspec` 要求 `ios.deployment_target = '16.0'`。宿主应用的 `ios/App/Podfile` 应达到或高于此版本。发布升级后的原生外壳前，请在 Mac 上验证 iOS 构建。
+插件的 `NativeUpdate.podspec` 要求 `ios.deployment_target = '16.0'`。宿主应用的 `ios/App/Podfile` 应达到或高于此版本。5.2.0 已在 iOS 模拟器上测试；发布升级后的应用前，请在真机上检查。
 
-插件本身不引入第三方 Swift 包或 Pod。Swift Package Manager（Xcode 15 及以上的 `File → Add Package Dependencies`）和旧版 CocoaPods 路径都可用。Capacitor 9 倾向使用 SPM；插件支持两者。使用 SPM 时：
+插件只依赖一个包：用于解压更新包的 [ZIPFoundation](https://github.com/weichsel/ZIPFoundation) 0.9，SPM 和 CocoaPods 会自动获取。Swift Package Manager（Xcode 15 及以上的 `File → Add Package Dependencies`）和旧版 CocoaPods 路径都可用。Capacitor 9 倾向使用 SPM；插件支持两者。使用 SPM 时：
 
 ```
 File → Add Package Dependencies → choose the `native-update` package
@@ -79,7 +79,7 @@ CLI 的 `server start` 是本地检查服务器，不是 v5 设备更新后端�
 
 ## 隐私清单（iOS 17.4 及以上）
 
-Apple 要求隐私清单声明某些“必须说明理由”的 API 用途。当前 Native Update 源码树没有单独的 `PrivacyInfo.xcprivacy`；提交 App Store 前，请检查构建产物的隐私报告，并在宿主应用清单中涵盖 SDK 的使用情况。见 [Apple 隐私清单文档](https://developer.apple.com/documentation/bundleresources/privacy-manifest-files)。
+Apple 要求隐私清单声明某些“必须说明理由”的 API 用途。从 5.2.0 起，插件自带包含下列两项的 `PrivacyInfo.xcprivacy`，Xcode 会将其纳入应用的隐私报告。使用更早版本的应用需在自己的清单中声明。见 [Apple 隐私清单文档](https://developer.apple.com/documentation/bundleresources/privacy-manifest-files)。
 
 iOS 源码使用了与此示例相关的两类 API：
 
@@ -121,7 +121,7 @@ iOS 源码使用了与此示例相关的两类 API：
 
 ## SKStoreReviewController 节流
 
-插件的 `requestReview()` 调用 `SKStoreReviewController.requestReview(in:)`。Apple 文档规定，每个应用对每位用户在 365 天内最多展示 3 次评价提示。iOS 自行执行这一限制；即使代码继续调用 `requestReview()`，第 4 次及之后的调用也可能静默不起作用。
+插件的 `requestReview()` 调用 `AppStore.requestReview(in:)`。Apple 文档规定，每个应用对每位用户在 365 天内最多展示 3 次评价提示。iOS 自行执行这一限制；即使代码继续调用 `requestReview()`，第 4 次及之后的调用也可能静默不起作用。
 
 插件还通过 `AppReviewConfig` 提供一层可配置的节流：
 

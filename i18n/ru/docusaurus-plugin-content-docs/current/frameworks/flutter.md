@@ -4,7 +4,7 @@ title: Flutter
 description: Подписанные OTA-обновления ресурсов с откатом, обновления Dart-кода для Android-сборок вне магазина, обновление через Google Play и запрос оценки для приложений Flutter с пакетом native_update из pub.dev.
 keywords: [flutter ota, обновление ресурсов flutter, flutter code push, обновление dart-кода flutter, flutter in-app update, native_update pub.dev]
 last_update:
-  date: 2026-11-20
+  date: 2026-12-18
   author: Native Update team
 ---
 
@@ -16,15 +16,15 @@ last_update:
 
 | Пакет | `native_update` |
 |---|---|
-| Версия | 1.2.0 |
+| Версия | 1.4.0 |
 | Android | minSdk 26; полная поддержка |
-| iOS | Пока только основа: запрос оценки работает, обновление ресурсов возвращает `UNAVAILABLE_ON_IOS` |
+| iOS | 16.0: обновление ресурсов, откат, разностные загрузки, минимальная версия и запрос оценки. Обновления кода Dart остаются только на Android |
 
 ## Установка
 
 ```yaml
 dependencies:
-  native_update: ^1.2.0
+  native_update: ^1.4.0
 ```
 
 Установите для Android-приложения `minSdk` не ниже 26. Плагин сам объявляет разрешение INTERNET.

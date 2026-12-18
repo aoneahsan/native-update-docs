@@ -4,7 +4,7 @@ title: iOS 向け導入ガイド
 description: iOS の Capacitor アプリへ native-update を導入する際の Info.plist、BGTaskScheduler、バックグラウンドモード、ATS、レビュー依頼、プライバシーマニフェストを説明します。
 keywords: [native-update iOS, Capacitor iOS OTA, BGTaskScheduler, SKStoreReviewController, App Store 審査]
 last_update:
-  date: 2026-12-01
+  date: 2026-12-18
   author: Native Update team
 ---
 
@@ -16,9 +16,9 @@ last_update:
 
 ## 対応 OS と依存関係
 
-プラグインの `NativeUpdate.podspec` は `ios.deployment_target = '16.0'` を要求します。ホストアプリの `ios/App/Podfile` も 16.0 以上にしてください。更新したネイティブシェルを公開する前に、Mac で iOS ビルドを確認します。
+プラグインの `NativeUpdate.podspec` は `ios.deployment_target = '16.0'` を要求します。ホストアプリの `ios/App/Podfile` も 16.0 以上にしてください。5.2.0 は iOS シミュレーターで検証済みです。更新したアプリは公開前に実機で確認してください。
 
-プラグイン自身に第三者製の Swift パッケージや Pod はありません。Swift Package Manager（Xcode の `File → Add Package Dependencies`）と従来の CocoaPods の両方に対応します。Capacitor 9 では SPM が推奨されます。
+プラグインが依存するのは、バンドルを展開する [ZIPFoundation](https://github.com/weichsel/ZIPFoundation) 0.9 だけです。SPM と CocoaPods が自動で取得します。Swift Package Manager（Xcode の `File → Add Package Dependencies`）と従来の CocoaPods の両方に対応します。Capacitor 9 では SPM が推奨されます。
 
 ```
 File → Add Package Dependencies → choose the `native-update` package
@@ -79,7 +79,7 @@ CLI の `server start` はローカルの内容確認用サーバーで、v5 の
 
 ## プライバシーマニフェスト（iOS 17.4 以降）
 
-Apple は特定の Required Reason API の使用をプライバシーマニフェストで宣言するよう求めます。現在の Native Update のソースツリーには独立した `PrivacyInfo.xcprivacy` がありません。App Store への提出前にビルドのプライバシーレポートを確認し、SDK の使用をホストアプリのマニフェストに含めてください。[Apple の資料](https://developer.apple.com/documentation/bundleresources/privacy-manifest-files)も参照してください。
+Apple は特定の Required Reason API の使用をプライバシーマニフェストで宣言するよう求めます。5.2.0 以降、プラグインは下の 2 項目を記載した独自の `PrivacyInfo.xcprivacy` を同梱し、Xcode がアプリのプライバシーレポートに含めます。それより前のバージョンを使うアプリは、自身のマニフェストで宣言してください。[Apple の資料](https://developer.apple.com/documentation/bundleresources/privacy-manifest-files)も参照してください。
 
 プラグインが使用する二つの API は次のとおりです。
 
@@ -121,7 +121,7 @@ Apple は特定の Required Reason API の使用をプライバシーマニフ�
 
 ## SKStoreReviewController の表示制限
 
-`requestReview()` は `SKStoreReviewController.requestReview(in:)` を呼びます。Apple が定める上限は、アプリごと・利用者ごとに 365 日間で 3 回です。上限を超える呼び出しは iOS が表示せずに処理します。
+`requestReview()` は `AppStore.requestReview(in:)` を呼びます。Apple が定める上限は、アプリごと・利用者ごとに 365 日間で 3 回です。上限を超える呼び出しは iOS が表示せずに処理します。
 
 プラグイン側にも `AppReviewConfig` で設定できる条件があります。
 

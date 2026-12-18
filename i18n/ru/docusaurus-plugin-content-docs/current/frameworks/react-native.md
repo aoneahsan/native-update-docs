@@ -4,7 +4,7 @@ title: React Native
 description: Подписанные OTA-обновления JavaScript-пакетов с откатом, обновление через Google Play и запрос оценки для приложений React Native 0.80+ через native-update-react-native.
 keywords: [ota react native, альтернатива code push react native, обновление пакета react native, hermes ota, native-update-react-native]
 last_update:
-  date: 2026-11-20
+  date: 2026-12-18
   author: Native Update team
 ---
 
@@ -14,10 +14,10 @@ last_update:
 
 | Пакет | `native-update-react-native` |
 |---|---|
-| Версия | 1.2.0 |
+| Версия | 1.4.0 |
 | React Native | 0.80 или новее, New Architecture (TurboModule) |
 | Android | minSdk 26 |
-| iOS | Пока не поддерживается: пакет подключается только на Android |
+| iOS | 16.0, через CocoaPods |
 
 ## Установка
 
@@ -53,6 +53,33 @@ class MainApplication : Application(), ReactApplication {
 }
 ```
 
+На iOS пакету нужна iOS 16. Шаблон 0.88 начинается с 15.1, поэтому поднимите оба значения: `platform :ios, '16.0'` в `Podfile` и Minimum Deployments у таргета приложения в Xcode. Запустите SDK в `AppDelegate`, в релизных сборках возвращайте активный пакет из `bundleURL()`, затем выполните `pod install`:
+
+```swift
+// ios/<App>/AppDelegate.swift
+import native_update_react_native
+
+func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: …) -> Bool {
+  NativeUpdateReactNative.initialize(
+    try! NativeUpdateConfig.Builder(
+      serverUrl: "https://nativeupdatebe.aoneahsan.com/api",
+      apiKey: Secrets.nuApiKey,      // the app's nu_app_ key
+      publicKey: Secrets.nuPublicKey // verifies every bundle
+    ).build()
+  )
+  return true
+}
+
+// ios/<App>/SceneDelegate.swift, the React Native factory delegate in the 0.88 template
+override func bundleURL() -> URL? {
+#if DEBUG
+  RCTBundleURLProvider.sharedSettings().jsBundleURL(forBundleRoot: "index")
+#else
+  NativeUpdateReactNative.bundleURL() ?? Bundle.main.url(forResource: "main", withExtension: "jsbundle")
+#endif
+}
+```
+
 ## Использование из JavaScript
 
 ```ts
@@ -83,6 +110,8 @@ npx native-update deploy ./out --app 550e8400-e29b-41d4-a716-446655440000 --vers
 ```
 
 Задайте `--min-native` равным версии приложения, под которую собран пакет. JavaScript может обращаться только к нативным модулям установленного бинарного файла, поэтому релиз с добавлением или изменением нативного кода нужно выпускать через магазин.
+
+Для iOS соберите пакет с `--platform ios --bundle-output out/main.jsbundle` и скомпилируйте его через `node_modules/hermes-compiler/hermesc/osx-bin/hermesc`. Пакет Hermes работает только на той платформе, для которой собран, поэтому заведите для каждой платформы своё приложение Native Update (со своим ключом `nu_app_`) и публикуйте туда пакет этой платформы.
 
 ## Гарантии
 

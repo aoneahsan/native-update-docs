@@ -4,7 +4,7 @@ title: React Native
 description: native-update-react-nativeを使うReact Native 0.80以降のアプリ向け。署名付きJavaScriptバンドルのOTA更新、ロールバック、Google Playのアプリ内更新とレビューに対応します。
 keywords: [React Native OTA, React Native CodePushの代替, React Nativeバンドル更新, Hermes OTA更新, native-update-react-native]
 last_update:
-  date: 2026-11-20
+  date: 2026-12-18
   author: Native Update team
 ---
 
@@ -14,10 +14,10 @@ last_update:
 
 | パッケージ | `native-update-react-native` |
 |---|---|
-| バージョン | 1.2.0 |
+| バージョン | 1.4.0 |
 | React Native | 0.80以降、New Architecture（TurboModule） |
 | Android | minSdk 26 |
-| iOS | 未対応。パッケージはAndroidでのみリンクされます |
+| iOS | 16.0（CocoaPods経由） |
 
 ## インストール
 
@@ -53,6 +53,33 @@ class MainApplication : Application(), ReactApplication {
 }
 ```
 
+iOSではiOS 16が必要です。0.88のテンプレートは15.1から始まるため、`Podfile`の`platform :ios, '16.0'`と、XcodeでアプリターゲットのMinimum Deploymentsの両方を上げてください。`AppDelegate`でSDKを起動し、リリースビルドでは`bundleURL()`から有効なバンドルを返してから、`pod install`を実行します：
+
+```swift
+// ios/<App>/AppDelegate.swift
+import native_update_react_native
+
+func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: …) -> Bool {
+  NativeUpdateReactNative.initialize(
+    try! NativeUpdateConfig.Builder(
+      serverUrl: "https://nativeupdatebe.aoneahsan.com/api",
+      apiKey: Secrets.nuApiKey,      // the app's nu_app_ key
+      publicKey: Secrets.nuPublicKey // verifies every bundle
+    ).build()
+  )
+  return true
+}
+
+// ios/<App>/SceneDelegate.swift, the React Native factory delegate in the 0.88 template
+override func bundleURL() -> URL? {
+#if DEBUG
+  RCTBundleURLProvider.sharedSettings().jsBundleURL(forBundleRoot: "index")
+#else
+  NativeUpdateReactNative.bundleURL() ?? Bundle.main.url(forResource: "main", withExtension: "jsbundle")
+#endif
+}
+```
+
 ## JavaScriptから使う
 
 ```ts
@@ -83,6 +110,8 @@ npx native-update deploy ./out --app 550e8400-e29b-41d4-a716-446655440000 --vers
 ```
 
 `--min-native`には、そのバンドルを作成したアプリのバージョンを指定します。JavaScriptバンドルが呼び出せるのは、そのバイナリに含まれるネイティブモジュールだけです。ネイティブコードを追加・変更するリリースはストアから公開してください。
+
+iOSでは`--platform ios --bundle-output out/main.jsbundle`でバンドルを作り、`node_modules/hermes-compiler/hermesc/osx-bin/hermesc`でコンパイルします。Hermesバンドルはビルドしたプラットフォームでしか動かないため、プラットフォームごとに別のNative Updateアプリ（別の`nu_app_`キー）を用意し、それぞれのバンドルをそのアプリにデプロイしてください。
 
 ## 保証される動作
 

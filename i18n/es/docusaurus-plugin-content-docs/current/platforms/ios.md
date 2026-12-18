@@ -4,7 +4,7 @@ title: "Guía de iOS"
 description: "Integración de native-update con Capacitor en iOS: Info.plist, BGAppRefreshTask, permisos, privacidad, revisión de App Store y pruebas en dispositivo."
 keywords: [native-update ios, capacitor ios ota, bgtaskscheduler permitted identifiers, skstorereviewcontroller throttling, ios background app refresh native update, app store review guidelines ota]
 last_update:
-  date: 2026-12-01
+  date: 2026-12-18
   author: Native Update team
 ---
 
@@ -14,9 +14,9 @@ last_update:
 
 ## Versión mínima y dependencias
 
-`NativeUpdate.podspec` establece `ios.deployment_target = '16.0'`. El `ios/App/Podfile` de su aplicación debe usar iOS 16 o posterior. Valide la compilación en una Mac antes de publicar el nuevo contenedor nativo.
+`NativeUpdate.podspec` establece `ios.deployment_target = '16.0'`. El `ios/App/Podfile` de su aplicación debe usar iOS 16 o posterior. La versión 5.2.0 está probada en el simulador de iOS; pruebe su aplicación actualizada en un dispositivo antes de publicarla.
 
-El plugin no añade paquetes Swift ni pods de terceros propios. Admite Swift Package Manager (SPM) y CocoaPods; Capacitor 9 prefiere SPM. Elija uno para `native-update`: mezclar ambos puede causar conflictos en las rutas de encabezados.
+El plugin depende de un solo paquete, [ZIPFoundation](https://github.com/weichsel/ZIPFoundation) 0.9, que descomprime los paquetes; SPM y CocoaPods lo descargan por usted. Admite Swift Package Manager (SPM) y CocoaPods; Capacitor 9 prefiere SPM. Elija uno para `native-update`: mezclar ambos puede causar conflictos en las rutas de encabezados.
 
 ```text
 File → Add Package Dependencies → choose the `native-update` package
@@ -71,7 +71,7 @@ La descarga usa `URLSession` sobre HTTPS. App Transport Security (ATS) rechaza H
 
 ## Manifiesto de privacidad
 
-Apple exige declarar el uso de ciertas API mediante un manifiesto de privacidad. El árbol de código actual de Native Update no incluye un `PrivacyInfo.xcprivacy` independiente. Antes de enviar la aplicación a App Store, revise el informe de privacidad del binario e incluya el uso del SDK en el manifiesto de la aplicación anfitriona. Consulte la [documentación de Apple](https://developer.apple.com/documentation/bundleresources/privacy-manifest-files). Las categorías relevantes son:
+Apple exige declarar el uso de ciertas API mediante un manifiesto de privacidad. Desde la 5.2.0, el plugin incluye su propio `PrivacyInfo.xcprivacy` con las dos entradas de abajo, y Xcode lo añade al informe de privacidad de la aplicación. Una aplicación con una versión anterior las declara en su propio manifiesto. Consulte la [documentación de Apple](https://developer.apple.com/documentation/bundleresources/privacy-manifest-files). Las categorías relevantes son:
 
 - `NSPrivacyAccessedAPICategoryUserDefaults`: guarda estado no sensible, como la última consulta. Motivo `CA92.1`.
 - `NSPrivacyAccessedAPICategoryFileTimestamp`: consulta la fecha de los archivos del bundle durante la instalación. Motivo `C617.1`.
@@ -110,7 +110,7 @@ En cada actualización del plugin, revise el código del SDK y el informe de pri
 
 ## Límite de reseñas
 
-`requestReview()` llama a `SKStoreReviewController.requestReview(in:)`. iOS puede mostrar hasta **tres** solicitudes por aplicación y persona en un período móvil de **365 días**; puede ignorar las siguientes sin error. El plugin añade sus propios límites configurables en `AppReviewConfig`: `minimumLaunchCount` predeterminado en 3 aperturas, `minimumDaysSinceInstall` en 7 días y `minimumDaysSinceLastPrompt` en 90 días. Estos valores no garantizan que aparezca la hoja.
+`requestReview()` llama a `AppStore.requestReview(in:)`. iOS puede mostrar hasta **tres** solicitudes por aplicación y persona en un período móvil de **365 días**; puede ignorar las siguientes sin error. El plugin añade sus propios límites configurables en `AppReviewConfig`: `minimumLaunchCount` predeterminado en 3 aperturas, `minimumDaysSinceInstall` en 7 días y `minimumDaysSinceLastPrompt` en 90 días. Estos valores no garantizan que aparezca la hoja.
 
 iOS no informa si la hoja se mostró. `shown: true` y su alias `displayed: true` significan que la llamada nativa terminó. Consulte [App Review](/reference/sdk/app-review/overview) para elegir el momento de solicitud.
 

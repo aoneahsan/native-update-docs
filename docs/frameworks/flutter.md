@@ -4,7 +4,7 @@ title: Flutter
 description: Signed over-the-air asset updates with rollback, Dart code updates for sideloaded Android builds, plus Google Play in-app update and in-app review, for Flutter apps with the native_update package from pub.dev.
 keywords: [flutter ota, flutter asset updates, flutter code push, flutter dart code update, flutter in-app update, native_update pub.dev]
 last_update:
-  date: 2026-11-20
+  date: 2026-12-18
   author: Native Update team
 ---
 
@@ -19,15 +19,15 @@ install. From 1.1.0, an app you distribute outside Google Play can also take upd
 
 | Package | `native_update` |
 |---|---|
-| Version | 1.2.0 |
+| Version | 1.4.0 |
 | Android | minSdk 26; fully supported |
-| iOS | foundation only: in-app review works, and asset updates answer `UNAVAILABLE_ON_IOS` for now |
+| iOS | 16.0: asset updates, rollback, delta downloads, the update floor and in-app review. Dart code updates stay on Android |
 
 ## Install
 
 ```yaml
 dependencies:
-  native_update: ^1.2.0
+  native_update: ^1.4.0
 ```
 
 Set the Android app's `minSdk` to 26 or higher. The plugin declares the INTERNET permission itself.

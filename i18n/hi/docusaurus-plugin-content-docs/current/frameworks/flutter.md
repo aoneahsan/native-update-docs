@@ -4,7 +4,7 @@ title: Flutter
 description: pub.dev के native_update पैकेज से Flutter ऐप में हस्ताक्षरित OTA एसेट अपडेट, रोलबैक, साइडलोड Android बिल्ड के लिए Dart कोड अपडेट, और Google Play ऐप-भीतर अपडेट तथा समीक्षा।
 keywords: [flutter ota, flutter asset updates, flutter code push, flutter dart code update, flutter in-app update, native_update pub.dev]
 last_update:
-  date: 2026-11-20
+  date: 2026-12-18
   author: Native Update team
 ---
 
@@ -16,15 +16,15 @@ last_update:
 
 | पैकेज | `native_update` |
 |---|---|
-| संस्करण | 1.2.0 |
+| संस्करण | 1.4.0 |
 | Android | minSdk 26; पूरा समर्थन |
-| iOS | अभी आधारभूत: ऐप-भीतर समीक्षा चलती है, एसेट अपडेट `UNAVAILABLE_ON_IOS` लौटाते हैं |
+| iOS | 16.0: एसेट अपडेट, रोलबैक, डेल्टा डाउनलोड, न्यूनतम वर्शन और ऐप-भीतर समीक्षा। Dart कोड अपडेट केवल Android पर रहते हैं |
 
 ## इंस्टॉल करें
 
 ```yaml
 dependencies:
-  native_update: ^1.2.0
+  native_update: ^1.4.0
 ```
 
 Android ऐप का `minSdk` कम से कम 26 रखें। प्लगइन स्वयं INTERNET अनुमति घोषित करता है।

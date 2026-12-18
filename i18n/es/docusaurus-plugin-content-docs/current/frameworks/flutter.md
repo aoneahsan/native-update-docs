@@ -4,7 +4,7 @@ title: Flutter
 description: Actualizaciones firmadas de activos, parches de código Dart para Android instalado fuera de Play, y actualización y reseña dentro de Google Play.
 keywords: [flutter ota, flutter asset updates, flutter code push, flutter dart code update, flutter in-app update, native_update pub.dev]
 last_update:
-  date: 2026-11-20
+  date: 2026-12-18
   author: Native Update team
 ---
 
@@ -17,15 +17,15 @@ last_update:
 | Propiedad | Valor |
 |---|---|
 | Paquete | `native_update` |
-| Versión | 1.2.0 |
+| Versión | 1.4.0 |
 | Android | minSdk 26; admitido completamente |
-| iOS | Base inicial: funcionan las reseñas; las actualizaciones de activos responden `UNAVAILABLE_ON_IOS` por ahora |
+| iOS | 16.0: actualizaciones de activos, reversión, descargas diferenciales, la versión mínima y reseñas en la app. Las actualizaciones de código Dart siguen solo en Android |
 
 ## Instalación
 
 ```yaml
 dependencies:
-  native_update: ^1.2.0
+  native_update: ^1.4.0
 ```
 
 Configure minSdk 26 o superior. El plugin declara por sí mismo el permiso `INTERNET`.

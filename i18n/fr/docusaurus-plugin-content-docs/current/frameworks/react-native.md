@@ -4,7 +4,7 @@ title: React Native
 description: "Mises à jour OTA signées des bundles JavaScript avec retour arrière, mise à jour Google Play intégrée et demande d’avis pour React Native 0.80 ou une version ultérieure."
 keywords: [OTA React Native, alternative CodePush React Native, mise à jour bundle Hermes, native-update-react-native]
 last_update:
-  date: 2026-11-20
+  date: 2026-12-18
   author: Native Update team
 ---
 
@@ -15,10 +15,10 @@ last_update:
 | Élément | Valeur |
 |---|---|
 | Paquet | `native-update-react-native` |
-| Version | 1.2.0 |
+| Version | 1.4.0 |
 | React Native | 0.80 ou version ultérieure, nouvelle architecture (TurboModule) |
 | Android | minSdk 26 |
-| iOS | Pas encore : le paquet ne se lie que sur Android |
+| iOS | 16.0, via CocoaPods |
 
 ## Installation
 
@@ -54,6 +54,33 @@ class MainApplication : Application(), ReactApplication {
 }
 ```
 
+Sur iOS, le paquet demande iOS 16. Le modèle 0.88 démarre à 15.1 : relevez donc `platform :ios, '16.0'` dans le `Podfile` et le Minimum Deployments de la cible de l’app dans Xcode. Démarrez le SDK dans `AppDelegate`, renvoyez le bundle actif depuis `bundleURL()` dans les builds de release, puis lancez `pod install` :
+
+```swift
+// ios/<App>/AppDelegate.swift
+import native_update_react_native
+
+func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: …) -> Bool {
+  NativeUpdateReactNative.initialize(
+    try! NativeUpdateConfig.Builder(
+      serverUrl: "https://nativeupdatebe.aoneahsan.com/api",
+      apiKey: Secrets.nuApiKey,      // the app's nu_app_ key
+      publicKey: Secrets.nuPublicKey // verifies every bundle
+    ).build()
+  )
+  return true
+}
+
+// ios/<App>/SceneDelegate.swift, the React Native factory delegate in the 0.88 template
+override func bundleURL() -> URL? {
+#if DEBUG
+  RCTBundleURLProvider.sharedSettings().jsBundleURL(forBundleRoot: "index")
+#else
+  NativeUpdateReactNative.bundleURL() ?? Bundle.main.url(forResource: "main", withExtension: "jsbundle")
+#endif
+}
+```
+
 ## Utilisation depuis JavaScript
 
 ```ts
@@ -84,6 +111,8 @@ npx native-update deploy ./out --app com.example.app --version 1.0.1 --min-nativ
 ```
 
 Réglez `--min-native` sur la version de l’application avec laquelle le bundle a été construit. Un bundle JavaScript ne peut appeler que les modules natifs présents dans son binaire : toute version ajoutant ou modifiant du code natif doit passer par la boutique.
+
+Pour iOS, générez le bundle avec `--platform ios --bundle-output out/main.jsbundle` et compilez-le avec `node_modules/hermes-compiler/hermesc/osx-bin/hermesc`. Un bundle Hermes ne fonctionne que sur la plateforme pour laquelle il a été compilé : donnez à chaque plateforme sa propre app Native Update (avec sa propre clé `nu_app_`) et déployez-y le bundle de cette plateforme.
 
 ## Garanties
 

@@ -4,7 +4,7 @@ title: "React Native"
 description: "native-update-react-native کے ساتھ React Native 0.80+ ایپس میں دستخط شدہ JavaScript بنڈل OTA اپ ڈیٹس اور خرابی پر واپسی، نیز Google Play کی in-app update اور review سہولتیں۔"
 keywords: [react native ota, react native code push alternative, react native bundle update, hermes ota update, native-update-react-native]
 last_update:
-  date: 2026-11-20
+  date: 2026-12-18
   author: Native Update team
 ---
 
@@ -14,10 +14,10 @@ last_update:
 
 | پیکیج | `native-update-react-native` |
 |---|---|
-| ورژن | 1.2.0 |
+| ورژن | 1.4.0 |
 | React Native | 0.80 یا نیا، New Architecture (TurboModule) |
 | Android | minSdk 26 |
-| iOS | ابھی نہیں؛ پیکیج صرف Android پر link ہوتا ہے |
+| iOS | 16.0، CocoaPods کے ذریعے |
 
 ## تنصیب
 
@@ -53,6 +53,33 @@ class MainApplication : Application(), ReactApplication {
 }
 ```
 
+iOS پر پیکیج کو iOS 16 چاہیے۔ 0.88 کا ٹیمپلیٹ 15.1 سے شروع ہوتا ہے، اس لیے دونوں بڑھائیں: `Podfile` میں `platform :ios, '16.0'` اور Xcode میں ایپ ٹارگٹ کا Minimum Deployments۔ SDK کو `AppDelegate` میں شروع کریں، release builds میں `bundleURL()` سے فعال بنڈل لوٹائیں، پھر `pod install` چلائیں:
+
+```swift
+// ios/<App>/AppDelegate.swift
+import native_update_react_native
+
+func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: …) -> Bool {
+  NativeUpdateReactNative.initialize(
+    try! NativeUpdateConfig.Builder(
+      serverUrl: "https://nativeupdatebe.aoneahsan.com/api",
+      apiKey: Secrets.nuApiKey,      // the app's nu_app_ key
+      publicKey: Secrets.nuPublicKey // verifies every bundle
+    ).build()
+  )
+  return true
+}
+
+// ios/<App>/SceneDelegate.swift, the React Native factory delegate in the 0.88 template
+override func bundleURL() -> URL? {
+#if DEBUG
+  RCTBundleURLProvider.sharedSettings().jsBundleURL(forBundleRoot: "index")
+#else
+  NativeUpdateReactNative.bundleURL() ?? Bundle.main.url(forResource: "main", withExtension: "jsbundle")
+#endif
+}
+```
+
 ## JavaScript سے استعمال
 
 ```ts
@@ -83,6 +110,8 @@ npx native-update deploy ./out --app 550e8400-e29b-41d4-a716-446655440000 --vers
 ```
 
 `--min-native` میں وہ ایپ ورژن دیں جس کے لیے بنڈل بنایا گیا تھا۔ JavaScript بنڈل صرف اپنی binary کے native modules کال کر سکتا ہے؛ native code شامل یا تبدیل کرنے والی ریلیز اسٹور سے جاری ہوگی۔
+
+iOS کے لیے `--platform ios --bundle-output out/main.jsbundle` سے بنڈل بنائیں اور `node_modules/hermes-compiler/hermesc/osx-bin/hermesc` سے compile کریں۔ Hermes بنڈل صرف اسی پلیٹ فارم پر چلتا ہے جس کے لیے بنا ہو، اس لیے ہر پلیٹ فارم کو اپنی Native Update ایپ (اپنی `nu_app_` key) دیں اور ہر پلیٹ فارم کا بنڈل اسی کی ایپ پر deploy کریں۔
 
 ## کیا یقینی بنایا جاتا ہے
 

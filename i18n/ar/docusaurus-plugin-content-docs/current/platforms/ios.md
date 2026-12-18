@@ -4,7 +4,7 @@ title: دليل منصة iOS
 description: إعداد Native Update في تطبيق Capacitor على iOS، بما يشمل Info.plist والمهام الخلفية وATS وبيان الخصوصية ومراجعات المتجر والتحقق على الجهاز.
 keywords: [Native Update iOS, Capacitor OTA, BGTaskScheduler, SKStoreReviewController, تحديثات iOS الخلفية]
 last_update:
-  date: 2026-12-01
+  date: 2026-12-18
   author: Native Update team
 ---
 
@@ -16,9 +16,9 @@ last_update:
 
 ## هدف النشر والاعتماديات
 
-تطلب `NativeUpdate.podspec` القيمة `ios.deployment_target = '16.0'`. ينبغي أن يطابقها ملف `ios/App/Podfile` في التطبيق المضيف أو يتجاوزها. تحقق من بناء iOS على جهاز Mac قبل إصدار النسخة الأصلية المحدّثة.
+تطلب `NativeUpdate.podspec` القيمة `ios.deployment_target = '16.0'`. ينبغي أن يطابقها ملف `ios/App/Podfile` في التطبيق المضيف أو يتجاوزها. اختُبر الإصدار 5.2.0 على محاكي iOS؛ جرّب تطبيقك المحدَّث على جهاز فعلي قبل إصداره.
 
-لا تجلب الإضافة حزم Swift أو Pods خارجية خاصة بها. يعمل مسارا Swift Package Manager (`File → Add Package Dependencies` في Xcode 15 أو أحدث) وCocoaPods القديم. يفضّل Capacitor 9 مسار SPM، وتدعم الإضافة كليهما. مع SPM:
+تعتمد الإضافة على حزمة واحدة هي [ZIPFoundation](https://github.com/weichsel/ZIPFoundation) 0.9 لفك ضغط الحزم، ويجلبها SPM أو CocoaPods تلقائيًا. يعمل مسارا Swift Package Manager (`File → Add Package Dependencies` في Xcode 15 أو أحدث) وCocoaPods القديم. يفضّل Capacitor 9 مسار SPM، وتدعم الإضافة كليهما. مع SPM:
 
 ```
 File → Add Package Dependencies → choose the `native-update` package
@@ -79,7 +79,7 @@ pod install
 
 ## بيان الخصوصية (iOS 17.4 أو أحدث)
 
-تطلب Apple بيان خصوصية يعلن استخدام واجهات API التي تتطلب سببًا محددًا. لا تتضمن شجرة مصدر Native Update الحالية ملف `PrivacyInfo.xcprivacy` منفصلًا؛ افحص تقرير خصوصية التطبيق المبني وأدرج استخدام SDK في بيان التطبيق المضيف قبل إرساله إلى App Store. راجع [توثيق Apple لبيانات الخصوصية](https://developer.apple.com/documentation/bundleresources/privacy-manifest-files).
+تطلب Apple بيان خصوصية يعلن استخدام واجهات API التي تتطلب سببًا محددًا. بدءًا من 5.2.0 تحمل الإضافة ملف `PrivacyInfo.xcprivacy` الخاص بها مع البندين أدناه، ويضيفه Xcode إلى تقرير خصوصية التطبيق. أما التطبيق الذي يستخدم إصدارًا أقدم فيعلنهما في بيانه الخاص. راجع [توثيق Apple لبيانات الخصوصية](https://developer.apple.com/documentation/bundleresources/privacy-manifest-files).
 
 تستخدم شيفرة iOS فئتين تنطبقان على هذا المثال:
 
@@ -121,7 +121,7 @@ pod install
 
 ## حدود عرض SKStoreReviewController
 
-تستدعي `requestReview()` في الإضافة الدالة `SKStoreReviewController.requestReview(in:)`. الحد الموثق من Apple هو 3 مرات عرض للمستخدم خلال 365 يومًا لكل تطبيق. يطبّق iOS هذا الحد بنفسه؛ وقد لا يعرض الطلب الرابع أو ما بعده شيئًا.
+تستدعي `requestReview()` في الإضافة الدالة `AppStore.requestReview(in:)`. الحد الموثق من Apple هو 3 مرات عرض للمستخدم خلال 365 يومًا لكل تطبيق. يطبّق iOS هذا الحد بنفسه؛ وقد لا يعرض الطلب الرابع أو ما بعده شيئًا.
 
 تضيف الإضافة شروطًا قابلة للضبط عبر `AppReviewConfig`:
 

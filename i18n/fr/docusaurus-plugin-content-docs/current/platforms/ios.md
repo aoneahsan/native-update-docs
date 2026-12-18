@@ -4,7 +4,7 @@ title: Guide iOS
 description: "Intégrer native-update à une application Capacitor iOS : Info.plist, BGTaskScheduler, modes d’arrière-plan, ATS, confidentialité, avis et règles de l’App Store."
 keywords: [native-update iOS, OTA Capacitor, BGTaskScheduler, SKStoreReviewController, Background App Refresh, règles App Store]
 last_update:
-  date: 2026-12-01
+  date: 2026-12-18
   author: Native Update team
 ---
 
@@ -14,9 +14,9 @@ Sur iOS, `native-update` est un plugin Capacitor écrit en Swift, appelé depuis
 
 ## Version iOS et dépendances
 
-Le `NativeUpdate.podspec` impose `ios.deployment_target = '16.0'`. Le `ios/App/Podfile` de votre application doit viser iOS 16 ou plus. Vérifiez le build sur Mac avant de publier un nouveau binaire.
+Le `NativeUpdate.podspec` impose `ios.deployment_target = '16.0'`. Le `ios/App/Podfile` de votre application doit viser iOS 16 ou plus. La version 5.2.0 est testée sur le simulateur iOS ; essayez votre application mise à jour sur un appareil avant de la publier.
 
-Le plugin n’ajoute pas de package Swift ou de pod tiers. Il peut être intégré avec Swift Package Manager ou CocoaPods ; utilisez une seule méthode pour `native-update` dans votre projet.
+Le plugin dépend d’un seul package, [ZIPFoundation](https://github.com/weichsel/ZIPFoundation) 0.9, qui décompresse les bundles ; SPM et CocoaPods le récupèrent pour vous. Il peut être intégré avec Swift Package Manager ou CocoaPods ; utilisez une seule méthode pour `native-update` dans votre projet.
 
 Avec SPM :
 
@@ -79,7 +79,7 @@ Le téléchargement utilise `URLSession` et HTTPS. App Transport Security (ATS) 
 
 ## Manifeste de confidentialité
 
-Apple exige un manifeste qui déclare l’usage de certaines API à justification obligatoire. L’arborescence actuelle de Native Update ne contient pas de `PrivacyInfo.xcprivacy` distinct. Avant soumission, examinez le rapport de confidentialité du build et incluez l’usage du SDK dans le manifeste de l’application hôte. Voir la [documentation Apple](https://developer.apple.com/documentation/bundleresources/privacy-manifest-files).
+Apple exige un manifeste qui déclare l’usage de certaines API à justification obligatoire. Depuis la 5.2.0, le plugin fournit son propre `PrivacyInfo.xcprivacy` avec les deux entrées ci-dessous, et Xcode l’ajoute au rapport de confidentialité de l’application. Une application sur une version antérieure les déclare dans son propre manifeste. Voir la [documentation Apple](https://developer.apple.com/documentation/bundleresources/privacy-manifest-files).
 
 Le code iOS utilise notamment :
 
@@ -120,7 +120,7 @@ Examinez aussi les autres SDK de l’application. Validez l’archive finale ave
 
 ## Limites de SKStoreReviewController
 
-`requestReview()` appelle `SKStoreReviewController.requestReview(in:)`. Apple documente au plus trois affichages par personne et par application sur une période de 365 jours. iOS applique sa propre limite et peut ignorer une demande supplémentaire sans erreur.
+`requestReview()` appelle `AppStore.requestReview(in:)`. Apple documente au plus trois affichages par personne et par application sur une période de 365 jours. iOS applique sa propre limite et peut ignorer une demande supplémentaire sans erreur.
 
 Le plugin ajoute ses limites locales via `AppReviewConfig` :
 

@@ -4,7 +4,7 @@ title: Flutter
 description: 通过 pub.dev 的 native_update 包，为 Flutter 应用提供带签名与回滚的 OTA 资源更新、侧载 Android 构建的 Dart 代码更新，以及 Google Play 应用内更新与评价。
 keywords: [flutter ota, flutter 资源更新, flutter code push, flutter dart 代码更新, flutter 应用内更新, native_update pub.dev]
 last_update:
-  date: 2026-11-20
+  date: 2026-12-18
   author: Native Update team
 ---
 
@@ -17,15 +17,15 @@ last_update:
 | 项目 | 要求 |
 |---|---|
 | 软件包 | `native_update` |
-| 版本 | 1.2.0 |
+| 版本 | 1.4.0 |
 | Android | minSdk 26；完整支持 |
-| iOS | 目前仅基础支持：应用内评价可用，资源更新返回 `UNAVAILABLE_ON_IOS` |
+| iOS | 16.0：资源更新、回滚、差量下载、最低版本和应用内评价。Dart 代码更新仍只支持 Android |
 
 ## 安装
 
 ```yaml
 dependencies:
-  native_update: ^1.2.0
+  native_update: ^1.4.0
 ```
 
 将 Android 应用的 `minSdk` 设为 26 或以上。插件自身会声明 INTERNET 权限。

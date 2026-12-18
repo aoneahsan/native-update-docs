@@ -4,7 +4,7 @@ title: iOS Platform Guide
 description: Everything you need to wire native-update into an iOS Capacitor app — Info.plist keys, BGTaskScheduler permitted identifiers, background mode capabilities, ATS exceptions, SKStoreReviewController throttling, keychain usage, App Store Review guideline compliance, privacy manifest entries.
 keywords: [native-update ios, capacitor ios ota, bgtaskscheduler permitted identifiers, skstorereviewcontroller throttling, ios background app refresh native update, app store review guidelines ota]
 last_update:
-  date: 2026-12-01
+  date: 2026-12-18
   author: Native Update team
 ---
 
@@ -16,9 +16,9 @@ The work breaks into five areas: deployment target and Capacitor version, Info.p
 
 ## Deployment target and dependencies
 
-The plugin's `NativeUpdate.podspec` requires `ios.deployment_target = '16.0'`. Your host app's `ios/App/Podfile` should match or exceed this. Validate the iOS build on a Mac before releasing the upgraded native shell.
+The plugin's `NativeUpdate.podspec` requires `ios.deployment_target = '16.0'`. Your host app's `ios/App/Podfile` should match or exceed this. Version 5.2.0 is tested on the iOS Simulator; check your upgraded app on a device before you release it.
 
-The plugin pulls no third-party Swift packages or pods of its own. The Swift Package Manager path (`File → Add Package Dependencies` in Xcode 15+) and the legacy CocoaPods path both work. Capacitor 9 prefers SPM; the plugin supports both. For SPM:
+The plugin depends on one package, [ZIPFoundation](https://github.com/weichsel/ZIPFoundation) 0.9, which unpacks bundles; SPM and CocoaPods fetch it for you. The Swift Package Manager path (`File → Add Package Dependencies` in Xcode 15+) and the legacy CocoaPods path both work. Capacitor 9 prefers SPM; the plugin supports both. For SPM:
 
 ```
 File → Add Package Dependencies → choose the `native-update` package
@@ -79,7 +79,7 @@ The plugin uses `SKStoreReviewController` for in-app reviews; the system handles
 
 ## Privacy manifest (iOS 17.4+)
 
-Apple requires a privacy manifest that declares use of required-reason APIs. The current Native Update source tree does not include a separate `PrivacyInfo.xcprivacy`; check the built app's privacy report and include the SDK's use in the host app's manifest before App Store submission. See [Apple's privacy manifest documentation](https://developer.apple.com/documentation/bundleresources/privacy-manifest-files).
+Apple requires a privacy manifest that declares use of required-reason APIs. From 5.2.0 the plugin ships its own `PrivacyInfo.xcprivacy` with the two entries below, and Xcode adds it to the app's privacy report. An app on an earlier version declares them in its own manifest. See [Apple's privacy manifest documentation](https://developer.apple.com/documentation/bundleresources/privacy-manifest-files).
 
 The iOS source uses two required-reason API categories relevant to this example:
 
@@ -121,7 +121,7 @@ Review the app and every included SDK for additional required-reason APIs. Use X
 
 ## SKStoreReviewController throttling
 
-The plugin's `requestReview()` calls `SKStoreReviewController.requestReview(in:)`. Apple's documented limit is 3 prompts per user per 365-day window per app. iOS itself enforces this — your code can call `requestReview()` as often as you like; iOS will silently no-op the 4th+ call.
+The plugin's `requestReview()` calls `AppStore.requestReview(in:)`. Apple's documented limit is 3 prompts per user per 365-day window per app. iOS itself enforces this — your code can call `requestReview()` as often as you like; iOS will silently no-op the 4th+ call.
 
 The plugin layers its own throttling on top, configurable via `AppReviewConfig`:
 

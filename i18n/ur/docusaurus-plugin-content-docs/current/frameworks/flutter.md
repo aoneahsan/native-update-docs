@@ -4,7 +4,7 @@ title: "Flutter"
 description: "pub.dev کے native_update پیکیج سے Flutter ایپس میں دستخط شدہ asset OTA اپ ڈیٹس اور خرابی پر واپسی، sideloaded Android builds کے لیے Dart code updates، اور Google Play in-app update و review۔"
 keywords: [flutter ota, flutter asset updates, flutter code push, flutter dart code update, flutter in-app update, native_update pub.dev]
 last_update:
-  date: 2026-11-20
+  date: 2026-12-18
   author: Native Update team
 ---
 
@@ -16,15 +16,15 @@ last_update:
 
 | پیکیج | `native_update` |
 |---|---|
-| ورژن | 1.2.0 |
+| ورژن | 1.4.0 |
 | Android | minSdk 26؛ مکمل معاونت |
-| iOS | صرف بنیاد؛ in-app review چلتا ہے، asset updates فی الحال `UNAVAILABLE_ON_IOS` دیتی ہیں |
+| iOS | 16.0: asset updates، rollback، delta ڈاؤن لوڈ، کم از کم ورژن اور in-app review۔ Dart کوڈ اپڈیٹس صرف Android پر رہتی ہیں |
 
 ## تنصیب
 
 ```yaml
 dependencies:
-  native_update: ^1.2.0
+  native_update: ^1.4.0
 ```
 
 Android ایپ کا `minSdk` کم از کم 26 رکھیں۔ پلگ اِن خود INTERNET permission درج کرتا ہے۔
