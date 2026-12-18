@@ -8,11 +8,12 @@ yarn add native-update
 
 ## Core Concepts
 
-Native Update provides four main feature areas:
+Native Update provides five main feature areas:
 1. **Live Updates (OTA)** - Deploy JS/HTML/CSS updates without app store approval
 2. **App Updates** - Native app store update management (Google Play, App Store)
 3. **App Reviews** - In-app review prompts
 4. **Background Update** - Scheduled native availability checks and optional notifications
+5. **Update Floor** - The lowest version each platform still accepts; below it the app updates itself, then shows a notice, and in block mode a full-screen block
 
 ## Quick Start
 
@@ -95,6 +96,32 @@ if (eligibility.canRequest) {
 }
 ```
 
+### Update Floor (layer 3)
+
+```typescript
+import { NativeUpdate } from 'native-update';
+
+// Listen first: every check, the end of the first run's wait and a dismissed notice arrive here.
+await NativeUpdate.addListener('updateFloorChanged', (status) => {
+  // status.verdict: 'allow' | 'wait' | 'notice' | 'block'
+  if (status.verdict === 'block') showUpdateRequired(status); // full screen, role="alertdialog", no close, no back
+  else if (status.verdict === 'notice' && !status.noticeDismissed) showNotice(status.startsLeft);
+});
+
+// After the first paint of each cold start, and on resume. Never on a timer; a resume never counts as a start.
+await NativeUpdate.checkUpdateFloor({ trigger: 'cold-start' });
+document.addEventListener('visibilitychange', () => {
+  if (document.visibilityState === 'visible') void NativeUpdate.checkUpdateFloor({ trigger: 'resume' });
+});
+
+// The notice's and the block's one action: opens the store page.
+await NativeUpdate.updateFloorNow();
+// The notice's second action: hides it until the next start.
+await NativeUpdate.dismissUpdateFloorNotice();
+```
+
+The floor is set per app and platform on the server (`npx native-update floor set <app> --platform android --min-version 1.16.0`). Web always gets `allow`. Below the floor the plugin runs Play's immediate update and an OTA check by itself, waits up to `firstRunWaitMinutes` (10) on the first run, then reports `notice` with `startsLeft`; at `graceStarts` (3) counted starts `mode: 'block'` reports `block`. For a Tauri window or a browser extension, import `createUpdateFloor` from `native-update/update-floor` (no Capacitor import) with `tauriUpdateStep` / `extensionUpdateStep`; extensions count `extensionGraceDays` (7) instead of starts. Wire format: `docs/protocol/CLIENT-PROTOCOL.md` section 6.
+
 ## API Reference
 
 ### Live Update Methods
@@ -130,6 +157,16 @@ if (eligibility.canRequest) {
 |--------|-------------|---------|
 | `requestReview()` | Request in-app review | `Promise<ReviewResult>` |
 | `canRequestReview()` | Check review eligibility | `Promise<CanRequestReviewResult>` |
+
+### Update Floor Methods
+
+| Method | Description | Returns |
+|--------|-------------|---------|
+| `checkUpdateFloor({ trigger })` | Read the floor and decide; `trigger` is `cold-start` or `resume` | `Promise<UpdateFloorStatus>` |
+| `getUpdateFloorStatus()` | The last decision, without a request | `Promise<UpdateFloorStatus>` |
+| `dismissUpdateFloorNotice()` | Hide the notice until the next start (never the block) | `Promise<UpdateFloorStatus>` |
+| `updateFloorNow()` | Open the store page for the update | `Promise<UpdateFloorActionResult>` |
+| `resetUpdateFloor()` | Forget the stored floor state (testing) | `Promise<void>` |
 
 ## Configuration Options
 
@@ -178,6 +215,7 @@ Available events (see `src/definitions.ts` for payload types):
 | `appUpdateStateChanged` / `appUpdateProgress` | Native app-store update state/progress changes |
 | `appUpdateAvailable` / `appUpdateReady` / `appUpdateFailed` | App-store update lifecycle |
 | `appUpdateNotificationClicked` / `appUpdateInstallClicked` | User interacted with an app-update notification |
+| `updateFloorChanged` | The update floor decided again (`UpdateFloorStatus`: `verdict`, `startsLeft`, `daysLeft`, `noticeDismissed`, …) |
 
 ```typescript
 import { NativeUpdate } from 'native-update';
@@ -244,6 +282,8 @@ Response — `200` with `available: false` when there is no update, `200` with:
 ```
 
 `downloadUrl` must be an HTTPS URL that returns the bundle zip.
+
+The update floor adds three device routes on the same key: `GET /v1/update-floor?platform=` answering `{"floor": {...}}` or `{"floor": null}`, and `POST /v1/update-floor/reports` and `/v1/update-floor/recovered`. A server without them leaves every app at `allow`. Shapes: `docs/protocol/CLIENT-PROTOCOL.md` section 6.
 
 ## Lock your API key to your clients (restrictions)
 
@@ -387,6 +427,7 @@ curl -H "Authorization: Bearer $NATIVE_UPDATE_TOKEN" \
 | POST | `/apps/{app}/builds/{build}/promote` | Copy into another channel (`target_channel`) |
 | PATCH | `/apps/{app}/builds/{build}/rollout` | Set `rollout_percentage` (0 halts) and/or `enabled` (pause/resume) |
 | DELETE | `/apps/{app}/builds/{build}` | Delete — needs the `builds.delete` permission |
+| GET · PUT | `/apps/{app}/update-floor` | Every platform's floor with its stuck devices · set one platform (`platform` + any of `min_version`, `min_version_code`, `mode`, `first_run_wait_minutes`, `grace_starts`, `extension_grace_days`, `store_url`; left out keeps, `null` clears) |
 | GET | `/jobs/{jobId}` | Status of queued work |
 
 Machine-readable spec (OpenAPI 3.1):
@@ -497,6 +538,12 @@ npx native-update builds promote 550e8400-e29b-41d4-a716-446655440000 42 --to pr
 npx native-update builds rollout 550e8400-e29b-41d4-a716-446655440000 42 --percent 10
 npx native-update builds status  550e8400-e29b-41d4-a716-446655440000 42 --set paused
 npx native-update jobs status 01hq2xk8... --wait
+
+# Update floor: the lowest version each platform still accepts
+npx native-update floor get 550e8400-e29b-41d4-a716-446655440000
+npx native-update floor set 550e8400-e29b-41d4-a716-446655440000 --platform android --min-version 1.16.0
+npx native-update floor set 550e8400-e29b-41d4-a716-446655440000 --platform android --mode block
+npx native-update floor set 550e8400-e29b-41d4-a716-446655440000 --platform android --clear
 ```
 
 ### Errors

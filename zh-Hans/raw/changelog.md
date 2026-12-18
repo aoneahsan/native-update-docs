@@ -5,6 +5,57 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 Entries labelled “development draft” were never published to npm. Published release dates below follow the npm registry, including the corrected 1.0.6, 1.0.7 and 1.4.0 dates.
 
+## [5.2.0] - 2026-12-18
+
+### Added
+
+- **iOS live updates are rebuilt and proven** on the iPhone 17 Simulator (iOS 26). They follow the same rules as
+  Android. A signed bundle applies and survives a cold start, and the active bundle is served before the first page
+  loads, so the built-in files never flash. Two unconfirmed cold starts roll back, an integrity failure rolls back at
+  once, a new App Store build retires older bundles, and `notifyAppReady()` prunes everything but the active bundle
+  and its rollback target. Bundles move to Application Support, excluded from backup; bundles from 5.1.0 and earlier
+  are migrated on first start.
+- **Swift Package Manager.** The package ships a `Package.swift`, which `npx cap add ios` uses on Capacitor 9.
+  CocoaPods (`NativeUpdate.podspec`) still works.
+- **Privacy manifest.** The iOS plugin declares its UserDefaults and file-timestamp use (`PrivacyInfo.xcprivacy`), as
+  App Store Connect requires.
+- **Native iOS SDK.** `NativeUpdateSDK` 1.4.0, a Swift package published from its own public repository
+  ([aoneahsan/native-update-ios](https://github.com/aoneahsan/native-update-ios)), brings signed asset updates, delta
+  patches and the update floor to native Swift apps (`sdk/ios/README.md`). Flutter (`native_update` 1.4.0) and React
+  Native (`native-update-react-native` 1.4.0) now work on iOS on the same Swift core.
+
+### Changed
+
+- iOS `configure()` with the same settings after an apply resolves instead of refusing, as on Android, so the new
+  bundle's start-up code runs. A different configuration is still refused until `reset()`.
+- iOS `requestReview()` uses `AppStore.requestReview(in:)` and answers `shown`/`displayed` and `allowed`/`canRequest`,
+  the same keys as Android.
+- iOS `getAppUpdateInfo()` answers `updateAvailable: false` when the app isn't listed in the device's storefront,
+  instead of failing. `openAppStore()` accepts only a numeric App Store id and opens `apps.apple.com` directly.
+- iOS background checks register only when the app's `Info.plist` permits the task id, so a missing entry no longer
+  crashes the app at launch.
+
+### Fixed
+
+- iOS errors now reach JavaScript with the right `code` and `message`. Before, the two were swapped in the App Store
+  update calls.
+- iOS `getLatest()` rejects with `NETWORK_ERROR` when the server can't be reached, as on Android (ISSUE-14).
+
+## [5.1.0] - 2026-12-14
+
+### Added
+
+- The update floor (update flow, layer 3): the lowest version each platform of an app still accepts, set on the server per app and platform (Android, iOS, desktop, extension). `checkUpdateFloor({ trigger })` reads it after the first paint on each cold start and on resume, only when online and never on a timer. Below the floor the plugin runs Play's immediate in-app update (Android) and an OTA check and apply through the usual verified path, waits up to 10 minutes on the first run, then reports a `notice` with the starts left. Once the update is required, `observe` mode keeps the notice and `block` mode reports `block`, which the app shows as a full-screen screen with one Update Now action. A web app always gets `allow`.
+- `getUpdateFloorStatus()`, `dismissUpdateFloorNotice()`, `updateFloorNow()`, `resetUpdateFloor()` and the `updateFloorChanged` event. `updateFloorNow()` opens the app's store page (the Play app or the App Store when the link is theirs).
+- When the update becomes required, the device sends one stuck report: its last 50 self-update attempts with result codes and timings, plugin, OS and device model, network type, installed and floor versions, and a random install id. After it updates, it sends one recovered ping. Neither carries personal data.
+- `native-update/update-floor`: the same client without Capacitor, for a Tauri window or a browser extension, with `extensionUpdateNow`, `extensionUpdateStep`, `tauriUpdateNow` and `tauriUpdateStep` (extensions count days, 7 by default, instead of starts). The pure `decideFloor()` is exported for other runtimes.
+- `native-update floor get <app>` and `native-update floor set <app> --platform <platform>` read and change an app's floor through the management API. Settings left out keep their value; a new minimum version gets its suggested version code.
+- The floor needs the backend release that serves `/v1/update-floor`. Against an older server every check answers `allow`, so nothing changes for an app until a floor is set.
+
+### Deprecated
+
+- native-update 4.x (Capacitor 8) gets security fixes only until 14 February 2027. After that it gets no releases; use native-update 5 with Capacitor 9.
+
 ## [5.0.4] - 2026-12-08
 
 ### Changed
@@ -52,6 +103,12 @@ Entries labelled “development draft” were never published to npm. Published 
 - Move the Android plugin to AGP 9.4.1, Gradle 9.8.2, compile SDK 37 and min SDK 26. AGP supplies Kotlin; AndroidX Core now uses `androidx.core:core` 1.19.1. R8 consumer rules remain included.
 - Set the iOS plugin deployment target to 16 and constrain its CocoaPods Capacitor dependency to major 9.
 - Release the same plugin under `native-update-capacitor` at 5.0.0. See `docs/MIGRATION.md` for the host-app steps.
+
+## [4.4.7] - 2026-12-04
+
+### Fixed
+
+- Capacitor 8 plugin peers now stay on the 8.x line. A clean npm install of the 4.4.x CLI no longer selects Capacitor 9 plugins and fails before the command starts (ISSUE-31).
 
 ## [4.4.6] - 2026-11-21
 
