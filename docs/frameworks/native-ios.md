@@ -19,21 +19,21 @@ app a code bundle. For code changes, ship an App Store release; the update floor
 
 | Package | `NativeUpdateSDK` (Swift Package Manager) |
 |---|---|
-| Version | 1.4.0, from repository tag `v5.2.0` |
+| Version | 1.4.0 |
 | iOS | 16.0, Swift 5.9 |
 | Dependencies | [ZIPFoundation](https://github.com/weichsel/ZIPFoundation) 0.9. CryptoKit, Security and URLSession come with the system. |
 
 ## Install
 
-In Xcode, choose **File → Add Package Dependencies**, enter `https://github.com/aoneahsan/native-update` and add
+In Xcode, choose **File → Add Package Dependencies**, enter `https://github.com/aoneahsan/native-update-ios` and add
 the `NativeUpdateSDK` library to your app target. In a `Package.swift`:
 
 ```swift
 dependencies: [
-    .package(url: "https://github.com/aoneahsan/native-update", from: "5.2.0"),
+    .package(url: "https://github.com/aoneahsan/native-update-ios", from: "1.4.0"),
 ],
 targets: [
-    .target(name: "App", dependencies: [.product(name: "NativeUpdateSDK", package: "native-update")]),
+    .target(name: "App", dependencies: [.product(name: "NativeUpdateSDK", package: "native-update-ios")]),
 ]
 ```
 
@@ -138,7 +138,7 @@ Set the floor in the dashboard or with `npx native-update floor set <app> --plat
 
 ## Sample app
 
-`sdk/ios/Example` in the repository is a SwiftUI app on this package: the active bundle, check, download for the
+`Example` in the repository is a SwiftUI app on this package: the active bundle, check, download for the
 next start or now, and the floor's notice and block.
 
 ## Error codes

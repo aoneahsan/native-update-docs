@@ -16,20 +16,20 @@ last_update:
 
 | پیکیج | `NativeUpdateSDK` (Swift Package Manager) |
 |---|---|
-| ورژن | 1.4.0، ریپوزٹری ٹیگ `v5.2.0` سے |
+| ورژن | 1.4.0 |
 | iOS | 16.0, Swift 5.9 |
 | Dependencies | [ZIPFoundation](https://github.com/weichsel/ZIPFoundation) 0.9۔ CryptoKit، Security اور URLSession سسٹم کے ساتھ آتے ہیں۔ |
 
 ## انسٹال کریں
 
-Xcode میں **File → Add Package Dependencies** چنیں، `https://github.com/aoneahsan/native-update` لکھیں اور `NativeUpdateSDK` لائبریری اپنی ایپ کے ٹارگٹ میں شامل کریں۔ `Package.swift` میں:
+Xcode میں **File → Add Package Dependencies** چنیں، `https://github.com/aoneahsan/native-update-ios` لکھیں اور `NativeUpdateSDK` لائبریری اپنی ایپ کے ٹارگٹ میں شامل کریں۔ `Package.swift` میں:
 
 ```swift
 dependencies: [
-    .package(url: "https://github.com/aoneahsan/native-update", from: "5.2.0"),
+    .package(url: "https://github.com/aoneahsan/native-update-ios", from: "1.4.0"),
 ],
 targets: [
-    .target(name: "App", dependencies: [.product(name: "NativeUpdateSDK", package: "native-update")]),
+    .target(name: "App", dependencies: [.product(name: "NativeUpdateSDK", package: "native-update-ios")]),
 ]
 ```
 
@@ -120,7 +120,7 @@ default: break
 
 ## نمونہ ایپ
 
-ریپوزٹری میں `sdk/ios/Example` اس پیکیج پر بنی SwiftUI ایپ ہے: فعال بنڈل، چیک، اگلے start یا ابھی کے لیے ڈاؤن لوڈ، اور کم از کم ورژن کا نوٹس اور block۔
+ریپوزٹری میں `Example` اس پیکیج پر بنی SwiftUI ایپ ہے: فعال بنڈل، چیک، اگلے start یا ابھی کے لیے ڈاؤن لوڈ، اور کم از کم ورژن کا نوٹس اور block۔
 
 ## ایرر کوڈز
 

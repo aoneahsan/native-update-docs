@@ -16,20 +16,20 @@ last_update:
 
 | الحزمة | `NativeUpdateSDK` (Swift Package Manager) |
 |---|---|
-| الإصدار | 1.4.0، من الوسم `v5.2.0` في المستودع |
+| الإصدار | 1.4.0 |
 | iOS | 16.0, Swift 5.9 |
 | الاعتماديات | [ZIPFoundation](https://github.com/weichsel/ZIPFoundation) 0.9. ويوفر النظام CryptoKit وSecurity وURLSession. |
 
 ## التثبيت
 
-في Xcode اختر **File → Add Package Dependencies**، وأدخل `https://github.com/aoneahsan/native-update`، ثم أضف مكتبة `NativeUpdateSDK` إلى هدف تطبيقك. وفي `Package.swift`:
+في Xcode اختر **File → Add Package Dependencies**، وأدخل `https://github.com/aoneahsan/native-update-ios`، ثم أضف مكتبة `NativeUpdateSDK` إلى هدف تطبيقك. وفي `Package.swift`:
 
 ```swift
 dependencies: [
-    .package(url: "https://github.com/aoneahsan/native-update", from: "5.2.0"),
+    .package(url: "https://github.com/aoneahsan/native-update-ios", from: "1.4.0"),
 ],
 targets: [
-    .target(name: "App", dependencies: [.product(name: "NativeUpdateSDK", package: "native-update")]),
+    .target(name: "App", dependencies: [.product(name: "NativeUpdateSDK", package: "native-update-ios")]),
 ]
 ```
 
@@ -120,7 +120,7 @@ default: break
 
 ## التطبيق النموذجي
 
-`sdk/ios/Example` في المستودع تطبيق SwiftUI مبني على هذه الحزمة: الحزمة النشطة، والفحص، والتنزيل للتشغيل التالي أو فورًا، وإشعار الحد الأدنى للإصدار وحظره.
+`Example` في المستودع تطبيق SwiftUI مبني على هذه الحزمة: الحزمة النشطة، والفحص، والتنزيل للتشغيل التالي أو فورًا، وإشعار الحد الأدنى للإصدار وحظره.
 
 ## رموز الأخطاء
 

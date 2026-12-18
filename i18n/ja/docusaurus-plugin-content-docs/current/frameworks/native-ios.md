@@ -16,20 +16,20 @@ last_update:
 
 | パッケージ | `NativeUpdateSDK` (Swift Package Manager) |
 |---|---|
-| バージョン | 1.4.0（リポジトリのタグ`v5.2.0`） |
+| バージョン | 1.4.0 |
 | iOS | 16.0, Swift 5.9 |
 | 依存パッケージ | [ZIPFoundation](https://github.com/weichsel/ZIPFoundation) 0.9。CryptoKit、Security、URLSessionはシステムに含まれます。 |
 
 ## インストール
 
-Xcodeで**File → Add Package Dependencies**を選び、`https://github.com/aoneahsan/native-update`を入力して、`NativeUpdateSDK`ライブラリをアプリのターゲットに追加します。`Package.swift`の場合：
+Xcodeで**File → Add Package Dependencies**を選び、`https://github.com/aoneahsan/native-update-ios`を入力して、`NativeUpdateSDK`ライブラリをアプリのターゲットに追加します。`Package.swift`の場合：
 
 ```swift
 dependencies: [
-    .package(url: "https://github.com/aoneahsan/native-update", from: "5.2.0"),
+    .package(url: "https://github.com/aoneahsan/native-update-ios", from: "1.4.0"),
 ],
 targets: [
-    .target(name: "App", dependencies: [.product(name: "NativeUpdateSDK", package: "native-update")]),
+    .target(name: "App", dependencies: [.product(name: "NativeUpdateSDK", package: "native-update-ios")]),
 ]
 ```
 
@@ -120,7 +120,7 @@ default: break
 
 ## サンプルアプリ
 
-リポジトリの`sdk/ios/Example`は、このパッケージを使ったSwiftUIアプリです。有効なバンドル、確認、次回起動時または即時のダウンロード、最低バージョンの通知とブロックを試せます。
+リポジトリの`Example`は、このパッケージを使ったSwiftUIアプリです。有効なバンドル、確認、次回起動時または即時のダウンロード、最低バージョンの通知とブロックを試せます。
 
 ## エラーコード
 

@@ -16,20 +16,20 @@ last_update:
 
 | Пакет | `NativeUpdateSDK` (Swift Package Manager) |
 |---|---|
-| Версия | 1.4.0, из тега репозитория `v5.2.0` |
+| Версия | 1.4.0 |
 | iOS | 16.0, Swift 5.9 |
 | Зависимости | [ZIPFoundation](https://github.com/weichsel/ZIPFoundation) 0.9. CryptoKit, Security и URLSession входят в систему. |
 
 ## Установка
 
-В Xcode выберите **File → Add Package Dependencies**, введите `https://github.com/aoneahsan/native-update` и добавьте библиотеку `NativeUpdateSDK` в таргет приложения. В `Package.swift`:
+В Xcode выберите **File → Add Package Dependencies**, введите `https://github.com/aoneahsan/native-update-ios` и добавьте библиотеку `NativeUpdateSDK` в таргет приложения. В `Package.swift`:
 
 ```swift
 dependencies: [
-    .package(url: "https://github.com/aoneahsan/native-update", from: "5.2.0"),
+    .package(url: "https://github.com/aoneahsan/native-update-ios", from: "1.4.0"),
 ],
 targets: [
-    .target(name: "App", dependencies: [.product(name: "NativeUpdateSDK", package: "native-update")]),
+    .target(name: "App", dependencies: [.product(name: "NativeUpdateSDK", package: "native-update-ios")]),
 ]
 ```
 
@@ -120,7 +120,7 @@ default: break
 
 ## Пример приложения
 
-`sdk/ios/Example` в репозитории — приложение на SwiftUI с этим пакетом: активный пакет, проверка, загрузка к следующему запуску или сразу, уведомление и блокировка минимальной версии.
+`Example` в репозитории — приложение на SwiftUI с этим пакетом: активный пакет, проверка, загрузка к следующему запуску или сразу, уведомление и блокировка минимальной версии.
 
 ## Коды ошибок
 

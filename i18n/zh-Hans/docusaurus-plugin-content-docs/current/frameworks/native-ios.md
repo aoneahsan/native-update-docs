@@ -16,20 +16,20 @@ last_update:
 
 | 包 | `NativeUpdateSDK` (Swift Package Manager) |
 |---|---|
-| 版本 | 1.4.0，来自仓库标签 `v5.2.0` |
+| 版本 | 1.4.0 |
 | iOS | 16.0, Swift 5.9 |
 | 依赖 | [ZIPFoundation](https://github.com/weichsel/ZIPFoundation) 0.9。CryptoKit、Security 和 URLSession 由系统提供。 |
 
 ## 安装
 
-在 Xcode 中选择 **File → Add Package Dependencies**，输入 `https://github.com/aoneahsan/native-update`，把 `NativeUpdateSDK` 库加到应用目标。在 `Package.swift` 中：
+在 Xcode 中选择 **File → Add Package Dependencies**，输入 `https://github.com/aoneahsan/native-update-ios`，把 `NativeUpdateSDK` 库加到应用目标。在 `Package.swift` 中：
 
 ```swift
 dependencies: [
-    .package(url: "https://github.com/aoneahsan/native-update", from: "5.2.0"),
+    .package(url: "https://github.com/aoneahsan/native-update-ios", from: "1.4.0"),
 ],
 targets: [
-    .target(name: "App", dependencies: [.product(name: "NativeUpdateSDK", package: "native-update")]),
+    .target(name: "App", dependencies: [.product(name: "NativeUpdateSDK", package: "native-update-ios")]),
 ]
 ```
 
@@ -120,7 +120,7 @@ default: break
 
 ## 示例应用
 
-仓库中的 `sdk/ios/Example` 是基于此包的 SwiftUI 应用：显示当前包、检查、下次启动或立即生效的下载，以及最低版本的提示和阻止。
+仓库中的 `Example` 是基于此包的 SwiftUI 应用：显示当前包、检查、下次启动或立即生效的下载，以及最低版本的提示和阻止。
 
 ## 错误码
 

@@ -16,20 +16,20 @@ last_update:
 
 | Pacote | `NativeUpdateSDK` (Swift Package Manager) |
 |---|---|
-| Versão | 1.4.0, a partir da tag `v5.2.0` do repositório |
+| Versão | 1.4.0 |
 | iOS | 16.0, Swift 5.9 |
 | Dependências | [ZIPFoundation](https://github.com/weichsel/ZIPFoundation) 0.9. CryptoKit, Security e URLSession já vêm com o sistema. |
 
 ## Instalação
 
-No Xcode, escolha **File → Add Package Dependencies**, digite `https://github.com/aoneahsan/native-update` e adicione a biblioteca `NativeUpdateSDK` ao target do app. Em um `Package.swift`:
+No Xcode, escolha **File → Add Package Dependencies**, digite `https://github.com/aoneahsan/native-update-ios` e adicione a biblioteca `NativeUpdateSDK` ao target do app. Em um `Package.swift`:
 
 ```swift
 dependencies: [
-    .package(url: "https://github.com/aoneahsan/native-update", from: "5.2.0"),
+    .package(url: "https://github.com/aoneahsan/native-update-ios", from: "1.4.0"),
 ],
 targets: [
-    .target(name: "App", dependencies: [.product(name: "NativeUpdateSDK", package: "native-update")]),
+    .target(name: "App", dependencies: [.product(name: "NativeUpdateSDK", package: "native-update-ios")]),
 ]
 ```
 
@@ -120,7 +120,7 @@ Defina a versão mínima no painel ou com `npx native-update floor set <app> --p
 
 ## App de exemplo
 
-`sdk/ios/Example`, no repositório, é um app SwiftUI feito com este pacote: o pacote ativo, a verificação, o download para a próxima inicialização ou para agora, e o aviso e o bloqueio da versão mínima.
+`Example`, no repositório, é um app SwiftUI feito com este pacote: o pacote ativo, a verificação, o download para a próxima inicialização ou para agora, e o aviso e o bloqueio da versão mínima.
 
 ## Códigos de erro
 
