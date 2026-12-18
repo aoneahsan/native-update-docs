@@ -120,13 +120,13 @@
         "status": "yes"
       },
       "react-native": {
-        "status": "partial"
+        "status": "yes"
       },
       "flutter": {
         "status": "partial"
       },
       "native-android-ios": {
-        "status": "partial"
+        "status": "yes"
       },
       "free-plan": {
         "status": "yes"
