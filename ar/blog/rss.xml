@@ -4,11 +4,225 @@
         <title>Native Update releases</title>
         <link>https://nativeupdate-docs.aoneahsan.com/ar/blog/</link>
         <description>Release notes for each published version of native-update, newest first.</description>
-        <lastBuildDate>Wed, 21 Oct 2026 00:00:00 GMT</lastBuildDate>
+        <lastBuildDate>Mon, 14 Dec 2026 00:00:00 GMT</lastBuildDate>
         <docs>https://validator.w3.org/feed/docs/rss2.html</docs>
         <generator>https://github.com/jpmonette/feed</generator>
         <language>en-US</language>
         <copyright>Copyright © 2026 Native Update.</copyright>
+        <item>
+            <title><![CDATA[Native Update 5.1.0]]></title>
+            <link>https://nativeupdate-docs.aoneahsan.com/ar/blog/native-update-5-1-0/</link>
+            <guid>https://nativeupdate-docs.aoneahsan.com/ar/blog/native-update-5-1-0/</guid>
+            <pubDate>Mon, 14 Dec 2026 00:00:00 GMT</pubDate>
+            <description><![CDATA[ملاحظات إصدار Native Update 5.1.0: الحد الأدنى للإصدار، أي أقدم إصدار لا تزال كل منصة من منصات تطبيقك تقبله، مع الإشعارات وتقرير الجهاز العالق ووضع الحظر.]]></description>
+            <content:encoded><![CDATA[<p>نُشر Native Update 5.1.0 على npm في 2026-12-14. تجد سجل الإصدارات الكامل في <a class="" href="https://nativeupdate-docs.aoneahsan.com/ar/changelog/">قائمة التغييرات</a>.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="510---2026-12-14">[5.1.0] - 2026-12-14<a href="https://nativeupdate-docs.aoneahsan.com/ar/blog/native-update-5-1-0/#510---2026-12-14" class="hash-link" aria-label="إرتباط مُبـاشر بالعنوان [5.1.0] - 2026-12-14" title="إرتباط مُبـاشر بالعنوان [5.1.0] - 2026-12-14" translate="no">​</a></h2>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="إضافات">إضافات<a href="https://nativeupdate-docs.aoneahsan.com/ar/blog/native-update-5-1-0/#%D8%A5%D8%B6%D8%A7%D9%81%D8%A7%D8%AA" class="hash-link" aria-label="إرتباط مُبـاشر بالعنوان إضافات" title="إرتباط مُبـاشر بالعنوان إضافات" translate="no">​</a></h3>
+<ul>
+<li class="">الحد الأدنى للإصدار (الطبقة 3 من مسار التحديث): أقدم إصدار لا تزال كل منصة من منصات التطبيق تقبله، ويُحدَّد على الخادم لكل تطبيق ومنصة (Android وiOS وسطح المكتب والإضافة). يقرؤه <code>checkUpdateFloor({ trigger })</code> بعد أول رسم للشاشة في كل تشغيل بارد وعند العودة إلى التطبيق، عند الاتصال بالإنترنت فقط ومن دون مؤقّت إطلاقًا. ودون الحد الأدنى تُجري الإضافة تحديث Play الفوري داخل التطبيق (Android) وفحص OTA وتطبيقه عبر المسار المعتاد الذي يتحقق من التحديث، وتنتظر حتى 10 دقائق في التشغيل الأول، ثم تبلّغ <code>notice</code> مع عدد مرات التشغيل المتبقية. وعندما يصبح التحديث إلزاميًا، يُبقي وضع <code>observe</code> الإشعار، ويبلّغ وضع <code>block</code> القيمة <code>block</code> التي يعرضها التطبيق شاشةً كاملة بإجراء واحد، «التحديث الآن». ويحصل تطبيق الويب دائمًا على <code>allow</code>.</li>
+<li class=""><code>getUpdateFloorStatus()</code> و<code>dismissUpdateFloorNotice()</code> و<code>updateFloorNow()</code> و<code>resetUpdateFloor()</code> والحدث <code>updateFloorChanged</code>. يفتح <code>updateFloorNow()</code> صفحة التطبيق في المتجر (تطبيق Play أو App Store إذا كان الرابط لأحدهما).</li>
+<li class="">عندما يصبح التحديث إلزاميًا، يرسل الجهاز تقريرًا واحدًا عن كونه عالقًا: آخر 50 محاولة لتحديث نفسه مع رموز النتائج والتوقيتات، والإضافة ونظام التشغيل وطراز الجهاز، ونوع الشبكة، والإصدار المثبّت والحد الأدنى، ومعرّف تثبيت عشوائي. وبعد أن يُحدَّث يرسل إشارة تعافٍ واحدة. ولا يحمل أيٌّ منهما بيانات شخصية.</li>
+<li class=""><code>native-update/update-floor</code>: العميل نفسه من دون Capacitor، لنافذة Tauri أو إضافة متصفح، مع <code>extensionUpdateNow</code> و<code>extensionUpdateStep</code> و<code>tauriUpdateNow</code> و<code>tauriUpdateStep</code> (تحسب الإضافات الأيام، 7 افتراضيًا، بدلًا من مرات التشغيل). وتُصدَّر الدالة الخالصة <code>decideFloor()</code> لبيئات التشغيل الأخرى.</li>
+<li class="">يقرأ <code>native-update floor get &lt;app&gt;</code> و<code>native-update floor set &lt;app&gt; --platform &lt;platform&gt;</code> الحد الأدنى لإصدار التطبيق ويغيّرانه عبر واجهة الإدارة البرمجية. تحتفظ الإعدادات غير المذكورة بقيمها، ويحصل الحد الأدنى الجديد على رمز الإصدار المقترح له.</li>
+<li class="">يحتاج الحد الأدنى إلى إصدار الخادم الذي يقدّم <code>/v1/update-floor</code>. ومع خادم أقدم يعيد كل فحص <code>allow</code>، فلا يتغير شيء في التطبيق حتى يُحدَّد حد أدنى.</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="مهمل">مهمل<a href="https://nativeupdate-docs.aoneahsan.com/ar/blog/native-update-5-1-0/#%D9%85%D9%87%D9%85%D9%84" class="hash-link" aria-label="إرتباط مُبـاشر بالعنوان مهمل" title="إرتباط مُبـاشر بالعنوان مهمل" translate="no">​</a></h3>
+<ul>
+<li class="">يحصل native-update 4.x (Capacitor 8) على إصلاحات أمنية فقط حتى 14 فبراير 2027. ولن تصدر له أي إصدارات بعد ذلك؛ البديل هو native-update 5 مع Capacitor 9.</li>
+</ul>]]></content:encoded>
+        </item>
+        <item>
+            <title><![CDATA[Native Update 5.0.0]]></title>
+            <link>https://nativeupdate-docs.aoneahsan.com/ar/blog/native-update-5-0-0/</link>
+            <guid>https://nativeupdate-docs.aoneahsan.com/ar/blog/native-update-5-0-0/</guid>
+            <pubDate>Tue, 01 Dec 2026 00:00:00 GMT</pubDate>
+            <description><![CDATA[ملاحظات إصدار Native Update 5.0.0: تبعيات نظيرة من Capacitor 9، وAGP 9.4.1 وcompile SDK 37 على Android، وiOS 16 حدًا أدنى؛ ولم تتغير الواجهة العامة.]]></description>
+            <content:encoded><![CDATA[<p>نُشر Native Update 5.0.0 على npm في 2026-12-01. وترد أدناه إصداراته التصحيحية حتى 5.0.4. تجد سجل الإصدارات الكامل في <a class="" href="https://nativeupdate-docs.aoneahsan.com/ar/changelog/">قائمة التغييرات</a>.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="504---2026-12-08">[5.0.4] - 2026-12-08<a href="https://nativeupdate-docs.aoneahsan.com/ar/blog/native-update-5-0-0/#504---2026-12-08" class="hash-link" aria-label="إرتباط مُبـاشر بالعنوان [5.0.4] - 2026-12-08" title="إرتباط مُبـاشر بالعنوان [5.0.4] - 2026-12-08" translate="no">​</a></h2>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="تغييرات">تغييرات<a href="https://nativeupdate-docs.aoneahsan.com/ar/blog/native-update-5-0-0/#%D8%AA%D8%BA%D9%8A%D9%8A%D8%B1%D8%A7%D8%AA" class="hash-link" aria-label="إرتباط مُبـاشر بالعنوان تغييرات" title="إرتباط مُبـاشر بالعنوان تغييرات" translate="no">​</a></h3>
+<ul>
+<li class="">أصبح <code>native-update jobs status --wait</code> و<code>deploy --wait</code> يستمعان إلى المهمة بدلًا من السؤال عنها على مؤقّت. يحمل رد الخدمة المستضافة عن المهمة كتلة <code>live</code> (Supabase Realtime، القناة الخاصة بالحساب)؛ وتنضم واجهة الأوامر إليها عبر WebSocket المدمج في Node، وتعيد قراءة المهمة عند الانضمام ومع كل إشارة، وتتوقف عند حد الدقائق العشر كما في السابق. وإذا لم يرسل الخادم هذه الكتلة، أو تعذّر على الجهاز الوصول إلى المقبس، تقرأ واجهة الأوامر المهمة على فترات تبدأ بثانيتين وتتضاعف حتى 30 ثانية.</li>
+<li class="">تنتهي الروابط من README ومن دليل التكامل مع الذكاء الاصطناعي إلى التوثيق بشرطة مائلة، وهو العنوان الذي يقدّمه موقع التوثيق، فلا يمر أيٌّ منها عبر إعادة توجيه.</li>
+<li class="">يقرأ <code>native-update monitor</code> المسار <code>/api/stats</code> من الخادم المستضاف ذاتيًا مرة واحدة ثم يخرج، ولم يعد يعيد القراءة كل خمس ثوانٍ. وإذا لم يكن لدى الخادم هذا المسار، تظهر رسالة تحيل إلى لوحة التحكم.</li>
+<li class="">يستمع الخادم المرجعي في <code>example-apps/node-express</code> على <code>127.0.0.1</code> ما لم يحدد <code>HOST</code> غير ذلك (كان يستمع على كل الواجهات بينما يذكر سجلّه عنوان الاسترجاع)، ويقارن المفاتيح في زمن ثابت، ويرد على المفتاح المفقود بـ 401 <code>MISSING_API_KEY</code>، وعلى المفتاح المختلف بـ 401 <code>API_KEY_INVALID</code>، وعلى غياب <code>X-Device-ID</code> بـ 400 <code>MISSING_DEVICE_ID</code>. وتحمل عروض التحديث <code>payloadType: web_bundle</code>. ويحصل الرفع المرفوض أو جسم الطلب غير السليم على حالة ورسالة خاصتين به بدلًا من <code>Invalid upload</code> العامة، ويُرَدّ على ملف الحزمة المفقود من القرص بـ 404.</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="إصلاحات">إصلاحات<a href="https://nativeupdate-docs.aoneahsan.com/ar/blog/native-update-5-0-0/#%D8%A5%D8%B5%D9%84%D8%A7%D8%AD%D8%A7%D8%AA" class="hash-link" aria-label="إرتباط مُبـاشر بالعنوان إصلاحات" title="إرتباط مُبـاشر بالعنوان إصلاحات" translate="no">​</a></h3>
+<ul>
+<li class="">يكتب <code>native-update backend create express</code> الآن خادمًا يعمل ويجيب عن فحص التحديث الذي تجريه الإضافة. حتى الإصدار 5.0.3 كان ملف <code>server.js</code> المولَّد يستورد ملفات لم يكتبها الأمر قط، فيتوقف <code>node server.js</code> بالخطأ <code>ERR_MODULE_NOT_FOUND</code>، وكانت مساراته تعيد بيانات مختلَقة. ويكتب الأمر الآن الخادم المرجعي من <code>example-apps/node-express</code> مع ملفاته <code>package.json</code> و<code>.env.example</code> و<code>.gitignore</code> وREADME؛ ويفشل <code>yarn test</code> عندما تختلف النسختان (ISSUE-33).</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="إزالات">إزالات<a href="https://nativeupdate-docs.aoneahsan.com/ar/blog/native-update-5-0-0/#%D8%A5%D8%B2%D8%A7%D9%84%D8%A7%D8%AA" class="hash-link" aria-label="إرتباط مُبـاشر بالعنوان إزالات" title="إرتباط مُبـاشر بالعنوان إزالات" translate="no">​</a></h3>
+<ul>
+<li class="">
+<p><code>backend create firebase</code> و<code>backend create vercel</code>: لم يكن أيٌّ من القالبين يجيب عن فحص التحديث الذي تجريه الإضافة. ويتوقف كلاهما الآن برمز الخروج 1 ويحيل إلى <code>backend create express</code> أو إلى الخدمة المستضافة. أما <code>--with-monitoring</code> و<code>--with-admin</code> فيطبعان تنبيهًا ولا يغيّران شيئًا، إذ كانا يضيفان مسارات تعيد أرقامًا مختلَقة.</p>
+</li>
+<li class="">
+<p><code>dist/esm/web.js</code> وملف أنواعه: نسخة غير مستخدمة من تنفيذ الويب لم يكن يستوردها أي شيء. أما تنفيذ الويب المسجَّل فلم يتغير.</p>
+</li>
+</ul>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="503---2026-12-03">[5.0.3] - 2026-12-03<a href="https://nativeupdate-docs.aoneahsan.com/ar/blog/native-update-5-0-0/#503---2026-12-03" class="hash-link" aria-label="إرتباط مُبـاشر بالعنوان [5.0.3] - 2026-12-03" title="إرتباط مُبـاشر بالعنوان [5.0.3] - 2026-12-03" translate="no">​</a></h2>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="إصلاحات-1">إصلاحات<a href="https://nativeupdate-docs.aoneahsan.com/ar/blog/native-update-5-0-0/#%D8%A5%D8%B5%D9%84%D8%A7%D8%AD%D8%A7%D8%AA-1" class="hash-link" aria-label="إرتباط مُبـاشر بالعنوان إصلاحات" title="إرتباط مُبـاشر بالعنوان إصلاحات" translate="no">​</a></h3>
+<ul>
+<li class="">يمكن لتطبيقات Android ضبط <code>nativeUpdateNotificationsEnabled=false</code> لبناء تحديثات OTA وتحديثات المتجر والتقييم من الواجهة الأمامية، من دون تنفيذ الإشعارات أو أذوناته في البيان. تُوضح استدعاءات التحديث الخلفي حينئذٍ أن دعم الإشعارات مطلوب. يبقى دعم إشعارات الخلفية مفعّلًا افتراضيًا.</li>
+</ul>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="502---2026-12-03">[5.0.2] - 2026-12-03<a href="https://nativeupdate-docs.aoneahsan.com/ar/blog/native-update-5-0-0/#502---2026-12-03" class="hash-link" aria-label="إرتباط مُبـاشر بالعنوان [5.0.2] - 2026-12-03" title="إرتباط مُبـاشر بالعنوان [5.0.2] - 2026-12-03" translate="no">​</a></h2>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="إصلاحات-2">إصلاحات<a href="https://nativeupdate-docs.aoneahsan.com/ar/blog/native-update-5-0-0/#%D8%A5%D8%B5%D9%84%D8%A7%D8%AD%D8%A7%D8%AA-2" class="hash-link" aria-label="إرتباط مُبـاشر بالعنوان إصلاحات" title="إرتباط مُبـاشر بالعنوان إصلاحات" translate="no">​</a></h3>
+<ul>
+<li class="">تستخدم واجهة الأوامر الآن كاتب ZIP متدفقًا لإنشاء الحزم ونشر المجلدات وإنشاء تصحيحات Flutter، ما يزيل سلسلة اعتماد <code>archiver</code> المعرّضة للثغرات. تحتفظ الملفات المضغوطة بالمجلدات الفارغة وأسماء الملفات Unicode، وترفض الروابط الرمزية.</li>
+</ul>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="501---2026-12-03">[5.0.1] - 2026-12-03<a href="https://nativeupdate-docs.aoneahsan.com/ar/blog/native-update-5-0-0/#501---2026-12-03" class="hash-link" aria-label="إرتباط مُبـاشر بالعنوان [5.0.1] - 2026-12-03" title="إرتباط مُبـاشر بالعنوان [5.0.1] - 2026-12-03" translate="no">​</a></h2>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="إصلاحات-3">إصلاحات<a href="https://nativeupdate-docs.aoneahsan.com/ar/blog/native-update-5-0-0/#%D8%A5%D8%B5%D9%84%D8%A7%D8%AD%D8%A7%D8%AA-3" class="hash-link" aria-label="إرتباط مُبـاشر بالعنوان إصلاحات" title="إرتباط مُبـاشر بالعنوان إصلاحات" translate="no">​</a></h3>
+<ul>
+<li class="">يقرأ Android الآن إعدادات <code>plugins.NativeUpdate</code> المضمّنة في تطبيق Capacitor. إذا استُدعيت <code>initialize()</code> لاحقًا، تتقدم القيم الممررة عبر JavaScript للحقول المطابقة. أما الإعدادات الأصلية غير المكتملة فتنتظر استدعاء JavaScript.</li>
+<li class="">يُصدر تحديث Google Play المرن الحدث <code>appUpdateReady</code> بعد اكتمال التنزيل. لا يبدأ التثبيت إلا عندما يستدعي التطبيق <code>completeFlexibleUpdate()</code> بعد اختيار المستخدم إعادة التشغيل. يتحقق الاستدعاء من جاهزية التحديث ويبلّغ عن أي فشل.</li>
+<li class="">يميز المرجع بين رموز الأخطاء المستخدمة فعليًا والقيم الست المحفوظة للتوافق، ويصحح الترخيص وتاريخ الإصدارات والأمثلة وفق الشيفرة المنشورة.</li>
+</ul>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="500---2026-12-01">[5.0.0] - 2026-12-01<a href="https://nativeupdate-docs.aoneahsan.com/ar/blog/native-update-5-0-0/#500---2026-12-01" class="hash-link" aria-label="إرتباط مُبـاشر بالعنوان [5.0.0] - 2026-12-01" title="إرتباط مُبـاشر بالعنوان [5.0.0] - 2026-12-01" translate="no">​</a></h2>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="تغييرات-1">تغييرات<a href="https://nativeupdate-docs.aoneahsan.com/ar/blog/native-update-5-0-0/#%D8%AA%D8%BA%D9%8A%D9%8A%D8%B1%D8%A7%D8%AA-1" class="hash-link" aria-label="إرتباط مُبـاشر بالعنوان تغييرات" title="إرتباط مُبـاشر بالعنوان تغييرات" translate="no">​</a></h3>
+<ul>
+<li class="">اشتراط اعتماديات Capacitor 9 والبناء باستخدام إضافاته الرسمية الحالية. لم تتغير واجهة JavaScript العامة ولا صيغة OTA الموقعة ولا بروتوكول CLI ولا عقد الخادم.</li>
+<li class="">تحديث إضافة Android إلى AGP 9.4.1 وGradle 9.8.2 وcompile SDK 37 وحد SDK أدنى 26. يوفر AGP لغة Kotlin، وتستخدم AndroidX Core الآن <code>androidx.core:core</code> 1.19.1. بقيت قواعد R8 الخاصة بالمستهلك مضمنة.</li>
+<li class="">تعيين حد نشر إضافة iOS على الإصدار 16، وتقييد اعتماد CocoaPods على Capacitor بالإصدار الرئيسي 9.</li>
+<li class="">نشر الإضافة نفسها باسم <code>native-update-capacitor</code> بالإصدار 5.0.0. راجع <code>docs/MIGRATION.md</code> لخطوات التطبيق المضيف.</li>
+</ul>]]></content:encoded>
+        </item>
+        <item>
+            <title><![CDATA[Native Update 4.4.0]]></title>
+            <link>https://nativeupdate-docs.aoneahsan.com/ar/blog/native-update-4-4-0/</link>
+            <guid>https://nativeupdate-docs.aoneahsan.com/ar/blog/native-update-4-4-0/</guid>
+            <pubDate>Fri, 20 Nov 2026 00:00:00 GMT</pubDate>
+            <description><![CDATA[ملاحظات إصدار Native Update 4.4.0: تصحيحات شيفرة Dart لتطبيقات Flutter من CLI، ولا تُعرض إلا على المحرك الذي بُنيت له.]]></description>
+            <content:encoded><![CDATA[<p>نُشر Native Update 4.4.0 على npm في 2026-11-20. وترد أدناه إصداراته التصحيحية حتى 4.4.7. تجد سجل الإصدارات الكامل في <a class="" href="https://nativeupdate-docs.aoneahsan.com/ar/changelog/">قائمة التغييرات</a>.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="447---2026-12-04">[4.4.7] - 2026-12-04<a href="https://nativeupdate-docs.aoneahsan.com/ar/blog/native-update-4-4-0/#447---2026-12-04" class="hash-link" aria-label="إرتباط مُبـاشر بالعنوان [4.4.7] - 2026-12-04" title="إرتباط مُبـاشر بالعنوان [4.4.7] - 2026-12-04" translate="no">​</a></h2>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="إصلاحات">إصلاحات<a href="https://nativeupdate-docs.aoneahsan.com/ar/blog/native-update-4-4-0/#%D8%A5%D8%B5%D9%84%D8%A7%D8%AD%D8%A7%D8%AA" class="hash-link" aria-label="إرتباط مُبـاشر بالعنوان إصلاحات" title="إرتباط مُبـاشر بالعنوان إصلاحات" translate="no">​</a></h3>
+<ul>
+<li class="">تبقى اعتماديات النظير لإضافات Capacitor 8 الآن ضمن خط 8.x. ولم يعد التثبيت النظيف لواجهة الأوامر 4.4.x عبر npm يختار إضافات Capacitor 9 فيفشل قبل بدء الأمر (ISSUE-31).</li>
+</ul>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="446---2026-11-21">[4.4.6] - 2026-11-21<a href="https://nativeupdate-docs.aoneahsan.com/ar/blog/native-update-4-4-0/#446---2026-11-21" class="hash-link" aria-label="إرتباط مُبـاشر بالعنوان [4.4.6] - 2026-11-21" title="إرتباط مُبـاشر بالعنوان [4.4.6] - 2026-11-21" translate="no">​</a></h2>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="تغييرات">تغييرات<a href="https://nativeupdate-docs.aoneahsan.com/ar/blog/native-update-4-4-0/#%D8%AA%D8%BA%D9%8A%D9%8A%D8%B1%D8%A7%D8%AA" class="hash-link" aria-label="إرتباط مُبـاشر بالعنوان تغييرات" title="إرتباط مُبـاشر بالعنوان تغييرات" translate="no">​</a></h3>
+<ul>
+<li class="">أضيف إلى README جدول «Available on» يسرد أماكن توفر Native Update، وهي npm والموقع ولوحة التحكم والتوثيق، مع رابط صفحة الحصول عليها. تتطابق معه روابط دليل دمج المساعدات. لا تغييرات في الشيفرة؛ وانتقلت <code>SDK_VERSION</code> إلى 4.4.6 مع الحزمة.</li>
+</ul>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="445---2026-11-20">[4.4.5] - 2026-11-20<a href="https://nativeupdate-docs.aoneahsan.com/ar/blog/native-update-4-4-0/#445---2026-11-20" class="hash-link" aria-label="إرتباط مُبـاشر بالعنوان [4.4.5] - 2026-11-20" title="إرتباط مُبـاشر بالعنوان [4.4.5] - 2026-11-20" translate="no">​</a></h2>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="إضافات">إضافات<a href="https://nativeupdate-docs.aoneahsan.com/ar/blog/native-update-4-4-0/#%D8%A5%D8%B6%D8%A7%D9%81%D8%A7%D8%AA" class="hash-link" aria-label="إرتباط مُبـاشر بالعنوان إضافات" title="إرتباط مُبـاشر بالعنوان إضافات" translate="no">​</a></h3>
+<ul>
+<li class="">تقبل <code>set()</code> القيمة <code>applyOn: 'next-start'</code>: تُجهز الحزمة وتُحمّل عند التشغيل البارد التالي، فلا تعطل إعادة تحميل المستخدم أثناء أداء مهمة. لم تعد <code>notifyAppReady()</code> في العملية نفسها تؤكد حزمة مجهزة لم تعمل بعد؛ يؤكدها إقلاعها الأول، ويبقى التراجع بعد تشغيلين من دون تأكيد. الافتراضي <code>'now'</code>. ثبت السلوك على Android في Growthify بتاريخ 2026-11-20: جُهزت الحزمة عند التشغيل الأول من دون إعادة تحميل، وعملت وتأكدت عند التشغيل الثاني.</li>
+<li class="">على iOS، تترك <code>next-start</code> نافذة WebView الجارية كما هي. ما زال استرجاع حزمة مطبقة عند التشغيل البارد على iOS مسألة مفتوحة تتطلب التحقق على جهاز Mac.</li>
+</ul>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="444---2026-11-20">[4.4.4] - 2026-11-20<a href="https://nativeupdate-docs.aoneahsan.com/ar/blog/native-update-4-4-0/#444---2026-11-20" class="hash-link" aria-label="إرتباط مُبـاشر بالعنوان [4.4.4] - 2026-11-20" title="إرتباط مُبـاشر بالعنوان [4.4.4] - 2026-11-20" translate="no">​</a></h2>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="إصلاحات-1">إصلاحات<a href="https://nativeupdate-docs.aoneahsan.com/ar/blog/native-update-4-4-0/#%D8%A5%D8%B5%D9%84%D8%A7%D8%AD%D8%A7%D8%AA-1" class="hash-link" aria-label="إرتباط مُبـاشر بالعنوان إصلاحات" title="إرتباط مُبـاشر بالعنوان إصلاحات" translate="no">​</a></h3>
+<ul>
+<li class=""><strong>يقرأ <code>deploy --ota-tag</code> و<code>ota-tag</code> قيمة <code>versionName</code> الصحيحة</strong> (ISSUE-20). كانت CLI تأخذ أول <code>versionName "…"</code> في <code>android/app/build.gradle</code>، حتى لو ظهر في تعليق أو نص خطأ؛ حدث ذلك في ملاحظة تاريخية داخل ClearHire تحمل <code>versionName "1.12.0"</code>، فأُرسلت قيمة <code>--min-native</code> وإصدار الوسم خطأً. تقرأ CLI الآن عبارة <code>versionName</code> في بداية السطر خارج التعليقات فقط، وتتبع <code>versionName appVersionName</code> إلى <code>appVersionName = "3.30.0"</code>، ولا تقبل إلا صيغة <code>x.y.z</code> البسيطة.</li>
+</ul>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="443---2026-11-20">[4.4.3] - 2026-11-20<a href="https://nativeupdate-docs.aoneahsan.com/ar/blog/native-update-4-4-0/#443---2026-11-20" class="hash-link" aria-label="إرتباط مُبـاشر بالعنوان [4.4.3] - 2026-11-20" title="إرتباط مُبـاشر بالعنوان [4.4.3] - 2026-11-20" translate="no">​</a></h2>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="تغييرات-1">تغييرات<a href="https://nativeupdate-docs.aoneahsan.com/ar/blog/native-update-4-4-0/#%D8%AA%D8%BA%D9%8A%D9%8A%D8%B1%D8%A7%D8%AA-1" class="hash-link" aria-label="إرتباط مُبـاشر بالعنوان تغييرات" title="إرتباط مُبـاشر بالعنوان تغييرات" translate="no">​</a></h3>
+<ul>
+<li class=""><strong>يسجل Android إعادة بناء الحزمة من تصحيح:</strong> تظهر الرسالة <code>NativeUpdate: Built &lt;bundle&gt; from a &lt;n&gt;-byte patch</code> عندما يصل التحديث بتصحيح <code>NUDELTA/1</code> بدل تنزيل كامل. ثبت ذلك على هاتف مع الخادم الحي، بتصحيحات 33 KB و77 KB لحزمة حجمها 326 KB. غياب الرسالة يعني استخدام التنزيل الكامل.</li>
+<li class="">يستدعي مثال React Capacitor الآن <code>notifyAppReady()</code> بعد <code>configure()</code>؛ فمن دونها كان يُتراجع عن كل حزمة بعد تشغيلين.</li>
+</ul>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="442---2026-11-20">[4.4.2] - 2026-11-20<a href="https://nativeupdate-docs.aoneahsan.com/ar/blog/native-update-4-4-0/#442---2026-11-20" class="hash-link" aria-label="إرتباط مُبـاشر بالعنوان [4.4.2] - 2026-11-20" title="إرتباط مُبـاشر بالعنوان [4.4.2] - 2026-11-20" translate="no">​</a></h2>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="تغييرات-2">تغييرات<a href="https://nativeupdate-docs.aoneahsan.com/ar/blog/native-update-4-4-0/#%D8%AA%D8%BA%D9%8A%D9%8A%D8%B1%D8%A7%D8%AA-2" class="hash-link" aria-label="إرتباط مُبـاشر بالعنوان تغييرات" title="إرتباط مُبـاشر بالعنوان تغييرات" translate="no">​</a></h3>
+<ul>
+<li class=""><strong>يختار <code>deploy --ota-tag</code> و<code>ota-tag</code> إصدار الوسم تلقائيًا.</strong> إذا لم يكن إصدار <code>package.json</code> أعلى من <code>versionName</code> الأصلي، المأخوذ من <code>android/app/build.gradle</code> أو <code>--native-version</code>، يُشتق الوسم من التصحيح التالي لذلك الإصدار. فالتطبيق الذي يعمل بإصدار ويب 1.1.11 وثنائي 1.3.0 ينشر <code>1.3.1-nu1</code>، وهو الإصدار الذي يجب أن يحمله إصدار المتجر التالي. كان الإصدار 4.4.1 يرفض النشر بدلًا من ذلك. تظل قيمة <code>--version</code> الصريحة مرفوضة إذا لم تتجاوز إصدار الثنائي.</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="الخادم-علامة-202611203">الخادم (علامة <code>2026.11.20.3</code>)<a href="https://nativeupdate-docs.aoneahsan.com/ar/blog/native-update-4-4-0/#%D8%A7%D9%84%D8%AE%D8%A7%D8%AF%D9%85-%D8%B9%D9%84%D8%A7%D9%85%D8%A9-202611203" class="hash-link" aria-label="إرتباط مُبـاشر بالعنوان الخادم-علامة-202611203" title="إرتباط مُبـاشر بالعنوان الخادم-علامة-202611203" translate="no">​</a></h3>
+<ul>
+<li class="">تقبل عمليات الرفع وسم OTA مثل <code>1.16.1-nu2</code> حتى 50 حرفًا. قبل هذه العلامة، كانت رفعات <code>--ota-tag</code> من 4.4.1 تعيد 422. يُختار رأس القناة باستخدام <code>version_compare</code>، فيبقى إصدار المتجر أعلى من وسومه. يقبل نموذج الرفع في لوحة التحكم الوسوم أيضًا.</li>
+</ul>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="441---2026-11-20">[4.4.1] - 2026-11-20<a href="https://nativeupdate-docs.aoneahsan.com/ar/blog/native-update-4-4-0/#441---2026-11-20" class="hash-link" aria-label="إرتباط مُبـاشر بالعنوان [4.4.1] - 2026-11-20" title="إرتباط مُبـاشر بالعنوان [4.4.1] - 2026-11-20" translate="no">​</a></h2>
+<p>وسوم إصدارات OTA: يمكن الآن نشر إصلاح ويب بصيغة <code>&lt;version&gt;-nu&lt;N&gt;</code>، مثل <code>1.16.1-nu2</code>، حتى يوضح التطبيق أن بناؤه الجاري وصل عبر OTA ولم يصدر بعد في نسخة المتجر.</p>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="إضافات-1">إضافات<a href="https://nativeupdate-docs.aoneahsan.com/ar/blog/native-update-4-4-0/#%D8%A5%D8%B6%D8%A7%D9%81%D8%A7%D8%AA-1" class="hash-link" aria-label="إرتباط مُبـاشر بالعنوان إضافات" title="إرتباط مُبـاشر بالعنوان إضافات" translate="no">​</a></h3>
+<ul>
+<li class=""><strong>تنشر CLI <code>deploy --ota-tag nu</code></strong> إصدارًا بصيغة <code>&lt;package.json version&gt;-nu&lt;N&gt;</code>. يمثل N عدد بنى OTA السابقة للإصدار على القناة، ويبدأ من 1 عند تغير الإصدار. أصبحت قيمة <code>--min-native</code> افتراضيًا <code>versionName</code> في <code>android/app/build.gradle</code> حتى لا تصل الحزمة إلى ثنائي قديم يفتقر إلى الإضافات التي تستدعيها شيفرة الويب. يُرفض الإصدار غير الأعلى من <code>versionName</code> مع توجيه لرفع رقم التصحيح؛ فلا يُعرض <code>1.16.0-nu1</code> لأجهزة تعمل بـ <code>1.16.0</code> لأن الوسم يُرتب أسفل إصداره الأصلي.</li>
+<li class=""><strong>تعرض CLI <code>deploy --dry-run</code></strong> الإصدار والقناة والحد الأدنى للنسخة الأصلية من دون رفع شيء.</li>
+<li class=""><strong>تعرض CLI <code>ota-tag</code></strong> الوسم التالي وحده، للشيفرات التي توقع الحزمة محليًا وتحتاج ختم الإصدار نفسه في <code>bundle create</code>.</li>
+<li class=""><strong>تصدير <code>compareVersions</code></strong> حتى تستخدم التطبيقات ترتيب الإصدارات نفسه عند المقارنة بنفسها.</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="إصلاحات-2">إصلاحات<a href="https://nativeupdate-docs.aoneahsan.com/ar/blog/native-update-4-4-0/#%D8%A5%D8%B5%D9%84%D8%A7%D8%AD%D8%A7%D8%AA-2" class="hash-link" aria-label="إرتباط مُبـاشر بالعنوان إصلاحات" title="إرتباط مُبـاشر بالعنوان إصلاحات" translate="no">​</a></h3>
+<ul>
+<li class=""><strong>توحيد ترتيب الإصدارات</strong> في <code>src/core/version-order.ts</code> وAndroid <code>VersionOrder.kt</code>. كانت JavaScript تقارن وسوم ما قبل الإصدار نصيًا، فترتب <code>1.16.1-nu10</code> أدنى من <code>1.16.1-nu9</code>، وتعد <code>checkForUpdate()</code> البناء العاشر غير أحدث. وكانت بعض الدوال تقسم <code>1.16.1-nu1</code> بالنقاط وتقرأ <code>1-nu1</code> صفرًا. تجاهل Android الوسم كليًا؛ فبعد تشغيل بارد قد تُحذف حزمة <code>-nu2</code> المنتظرة بوصفها «ليست أحدث» من <code>-nu1</code> النشطة. كان <code>version_compare</code> في PHP يرتبها صحيحًا بالفعل، ولم يتغير.</li>
+</ul>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="440---2026-11-20">[4.4.0] - 2026-11-20<a href="https://nativeupdate-docs.aoneahsan.com/ar/blog/native-update-4-4-0/#440---2026-11-20" class="hash-link" aria-label="إرتباط مُبـاشر بالعنوان [4.4.0] - 2026-11-20" title="إرتباط مُبـاشر بالعنوان [4.4.0] - 2026-11-20" translate="no">​</a></h2>
+<p>تحديثات شيفرة Dart لتطبيقات Flutter. لم تتغير إضافة Capacitor نفسها؛ يحمل هذا الإصدار CLI والبروتوكول اللازمين لـ Flutter SDK 1.1.0، المنشورة باسم <code>native_update</code> على pub.dev.</p>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="إضافات-2">إضافات<a href="https://nativeupdate-docs.aoneahsan.com/ar/blog/native-update-4-4-0/#%D8%A5%D8%B6%D8%A7%D9%81%D8%A7%D8%AA-2" class="hash-link" aria-label="إرتباط مُبـاشر بالعنوان إضافات" title="إرتباط مُبـاشر بالعنوان إضافات" translate="no">​</a></h3>
+<ul>
+<li class=""><strong>تحول CLI <code>bundle flutter-patch &lt;release.apk&gt;</code></strong> نسخة APK إلى تصحيح شيفرة Dart (<code>lib/&lt;abi&gt;/libapp.so</code>) وتكتب بجانبه بصمة المحرك الموافق في <code>.runtime-keys</code>، وهي SHA-256 لملف <code>libflutter.so</code> في APK.</li>
+<li class=""><strong>ترفع CLI <code>deploy --payload-type dart_aot</code></strong> التصحيح. تتجاوز <code>--runtime-keys</code> قائمة المحركات، ويُقرأ ملف <code>.runtime-keys</code> المجاور افتراضيًا.</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="الخادم-علامة-202611201">الخادم (علامة <code>2026.11.20.1</code>)<a href="https://nativeupdate-docs.aoneahsan.com/ar/blog/native-update-4-4-0/#%D8%A7%D9%84%D8%AE%D8%A7%D8%AF%D9%85-%D8%B9%D9%84%D8%A7%D9%85%D8%A9-202611201" class="hash-link" aria-label="إرتباط مُبـاشر بالعنوان الخادم-علامة-202611201" title="إرتباط مُبـاشر بالعنوان الخادم-علامة-202611201" translate="no">​</a></h3>
+<ul>
+<li class="">يمكن أن يكون نوع البناء <code>dart_aot</code>. لا يُعرض إلا لتطبيق Flutter يطلب تحديث شيفرة ويعمل على أحد المحركات المحددة للبناء. يعيد المحرك المختلف <code>RUNTIME_MISMATCH</code>، ولا يُعرض هذا النوع لأي SDK أخرى.</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="تحقق-على-هاتف-مع-الخادم-الحي">تحقق على هاتف مع الخادم الحي<a href="https://nativeupdate-docs.aoneahsan.com/ar/blog/native-update-4-4-0/#%D8%AA%D8%AD%D9%82%D9%82-%D8%B9%D9%84%D9%89-%D9%87%D8%A7%D8%AA%D9%81-%D9%85%D8%B9-%D8%A7%D9%84%D8%AE%D8%A7%D8%AF%D9%85-%D8%A7%D9%84%D8%AD%D9%8A" class="hash-link" aria-label="إرتباط مُبـاشر بالعنوان تحقق على هاتف مع الخادم الحي" title="إرتباط مُبـاشر بالعنوان تحقق على هاتف مع الخادم الحي" translate="no">​</a></h3>
+<ul>
+<li class="">يُحمّل التصحيح عند التشغيل البارد التالي. إذا لم يؤكد التصحيح إقلاعه، يُتراجع عنه بعد تشغيلين ولا يُعرض مجددًا (<code>ROLLED_BACK</code>). يُرفض مفتاح المحرك الخاطئ والتوقيع المزور. ويُترك التصحيح جانبًا عند تثبيت APK جديد، حتى لو احتفظ بحقول الإصدار نفسها.</li>
+</ul>]]></content:encoded>
+        </item>
+        <item>
+            <title><![CDATA[Native Update 4.3.0]]></title>
+            <link>https://nativeupdate-docs.aoneahsan.com/ar/blog/native-update-4-3-0/</link>
+            <guid>https://nativeupdate-docs.aoneahsan.com/ar/blog/native-update-4-3-0/</guid>
+            <pubDate>Thu, 19 Nov 2026 00:00:00 GMT</pubDate>
+            <description><![CDATA[ملاحظات إصدار Native Update 4.3.0: يذكر كل فحص تحديث SDK الخاص به وإصداره، فلا يعرض الخادم إلا الحزم التي يستطيع ذلك SDK تشغيلها.]]></description>
+            <content:encoded><![CDATA[<p>نُشر Native Update 4.3.0 على npm في 2026-11-19. تجد سجل الإصدارات الكامل في <a class="" href="https://nativeupdate-docs.aoneahsan.com/ar/changelog/">قائمة التغييرات</a>.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="430---2026-11-19">[4.3.0] - 2026-11-19<a href="https://nativeupdate-docs.aoneahsan.com/ar/blog/native-update-4-3-0/#430---2026-11-19" class="hash-link" aria-label="إرتباط مُبـاشر بالعنوان [4.3.0] - 2026-11-19" title="إرتباط مُبـاشر بالعنوان [4.3.0] - 2026-11-19" translate="no">​</a></h2>
+<p>أصبح بروتوكول التحديث يعرف أي SDK تتصل به، تمهيدًا لـ SDK الأصلية على Android وFlutter وReact Native التي تشترك في الترخيص والخادم (<code>docs/protocol/CLIENT-PROTOCOL.md</code>).</p>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="إضافات">إضافات<a href="https://nativeupdate-docs.aoneahsan.com/ar/blog/native-update-4-3-0/#%D8%A5%D8%B6%D8%A7%D9%81%D8%A7%D8%AA" class="hash-link" aria-label="إرتباط مُبـاشر بالعنوان إضافات" title="إرتباط مُبـاشر بالعنوان إضافات" translate="no">​</a></h3>
+<ul>
+<li class=""><strong>يرسل كل فحص تحديث <code>X-Client-Sdk: capacitor</code> و<code>X-Sdk-Version</code></strong> على الويب وAndroid وiOS. يستخدمهما الخادم لاختيار البنى التي تستطيع الإضافة تشغيلها.</li>
+<li class=""><strong>أضيف <code>payloadType</code> إلى استجابة فحص التحديث</strong>؛ ولا يُعرض لتطبيق Capacitor إلا <code>web_bundle</code>.</li>
+<li class=""><strong>أضيف خيار CLI <code>deploy --payload-type &lt;web_bundle|assets&gt;</code></strong>، وافتراضيه <code>web_bundle</code>، والحقل المقابل <code>payload_type</code> إلى رفع واجهة الإدارة (OpenAPI 1.2.0).</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="الخادم">الخادم<a href="https://nativeupdate-docs.aoneahsan.com/ar/blog/native-update-4-3-0/#%D8%A7%D9%84%D8%AE%D8%A7%D8%AF%D9%85" class="hash-link" aria-label="إرتباط مُبـاشر بالعنوان الخادم" title="إرتباط مُبـاشر بالعنوان الخادم" translate="no">​</a></h3>
+<ul>
+<li class="">تحمل البنى <code>payload_type</code>. لا يُعرض بناء <code>assets</code> لعميل Capacitor أو React Native، ولا تُعرض حزمة ويب لـ SDK أصلية على Android أو Flutter أو iOS (<code>PAYLOAD_NOT_SUPPORTED</code>). يُعامل العميل الذي لا يرسل الترويسة القديمة بوصفه Capacitor، فتستمر التطبيقات الموجودة في تلقي حزم الويب.</li>
+<li class="">يحفظ سجل الجهاز اسم SDK المبلّغة وإصدارها.</li>
+</ul>]]></content:encoded>
+        </item>
+        <item>
+            <title><![CDATA[Native Update 4.2.0]]></title>
+            <link>https://nativeupdate-docs.aoneahsan.com/ar/blog/native-update-4-2-0/</link>
+            <guid>https://nativeupdate-docs.aoneahsan.com/ar/blog/native-update-4-2-0/</guid>
+            <pubDate>Mon, 26 Oct 2026 00:00:00 GMT</pubDate>
+            <description><![CDATA[ملاحظات إصدار Native Update 4.2.0: يبلّغ فحص التحديث عن الإيقاف المرتبط بالفوترة، مع رسالة يمكن للتطبيق عرضها.]]></description>
+            <content:encoded><![CDATA[<p>نُشر Native Update 4.2.0 على npm في 2026-10-26. وترد أدناه إصداراته التصحيحية حتى 4.2.4. تجد سجل الإصدارات الكامل في <a class="" href="https://nativeupdate-docs.aoneahsan.com/ar/changelog/">قائمة التغييرات</a>.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="424---2026-11-19">[4.2.4] - 2026-11-19<a href="https://nativeupdate-docs.aoneahsan.com/ar/blog/native-update-4-2-0/#424---2026-11-19" class="hash-link" aria-label="إرتباط مُبـاشر بالعنوان [4.2.4] - 2026-11-19" title="إرتباط مُبـاشر بالعنوان [4.2.4] - 2026-11-19" translate="no">​</a></h2>
+<p>إصلاحات أصلية في Android كُشفت وثبتت على هاتف حقيقي. لأنها تغييرات في الشيفرة الأصلية، يحتاج مستخدمو الإضافة بناء تطبيق جديدًا من المتجر أو بالتثبيت المباشر؛ ولا تحملها حزمة OTA.</p>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="إصلاحات">إصلاحات<a href="https://nativeupdate-docs.aoneahsan.com/ar/blog/native-update-4-2-0/#%D8%A5%D8%B5%D9%84%D8%A7%D8%AD%D8%A7%D8%AA" class="hash-link" aria-label="إرتباط مُبـاشر بالعنوان إصلاحات" title="إرتباط مُبـاشر بالعنوان إصلاحات" translate="no">​</a></h3>
+<ul>
+<li class=""><strong>لم يبدأ OTA على Android عند استخدام <code>configure({ config })</code> المسطح من دون <code>maxBundleSize</code>.</strong> كانت قراءة الحقول الاختيارية بواجهات <code>org.json</code> ترمي خطأً عند غياب الحقل، فتفشل التهيئة. تُقرأ الحقول الآن بصورة آمنة عند غيابها (ISSUE-14).</li>
+<li class=""><strong>كان فشل فحص التحديث يُقرأ «لا تحديث».</strong> يسجل الفحص الأصلي سبب الفشل، وترفض <code>checkForUpdate()</code> مع <code>NETWORK_ERROR</code> كما على الويب.</li>
+<li class=""><strong>لم تجد <code>applyUpdate()</code> الحزمة المنزّلة على Android.</strong> كانت <code>list()</code> تعيد الحزم كسلسلة؛ وعادت مصفوفةً، فتُطبق الحزمة ولا تُنزّل مرتين (ISSUE-15).</li>
+<li class=""><strong>رُفض استدعاء <code>configure()</code> من الحزمة المطبقة لأنها «مقفلة».</strong> تنجح التهيئة المتطابقة المتكررة الآن، وتظل التهيئة المختلفة مرفوضة حتى <code>reset()</code> (ISSUE-16).</li>
+<li class=""><strong>كانت الحزمة المطبقة تضيع عند كل تشغيل بارد.</strong> يُحفظ مسارها الآن حيث يستعيده Capacitor، ويُوقف استخدام حزمة مرتبطة بثنائي قديم بعد تحديث المتجر (ISSUE-17).</li>
+<li class=""><strong>بقيت الحزم القديمة على الجهاز بلا نهاية.</strong> بعد إقلاع سليم، تُحفظ الحزمة النشطة وهدف التراجع وتنزيل أحدث مجهز فقط. لا تزيل <code>delete({ keepVersions })</code> الحزمة النشطة أو حزمة التراجع (ISSUE-18).</li>
+<li class=""><strong>أصبحت نتائج التقييم تحمل الاسمين المحددين نوعيًا</strong> <code>displayed</code> و<code>canRequest</code> على Android وiOS؛ ويبقى <code>shown</code> و<code>allowed</code> لإصدار فرعي واحد (ISSUE-11).</li>
+</ul>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="423---2026-11-16">[4.2.3] - 2026-11-16<a href="https://nativeupdate-docs.aoneahsan.com/ar/blog/native-update-4-2-0/#423---2026-11-16" class="hash-link" aria-label="إرتباط مُبـاشر بالعنوان [4.2.3] - 2026-11-16" title="إرتباط مُبـاشر بالعنوان [4.2.3] - 2026-11-16" translate="no">​</a></h2>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="تغييرات">تغييرات<a href="https://nativeupdate-docs.aoneahsan.com/ar/blog/native-update-4-2-0/#%D8%AA%D8%BA%D9%8A%D9%8A%D8%B1%D8%A7%D8%AA" class="hash-link" aria-label="إرتباط مُبـاشر بالعنوان تغييرات" title="إرتباط مُبـاشر بالعنوان تغييرات" translate="no">​</a></h3>
+<ul>
+<li class="">تستخدم CLI الخاصة بالإصدار <code>commander</code> 15، من دون تغيير الأوامر والخيارات.</li>
+<li class="">أُعيد بناء الحزم باستخدام Rollup 4.68 على Node 26.13.1 LTS، وحُدثت الاعتماديات إلى أحدث إصدارات مستقرة. لم تتغير API؛ وتظل الحزمة وCLI تتطلبان Node 24.16 أو أحدث.</li>
+</ul>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="422---2026-11-04">[4.2.2] - 2026-11-04<a href="https://nativeupdate-docs.aoneahsan.com/ar/blog/native-update-4-2-0/#422---2026-11-04" class="hash-link" aria-label="إرتباط مُبـاشر بالعنوان [4.2.2] - 2026-11-04" title="إرتباط مُبـاشر بالعنوان [4.2.2] - 2026-11-04" translate="no">​</a></h2>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="إصلاحات-1">إصلاحات<a href="https://nativeupdate-docs.aoneahsan.com/ar/blog/native-update-4-2-0/#%D8%A5%D8%B5%D9%84%D8%A7%D8%AD%D8%A7%D8%AA-1" class="hash-link" aria-label="إرتباط مُبـاشر بالعنوان إصلاحات" title="إرتباط مُبـاشر بالعنوان إصلاحات" translate="no">​</a></h3>
+<ul>
+<li class=""><strong>خطأ "Capacitor plugin "App" already registered" في كل تطبيق.</strong> كانت الحزم المبنية تدمج <code>@capacitor/app</code> و<code>@capacitor/device</code> داخلها، فتُسجل الإضافة مرة ثانية بجانب نسخة التطبيق. أصبحت كل حزم <code>@capacitor/*</code> اعتماديات خارجية، وأُعلنت <code>@capacitor/app</code> و<code>@capacitor/device</code> اعتماديات نظيرة اختيارية. لم تتغير API.</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="تغييرات-1">تغييرات<a href="https://nativeupdate-docs.aoneahsan.com/ar/blog/native-update-4-2-0/#%D8%AA%D8%BA%D9%8A%D9%8A%D8%B1%D8%A7%D8%AA-1" class="hash-link" aria-label="إرتباط مُبـاشر بالعنوان تغييرات" title="إرتباط مُبـاشر بالعنوان تغييرات" translate="no">​</a></h3>
+<ul>
+<li class="">تستخدم CLI <code>ora</code> 10، الذي يتطلب Node 22 على الأقل، وهو أدنى من الحد الذي تتطلبه الحزمة. حُدثت الاعتماديات إلى الإصدارات المستقرة الحالية.</li>
+</ul>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="421---2026-10-30">[4.2.1] - 2026-10-30<a href="https://nativeupdate-docs.aoneahsan.com/ar/blog/native-update-4-2-0/#421---2026-10-30" class="hash-link" aria-label="إرتباط مُبـاشر بالعنوان [4.2.1] - 2026-10-30" title="إرتباط مُبـاشر بالعنوان [4.2.1] - 2026-10-30" translate="no">​</a></h2>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="إصلاحات-2">إصلاحات<a href="https://nativeupdate-docs.aoneahsan.com/ar/blog/native-update-4-2-0/#%D8%A5%D8%B5%D9%84%D8%A7%D8%AD%D8%A7%D8%AA-2" class="hash-link" aria-label="إرتباط مُبـاشر بالعنوان إصلاحات" title="إرتباط مُبـاشر بالعنوان إصلاحات" translate="no">​</a></h3>
+<ul>
+<li class=""><strong>بناء إصدارات Android مع R8.</strong> توزع الإضافة الآن قواعد R8 إلى كل تطبيق يستخدمها عبر <code>consumerProguardFiles</code>، فلا يحتاج بناء الإصدار ذي <code>minifyEnabled true</code> إلى قواعد مضافة من التطبيق. سابقًا كان التطبيق الذي لا يضم خدمات Google Play في مسار الأصناف يفشل برسالة <code>Missing class com.google.android.gms.common.annotation.NoNullnessRewrite</code>، المرتبطة بمكتبة التقييم في Play Core. أزل أي قاعدة <code>-dontwarn</code> أضفتها لهذا الخطأ. لم تتغير API.</li>
+</ul>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="420---2026-10-26">[4.2.0] - 2026-10-26<a href="https://nativeupdate-docs.aoneahsan.com/ar/blog/native-update-4-2-0/#420---2026-10-26" class="hash-link" aria-label="إرتباط مُبـاشر بالعنوان [4.2.0] - 2026-10-26" title="إرتباط مُبـاشر بالعنوان [4.2.0] - 2026-10-26" translate="no">​</a></h2>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="إضافات">إضافات<a href="https://nativeupdate-docs.aoneahsan.com/ar/blog/native-update-4-2-0/#%D8%A5%D8%B6%D8%A7%D9%81%D8%A7%D8%AA" class="hash-link" aria-label="إرتباط مُبـاشر بالعنوان إضافات" title="إرتباط مُبـاشر بالعنوان إضافات" translate="no">​</a></h3>
+<ul>
+<li class=""><strong>تعليق التسليم ضمن فحص التحديث.</strong> تعيد <code>checkForUpdate()</code> و<code>getLatest()</code> الآن <code>held: true</code> و<code>version</code> أو <code>latestVersion</code> المعلّق و<code>heldMessage</code> عندما يوجد إصدار أحدث في الخدمة المستضافة، لكن تسليمه متوقف لأن حساب المطور تجاوز حدود خطته بعد مهلة السماح. تبقى <code>available</code> بقيمة <code>false</code> فلا يُنزّل شيء، ويمكن للتطبيق عرض <code>heldMessage</code> للمستخدمين. يعمل ذلك على الويب وAndroid وiOS، ولا يتأثر خادم لا يرسل الحقل.</li>
+</ul>]]></content:encoded>
+        </item>
         <item>
             <title><![CDATA[Native Update 4.1.1]]></title>
             <link>https://nativeupdate-docs.aoneahsan.com/ar/blog/native-update-4-1-1/</link>

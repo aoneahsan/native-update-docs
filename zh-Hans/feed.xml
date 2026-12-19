@@ -5,11 +5,225 @@
         <title>Native Update releases</title>
         <link>https://nativeupdate-docs.aoneahsan.com/zh-Hans/blog/</link>
         <description>Release notes for each published version of native-update, newest first.</description>
-        <lastBuildDate>Wed, 21 Oct 2026 00:00:00 GMT</lastBuildDate>
+        <lastBuildDate>Mon, 14 Dec 2026 00:00:00 GMT</lastBuildDate>
         <docs>https://validator.w3.org/feed/docs/rss2.html</docs>
         <generator>https://github.com/jpmonette/feed</generator>
         <language>en-US</language>
         <copyright>Copyright © 2026 Native Update.</copyright>
+        <item>
+            <title><![CDATA[Native Update 5.1.0]]></title>
+            <link>https://nativeupdate-docs.aoneahsan.com/zh-Hans/blog/native-update-5-1-0/</link>
+            <guid>https://nativeupdate-docs.aoneahsan.com/zh-Hans/blog/native-update-5-1-0/</guid>
+            <pubDate>Mon, 14 Dec 2026 00:00:00 GMT</pubDate>
+            <description><![CDATA[Native Update 5.1.0 发布说明：最低版本，即应用的每个平台仍接受的最低版本，附带提示、未达标报告和拦截模式。]]></description>
+            <content:encoded><![CDATA[<p>Native Update 5.1.0 于 2026 年 12 月 14 日发布到 npm。完整版本历史见<a class="" href="https://nativeupdate-docs.aoneahsan.com/zh-Hans/changelog/">更新记录</a>。</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="510---2026-12-14">[5.1.0] - 2026-12-14<a href="https://nativeupdate-docs.aoneahsan.com/zh-Hans/blog/native-update-5-1-0/#510---2026-12-14" class="hash-link" aria-label="[5.1.0] - 2026-12-14的直接链接" title="[5.1.0] - 2026-12-14的直接链接" translate="no">​</a></h2>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="新增">新增<a href="https://nativeupdate-docs.aoneahsan.com/zh-Hans/blog/native-update-5-1-0/#%E6%96%B0%E5%A2%9E" class="hash-link" aria-label="新增的直接链接" title="新增的直接链接" translate="no">​</a></h3>
+<ul>
+<li class="">最低版本（更新流程的第 3 层）：应用的每个平台仍接受的最低版本，在服务器上按应用和平台（Android、iOS、桌面端、扩展）设置。<code>checkUpdateFloor({ trigger })</code> 在每次冷启动的首次绘制之后以及恢复到前台时读取它，仅在联网时读取，从不使用定时器。低于最低版本时，插件会运行 Play 的即时应用内更新（Android），并通过常规的验证路径检查和应用 OTA 更新，首次运行时最多等待 10 分钟，然后报告 <code>notice</code> 以及剩余的启动次数。当更新变为必需时，<code>observe</code> 模式保留提示，<code>block</code> 模式报告 <code>block</code>，应用以全屏界面显示它，界面上只有一个“立即更新”操作。Web 应用始终得到 <code>allow</code>。</li>
+<li class=""><code>getUpdateFloorStatus()</code>、<code>dismissUpdateFloorNotice()</code>、<code>updateFloorNow()</code>、<code>resetUpdateFloor()</code> 以及 <code>updateFloorChanged</code> 事件。<code>updateFloorNow()</code> 打开应用的商店页面（链接属于 Play 或 App Store 时，打开对应的商店应用）。</li>
+<li class="">当更新变为必需时，设备会发送一份未达标报告：最近 50 次自更新尝试及其结果代码和耗时、插件、操作系统和设备型号、网络类型、已安装版本和最低版本，以及一个随机安装 ID。更新之后，它会发送一次恢复信号。两者都不包含个人数据。</li>
+<li class=""><code>native-update/update-floor</code>：不依赖 Capacitor 的同一客户端，用于 Tauri 窗口或浏览器扩展，附带 <code>extensionUpdateNow</code>、<code>extensionUpdateStep</code>、<code>tauriUpdateNow</code> 和 <code>tauriUpdateStep</code>（扩展按天数计算，默认 7 天，而不是按启动次数）。纯函数 <code>decideFloor()</code> 也已导出，供其他运行环境使用。</li>
+<li class=""><code>native-update floor get &lt;app&gt;</code> 和 <code>native-update floor set &lt;app&gt; --platform &lt;platform&gt;</code> 通过管理 API 读取和更改应用的最低版本。未提供的设置保持原值；新的最低版本会得到建议的版本代码。</li>
+<li class="">最低版本功能需要提供 <code>/v1/update-floor</code> 的后端版本。面对较旧的服务器，每次检查都返回 <code>allow</code>，因此在设置最低版本之前，应用不会有任何变化。</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="弃用">弃用<a href="https://nativeupdate-docs.aoneahsan.com/zh-Hans/blog/native-update-5-1-0/#%E5%BC%83%E7%94%A8" class="hash-link" aria-label="弃用的直接链接" title="弃用的直接链接" translate="no">​</a></h3>
+<ul>
+<li class="">native-update 4.x（Capacitor 8）仅在 2027 年 2 月 14 日之前获得安全修复。此后不再发布任何版本；请使用 native-update 5 和 Capacitor 9。</li>
+</ul>]]></content:encoded>
+        </item>
+        <item>
+            <title><![CDATA[Native Update 5.0.0]]></title>
+            <link>https://nativeupdate-docs.aoneahsan.com/zh-Hans/blog/native-update-5-0-0/</link>
+            <guid>https://nativeupdate-docs.aoneahsan.com/zh-Hans/blog/native-update-5-0-0/</guid>
+            <pubDate>Tue, 01 Dec 2026 00:00:00 GMT</pubDate>
+            <description><![CDATA[Native Update 5.0.0 发布说明：对等依赖改为 Capacitor 9，Android 使用 AGP 9.4.1 和编译 SDK 37，iOS 最低为 16；公共 API 不变。]]></description>
+            <content:encoded><![CDATA[<p>Native Update 5.0.0 于 2026 年 12 月 1 日发布到 npm。截至 5.0.4 的补丁版本也列在下方。完整版本历史见<a class="" href="https://nativeupdate-docs.aoneahsan.com/zh-Hans/changelog/">更新记录</a>。</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="504---2026-12-08">[5.0.4] - 2026-12-08<a href="https://nativeupdate-docs.aoneahsan.com/zh-Hans/blog/native-update-5-0-0/#504---2026-12-08" class="hash-link" aria-label="[5.0.4] - 2026-12-08的直接链接" title="[5.0.4] - 2026-12-08的直接链接" translate="no">​</a></h2>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="变更">变更<a href="https://nativeupdate-docs.aoneahsan.com/zh-Hans/blog/native-update-5-0-0/#%E5%8F%98%E6%9B%B4" class="hash-link" aria-label="变更的直接链接" title="变更的直接链接" translate="no">​</a></h3>
+<ul>
+<li class=""><code>native-update jobs status --wait</code> 和 <code>deploy --wait</code> 改为监听作业，不再按定时器反复询问。托管服务返回的作业信息带有 <code>live</code> 字段（Supabase Realtime，账户自己的主题）；CLI 通过 Node 内置的 WebSocket 加入该主题，在加入时和每次收到信号时重新读取作业，并像以前一样在十分钟上限处停止。如果服务器不返回这个字段，或本机连不上该套接字，CLI 会改为间隔读取：间隔从 2 秒开始，每次翻倍，最长 30 秒。</li>
+<li class="">README 和 AI 集成指南中指向文档的链接都以斜杠结尾，与文档站实际提供的地址一致，因此不会再经过重定向。</li>
+<li class=""><code>native-update monitor</code> 只读取一次自托管后端的 <code>/api/stats</code> 就退出，不再每五秒重新读取。如果服务器没有这个路由，会显示一条提示，引导您改用控制台。</li>
+<li class=""><code>example-apps/node-express</code> 中的参考服务器默认监听 <code>127.0.0.1</code>，除非 <code>HOST</code> 另有设置（以前它监听所有网络接口，日志却写着回环地址）。它以恒定时间比较密钥：缺少密钥时返回 401 <code>MISSING_API_KEY</code>，密钥不符时返回 401 <code>API_KEY_INVALID</code>，缺少 <code>X-Device-ID</code> 时返回 400 <code>MISSING_DEVICE_ID</code>。它返回的更新信息带有 <code>payloadType: web_bundle</code>。被拒绝的上传或格式错误的请求体会得到各自的状态码和说明，而不是笼统的 <code>Invalid upload</code>；磁盘上缺失的更新包文件返回 404。</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="修复">修复<a href="https://nativeupdate-docs.aoneahsan.com/zh-Hans/blog/native-update-5-0-0/#%E4%BF%AE%E5%A4%8D" class="hash-link" aria-label="修复的直接链接" title="修复的直接链接" translate="no">​</a></h3>
+<ul>
+<li class=""><code>native-update backend create express</code> 生成的服务器现在能够启动，并能响应插件的更新检测。在 5.0.3 及更早的版本中，生成的 <code>server.js</code> 会导入该命令从未写出的文件，所以 <code>node server.js</code> 会因 <code>ERR_MODULE_NOT_FOUND</code> 而停止，它的路由返回的也是编造的数据。现在该命令会写出 <code>example-apps/node-express</code> 中的参考服务器，连同它的 <code>package.json</code>、<code>.env.example</code>、<code>.gitignore</code> 和 README；两份副本不一致时，<code>yarn test</code> 会失败（ISSUE-33）。</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="移除">移除<a href="https://nativeupdate-docs.aoneahsan.com/zh-Hans/blog/native-update-5-0-0/#%E7%A7%BB%E9%99%A4" class="hash-link" aria-label="移除的直接链接" title="移除的直接链接" translate="no">​</a></h3>
+<ul>
+<li class="">
+<p><code>backend create firebase</code> 和 <code>backend create vercel</code>：这两个模板都无法响应插件的更新检测。现在两者都会以退出码 1 停止，并引导您使用 <code>backend create express</code> 或托管服务。<code>--with-monitoring</code> 和 <code>--with-admin</code> 只打印一条提示，不做任何改动；它们原先添加的路由返回的是编造的数字。</p>
+</li>
+<li class="">
+<p><code>dist/esm/web.js</code> 及其类型文件：一份没有任何代码导入的闲置 Web 实现副本。已注册的 Web 实现没有变化。</p>
+</li>
+</ul>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="503---2026-12-03">[5.0.3] - 2026-12-03<a href="https://nativeupdate-docs.aoneahsan.com/zh-Hans/blog/native-update-5-0-0/#503---2026-12-03" class="hash-link" aria-label="[5.0.3] - 2026-12-03的直接链接" title="[5.0.3] - 2026-12-03的直接链接" translate="no">​</a></h2>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="修复-1">修复<a href="https://nativeupdate-docs.aoneahsan.com/zh-Hans/blog/native-update-5-0-0/#%E4%BF%AE%E5%A4%8D-1" class="hash-link" aria-label="修复的直接链接" title="修复的直接链接" translate="no">​</a></h3>
+<ul>
+<li class="">Android 应用可设置 <code>nativeUpdateNotificationsEnabled=false</code>，在构建前台 OTA、应用更新和应用内评价功能时排除通知实现及其 Manifest 权限。在此模式下，后台更新调用会报告需要启用通知支持；默认构建仍保留后台通知。</li>
+</ul>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="502---2026-12-03">[5.0.2] - 2026-12-03<a href="https://nativeupdate-docs.aoneahsan.com/zh-Hans/blog/native-update-5-0-0/#502---2026-12-03" class="hash-link" aria-label="[5.0.2] - 2026-12-03的直接链接" title="[5.0.2] - 2026-12-03的直接链接" translate="no">​</a></h2>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="修复-2">修复<a href="https://nativeupdate-docs.aoneahsan.com/zh-Hans/blog/native-update-5-0-0/#%E4%BF%AE%E5%A4%8D-2" class="hash-link" aria-label="修复的直接链接" title="修复的直接链接" translate="no">​</a></h3>
+<ul>
+<li class="">CLI 创建更新包、部署目录以及生成 Flutter 补丁时，改用流式 ZIP 写入器，移除了存在漏洞的 <code>archiver</code> 依赖链。压缩包保留空目录和 Unicode 文件名，并拒绝符号链接。</li>
+</ul>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="501---2026-12-03">[5.0.1] - 2026-12-03<a href="https://nativeupdate-docs.aoneahsan.com/zh-Hans/blog/native-update-5-0-0/#501---2026-12-03" class="hash-link" aria-label="[5.0.1] - 2026-12-03的直接链接" title="[5.0.1] - 2026-12-03的直接链接" translate="no">​</a></h2>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="修复-3">修复<a href="https://nativeupdate-docs.aoneahsan.com/zh-Hans/blog/native-update-5-0-0/#%E4%BF%AE%E5%A4%8D-3" class="hash-link" aria-label="修复的直接链接" title="修复的直接链接" translate="no">​</a></h3>
+<ul>
+<li class="">Android 现在读取应用内打包的 Capacitor <code>plugins.NativeUpdate</code> 配置。随后调用 <code>initialize()</code> 时，同名字段以 JavaScript 传入值为准；原生配置不完整时则等待 JavaScript 调用。</li>
+<li class="">Play 灵活更新下载完成后会发出 <code>appUpdateReady</code>。只有用户确认重启、应用调用 <code>completeFlexibleUpdate()</code> 时才开始安装。该调用会检查更新是否已下载，并报告安装失败。</li>
+<li class="">参考文档区分实际发出的错误码与为兼容保留的六个值，并按已发布源码修正许可、版本历史和示例。</li>
+</ul>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="500---2026-12-01">[5.0.0] - 2026-12-01<a href="https://nativeupdate-docs.aoneahsan.com/zh-Hans/blog/native-update-5-0-0/#500---2026-12-01" class="hash-link" aria-label="[5.0.0] - 2026-12-01的直接链接" title="[5.0.0] - 2026-12-01的直接链接" translate="no">​</a></h2>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="变更-1">变更<a href="https://nativeupdate-docs.aoneahsan.com/zh-Hans/blog/native-update-5-0-0/#%E5%8F%98%E6%9B%B4-1" class="hash-link" aria-label="变更的直接链接" title="变更的直接链接" translate="no">​</a></h3>
+<ul>
+<li class="">要求 Capacitor 9 同级依赖，并使用其当前官方插件构建。公开 JavaScript API、已签名 OTA 格式、CLI 协议和服务器契约保持不变。</li>
+<li class="">Android 插件升级到 AGP 9.4.1、Gradle 9.8.2、编译 SDK 37 和最低 SDK 26。Kotlin 由 AGP 提供；AndroidX Core 改用 <code>androidx.core:core</code> 1.19.1；仍包含 R8 消费者规则。</li>
+<li class="">iOS 插件部署目标设为 16，并将 CocoaPods Capacitor 依赖限定为主版本 9。</li>
+<li class="">同一插件以 <code>native-update-capacitor</code> 名称发布 5.0.0。宿主应用迁移步骤见 <code>docs/MIGRATION.md</code>。</li>
+</ul>]]></content:encoded>
+        </item>
+        <item>
+            <title><![CDATA[Native Update 4.4.0]]></title>
+            <link>https://nativeupdate-docs.aoneahsan.com/zh-Hans/blog/native-update-4-4-0/</link>
+            <guid>https://nativeupdate-docs.aoneahsan.com/zh-Hans/blog/native-update-4-4-0/</guid>
+            <pubDate>Fri, 20 Nov 2026 00:00:00 GMT</pubDate>
+            <description><![CDATA[Native Update 4.4.0 发布说明：通过 CLI 为 Flutter 应用发布 Dart 代码补丁，仅提供给与其构建相匹配的引擎。]]></description>
+            <content:encoded><![CDATA[<p>Native Update 4.4.0 于 2026 年 11 月 20 日发布到 npm。截至 4.4.7 的补丁版本也列在下方。完整版本历史见<a class="" href="https://nativeupdate-docs.aoneahsan.com/zh-Hans/changelog/">更新记录</a>。</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="447---2026-12-04">[4.4.7] - 2026-12-04<a href="https://nativeupdate-docs.aoneahsan.com/zh-Hans/blog/native-update-4-4-0/#447---2026-12-04" class="hash-link" aria-label="[4.4.7] - 2026-12-04的直接链接" title="[4.4.7] - 2026-12-04的直接链接" translate="no">​</a></h2>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="修复">修复<a href="https://nativeupdate-docs.aoneahsan.com/zh-Hans/blog/native-update-4-4-0/#%E4%BF%AE%E5%A4%8D" class="hash-link" aria-label="修复的直接链接" title="修复的直接链接" translate="no">​</a></h3>
+<ul>
+<li class="">Capacitor 8 插件的对等依赖现在保持在 8.x 系列。全新 npm 安装 4.4.x CLI 时，不会再选中 Capacitor 9 插件并在命令启动前失败（ISSUE-31）。</li>
+</ul>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="446---2026-11-21">[4.4.6] - 2026-11-21<a href="https://nativeupdate-docs.aoneahsan.com/zh-Hans/blog/native-update-4-4-0/#446---2026-11-21" class="hash-link" aria-label="[4.4.6] - 2026-11-21的直接链接" title="[4.4.6] - 2026-11-21的直接链接" translate="no">​</a></h2>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="变更">变更<a href="https://nativeupdate-docs.aoneahsan.com/zh-Hans/blog/native-update-4-4-0/#%E5%8F%98%E6%9B%B4" class="hash-link" aria-label="变更的直接链接" title="变更的直接链接" translate="no">​</a></h3>
+<ul>
+<li class="">README 新增“Available on”表格，列出 Native Update 已发布的 npm、网站与控制台、文档，并链接到获取页面；AI 集成指南的链接也已同步。无代码变更；随包将 <code>SDK_VERSION</code> 更新至 4.4.6。</li>
+</ul>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="445---2026-11-20">[4.4.5] - 2026-11-20<a href="https://nativeupdate-docs.aoneahsan.com/zh-Hans/blog/native-update-4-4-0/#445---2026-11-20" class="hash-link" aria-label="[4.4.5] - 2026-11-20的直接链接" title="[4.4.5] - 2026-11-20的直接链接" translate="no">​</a></h2>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="新增">新增<a href="https://nativeupdate-docs.aoneahsan.com/zh-Hans/blog/native-update-4-4-0/#%E6%96%B0%E5%A2%9E" class="hash-link" aria-label="新增的直接链接" title="新增的直接链接" translate="no">​</a></h3>
+<ul>
+<li class=""><code>set()</code> 支持 <code>applyOn: 'next-start'</code>：更新包先暂存，下次冷启动再加载，不会在用户执行任务时打断并重新加载。当前进程调用的 <code>notifyAppReady()</code> 不会再确认尚未运行的暂存包；首次实际启动才确认，连续两次未确认仍会回滚。默认值仍为 <code>'now'</code>。已于 2026-11-20 在 Growthify Android 设备验证：首次启动暂存且不重载，第二次启动运行并确认。</li>
+<li class="">iOS 的 <code>next-start</code> 不影响当前 WebView。iOS 冷启动恢复已应用更新包仍需在 Mac 设备上验证。</li>
+</ul>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="444---2026-11-20">[4.4.4] - 2026-11-20<a href="https://nativeupdate-docs.aoneahsan.com/zh-Hans/blog/native-update-4-4-0/#444---2026-11-20" class="hash-link" aria-label="[4.4.4] - 2026-11-20的直接链接" title="[4.4.4] - 2026-11-20的直接链接" translate="no">​</a></h2>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="修复-1">修复<a href="https://nativeupdate-docs.aoneahsan.com/zh-Hans/blog/native-update-4-4-0/#%E4%BF%AE%E5%A4%8D-1" class="hash-link" aria-label="修复的直接链接" title="修复的直接链接" translate="no">​</a></h3>
+<ul>
+<li class=""><strong><code>deploy --ota-tag</code> 和 <code>ota-tag</code> 现会读取正确的 <code>versionName</code></strong>（ISSUE-20）。此前 CLI 取 <code>android/app/build.gradle</code> 中任意位置的首个 <code>versionName "…"</code>，因此注释（如 ClearHire 历史记录中的 <code>versionName "1.12.0"</code>）或错误消息字符串会导致错误的 <code>--min-native</code> 和标签版本。现在只读取行首、注释外的 <code>versionName</code> 语句；若使用 <code>versionName appVersionName</code>，会继续读取 <code>appVersionName = "3.30.0"</code>；只接受纯 <code>x.y.z</code> 格式。</li>
+</ul>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="443---2026-11-20">[4.4.3] - 2026-11-20<a href="https://nativeupdate-docs.aoneahsan.com/zh-Hans/blog/native-update-4-4-0/#443---2026-11-20" class="hash-link" aria-label="[4.4.3] - 2026-11-20的直接链接" title="[4.4.3] - 2026-11-20的直接链接" translate="no">​</a></h2>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="变更-1">变更<a href="https://nativeupdate-docs.aoneahsan.com/zh-Hans/blog/native-update-4-4-0/#%E5%8F%98%E6%9B%B4-1" class="hash-link" aria-label="变更的直接链接" title="变更的直接链接" translate="no">​</a></h3>
+<ul>
+<li class="">Android 使用 <code>NUDELTA/1</code> 补丁重建更新包而非完整下载时，会记录 <code>NativeUpdate: Built &lt;bundle&gt; from a &lt;n&gt;-byte patch</code>。已在真机连接线上服务器验证：326 KB 更新包使用 33 KB 和 77 KB 补丁。没有该日志则表示使用了完整下载。</li>
+<li class="">React Capacitor 示例现在会在 <code>configure()</code> 后调用 <code>notifyAppReady()</code>；此前遗漏导致每个更新包在启动两次后回滚。</li>
+</ul>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="442---2026-11-20">[4.4.2] - 2026-11-20<a href="https://nativeupdate-docs.aoneahsan.com/zh-Hans/blog/native-update-4-4-0/#442---2026-11-20" class="hash-link" aria-label="[4.4.2] - 2026-11-20的直接链接" title="[4.4.2] - 2026-11-20的直接链接" translate="no">​</a></h2>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="变更-2">变更<a href="https://nativeupdate-docs.aoneahsan.com/zh-Hans/blog/native-update-4-4-0/#%E5%8F%98%E6%9B%B4-2" class="hash-link" aria-label="变更的直接链接" title="变更的直接链接" translate="no">​</a></h3>
+<ul>
+<li class="">**<code>deploy --ota-tag</code> 和 <code>ota-tag</code> 会自行选择标签版本。**若 <code>package.json</code> 版本不高于原生 <code>versionName</code>（来自 <code>android/app/build.gradle</code> 或 <code>--native-version</code>），标签会从原生版本的下一个补丁版本开始。例如网页版本为 1.1.11、原生版本为 1.3.0 的应用将发布 <code>1.3.1-nu1</code>，也就是下次商店版本需要携带的版本。4.4.1 会拒绝这种情况。明确传入的 <code>--version</code> 若不高于原生版本，仍会被拒绝。</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="服务器标记-202611203">服务器（标记 <code>2026.11.20.3</code>）<a href="https://nativeupdate-docs.aoneahsan.com/zh-Hans/blog/native-update-4-4-0/#%E6%9C%8D%E5%8A%A1%E5%99%A8%E6%A0%87%E8%AE%B0-202611203" class="hash-link" aria-label="服务器标记-202611203的直接链接" title="服务器标记-202611203的直接链接" translate="no">​</a></h3>
+<ul>
+<li class="">上传接口接受最长 50 字符的 OTA 标签（如 <code>1.16.1-nu2</code>）；此前 4.4.1 的 <code>--ota-tag</code> 上传会收到 422。渠道当前版本通过 <code>version_compare</code> 选择，因此商店版本会排在其自身 OTA 标签之后。控制台上传表单也支持标签。</li>
+</ul>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="441---2026-11-20">[4.4.1] - 2026-11-20<a href="https://nativeupdate-docs.aoneahsan.com/zh-Hans/blog/native-update-4-4-0/#441---2026-11-20" class="hash-link" aria-label="[4.4.1] - 2026-11-20的直接链接" title="[4.4.1] - 2026-11-20的直接链接" translate="no">​</a></h2>
+<p>引入 OTA 版本标签：网页修复可以 <code>&lt;version&gt;-nu&lt;N&gt;</code> 格式无线发布，例如 <code>1.16.1-nu2</code>，让应用表明当前运行的是 OTA 版本，且仍需后续商店版本。</p>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="新增-1">新增<a href="https://nativeupdate-docs.aoneahsan.com/zh-Hans/blog/native-update-4-4-0/#%E6%96%B0%E5%A2%9E-1" class="hash-link" aria-label="新增的直接链接" title="新增的直接链接" translate="no">​</a></h3>
+<ul>
+<li class=""><strong>CLI <code>deploy --ota-tag nu</code></strong> 以 <code>&lt;package.json version&gt;-nu&lt;N&gt;</code> 发布。N 统计该渠道在同一版本上已有的 OTA 构建，版本变化后从 1 重新开始。<code>--min-native</code> 现在默认使用 <code>android/app/build.gradle</code> 中的 <code>versionName</code>，避免将依赖新插件的网页代码下发给旧原生安装包。不高于该 <code>versionName</code> 的版本会被拒绝并提示提高补丁版本：运行 1.16.0 的设备不会收到 <code>1.16.0-nu1</code>，因为标签排序低于其基础版本。</li>
+<li class=""><strong>CLI <code>deploy --dry-run</code></strong> 只输出版本、渠道和最低原生版本，不上传文件。</li>
+<li class=""><strong>CLI <code>ota-tag</code></strong> 只输出下一个标签，供本地签名脚本在 <code>bundle create</code> 时写入相同版本。</li>
+<li class="">导出 <strong><code>compareVersions</code></strong>，供应用按插件统一的版本顺序自行比较版本。</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="修复-2">修复<a href="https://nativeupdate-docs.aoneahsan.com/zh-Hans/blog/native-update-4-4-0/#%E4%BF%AE%E5%A4%8D-2" class="hash-link" aria-label="修复的直接链接" title="修复的直接链接" translate="no">​</a></h3>
+<ul>
+<li class=""><strong>统一版本顺序</strong>（<code>src/core/version-order.ts</code>、Android <code>VersionOrder.kt</code>）。JavaScript 曾按文本比较预发布标签，导致 <code>1.16.1-nu10</code> 排在 <code>1.16.1-nu9</code> 之前，<code>checkForUpdate()</code> 因而认为第十个 OTA 构建不是更新。若干辅助方法按点分割 <code>1.16.1-nu1</code> 并把 <code>1-nu1</code> 误读为 0。Android 忽略标签，冷启动后待切换的 <code>-nu2</code> 可能被误判为不高于运行中的 <code>-nu1</code> 并清理。服务器 PHP 的 <code>version_compare</code> 原本排序正确，无须修改。</li>
+</ul>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="440---2026-11-20">[4.4.0] - 2026-11-20<a href="https://nativeupdate-docs.aoneahsan.com/zh-Hans/blog/native-update-4-4-0/#440---2026-11-20" class="hash-link" aria-label="[4.4.0] - 2026-11-20的直接链接" title="[4.4.0] - 2026-11-20的直接链接" translate="no">​</a></h2>
+<p>为 Flutter 应用加入 Dart 代码更新。Capacitor 插件本身未变；此版本包含 Flutter SDK 1.1.0（pub.dev 上的 <code>native_update</code>）所需 CLI 和协议。</p>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="新增-2">新增<a href="https://nativeupdate-docs.aoneahsan.com/zh-Hans/blog/native-update-4-4-0/#%E6%96%B0%E5%A2%9E-2" class="hash-link" aria-label="新增的直接链接" title="新增的直接链接" translate="no">​</a></h3>
+<ul>
+<li class=""><strong>CLI <code>bundle flutter-patch &lt;release.apk&gt;</code></strong> 从正式版 APK 生成 Dart 代码补丁（<code>lib/&lt;abi&gt;/libapp.so</code>），并在旁边写入对应引擎标识 <code>.runtime-keys</code>，即 APK 中 <code>libflutter.so</code> 的 SHA-256。</li>
+<li class=""><strong>CLI <code>deploy --payload-type dart_aot</code></strong> 上传补丁。<code>--runtime-keys</code> 可覆盖引擎列表；默认读取相邻的 <code>.runtime-keys</code> 文件。</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="服务器标记-202611201">服务器（标记 <code>2026.11.20.1</code>）<a href="https://nativeupdate-docs.aoneahsan.com/zh-Hans/blog/native-update-4-4-0/#%E6%9C%8D%E5%8A%A1%E5%99%A8%E6%A0%87%E8%AE%B0-202611201" class="hash-link" aria-label="服务器标记-202611201的直接链接" title="服务器标记-202611201的直接链接" translate="no">​</a></h3>
+<ul>
+<li class="">构建可以使用 <code>dart_aot</code> 类型。只有请求代码更新、且运行匹配引擎的 Flutter 应用会收到它；引擎不匹配时返回 <code>RUNTIME_MISMATCH</code>，其他 SDK 不会收到该类型。</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="真机与线上服务器验证">真机与线上服务器验证<a href="https://nativeupdate-docs.aoneahsan.com/zh-Hans/blog/native-update-4-4-0/#%E7%9C%9F%E6%9C%BA%E4%B8%8E%E7%BA%BF%E4%B8%8A%E6%9C%8D%E5%8A%A1%E5%99%A8%E9%AA%8C%E8%AF%81" class="hash-link" aria-label="真机与线上服务器验证的直接链接" title="真机与线上服务器验证的直接链接" translate="no">​</a></h3>
+<ul>
+<li class="">补丁在下次冷启动加载；若连续两次启动没有确认，会回滚且不再下发（<code>ROLLED_BACK</code>）。错误引擎标识和伪造签名均被拒绝。安装新 APK 后，即使版本字段未变，旧补丁也会被搁置。</li>
+</ul>]]></content:encoded>
+        </item>
+        <item>
+            <title><![CDATA[Native Update 4.3.0]]></title>
+            <link>https://nativeupdate-docs.aoneahsan.com/zh-Hans/blog/native-update-4-3-0/</link>
+            <guid>https://nativeupdate-docs.aoneahsan.com/zh-Hans/blog/native-update-4-3-0/</guid>
+            <pubDate>Thu, 19 Nov 2026 00:00:00 GMT</pubDate>
+            <description><![CDATA[Native Update 4.3.0 发布说明：每次更新检查都会说明自己的 SDK 及其版本，服务器只提供该 SDK 能够运行的更新包。]]></description>
+            <content:encoded><![CDATA[<p>Native Update 4.3.0 于 2026 年 11 月 19 日发布到 npm。完整版本历史见<a class="" href="https://nativeupdate-docs.aoneahsan.com/zh-Hans/changelog/">更新记录</a>。</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="430---2026-11-19">[4.3.0] - 2026-11-19<a href="https://nativeupdate-docs.aoneahsan.com/zh-Hans/blog/native-update-4-3-0/#430---2026-11-19" class="hash-link" aria-label="[4.3.0] - 2026-11-19的直接链接" title="[4.3.0] - 2026-11-19的直接链接" translate="no">​</a></h2>
+<p>更新协议开始识别发起请求的 SDK，为共用许可证和后端的原生 Android、Flutter 与 React Native SDK 奠定基础（<code>docs/protocol/CLIENT-PROTOCOL.md</code>）。</p>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="新增">新增<a href="https://nativeupdate-docs.aoneahsan.com/zh-Hans/blog/native-update-4-3-0/#%E6%96%B0%E5%A2%9E" class="hash-link" aria-label="新增的直接链接" title="新增的直接链接" translate="no">​</a></h3>
+<ul>
+<li class="">Web、Android 和 iOS 每次更新检查都会发送 <code>X-Client-Sdk: capacitor</code> 和 <code>X-Sdk-Version</code>；服务器据此只下发插件可运行的构建。</li>
+<li class="">更新检查响应新增 <code>payloadType</code>（服务器字段；Capacitor 应用只会收到 <code>web_bundle</code>）。</li>
+<li class="">CLI <code>deploy --payload-type &lt;web_bundle|assets&gt;</code>，默认 <code>web_bundle</code>；管理 API 上传新增相应 <code>payload_type</code> 字段（OpenAPI 1.2.0）。</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="服务器">服务器<a href="https://nativeupdate-docs.aoneahsan.com/zh-Hans/blog/native-update-4-3-0/#%E6%9C%8D%E5%8A%A1%E5%99%A8" class="hash-link" aria-label="服务器的直接链接" title="服务器的直接链接" translate="no">​</a></h3>
+<ul>
+<li class="">构建带有 <code>payload_type</code>。<code>assets</code> 不会下发给 Capacitor 或 React Native，网页更新包也不会下发给原生 Android、Flutter 或 iOS SDK（<code>PAYLOAD_NOT_SUPPORTED</code>）。缺少新请求头的旧客户端按 Capacitor 处理，因此现有应用仍能收到网页更新包。</li>
+<li class="">设备记录保存报告的 SDK 及其版本。</li>
+</ul>]]></content:encoded>
+        </item>
+        <item>
+            <title><![CDATA[Native Update 4.2.0]]></title>
+            <link>https://nativeupdate-docs.aoneahsan.com/zh-Hans/blog/native-update-4-2-0/</link>
+            <guid>https://nativeupdate-docs.aoneahsan.com/zh-Hans/blog/native-update-4-2-0/</guid>
+            <pubDate>Mon, 26 Oct 2026 00:00:00 GMT</pubDate>
+            <description><![CDATA[Native Update 4.2.0 发布说明：更新检查会报告账单暂停状态，并附带应用可以显示的消息。]]></description>
+            <content:encoded><![CDATA[<p>Native Update 4.2.0 于 2026 年 10 月 26 日发布到 npm。截至 4.2.4 的补丁版本也列在下方。完整版本历史见<a class="" href="https://nativeupdate-docs.aoneahsan.com/zh-Hans/changelog/">更新记录</a>。</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="424---2026-11-19">[4.2.4] - 2026-11-19<a href="https://nativeupdate-docs.aoneahsan.com/zh-Hans/blog/native-update-4-2-0/#424---2026-11-19" class="hash-link" aria-label="[4.2.4] - 2026-11-19的直接链接" title="[4.2.4] - 2026-11-19的直接链接" translate="no">​</a></h2>
+<p>在真机发现并验证的 Android 原生修复。由于修改位于原生代码，使用方需要发布新的商店或侧载安装包；OTA 更新包无法携带这些修复。</p>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="修复">修复<a href="https://nativeupdate-docs.aoneahsan.com/zh-Hans/blog/native-update-4-2-0/#%E4%BF%AE%E5%A4%8D" class="hash-link" aria-label="修复的直接链接" title="修复的直接链接" translate="no">​</a></h3>
+<ul>
+<li class="">**未填写 <code>maxBundleSize</code> 时，扁平 <code>configure({ config })</code> 无法启动 Android OTA。**可选字段原先通过缺键即抛异常的 org.json getter 读取，导致配置失败。现已对所有可选字段安全处理 null（ISSUE-14）。</li>
+<li class="">**更新检查失败被当作“无更新”。**原生检查现在记录失败原因，<code>checkForUpdate()</code> 与 Web 一样拒绝并返回 <code>NETWORK_ERROR</code>。</li>
+<li class=""><strong>Android 的 <code>applyUpdate()</code> 找不到已下载更新包。</strong><code>list()</code> 原来将更新包作为字符串返回；现已恢复数组，避免无法应用及重复下载（ISSUE-15）。</li>
+<li class="">**已应用更新包再次调用自身的 <code>configure()</code> 时被锁定拒绝。**重复且相同的配置现在可以成功；更改配置仍须先 <code>reset()</code>（ISSUE-16）。</li>
+<li class="">**每次冷启动都会丢失已应用更新包。**更新包路径现在保存在 Capacitor 会恢复的位置；商店升级后，绑定旧原生安装包的更新包会退役（ISSUE-17）。</li>
+<li class="">**旧更新包一直留在设备。**健康启动后只保留当前包、回滚目标及较新的暂存下载；<code>delete({ keepVersions })</code> 不会移除当前包或回滚目标（ISSUE-18）。</li>
+<li class=""><strong>应用内评价结果增加类型化字段</strong>：Android 和 iOS 使用 <code>displayed</code> 与 <code>canRequest</code>；<code>shown</code> 和 <code>allowed</code> 作为兼容字段再保留一个次版本（ISSUE-11）。</li>
+</ul>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="423---2026-11-16">[4.2.3] - 2026-11-16<a href="https://nativeupdate-docs.aoneahsan.com/zh-Hans/blog/native-update-4-2-0/#423---2026-11-16" class="hash-link" aria-label="[4.2.3] - 2026-11-16的直接链接" title="[4.2.3] - 2026-11-16的直接链接" translate="no">​</a></h2>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="变更">变更<a href="https://nativeupdate-docs.aoneahsan.com/zh-Hans/blog/native-update-4-2-0/#%E5%8F%98%E6%9B%B4" class="hash-link" aria-label="变更的直接链接" title="变更的直接链接" translate="no">​</a></h3>
+<ul>
+<li class="">发布 CLI 改用 <code>commander</code> 15，命令和选项不变。</li>
+<li class="">使用 Node 26.13.1 LTS 上的 Rollup 4.68 重建更新包，并将依赖升级到最新稳定版。API 不变；包及 CLI 仍要求 Node 24.16 或更新版本。</li>
+</ul>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="422---2026-11-04">[4.2.2] - 2026-11-04<a href="https://nativeupdate-docs.aoneahsan.com/zh-Hans/blog/native-update-4-2-0/#422---2026-11-04" class="hash-link" aria-label="[4.2.2] - 2026-11-04的直接链接" title="[4.2.2] - 2026-11-04的直接链接" translate="no">​</a></h2>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="修复-1">修复<a href="https://nativeupdate-docs.aoneahsan.com/zh-Hans/blog/native-update-4-2-0/#%E4%BF%AE%E5%A4%8D-1" class="hash-link" aria-label="修复的直接链接" title="修复的直接链接" translate="no">​</a></h3>
+<ul>
+<li class="">**每个应用中出现“Capacitor plugin App already registered”。**构建产物曾内联 <code>@capacitor/app</code> 和 <code>@capacitor/device</code>，使插件在宿主应用已有副本之外再次注册。现在将所有 <code>@capacitor/*</code> 包设为外部依赖，并把 <code>@capacitor/app</code>、<code>@capacitor/device</code> 声明为可选同级依赖。API 不变。</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="变更-1">变更<a href="https://nativeupdate-docs.aoneahsan.com/zh-Hans/blog/native-update-4-2-0/#%E5%8F%98%E6%9B%B4-1" class="hash-link" aria-label="变更的直接链接" title="变更的直接链接" translate="no">​</a></h3>
+<ul>
+<li class="">CLI 改用 <code>ora</code> 10（Node 22 门槛，低于此包自身要求），依赖升级到最新稳定版。</li>
+</ul>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="421---2026-10-30">[4.2.1] - 2026-10-30<a href="https://nativeupdate-docs.aoneahsan.com/zh-Hans/blog/native-update-4-2-0/#421---2026-10-30" class="hash-link" aria-label="[4.2.1] - 2026-10-30的直接链接" title="[4.2.1] - 2026-10-30的直接链接" translate="no">​</a></h2>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="修复-2">修复<a href="https://nativeupdate-docs.aoneahsan.com/zh-Hans/blog/native-update-4-2-0/#%E4%BF%AE%E5%A4%8D-2" class="hash-link" aria-label="修复的直接链接" title="修复的直接链接" translate="no">​</a></h3>
+<ul>
+<li class="">**启用 R8 的 Android 正式版构建。**插件通过 <code>consumerProguardFiles</code> 向使用它的应用提供 R8 规则，因此启用 <code>minifyEnabled true</code> 的正式版无须自行添加规则。此前缺少 Google Play services 类路径的应用会因 Play Core 评价库引用 <code>com.google.android.gms.common.annotation.NoNullnessRewrite</code> 而构建失败。可移除宿主应用为此添加的 <code>-dontwarn</code>。API 不变。</li>
+</ul>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="420---2026-10-26">[4.2.0] - 2026-10-26<a href="https://nativeupdate-docs.aoneahsan.com/zh-Hans/blog/native-update-4-2-0/#420---2026-10-26" class="hash-link" aria-label="[4.2.0] - 2026-10-26的直接链接" title="[4.2.0] - 2026-10-26的直接链接" translate="no">​</a></h2>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="新增">新增<a href="https://nativeupdate-docs.aoneahsan.com/zh-Hans/blog/native-update-4-2-0/#%E6%96%B0%E5%A2%9E" class="hash-link" aria-label="新增的直接链接" title="新增的直接链接" translate="no">​</a></h3>
+<ul>
+<li class="">**更新检查中的账单暂停标志。**托管服务在开发者账户超出套餐额度且超过宽限期时，即使应用有较新版本，也会暂停交付。<code>checkForUpdate()</code> 和 <code>getLatest()</code> 会返回 <code>held: true</code>、被暂停的 <code>version</code> / <code>latestVersion</code> 及 <code>heldMessage</code>。<code>available</code> 保持 <code>false</code>，因此不会下载；应用可向用户显示 <code>heldMessage</code>。适用于 Web、Android 和 iOS；不发送这些字段的服务器不受影响。</li>
+</ul>]]></content:encoded>
+        </item>
         <item>
             <title><![CDATA[Native Update 4.1.1]]></title>
             <link>https://nativeupdate-docs.aoneahsan.com/zh-Hans/blog/native-update-4-1-1/</link>

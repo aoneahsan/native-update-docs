@@ -5,11 +5,219 @@
         <title>Native Update releases</title>
         <link>https://nativeupdate-docs.aoneahsan.com/hi/blog/</link>
         <description>Release notes for each published version of native-update, newest first.</description>
-        <lastBuildDate>Wed, 21 Oct 2026 00:00:00 GMT</lastBuildDate>
+        <lastBuildDate>Mon, 14 Dec 2026 00:00:00 GMT</lastBuildDate>
         <docs>https://validator.w3.org/feed/docs/rss2.html</docs>
         <generator>https://github.com/jpmonette/feed</generator>
         <language>en-US</language>
         <copyright>Copyright © 2026 Native Update.</copyright>
+        <item>
+            <title><![CDATA[Native Update 5.1.0]]></title>
+            <link>https://nativeupdate-docs.aoneahsan.com/hi/blog/native-update-5-1-0/</link>
+            <guid>https://nativeupdate-docs.aoneahsan.com/hi/blog/native-update-5-1-0/</guid>
+            <pubDate>Mon, 14 Dec 2026 00:00:00 GMT</pubDate>
+            <description><![CDATA[Native Update 5.1.0 की रिलीज़ जानकारी: न्यूनतम वर्शन, यानी वह सबसे पुराना वर्शन जिसे ऐप का हर प्लेटफ़ॉर्म अब भी स्वीकार करता है, सूचनाओं, अटका-डिवाइस रिपोर्ट और ब्लॉक मोड के साथ।]]></description>
+            <content:encoded><![CDATA[<p>Native Update 5.1.0 को 2026-12-14 को npm पर प्रकाशित किया गया। पूरी रिलीज़ जानकारी <a class="" href="https://nativeupdate-docs.aoneahsan.com/hi/changelog/">चेंजलॉग</a> में है।</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="510---2026-12-14">[5.1.0] - 2026-12-14<a href="https://nativeupdate-docs.aoneahsan.com/hi/blog/native-update-5-1-0/#510---2026-12-14" class="hash-link" aria-label="[5.1.0] - 2026-12-14 का सीधा लिंक" title="[5.1.0] - 2026-12-14 का सीधा लिंक" translate="no">​</a></h2>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="जोड़ा">जोड़ा<a href="https://nativeupdate-docs.aoneahsan.com/hi/blog/native-update-5-1-0/#%E0%A4%9C%E0%A5%8B%E0%A4%A1%E0%A4%BC%E0%A4%BE" class="hash-link" aria-label="जोड़ा का सीधा लिंक" title="जोड़ा का सीधा लिंक" translate="no">​</a></h3>
+<ul>
+<li class="">न्यूनतम वर्शन (अपडेट प्रवाह की तीसरी परत): ऐप का हर प्लेटफ़ॉर्म जिस सबसे पुराने वर्शन को अब भी स्वीकार करता है। यह सर्वर पर हर ऐप और प्लेटफ़ॉर्म (Android, iOS, डेस्कटॉप, एक्सटेंशन) के लिए तय होता है। <code>checkUpdateFloor({ trigger })</code> इसे हर कोल्ड स्टार्ट पर पहले पेंट के बाद और ऐप पर लौटने पर पढ़ता है, केवल ऑनलाइन होने पर, टाइमर पर कभी नहीं। न्यूनतम वर्शन से नीचे होने पर प्लगइन Play का तुरंत इन-ऐप अपडेट (Android) और सामान्य सत्यापित रास्ते से OTA की जाँच और लागू करना चलाता है, पहली बार में 10 मिनट तक इंतज़ार करता है, फिर बची हुई शुरुआतों के साथ <code>notice</code> बताता है। अपडेट अनिवार्य होने पर <code>observe</code> मोड सूचना बनाए रखता है और <code>block</code> मोड <code>block</code> बताता है, जिसे ऐप पूरी स्क्रीन पर “अभी अपडेट करें” के इकलौते विकल्प के साथ दिखाता है। वेब ऐप को हमेशा <code>allow</code> मिलता है।</li>
+<li class=""><code>getUpdateFloorStatus()</code>, <code>dismissUpdateFloorNotice()</code>, <code>updateFloorNow()</code>, <code>resetUpdateFloor()</code> और <code>updateFloorChanged</code> इवेंट। <code>updateFloorNow()</code> ऐप का स्टोर पेज खोलता है (लिंक Play या App Store का हो तो वही स्टोर ऐप)।</li>
+<li class="">अपडेट अनिवार्य होने पर डिवाइस एक अटका-डिवाइस रिपोर्ट भेजता है: ख़ुद को अपडेट करने की पिछली 50 कोशिशें, उनके परिणाम कोड और समय, प्लगइन, OS और डिवाइस मॉडल, नेटवर्क का प्रकार, इंस्टॉल किया गया और न्यूनतम वर्शन, और एक रैंडम इंस्टॉल ID। अपडेट होने के बाद वह एक रिकवरी संकेत भेजता है। दोनों में कोई निजी डेटा नहीं होता।</li>
+<li class=""><code>native-update/update-floor</code>: Capacitor के बिना वही क्लाइंट, Tauri विंडो या ब्राउज़र एक्सटेंशन के लिए, <code>extensionUpdateNow</code>, <code>extensionUpdateStep</code>, <code>tauriUpdateNow</code> और <code>tauriUpdateStep</code> के साथ (एक्सटेंशन शुरुआतों के बजाय दिन गिनते हैं, डिफ़ॉल्ट 7)। शुद्ध फ़ंक्शन <code>decideFloor()</code> भी दूसरे रनटाइम के लिए export होता है।</li>
+<li class=""><code>native-update floor get &lt;app&gt;</code> और <code>native-update floor set &lt;app&gt; --platform &lt;platform&gt;</code> मैनेजमेंट API से ऐप का न्यूनतम वर्शन पढ़ते और बदलते हैं। जो सेटिंग न दी जाए, उसका मान वही रहता है; नए न्यूनतम वर्शन को सुझाया गया वर्शन कोड मिलता है।</li>
+<li class="">इसके लिए <code>/v1/update-floor</code> देने वाली बैकएंड रिलीज़ चाहिए। पुराने सर्वर पर हर जाँच <code>allow</code> लौटाती है, इसलिए न्यूनतम वर्शन तय होने तक ऐप में कुछ नहीं बदलता।</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="अप्रचलित">अप्रचलित<a href="https://nativeupdate-docs.aoneahsan.com/hi/blog/native-update-5-1-0/#%E0%A4%85%E0%A4%AA%E0%A5%8D%E0%A4%B0%E0%A4%9A%E0%A4%B2%E0%A4%BF%E0%A4%A4" class="hash-link" aria-label="अप्रचलित का सीधा लिंक" title="अप्रचलित का सीधा लिंक" translate="no">​</a></h3>
+<ul>
+<li class="">native-update 4.x (Capacitor 8) को केवल 14 फ़रवरी 2027 तक सुरक्षा सुधार मिलेंगे। उसके बाद कोई रिलीज़ नहीं आएगी; Capacitor 9 के साथ native-update 5 इस्तेमाल करें।</li>
+</ul>]]></content:encoded>
+        </item>
+        <item>
+            <title><![CDATA[Native Update 5.0.0]]></title>
+            <link>https://nativeupdate-docs.aoneahsan.com/hi/blog/native-update-5-0-0/</link>
+            <guid>https://nativeupdate-docs.aoneahsan.com/hi/blog/native-update-5-0-0/</guid>
+            <pubDate>Tue, 01 Dec 2026 00:00:00 GMT</pubDate>
+            <description><![CDATA[Native Update 5.0.0 की रिलीज़ जानकारी: Capacitor 9 की peer dependencies, Android पर AGP 9.4.1 और compile SDK 37, और iOS 16 न्यूनतम; सार्वजनिक API नहीं बदली।]]></description>
+            <content:encoded><![CDATA[<p>Native Update 5.0.0 को 2026-12-01 को npm पर प्रकाशित किया गया। 5.0.4 तक की इसकी पैच रिलीज़ नीचे हैं। पूरी रिलीज़ जानकारी <a class="" href="https://nativeupdate-docs.aoneahsan.com/hi/changelog/">चेंजलॉग</a> में है।</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="504---2026-12-08">[5.0.4] - 2026-12-08<a href="https://nativeupdate-docs.aoneahsan.com/hi/blog/native-update-5-0-0/#504---2026-12-08" class="hash-link" aria-label="[5.0.4] - 2026-12-08 का सीधा लिंक" title="[5.0.4] - 2026-12-08 का सीधा लिंक" translate="no">​</a></h2>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="बदलाव">बदलाव<a href="https://nativeupdate-docs.aoneahsan.com/hi/blog/native-update-5-0-0/#%E0%A4%AC%E0%A4%A6%E0%A4%B2%E0%A4%BE%E0%A4%B5" class="hash-link" aria-label="बदलाव का सीधा लिंक" title="बदलाव का सीधा लिंक" translate="no">​</a></h3>
+<ul>
+<li class=""><code>native-update jobs status --wait</code> और <code>deploy --wait</code> अब टाइमर पर बार-बार पूछने के बजाय जॉब को सुनते हैं। होस्टेड सेवा जॉब के जवाब में एक <code>live</code> ब्लॉक भेजती है (Supabase Realtime, खाते का अपना topic); CLI Node के बिल्ट-इन WebSocket से उससे जुड़ता है, जुड़ते समय और हर सिग्नल पर जॉब दोबारा पढ़ता है, और पहले की तरह दस मिनट की सीमा पर रुक जाता है। जो सर्वर यह ब्लॉक नहीं भेजता, या जिस socket तक मशीन नहीं पहुँच पाती, उनके साथ CLI जॉब को अंतराल पर पढ़ता है: अंतराल 2 सेकंड से शुरू होकर हर बार दोगुना होता है और 30 सेकंड तक जाता है।</li>
+<li class="">README और AI इंटीग्रेशन गाइड से दस्तावेज़ों तक जाने वाले लिंक अब स्लैश पर ख़त्म होते हैं, यानी ठीक उसी पते पर जो दस्तावेज़ साइट देती है, इसलिए कोई भी लिंक रीडायरेक्ट से होकर नहीं जाता।</li>
+<li class=""><code>native-update monitor</code> स्वयं होस्ट किए गए बैकएंड का <code>/api/stats</code> एक बार पढ़कर बंद हो जाता है; अब यह हर पाँच सेकंड पर दोबारा नहीं पढ़ता। जिस सर्वर में यह रूट नहीं है, उसके लिए CLI डैशबोर्ड की ओर ले जाने वाला संदेश दिखाता है।</li>
+<li class=""><code>example-apps/node-express</code> का संदर्भ सर्वर अब <code>127.0.0.1</code> पर सुनता है, जब तक <code>HOST</code> कुछ और न बताए (पहले यह हर इंटरफ़ेस पर सुनता था, जबकि उसके लॉग में loopback लिखा होता था)। यह कुंजियों की तुलना स्थिर समय में करता है, और कुंजी न होने पर 401 <code>MISSING_API_KEY</code>, दूसरी कुंजी होने पर 401 <code>API_KEY_INVALID</code> तथा <code>X-Device-ID</code> न होने पर 400 <code>MISSING_DEVICE_ID</code> लौटाता है। अपडेट के प्रस्ताव में <code>payloadType: web_bundle</code> रहता है। अस्वीकार हुए अपलोड या ग़लत बनावट वाले अनुरोध को सामान्य <code>Invalid upload</code> के बजाय अपना अलग स्टेटस और संदेश मिलता है, और डिस्क से ग़ायब बंडल फ़ाइल पर 404 लौटता है।</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="सुधार">सुधार<a href="https://nativeupdate-docs.aoneahsan.com/hi/blog/native-update-5-0-0/#%E0%A4%B8%E0%A5%81%E0%A4%A7%E0%A4%BE%E0%A4%B0" class="hash-link" aria-label="सुधार का सीधा लिंक" title="सुधार का सीधा लिंक" translate="no">​</a></h3>
+<ul>
+<li class=""><code>native-update backend create express</code> अब ऐसा सर्वर बनाता है जो चालू होता है और प्लगइन की अपडेट जाँच का जवाब देता है। 5.0.3 तक बनने वाली <code>server.js</code> उन फ़ाइलों को import करती थी जिन्हें यह कमांड कभी लिखता ही नहीं था, इसलिए <code>node server.js</code> <code>ERR_MODULE_NOT_FOUND</code> के साथ रुक जाता था, और इसके रूट गढ़ा हुआ डेटा लौटाते थे। अब कमांड <code>example-apps/node-express</code> का संदर्भ सर्वर उसकी <code>package.json</code>, <code>.env.example</code>, <code>.gitignore</code> और README के साथ लिखता है; दोनों प्रतियों में अंतर होने पर <code>yarn test</code> विफल होता है (ISSUE-33)।</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="हटाया">हटाया<a href="https://nativeupdate-docs.aoneahsan.com/hi/blog/native-update-5-0-0/#%E0%A4%B9%E0%A4%9F%E0%A4%BE%E0%A4%AF%E0%A4%BE" class="hash-link" aria-label="हटाया का सीधा लिंक" title="हटाया का सीधा लिंक" translate="no">​</a></h3>
+<ul>
+<li class="">
+<p><code>backend create firebase</code> और <code>backend create vercel</code>: इन दोनों में से कोई भी टेम्पलेट प्लगइन की अपडेट जाँच का जवाब नहीं देता था। अब दोनों exit code 1 के साथ रुकते हैं और <code>backend create express</code> या होस्टेड सेवा की ओर भेजते हैं। <code>--with-monitoring</code> और <code>--with-admin</code> एक सूचना दिखाते हैं और कुछ नहीं बदलते; ये ऐसे रूट जोड़ते थे जो गढ़े हुए आँकड़े लौटाते थे।</p>
+</li>
+<li class="">
+<p><code>dist/esm/web.js</code> और उसकी टाइप फ़ाइल: वेब इम्प्लीमेंटेशन की एक अनुपयोगी प्रति, जिसे कहीं भी import नहीं किया जाता था। रजिस्टर किया गया वेब इम्प्लीमेंटेशन पहले जैसा ही है।</p>
+</li>
+</ul>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="503---2026-12-03">[5.0.3] - 2026-12-03<a href="https://nativeupdate-docs.aoneahsan.com/hi/blog/native-update-5-0-0/#503---2026-12-03" class="hash-link" aria-label="[5.0.3] - 2026-12-03 का सीधा लिंक" title="[5.0.3] - 2026-12-03 का सीधा लिंक" translate="no">​</a></h2>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="सुधार-1">सुधार<a href="https://nativeupdate-docs.aoneahsan.com/hi/blog/native-update-5-0-0/#%E0%A4%B8%E0%A5%81%E0%A4%A7%E0%A4%BE%E0%A4%B0-1" class="hash-link" aria-label="सुधार का सीधा लिंक" title="सुधार का सीधा लिंक" translate="no">​</a></h3>
+<ul>
+<li class="">Android ऐप में <code>nativeUpdateNotificationsEnabled=false</code> सेट करने पर सूचना भेजने वाला कोड और उसकी manifest अनुमतियाँ बिल्ड से हट जाती हैं। अग्रभूमि में OTA अपडेट, ऐप अपडेट और समीक्षा काम करते रहते हैं। इस मोड में बैकग्राउंड अपडेट कॉल सूचना समर्थन चालू करने की ज़रूरत बताती हैं; डिफ़ॉल्ट मोड में बैकग्राउंड सूचनाएँ उपलब्ध रहती हैं।</li>
+</ul>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="502---2026-12-03">[5.0.2] - 2026-12-03<a href="https://nativeupdate-docs.aoneahsan.com/hi/blog/native-update-5-0-0/#502---2026-12-03" class="hash-link" aria-label="[5.0.2] - 2026-12-03 का सीधा लिंक" title="[5.0.2] - 2026-12-03 का सीधा लिंक" translate="no">​</a></h2>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="सुधार-2">सुधार<a href="https://nativeupdate-docs.aoneahsan.com/hi/blog/native-update-5-0-0/#%E0%A4%B8%E0%A5%81%E0%A4%A7%E0%A4%BE%E0%A4%B0-2" class="hash-link" aria-label="सुधार का सीधा लिंक" title="सुधार का सीधा लिंक" translate="no">​</a></h3>
+<ul>
+<li class="">CLI में अपडेट बंडल बनाते समय, डायरेक्टरी तैनात करते समय और Flutter पैच बनाते समय अब स्ट्रीमिंग ZIP लेखक का उपयोग होता है। इससे असुरक्षित <code>archiver</code> निर्भरता शृंखला हट गई है। ZIP में खाली डायरेक्टरी और Unicode फ़ाइल नाम सुरक्षित रहते हैं; प्रतीकात्मक लिंक अस्वीकार किए जाते हैं।</li>
+</ul>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="501---2026-12-03">[5.0.1] - 2026-12-03<a href="https://nativeupdate-docs.aoneahsan.com/hi/blog/native-update-5-0-0/#501---2026-12-03" class="hash-link" aria-label="[5.0.1] - 2026-12-03 का सीधा लिंक" title="[5.0.1] - 2026-12-03 का सीधा लिंक" translate="no">​</a></h2>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="सुधार-3">सुधार<a href="https://nativeupdate-docs.aoneahsan.com/hi/blog/native-update-5-0-0/#%E0%A4%B8%E0%A5%81%E0%A4%A7%E0%A4%BE%E0%A4%B0-3" class="hash-link" aria-label="सुधार का सीधा लिंक" title="सुधार का सीधा लिंक" translate="no">​</a></h3>
+<ul>
+<li class="">Android अब ऐप में शामिल Capacitor के <code>plugins.NativeUpdate</code> कॉन्फ़िगरेशन को पढ़ता है। बाद में <code>initialize()</code> से दिए गए फ़ील्ड उस कॉन्फ़िगरेशन से ऊपर रहेंगे। अधूरा नेटिव कॉन्फ़िगरेशन JavaScript कॉल का इंतज़ार करता है।</li>
+<li class="">Play का flexible अपडेट डाउनलोड पूरा होने पर <code>appUpdateReady</code> भेजता है। व्यक्ति के विकल्प चुनने के बाद ऐप <code>completeFlexibleUpdate()</code> चलाए, तभी इंस्टॉल शुरू होता है। यह कॉल तैयार डाउनलोड की जाँच करती है और विफलता बताती है।</li>
+<li class="">संदर्भ अब इस्तेमाल होने वाले error code और अनुकूलता के लिए रखे गए छह code अलग दिखाता है। लाइसेंस, रिलीज़ इतिहास और उदाहरण प्रकाशित कोड से मिलाए गए हैं।</li>
+</ul>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="500---2026-12-01">[5.0.0] - 2026-12-01<a href="https://nativeupdate-docs.aoneahsan.com/hi/blog/native-update-5-0-0/#500---2026-12-01" class="hash-link" aria-label="[5.0.0] - 2026-12-01 का सीधा लिंक" title="[5.0.0] - 2026-12-01 का सीधा लिंक" translate="no">​</a></h2>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="बदलाव-1">बदलाव<a href="https://nativeupdate-docs.aoneahsan.com/hi/blog/native-update-5-0-0/#%E0%A4%AC%E0%A4%A6%E0%A4%B2%E0%A4%BE%E0%A4%B5-1" class="hash-link" aria-label="बदलाव का सीधा लिंक" title="बदलाव का सीधा लिंक" translate="no">​</a></h3>
+<ul>
+<li class="">Capacitor 9 peer dependency अनिवार्य हुई; बिल्ड उसके वर्तमान आधिकारिक प्लगइन से होता है। सार्वजनिक JavaScript API, हस्ताक्षरित OTA प्रारूप, CLI प्रोटोकॉल और सर्वर अनुबंध वैसे ही हैं।</li>
+<li class="">Android में AGP 9.4.1, Gradle 9.8.2, compile SDK 37 और min SDK 26। Kotlin अब AGP देता है; AndroidX Core में <code>androidx.core:core</code> 1.19.1 है। R8 consumer rules शामिल हैं।</li>
+<li class="">iOS न्यूनतम संस्करण 16 है और CocoaPods Capacitor निर्भरता major 9 तक सीमित है।</li>
+<li class="">यही प्लगइन <code>native-update-capacitor</code> नाम से भी 5.0.0 पर प्रकाशित है। होस्ट ऐप के कदम <code>docs/MIGRATION.md</code> में हैं।</li>
+</ul>]]></content:encoded>
+        </item>
+        <item>
+            <title><![CDATA[Native Update 4.4.0]]></title>
+            <link>https://nativeupdate-docs.aoneahsan.com/hi/blog/native-update-4-4-0/</link>
+            <guid>https://nativeupdate-docs.aoneahsan.com/hi/blog/native-update-4-4-0/</guid>
+            <pubDate>Fri, 20 Nov 2026 00:00:00 GMT</pubDate>
+            <description><![CDATA[Native Update 4.4.0 की रिलीज़ जानकारी: Flutter ऐप के लिए CLI से Dart कोड पैच, जो केवल उसी इंजन को मिलते हैं जिसके लिए वे बने हैं।]]></description>
+            <content:encoded><![CDATA[<p>Native Update 4.4.0 को 2026-11-20 को npm पर प्रकाशित किया गया। 4.4.7 तक की इसकी पैच रिलीज़ नीचे हैं। पूरी रिलीज़ जानकारी <a class="" href="https://nativeupdate-docs.aoneahsan.com/hi/changelog/">चेंजलॉग</a> में है।</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="447---2026-12-04">[4.4.7] - 2026-12-04<a href="https://nativeupdate-docs.aoneahsan.com/hi/blog/native-update-4-4-0/#447---2026-12-04" class="hash-link" aria-label="[4.4.7] - 2026-12-04 का सीधा लिंक" title="[4.4.7] - 2026-12-04 का सीधा लिंक" translate="no">​</a></h2>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="सुधार">सुधार<a href="https://nativeupdate-docs.aoneahsan.com/hi/blog/native-update-4-4-0/#%E0%A4%B8%E0%A5%81%E0%A4%A7%E0%A4%BE%E0%A4%B0" class="hash-link" aria-label="सुधार का सीधा लिंक" title="सुधार का सीधा लिंक" translate="no">​</a></h3>
+<ul>
+<li class="">Capacitor 8 प्लगइन की peer dependencies अब 8.x पर ही रहती हैं। 4.4.x CLI का नया npm इंस्टॉल अब Capacitor 9 के प्लगइन नहीं चुनता और कमांड शुरू होने से पहले विफल नहीं होता (ISSUE-31)।</li>
+</ul>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="446---2026-11-21">[4.4.6] - 2026-11-21<a href="https://nativeupdate-docs.aoneahsan.com/hi/blog/native-update-4-4-0/#446---2026-11-21" class="hash-link" aria-label="[4.4.6] - 2026-11-21 का सीधा लिंक" title="[4.4.6] - 2026-11-21 का सीधा लिंक" translate="no">​</a></h2>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="बदलाव">बदलाव<a href="https://nativeupdate-docs.aoneahsan.com/hi/blog/native-update-4-4-0/#%E0%A4%AC%E0%A4%A6%E0%A4%B2%E0%A4%BE%E0%A4%B5" class="hash-link" aria-label="बदलाव का सीधा लिंक" title="बदलाव का सीधा लिंक" translate="no">​</a></h3>
+<ul>
+<li class="">README की “Available on” तालिका npm, वेबसाइट, डैशबोर्ड और दस्तावेज़ों के प्रकाशित स्थान तथा Get Native Update पेज से जोड़ती है। AI integration guide के लिंक भी मेल खाते हैं। कोड नहीं बदला; पैकेज के साथ <code>SDK_VERSION</code> 4.4.6 हुआ।</li>
+</ul>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="445---2026-11-20">[4.4.5] - 2026-11-20<a href="https://nativeupdate-docs.aoneahsan.com/hi/blog/native-update-4-4-0/#445---2026-11-20" class="hash-link" aria-label="[4.4.5] - 2026-11-20 का सीधा लिंक" title="[4.4.5] - 2026-11-20 का सीधा लिंक" translate="no">​</a></h2>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="जोड़ा">जोड़ा<a href="https://nativeupdate-docs.aoneahsan.com/hi/blog/native-update-4-4-0/#%E0%A4%9C%E0%A5%8B%E0%A4%A1%E0%A4%BC%E0%A4%BE" class="hash-link" aria-label="जोड़ा का सीधा लिंक" title="जोड़ा का सीधा लिंक" translate="no">​</a></h3>
+<ul>
+<li class=""><code>set()</code> में <code>applyOn: 'next-start'</code> आया। बंडल stage होकर अगले cold start पर लोड होता है; काम के बीच reload नहीं होता। उसी प्रक्रिया का <code>notifyAppReady()</code> ऐसे अभी न चले बंडल की पुष्टि नहीं करता। बंडल के अपने पहले boot पर पुष्टि होती है और दो अपुष्ट boot पर rollback होता है। डिफ़ॉल्ट <code>'now'</code> है। Growthify के Android परीक्षण (2026-11-20) में पहले start पर बिना reload stage और दूसरे पर चलना व पुष्टि साबित हुई।</li>
+<li class="">iOS में <code>next-start</code> चलते WebView को नहीं छेड़ता। cold start पर लागू बंडल लौटाने की जाँच Mac पर अभी बाकी है।</li>
+</ul>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="444---2026-11-20">[4.4.4] - 2026-11-20<a href="https://nativeupdate-docs.aoneahsan.com/hi/blog/native-update-4-4-0/#444---2026-11-20" class="hash-link" aria-label="[4.4.4] - 2026-11-20 का सीधा लिंक" title="[4.4.4] - 2026-11-20 का सीधा लिंक" translate="no">​</a></h2>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="सुधार-1">सुधार<a href="https://nativeupdate-docs.aoneahsan.com/hi/blog/native-update-4-4-0/#%E0%A4%B8%E0%A5%81%E0%A4%A7%E0%A4%BE%E0%A4%B0-1" class="hash-link" aria-label="सुधार का सीधा लिंक" title="सुधार का सीधा लिंक" translate="no">​</a></h3>
+<ul>
+<li class=""><code>deploy --ota-tag</code> और <code>ota-tag</code> अब सही <code>versionName</code> पढ़ते हैं (ISSUE-20)। पहले CLI <code>android/app/build.gradle</code> में कहीं भी पहला <code>versionName "…"</code> लेता था; ClearHire के इतिहास वाले comment में <code>1.12.0</code> या त्रुटि स्ट्रिंग से टैग व <code>--min-native</code> गलत बनते थे। अब केवल comment के बाहर पंक्ति की शुरुआत का कथन पढ़ता है, <code>versionName appVersionName</code> से <code>appVersionName = "3.30.0"</code> तक जाता है, और केवल साधारण <code>x.y.z</code> स्वीकार करता है।</li>
+</ul>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="443---2026-11-20">[4.4.3] - 2026-11-20<a href="https://nativeupdate-docs.aoneahsan.com/hi/blog/native-update-4-4-0/#443---2026-11-20" class="hash-link" aria-label="[4.4.3] - 2026-11-20 का सीधा लिंक" title="[4.4.3] - 2026-11-20 का सीधा लिंक" translate="no">​</a></h2>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="बदलाव-1">बदलाव<a href="https://nativeupdate-docs.aoneahsan.com/hi/blog/native-update-4-4-0/#%E0%A4%AC%E0%A4%A6%E0%A4%B2%E0%A4%BE%E0%A4%B5-1" class="hash-link" aria-label="बदलाव का सीधा लिंक" title="बदलाव का सीधा लिंक" translate="no">​</a></h3>
+<ul>
+<li class="">Android पर <code>NUDELTA/1</code> patch से बने बंडल के लिए <code>NativeUpdate: Built &lt;bundle&gt; from a &lt;n&gt;-byte patch</code> लॉग आता है। लाइव फ़ोन परीक्षण में 326 KB बंडल के लिए 33 KB और 77 KB patch मिले; यह पंक्ति न हो तो पूरा डाउनलोड हुआ।</li>
+<li class="">React Capacitor उदाहरण <code>configure()</code> के बाद <code>notifyAppReady()</code> चलाता है; इसके बिना हर बंडल दो start के बाद rollback हो रहा था।</li>
+</ul>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="442---2026-11-20">[4.4.2] - 2026-11-20<a href="https://nativeupdate-docs.aoneahsan.com/hi/blog/native-update-4-4-0/#442---2026-11-20" class="hash-link" aria-label="[4.4.2] - 2026-11-20 का सीधा लिंक" title="[4.4.2] - 2026-11-20 का सीधा लिंक" translate="no">​</a></h2>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="बदलाव-2">बदलाव<a href="https://nativeupdate-docs.aoneahsan.com/hi/blog/native-update-4-4-0/#%E0%A4%AC%E0%A4%A6%E0%A4%B2%E0%A4%BE%E0%A4%B5-2" class="hash-link" aria-label="बदलाव का सीधा लिंक" title="बदलाव का सीधा लिंक" translate="no">​</a></h3>
+<ul>
+<li class=""><code>deploy --ota-tag</code> और <code>ota-tag</code> खुद टैग का संस्करण चुनते हैं। <code>package.json</code> का संस्करण Android <code>versionName</code> या <code>--native-version</code> से ऊपर न हो तो अगले patch पर टैग लगता है: वेब 1.1.11 और बाइनरी 1.3.0 वाला ऐप <code>1.3.1-nu1</code> प्रकाशित करेगा, जिसे अगली स्टोर रिलीज़ भी लेगी। 4.4.1 यह स्थिति अस्वीकार करता था। स्पष्ट <code>--version</code> नेटिव संस्करण से ऊपर न हो तो अब भी मना है।</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="सर्वर-marker-202611203">सर्वर (marker <code>2026.11.20.3</code>)<a href="https://nativeupdate-docs.aoneahsan.com/hi/blog/native-update-4-4-0/#%E0%A4%B8%E0%A4%B0%E0%A5%8D%E0%A4%B5%E0%A4%B0-marker-202611203" class="hash-link" aria-label="सर्वर-marker-202611203 का सीधा लिंक" title="सर्वर-marker-202611203 का सीधा लिंक" translate="no">​</a></h3>
+<ul>
+<li class="">अपलोड अब अधिकतम 50 अक्षर वाला <code>1.16.1-nu2</code> जैसा टैग स्वीकार करते हैं; इससे पहले 4.4.1 के टैग अपलोड पर 422 आता था। चैनल का शीर्ष <code>version_compare</code> से चुनता है, इसलिए स्टोर संस्करण अपने टैग से ऊपर रहता है। डैशबोर्ड अपलोड फ़ॉर्म भी टैग स्वीकार करता है।</li>
+</ul>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="441---2026-11-20">[4.4.1] - 2026-11-20<a href="https://nativeupdate-docs.aoneahsan.com/hi/blog/native-update-4-4-0/#441---2026-11-20" class="hash-link" aria-label="[4.4.1] - 2026-11-20 का सीधा लिंक" title="[4.4.1] - 2026-11-20 का सीधा लिंक" translate="no">​</a></h2>
+<p>OTA संस्करण टैग से वेब सुधार <code>&lt;version&gt;-nu&lt;N&gt;</code> जैसे <code>1.16.1-nu2</code> पर भेज सकते हैं। ऐप दिखा सकता है कि अभी OTA बंडल चल रहा है और उसका स्टोर बिल्ड बाद में आना है।</p>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="जोड़ा-1">जोड़ा<a href="https://nativeupdate-docs.aoneahsan.com/hi/blog/native-update-4-4-0/#%E0%A4%9C%E0%A5%8B%E0%A4%A1%E0%A4%BC%E0%A4%BE-1" class="hash-link" aria-label="जोड़ा का सीधा लिंक" title="जोड़ा का सीधा लिंक" translate="no">​</a></h3>
+<ul>
+<li class="">CLI <code>deploy --ota-tag nu</code> <code>&lt;package.json version&gt;-nu&lt;N&gt;</code> प्रकाशित करता है। N उसी संस्करण के चैनल में मौजूदा OTA बिल्ड गिनकर बढ़ता है और नया संस्करण आने पर 1 होता है। <code>--min-native</code> डिफ़ॉल्ट Android <code>versionName</code> है, ताकि पुराने बाइनरी को अनुपलब्ध प्लगइन माँगने वाला कोड न मिले। टैग नेटिव संस्करण से ऊपर न हो तो patch बढ़ाने का संदेश देकर मना होता है: <code>1.16.0</code> डिवाइस को <code>1.16.0-nu1</code> नहीं मिलेगा, क्योंकि टैग अपने मूल संस्करण से नीचे क्रम में है।</li>
+<li class=""><code>deploy --dry-run</code> संस्करण, चैनल और न्यूनतम नेटिव संस्करण दिखाता है, अपलोड नहीं करता। <code>ota-tag</code> स्थानीय बंडल साइन करने वाली स्क्रिप्ट के लिए अगला टैग ही दिखाता है। <code>compareVersions</code> ऐप के स्वयं संस्करण तुलना करने के लिए export हुआ।</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="सुधार-2">सुधार<a href="https://nativeupdate-docs.aoneahsan.com/hi/blog/native-update-4-4-0/#%E0%A4%B8%E0%A5%81%E0%A4%A7%E0%A4%BE%E0%A4%B0-2" class="hash-link" aria-label="सुधार का सीधा लिंक" title="सुधार का सीधा लिंक" translate="no">​</a></h3>
+<ul>
+<li class="">एक संस्करण क्रम JavaScript (<code>src/core/version-order.ts</code>) और Android (<code>VersionOrder.kt</code>) में लागू हुआ। पहले JS टेक्स्ट तुलना से <code>1.16.1-nu10</code>, <code>-nu9</code> से नीचे आता और दसवाँ OTA अपडेट उपलब्ध न दिखता। कुछ सहायक <code>1.16.1-nu1</code> को dot से बाँटकर <code>1-nu1</code> को 0 पढ़ते थे। Android टैग अनदेखा करता था; इसलिए cold start पर <code>-nu1</code> चलाते समय प्रतीक्षारत <code>-nu2</code> को “नया नहीं” मानकर हटाया जा सकता था। PHP सर्वर का <code>version_compare</code> पहले से सही था।</li>
+</ul>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="440---2026-11-20">[4.4.0] - 2026-11-20<a href="https://nativeupdate-docs.aoneahsan.com/hi/blog/native-update-4-4-0/#440---2026-11-20" class="hash-link" aria-label="[4.4.0] - 2026-11-20 का सीधा लिंक" title="[4.4.0] - 2026-11-20 का सीधा लिंक" translate="no">​</a></h2>
+<p>Flutter ऐप के Dart कोड अपडेट के लिए CLI और प्रोटोकॉल। Capacitor प्लगइन स्वयं नहीं बदला; pub.dev के <code>native_update</code> Flutter SDK 1.1.0 से जुड़ी रिलीज़ है।</p>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="जोड़ा-2">जोड़ा<a href="https://nativeupdate-docs.aoneahsan.com/hi/blog/native-update-4-4-0/#%E0%A4%9C%E0%A5%8B%E0%A4%A1%E0%A4%BC%E0%A4%BE-2" class="hash-link" aria-label="जोड़ा का सीधा लिंक" title="जोड़ा का सीधा लिंक" translate="no">​</a></h3>
+<ul>
+<li class=""><code>bundle flutter-patch &lt;release.apk&gt;</code> release APK से Dart कोड patch (<code>lib/&lt;abi&gt;/libapp.so</code>) निकालता है और साथ की <code>.runtime-keys</code> में समर्थित engine का SHA-256 (<code>libflutter.so</code>) लिखता है।</li>
+<li class=""><code>deploy --payload-type dart_aot</code> patch भेजता है। <code>--runtime-keys</code> engine सूची बदलता है; अन्यथा साथ की <code>.runtime-keys</code> पढ़ी जाती है।</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="सर्वर-marker-202611201">सर्वर (marker <code>2026.11.20.1</code>)<a href="https://nativeupdate-docs.aoneahsan.com/hi/blog/native-update-4-4-0/#%E0%A4%B8%E0%A4%B0%E0%A5%8D%E0%A4%B5%E0%A4%B0-marker-202611201" class="hash-link" aria-label="सर्वर-marker-202611201 का सीधा लिंक" title="सर्वर-marker-202611201 का सीधा लिंक" translate="no">​</a></h3>
+<ul>
+<li class=""><code>dart_aot</code> बिल्ड केवल कोड अपडेट माँगने वाले और समर्थित engine चलाने वाले Flutter ऐप को मिलता है। अलग engine पर <code>RUNTIME_MISMATCH</code> और दूसरे SDK को ऐसा बिल्ड कभी नहीं मिलता।</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="फ़ोन-पर-पुष्टि-लाइव-सर्वर">फ़ोन पर पुष्टि (लाइव सर्वर)<a href="https://nativeupdate-docs.aoneahsan.com/hi/blog/native-update-4-4-0/#%E0%A4%AB%E0%A4%BC%E0%A5%8B%E0%A4%A8-%E0%A4%AA%E0%A4%B0-%E0%A4%AA%E0%A5%81%E0%A4%B7%E0%A5%8D%E0%A4%9F%E0%A4%BF-%E0%A4%B2%E0%A4%BE%E0%A4%87%E0%A4%B5-%E0%A4%B8%E0%A4%B0%E0%A5%8D%E0%A4%B5%E0%A4%B0" class="hash-link" aria-label="फ़ोन पर पुष्टि (लाइव सर्वर) का सीधा लिंक" title="फ़ोन पर पुष्टि (लाइव सर्वर) का सीधा लिंक" translate="no">​</a></h3>
+<ul>
+<li class="">Patch अगले cold start पर लोड हुआ; दो start में पुष्टि न होने पर rollback होकर फिर नहीं दिया गया (<code>ROLLED_BACK</code>)। गलत engine key और नकली हस्ताक्षर दोनों अस्वीकार हुए। नया APK लगाने पर patch हट गया, भले संस्करण फ़ील्ड वही रहें।</li>
+</ul>]]></content:encoded>
+        </item>
+        <item>
+            <title><![CDATA[Native Update 4.3.0]]></title>
+            <link>https://nativeupdate-docs.aoneahsan.com/hi/blog/native-update-4-3-0/</link>
+            <guid>https://nativeupdate-docs.aoneahsan.com/hi/blog/native-update-4-3-0/</guid>
+            <pubDate>Thu, 19 Nov 2026 00:00:00 GMT</pubDate>
+            <description><![CDATA[Native Update 4.3.0 की रिलीज़ जानकारी: हर अपडेट जाँच अपना SDK और उसका वर्शन बताती है, इसलिए सर्वर केवल वही बिल्ड देता है जो वह SDK चला सके।]]></description>
+            <content:encoded><![CDATA[<p>Native Update 4.3.0 को 2026-11-19 को npm पर प्रकाशित किया गया। पूरी रिलीज़ जानकारी <a class="" href="https://nativeupdate-docs.aoneahsan.com/hi/changelog/">चेंजलॉग</a> में है।</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="430---2026-11-19">[4.3.0] - 2026-11-19<a href="https://nativeupdate-docs.aoneahsan.com/hi/blog/native-update-4-3-0/#430---2026-11-19" class="hash-link" aria-label="[4.3.0] - 2026-11-19 का सीधा लिंक" title="[4.3.0] - 2026-11-19 का सीधा लिंक" translate="no">​</a></h2>
+<p>अपडेट प्रोटोकॉल अब पूछने वाले SDK को पहचानता है। एक ही लाइसेंस और बैकेंड बाँटने वाले नेटिव Android, Flutter और React Native SDK के लिए आधार (<code>docs/protocol/CLIENT-PROTOCOL.md</code>)।</p>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="जोड़ा">जोड़ा<a href="https://nativeupdate-docs.aoneahsan.com/hi/blog/native-update-4-3-0/#%E0%A4%9C%E0%A5%8B%E0%A4%A1%E0%A4%BC%E0%A4%BE" class="hash-link" aria-label="जोड़ा का सीधा लिंक" title="जोड़ा का सीधा लिंक" translate="no">​</a></h3>
+<ul>
+<li class="">हर वेब, Android और iOS जाँच <code>X-Client-Sdk: capacitor</code> तथा <code>X-Sdk-Version</code> भेजती है। सर्वर केवल इस प्लगइन से चलने वाला बिल्ड देता है। अपडेट-जाँच उत्तर में <code>payloadType</code> जोड़ा; Capacitor को केवल <code>web_bundle</code> मिलता है। CLI <code>deploy --payload-type &lt;web_bundle|assets&gt;</code> (डिफ़ॉल्ट <code>web_bundle</code>) और मैनेजमेंट अपलोड का <code>payload_type</code> OpenAPI 1.2.0 में है।</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="सर्वर">सर्वर<a href="https://nativeupdate-docs.aoneahsan.com/hi/blog/native-update-4-3-0/#%E0%A4%B8%E0%A4%B0%E0%A5%8D%E0%A4%B5%E0%A4%B0" class="hash-link" aria-label="सर्वर का सीधा लिंक" title="सर्वर का सीधा लिंक" translate="no">​</a></h3>
+<ul>
+<li class="">बिल्ड का <code>payload_type</code> दर्ज होता है। <code>assets</code> Capacitor या React Native को नहीं, और वेब बंडल नेटिव Android, Flutter या iOS को नहीं मिलता (<code>PAYLOAD_NOT_SUPPORTED</code>)। Header से पुराना क्लाइंट Capacitor माना जाता है, इसलिए मौजूदा ऐप वेब बंडल लेते रहते हैं। डिवाइस रिकॉर्ड SDK और उसका संस्करण रखता है।</li>
+</ul>]]></content:encoded>
+        </item>
+        <item>
+            <title><![CDATA[Native Update 4.2.0]]></title>
+            <link>https://nativeupdate-docs.aoneahsan.com/hi/blog/native-update-4-2-0/</link>
+            <guid>https://nativeupdate-docs.aoneahsan.com/hi/blog/native-update-4-2-0/</guid>
+            <pubDate>Mon, 26 Oct 2026 00:00:00 GMT</pubDate>
+            <description><![CDATA[Native Update 4.2.0 की रिलीज़ जानकारी: अपडेट जाँच बिलिंग के कारण लगी रोक बताती है, साथ में ऐसा संदेश जिसे ऐप दिखा सकता है।]]></description>
+            <content:encoded><![CDATA[<p>Native Update 4.2.0 को 2026-10-26 को npm पर प्रकाशित किया गया। 4.2.4 तक की इसकी पैच रिलीज़ नीचे हैं। पूरी रिलीज़ जानकारी <a class="" href="https://nativeupdate-docs.aoneahsan.com/hi/changelog/">चेंजलॉग</a> में है।</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="424---2026-11-19">[4.2.4] - 2026-11-19<a href="https://nativeupdate-docs.aoneahsan.com/hi/blog/native-update-4-2-0/#424---2026-11-19" class="hash-link" aria-label="[4.2.4] - 2026-11-19 का सीधा लिंक" title="[4.2.4] - 2026-11-19 का सीधा लिंक" translate="no">​</a></h2>
+<p>असली Android फ़ोन पर मिले और परखे गए नेटिव सुधार। OTA वेब बंडल इन्हें नहीं ले जा सकता; उपभोक्ता ऐप को नया स्टोर या sideload बाइनरी चाहिए।</p>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="सुधार">सुधार<a href="https://nativeupdate-docs.aoneahsan.com/hi/blog/native-update-4-2-0/#%E0%A4%B8%E0%A5%81%E0%A4%A7%E0%A4%BE%E0%A4%B0" class="hash-link" aria-label="सुधार का सीधा लिंक" title="सुधार का सीधा लिंक" translate="no">​</a></h3>
+<ul>
+<li class=""><code>maxBundleSize</code> के बिना समतल <code>configure({ config })</code> पर OTA नहीं चलता था: वैकल्पिक कुंजी पर <code>org.json</code> getter त्रुटि देता था। अब वैकल्पिक फ़ील्ड null-safe पढ़े जाते हैं (ISSUE-14)।</li>
+<li class="">विफल update check को “अपडेट नहीं” समझा जाता था। अब नेटिव जाँच कारण लॉग करती और वेब की तरह <code>NETWORK_ERROR</code> अस्वीकार करती है।</li>
+<li class="">Android <code>applyUpdate()</code> डाउनलोड बंडल नहीं ढूँढ़ पाता था: <code>list()</code> बंडल को स्ट्रिंग लौटाता था, अब फिर array है; बंडल लागू होता और दोबारा डाउनलोड नहीं होता (ISSUE-15)।</li>
+<li class="">लागू बंडल का अपना <code>configure()</code> locked होने से रुकता था। एक जैसी दोहराई कॉन्फ़िगरेशन अब सफल, बदली हुई <code>reset()</code> तक अस्वीकृत (ISSUE-16)।</li>
+<li class="">हर cold start पर लागू बंडल खोता था। अब पथ Capacitor की restore जगह रखा जाता है; पुराने नेटिव बाइनरी से जुड़ा बंडल स्टोर अपडेट के बाद हटता है (ISSUE-17)।</li>
+<li class="">पुराने बंडल हमेशा रहते थे। स्वस्थ boot के बाद सक्रिय बंडल, उसका rollback लक्ष्य और नया staged डाउनलोड ही रहते हैं; <code>delete({ keepVersions })</code> सक्रिय या rollback बंडल नहीं हटाता (ISSUE-18)।</li>
+<li class="">Android और iOS समीक्षा परिणाम में प्रकारयुक्त <code>displayed</code> और <code>canRequest</code> आए; <code>shown</code> और <code>allowed</code> एक minor संस्करण तक संगतता के लिए रहे (ISSUE-11)।</li>
+</ul>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="423---2026-11-16">[4.2.3] - 2026-11-16<a href="https://nativeupdate-docs.aoneahsan.com/hi/blog/native-update-4-2-0/#423---2026-11-16" class="hash-link" aria-label="[4.2.3] - 2026-11-16 का सीधा लिंक" title="[4.2.3] - 2026-11-16 का सीधा लिंक" translate="no">​</a></h2>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="बदलाव">बदलाव<a href="https://nativeupdate-docs.aoneahsan.com/hi/blog/native-update-4-2-0/#%E0%A4%AC%E0%A4%A6%E0%A4%B2%E0%A4%BE%E0%A4%B5" class="hash-link" aria-label="बदलाव का सीधा लिंक" title="बदलाव का सीधा लिंक" translate="no">​</a></h3>
+<ul>
+<li class="">CLI <code>commander</code> 15 इस्तेमाल करता है; कमांड और विकल्प वैसे ही। बंडल Node 26.13.1 LTS पर Rollup 4.68 से बने, निर्भरताएँ नवीन स्थिर हैं। API नहीं बदला; पैकेज और CLI को Node 24.16 या नया चाहिए।</li>
+</ul>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="422---2026-11-04">[4.2.2] - 2026-11-04<a href="https://nativeupdate-docs.aoneahsan.com/hi/blog/native-update-4-2-0/#422---2026-11-04" class="hash-link" aria-label="[4.2.2] - 2026-11-04 का सीधा लिंक" title="[4.2.2] - 2026-11-04 का सीधा लिंक" translate="no">​</a></h2>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="सुधार-1">सुधार<a href="https://nativeupdate-docs.aoneahsan.com/hi/blog/native-update-4-2-0/#%E0%A4%B8%E0%A5%81%E0%A4%A7%E0%A4%BE%E0%A4%B0-1" class="hash-link" aria-label="सुधार का सीधा लिंक" title="सुधार का सीधा लिंक" translate="no">​</a></h3>
+<ul>
+<li class="">हर ऐप में “Capacitor plugin App already registered” आता था: बंडल <code>@capacitor/app</code> और <code>@capacitor/device</code> को अपने भीतर जोड़ता था। अब सभी <code>@capacitor/*</code> बाहरी हैं और दोनों optional peers हैं। API बदलाव नहीं।</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="बदलाव-1">बदलाव<a href="https://nativeupdate-docs.aoneahsan.com/hi/blog/native-update-4-2-0/#%E0%A4%AC%E0%A4%A6%E0%A4%B2%E0%A4%BE%E0%A4%B5-1" class="hash-link" aria-label="बदलाव का सीधा लिंक" title="बदलाव का सीधा लिंक" translate="no">​</a></h3>
+<ul>
+<li class="">CLI में <code>ora</code> 10, जिसका Node 22 न्यूनतम इस पैकेज से भी नीचे है। निर्भरताएँ नवीन स्थिर।</li>
+</ul>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="421---2026-10-30">[4.2.1] - 2026-10-30<a href="https://nativeupdate-docs.aoneahsan.com/hi/blog/native-update-4-2-0/#421---2026-10-30" class="hash-link" aria-label="[4.2.1] - 2026-10-30 का सीधा लिंक" title="[4.2.1] - 2026-10-30 का सीधा लिंक" translate="no">​</a></h2>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="सुधार-2">सुधार<a href="https://nativeupdate-docs.aoneahsan.com/hi/blog/native-update-4-2-0/#%E0%A4%B8%E0%A5%81%E0%A4%A7%E0%A4%BE%E0%A4%B0-2" class="hash-link" aria-label="सुधार का सीधा लिंक" title="सुधार का सीधा लिंक" translate="no">​</a></h3>
+<ul>
+<li class="">R8 वाले Android release build के लिए प्लगइन <code>consumerProguardFiles</code> से नियम हर उपभोक्ता ऐप तक पहुँचाता है; <code>minifyEnabled true</code> पर ऐप को अलग नियम नहीं लिखने पड़ते। पहले classpath में Google Play services न हों तो <code>Missing class com.google.android.gms.common.annotation.NoNullnessRewrite</code> मिलता था। ऐप ने इसके लिए <code>-dontwarn</code> जोड़ा हो तो हटाएँ। API बदलाव नहीं।</li>
+</ul>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="420---2026-10-26">[4.2.0] - 2026-10-26<a href="https://nativeupdate-docs.aoneahsan.com/hi/blog/native-update-4-2-0/#420---2026-10-26" class="hash-link" aria-label="[4.2.0] - 2026-10-26 का सीधा लिंक" title="[4.2.0] - 2026-10-26 का सीधा लिंक" translate="no">​</a></h2>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="जोड़ा">जोड़ा<a href="https://nativeupdate-docs.aoneahsan.com/hi/blog/native-update-4-2-0/#%E0%A4%9C%E0%A5%8B%E0%A4%A1%E0%A4%BC%E0%A4%BE" class="hash-link" aria-label="जोड़ा का सीधा लिंक" title="जोड़ा का सीधा लिंक" translate="no">​</a></h3>
+<ul>
+<li class="">होस्टेड सेवा योजना सीमा और grace period के बाद नई रिलीज़ रोक दे तो <code>checkForUpdate()</code> और <code>getLatest()</code> अब <code>held: true</code>, रुका <code>version</code>/<code>latestVersion</code> और <code>heldMessage</code> देते हैं। <code>available</code> <code>false</code> रहता है, इसलिए डाउनलोड नहीं होता; ऐप चाहें तो उपयोगकर्ता को संदेश दिखाए। वेब, Android, iOS तीनों में। जो सर्वर यह फ़ील्ड नहीं भेजते, वे अप्रभावित हैं।</li>
+</ul>]]></content:encoded>
+        </item>
         <item>
             <title><![CDATA[Native Update 4.1.1]]></title>
             <link>https://nativeupdate-docs.aoneahsan.com/hi/blog/native-update-4-1-1/</link>

@@ -4,11 +4,225 @@
         <title>Native Update releases</title>
         <link>https://nativeupdate-docs.aoneahsan.com/ja/blog/</link>
         <description>Release notes for each published version of native-update, newest first.</description>
-        <lastBuildDate>Wed, 21 Oct 2026 00:00:00 GMT</lastBuildDate>
+        <lastBuildDate>Mon, 14 Dec 2026 00:00:00 GMT</lastBuildDate>
         <docs>https://validator.w3.org/feed/docs/rss2.html</docs>
         <generator>https://github.com/jpmonette/feed</generator>
         <language>en-US</language>
         <copyright>Copyright © 2026 Native Update.</copyright>
+        <item>
+            <title><![CDATA[Native Update 5.1.0]]></title>
+            <link>https://nativeupdate-docs.aoneahsan.com/ja/blog/native-update-5-1-0/</link>
+            <guid>https://nativeupdate-docs.aoneahsan.com/ja/blog/native-update-5-1-0/</guid>
+            <pubDate>Mon, 14 Dec 2026 00:00:00 GMT</pubDate>
+            <description><![CDATA[Native Update 5.1.0のリリースノート。最低バージョンを追加しました。アプリの各プラットフォームが受け入れる最も古いバージョンを決め、お知らせ、レポート、ブロックモードを備えています。]]></description>
+            <content:encoded><![CDATA[<p>Native Update 5.1.0を2026年12月14日にnpmで公開しました。全リリースの履歴は<a class="" href="https://nativeupdate-docs.aoneahsan.com/ja/changelog/">変更履歴</a>をご覧ください。</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="510---2026-12-14">[5.1.0] - 2026-12-14<a href="https://nativeupdate-docs.aoneahsan.com/ja/blog/native-update-5-1-0/#510---2026-12-14" class="hash-link" aria-label="[5.1.0] - 2026-12-14 への直接リンク" title="[5.1.0] - 2026-12-14 への直接リンク" translate="no">​</a></h2>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="追加">追加<a href="https://nativeupdate-docs.aoneahsan.com/ja/blog/native-update-5-1-0/#%E8%BF%BD%E5%8A%A0" class="hash-link" aria-label="追加 への直接リンク" title="追加 への直接リンク" translate="no">​</a></h3>
+<ul>
+<li class="">最低バージョン（更新フローの第 3 層）：アプリの各プラットフォームが受け入れる最も古いバージョンです。サーバー上で、アプリとプラットフォーム（Android、iOS、デスクトップ、拡張機能）ごとに設定します。<code>checkUpdateFloor({ trigger })</code> は、コールドスタートのたびに最初の描画の後と、アプリに戻ったときにこれを読み取ります。読み取るのはオンラインのときだけで、タイマーは使いません。最低バージョンを下回ると、プラグインは Play の即時アプリ内更新（Android）と、通常の検証済みの経路による OTA の確認と適用を実行します。初回は最大 10 分待ち、その後、残りの起動回数とともに <code>notice</code> を報告します。更新が必須になると、<code>observe</code> モードではお知らせを表示し続け、<code>block</code> モードでは <code>block</code> を報告します。アプリはこれを、「今すぐ更新」だけを操作できる全画面で表示します。Web アプリには常に <code>allow</code> が返ります。</li>
+<li class=""><code>getUpdateFloorStatus()</code>、<code>dismissUpdateFloorNotice()</code>、<code>updateFloorNow()</code>、<code>resetUpdateFloor()</code> と、<code>updateFloorChanged</code> イベント。<code>updateFloorNow()</code> はアプリのストアページを開きます（リンクが Play または App Store のものであれば、そのストアアプリで開きます）。</li>
+<li class="">更新が必須になると、端末はレポートを 1 回送信します。内容は、直近 50 回の自己更新の試行とその結果コードおよび所要時間、プラグイン、OS、端末のモデル、ネットワークの種類、インストール済みのバージョンと最低バージョン、ランダムなインストール ID です。更新後は、復帰の通知を 1 回送信します。どちらにも個人データは含まれません。</li>
+<li class=""><code>native-update/update-floor</code>：Capacitor を使わない同じクライアントです。Tauri のウィンドウやブラウザー拡張機能で使用でき、<code>extensionUpdateNow</code>、<code>extensionUpdateStep</code>、<code>tauriUpdateNow</code>、<code>tauriUpdateStep</code> が付属します（拡張機能では起動回数の代わりに日数を数え、既定は 7 日です）。純粋関数 <code>decideFloor()</code> も、ほかの実行環境向けにエクスポートされます。</li>
+<li class=""><code>native-update floor get &lt;app&gt;</code> と <code>native-update floor set &lt;app&gt; --platform &lt;platform&gt;</code> は、管理 API を通じてアプリの最低バージョンを読み取り、変更します。省略した設定は元の値のままです。新しい最低バージョンには、推奨のバージョンコードが設定されます。</li>
+<li class="">最低バージョンには、<code>/v1/update-floor</code> を提供するバックエンドのリリースが必要です。古いサーバーでは、どの確認にも <code>allow</code> が返るため、最低バージョンを設定するまでアプリの動作は変わりません。</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="非推奨">非推奨<a href="https://nativeupdate-docs.aoneahsan.com/ja/blog/native-update-5-1-0/#%E9%9D%9E%E6%8E%A8%E5%A5%A8" class="hash-link" aria-label="非推奨 への直接リンク" title="非推奨 への直接リンク" translate="no">​</a></h3>
+<ul>
+<li class="">native-update 4.x（Capacitor 8）に提供されるのは、2027年2月14日までのセキュリティ修正だけです。それ以降のリリースはありません。Capacitor 9 と native-update 5 をご利用ください。</li>
+</ul>]]></content:encoded>
+        </item>
+        <item>
+            <title><![CDATA[Native Update 5.0.0]]></title>
+            <link>https://nativeupdate-docs.aoneahsan.com/ja/blog/native-update-5-0-0/</link>
+            <guid>https://nativeupdate-docs.aoneahsan.com/ja/blog/native-update-5-0-0/</guid>
+            <pubDate>Tue, 01 Dec 2026 00:00:00 GMT</pubDate>
+            <description><![CDATA[Native Update 5.0.0のリリースノート。ピア依存をCapacitor 9に変更し、AndroidはAGP 9.4.1とコンパイルSDK 37、iOSは16以上を対象にしました。公開APIは変わりません。]]></description>
+            <content:encoded><![CDATA[<p>Native Update 5.0.0を2026年12月1日にnpmで公開しました。5.0.4までの修正リリースも以下に載せています。全リリースの履歴は<a class="" href="https://nativeupdate-docs.aoneahsan.com/ja/changelog/">変更履歴</a>をご覧ください。</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="504---2026-12-08">[5.0.4] - 2026-12-08<a href="https://nativeupdate-docs.aoneahsan.com/ja/blog/native-update-5-0-0/#504---2026-12-08" class="hash-link" aria-label="[5.0.4] - 2026-12-08 への直接リンク" title="[5.0.4] - 2026-12-08 への直接リンク" translate="no">​</a></h2>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="変更">変更<a href="https://nativeupdate-docs.aoneahsan.com/ja/blog/native-update-5-0-0/#%E5%A4%89%E6%9B%B4" class="hash-link" aria-label="変更 への直接リンク" title="変更 への直接リンク" translate="no">​</a></h3>
+<ul>
+<li class=""><code>native-update jobs status --wait</code> と <code>deploy --wait</code> は、タイマーで問い合わせる代わりにジョブを待ち受けるようになりました。ホスト型サービスが返すジョブ情報には <code>live</code> ブロック（Supabase Realtime、アカウント専用のトピック）が含まれます。CLI は Node 組み込みの WebSocket でそこに参加し、参加したときとシグナルを受け取るたびにジョブを読み直し、これまでどおり 10 分の上限で停止します。サーバーがこのブロックを返さない場合や、マシンがソケットに到達できない場合は、2 秒から始めて 30 秒まで倍々に広げた間隔で読み取ります。</li>
+<li class="">README と AI 連携ガイドからドキュメントへのリンクは、ドキュメントサイトが配信するアドレスどおり末尾がスラッシュになり、リダイレクトを経由しなくなりました。</li>
+<li class=""><code>native-update monitor</code> はセルフホストのバックエンドの <code>/api/stats</code> を一度だけ読み取って終了します。5 秒ごとの再読み込みは行いません。このルートがないサーバーには、ダッシュボードを案内するメッセージが表示されます。</li>
+<li class=""><code>example-apps/node-express</code> のリファレンスサーバーは、<code>HOST</code> で別の値を指定しない限り <code>127.0.0.1</code> で待ち受けます（以前はログにループバックと表示しながら、すべてのインターフェースで待ち受けていました）。キーは一定時間で比較し、キーがない場合は 401 <code>MISSING_API_KEY</code>、別のキーの場合は 401 <code>API_KEY_INVALID</code>、<code>X-Device-ID</code> がない場合は 400 <code>MISSING_DEVICE_ID</code> を返します。更新の提示には <code>payloadType: web_bundle</code> が含まれます。拒否されたアップロードや形式の誤ったリクエスト本文には、汎用の <code>Invalid upload</code> ではなく、それぞれのステータスとメッセージを返します。ディスク上にないバンドルファイルには 404 を返します。</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="修正">修正<a href="https://nativeupdate-docs.aoneahsan.com/ja/blog/native-update-5-0-0/#%E4%BF%AE%E6%AD%A3" class="hash-link" aria-label="修正 への直接リンク" title="修正 への直接リンク" translate="no">​</a></h3>
+<ul>
+<li class=""><code>native-update backend create express</code> が生成するサーバーは起動し、プラグインの更新確認に応答するようになりました。5.0.3 までは、生成された <code>server.js</code> がこのコマンドで書き出されないファイルを読み込んでいたため、<code>node server.js</code> は <code>ERR_MODULE_NOT_FOUND</code> で停止し、ルートは架空のデータを返していました。現在は <code>example-apps/node-express</code> のリファレンスサーバーを、その <code>package.json</code>、<code>.env.example</code>、<code>.gitignore</code>、README とともに書き出します。2 つのコピーが一致しない場合、<code>yarn test</code> は失敗します（ISSUE-33）。</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="削除">削除<a href="https://nativeupdate-docs.aoneahsan.com/ja/blog/native-update-5-0-0/#%E5%89%8A%E9%99%A4" class="hash-link" aria-label="削除 への直接リンク" title="削除 への直接リンク" translate="no">​</a></h3>
+<ul>
+<li class="">
+<p><code>backend create firebase</code> と <code>backend create vercel</code>：どちらのテンプレートもプラグインの更新確認に応答していませんでした。現在はどちらも終了コード 1 で停止し、<code>backend create express</code> またはホスト型サービスを案内します。<code>--with-monitoring</code> と <code>--with-admin</code> は通知を表示するだけで、何も変更しません。これらは架空の数値を返すルートを追加していました。</p>
+</li>
+<li class="">
+<p><code>dist/esm/web.js</code> とその型ファイル：どこからも読み込まれていなかった、Web 実装の未使用のコピーです。登録されている Web 実装は変わりません。</p>
+</li>
+</ul>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="503---2026-12-03">[5.0.3] - 2026-12-03<a href="https://nativeupdate-docs.aoneahsan.com/ja/blog/native-update-5-0-0/#503---2026-12-03" class="hash-link" aria-label="[5.0.3] - 2026-12-03 への直接リンク" title="[5.0.3] - 2026-12-03 への直接リンク" translate="no">​</a></h2>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="修正-1">修正<a href="https://nativeupdate-docs.aoneahsan.com/ja/blog/native-update-5-0-0/#%E4%BF%AE%E6%AD%A3-1" class="hash-link" aria-label="修正 への直接リンク" title="修正 への直接リンク" translate="no">​</a></h3>
+<ul>
+<li class="">Android アプリは <code>nativeUpdateNotificationsEnabled=false</code> を設定すると、通知の実装とそのマニフェスト権限を含めずに、フォアグラウンドでの OTA、アプリ内更新、アプリ内レビューをビルドできます。この構成でバックグラウンド更新を呼ぶと、通知を有効にする必要があると報告します。既定の構成ではバックグラウンド通知を引き続き利用できます。</li>
+</ul>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="502---2026-12-03">[5.0.2] - 2026-12-03<a href="https://nativeupdate-docs.aoneahsan.com/ja/blog/native-update-5-0-0/#502---2026-12-03" class="hash-link" aria-label="[5.0.2] - 2026-12-03 への直接リンク" title="[5.0.2] - 2026-12-03 への直接リンク" translate="no">​</a></h2>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="修正-2">修正<a href="https://nativeupdate-docs.aoneahsan.com/ja/blog/native-update-5-0-0/#%E4%BF%AE%E6%AD%A3-2" class="hash-link" aria-label="修正 への直接リンク" title="修正 への直接リンク" translate="no">​</a></h3>
+<ul>
+<li class="">CLI のバンドル作成、ディレクトリのデプロイ、Flutter パッチ作成でストリーミング ZIP ライターを使うようにし、脆弱性のある <code>archiver</code> の依存関係を取り除きました。空のディレクトリと Unicode のファイル名を保持し、シンボリックリンクは拒否します。</li>
+</ul>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="501---2026-12-03">[5.0.1] - 2026-12-03<a href="https://nativeupdate-docs.aoneahsan.com/ja/blog/native-update-5-0-0/#501---2026-12-03" class="hash-link" aria-label="[5.0.1] - 2026-12-03 への直接リンク" title="[5.0.1] - 2026-12-03 への直接リンク" translate="no">​</a></h2>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="修正-3">修正<a href="https://nativeupdate-docs.aoneahsan.com/ja/blog/native-update-5-0-0/#%E4%BF%AE%E6%AD%A3-3" class="hash-link" aria-label="修正 への直接リンク" title="修正 への直接リンク" translate="no">​</a></h3>
+<ul>
+<li class="">Android がアプリに組み込まれた Capacitor 設定の <code>plugins.NativeUpdate</code> を読み込むようにしました。後から <code>initialize()</code> を呼ぶと、指定したフィールドを上書きします。ネイティブ設定に必要項目が足りない場合は、JavaScript からの呼び出しを待ちます。</li>
+<li class="">Play のフレキシブル更新では、ダウンロード後に <code>appUpdateReady</code> を通知し、利用者が再起動を選んでアプリが <code>completeFlexibleUpdate()</code> を呼んだときだけインストールを完了します。完了処理では Play がダウンロード済みの更新を持つことを確認し、失敗を返します。</li>
+<li class="">リファレンスで、実際に返るエラーコードと互換性のために予約された 6 つの値を区別しました。ライセンス表記、パッケージ履歴、使用例も公開済みのソースに合わせました。</li>
+</ul>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="500---2026-12-01">[5.0.0] - 2026-12-01<a href="https://nativeupdate-docs.aoneahsan.com/ja/blog/native-update-5-0-0/#500---2026-12-01" class="hash-link" aria-label="[5.0.0] - 2026-12-01 への直接リンク" title="[5.0.0] - 2026-12-01 への直接リンク" translate="no">​</a></h2>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="変更-1">変更<a href="https://nativeupdate-docs.aoneahsan.com/ja/blog/native-update-5-0-0/#%E5%A4%89%E6%9B%B4-1" class="hash-link" aria-label="変更 への直接リンク" title="変更 への直接リンク" translate="no">​</a></h3>
+<ul>
+<li class="">Capacitor 9 の peer 依存を必須とし、現行の公式プラグインに合わせてビルドします。公開 JavaScript API、署名付き OTA 形式、CLI プロトコル、サーバー契約は変わりません。</li>
+<li class="">Android プラグインを AGP 9.4.1、Gradle 9.8.2、compile SDK 37、min SDK 26 に更新しました。Kotlin は AGP が提供し、AndroidX Core は <code>androidx.core:core</code> 1.19.1 を使用します。R8 の利用側ルールは引き続き同梱します。</li>
+<li class="">iOS プラグインの最低対応バージョンを 16 に上げ、CocoaPods の Capacitor 依存をメジャー 9 に限定しました。</li>
+<li class="">同じプラグインを <code>native-update-capacitor</code> の 5.0.0 として公開しました。ホストアプリ側の手順は <code>docs/MIGRATION.md</code> を参照してください。</li>
+</ul>]]></content:encoded>
+        </item>
+        <item>
+            <title><![CDATA[Native Update 4.4.0]]></title>
+            <link>https://nativeupdate-docs.aoneahsan.com/ja/blog/native-update-4-4-0/</link>
+            <guid>https://nativeupdate-docs.aoneahsan.com/ja/blog/native-update-4-4-0/</guid>
+            <pubDate>Fri, 20 Nov 2026 00:00:00 GMT</pubDate>
+            <description><![CDATA[Native Update 4.4.0のリリースノート。Flutterアプリ向けのDartコードパッチをCLIから配信し、ビルド対象のエンジンにだけ提供します。]]></description>
+            <content:encoded><![CDATA[<p>Native Update 4.4.0を2026年11月20日にnpmで公開しました。4.4.7までの修正リリースも以下に載せています。全リリースの履歴は<a class="" href="https://nativeupdate-docs.aoneahsan.com/ja/changelog/">変更履歴</a>をご覧ください。</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="447---2026-12-04">[4.4.7] - 2026-12-04<a href="https://nativeupdate-docs.aoneahsan.com/ja/blog/native-update-4-4-0/#447---2026-12-04" class="hash-link" aria-label="[4.4.7] - 2026-12-04 への直接リンク" title="[4.4.7] - 2026-12-04 への直接リンク" translate="no">​</a></h2>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="修正">修正<a href="https://nativeupdate-docs.aoneahsan.com/ja/blog/native-update-4-4-0/#%E4%BF%AE%E6%AD%A3" class="hash-link" aria-label="修正 への直接リンク" title="修正 への直接リンク" translate="no">​</a></h3>
+<ul>
+<li class="">Capacitor 8 プラグインのピア依存関係が 8.x 系に固定されました。4.4.x の CLI を npm で新規インストールしても、Capacitor 9 のプラグインが選ばれてコマンドの起動前に失敗することはなくなりました（ISSUE-31）。</li>
+</ul>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="446---2026-11-21">[4.4.6] - 2026-11-21<a href="https://nativeupdate-docs.aoneahsan.com/ja/blog/native-update-4-4-0/#446---2026-11-21" class="hash-link" aria-label="[4.4.6] - 2026-11-21 への直接リンク" title="[4.4.6] - 2026-11-21 への直接リンク" translate="no">​</a></h2>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="変更">変更<a href="https://nativeupdate-docs.aoneahsan.com/ja/blog/native-update-4-4-0/#%E5%A4%89%E6%9B%B4" class="hash-link" aria-label="変更 への直接リンク" title="変更 への直接リンク" translate="no">​</a></h3>
+<ul>
+<li class="">README に「Available on」表を追加し、Native Update の公開先（npm、Web サイトとダッシュボード、ドキュメント）と入手ページへのリンクを示しました。AI 統合ガイドのリンクも揃えています。コードの変更はありません。<code>SDK_VERSION</code> はパッケージとともに 4.4.6 へ更新しました。</li>
+</ul>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="445---2026-11-20">[4.4.5] - 2026-11-20<a href="https://nativeupdate-docs.aoneahsan.com/ja/blog/native-update-4-4-0/#445---2026-11-20" class="hash-link" aria-label="[4.4.5] - 2026-11-20 への直接リンク" title="[4.4.5] - 2026-11-20 への直接リンク" translate="no">​</a></h2>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="追加">追加<a href="https://nativeupdate-docs.aoneahsan.com/ja/blog/native-update-4-4-0/#%E8%BF%BD%E5%8A%A0" class="hash-link" aria-label="追加 への直接リンク" title="追加 への直接リンク" translate="no">​</a></h3>
+<ul>
+<li class=""><code>set()</code> で <code>applyOn: 'next-start'</code> を指定できるようになりました。バンドルは準備され、次回のコールドスタートで読み込まれるため、作業中の画面が再読み込みで中断されません。同じプロセスの <code>notifyAppReady()</code> は、まだ実行されていない準備済みバンドルを確認しません。そのバンドルの初回起動で確認し、未確認の起動が二回続けば引き続きロールバックします。既定値は <code>'now'</code> のままです。Android の Growthify で実証しました（2026-11-20: 一回目の起動で再読み込みせず準備し、二回目の起動で実行・確認）。</li>
+<li class="">iOS では <code>next-start</code> により実行中の WebView はそのままです。コールドスタート時に適用済みバンドルを復元する動作は未解決で、Mac で検証予定です。</li>
+</ul>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="444---2026-11-20">[4.4.4] - 2026-11-20<a href="https://nativeupdate-docs.aoneahsan.com/ja/blog/native-update-4-4-0/#444---2026-11-20" class="hash-link" aria-label="[4.4.4] - 2026-11-20 への直接リンク" title="[4.4.4] - 2026-11-20 への直接リンク" translate="no">​</a></h2>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="修正-1">修正<a href="https://nativeupdate-docs.aoneahsan.com/ja/blog/native-update-4-4-0/#%E4%BF%AE%E6%AD%A3-1" class="hash-link" aria-label="修正 への直接リンク" title="修正 への直接リンク" translate="no">​</a></h3>
+<ul>
+<li class=""><strong><code>deploy --ota-tag</code> と <code>ota-tag</code> が正しい <code>versionName</code> を読むよう修正</strong>しました（ISSUE-20）。従来の CLI は <code>android/app/build.gradle</code> 内で最初に見つかった <code>versionName "…"</code> を採用していたため、コメント（ClearHire の履歴メモにある <code>versionName "1.12.0"</code> など）やエラーメッセージ中の文字列によって、誤った <code>--min-native</code> とタグバージョンが設定されました。現在はコメント外の行頭にある <code>versionName</code> 文だけを読み、<code>versionName appVersionName</code> から <code>appVersionName = "3.30.0"</code> を追跡し、単純な <code>x.y.z</code> 形式だけを受け付けます。</li>
+</ul>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="443---2026-11-20">[4.4.3] - 2026-11-20<a href="https://nativeupdate-docs.aoneahsan.com/ja/blog/native-update-4-4-0/#443---2026-11-20" class="hash-link" aria-label="[4.4.3] - 2026-11-20 への直接リンク" title="[4.4.3] - 2026-11-20 への直接リンク" translate="no">​</a></h2>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="変更-1">変更<a href="https://nativeupdate-docs.aoneahsan.com/ja/blog/native-update-4-4-0/#%E5%A4%89%E6%9B%B4-1" class="hash-link" aria-label="変更 への直接リンク" title="変更 への直接リンク" translate="no">​</a></h3>
+<ul>
+<li class=""><strong>Android のデルタ再構築をログに記録</strong>します。完全ダウンロードではなく <code>NUDELTA/1</code> パッチを受け取った場合、<code>NativeUpdate: Built &lt;bundle&gt; from a &lt;n&gt;-byte patch</code> と出力します。稼働中のサーバーと実機で、326 KB のバンドルに対する 33 KB と 77 KB のパッチを確認しました。この行がなければ完全ダウンロードを使っています。</li>
+<li class="">React Capacitor の例が <code>configure()</code> の後で <code>notifyAppReady()</code> を呼ぶようになりました。これがなければすべてのバンドルが二回の起動後にロールバックしていました。</li>
+</ul>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="442---2026-11-20">[4.4.2] - 2026-11-20<a href="https://nativeupdate-docs.aoneahsan.com/ja/blog/native-update-4-4-0/#442---2026-11-20" class="hash-link" aria-label="[4.4.2] - 2026-11-20 への直接リンク" title="[4.4.2] - 2026-11-20 への直接リンク" translate="no">​</a></h2>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="変更-2">変更<a href="https://nativeupdate-docs.aoneahsan.com/ja/blog/native-update-4-4-0/#%E5%A4%89%E6%9B%B4-2" class="hash-link" aria-label="変更 への直接リンク" title="変更 への直接リンク" translate="no">​</a></h3>
+<ul>
+<li class=""><strong><code>deploy --ota-tag</code> と <code>ota-tag</code> がタグのバージョンを自動で選択</strong>します。<code>package.json</code> のバージョンがネイティブの <code>versionName</code>（<code>android/app/build.gradle</code> または <code>--native-version</code>）を超えていない場合、その <code>versionName</code> の次のパッチにタグを付けます。たとえば Web 版が 1.1.11、バイナリが 1.3.0 のアプリは、次のストア版にも必要な <code>1.3.1-nu1</code> を公開します。4.4.1 では拒否していました。明示的な <code>--version</code> がネイティブ版を超えていない場合は引き続き拒否します。</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="サーバーマーカー-202611203">サーバー（マーカー <code>2026.11.20.3</code>）<a href="https://nativeupdate-docs.aoneahsan.com/ja/blog/native-update-4-4-0/#%E3%82%B5%E3%83%BC%E3%83%90%E3%83%BC%E3%83%9E%E3%83%BC%E3%82%AB%E3%83%BC-202611203" class="hash-link" aria-label="サーバーマーカー-202611203 への直接リンク" title="サーバーマーカー-202611203 への直接リンク" translate="no">​</a></h3>
+<ul>
+<li class="">アップロードで OTA タグ（<code>1.16.1-nu2</code>、最大 50 文字）を受け付けます。このマーカー以前は 4.4.1 の <code>--ota-tag</code> アップロードに 422 を返していました。チャネルの最新バージョンは <code>version_compare</code> で選ぶため、ストア版は自身のタグより上に位置します。ダッシュボードのアップロードフォームもタグに対応しました。</li>
+</ul>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="441---2026-11-20">[4.4.1] - 2026-11-20<a href="https://nativeupdate-docs.aoneahsan.com/ja/blog/native-update-4-4-0/#441---2026-11-20" class="hash-link" aria-label="[4.4.1] - 2026-11-20 への直接リンク" title="[4.4.1] - 2026-11-20 への直接リンク" translate="no">​</a></h2>
+<p>OTA バージョンタグを追加しました。Web の修正を <code>&lt;version&gt;-nu&lt;N&gt;</code>（例: <code>1.16.1-nu2</code>）として配信でき、実行中のビルドが OTA 由来で、ストア版への反映がまだ必要なことをアプリで示せます。</p>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="追加-1">追加<a href="https://nativeupdate-docs.aoneahsan.com/ja/blog/native-update-4-4-0/#%E8%BF%BD%E5%8A%A0-1" class="hash-link" aria-label="追加 への直接リンク" title="追加 への直接リンク" translate="no">​</a></h3>
+<ul>
+<li class=""><strong>CLI <code>deploy --ota-tag nu</code></strong> は <code>&lt;package.json version&gt;-nu&lt;N&gt;</code> として公開します。N は同じバージョンでそのチャネルに既にある OTA ビルド数から決まり、バージョンが変わると 1 に戻ります。<code>--min-native</code> の既定値は <code>android/app/build.gradle</code> の <code>versionName</code> になり、Web コードが使うプラグインを持たない古いバイナリへバンドルを配信しません。指定バージョンが <code>versionName</code> より上でなければ、パッチ版を上げるよう案内して拒否します。<code>1.16.0</code> の端末に <code>1.16.0-nu1</code> を配信しないのは、タグが元のバージョンより低く並ぶためです。</li>
+<li class=""><strong>CLI <code>deploy --dry-run</code></strong> はバージョン、チャネル、最小ネイティブバージョンを表示し、アップロードしません。</li>
+<li class=""><strong>CLI <code>ota-tag</code></strong> は次のタグだけを表示します。ローカル署名したバンドルの <code>bundle create</code> に同じバージョンを記録するスクリプト向けです。</li>
+<li class=""><strong><code>compareVersions</code></strong> を公開しました。アプリ側でバージョンを比較する際にプラグインと同じ順序を使えます。</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="修正-2">修正<a href="https://nativeupdate-docs.aoneahsan.com/ja/blog/native-update-4-4-0/#%E4%BF%AE%E6%AD%A3-2" class="hash-link" aria-label="修正 への直接リンク" title="修正 への直接リンク" translate="no">​</a></h3>
+<ul>
+<li class=""><strong>すべての環境でバージョンの順序を統一</strong>しました（<code>src/core/version-order.ts</code>、Android の <code>VersionOrder.kt</code>）。JavaScript はプレリリースタグを文字列として比較していたため、<code>1.16.1-nu10</code> が <code>1.16.1-nu9</code> より低く並び、十番目の OTA ビルドを <code>checkForUpdate()</code> が「更新なし」と判断することがありました。一部のヘルパーは <code>1.16.1-nu1</code> をドットで分割して <code>1-nu1</code> を 0 と解釈していました。Android はタグを無視し、コールドスタート後に切り替えを待つ <code>-nu2</code> が実行中の <code>-nu1</code> より「新しくない」として削除されることがありました。サーバーの PHP <code>version_compare</code> は既に正しい順序だったため変更ありません。</li>
+</ul>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="440---2026-11-20">[4.4.0] - 2026-11-20<a href="https://nativeupdate-docs.aoneahsan.com/ja/blog/native-update-4-4-0/#440---2026-11-20" class="hash-link" aria-label="[4.4.0] - 2026-11-20 への直接リンク" title="[4.4.0] - 2026-11-20 への直接リンク" translate="no">​</a></h2>
+<p>Flutter アプリ向けの Dart コード更新です。Capacitor プラグイン自体は変わりません。このリリースには Flutter SDK 1.1.0（pub.dev の <code>native_update</code>）向けの CLI とプロトコルが含まれます。</p>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="追加-2">追加<a href="https://nativeupdate-docs.aoneahsan.com/ja/blog/native-update-4-4-0/#%E8%BF%BD%E5%8A%A0-2" class="hash-link" aria-label="追加 への直接リンク" title="追加 への直接リンク" translate="no">​</a></h3>
+<ul>
+<li class=""><strong>CLI <code>bundle flutter-patch &lt;release.apk&gt;</code></strong> はリリース APK を Dart コードパッチ（<code>lib/&lt;abi&gt;/libapp.so</code>）に変換し、対応するエンジン情報を隣の <code>.runtime-keys</code> に書きます。値は APK 内の <code>libflutter.so</code> の SHA-256 です。</li>
+<li class=""><strong>CLI <code>deploy --payload-type dart_aot</code></strong> でそのパッチをアップロードします。<code>--runtime-keys</code> はエンジン一覧を上書きし、既定では隣の <code>.runtime-keys</code> を読みます。</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="サーバーマーカー-202611201">サーバー（マーカー <code>2026.11.20.1</code>）<a href="https://nativeupdate-docs.aoneahsan.com/ja/blog/native-update-4-4-0/#%E3%82%B5%E3%83%BC%E3%83%90%E3%83%BC%E3%83%9E%E3%83%BC%E3%82%AB%E3%83%BC-202611201" class="hash-link" aria-label="サーバーマーカー-202611201 への直接リンク" title="サーバーマーカー-202611201 への直接リンク" translate="no">​</a></h3>
+<ul>
+<li class="">ビルドの種類に <code>dart_aot</code> が加わりました。コード更新を要求し、ビルドが対応するエンジンを実行している Flutter アプリにだけ提供します。エンジンが異なれば <code>RUNTIME_MISMATCH</code> を返し、他の SDK には提供しません。</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="実機と稼働中サーバーでの確認">実機と稼働中サーバーでの確認<a href="https://nativeupdate-docs.aoneahsan.com/ja/blog/native-update-4-4-0/#%E5%AE%9F%E6%A9%9F%E3%81%A8%E7%A8%BC%E5%83%8D%E4%B8%AD%E3%82%B5%E3%83%BC%E3%83%90%E3%83%BC%E3%81%A7%E3%81%AE%E7%A2%BA%E8%AA%8D" class="hash-link" aria-label="実機と稼働中サーバーでの確認 への直接リンク" title="実機と稼働中サーバーでの確認 への直接リンク" translate="no">​</a></h3>
+<ul>
+<li class="">パッチは次のコールドスタートで読み込まれます。起動確認のないパッチは二回の起動後にロールバックし、再び提供されません（<code>ROLLED_BACK</code>）。誤ったエンジンキーと偽造署名はどちらも拒否されます。バージョン情報を変えない新しい APK のインストールでも、パッチは使用対象から外れます。</li>
+</ul>]]></content:encoded>
+        </item>
+        <item>
+            <title><![CDATA[Native Update 4.3.0]]></title>
+            <link>https://nativeupdate-docs.aoneahsan.com/ja/blog/native-update-4-3-0/</link>
+            <guid>https://nativeupdate-docs.aoneahsan.com/ja/blog/native-update-4-3-0/</guid>
+            <pubDate>Thu, 19 Nov 2026 00:00:00 GMT</pubDate>
+            <description><![CDATA[Native Update 4.3.0のリリースノート。更新を確認するたびにSDKとそのバージョンを伝え、サーバーはそのSDKで動くバンドルだけを提供します。]]></description>
+            <content:encoded><![CDATA[<p>Native Update 4.3.0を2026年11月19日にnpmで公開しました。全リリースの履歴は<a class="" href="https://nativeupdate-docs.aoneahsan.com/ja/changelog/">変更履歴</a>をご覧ください。</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="430---2026-11-19">[4.3.0] - 2026-11-19<a href="https://nativeupdate-docs.aoneahsan.com/ja/blog/native-update-4-3-0/#430---2026-11-19" class="hash-link" aria-label="[4.3.0] - 2026-11-19 への直接リンク" title="[4.3.0] - 2026-11-19 への直接リンク" translate="no">​</a></h2>
+<p>更新プロトコルが要求元の SDK を識別します。同じライセンスとバックエンドを共有するネイティブ Android、Flutter、React Native SDK の基盤です（<code>docs/protocol/CLIENT-PROTOCOL.md</code>）。</p>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="追加">追加<a href="https://nativeupdate-docs.aoneahsan.com/ja/blog/native-update-4-3-0/#%E8%BF%BD%E5%8A%A0" class="hash-link" aria-label="追加 への直接リンク" title="追加 への直接リンク" translate="no">​</a></h3>
+<ul>
+<li class=""><strong>すべての更新確認で <code>X-Client-Sdk: capacitor</code> と <code>X-Sdk-Version</code> を送信</strong>します（Web、Android、iOS）。サーバーはこの情報を使い、プラグインが実行できるビルドだけを提供します。</li>
+<li class="">更新確認レスポンスに <strong><code>payloadType</code></strong> を追加しました。Capacitor アプリには <code>web_bundle</code> のみが提供されます。</li>
+<li class=""><strong>CLI <code>deploy --payload-type &lt;web_bundle|assets&gt;</code></strong>（既定は <code>web_bundle</code>）と、管理 API アップロードの対応する <code>payload_type</code> フィールドを追加しました（OpenAPI 1.2.0）。</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="サーバー">サーバー<a href="https://nativeupdate-docs.aoneahsan.com/ja/blog/native-update-4-3-0/#%E3%82%B5%E3%83%BC%E3%83%90%E3%83%BC" class="hash-link" aria-label="サーバー への直接リンク" title="サーバー への直接リンク" translate="no">​</a></h3>
+<ul>
+<li class="">ビルドに <code>payload_type</code> を記録します。<code>assets</code> ビルドは Capacitor や React Native クライアントには提供せず、Web バンドルはネイティブ Android、Flutter、iOS SDK に提供しません（<code>PAYLOAD_NOT_SUPPORTED</code>）。ヘッダー導入前のクライアントは Capacitor として扱うため、既存アプリは引き続き Web バンドルを受け取れます。</li>
+<li class="">端末の記録に、報告された SDK とそのバージョンを保存します。</li>
+</ul>]]></content:encoded>
+        </item>
+        <item>
+            <title><![CDATA[Native Update 4.2.0]]></title>
+            <link>https://nativeupdate-docs.aoneahsan.com/ja/blog/native-update-4-2-0/</link>
+            <guid>https://nativeupdate-docs.aoneahsan.com/ja/blog/native-update-4-2-0/</guid>
+            <pubDate>Mon, 26 Oct 2026 00:00:00 GMT</pubDate>
+            <description><![CDATA[Native Update 4.2.0のリリースノート。更新の確認で請求による停止状態がわかるようになり、アプリに表示できるメッセージも返します。]]></description>
+            <content:encoded><![CDATA[<p>Native Update 4.2.0を2026年10月26日にnpmで公開しました。4.2.4までの修正リリースも以下に載せています。全リリースの履歴は<a class="" href="https://nativeupdate-docs.aoneahsan.com/ja/changelog/">変更履歴</a>をご覧ください。</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="424---2026-11-19">[4.2.4] - 2026-11-19<a href="https://nativeupdate-docs.aoneahsan.com/ja/blog/native-update-4-2-0/#424---2026-11-19" class="hash-link" aria-label="[4.2.4] - 2026-11-19 への直接リンク" title="[4.2.4] - 2026-11-19 への直接リンク" translate="no">​</a></h2>
+<p>実機で見つけて検証した Android ネイティブコードの修正です。利用側にはストアまたはサイドロード経由の新しいアプリビルドが必要で、OTA バンドルでは届けられません。</p>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="修正">修正<a href="https://nativeupdate-docs.aoneahsan.com/ja/blog/native-update-4-2-0/#%E4%BF%AE%E6%AD%A3" class="hash-link" aria-label="修正 への直接リンク" title="修正 への直接リンク" translate="no">​</a></h3>
+<ul>
+<li class=""><strong><code>maxBundleSize</code> を省略したフラットな <code>configure({ config })</code> では Android OTA が始まらない問題。</strong> 任意フィールドの読み取りに、キーがないと例外を投げる org.json の getter を使っていたため、設定に失敗して OTA が無効になっていました。すべての任意フィールドを null 安全に読みます（ISSUE-14）。</li>
+<li class=""><strong>更新確認の失敗が「更新なし」と解釈される問題。</strong> ネイティブ側で失敗理由を記録し、Web と同様に <code>checkForUpdate()</code> が <code>NETWORK_ERROR</code> で拒否するようにしました。</li>
+<li class=""><strong>Android の <code>applyUpdate()</code> がダウンロード済みバンドルを見つけられない問題。</strong> <code>list()</code> がバンドル一覧を文字列として返していました。再び配列を返すことで、バンドルを適用でき、二重ダウンロードもしません（ISSUE-15）。</li>
+<li class=""><strong>適用済みバンドル内の <code>configure()</code> がロックとして拒否される問題。</strong> 同じ設定の再実行は成功し、変更した設定だけが <code>reset()</code> まで拒否されます（ISSUE-16）。</li>
+<li class=""><strong>コールドスタートのたびに適用済みバンドルが失われる問題。</strong> Capacitor が復元する場所にバンドルのパスを保存します。古いネイティブバイナリに紐付いたバンドルは、ストア更新後に使用対象から外れます（ISSUE-17）。</li>
+<li class=""><strong>古いバンドルが端末に残り続ける問題。</strong> 正常起動後は有効なバンドル、ロールバック先、より新しい準備済みダウンロードだけを残します。<code>delete({ keepVersions })</code> は有効なバンドルとロールバック先を削除しません（ISSUE-18）。</li>
+<li class=""><strong>アプリ内レビューの結果に型付きの名前</strong> <code>displayed</code> と <code>canRequest</code> を Android/iOS で追加しました。<code>shown</code> と <code>allowed</code> は次のマイナーリリース一回分だけ残します（ISSUE-11）。</li>
+</ul>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="423---2026-11-16">[4.2.3] - 2026-11-16<a href="https://nativeupdate-docs.aoneahsan.com/ja/blog/native-update-4-2-0/#423---2026-11-16" class="hash-link" aria-label="[4.2.3] - 2026-11-16 への直接リンク" title="[4.2.3] - 2026-11-16 への直接リンク" translate="no">​</a></h2>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="変更">変更<a href="https://nativeupdate-docs.aoneahsan.com/ja/blog/native-update-4-2-0/#%E5%A4%89%E6%9B%B4" class="hash-link" aria-label="変更 への直接リンク" title="変更 への直接リンク" translate="no">​</a></h3>
+<ul>
+<li class="">リリース CLI は <code>commander</code> 15 を使用します。コマンドとオプションは変わりません。</li>
+<li class="">Node 26.13.1 LTS 上の Rollup 4.68 でバンドルを再構築し、依存パッケージを最新の安定版に更新しました。API の変更はありません。パッケージと CLI は引き続き Node 24.16 以降が必要です。</li>
+</ul>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="422---2026-11-04">[4.2.2] - 2026-11-04<a href="https://nativeupdate-docs.aoneahsan.com/ja/blog/native-update-4-2-0/#422---2026-11-04" class="hash-link" aria-label="[4.2.2] - 2026-11-04 への直接リンク" title="[4.2.2] - 2026-11-04 への直接リンク" translate="no">​</a></h2>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="修正-1">修正<a href="https://nativeupdate-docs.aoneahsan.com/ja/blog/native-update-4-2-0/#%E4%BF%AE%E6%AD%A3-1" class="hash-link" aria-label="修正 への直接リンク" title="修正 への直接リンク" translate="no">​</a></h3>
+<ul>
+<li class=""><strong>すべてのアプリで「Capacitor plugin "App" already registered」と出る問題。</strong> バンドルに <code>@capacitor/app</code> と <code>@capacitor/device</code> が組み込まれ、アプリ側のコピーと重複登録されていました。すべての <code>@capacitor/*</code> を外部依存とし、<code>@capacitor/app</code> と <code>@capacitor/device</code> を任意の peer 依存として宣言しました。API は変わりません。</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="変更-1">変更<a href="https://nativeupdate-docs.aoneahsan.com/ja/blog/native-update-4-2-0/#%E5%A4%89%E6%9B%B4-1" class="hash-link" aria-label="変更 への直接リンク" title="変更 への直接リンク" translate="no">​</a></h3>
+<ul>
+<li class="">CLI を <code>ora</code> 10 に更新しました（最低 Node 22 で、このパッケージ自体の要件より低い値です）。依存パッケージは最新の安定版です。</li>
+</ul>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="421---2026-10-30">[4.2.1] - 2026-10-30<a href="https://nativeupdate-docs.aoneahsan.com/ja/blog/native-update-4-2-0/#421---2026-10-30" class="hash-link" aria-label="[4.2.1] - 2026-10-30 への直接リンク" title="[4.2.1] - 2026-10-30 への直接リンク" translate="no">​</a></h2>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="修正-2">修正<a href="https://nativeupdate-docs.aoneahsan.com/ja/blog/native-update-4-2-0/#%E4%BF%AE%E6%AD%A3-2" class="hash-link" aria-label="修正 への直接リンク" title="修正 への直接リンク" translate="no">​</a></h3>
+<ul>
+<li class=""><strong>R8 を使う Android リリースビルド。</strong> プラグインが R8 ルールを <code>consumerProguardFiles</code> で利用側アプリに提供するため、<code>minifyEnabled true</code> のリリースビルドに独自ルールは不要になりました。従来は Google Play services をクラスパスに含まないアプリで、Play Core のレビューライブラリが参照する <code>com.google.android.gms.common.annotation.NoNullnessRewrite</code> の <code>Missing class</code> エラーが出ていました。アプリ側に追加した <code>-dontwarn</code> は削除してください。API は変わりません。</li>
+</ul>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="420---2026-10-26">[4.2.0] - 2026-10-26<a href="https://nativeupdate-docs.aoneahsan.com/ja/blog/native-update-4-2-0/#420---2026-10-26" class="hash-link" aria-label="[4.2.0] - 2026-10-26 への直接リンク" title="[4.2.0] - 2026-10-26 への直接リンク" translate="no">​</a></h2>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="追加">追加<a href="https://nativeupdate-docs.aoneahsan.com/ja/blog/native-update-4-2-0/#%E8%BF%BD%E5%8A%A0" class="hash-link" aria-label="追加 への直接リンク" title="追加 への直接リンク" translate="no">​</a></h3>
+<ul>
+<li class=""><strong>更新確認における請求保留。</strong> ホスト型サービスにアプリの新しいリリースがあっても、開発者アカウントが猶予期間を超えてプラン上限を超過し、配信が停止されている場合、<code>checkForUpdate()</code> と <code>getLatest()</code> は <code>held: true</code>、保留中の <code>version</code>/<code>latestVersion</code>、<code>heldMessage</code> を返します。<code>available</code> は <code>false</code> のままで、ダウンロードは行われません。アプリは <code>heldMessage</code> をユーザーへ表示できます。Web、Android、iOS に対応し、このフィールドを送らないサーバーには影響しません。</li>
+</ul>]]></content:encoded>
+        </item>
         <item>
             <title><![CDATA[Native Update 4.1.1]]></title>
             <link>https://nativeupdate-docs.aoneahsan.com/ja/blog/native-update-4-1-1/</link>

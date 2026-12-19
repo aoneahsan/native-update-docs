@@ -4,11 +4,225 @@
         <title>Native Update releases</title>
         <link>https://nativeupdate-docs.aoneahsan.com/ru/blog/</link>
         <description>Release notes for each published version of native-update, newest first.</description>
-        <lastBuildDate>Wed, 21 Oct 2026 00:00:00 GMT</lastBuildDate>
+        <lastBuildDate>Mon, 14 Dec 2026 00:00:00 GMT</lastBuildDate>
         <docs>https://validator.w3.org/feed/docs/rss2.html</docs>
         <generator>https://github.com/jpmonette/feed</generator>
         <language>en-US</language>
         <copyright>Copyright © 2026 Native Update.</copyright>
+        <item>
+            <title><![CDATA[Native Update 5.1.0]]></title>
+            <link>https://nativeupdate-docs.aoneahsan.com/ru/blog/native-update-5-1-0/</link>
+            <guid>https://nativeupdate-docs.aoneahsan.com/ru/blog/native-update-5-1-0/</guid>
+            <pubDate>Mon, 14 Dec 2026 00:00:00 GMT</pubDate>
+            <description><![CDATA[Заметки о релизе Native Update 5.1.0: минимальная версия — самая старая, которую ещё принимает каждая платформа приложения, с уведомлениями, отчётом об отставании и режимом блокировки.]]></description>
+            <content:encoded><![CDATA[<p>Native Update 5.1.0 опубликован в npm 14 декабря 2026 года. Полная история релизов находится в <a class="" href="https://nativeupdate-docs.aoneahsan.com/ru/changelog/">журнале изменений</a>.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="510--2026-12-14">[5.1.0] — 2026-12-14<a href="https://nativeupdate-docs.aoneahsan.com/ru/blog/native-update-5-1-0/#510--2026-12-14" class="hash-link" aria-label="Прямая ссылка на [5.1.0] — 2026-12-14" title="Прямая ссылка на [5.1.0] — 2026-12-14" translate="no">​</a></h2>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="добавлено">Добавлено<a href="https://nativeupdate-docs.aoneahsan.com/ru/blog/native-update-5-1-0/#%D0%B4%D0%BE%D0%B1%D0%B0%D0%B2%D0%BB%D0%B5%D0%BD%D0%BE" class="hash-link" aria-label="Прямая ссылка на Добавлено" title="Прямая ссылка на Добавлено" translate="no">​</a></h3>
+<ul>
+<li class="">Минимальная версия (третий уровень процесса обновления): самая старая версия, которую ещё принимает каждая платформа приложения. Она задаётся на сервере для каждого приложения и платформы (Android, iOS, десктоп, расширение). <code>checkUpdateFloor({ trigger })</code> читает её после первой отрисовки при каждом холодном запуске и при возвращении в приложение, только при наличии сети и никогда по таймеру. Если версия ниже минимальной, плагин запускает немедленное обновление Play внутри приложения (Android), а также проверку и применение OTA обычным путём с проверкой подлинности, при первом запуске ждёт до 10 минут, а затем сообщает <code>notice</code> с числом оставшихся запусков. Когда обновление становится обязательным, режим <code>observe</code> оставляет уведомление, а режим <code>block</code> сообщает <code>block</code>: приложение показывает полноэкранное сообщение с единственным действием «Обновить сейчас». Веб-приложение всегда получает <code>allow</code>.</li>
+<li class=""><code>getUpdateFloorStatus()</code>, <code>dismissUpdateFloorNotice()</code>, <code>updateFloorNow()</code>, <code>resetUpdateFloor()</code> и событие <code>updateFloorChanged</code>. <code>updateFloorNow()</code> открывает страницу приложения в магазине (приложение Play или App Store, если ссылка ведёт туда).</li>
+<li class="">Когда обновление становится обязательным, устройство отправляет один отчёт об отставании: последние 50 попыток самообновления с кодами результатов и длительностью, плагин, ОС и модель устройства, тип сети, установленную и минимальную версии и случайный идентификатор установки. После обновления оно отправляет один сигнал о восстановлении. Ни то ни другое не содержит персональных данных.</li>
+<li class=""><code>native-update/update-floor</code>: тот же клиент без Capacitor для окна Tauri или браузерного расширения, с функциями <code>extensionUpdateNow</code>, <code>extensionUpdateStep</code>, <code>tauriUpdateNow</code> и <code>tauriUpdateStep</code> (расширения считают не запуски, а дни, по умолчанию 7). Чистая функция <code>decideFloor()</code> экспортируется для других сред выполнения.</li>
+<li class=""><code>native-update floor get &lt;app&gt;</code> и <code>native-update floor set &lt;app&gt; --platform &lt;platform&gt;</code> читают и меняют минимальную версию приложения через API управления. Пропущенные настройки сохраняют значение; новая минимальная версия получает предложенный код версии.</li>
+<li class="">Для минимальной версии нужен выпуск сервера, который обслуживает <code>/v1/update-floor</code>. Со старым сервером каждая проверка возвращает <code>allow</code>, поэтому для приложения ничего не меняется, пока минимальная версия не задана.</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="устарело">Устарело<a href="https://nativeupdate-docs.aoneahsan.com/ru/blog/native-update-5-1-0/#%D1%83%D1%81%D1%82%D0%B0%D1%80%D0%B5%D0%BB%D0%BE" class="hash-link" aria-label="Прямая ссылка на Устарело" title="Прямая ссылка на Устарело" translate="no">​</a></h3>
+<ul>
+<li class="">native-update 4.x (Capacitor 8) получает только исправления безопасности до 14 февраля 2027 г. После этого выпусков не будет; используйте native-update 5 с Capacitor 9.</li>
+</ul>]]></content:encoded>
+        </item>
+        <item>
+            <title><![CDATA[Native Update 5.0.0]]></title>
+            <link>https://nativeupdate-docs.aoneahsan.com/ru/blog/native-update-5-0-0/</link>
+            <guid>https://nativeupdate-docs.aoneahsan.com/ru/blog/native-update-5-0-0/</guid>
+            <pubDate>Tue, 01 Dec 2026 00:00:00 GMT</pubDate>
+            <description><![CDATA[Заметки о релизе Native Update 5.0.0: одноранговые зависимости Capacitor 9, AGP 9.4.1 и SDK компиляции 37 на Android, iOS не ниже 16; публичный API не изменился.]]></description>
+            <content:encoded><![CDATA[<p>Native Update 5.0.0 опубликован в npm 1 декабря 2026 года. Ниже — и его исправляющие выпуски, до 5.0.4 включительно. Полная история релизов находится в <a class="" href="https://nativeupdate-docs.aoneahsan.com/ru/changelog/">журнале изменений</a>.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="504--2026-12-08">[5.0.4] — 2026-12-08<a href="https://nativeupdate-docs.aoneahsan.com/ru/blog/native-update-5-0-0/#504--2026-12-08" class="hash-link" aria-label="Прямая ссылка на [5.0.4] — 2026-12-08" title="Прямая ссылка на [5.0.4] — 2026-12-08" translate="no">​</a></h2>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="изменено">Изменено<a href="https://nativeupdate-docs.aoneahsan.com/ru/blog/native-update-5-0-0/#%D0%B8%D0%B7%D0%BC%D0%B5%D0%BD%D0%B5%D0%BD%D0%BE" class="hash-link" aria-label="Прямая ссылка на Изменено" title="Прямая ссылка на Изменено" translate="no">​</a></h3>
+<ul>
+<li class=""><code>native-update jobs status --wait</code> и <code>deploy --wait</code> теперь ждут сигнала о задаче, а не опрашивают её по таймеру. Ответ облачного сервиса о задаче содержит блок <code>live</code> (Supabase Realtime, собственный канал аккаунта); CLI подключается к нему через встроенный в Node WebSocket, перечитывает задачу при подключении и после каждого сигнала и, как и раньше, останавливается на десятиминутном пределе. Если сервер не присылает этот блок или машина не может достучаться до сокета, CLI читает задачу с паузами: от 2 с, каждый раз вдвое дольше, до 30 с.</li>
+<li class="">Ссылки на документацию из README и руководства по интеграции с ИИ заканчиваются косой чертой — именно по таким адресам отвечает сайт документации, поэтому ни одна из них не проходит через перенаправление.</li>
+<li class=""><code>native-update monitor</code> читает <code>/api/stats</code> собственного сервера один раз и завершает работу; повторного чтения каждые пять секунд больше нет. Если у сервера нет этого маршрута, выводится сообщение со ссылкой на панель управления.</li>
+<li class="">Эталонный сервер в <code>example-apps/node-express</code> слушает <code>127.0.0.1</code>, если в <code>HOST</code> не указано иное (раньше он слушал все интерфейсы, хотя в журнале писал про loopback), сравнивает ключи за постоянное время и отвечает 401 <code>MISSING_API_KEY</code> на отсутствующий ключ, 401 <code>API_KEY_INVALID</code> на чужой ключ и 400 <code>MISSING_DEVICE_ID</code> на отсутствующий <code>X-Device-ID</code>. Предложения обновления содержат <code>payloadType: web_bundle</code>. Отклонённая загрузка или некорректное тело запроса получают собственный статус и сообщение вместо общего <code>Invalid upload</code>, а на файл пакета, которого нет на диске, сервер отвечает 404.</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="исправлено">Исправлено<a href="https://nativeupdate-docs.aoneahsan.com/ru/blog/native-update-5-0-0/#%D0%B8%D1%81%D0%BF%D1%80%D0%B0%D0%B2%D0%BB%D0%B5%D0%BD%D0%BE" class="hash-link" aria-label="Прямая ссылка на Исправлено" title="Прямая ссылка на Исправлено" translate="no">​</a></h3>
+<ul>
+<li class=""><code>native-update backend create express</code> создаёт сервер, который запускается и отвечает на проверку обновлений из плагина. До версии 5.0.3 включительно сгенерированный <code>server.js</code> импортировал файлы, которые команда никогда не создавала, поэтому <code>node server.js</code> останавливался с ошибкой <code>ERR_MODULE_NOT_FOUND</code>, а его маршруты возвращали выдуманные данные. Теперь команда записывает эталонный сервер из <code>example-apps/node-express</code> вместе с его <code>package.json</code>, <code>.env.example</code>, <code>.gitignore</code> и README; <code>yarn test</code> завершается ошибкой, если две копии расходятся (ISSUE-33).</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="удалено">Удалено<a href="https://nativeupdate-docs.aoneahsan.com/ru/blog/native-update-5-0-0/#%D1%83%D0%B4%D0%B0%D0%BB%D0%B5%D0%BD%D0%BE" class="hash-link" aria-label="Прямая ссылка на Удалено" title="Прямая ссылка на Удалено" translate="no">​</a></h3>
+<ul>
+<li class="">
+<p><code>backend create firebase</code> и <code>backend create vercel</code>: ни один из этих шаблонов не отвечал на проверку обновлений из плагина. Теперь обе команды завершаются с кодом выхода 1 и предлагают <code>backend create express</code> или облачный сервис. <code>--with-monitoring</code> и <code>--with-admin</code> выводят уведомление и ничего не меняют: они добавляли маршруты, возвращавшие выдуманные цифры.</p>
+</li>
+<li class="">
+<p><code>dist/esm/web.js</code> и его файл типов: неиспользуемая копия веб-реализации, которую ничто не импортировало. Зарегистрированная веб-реализация не изменилась.</p>
+</li>
+</ul>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="503--2026-12-03">[5.0.3] — 2026-12-03<a href="https://nativeupdate-docs.aoneahsan.com/ru/blog/native-update-5-0-0/#503--2026-12-03" class="hash-link" aria-label="Прямая ссылка на [5.0.3] — 2026-12-03" title="Прямая ссылка на [5.0.3] — 2026-12-03" translate="no">​</a></h2>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="исправлено-1">Исправлено<a href="https://nativeupdate-docs.aoneahsan.com/ru/blog/native-update-5-0-0/#%D0%B8%D1%81%D0%BF%D1%80%D0%B0%D0%B2%D0%BB%D0%B5%D0%BD%D0%BE-1" class="hash-link" aria-label="Прямая ссылка на Исправлено" title="Прямая ссылка на Исправлено" translate="no">​</a></h3>
+<ul>
+<li class="">В Android-приложении можно задать <code>nativeUpdateNotificationsEnabled=false</code>, чтобы собирать OTA-обновления на переднем плане, обновления из магазина и запросы оценки без кода уведомлений и его разрешений в манифесте. Вызовы фонового обновления сообщают, что для них нужна поддержка уведомлений. По умолчанию фоновые уведомления сохраняются.</li>
+</ul>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="502---2026-12-03">[5.0.2] - 2026-12-03<a href="https://nativeupdate-docs.aoneahsan.com/ru/blog/native-update-5-0-0/#502---2026-12-03" class="hash-link" aria-label="Прямая ссылка на [5.0.2] - 2026-12-03" title="Прямая ссылка на [5.0.2] - 2026-12-03" translate="no">​</a></h2>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="исправлено-2">Исправлено<a href="https://nativeupdate-docs.aoneahsan.com/ru/blog/native-update-5-0-0/#%D0%B8%D1%81%D0%BF%D1%80%D0%B0%D0%B2%D0%BB%D0%B5%D0%BD%D0%BE-2" class="hash-link" aria-label="Прямая ссылка на Исправлено" title="Прямая ссылка на Исправлено" translate="no">​</a></h3>
+<ul>
+<li class="">CLI теперь создаёт пакеты, архивирует каталоги для публикации и собирает исправления Flutter потоковым ZIP-компонентом без уязвимой цепочки зависимостей <code>archiver</code>. Архивы сохраняют пустые каталоги и имена Unicode, а символические ссылки отклоняются.</li>
+</ul>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="501--2026-12-03">[5.0.1] — 2026-12-03<a href="https://nativeupdate-docs.aoneahsan.com/ru/blog/native-update-5-0-0/#501--2026-12-03" class="hash-link" aria-label="Прямая ссылка на [5.0.1] — 2026-12-03" title="Прямая ссылка на [5.0.1] — 2026-12-03" translate="no">​</a></h2>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="исправлено-3">Исправлено<a href="https://nativeupdate-docs.aoneahsan.com/ru/blog/native-update-5-0-0/#%D0%B8%D1%81%D0%BF%D1%80%D0%B0%D0%B2%D0%BB%D0%B5%D0%BD%D0%BE-3" class="hash-link" aria-label="Прямая ссылка на Исправлено" title="Прямая ссылка на Исправлено" translate="no">​</a></h3>
+<ul>
+<li class="">Android читает <code>plugins.NativeUpdate</code> из конфигурации Capacitor, включённой в приложение. При последующем вызове <code>initialize()</code> переданные поля переопределяют соответствующие исходные значения. Если нативная конфигурация неполная, плагин ждёт вызова из JavaScript.</li>
+<li class="">После завершения гибкой загрузки Google Play отправляется <code>appUpdateReady</code>. Установка начинается только после решения пользователя, когда приложение вызывает <code>completeFlexibleUpdate()</code>. Метод проверяет, что загрузка завершена, и сообщает о сбоях.</li>
+<li class="">Справочник теперь отличает выдаваемые коды ошибок от шести значений, оставленных для совместимости. Сведения о лицензии, история версий и примеры приведены в соответствие с выпущенным кодом.</li>
+</ul>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="500--2026-12-01">[5.0.0] — 2026-12-01<a href="https://nativeupdate-docs.aoneahsan.com/ru/blog/native-update-5-0-0/#500--2026-12-01" class="hash-link" aria-label="Прямая ссылка на [5.0.0] — 2026-12-01" title="Прямая ссылка на [5.0.0] — 2026-12-01" translate="no">​</a></h2>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="изменено-1">Изменено<a href="https://nativeupdate-docs.aoneahsan.com/ru/blog/native-update-5-0-0/#%D0%B8%D0%B7%D0%BC%D0%B5%D0%BD%D0%B5%D0%BD%D0%BE-1" class="hash-link" aria-label="Прямая ссылка на Изменено" title="Прямая ссылка на Изменено" translate="no">​</a></h3>
+<ul>
+<li class="">Требуется Capacitor 9; сборка использует актуальные официальные плагины. Публичный JavaScript API, формат подписанного OTA-пакета, протокол CLI и контракт сервера не изменились.</li>
+<li class="">Android-плагин переведён на AGP 9.4.1, Gradle 9.8.2, compile SDK 37 и min SDK 26. Kotlin теперь предоставляется AGP; AndroidX Core использует <code>androidx.core:core</code> 1.19.1. Правила R8 для приложений сохранены.</li>
+<li class="">Минимальная версия iOS поднята до 16; зависимость CocoaPods от Capacitor ограничена девятой основной версией.</li>
+<li class="">Тот же плагин выпущен как <code>native-update-capacitor</code> 5.0.0. Шаги обновления приложения описаны в <code>docs/MIGRATION.md</code>.</li>
+</ul>]]></content:encoded>
+        </item>
+        <item>
+            <title><![CDATA[Native Update 4.4.0]]></title>
+            <link>https://nativeupdate-docs.aoneahsan.com/ru/blog/native-update-4-4-0/</link>
+            <guid>https://nativeupdate-docs.aoneahsan.com/ru/blog/native-update-4-4-0/</guid>
+            <pubDate>Fri, 20 Nov 2026 00:00:00 GMT</pubDate>
+            <description><![CDATA[Заметки о релизе Native Update 4.4.0: патчи Dart-кода для приложений Flutter через CLI; их получает только тот движок, для которого они собраны.]]></description>
+            <content:encoded><![CDATA[<p>Native Update 4.4.0 опубликован в npm 20 ноября 2026 года. Ниже — и его исправляющие выпуски, до 4.4.7 включительно. Полная история релизов находится в <a class="" href="https://nativeupdate-docs.aoneahsan.com/ru/changelog/">журнале изменений</a>.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="447--2026-12-04">[4.4.7] — 2026-12-04<a href="https://nativeupdate-docs.aoneahsan.com/ru/blog/native-update-4-4-0/#447--2026-12-04" class="hash-link" aria-label="Прямая ссылка на [4.4.7] — 2026-12-04" title="Прямая ссылка на [4.4.7] — 2026-12-04" translate="no">​</a></h2>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="исправлено">Исправлено<a href="https://nativeupdate-docs.aoneahsan.com/ru/blog/native-update-4-4-0/#%D0%B8%D1%81%D0%BF%D1%80%D0%B0%D0%B2%D0%BB%D0%B5%D0%BD%D0%BE" class="hash-link" aria-label="Прямая ссылка на Исправлено" title="Прямая ссылка на Исправлено" translate="no">​</a></h3>
+<ul>
+<li class="">Одноранговые зависимости плагинов Capacitor 8 теперь остаются в линейке 8.x. Чистая установка CLI 4.4.x через npm больше не выбирает плагины Capacitor 9 и не завершается ошибкой до запуска команды (ISSUE-31).</li>
+</ul>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="446--2026-11-21">[4.4.6] — 2026-11-21<a href="https://nativeupdate-docs.aoneahsan.com/ru/blog/native-update-4-4-0/#446--2026-11-21" class="hash-link" aria-label="Прямая ссылка на [4.4.6] — 2026-11-21" title="Прямая ссылка на [4.4.6] — 2026-11-21" translate="no">​</a></h2>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="изменено">Изменено<a href="https://nativeupdate-docs.aoneahsan.com/ru/blog/native-update-4-4-0/#%D0%B8%D0%B7%D0%BC%D0%B5%D0%BD%D0%B5%D0%BD%D0%BE" class="hash-link" aria-label="Прямая ссылка на Изменено" title="Прямая ссылка на Изменено" translate="no">​</a></h3>
+<ul>
+<li class="">В README добавлена таблица «Доступно на» со ссылками на npm, сайт, панель и документацию, а также на страницу получения Native Update. Ссылки в руководстве по интеграции с ИИ согласованы с ней. Код не менялся; <code>SDK_VERSION</code> обновлён до 4.4.6.</li>
+</ul>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="445--2026-11-20">[4.4.5] — 2026-11-20<a href="https://nativeupdate-docs.aoneahsan.com/ru/blog/native-update-4-4-0/#445--2026-11-20" class="hash-link" aria-label="Прямая ссылка на [4.4.5] — 2026-11-20" title="Прямая ссылка на [4.4.5] — 2026-11-20" translate="no">​</a></h2>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="добавлено">Добавлено<a href="https://nativeupdate-docs.aoneahsan.com/ru/blog/native-update-4-4-0/#%D0%B4%D0%BE%D0%B1%D0%B0%D0%B2%D0%BB%D0%B5%D0%BD%D0%BE" class="hash-link" aria-label="Прямая ссылка на Добавлено" title="Прямая ссылка на Добавлено" translate="no">​</a></h3>
+<ul>
+<li class="">Метод <code>set()</code> принимает <code>applyOn: 'next-start'</code>: пакет подготавливается и загружается при следующем холодном запуске, не прерывая текущую работу пользователя. <code>notifyAppReady()</code> в том же процессе больше не подтверждает ещё не запущенный подготовленный пакет. Подтверждение происходит после его первого запуска; два неподтверждённых запуска по-прежнему вызывают откат. По умолчанию используется <code>'now'</code>. Проверено на Android (Growthify, 2026-11-20): подготовка при первом запуске без перезагрузки, запуск и подтверждение при втором.</li>
+<li class="">На iOS режим <code>next-start</code> не трогает работающий WebView. Восстановление применённого пакета при холодном запуске iOS ещё требует проверки на Mac.</li>
+</ul>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="444--2026-11-20">[4.4.4] — 2026-11-20<a href="https://nativeupdate-docs.aoneahsan.com/ru/blog/native-update-4-4-0/#444--2026-11-20" class="hash-link" aria-label="Прямая ссылка на [4.4.4] — 2026-11-20" title="Прямая ссылка на [4.4.4] — 2026-11-20" translate="no">​</a></h2>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="исправлено-1">Исправлено<a href="https://nativeupdate-docs.aoneahsan.com/ru/blog/native-update-4-4-0/#%D0%B8%D1%81%D0%BF%D1%80%D0%B0%D0%B2%D0%BB%D0%B5%D0%BD%D0%BE-1" class="hash-link" aria-label="Прямая ссылка на Исправлено" title="Прямая ссылка на Исправлено" translate="no">​</a></h3>
+<ul>
+<li class=""><strong><code>deploy --ota-tag</code> и <code>ota-tag</code> читают верный <code>versionName</code></strong> (ISSUE-20). Раньше CLI брал первое <code>versionName "…"</code> где угодно в <code>android/app/build.gradle</code>, включая комментарий или текст ошибки. Из-за этого <code>--min-native</code> и версия тега могли быть неверными. Теперь учитывается только инструкция в начале строки вне комментария; <code>versionName appVersionName</code> разрешается через <code>appVersionName = "3.30.0"</code>; принимается только простое <code>x.y.z</code>.</li>
+</ul>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="443--2026-11-20">[4.4.3] — 2026-11-20<a href="https://nativeupdate-docs.aoneahsan.com/ru/blog/native-update-4-4-0/#443--2026-11-20" class="hash-link" aria-label="Прямая ссылка на [4.4.3] — 2026-11-20" title="Прямая ссылка на [4.4.3] — 2026-11-20" translate="no">​</a></h2>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="изменено-1">Изменено<a href="https://nativeupdate-docs.aoneahsan.com/ru/blog/native-update-4-4-0/#%D0%B8%D0%B7%D0%BC%D0%B5%D0%BD%D0%B5%D0%BD%D0%BE-1" class="hash-link" aria-label="Прямая ссылка на Изменено" title="Прямая ссылка на Изменено" translate="no">​</a></h3>
+<ul>
+<li class=""><strong>Android сообщает о сборке из дельта-патча:</strong> <code>NativeUpdate: Built &lt;bundle&gt; from a &lt;n&gt;-byte patch</code>. Строка появляется при использовании <code>NUDELTA/1</code> вместо полной загрузки. Проверено на телефоне с работающим сервером: патчи 33 и 77 КБ для пакета 326 КБ. Если строки нет, использовалась полная загрузка.</li>
+<li class="">Пример React Capacitor вызывает <code>notifyAppReady()</code> после <code>configure()</code>; без этого каждый пакет откатывался после двух запусков.</li>
+</ul>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="442--2026-11-20">[4.4.2] — 2026-11-20<a href="https://nativeupdate-docs.aoneahsan.com/ru/blog/native-update-4-4-0/#442--2026-11-20" class="hash-link" aria-label="Прямая ссылка на [4.4.2] — 2026-11-20" title="Прямая ссылка на [4.4.2] — 2026-11-20" translate="no">​</a></h2>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="изменено-2">Изменено<a href="https://nativeupdate-docs.aoneahsan.com/ru/blog/native-update-4-4-0/#%D0%B8%D0%B7%D0%BC%D0%B5%D0%BD%D0%B5%D0%BD%D0%BE-2" class="hash-link" aria-label="Прямая ссылка на Изменено" title="Прямая ссылка на Изменено" translate="no">​</a></h3>
+<ul>
+<li class=""><strong><code>deploy --ota-tag</code> и <code>ota-tag</code> сами выбирают версию тега.</strong> Если версия из <code>package.json</code> не выше нативного <code>versionName</code> из <code>android/app/build.gradle</code> или <code>--native-version</code>, тег строится от следующего патча нативной версии. Например, веб-версия 1.1.11 при бинарной версии 1.3.0 публикуется как <code>1.3.1-nu1</code> — версия будущего выпуска в магазине. Версия 4.4.1 в таком случае отказывала. Явная <code>--version</code>, не превосходящая нативную, всё ещё отклоняется.</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="сервер-метка-202611203">Сервер (метка <code>2026.11.20.3</code>)<a href="https://nativeupdate-docs.aoneahsan.com/ru/blog/native-update-4-4-0/#%D1%81%D0%B5%D1%80%D0%B2%D0%B5%D1%80-%D0%BC%D0%B5%D1%82%D0%BA%D0%B0-202611203" class="hash-link" aria-label="Прямая ссылка на сервер-метка-202611203" title="Прямая ссылка на сервер-метка-202611203" translate="no">​</a></h3>
+<ul>
+<li class="">Загрузка принимает OTA-тег (<code>1.16.1-nu2</code>, до 50 символов); до этой метки запросы 4.4.1 с <code>--ota-tag</code> получали 422. Головная версия канала выбирается через <code>version_compare</code>, поэтому магазинная версия остаётся выше своих тегов. Форма загрузки в панели также принимает теги.</li>
+</ul>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="441--2026-11-20">[4.4.1] — 2026-11-20<a href="https://nativeupdate-docs.aoneahsan.com/ru/blog/native-update-4-4-0/#441--2026-11-20" class="hash-link" aria-label="Прямая ссылка на [4.4.1] — 2026-11-20" title="Прямая ссылка на [4.4.1] — 2026-11-20" translate="no">​</a></h2>
+<p>Добавлены теги OTA-версий. Веб-исправление можно доставить как <code>&lt;version&gt;-nu&lt;N&gt;</code> (например, <code>1.16.1-nu2</code>), чтобы приложение показывало, что текущая сборка пришла по сети и ещё должна попасть в магазин.</p>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="добавлено-1">Добавлено<a href="https://nativeupdate-docs.aoneahsan.com/ru/blog/native-update-4-4-0/#%D0%B4%D0%BE%D0%B1%D0%B0%D0%B2%D0%BB%D0%B5%D0%BD%D0%BE-1" class="hash-link" aria-label="Прямая ссылка на Добавлено" title="Прямая ссылка на Добавлено" translate="no">​</a></h3>
+<ul>
+<li class=""><strong>CLI <code>deploy --ota-tag nu</code></strong> публикует <code>&lt;версия package.json&gt;-nu&lt;N&gt;</code>. N считает существующие OTA-сборки этой версии в канале и начинается с 1 при смене версии. <code>--min-native</code> по умолчанию берётся из <code>versionName</code> в <code>android/app/build.gradle</code>, чтобы пакет не попал на старый бинарный файл без нужных веб-коду плагинов. Версия, не превосходящая <code>versionName</code>, отклоняется с подсказкой поднять патч: устройству с <code>1.16.0</code> не предлагается <code>1.16.0-nu1</code>, потому что тег сортируется ниже своей базовой версии.</li>
+<li class=""><strong>CLI <code>deploy --dry-run</code></strong> выводит версию, канал и минимальную нативную версию без загрузки.</li>
+<li class=""><strong>CLI <code>ota-tag</code></strong> выводит только следующий тег для скриптов локальной подписи, которым нужно поставить ту же версию в <code>bundle create</code>.</li>
+<li class="">Экспортируется <strong><code>compareVersions</code></strong> — единый порядок версий плагина для приложений, сравнивающих версии самостоятельно.</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="исправлено-2">Исправлено<a href="https://nativeupdate-docs.aoneahsan.com/ru/blog/native-update-4-4-0/#%D0%B8%D1%81%D0%BF%D1%80%D0%B0%D0%B2%D0%BB%D0%B5%D0%BD%D0%BE-2" class="hash-link" aria-label="Прямая ссылка на Исправлено" title="Прямая ссылка на Исправлено" translate="no">​</a></h3>
+<ul>
+<li class=""><strong>Единый порядок версий во всех компонентах</strong> (<code>src/core/version-order.ts</code>, Android <code>VersionOrder.kt</code>). JavaScript сравнивал предварительные теги как текст, поэтому <code>1.16.1-nu10</code> оказывался ниже <code>1.16.1-nu9</code>, и <code>checkForUpdate()</code> считал десятый OTA-пакет недоступным. Другие помощники разбивали <code>1.16.1-nu1</code> по точкам и читали <code>1-nu1</code> как ноль. Android вообще игнорировал тег и мог удалить ожидающий переключения <code>-nu2</code> как «не новее» запущенного <code>-nu1</code>. Серверный PHP <code>version_compare</code> уже сортировал их правильно и не менялся.</li>
+</ul>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="440--2026-11-20">[4.4.0] — 2026-11-20<a href="https://nativeupdate-docs.aoneahsan.com/ru/blog/native-update-4-4-0/#440--2026-11-20" class="hash-link" aria-label="Прямая ссылка на [4.4.0] — 2026-11-20" title="Прямая ссылка на [4.4.0] — 2026-11-20" translate="no">​</a></h2>
+<p>Добавлены обновления Dart-кода для Flutter. Сам плагин Capacitor не менялся; выпуск содержит CLI и протокол для Flutter SDK 1.1.0 (<code>native_update</code> на pub.dev).</p>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="добавлено-2">Добавлено<a href="https://nativeupdate-docs.aoneahsan.com/ru/blog/native-update-4-4-0/#%D0%B4%D0%BE%D0%B1%D0%B0%D0%B2%D0%BB%D0%B5%D0%BD%D0%BE-2" class="hash-link" aria-label="Прямая ссылка на Добавлено" title="Прямая ссылка на Добавлено" translate="no">​</a></h3>
+<ul>
+<li class=""><strong>CLI <code>bundle flutter-patch &lt;release.apk&gt;</code></strong> создаёт из выпускного APK патч Dart-кода (<code>lib/&lt;abi&gt;/libapp.so</code>) и записывает рядом подходящий движок (<code>.runtime-keys</code>: SHA-256 файла <code>libflutter.so</code> из APK).</li>
+<li class=""><strong>CLI <code>deploy --payload-type dart_aot</code></strong> загружает патч. <code>--runtime-keys</code> переопределяет список движков; по умолчанию читается соседний <code>.runtime-keys</code>.</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="сервер-метка-202611201">Сервер (метка <code>2026.11.20.1</code>)<a href="https://nativeupdate-docs.aoneahsan.com/ru/blog/native-update-4-4-0/#%D1%81%D0%B5%D1%80%D0%B2%D0%B5%D1%80-%D0%BC%D0%B5%D1%82%D0%BA%D0%B0-202611201" class="hash-link" aria-label="Прямая ссылка на сервер-метка-202611201" title="Прямая ссылка на сервер-метка-202611201" translate="no">​</a></h3>
+<ul>
+<li class="">Пакеты могут иметь тип <code>dart_aot</code>. Такой пакет предлагается лишь Flutter-приложению, запрашивающему обновления кода и использующему совместимый движок. Иной движок получает <code>RUNTIME_MISMATCH</code>; другим SDK такой пакет не предлагается.</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="проверено-на-телефоне-с-работающим-сервером">Проверено на телефоне с работающим сервером<a href="https://nativeupdate-docs.aoneahsan.com/ru/blog/native-update-4-4-0/#%D0%BF%D1%80%D0%BE%D0%B2%D0%B5%D1%80%D0%B5%D0%BD%D0%BE-%D0%BD%D0%B0-%D1%82%D0%B5%D0%BB%D0%B5%D1%84%D0%BE%D0%BD%D0%B5-%D1%81-%D1%80%D0%B0%D0%B1%D0%BE%D1%82%D0%B0%D1%8E%D1%89%D0%B8%D0%BC-%D1%81%D0%B5%D1%80%D0%B2%D0%B5%D1%80%D0%BE%D0%BC" class="hash-link" aria-label="Прямая ссылка на Проверено на телефоне с работающим сервером" title="Прямая ссылка на Проверено на телефоне с работающим сервером" translate="no">​</a></h3>
+<ul>
+<li class="">Патч загружается при следующем холодном запуске. Неподтверждённый патч откатывается после двух запусков и больше не предлагается (<code>ROLLED_BACK</code>). Неверный ключ движка и поддельная подпись отклоняются. Новый APK, даже с прежними полями версии, откладывает патч.</li>
+</ul>]]></content:encoded>
+        </item>
+        <item>
+            <title><![CDATA[Native Update 4.3.0]]></title>
+            <link>https://nativeupdate-docs.aoneahsan.com/ru/blog/native-update-4-3-0/</link>
+            <guid>https://nativeupdate-docs.aoneahsan.com/ru/blog/native-update-4-3-0/</guid>
+            <pubDate>Thu, 19 Nov 2026 00:00:00 GMT</pubDate>
+            <description><![CDATA[Заметки о релизе Native Update 4.3.0: каждая проверка обновлений называет свой SDK и его версию, и сервер предлагает только те сборки, которые этот SDK может запустить.]]></description>
+            <content:encoded><![CDATA[<p>Native Update 4.3.0 опубликован в npm 19 ноября 2026 года. Полная история релизов находится в <a class="" href="https://nativeupdate-docs.aoneahsan.com/ru/changelog/">журнале изменений</a>.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="430--2026-11-19">[4.3.0] — 2026-11-19<a href="https://nativeupdate-docs.aoneahsan.com/ru/blog/native-update-4-3-0/#430--2026-11-19" class="hash-link" aria-label="Прямая ссылка на [4.3.0] — 2026-11-19" title="Прямая ссылка на [4.3.0] — 2026-11-19" translate="no">​</a></h2>
+<p>Протокол обновления теперь определяет SDK клиента. Это основа для нативных Android-, Flutter- и React Native-SDK с общей лицензией и сервером (<code>docs/protocol/CLIENT-PROTOCOL.md</code>).</p>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="добавлено">Добавлено<a href="https://nativeupdate-docs.aoneahsan.com/ru/blog/native-update-4-3-0/#%D0%B4%D0%BE%D0%B1%D0%B0%D0%B2%D0%BB%D0%B5%D0%BD%D0%BE" class="hash-link" aria-label="Прямая ссылка на Добавлено" title="Прямая ссылка на Добавлено" translate="no">​</a></h3>
+<ul>
+<li class="">Каждый запрос проверки (веб, Android, iOS) передаёт <code>X-Client-Sdk: capacitor</code> и <code>X-Sdk-Version</code>. Сервер предлагает лишь совместимые с этим плагином пакеты.</li>
+<li class="">В ответ проверки добавлено <code>payloadType</code>; Capacitor получает только <code>web_bundle</code>.</li>
+<li class="">В CLI <code>deploy</code> добавлен <code>--payload-type &lt;web_bundle|assets&gt;</code> (по умолчанию <code>web_bundle</code>), а в загрузку API управления — соответствующее поле <code>payload_type</code> (OpenAPI 1.2.0).</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="сервер">Сервер<a href="https://nativeupdate-docs.aoneahsan.com/ru/blog/native-update-4-3-0/#%D1%81%D0%B5%D1%80%D0%B2%D0%B5%D1%80" class="hash-link" aria-label="Прямая ссылка на Сервер" title="Прямая ссылка на Сервер" translate="no">​</a></h3>
+<ul>
+<li class="">Пакеты имеют <code>payload_type</code>. Тип <code>assets</code> не предлагается Capacitor или React Native, а веб-пакет — нативным SDK Android, Flutter и iOS (<code>PAYLOAD_NOT_SUPPORTED</code>). Клиент без нового заголовка считается Capacitor, поэтому существующие приложения продолжают получать веб-пакеты.</li>
+<li class="">В записи устройства сохраняются имя SDK и версия.</li>
+</ul>]]></content:encoded>
+        </item>
+        <item>
+            <title><![CDATA[Native Update 4.2.0]]></title>
+            <link>https://nativeupdate-docs.aoneahsan.com/ru/blog/native-update-4-2-0/</link>
+            <guid>https://nativeupdate-docs.aoneahsan.com/ru/blog/native-update-4-2-0/</guid>
+            <pubDate>Mon, 26 Oct 2026 00:00:00 GMT</pubDate>
+            <description><![CDATA[Заметки о релизе Native Update 4.2.0: проверка обновлений сообщает о приостановке из-за оплаты и даёт текст, который приложение может показать.]]></description>
+            <content:encoded><![CDATA[<p>Native Update 4.2.0 опубликован в npm 26 октября 2026 года. Ниже — и его исправляющие выпуски, до 4.2.4 включительно. Полная история релизов находится в <a class="" href="https://nativeupdate-docs.aoneahsan.com/ru/changelog/">журнале изменений</a>.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="424--2026-11-19">[4.2.4] — 2026-11-19<a href="https://nativeupdate-docs.aoneahsan.com/ru/blog/native-update-4-2-0/#424--2026-11-19" class="hash-link" aria-label="Прямая ссылка на [4.2.4] — 2026-11-19" title="Прямая ссылка на [4.2.4] — 2026-11-19" translate="no">​</a></h2>
+<p>Нативные исправления Android найдены и проверены на физическом телефоне. Для них нужна новая сборка приложения из магазина или отдельного APK: OTA-пакет не меняет нативный код.</p>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="исправлено">Исправлено<a href="https://nativeupdate-docs.aoneahsan.com/ru/blog/native-update-4-2-0/#%D0%B8%D1%81%D0%BF%D1%80%D0%B0%D0%B2%D0%BB%D0%B5%D0%BD%D0%BE" class="hash-link" aria-label="Прямая ссылка на Исправлено" title="Прямая ссылка на Исправлено" translate="no">​</a></h3>
+<ul>
+<li class=""><strong>OTA на Android не запускалось при плоском <code>configure({ config })</code> без <code>maxBundleSize</code>.</strong> Дополнительные поля читались методами org.json, выдающими ошибку при отсутствии ключа. Теперь все необязательные поля читаются с учётом <code>null</code> (ISSUE-14).</li>
+<li class=""><strong>Неуспешная проверка обновления выглядела как «обновления нет».</strong> Теперь нативная проверка записывает причину, а <code>checkForUpdate()</code> отклоняется с <code>NETWORK_ERROR</code>, как на вебе.</li>
+<li class=""><strong><code>applyUpdate()</code> не находил скачанный пакет на Android.</strong> <code>list()</code> возвращал пакеты строкой; теперь снова массивом, поэтому пакет применяется без повторной загрузки (ISSUE-15).</li>
+<li class=""><strong>Повторный <code>configure()</code> применённого пакета считался недопустимым изменением.</strong> Совпадающая конфигурация теперь принимается; изменённая по-прежнему требует <code>reset()</code> (ISSUE-16).</li>
+<li class=""><strong>Применённый пакет пропадал при каждом холодном запуске.</strong> Его путь теперь сохраняется там, откуда Capacitor его восстанавливает. Пакет для старого нативного бинарного файла убирается после магазинного обновления (ISSUE-17).</li>
+<li class=""><strong>Старые пакеты оставались на устройстве навсегда.</strong> После успешного запуска сохраняются активный пакет, цель отката и более новая подготовленная загрузка. <code>delete({ keepVersions })</code> никогда не удаляет активный пакет или цель отката (ISSUE-18).</li>
+<li class=""><strong>Результаты запроса оценки</strong> теперь содержат типизированные поля <code>displayed</code> и <code>canRequest</code> на Android и iOS; <code>shown</code> и <code>allowed</code> остаются ещё на одну минорную версию (ISSUE-11).</li>
+</ul>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="423--2026-11-16">[4.2.3] — 2026-11-16<a href="https://nativeupdate-docs.aoneahsan.com/ru/blog/native-update-4-2-0/#423--2026-11-16" class="hash-link" aria-label="Прямая ссылка на [4.2.3] — 2026-11-16" title="Прямая ссылка на [4.2.3] — 2026-11-16" translate="no">​</a></h2>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="изменено">Изменено<a href="https://nativeupdate-docs.aoneahsan.com/ru/blog/native-update-4-2-0/#%D0%B8%D0%B7%D0%BC%D0%B5%D0%BD%D0%B5%D0%BD%D0%BE" class="hash-link" aria-label="Прямая ссылка на Изменено" title="Прямая ссылка на Изменено" translate="no">​</a></h3>
+<ul>
+<li class="">CLI выпуска переведён на <code>commander</code> 15; команды и параметры не изменились.</li>
+<li class="">Пакеты пересобраны Rollup 4.68 на Node 26.13.1 LTS с актуальными стабильными зависимостями. API не изменился; пакет и CLI требуют Node 24.16 или новее.</li>
+</ul>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="422--2026-11-04">[4.2.2] — 2026-11-04<a href="https://nativeupdate-docs.aoneahsan.com/ru/blog/native-update-4-2-0/#422--2026-11-04" class="hash-link" aria-label="Прямая ссылка на [4.2.2] — 2026-11-04" title="Прямая ссылка на [4.2.2] — 2026-11-04" translate="no">​</a></h2>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="исправлено-1">Исправлено<a href="https://nativeupdate-docs.aoneahsan.com/ru/blog/native-update-4-2-0/#%D0%B8%D1%81%D0%BF%D1%80%D0%B0%D0%B2%D0%BB%D0%B5%D0%BD%D0%BE-1" class="hash-link" aria-label="Прямая ссылка на Исправлено" title="Прямая ссылка на Исправлено" translate="no">​</a></h3>
+<ul>
+<li class="">Устранена ошибка <strong>«Capacitor plugin App already registered»</strong> во всех приложениях. Сборка включала внутрь <code>@capacitor/app</code> и <code>@capacitor/device</code>, поэтому плагин регистрировался второй раз рядом с копией приложения. Теперь все <code>@capacitor/*</code> оставлены внешними зависимостями, а два названных пакета указаны как необязательные peer-зависимости. API не менялся.</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="изменено-1">Изменено<a href="https://nativeupdate-docs.aoneahsan.com/ru/blog/native-update-4-2-0/#%D0%B8%D0%B7%D0%BC%D0%B5%D0%BD%D0%B5%D0%BD%D0%BE-1" class="hash-link" aria-label="Прямая ссылка на Изменено" title="Прямая ссылка на Изменено" translate="no">​</a></h3>
+<ul>
+<li class="">CLI использует <code>ora</code> 10 (минимальная версия Node 22, уже ниже требования самого пакета); зависимости обновлены до актуальных стабильных.</li>
+</ul>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="421--2026-10-30">[4.2.1] — 2026-10-30<a href="https://nativeupdate-docs.aoneahsan.com/ru/blog/native-update-4-2-0/#421--2026-10-30" class="hash-link" aria-label="Прямая ссылка на [4.2.1] — 2026-10-30" title="Прямая ссылка на [4.2.1] — 2026-10-30" translate="no">​</a></h2>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="исправлено-2">Исправлено<a href="https://nativeupdate-docs.aoneahsan.com/ru/blog/native-update-4-2-0/#%D0%B8%D1%81%D0%BF%D1%80%D0%B0%D0%B2%D0%BB%D0%B5%D0%BD%D0%BE-2" class="hash-link" aria-label="Прямая ссылка на Исправлено" title="Прямая ссылка на Исправлено" translate="no">​</a></h3>
+<ul>
+<li class=""><strong>Выпускные сборки Android с R8.</strong> Плагин передаёт свои правила R8 каждому приложению через <code>consumerProguardFiles</code>, поэтому при <code>minifyEnabled true</code> больше не нужны собственные правила приложения. Раньше приложение без Google Play services в classpath останавливалось на <code>Missing class com.google.android.gms.common.annotation.NoNullnessRewrite</code>, упоминаемом библиотекой Play Core Review. Добавленные приложением правила <code>-dontwarn</code> можно удалить. API не менялся.</li>
+</ul>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="420--2026-10-26">[4.2.0] — 2026-10-26<a href="https://nativeupdate-docs.aoneahsan.com/ru/blog/native-update-4-2-0/#420--2026-10-26" class="hash-link" aria-label="Прямая ссылка на [4.2.0] — 2026-10-26" title="Прямая ссылка на [4.2.0] — 2026-10-26" translate="no">​</a></h2>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="добавлено">Добавлено<a href="https://nativeupdate-docs.aoneahsan.com/ru/blog/native-update-4-2-0/#%D0%B4%D0%BE%D0%B1%D0%B0%D0%B2%D0%BB%D0%B5%D0%BD%D0%BE" class="hash-link" aria-label="Прямая ссылка на Добавлено" title="Прямая ссылка на Добавлено" translate="no">​</a></h3>
+<ul>
+<li class=""><strong>Приостановка выдачи из-за лимита плана.</strong> <code>checkForUpdate()</code> и <code>getLatest()</code> возвращают <code>held: true</code>, <code>version</code>/<code>latestVersion</code> и <code>heldMessage</code>, если у хостируемого сервиса есть новая версия, но аккаунт разработчика превысил лимит плана дольше льготного периода. <code>available</code> остаётся <code>false</code>; загрузка не начинается. Приложение может показать <code>heldMessage</code> пользователям. Работает на вебе, Android и iOS; другие серверы без этого поля не затронуты.</li>
+</ul>]]></content:encoded>
+        </item>
         <item>
             <title><![CDATA[Native Update 4.1.1]]></title>
             <link>https://nativeupdate-docs.aoneahsan.com/ru/blog/native-update-4-1-1/</link>

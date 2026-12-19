@@ -4,11 +4,225 @@
         <title>Native Update releases</title>
         <link>https://nativeupdate-docs.aoneahsan.com/fr/blog/</link>
         <description>Release notes for each published version of native-update, newest first.</description>
-        <lastBuildDate>Wed, 21 Oct 2026 00:00:00 GMT</lastBuildDate>
+        <lastBuildDate>Mon, 14 Dec 2026 00:00:00 GMT</lastBuildDate>
         <docs>https://validator.w3.org/feed/docs/rss2.html</docs>
         <generator>https://github.com/jpmonette/feed</generator>
         <language>en-US</language>
         <copyright>Copyright © 2026 Native Update.</copyright>
+        <item>
+            <title><![CDATA[Native Update 5.1.0]]></title>
+            <link>https://nativeupdate-docs.aoneahsan.com/fr/blog/native-update-5-1-0/</link>
+            <guid>https://nativeupdate-docs.aoneahsan.com/fr/blog/native-update-5-1-0/</guid>
+            <pubDate>Mon, 14 Dec 2026 00:00:00 GMT</pubDate>
+            <description><![CDATA[Notes de version 5.1.0 : la version minimale, la plus ancienne que chaque plateforme de votre application accepte encore, avec des avis, un rapport d’appareil en retard et un mode blocage.]]></description>
+            <content:encoded><![CDATA[<p>Native Update 5.1.0 a été publié sur npm le 14 décembre 2026. L’historique complet se trouve dans le <a class="" href="https://nativeupdate-docs.aoneahsan.com/fr/changelog/">journal des versions</a>.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="510---2026-12-14">[5.1.0] - 2026-12-14<a href="https://nativeupdate-docs.aoneahsan.com/fr/blog/native-update-5-1-0/#510---2026-12-14" class="hash-link" aria-label="Lien direct vers [5.1.0] - 2026-12-14" title="Lien direct vers [5.1.0] - 2026-12-14" translate="no">​</a></h2>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="ajouté">Ajouté<a href="https://nativeupdate-docs.aoneahsan.com/fr/blog/native-update-5-1-0/#ajout%C3%A9" class="hash-link" aria-label="Lien direct vers Ajouté" title="Lien direct vers Ajouté" translate="no">​</a></h3>
+<ul>
+<li class="">La version minimale (couche 3 du flux de mise à jour) : la version la plus ancienne que chaque plateforme d’une application accepte encore, définie sur le serveur par application et par plateforme (Android, iOS, ordinateur, extension). <code>checkUpdateFloor({ trigger })</code> la lit après le premier affichage à chaque démarrage à froid et au retour dans l’application, uniquement en ligne et jamais sur une minuterie. Sous la version minimale, le plugin lance la mise à jour immédiate de Play dans l’application (Android) ainsi qu’une vérification et une application OTA par le chemin vérifié habituel, attend jusqu’à 10 minutes à la première exécution, puis signale un <code>notice</code> avec le nombre de démarrages restants. Une fois la mise à jour obligatoire, le mode <code>observe</code> conserve l’avis et le mode <code>block</code> signale <code>block</code>, que l’application affiche en plein écran avec une seule action, « Mettre à jour ». Une application web reçoit toujours <code>allow</code>.</li>
+<li class=""><code>getUpdateFloorStatus()</code>, <code>dismissUpdateFloorNotice()</code>, <code>updateFloorNow()</code>, <code>resetUpdateFloor()</code> et l’événement <code>updateFloorChanged</code>. <code>updateFloorNow()</code> ouvre la page de l’application dans le store (l’application Play ou App Store quand le lien est le leur).</li>
+<li class="">Quand la mise à jour devient obligatoire, l’appareil envoie un seul rapport d’appareil en retard : ses 50 dernières tentatives de mise à jour avec codes de résultat et durées, le plugin, le système et le modèle d’appareil, le type de réseau, les versions installée et minimale, et un identifiant d’installation aléatoire. Une fois à jour, il envoie un seul signal de rétablissement. Aucun des deux ne contient de données personnelles.</li>
+<li class=""><code>native-update/update-floor</code> : le même client sans Capacitor, pour une fenêtre Tauri ou une extension de navigateur, avec <code>extensionUpdateNow</code>, <code>extensionUpdateStep</code>, <code>tauriUpdateNow</code> et <code>tauriUpdateStep</code> (les extensions comptent des jours, 7 par défaut, au lieu des démarrages). La fonction pure <code>decideFloor()</code> est exportée pour d’autres environnements d’exécution.</li>
+<li class=""><code>native-update floor get &lt;app&gt;</code> et <code>native-update floor set &lt;app&gt; --platform &lt;platform&gt;</code> lisent et modifient la version minimale d’une application par l’API de gestion. Les réglages omis gardent leur valeur ; une nouvelle version minimale reçoit son code de version suggéré.</li>
+<li class="">La version minimale nécessite la version du backend qui sert <code>/v1/update-floor</code>. Avec un serveur plus ancien, chaque vérification répond <code>allow</code> : rien ne change pour une application tant qu’aucune version minimale n’est définie.</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="obsolète">Obsolète<a href="https://nativeupdate-docs.aoneahsan.com/fr/blog/native-update-5-1-0/#obsol%C3%A8te" class="hash-link" aria-label="Lien direct vers Obsolète" title="Lien direct vers Obsolète" translate="no">​</a></h3>
+<ul>
+<li class="">native-update 4.x (Capacitor 8) ne reçoit que des correctifs de sécurité, jusqu’au 14 février 2027. Il n’y aura plus de version ensuite ; utilisez native-update 5 avec Capacitor 9.</li>
+</ul>]]></content:encoded>
+        </item>
+        <item>
+            <title><![CDATA[Native Update 5.0.0]]></title>
+            <link>https://nativeupdate-docs.aoneahsan.com/fr/blog/native-update-5-0-0/</link>
+            <guid>https://nativeupdate-docs.aoneahsan.com/fr/blog/native-update-5-0-0/</guid>
+            <pubDate>Tue, 01 Dec 2026 00:00:00 GMT</pubDate>
+            <description><![CDATA[Notes de version 5.0.0 : dépendances paires Capacitor 9, AGP 9.4.1 et SDK de compilation 37 sur Android, et iOS 16 au minimum ; l’API publique ne change pas.]]></description>
+            <content:encoded><![CDATA[<p>Native Update 5.0.0 a été publié sur npm le 1er décembre 2026. Ses versions correctives, jusqu’à la 5.0.4, figurent ci-dessous. L’historique complet se trouve dans le <a class="" href="https://nativeupdate-docs.aoneahsan.com/fr/changelog/">journal des versions</a>.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="504---2026-12-08">[5.0.4] - 2026-12-08<a href="https://nativeupdate-docs.aoneahsan.com/fr/blog/native-update-5-0-0/#504---2026-12-08" class="hash-link" aria-label="Lien direct vers [5.0.4] - 2026-12-08" title="Lien direct vers [5.0.4] - 2026-12-08" translate="no">​</a></h2>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="modifié">Modifié<a href="https://nativeupdate-docs.aoneahsan.com/fr/blog/native-update-5-0-0/#modifi%C3%A9" class="hash-link" aria-label="Lien direct vers Modifié" title="Lien direct vers Modifié" translate="no">​</a></h3>
+<ul>
+<li class=""><code>native-update jobs status --wait</code> et <code>deploy --wait</code> écoutent la tâche au lieu de l’interroger à intervalles fixes. La réponse du service hébergé sur la tâche contient un bloc <code>live</code> (Supabase Realtime, le canal propre au compte) ; la CLI le rejoint par le WebSocket intégré de Node, relit la tâche en le rejoignant puis à chaque signal, et s’arrête au plafond de dix minutes, comme avant. Si le serveur n’envoie pas ce bloc, ou si la machine ne peut pas joindre le socket, la CLI relit la tâche à des intervalles qui partent de 2 s et doublent jusqu’à 30 s.</li>
+<li class="">Les liens du README et du guide d’intégration IA vers la documentation se terminent par une barre oblique, l’adresse que sert le site de documentation, si bien qu’aucun ne passe par une redirection.</li>
+<li class=""><code>native-update monitor</code> lit une seule fois le <code>/api/stats</code> d’un backend auto-hébergé, puis s’arrête ; il ne le relit plus toutes les cinq secondes. Un serveur sans cette route reçoit un message qui renvoie au tableau de bord.</li>
+<li class="">Le serveur de référence de <code>example-apps/node-express</code> écoute sur <code>127.0.0.1</code>, sauf si <code>HOST</code> indique autre chose (il écoutait auparavant sur toutes les interfaces alors que son journal annonçait la boucle locale), compare les clés en temps constant et répond 401 <code>MISSING_API_KEY</code> à une clé absente, 401 <code>API_KEY_INVALID</code> à une autre clé et 400 <code>MISSING_DEVICE_ID</code> à un <code>X-Device-ID</code> absent. Les offres de mise à jour portent <code>payloadType: web_bundle</code>. Un téléversement refusé ou un corps de requête mal formé reçoit son propre statut et son propre message au lieu d’un <code>Invalid upload</code> générique, et un fichier de bundle absent du disque répond 404.</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="corrigé">Corrigé<a href="https://nativeupdate-docs.aoneahsan.com/fr/blog/native-update-5-0-0/#corrig%C3%A9" class="hash-link" aria-label="Lien direct vers Corrigé" title="Lien direct vers Corrigé" translate="no">​</a></h3>
+<ul>
+<li class=""><code>native-update backend create express</code> crée un serveur qui démarre et répond à la vérification de mise à jour du plugin. Jusqu’à la version 5.0.3, le <code>server.js</code> généré importait des fichiers que la commande n’écrivait jamais : <code>node server.js</code> s’arrêtait donc avec <code>ERR_MODULE_NOT_FOUND</code>, et ses routes renvoyaient des données inventées. La commande écrit désormais le serveur de référence de <code>example-apps/node-express</code> avec son <code>package.json</code>, son <code>.env.example</code>, son <code>.gitignore</code> et son README ; <code>yarn test</code> échoue quand les deux copies diffèrent (ISSUE-33).</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="retiré">Retiré<a href="https://nativeupdate-docs.aoneahsan.com/fr/blog/native-update-5-0-0/#retir%C3%A9" class="hash-link" aria-label="Lien direct vers Retiré" title="Lien direct vers Retiré" translate="no">​</a></h3>
+<ul>
+<li class="">
+<p><code>backend create firebase</code> et <code>backend create vercel</code> : aucun de ces deux modèles ne répondait à la vérification de mise à jour du plugin. Les deux s’arrêtent désormais avec le code de sortie 1 et renvoient vers <code>backend create express</code> ou le service hébergé. <code>--with-monitoring</code> et <code>--with-admin</code> affichent un avis et ne changent rien ; ils ajoutaient des routes qui renvoyaient des chiffres inventés.</p>
+</li>
+<li class="">
+<p><code>dist/esm/web.js</code> et son fichier de types : une copie inutilisée de l’implémentation web, que rien n’importait. L’implémentation web enregistrée ne change pas.</p>
+</li>
+</ul>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="503---2026-12-03">[5.0.3] - 2026-12-03<a href="https://nativeupdate-docs.aoneahsan.com/fr/blog/native-update-5-0-0/#503---2026-12-03" class="hash-link" aria-label="Lien direct vers [5.0.3] - 2026-12-03" title="Lien direct vers [5.0.3] - 2026-12-03" translate="no">​</a></h2>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="corrections">Corrections<a href="https://nativeupdate-docs.aoneahsan.com/fr/blog/native-update-5-0-0/#corrections" class="hash-link" aria-label="Lien direct vers Corrections" title="Lien direct vers Corrections" translate="no">​</a></h3>
+<ul>
+<li class="">Une application Android limitée aux mises à jour au premier plan peut définir <code>nativeUpdateNotificationsEnabled=false</code> pour construire le plugin sans code de notification ni permissions associées. Les appels de mise à jour en arrière-plan indiquent alors que les notifications doivent être activées. Le comportement par défaut conserve les notifications en arrière-plan.</li>
+</ul>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="502---2026-12-03">[5.0.2] - 2026-12-03<a href="https://nativeupdate-docs.aoneahsan.com/fr/blog/native-update-5-0-0/#502---2026-12-03" class="hash-link" aria-label="Lien direct vers [5.0.2] - 2026-12-03" title="Lien direct vers [5.0.2] - 2026-12-03" translate="no">​</a></h2>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="corrections-1">Corrections<a href="https://nativeupdate-docs.aoneahsan.com/fr/blog/native-update-5-0-0/#corrections-1" class="hash-link" aria-label="Lien direct vers Corrections" title="Lien direct vers Corrections" translate="no">​</a></h3>
+<ul>
+<li class="">La CLI utilise un outil ZIP en flux pour créer les bundles, déployer un dossier et produire les correctifs Flutter. La chaîne de dépendances vulnérable d’<code>archiver</code> a été supprimée. Les archives conservent les dossiers vides et les noms Unicode, et refusent les liens symboliques.</li>
+</ul>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="501---2026-12-03">[5.0.1] - 2026-12-03<a href="https://nativeupdate-docs.aoneahsan.com/fr/blog/native-update-5-0-0/#501---2026-12-03" class="hash-link" aria-label="Lien direct vers [5.0.1] - 2026-12-03" title="Lien direct vers [5.0.1] - 2026-12-03" translate="no">​</a></h2>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="corrigé-1">Corrigé<a href="https://nativeupdate-docs.aoneahsan.com/fr/blog/native-update-5-0-0/#corrig%C3%A9-1" class="hash-link" aria-label="Lien direct vers Corrigé" title="Lien direct vers Corrigé" translate="no">​</a></h3>
+<ul>
+<li class="">Android lit <code>plugins.NativeUpdate</code> dans la configuration Capacitor embarquée. Un appel ultérieur à <code>initialize()</code> remplace les champs correspondants ; une configuration native incomplète attend l’appel JavaScript.</li>
+<li class="">Les mises à jour flexibles de Play émettent <code>appUpdateReady</code> après le téléchargement. L’installation démarre seulement lorsque l’application appelle <code>completeFlexibleUpdate()</code> après le choix de la personne. Cet appel vérifie qu’une mise à jour est téléchargée et signale les échecs.</li>
+<li class="">La référence distingue les codes d’erreur émis des six valeurs réservées pour compatibilité et aligne la licence, l’historique des versions et les exemples sur le code livré.</li>
+</ul>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="500---2026-12-01">[5.0.0] - 2026-12-01<a href="https://nativeupdate-docs.aoneahsan.com/fr/blog/native-update-5-0-0/#500---2026-12-01" class="hash-link" aria-label="Lien direct vers [5.0.0] - 2026-12-01" title="Lien direct vers [5.0.0] - 2026-12-01" translate="no">​</a></h2>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="modifié-1">Modifié<a href="https://nativeupdate-docs.aoneahsan.com/fr/blog/native-update-5-0-0/#modifi%C3%A9-1" class="hash-link" aria-label="Lien direct vers Modifié" title="Lien direct vers Modifié" translate="no">​</a></h3>
+<ul>
+<li class="">Capacitor 9 est désormais exigé comme dépendance pair et le build utilise ses plugins officiels actuels. L’API JavaScript publique, le format OTA signé, le protocole CLI et le contrat serveur restent identiques.</li>
+<li class="">Le plugin Android passe à AGP 9.4.1, Gradle 9.8.2, compile SDK 37 et min SDK 26. AGP fournit Kotlin ; AndroidX Core utilise maintenant <code>androidx.core:core</code> 1.19.1. Les règles R8 destinées aux applications consommatrices restent incluses.</li>
+<li class="">La cible minimale du plugin iOS est iOS 16 et sa dépendance CocoaPods Capacitor est limitée à la version majeure 9.</li>
+<li class="">Le même plugin paraît sous <code>native-update-capacitor</code> en version 5.0.0. Consultez <code>docs/MIGRATION.md</code> pour adapter l’application hôte.</li>
+</ul>]]></content:encoded>
+        </item>
+        <item>
+            <title><![CDATA[Native Update 4.4.0]]></title>
+            <link>https://nativeupdate-docs.aoneahsan.com/fr/blog/native-update-4-4-0/</link>
+            <guid>https://nativeupdate-docs.aoneahsan.com/fr/blog/native-update-4-4-0/</guid>
+            <pubDate>Fri, 20 Nov 2026 00:00:00 GMT</pubDate>
+            <description><![CDATA[Notes de version 4.4.0 : des correctifs de code Dart pour les applications Flutter depuis la CLI, proposés uniquement au moteur pour lequel ils ont été compilés.]]></description>
+            <content:encoded><![CDATA[<p>Native Update 4.4.0 a été publié sur npm le 20 novembre 2026. Ses versions correctives, jusqu’à la 4.4.7, figurent ci-dessous. L’historique complet se trouve dans le <a class="" href="https://nativeupdate-docs.aoneahsan.com/fr/changelog/">journal des versions</a>.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="447---2026-12-04">[4.4.7] - 2026-12-04<a href="https://nativeupdate-docs.aoneahsan.com/fr/blog/native-update-4-4-0/#447---2026-12-04" class="hash-link" aria-label="Lien direct vers [4.4.7] - 2026-12-04" title="Lien direct vers [4.4.7] - 2026-12-04" translate="no">​</a></h2>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="corrigé">Corrigé<a href="https://nativeupdate-docs.aoneahsan.com/fr/blog/native-update-4-4-0/#corrig%C3%A9" class="hash-link" aria-label="Lien direct vers Corrigé" title="Lien direct vers Corrigé" translate="no">​</a></h3>
+<ul>
+<li class="">Les dépendances peer des plugins Capacitor 8 restent désormais sur la ligne 8.x. Une installation npm neuve de la CLI 4.4.x ne choisit plus de plugins Capacitor 9 et n’échoue plus avant le lancement de la commande (ISSUE-31).</li>
+</ul>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="446---2026-11-21">[4.4.6] - 2026-11-21<a href="https://nativeupdate-docs.aoneahsan.com/fr/blog/native-update-4-4-0/#446---2026-11-21" class="hash-link" aria-label="Lien direct vers [4.4.6] - 2026-11-21" title="Lien direct vers [4.4.6] - 2026-11-21" translate="no">​</a></h2>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="modifié">Modifié<a href="https://nativeupdate-docs.aoneahsan.com/fr/blog/native-update-4-4-0/#modifi%C3%A9" class="hash-link" aria-label="Lien direct vers Modifié" title="Lien direct vers Modifié" translate="no">​</a></h3>
+<ul>
+<li class="">Le README répertorie dans un tableau « Available on » les emplacements de publication de Native Update (npm, site, tableau de bord et documentation) et renvoie à la page de téléchargement. Les liens du guide d’intégration suivent. Aucun changement de code ; <code>SDK_VERSION</code> passe à 4.4.6.</li>
+</ul>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="445---2026-11-20">[4.4.5] - 2026-11-20<a href="https://nativeupdate-docs.aoneahsan.com/fr/blog/native-update-4-4-0/#445---2026-11-20" class="hash-link" aria-label="Lien direct vers [4.4.5] - 2026-11-20" title="Lien direct vers [4.4.5] - 2026-11-20" translate="no">​</a></h2>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="ajouté">Ajouté<a href="https://nativeupdate-docs.aoneahsan.com/fr/blog/native-update-4-4-0/#ajout%C3%A9" class="hash-link" aria-label="Lien direct vers Ajouté" title="Lien direct vers Ajouté" translate="no">​</a></h3>
+<ul>
+<li class=""><code>set()</code> accepte <code>applyOn: 'next-start'</code> : le bundle est préparé pour le prochain démarrage à froid sans interrompre une tâche en cours. <code>notifyAppReady()</code> appelé dans le processus qui prépare le bundle ne confirme plus celui qui n’a pas démarré ; son premier démarrage le confirme, et deux démarrages non confirmés provoquent toujours un retour en arrière. Le défaut reste <code>'now'</code>. Vérifié sur Android avec Growthify le 20 novembre 2026 : préparation au premier démarrage sans rechargement, exécution et confirmation au deuxième.</li>
+<li class="">Sur iOS, <code>next-start</code> laisse la WebView active intacte. Le rétablissement du bundle au démarrage à froid sur iOS reste à confirmer sur Mac.</li>
+</ul>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="444---2026-11-20">[4.4.4] - 2026-11-20<a href="https://nativeupdate-docs.aoneahsan.com/fr/blog/native-update-4-4-0/#444---2026-11-20" class="hash-link" aria-label="Lien direct vers [4.4.4] - 2026-11-20" title="Lien direct vers [4.4.4] - 2026-11-20" translate="no">​</a></h2>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="corrigé-1">Corrigé<a href="https://nativeupdate-docs.aoneahsan.com/fr/blog/native-update-4-4-0/#corrig%C3%A9-1" class="hash-link" aria-label="Lien direct vers Corrigé" title="Lien direct vers Corrigé" translate="no">​</a></h3>
+<ul>
+<li class=""><strong><code>deploy --ota-tag</code> et <code>ota-tag</code> lisent le bon <code>versionName</code></strong> (ISSUE-20). La CLI utilisait auparavant la première chaîne <code>versionName "…"</code> dans <code>android/app/build.gradle</code>, y compris dans un commentaire ou un message d’erreur, ce qui faussait <code>--min-native</code> et le tag. Elle lit maintenant une déclaration au début d’une ligne, hors commentaires, suit <code>versionName appVersionName</code> jusqu’à <code>appVersionName = "3.30.0"</code> et n’accepte qu’un <code>x.y.z</code> simple.</li>
+</ul>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="443---2026-11-20">[4.4.3] - 2026-11-20<a href="https://nativeupdate-docs.aoneahsan.com/fr/blog/native-update-4-4-0/#443---2026-11-20" class="hash-link" aria-label="Lien direct vers [4.4.3] - 2026-11-20" title="Lien direct vers [4.4.3] - 2026-11-20" translate="no">​</a></h2>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="modifié-1">Modifié<a href="https://nativeupdate-docs.aoneahsan.com/fr/blog/native-update-4-4-0/#modifi%C3%A9-1" class="hash-link" aria-label="Lien direct vers Modifié" title="Lien direct vers Modifié" translate="no">​</a></h3>
+<ul>
+<li class=""><strong>Android journalise la reconstruction depuis un correctif delta</strong> sous la forme <code>NativeUpdate: Built &lt;bundle&gt; from a &lt;n&gt;-byte patch</code>. Vérifié sur un téléphone avec le serveur en ligne : correctifs de 33 et 77 Ko pour un bundle de 326 Ko. Si cette ligne manque, le bundle complet a été téléchargé.</li>
+<li class="">L’exemple React Capacitor appelle maintenant <code>notifyAppReady()</code> après <code>configure()</code> ; sans cet appel, chaque bundle revenait en arrière après deux démarrages.</li>
+</ul>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="442---2026-11-20">[4.4.2] - 2026-11-20<a href="https://nativeupdate-docs.aoneahsan.com/fr/blog/native-update-4-4-0/#442---2026-11-20" class="hash-link" aria-label="Lien direct vers [4.4.2] - 2026-11-20" title="Lien direct vers [4.4.2] - 2026-11-20" translate="no">​</a></h2>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="modifié-2">Modifié<a href="https://nativeupdate-docs.aoneahsan.com/fr/blog/native-update-4-4-0/#modifi%C3%A9-2" class="hash-link" aria-label="Lien direct vers Modifié" title="Lien direct vers Modifié" translate="no">​</a></h3>
+<ul>
+<li class=""><strong><code>deploy --ota-tag</code> et <code>ota-tag</code> choisissent seuls la version du tag.</strong> Si <code>package.json</code> ne porte pas une version supérieure au <code>versionName</code> natif (issu de <code>android/app/build.gradle</code> ou de <code>--native-version</code>), le tag part du correctif suivant. Une application Web en 1.1.11 avec un binaire en 1.3.0 publie ainsi <code>1.3.1-nu1</code>, version à reprendre dans le prochain binaire. La 4.4.1 refusait ce cas. Un <code>--version</code> explicite inférieur ou égal à la version native reste refusé.</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="serveur-marqueur-202611203">Serveur (marqueur <code>2026.11.20.3</code>)<a href="https://nativeupdate-docs.aoneahsan.com/fr/blog/native-update-4-4-0/#serveur-marqueur-202611203" class="hash-link" aria-label="Lien direct vers serveur-marqueur-202611203" title="Lien direct vers serveur-marqueur-202611203" translate="no">​</a></h3>
+<ul>
+<li class="">Les envois acceptent les tags OTA tels que <code>1.16.1-nu2</code> (50 caractères maximum) ; avant ce marqueur, les envois <code>--ota-tag</code> de la 4.4.1 recevaient 422. La tête du canal est choisie avec <code>version_compare</code>, ce qui garde une version du store au-dessus de ses tags. Le formulaire d’envoi du tableau de bord les accepte également.</li>
+</ul>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="441---2026-11-20">[4.4.1] - 2026-11-20<a href="https://nativeupdate-docs.aoneahsan.com/fr/blog/native-update-4-4-0/#441---2026-11-20" class="hash-link" aria-label="Lien direct vers [4.4.1] - 2026-11-20" title="Lien direct vers [4.4.1] - 2026-11-20" translate="no">​</a></h2>
+<p>Les tags de version OTA permettent de publier un correctif Web sous la forme <code>&lt;version&gt;-nu&lt;N&gt;</code>, par exemple <code>1.16.1-nu2</code>. L’application peut ainsi indiquer que sa version actuelle vient d’une mise à jour directe et qu’une publication sur le store reste due.</p>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="ajouté-1">Ajouté<a href="https://nativeupdate-docs.aoneahsan.com/fr/blog/native-update-4-4-0/#ajout%C3%A9-1" class="hash-link" aria-label="Lien direct vers Ajouté" title="Lien direct vers Ajouté" translate="no">​</a></h3>
+<ul>
+<li class=""><strong>CLI <code>deploy --ota-tag nu</code></strong> publie <code>&lt;version package.json&gt;-nu&lt;N&gt;</code>. N compte les versions OTA déjà présentes sur ce canal pour cette version et repart de 1 lorsque la version change. <code>--min-native</code> reprend par défaut le <code>versionName</code> de <code>android/app/build.gradle</code> afin de ne pas livrer un bundle à un ancien binaire dépourvu des plugins nécessaires. Une version non supérieure au <code>versionName</code> est refusée avec une indication de correctif à appliquer : <code>1.16.0-nu1</code> se classe sous <code>1.16.0</code> et n’est donc pas proposé aux appareils en <code>1.16.0</code>.</li>
+<li class=""><strong>CLI <code>deploy --dry-run</code></strong> affiche version, canal et version native minimale sans envoyer de fichier.</li>
+<li class=""><strong>CLI <code>ota-tag</code></strong> n’affiche que le prochain tag, pour les scripts qui signent localement et doivent inscrire la même version dans <code>bundle create</code>.</li>
+<li class=""><strong><code>compareVersions</code></strong> est exporté : l’ordre unique du plugin pour les applications qui comparent elles-mêmes les versions.</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="corrigé-2">Corrigé<a href="https://nativeupdate-docs.aoneahsan.com/fr/blog/native-update-4-4-0/#corrig%C3%A9-2" class="hash-link" aria-label="Lien direct vers Corrigé" title="Lien direct vers Corrigé" translate="no">​</a></h3>
+<ul>
+<li class=""><strong>Un ordre de versions unique partout</strong> (<code>src/core/version-order.ts</code>, Android <code>VersionOrder.kt</code>). JavaScript comparait les tags de préversion comme du texte : <code>1.16.1-nu10</code> passait sous <code>1.16.1-nu9</code>, et <code>checkForUpdate()</code> pouvait ignorer la dixième mise à jour. Certains assistants découpaient <code>1.16.1-nu1</code> aux points et lisaient <code>1-nu1</code> comme zéro. Android ignorait le tag ; après un démarrage à froid, un <code>-nu2</code> téléchargé pouvait être supprimé comme « pas plus récent » que <code>-nu1</code>. Le serveur PHP utilisait déjà <code>version_compare</code> correctement.</li>
+</ul>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="440---2026-11-20">[4.4.0] - 2026-11-20<a href="https://nativeupdate-docs.aoneahsan.com/fr/blog/native-update-4-4-0/#440---2026-11-20" class="hash-link" aria-label="Lien direct vers [4.4.0] - 2026-11-20" title="Lien direct vers [4.4.0] - 2026-11-20" translate="no">​</a></h2>
+<p>Mises à jour de code Dart pour Flutter. Le plugin Capacitor est inchangé ; cette version apporte la CLI et le protocole nécessaires au SDK Flutter 1.1.0 (<code>native_update</code> sur pub.dev).</p>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="ajouté-2">Ajouté<a href="https://nativeupdate-docs.aoneahsan.com/fr/blog/native-update-4-4-0/#ajout%C3%A9-2" class="hash-link" aria-label="Lien direct vers Ajouté" title="Lien direct vers Ajouté" translate="no">​</a></h3>
+<ul>
+<li class=""><strong>CLI <code>bundle flutter-patch &lt;release.apk&gt;</code></strong> extrait d’un APK de production un correctif de code Dart (<code>lib/&lt;abi&gt;/libapp.so</code>) et écrit à côté les moteurs compatibles (<code>.runtime-keys</code>, empreinte SHA-256 de <code>libflutter.so</code> de l’APK).</li>
+<li class=""><strong>CLI <code>deploy --payload-type dart_aot</code></strong> envoie ce correctif. <code>--runtime-keys</code> remplace la liste des moteurs ; par défaut, la CLI lit le fichier <code>.runtime-keys</code> voisin.</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="serveur-marqueur-202611201">Serveur (marqueur <code>2026.11.20.1</code>)<a href="https://nativeupdate-docs.aoneahsan.com/fr/blog/native-update-4-4-0/#serveur-marqueur-202611201" class="hash-link" aria-label="Lien direct vers serveur-marqueur-202611201" title="Lien direct vers serveur-marqueur-202611201" translate="no">​</a></h3>
+<ul>
+<li class="">Une version peut avoir le type <code>dart_aot</code>. Elle n’est proposée qu’à une application Flutter demandant des mises à jour de code et utilisant l’un des moteurs de la version. Un autre moteur reçoit <code>RUNTIME_MISMATCH</code> ; aucun autre SDK ne reçoit ce type.</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="vérifié-sur-un-téléphone-serveur-en-ligne">Vérifié sur un téléphone (serveur en ligne)<a href="https://nativeupdate-docs.aoneahsan.com/fr/blog/native-update-4-4-0/#v%C3%A9rifi%C3%A9-sur-un-t%C3%A9l%C3%A9phone-serveur-en-ligne" class="hash-link" aria-label="Lien direct vers Vérifié sur un téléphone (serveur en ligne)" title="Lien direct vers Vérifié sur un téléphone (serveur en ligne)" translate="no">​</a></h3>
+<ul>
+<li class="">Le correctif se charge au prochain démarrage à froid. Sans confirmation, il est retiré après deux démarrages et n’est plus proposé (<code>ROLLED_BACK</code>). Une clé de moteur incorrecte ou une signature falsifiée est refusée. L’installation d’un nouvel APK, même avec les mêmes champs de version, écarte le correctif.</li>
+</ul>]]></content:encoded>
+        </item>
+        <item>
+            <title><![CDATA[Native Update 4.3.0]]></title>
+            <link>https://nativeupdate-docs.aoneahsan.com/fr/blog/native-update-4-3-0/</link>
+            <guid>https://nativeupdate-docs.aoneahsan.com/fr/blog/native-update-4-3-0/</guid>
+            <pubDate>Thu, 19 Nov 2026 00:00:00 GMT</pubDate>
+            <description><![CDATA[Notes de version 4.3.0 : chaque vérification indique son SDK et sa version, et le serveur ne propose que les bundles que ce SDK peut exécuter.]]></description>
+            <content:encoded><![CDATA[<p>Native Update 4.3.0 a été publié sur npm le 19 novembre 2026. L’historique complet se trouve dans le <a class="" href="https://nativeupdate-docs.aoneahsan.com/fr/changelog/">journal des versions</a>.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="430---2026-11-19">[4.3.0] - 2026-11-19<a href="https://nativeupdate-docs.aoneahsan.com/fr/blog/native-update-4-3-0/#430---2026-11-19" class="hash-link" aria-label="Lien direct vers [4.3.0] - 2026-11-19" title="Lien direct vers [4.3.0] - 2026-11-19" translate="no">​</a></h2>
+<p>Le protocole de mise à jour identifie désormais le SDK appelant. Il prépare les SDK Android natif, Flutter et React Native qui partagent cette licence et ce backend (<code>docs/protocol/CLIENT-PROTOCOL.md</code>).</p>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="ajouté">Ajouté<a href="https://nativeupdate-docs.aoneahsan.com/fr/blog/native-update-4-3-0/#ajout%C3%A9" class="hash-link" aria-label="Lien direct vers Ajouté" title="Lien direct vers Ajouté" translate="no">​</a></h3>
+<ul>
+<li class=""><strong>Chaque contrôle transmet <code>X-Client-Sdk: capacitor</code> et <code>X-Sdk-Version</code></strong>, sur Web, Android et iOS. Le serveur ne propose alors que les versions utilisables par ce plugin.</li>
+<li class=""><strong><code>payloadType</code> dans la réponse de contrôle</strong> ; une application Capacitor ne reçoit que <code>web_bundle</code>.</li>
+<li class=""><strong>CLI <code>deploy --payload-type &lt;web_bundle|assets&gt;</code></strong> avec <code>web_bundle</code> par défaut, et champ <code>payload_type</code> équivalent dans l’API de gestion (OpenAPI 1.2.0).</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="serveur">Serveur<a href="https://nativeupdate-docs.aoneahsan.com/fr/blog/native-update-4-3-0/#serveur" class="hash-link" aria-label="Lien direct vers Serveur" title="Lien direct vers Serveur" translate="no">​</a></h3>
+<ul>
+<li class="">Les versions portent un <code>payload_type</code>. Un bundle <code>assets</code> n’est jamais proposé à Capacitor ou React Native ; un <code>web_bundle</code> n’est jamais proposé aux SDK Android, Flutter ou iOS natifs (<code>PAYLOAD_NOT_SUPPORTED</code>). Un client antérieur à cet en-tête est traité comme Capacitor et continue de recevoir ses bundles Web.</li>
+<li class="">La fiche de l’appareil conserve le SDK déclaré et sa version.</li>
+</ul>]]></content:encoded>
+        </item>
+        <item>
+            <title><![CDATA[Native Update 4.2.0]]></title>
+            <link>https://nativeupdate-docs.aoneahsan.com/fr/blog/native-update-4-2-0/</link>
+            <guid>https://nativeupdate-docs.aoneahsan.com/fr/blog/native-update-4-2-0/</guid>
+            <pubDate>Mon, 26 Oct 2026 00:00:00 GMT</pubDate>
+            <description><![CDATA[Notes de version 4.2.0 : la vérification des mises à jour signale une suspension liée à la facturation, avec un message que l’application peut afficher.]]></description>
+            <content:encoded><![CDATA[<p>Native Update 4.2.0 a été publié sur npm le 26 octobre 2026. Ses versions correctives, jusqu’à la 4.2.4, figurent ci-dessous. L’historique complet se trouve dans le <a class="" href="https://nativeupdate-docs.aoneahsan.com/fr/changelog/">journal des versions</a>.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="424---2026-11-19">[4.2.4] - 2026-11-19<a href="https://nativeupdate-docs.aoneahsan.com/fr/blog/native-update-4-2-0/#424---2026-11-19" class="hash-link" aria-label="Lien direct vers [4.2.4] - 2026-11-19" title="Lien direct vers [4.2.4] - 2026-11-19" translate="no">​</a></h2>
+<p>Correctifs natifs Android identifiés et vérifiés sur un téléphone physique. Ils exigent un nouveau binaire, publié sur le store ou installé directement ; un bundle OTA ne peut pas les transporter.</p>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="corrigé">Corrigé<a href="https://nativeupdate-docs.aoneahsan.com/fr/blog/native-update-4-2-0/#corrig%C3%A9" class="hash-link" aria-label="Lien direct vers Corrigé" title="Lien direct vers Corrigé" translate="no">​</a></h3>
+<ul>
+<li class=""><strong>OTA Android ne démarrait pas avec <code>configure({ config })</code> sans <code>maxBundleSize</code>.</strong> Des champs facultatifs étaient lus avec des accesseurs <code>org.json</code> qui échouaient en leur absence. Leur lecture tolère maintenant <code>null</code> (ISSUE-14).</li>
+<li class=""><strong>Un échec de contrôle était interprété comme « aucune mise à jour ».</strong> Le contrôle natif journalise la cause et <code>checkForUpdate()</code> rejette <code>NETWORK_ERROR</code>, comme sur le Web.</li>
+<li class=""><strong><code>applyUpdate()</code> ne trouvait pas un bundle téléchargé.</strong> <code>list()</code> renvoyait une chaîne au lieu d’un tableau ; le format est corrigé et le bundle n’est plus téléchargé deux fois (ISSUE-15).</li>
+<li class=""><strong>Le <code>configure()</code> du bundle appliqué était refusé comme verrouillé.</strong> Une configuration identique est désormais acceptée ; une modification exige toujours <code>reset()</code> (ISSUE-16).</li>
+<li class=""><strong>Le bundle appliqué disparaissait à chaque démarrage à froid.</strong> Le chemin est stocké là où Capacitor le restaure. Un bundle lié à un ancien binaire est retiré après une mise à jour du store (ISSUE-17).</li>
+<li class=""><strong>Les anciens bundles restaient indéfiniment.</strong> Après un démarrage sain, seuls restent le bundle actif, sa cible de retour en arrière et un éventuel téléchargement préparé plus récent. <code>delete({ keepVersions })</code> ne supprime jamais les bundles actif ou de secours (ISSUE-18).</li>
+<li class=""><strong>Les résultats d’avis intégrés utilisent les noms typés</strong> <code>displayed</code> et <code>canRequest</code> sur Android et iOS ; <code>shown</code> et <code>allowed</code> restent pendant une version mineure (ISSUE-11).</li>
+</ul>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="423---2026-11-16">[4.2.3] - 2026-11-16<a href="https://nativeupdate-docs.aoneahsan.com/fr/blog/native-update-4-2-0/#423---2026-11-16" class="hash-link" aria-label="Lien direct vers [4.2.3] - 2026-11-16" title="Lien direct vers [4.2.3] - 2026-11-16" translate="no">​</a></h2>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="modifié">Modifié<a href="https://nativeupdate-docs.aoneahsan.com/fr/blog/native-update-4-2-0/#modifi%C3%A9" class="hash-link" aria-label="Lien direct vers Modifié" title="Lien direct vers Modifié" translate="no">​</a></h3>
+<ul>
+<li class="">La CLI utilise <code>commander</code> 15, sans changement de commandes ou d’options.</li>
+<li class="">Les bundles sont reconstruits avec Rollup 4.68 sur Node 26.13.1 LTS et les dépendances stables récentes. API inchangée ; le paquet et sa CLI exigent toujours Node 24.16 ou plus récent.</li>
+</ul>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="422---2026-11-04">[4.2.2] - 2026-11-04<a href="https://nativeupdate-docs.aoneahsan.com/fr/blog/native-update-4-2-0/#422---2026-11-04" class="hash-link" aria-label="Lien direct vers [4.2.2] - 2026-11-04" title="Lien direct vers [4.2.2] - 2026-11-04" translate="no">​</a></h2>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="corrigé-1">Corrigé<a href="https://nativeupdate-docs.aoneahsan.com/fr/blog/native-update-4-2-0/#corrig%C3%A9-1" class="hash-link" aria-label="Lien direct vers Corrigé" title="Lien direct vers Corrigé" translate="no">​</a></h3>
+<ul>
+<li class=""><strong>« Capacitor plugin "App" already registered » dans chaque application.</strong> Les bundles embarquaient <code>@capacitor/app</code> et <code>@capacitor/device</code>, enregistrant le plugin une seconde fois. Tous les paquets <code>@capacitor/*</code> sont maintenant externes ; les deux paquets cités sont des dépendances pair facultatives. API inchangée.</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="modifié-1">Modifié<a href="https://nativeupdate-docs.aoneahsan.com/fr/blog/native-update-4-2-0/#modifi%C3%A9-1" class="hash-link" aria-label="Lien direct vers Modifié" title="Lien direct vers Modifié" translate="no">​</a></h3>
+<ul>
+<li class=""><code>ora</code> 10 dans la CLI, dépendances stables récentes. Son plancher Node 22 reste sous celui de ce paquet.</li>
+</ul>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="421---2026-10-30">[4.2.1] - 2026-10-30<a href="https://nativeupdate-docs.aoneahsan.com/fr/blog/native-update-4-2-0/#421---2026-10-30" class="hash-link" aria-label="Lien direct vers [4.2.1] - 2026-10-30" title="Lien direct vers [4.2.1] - 2026-10-30" translate="no">​</a></h2>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="corrigé-2">Corrigé<a href="https://nativeupdate-docs.aoneahsan.com/fr/blog/native-update-4-2-0/#corrig%C3%A9-2" class="hash-link" aria-label="Lien direct vers Corrigé" title="Lien direct vers Corrigé" translate="no">​</a></h3>
+<ul>
+<li class=""><strong>Builds Android de production avec R8.</strong> Le plugin fournit ses règles R8 aux applications (<code>consumerProguardFiles</code>). Un build avec <code>minifyEnabled true</code> n’a plus besoin de règles propres. Auparavant, sans services Google Play dans le classpath, le build s’arrêtait sur <code>Missing class com.google.android.gms.common.annotation.NoNullnessRewrite</code>, référencée par Play Core Review. Retirez tout <code>-dontwarn</code> ajouté dans l’application. API inchangée.</li>
+</ul>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="420---2026-10-26">[4.2.0] - 2026-10-26<a href="https://nativeupdate-docs.aoneahsan.com/fr/blog/native-update-4-2-0/#420---2026-10-26" class="hash-link" aria-label="Lien direct vers [4.2.0] - 2026-10-26" title="Lien direct vers [4.2.0] - 2026-10-26" translate="no">​</a></h2>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="ajouté">Ajouté<a href="https://nativeupdate-docs.aoneahsan.com/fr/blog/native-update-4-2-0/#ajout%C3%A9" class="hash-link" aria-label="Lien direct vers Ajouté" title="Lien direct vers Ajouté" translate="no">​</a></h3>
+<ul>
+<li class=""><strong>Suspension liée à la facturation lors du contrôle.</strong> <code>checkForUpdate()</code> et <code>getLatest()</code> renvoient <code>held: true</code>, la version suspendue et <code>heldMessage</code> lorsqu’une version plus récente existe, mais que le service hébergé suspend sa diffusion après dépassement prolongé des limites du compte développeur. <code>available</code> reste <code>false</code>, donc rien n’est téléchargé ; l’application peut afficher <code>heldMessage</code>. Web, Android et iOS. Les serveurs ne renvoyant pas ce champ restent compatibles.</li>
+</ul>]]></content:encoded>
+        </item>
         <item>
             <title><![CDATA[Native Update 4.1.1]]></title>
             <link>https://nativeupdate-docs.aoneahsan.com/fr/blog/native-update-4-1-1/</link>
