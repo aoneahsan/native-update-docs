@@ -84,12 +84,7 @@ await NativeUpdate.enableBackgroundUpdates({
   updateTypes: [BackgroundUpdateType.LIVE_UPDATE, BackgroundUpdateType.APP_UPDATE],
   autoInstall: false,
   respectBatteryOptimization: true,
-  allowMeteredConnection: false,
-  minimumBatteryLevel: 20,
   requireWifi: true,
-  maxRetries: 3,
-  retryDelay: 60_000,
-  taskIdentifier: 'com.yourcompany.yourapp.background-update',
   notificationPreferences: {
     title: 'Update available',
     description: 'A new version of YourApp is ready to install.',

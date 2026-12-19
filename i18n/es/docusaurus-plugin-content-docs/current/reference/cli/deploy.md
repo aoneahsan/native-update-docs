@@ -93,9 +93,17 @@ La carga entra en una cola. Sin `--wait`, el comando termina cuando se **acepta*
 
 Use `npx native-update token info` para comprobar permisos, vencimiento y aplicaciones accesibles antes de investigar una respuesta 404.
 
+```bash
+npx native-update token info
+```
+
 ## `apps list`
 
 `npx native-update apps list` muestra solo las aplicaciones autorizadas para ese token.
+
+```bash
+npx native-update apps list
+```
 
 ## `builds`
 

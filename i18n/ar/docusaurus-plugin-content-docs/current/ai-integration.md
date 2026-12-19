@@ -17,11 +17,12 @@ yarn add native-update
 
 ## المفاهيم الأساسية
 
-توفر Native Update أربع مجموعات من الوظائف:
+توفر Native Update خمس مجموعات من الوظائف:
 1. **تحديثات الويب (OTA):** نشر تغييرات JS وHTML وCSS المتوافقة من دون إصدار ثنائي جديد عبر المتجر.
 2. **تحديثات التطبيق:** إدارة تحديث النسخة الأصلية عبر Google Play أو App Store.
 3. **تقييم التطبيق:** طلب التقييم من داخل التطبيق.
 4. **التحديث الخلفي:** جدولة فحوص توفر التحديث الأصلية وإشعارات اختيارية.
+5. **الحد الأدنى للإصدار (Update Floor):** أقدم إصدار لا تزال كل منصة تقبله؛ دونه يحدّث التطبيق نفسه، ثم يعرض إشعارًا، وفي وضع الحظر شاشة حظر كاملة.
 
 ## البدء السريع
 
@@ -106,6 +107,32 @@ if (eligibility.canRequest) {
 }
 ```
 
+### الحد الأدنى للإصدار (الطبقة 3)
+
+```typescript
+import { NativeUpdate } from 'native-update';
+
+// Listen first: every check, the end of the first run's wait and a dismissed notice arrive here.
+await NativeUpdate.addListener('updateFloorChanged', (status) => {
+  // status.verdict: 'allow' | 'wait' | 'notice' | 'block'
+  if (status.verdict === 'block') showUpdateRequired(status); // full screen, role="alertdialog", no close, no back
+  else if (status.verdict === 'notice' && !status.noticeDismissed) showNotice(status.startsLeft);
+});
+
+// After the first paint of each cold start, and on resume. Never on a timer; a resume never counts as a start.
+await NativeUpdate.checkUpdateFloor({ trigger: 'cold-start' });
+document.addEventListener('visibilitychange', () => {
+  if (document.visibilityState === 'visible') void NativeUpdate.checkUpdateFloor({ trigger: 'resume' });
+});
+
+// The notice's and the block's one action: opens the store page.
+await NativeUpdate.updateFloorNow();
+// The notice's second action: hides it until the next start.
+await NativeUpdate.dismissUpdateFloorNotice();
+```
+
+يُعيَّن الحد الأدنى على الخادم لكل تطبيق ومنصة (`npx native-update floor set <app> --platform android --min-version 1.16.0`). ويحصل الويب دائمًا على `allow`. ودون الحد الأدنى تُجري الإضافة بنفسها تحديث Play الفوري وفحص OTA، وتنتظر حتى `firstRunWaitMinutes` (10) في التشغيل الأول، ثم تبلّغ `notice` مع `startsLeft`؛ وعند بلوغ `graceStarts` (3) من مرات التشغيل المحسوبة يبلّغ `mode: 'block'` القيمة `block`. ولنافذة Tauri أو إضافة متصفح تُستورد `createUpdateFloor` من `native-update/update-floor` (من دون استيراد Capacitor) مع `tauriUpdateStep` / `extensionUpdateStep`؛ وتحسب الإضافات `extensionGraceDays` (7) بدلًا من مرات التشغيل. صيغة الاتصال: `docs/protocol/CLIENT-PROTOCOL.md`، القسم 6.
+
 ## مرجع API
 
 ### دوال تحديث الويب
@@ -141,6 +168,16 @@ if (eligibility.canRequest) {
 |--------|-------------|---------|
 | `requestReview()` | طلب التقييم داخل التطبيق | `Promise<ReviewResult>` |
 | `canRequestReview()` | فحص أهلية طلب التقييم | `Promise<CanRequestReviewResult>` |
+
+### دوال الحد الأدنى للإصدار
+
+| الدالة | الوصف | القيمة المعادة |
+|--------|-------------|---------|
+| `checkUpdateFloor({ trigger })` | قراءة الحد الأدنى واتخاذ القرار؛ قيمة `trigger` هي `cold-start` أو `resume` | `Promise<UpdateFloorStatus>` |
+| `getUpdateFloorStatus()` | آخر قرار، من دون طلب | `Promise<UpdateFloorStatus>` |
+| `dismissUpdateFloorNotice()` | إخفاء الإشعار حتى التشغيل التالي (ولا تُخفى شاشة الحظر أبدًا) | `Promise<UpdateFloorStatus>` |
+| `updateFloorNow()` | فتح صفحة المتجر للتحديث | `Promise<UpdateFloorActionResult>` |
+| `resetUpdateFloor()` | محو الحالة المحفوظة للحد الأدنى (للاختبار) | `Promise<void>` |
 
 ## خيارات الإعداد
 
@@ -188,6 +225,7 @@ interface LiveUpdateConfig {
 | `appUpdateStateChanged` / `appUpdateProgress` | تتغير حالة تحديث نسخة المتجر الأصلية أو تقدمه |
 | `appUpdateAvailable` / `appUpdateReady` / `appUpdateFailed` | تمر دورة تحديث المتجر بمراحلها |
 | `appUpdateNotificationClicked` / `appUpdateInstallClicked` | يتفاعل المستخدم مع إشعار تحديث التطبيق |
+| `updateFloorChanged` | صدور قرار جديد بشأن الحد الأدنى (`UpdateFloorStatus`: ‏`verdict` و`startsLeft` و`daysLeft` و`noticeDismissed` وغيرها) |
 
 ```typescript
 import { NativeUpdate } from 'native-update';
@@ -247,6 +285,8 @@ const stateListener = await NativeUpdate.addListener('updateStateChanged', (even
 ```
 
 يجب أن يكون `downloadUrl` رابط HTTPS يعيد ملف ZIP للحزمة.
+
+يضيف الحد الأدنى ثلاثة مسارات للأجهزة بالمفتاح نفسه: `GET /v1/update-floor?platform=` الذي يجيب بـ `{"floor": {...}}` أو `{"floor": null}`، و`POST /v1/update-floor/reports` و`/v1/update-floor/recovered`. والخادم الذي لا يقدّمها يُبقي كل تطبيق على `allow`. الصيغ: `docs/protocol/CLIENT-PROTOCOL.md`، القسم 6.
 
 ## تقييد مفتاح API بعملائك
 
@@ -359,6 +399,7 @@ curl -H "Authorization: Bearer $NATIVE_UPDATE_TOKEN" \
 | POST | `/apps/{app}/builds/{build}/promote` | نسخ البناء إلى قناة أخرى (`target_channel`) |
 | PATCH | `/apps/{app}/builds/{build}/rollout` | ضبط `rollout_percentage`، حيث 0 يوقف الإتاحة، أو `enabled` للإيقاف والاستئناف |
 | DELETE | `/apps/{app}/builds/{build}` | حذف بإذن `builds.delete` |
+| GET · PUT | `/apps/{app}/update-floor` | الحد الأدنى لكل منصة مع أجهزتها العالقة · ضبط منصة واحدة (`platform` مع أي من `min_version` و`min_version_code` و`mode` و`first_run_wait_minutes` و`grace_starts` و`extension_grace_days` و`store_url`؛ ما يُترك يبقى على حاله، و`null` يمحوه) |
 | GET | `/jobs/{jobId}` | حالة العمل المدرج في الطابور |
 
 المواصفة المقروءة آليًا (OpenAPI 3.1):
@@ -455,6 +496,12 @@ npx native-update builds promote 550e8400-e29b-41d4-a716-446655440000 42 --to pr
 npx native-update builds rollout 550e8400-e29b-41d4-a716-446655440000 42 --percent 10
 npx native-update builds status  550e8400-e29b-41d4-a716-446655440000 42 --set paused
 npx native-update jobs status 01hq2xk8... --wait
+
+# Update floor: the lowest version each platform still accepts
+npx native-update floor get 550e8400-e29b-41d4-a716-446655440000
+npx native-update floor set 550e8400-e29b-41d4-a716-446655440000 --platform android --min-version 1.16.0
+npx native-update floor set 550e8400-e29b-41d4-a716-446655440000 --platform android --mode block
+npx native-update floor set 550e8400-e29b-41d4-a716-446655440000 --platform android --clear
 ```
 
 ### الأخطاء

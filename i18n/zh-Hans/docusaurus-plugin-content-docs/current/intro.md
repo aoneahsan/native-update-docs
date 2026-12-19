@@ -75,6 +75,8 @@ flowchart LR
 
 当前主版本 v5.x 要求 Capacitor 9。`package.json` 中的 peer dependency 为 `@capacitor/core ^9.0.0`。v5 不支持更早的 Capacitor 主版本；在升级应用的原生外壳之前，请使用与之匹配的旧版 Native Update。对于 Capacitor 8，请使用 `native-update@^4.4.7`（npm 标签为 `capacitor8`）。
 
+native-update 4.x（Capacitor 8）仅在 2027 年 2 月 14 日之前获得安全修复。此后不再发布任何版本；请使用 native-update 5 和 Capacitor 9。
+
 ### 费用是多少？
 
 在 Native Update License 约束下，您可以免费安装 npm 包，并在自己构建的应用中使用。[托管服务](https://nativeupdate.aoneahsan.com)提供 Free 和付费方案，价格见其价格页面。也可以连接实现了公开契约的自建服务器；切换只需更改配置。

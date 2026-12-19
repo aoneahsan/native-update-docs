@@ -38,7 +38,14 @@ npx native-update bundle sign ./bundle.zip \
   --output ./releases/bundle-v1.2.0.zip
 ```
 
-Здесь результат — `./releases/bundle-v1.2.0.zip` и `./releases/bundle-v1.2.0.sig`. В CI сначала получите закрытый ключ из защищённого хранилища, затем выполните `yarn build`, `bundle create` и `bundle sign`.
+Здесь результат — `./releases/bundle-v1.2.0.zip` и `./releases/bundle-v1.2.0.sig`. В CI сначала получите закрытый ключ из защищённого хранилища:
+
+```bash
+# Закрытый ключ уже помещён в ./keys/ci-private.pem на шаге расшифровки секретов
+yarn build
+npx native-update bundle create ./dist --version "$RELEASE_VERSION" --channel production
+npx native-update bundle sign ./update-bundles/bundle-*-*.zip --key ./keys/ci-private.pem
+```
 
 ## Файл подписи
 

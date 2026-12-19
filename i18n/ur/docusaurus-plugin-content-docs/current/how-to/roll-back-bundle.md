@@ -4,7 +4,7 @@ title: "خراب بنڈل کے اثرات روکیں اور ڈیوائس بحا�
 description: "خراب OTA ریلیز کی نئی ترسیل روکنے اور متاثرہ ڈیوائس بحال کرنے کا طریقہ۔ ناکام آغاز پر خودکار واپسی، ترسیل روکنا، اور ایپ کے اصل بنڈل پر ری سیٹ کرنا۔"
 keywords: [native-update rollback, ota rollback, capacitor revert bundle, native-update bad release, rollout percentage rollback]
 last_update:
-  date: 2026-05-11
+  date: 2026-12-20
   author: Native Update team
 ---
 
@@ -113,6 +113,7 @@ curl https://your-backend.example.com/api/v1/updates/check \
 ## متعلقہ صفحات
 
 - [SDK حوالہ ← Live Update ← Methods ← reset](/reference/sdk/live-update/methods#reset) — ایپ کے ساتھ آیا بنڈل بحال کریں۔
+- [کم از کم ورژن مقرر کریں](./set-an-update-floor.md)
 - [ریلیز چینل سنبھالیں](./manage-channels.md) — چینل سے دوسرے گروپس کو متاثر کیے بغیر ایک گروپ کی نئی ترسیل روک سکتے ہیں۔
 
 ## ذمہ دار ٹیم

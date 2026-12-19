@@ -4,7 +4,7 @@ title: Android natif (Kotlin et Java)
 description: "Mises à jour OTA signées des ressources, mises à jour intégrées Google Play et demandes d’avis dans une application Android Kotlin ou Java avec com.aoneahsan:native-update-android."
 keywords: [OTA Android natif, ressources Kotlin, mise à jour intégrée Android, avis Play Kotlin, native-update-android]
 last_update:
-  date: 2026-11-20
+  date: 2026-12-20
   author: Native Update team
 ---
 
@@ -17,7 +17,7 @@ last_update:
 | Élément | Valeur |
 |---|---|
 | Package | `com.aoneahsan:native-update-android` |
-| Version | 1.2.0 |
+| Version | 1.3.0 |
 | Android | minSdk 26, compilation API 36, Java 21 |
 | Dépendances | kotlinx-coroutines, androidx.activity, Play app-update et review. Aucune bibliothèque HTTP. |
 
@@ -43,7 +43,7 @@ dependencyResolutionManagement {
 
 // app/build.gradle.kts
 dependencies {
-    implementation("com.aoneahsan:native-update-android:1.2.0")
+    implementation("com.aoneahsan:native-update-android:1.3.0")
 }
 ```
 
@@ -104,6 +104,38 @@ npx native-update deploy ./bundle.signed.zip --app 550e8400-e29b-41d4-a716-44665
 ```
 
 `--payload-type assets` indique que le ZIP contient des fichiers. Une application Capacitor ou React Native ne reçoit jamais ce type de bundle, et cette bibliothèque ne reçoit jamais un bundle web.
+
+## Version minimale {#update-floor}
+
+Définissez dans Native Update une version minimale pour l’application. Un appareil qui exécute une version plus ancienne essaie de se mettre à jour seul, prévient ensuite la personne qui l’utilise et, en mode blocage, s’arrête sur un plein écran de blocage. L’application lit la version minimale une fois le premier écran d’un démarrage à froid dessiné, puis à chaque retour. Rien ne tourne sur une minuterie.
+
+```kotlin
+// After the first frame of a cold start. In onResume, pass FloorTrigger.RESUME.
+lifecycleScope.launch {
+    val floor = UpdateFloor.check(this@MainActivity, FloorTrigger.COLD_START)
+    when (floor.verdict) {
+        FloorVerdict.NOTICE -> if (!floor.noticeDismissed) showUpdateNotice(floor.startsLeft)
+        FloorVerdict.BLOCK -> showUpdateBlock()
+        FloorVerdict.WAIT, FloorVerdict.ALLOW -> Unit
+    }
+}
+
+UpdateFloor.dismissNotice()                                        // the notice's close button
+lifecycleScope.launch { UpdateFloor.updateNow(this@MainActivity) } // Update Now
+```
+
+Sous la version minimale :
+
+1. L’appareil se met d’abord à jour seul : mise à jour immédiate de Play sur Android, puis un bundle signé pour le prochain démarrage. Lors de cette première exécution, le verdict est `WAIT` pendant 10 minutes au plus (l’attente de première exécution fixée avec la version minimale) : votre application n’affiche encore rien. Rappelez `UpdateFloor.status(context)` à `floor.waitUntil` ou au prochain retour dans l’application ; aucune requête n’est envoyée.
+2. Chaque démarrage à froid suivant affiche votre avis avec le nombre de démarrages restants. Un retour dans l’application ne compte jamais comme un démarrage.
+3. Au troisième de ces démarrages (réglable de 1 à 50), l’appareil envoie à Native Update un rapport d’appareil en retard avec son journal de mise à jour. En mode blocage, votre application affiche le blocage à partir de là ; en mode observation, le mode par défaut, l’avis reste.
+4. Un appareil qui atteint la version minimale envoie un signal de rétablissement.
+
+L’avis et le blocage sont les écrans de votre application, avec vos mots : le SDK ne dessine rien. Mettre à jour ouvre le lien Play indiqué avec la version minimale, tout autre lien HTTPS indiqué, ou la fiche Play de cette application. Hors ligne, aucun démarrage n’est compté et aucun rapport n’est envoyé ; l’appareil s’en tient à la dernière version minimale lue. Un rapport contient les versions, le système, le modèle, le type de réseau et le journal de mise à jour, sous un identifiant d’installation aléatoire créé par le SDK, et rien de personnel.
+
+`UpdateFloorOptions(storeUpdate = false)` ou `UpdateFloorOptions(otaUpdate = false)` saute cette étape de la mise à jour automatique. Java : `UpdateFloor.checkAsync(activity, FloorTrigger.COLD_START, callback)`, ainsi que `statusAsync`, `updateNowAsync` et `resetAsync`.
+
+Pour aller plus loin : [Définir une version minimale](/how-to/set-an-update-floor).
 
 ## Garanties
 

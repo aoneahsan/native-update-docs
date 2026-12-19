@@ -4,7 +4,7 @@ title: iOSネイティブ（Swift）
 description: SwiftとSwiftUIのネイティブiOSアプリ向け。Swiftパッケージ NativeUpdateSDK で、署名付きアセットのOTA更新、ロールバック、最低バージョンに対応します。
 keywords: [native ios ota, swift asset updates, swiftui over the air update, ios minimum version, NativeUpdateSDK]
 last_update:
-  date: 2026-12-18
+  date: 2026-12-20
   author: Native Update team
 ---
 
@@ -103,7 +103,7 @@ npx native-update deploy ./bundle.signed.zip --app 550e8400-e29b-41d4-a716-44665
 - **ディスク：** バンドルはバックアップ対象外のApplication Supportに置かれます。正常に起動した後は、有効なバンドル、そのロールバック先、準備済みのダウンロードだけが残ります。
 - **差分ダウンロード：** 端末の現在のバージョンがサーバーに残っていれば、小さな`NUDELTA/1`パッチから現在のバンドルをもとに新しいものを再構築し、完全なダウンロードと同じ検証を行います。問題があれば完全なダウンロードに切り替わります。
 
-## 最低バージョン
+## 最低バージョン {#update-floor}
 
 起動時の`UpdateFloor.check(.coldStart)`と、アプリに戻ったときの`UpdateFloor.check(.resume)`が、iOSで許可する最低バージョンを読み取ります。それを下回ると、アプリはまず自身のアセット更新を試し、数回の起動のあいだ通知を表示してから端末を報告します。ブロックモードでは利用をブロックします。通知とブロック画面はアプリが描画し、`UpdateFloor.updateNow()`がApp Storeのページを開きます。
 

@@ -70,7 +70,7 @@ npx native-update keys generate --type rsa --size 4096
 ### Пара RSA в другом каталоге
 
 ```bash
-npx native-update keys generate --type rsa --size 4096 --output /secure/path/native-update-keys
+npx native-update keys generate --type rsa --size 4096 --output ~/.secrets/native-update/my-app
 ```
 
 Держите закрытый ключ вне репозитория. При сборке выпуска передайте путь к нему через `bundle sign --key`.
@@ -93,7 +93,6 @@ export default {
 
 ```bash
 echo "keys/private-*.pem" >> .gitignore
-echo ".secrets/" >> .gitignore
 ```
 
 Место хранения закрытого ключа в продакшене выбираете вы. Частые варианты: менеджер секретов (1Password, Doppler, AWS Secrets Manager), переменная окружения только в CI или зашифрованный файл, расшифровываемый непосредственно перед `bundle sign`.

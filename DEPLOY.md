@@ -42,6 +42,7 @@ The site serves the new build within a minute; confirm with
 
 ## Gotchas
 
+- After `yarn sync:from-plugin`, the nine translated copies of `changelog.md` and `ai-integration.md` (`i18n/<locale>/docusaurus-plugin-content-docs/current/`) need the same text. The build does not fail when an entry is missing there.
 - `onBrokenLinks: 'throw'` — one dead internal link fails the build (this is the link checker; fix the link, don't downgrade the setting).
 - `plugin-version.json` + the two synced pages come from the PRIVATE sibling plugin repo via `yarn sync:from-plugin`. CI cannot regenerate them — always run the sync locally and commit the result.
 - `main` is protected by rulesets that block deletion and force-push (bypass: Repository admin). There is no pull-request or status-check rule, so a direct push needs no bypass (checked 2026-12-08).

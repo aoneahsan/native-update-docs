@@ -4,7 +4,7 @@ title: 回滚有问题的更新包
 description: 控制有问题的 OTA 版本并恢复受影响的设备，包括启动失败后的自动回滚、暂停分发和重置到应用原始包。
 keywords: [native-update 回滚, ota 回滚, capacitor 恢复更新包, native-update 问题版本, 灰度比例回滚]
 last_update:
-  date: 2026-05-11
+  date: 2026-12-20
   author: Native Update team
 ---
 
@@ -113,6 +113,7 @@ curl https://your-backend.example.com/api/v1/updates/check \
 ## 相关内容
 
 - [SDK 参考 → Live Update → 方法 → reset](/reference/sdk/live-update/methods#reset)：恢复应用二进制文件自带的包。
+- [设置最低版本](./set-an-update-floor.md)
 - [管理发布渠道](./manage-channels.md)：按设备群组停止分发，而不影响其他群组。
 
 ## 维护者

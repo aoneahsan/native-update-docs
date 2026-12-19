@@ -47,6 +47,11 @@ const opts: SyncOptions = { channel: 'beta', updateMode: UpdateMode.IMMEDIATE };
 
 На Android и iOS результат может быть `{ status: 'UPDATE_AVAILABLE', version: '1.2.4', mandatory: false }` без загрузки пакета.
 
+```typescript
+const result: SyncResult = await NativeUpdate.sync();
+// На Android и iOS: { status: 'UPDATE_AVAILABLE', version: '1.2.4', mandatory: false }
+```
+
 ## `DownloadOptions`
 
 Обязательный аргумент [`download()`](./methods.md#downloadoptions), когда нужно самостоятельно выбрать источник пакета.
@@ -88,6 +93,22 @@ const opts: SyncOptions = { channel: 'beta', updateMode: UpdateMode.IMMEDIATE };
 | `signature` | `string` | нет | Подпись при наличии. |
 | `verified` | `boolean` | да | Проверка хеша и, если требуется, подписи прошла. |
 | `metadata` | `Record<string, unknown>` | нет | Произвольные метаданные сервера: примечания, автор, номер сборки. |
+
+```typescript
+const current: BundleInfo = await NativeUpdate.current();
+// {
+//   bundleId: 'b_2026_04_18_a1f',
+//   version: '1.2.4',
+//   path: '/data/data/com.you.app/bundles/b_2026_04_18_a1f',
+//   downloadTime: 1745000000000,
+//   size: 4_521_633,
+//   status: 'ACTIVE',
+//   checksum: '7e1b…',
+//   signature: 'MEUC…',
+//   verified: true,
+//   metadata: { author: 'ci-bot', notes: 'Hotfix payment redirect' }
+// }
+```
 
 ## `DeleteOptions`
 

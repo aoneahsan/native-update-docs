@@ -107,8 +107,7 @@ npx cap run ios     # or: npx cap run android
 CLIは`native-update`パッケージに含まれ、手順1の後すぐに`npx native-update <command>`として実行できます。グローバルのコマンドが必要なら次を使います。
 
 ```bash
-yarn global add native-update
-# or: npm install -g native-update
+npm install -g native-update
 
 native-update --help
 ```

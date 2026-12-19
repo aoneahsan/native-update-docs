@@ -4,7 +4,7 @@ title: Безопасность — обзор
 description: Средства безопасности native-update — getSecurityInfo, SecurityConfig, закрепление TLS-ключей, подпись пакетов и коды UpdateErrorCode.
 keywords: [безопасность native-update, getSecurityInfo, SecurityConfig, закрепление сертификата, OTA]
 last_update:
-  date: 2026-05-11
+  date: 2026-12-20
   author: Native Update team
 ---
 
@@ -19,10 +19,10 @@ last_update:
 | Уровень | От чего защищает | Настройка |
 |---|---|---|
 | **Передача** — HTTPS и закрепление TLS-ключей | Перехват трафика, подмена DNS, враждебная сеть Wi-Fi | [`SecurityConfig.enforceHttps`](#enforcehttps), [`SecurityConfig.certificatePinning`](#certificatepinning) |
-| **Целостность пакета** — хеш | Повреждение, неполная загрузка, изменение файла | [`LiveUpdateConfig.checksumAlgorithm`](../live-update/config.md#checksumalgorithm) |
-| **Подлинность пакета** — подпись | Пакет, подписанный не вашим ключом | [`LiveUpdateConfig.requireSignature`](../live-update/config.md#requiresignature) и `publicKey` |
+| **Целостность пакета** — хеш | Расхождение скачанных байтов с контрольной суммой из метаданных обновления | [`LiveUpdateConfig.checksumAlgorithm`](../live-update/config.md#checksumalgorithm) |
+| **Подлинность пакета** — подпись | Проверка по ключу подписи, которому доверяет приложение | [`LiveUpdateConfig.requireSignature`](../live-update/config.md#requiresignature) и `publicKey` |
 
-Контрольная сумма подтверждает, что скачанные байты соответствуют заявленным сервером. Подпись подтверждает владение закрытым ключом; она не доказывает безопасность самого кода.
+Контрольная сумма выявляет расхождение с метаданными, полученными от сервера; сама по себе она не доказывает, кто выбрал эти байты. Если проверка подписи включена, действительная подпись связывает пакет с закрытым ключом, который соответствует доверенному открытому ключу приложения. Если ключом подписи управляет сервер, он тоже входит в эту границу доверия.
 
 ## Результат `getSecurityInfo()`
 
@@ -37,14 +37,25 @@ interface SecurityInfo {
 }
 ```
 
-Недорогой вызов возвращает активные настройки — для диагностики, наблюдения или проверки в тесте.
+Вызов показывает настройки безопасности, о которых сообщает плагин. Оценивая интеграцию, проверьте также фактические параметры инициализации и результат проверки на устройстве: сам по себе этот ответ не доказывает, что каждая загрузка была проверена.
 
 | Поле | Тип | Значение |
 |---|---|---|
 | `enforceHttps` | `boolean` | `true`, если HTTP-адреса отклоняются. |
 | `certificatePinning` | [`CertificatePinning`](./certificate-pinning.md) | Настройки закрепления; `enabled: false`, если выключено. |
-| `validateInputs` | `boolean` | Проверка данных с JavaScript-стороны; всегда `true` начиная с v2. |
-| `secureStorage` | `boolean` | Защищённое хранение конфигурации средствами ОС; всегда `true` начиная с v2, только для чтения. |
+| `validateInputs` | `boolean` | Сообщает о настройке проверки входных данных; сейчас по умолчанию `true`. Не гарантирует, что проверено каждое переданное значение. |
+| `secureStorage` | `boolean` | Сообщает о нативной возможности защищённого хранения. На Android вспомогательный класс шифрует значения ключом AES-GCM из AndroidKeyStore и сохраняет их в закрытых настройках приложения; на iOS используется Keychain. Это не значит, что через него проходит каждое значение состояния SDK. |
+
+```typescript
+const security = await NativeUpdate.getSecurityInfo();
+
+if (!security.enforceHttps) {
+  console.warn('[security] HTTPS not enforced — production should set enforceHttps: true');
+}
+if (!security.certificatePinning.enabled) {
+  console.info('[security] Certificate pinning not configured');
+}
+```
 
 ## `SecurityConfig`
 
@@ -64,47 +75,60 @@ interface SecurityConfig {
 
 Тип `boolean`, по умолчанию `true`. URL сервера, пакета и патча должны использовать HTTPS. Значение `false` отклоняется; для разработки используйте доверенный локальный TLS-сервер или туннель.
 
+```typescript
+security: { enforceHttps: true }
+```
+
 ### `certificatePinning`
 
 Тип [`CertificatePinning`](./certificate-pinning.md), по умолчанию `{ enabled: false, pins: [] }`. При `enabled: true` нативный SDK сравнивает SPKI-хеши открытых ключей проверенной TLS-цепочки в формате `sha256/<base64>` с `pins`. Получение и смена ключей описаны [отдельно](./certificate-pinning.md).
 
 ### `validateInputs`
 
-Тип `boolean`, по умолчанию `true`. Начиная с v2 всегда включено; `false` игнорируется. На границе JavaScript и нативного кода проверяются URL, пределы размера, обход путей внутри архива и формат JSON.
+Тип `boolean`, по умолчанию `true`. Нативный менеджер безопасности проверяет URL и пути, а при обработке пакета проверяются записи архива и пределы размера. Сейчас `getSecurityInfo()` возвращает для этого поля `true`; проверьте именно тот путь данных, на который полагаетесь, а не считайте этот флаг доказательством проверки каждого аргумента моста.
 
 ### `secureStorage` *(устарело)*
 
-Тип `boolean`, всегда `true` с v2; `false` игнорируется. На Android используется `EncryptedSharedPreferences` с Android Keystore, на iOS — Keychain, а на вебе чувствительные поля хранятся только во время работы и не записываются в localStorage.
+Тип `boolean`, всегда `true`; поле устарело с v2, значение `false` игнорируется. Отключить нативное защищённое хранение этой настройкой нельзя:
+
+- **Android:** значения, записанные через вспомогательный класс, шифруются AES-GCM с ключом AndroidKeyStore и хранятся в закрытых `SharedPreferences`.
+- **iOS:** значения, записанные через вспомогательный класс, хранятся в Keychain; несекретное состояние пакетов плагин также хранит в `UserDefaults`.
+- **Веб:** настройки и хранилище самого приложения проверяйте отдельно; этот нативный флаг не описывает хранение в браузере.
 
 ### `logSecurityEvents`
 
-Тип `boolean`, по умолчанию `false`. При включении SDK структурированно записывает отклонённые URL, ошибки подписи, закрепления ключа и проверки входных данных. Подключите существующий журнал через `enableLogging` в `PluginInitConfig`.
+Тип `boolean`, по умолчанию `false`. При включении нативные менеджеры безопасности могут выводить локальную диагностику для поддерживаемых ошибок проверки. Флаг не отправляет данные в вашу систему мониторинга и не гарантирует событие для каждого сбоя безопасности. Не допускайте попадания API-ключей и секретов пакетов в журналы.
 
 ## Рекомендуемая рабочая настройка
 
 ```typescript
 const security: SecurityConfig = {
   enforceHttps: true,
-  certificatePinning: {
-    enabled: true,
-    pins: [
-      { hostname: 'updates.yourdomain.com', sha256: [import.meta.env.VITE_UPDATE_TLS_PIN_CURRENT, import.meta.env.VITE_UPDATE_TLS_PIN_BACKUP] },
-    ],
-  },
-  validateInputs: true,
-  logSecurityEvents: true,
+  certificatePinning: { enabled: false, pins: [] },
+  validateInputs: true,         // always; explicitly stated for clarity
+  logSecurityEvents: false,
 };
 ```
 
-В `LiveUpdateConfig` также задайте `requireSignature: true`, `checksumAlgorithm: ChecksumAlgorithm.SHA256`, `publicKey` и разрешённые `allowedHosts`.
+А в `LiveUpdateConfig`:
+
+```typescript
+liveUpdate: {
+  // ...
+  requireSignature: true,                   // refuse unsigned bundles
+  checksumAlgorithm: ChecksumAlgorithm.SHA256,
+  publicKey: import.meta.env.VITE_NATIVE_UPDATE_PUBLIC_KEY,
+  allowedHosts: ['updates.yourdomain.com'], // belt + braces
+}
+```
 
 ## Угрозы и защиты
 
 | Угроза | Защита |
 |---|---|
-| Перехват загрузки | `enforceHttps` и закрепление TLS-ключей. |
-| Поддельный сертификат от скомпрометированного центра | Закрепление ключа. |
-| Злоумышленный пакет с сервера | Проверка подписи при `requireSignature: true`. |
+| Перехват загрузки | HTTPS; закрепление TLS-ключей — по желанию, если вы можете безопасно управлять их сменой. |
+| Поддельный сертификат от скомпрометированного центра | Правильно настроенное закрепление сужает набор принимаемых TLS-ключей. |
+| Скомпрометированный сервер отправляет вредоносный пакет в один из каналов | Проверка пакета, подписанного вами, может его отклонить, если ключ подписи хранится вне этого сервера; подпись, которой управляет сервер, такого разделения не даёт. |
 | Повреждение или неполная загрузка | Проверка хеша. |
 | Обход пути в ZIP | Очистка путей архива; ошибка `PATH_TRAVERSAL`. |
 | Превышен допустимый размер | `maxBundleSize`; ошибка `SIZE_LIMIT_EXCEEDED`. |

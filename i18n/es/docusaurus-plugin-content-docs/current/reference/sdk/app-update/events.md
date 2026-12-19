@@ -144,3 +144,9 @@ Llame a `await handle.remove()` para quitar un listener. `await NativeUpdate.rem
 <div className="nu-author-card">
 Referencia comprobada con <code>src/definitions.ts</code> del plugin a fecha de <strong>2026-05-10</strong>. Documentación del equipo de Native Update.
 </div>
+
+```typescript
+await handle.remove();
+// o, para quitar todos los listeners del plugin:
+await NativeUpdate.removeAllListeners();
+```

@@ -47,7 +47,7 @@ Après validation du fichier signé, un travail de publication doté de `NATIVE_
 
 ```bash
 npx native-update deploy ./update-bundles/bundle-1.0.1-*.signed.zip \
-  --app com.yourcompany.yourapp --version 1.0.1 --channel test --wait
+  --app 550e8400-e29b-41d4-a716-446655440000 --version 1.0.1 --channel test --wait
 ```
 
 Installez un binaire de test qui approuve la clé publique de signature. Sur appareil, exécutez explicitement `checkForUpdate()`, `downloadUpdate()` et `applyUpdate()`, puis appelez `notifyAppReady()` après le rendu du nouveau bundle. Confirmez la version installée et l’enregistrement d’installation côté serveur. Un travail CI réussi ou un simple `sync()` ne prouvent pas l’installation.

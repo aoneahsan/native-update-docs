@@ -4,7 +4,7 @@ title: iOS الأصلي (Swift)
 description: تحديثات ملفات موقّعة عبر الهواء مع التراجع والحد الأدنى للإصدار لتطبيقات iOS الأصلية المكتوبة بـSwift وSwiftUI، عبر حزمة Swift NativeUpdateSDK.
 keywords: [native ios ota, swift asset updates, swiftui over the air update, ios minimum version, NativeUpdateSDK]
 last_update:
-  date: 2026-12-18
+  date: 2026-12-20
   author: Native Update team
 ---
 
@@ -103,7 +103,7 @@ npx native-update deploy ./bundle.signed.zip --app 550e8400-e29b-41d4-a716-44665
 - **القرص:** تُحفظ الحزم في Application Support وتُستثنى من النسخ الاحتياطي. بعد تشغيل سليم لا يبقى إلا الحزمة النشطة وهدف التراجع وتنزيل مُجهّز.
 - **التنزيلات الجزئية:** إذا كان الخادم ما زال يحتفظ بإصدار الجهاز الحالي، ينزّل ترقيع `NUDELTA/1` صغيرًا ويبني الحزمة الجديدة من الحالية، ثم يفحصها كتنزيل كامل. ويعود إلى التنزيل الكامل عند أي مشكلة.
 
-## الحد الأدنى للإصدار
+## الحد الأدنى للإصدار {#update-floor}
 
 تقرأ `UpdateFloor.check(.coldStart)` عند الإقلاع و`UpdateFloor.check(.resume)` عند العودة إلى التطبيق أدنى إصدار تسمح به على iOS. تحته يجرّب التطبيق أولًا تحديث ملفاته، ثم يعرض إشعارك لعدد من مرات التشغيل، ثم يبلّغ عن الجهاز؛ وفي وضع الحظر يمنع الاستخدام. يرسم تطبيقك الإشعار وشاشة الحظر، وتفتح `UpdateFloor.updateNow()` صفحة App Store.
 

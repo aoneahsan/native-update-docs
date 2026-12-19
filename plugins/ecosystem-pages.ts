@@ -2,9 +2,9 @@ import { readFileSync } from 'node:fs';
 import { stat } from 'node:fs/promises';
 import path from 'node:path';
 import type { LoadContext, Plugin } from '@docusaurus/types';
-import { JOURNEY } from '../src/data/journey';
-import { generatedModule } from './site-pages';
-import { wordsVcs } from './words-vcs';
+import { JOURNEY } from '../src/data/journey.ts';
+import { generatedModule } from './site-pages.ts';
+import { wordsVcs } from './words-vcs.ts';
 
 /**
  * "More from Zaions" and `/about-developer` on this docs site (aoneahsan-cccs-ecosystem-showcase, -about-developer).

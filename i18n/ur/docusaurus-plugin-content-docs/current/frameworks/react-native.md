@@ -4,7 +4,7 @@ title: "React Native"
 description: "native-update-react-native کے ساتھ React Native 0.80+ ایپس میں دستخط شدہ JavaScript بنڈل OTA اپ ڈیٹس اور خرابی پر واپسی، نیز Google Play کی in-app update اور review سہولتیں۔"
 keywords: [react native ota, react native code push alternative, react native bundle update, hermes ota update, native-update-react-native]
 last_update:
-  date: 2026-12-18
+  date: 2026-12-20
   author: Native Update team
 ---
 
@@ -112,6 +112,44 @@ npx native-update deploy ./out --app 550e8400-e29b-41d4-a716-446655440000 --vers
 `--min-native` میں وہ ایپ ورژن دیں جس کے لیے بنڈل بنایا گیا تھا۔ JavaScript بنڈل صرف اپنی binary کے native modules کال کر سکتا ہے؛ native code شامل یا تبدیل کرنے والی ریلیز اسٹور سے جاری ہوگی۔
 
 iOS کے لیے `--platform ios --bundle-output out/main.jsbundle` سے بنڈل بنائیں اور `node_modules/hermes-compiler/hermesc/osx-bin/hermesc` سے compile کریں۔ Hermes بنڈل صرف اسی پلیٹ فارم پر چلتا ہے جس کے لیے بنا ہو، اس لیے ہر پلیٹ فارم کو اپنی Native Update ایپ (اپنی `nu_app_` key) دیں اور ہر پلیٹ فارم کا بنڈل اسی کی ایپ پر deploy کریں۔
+
+## کم از کم ورژن {#update-floor}
+
+Native Update میں ایپ کا کم از کم ورژن مقرر کریں۔ اس سے پرانا ورژن چلانے والی ڈیوائس پہلے خود کو اپ ڈیٹ کرنے کی کوشش کرتی ہے، پھر صارف کو بتاتی ہے، اور بلاک موڈ میں پوری اسکرین کے بلاک پر رک جاتی ہے۔
+
+```ts
+import { AppState } from 'react-native';
+import * as NativeUpdate from 'native-update-react-native';
+
+async function checkFloor(trigger: NativeUpdate.UpdateFloorTrigger) {
+  const floor = await NativeUpdate.checkUpdateFloor(trigger);
+  if (floor.verdict === 'block') showUpdateBlock();
+  else if (floor.verdict === 'notice' && !floor.noticeDismissed) showUpdateNotice(floor.startsLeft);
+}
+
+// In the root component: once the first screen has rendered, then every time the app comes back. Never on a timer.
+useEffect(() => {
+  void checkFloor('cold-start');
+  const sub = AppState.addEventListener('change', (state) => {
+    if (state === 'active') void checkFloor('resume');
+  });
+  return () => sub.remove();
+}, []);
+
+await NativeUpdate.dismissUpdateFloorNotice(); // the notice's close button
+await NativeUpdate.updateFloorNow();           // Update Now
+```
+
+کم از کم ورژن سے نیچے:
+
+1. ڈیوائس پہلے خود کو اپ ڈیٹ کرتی ہے: Android پر Play کی فوری اپ ڈیٹ، پھر اگلے اسٹارٹ کے لیے دستخط شدہ بنڈل۔ اس پہلی بار میں نتیجہ زیادہ سے زیادہ 10 منٹ تک `'wait'` رہتا ہے (کم از کم ورژن میں مقرر پہلی بار کا انتظار)، اس لیے آپ کی ایپ ابھی کچھ نہیں دکھاتی۔ `floor.waitUntil` پر یا اگلی بار ایپ پر واپسی پر `NativeUpdate.updateFloorStatus()` دوبارہ کال کریں؛ اس سے کوئی درخواست نہیں بھیجی جاتی۔
+2. بعد کا ہر کولڈ اسٹارٹ باقی اسٹارٹس کے ساتھ آپ کی اطلاع دکھاتا ہے۔ ایپ پر واپسی کبھی اسٹارٹ نہیں گنی جاتی، اور نہ ہی `restart()` سے ہونے والا دوبارہ آغاز (iOS پر یہ اسی پروسیس میں React کو دوبارہ لوڈ کرتا ہے)۔
+3. ان میں سے تیسرے اسٹارٹ پر (1 سے 50 تک مقرر ہو سکتے ہیں) ڈیوائس اپنے اپ ڈیٹ لاگ کے ساتھ Native Update کو اٹکنے کی ایک رپورٹ بھیجتی ہے۔ بلاک موڈ میں آپ کی ایپ تب سے بلاک اسکرین دکھاتی ہے؛ نگرانی موڈ میں، جو ڈیفالٹ ہے، اطلاع برقرار رہتی ہے۔
+4. کم از کم ورژن تک پہنچنے والی ڈیوائس بحالی کا ایک سگنل بھیجتی ہے۔
+
+اطلاع اور بلاک آپ کی ایپ کی اپنی اسکرینیں ہیں، آپ کے الفاظ میں: SDK کچھ نہیں بناتا۔ “ابھی اپ ڈیٹ کریں” کم از کم ورژن میں دیا گیا اسٹور کا لنک، وہاں دیا گیا کوئی اور HTTPS لنک، یا اس ایپ کا اپنا Play یا App Store صفحہ کھولتا ہے۔ آف لائن ہونے پر نہ کوئی اسٹارٹ گنا جاتا ہے، نہ کوئی رپورٹ بھیجی جاتی ہے؛ ڈیوائس آخری بار پڑھے گئے کم از کم ورژن پر قائم رہتی ہے۔ رپورٹ میں ورژن، OS، ڈیوائس ماڈل، نیٹ ورک کی قسم اور اپ ڈیٹ لاگ ہوتے ہیں، SDK کے بنائے ہوئے ایک بے ترتیب انسٹال ID کے ساتھ، اور کچھ بھی ذاتی نہیں۔ `checkUpdateFloor(trigger, { storeUpdate: false })` یا `{ otaUpdate: false }` خود کو اپ ڈیٹ کرنے کا وہ مرحلہ چھوڑ دیتا ہے۔
+
+مزید: [کم از کم ورژن مقرر کریں](/how-to/set-an-update-floor)۔
 
 ## کیا یقینی بنایا جاتا ہے
 

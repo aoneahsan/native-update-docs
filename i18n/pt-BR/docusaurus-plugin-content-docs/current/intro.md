@@ -73,6 +73,8 @@ Sim. O CodePush usava o mesmo modelo de baixar, verificar e trocar um pacote Jav
 
 A versão principal atual (`v5.x`) exige Capacitor 9. A dependência `@capacitor/core` em `package.json` é `^9.0.0`. Para versões anteriores do Capacitor, use uma versão principal compatível do Native Update até poder atualizar o aplicativo nativo. Para Capacitor 8, use `native-update@^4.4.7` (tag npm `capacitor8`).
 
+O native-update 4.x (Capacitor 8) recebe somente correções de segurança até 14 de fevereiro de 2027. Depois disso, não haverá novas versões; use o native-update 5 com o Capacitor 9.
+
 ### Quanto custa?
 
 O pacote npm pode ser instalado e usado gratuitamente nos aplicativos que você cria, conforme a Native Update License. O [serviço hospedado](https://nativeupdate.aoneahsan.com) oferece um plano Free e planos pagos publicados na página de preços. Você também pode usar um servidor próprio que implemente o contrato documentado; a troca exige uma mudança de configuração.

@@ -39,6 +39,7 @@ Native Update is made by the Native Update team at Zaions (https://zaions.com), 
 - [Manage release channels](https://nativeupdate-docs.aoneahsan.com/how-to/manage-channels/): production, staging, beta, canary cohorts.
 - [Rotate signing keys without breaking active bundles](https://nativeupdate-docs.aoneahsan.com/how-to/rotate-signing-keys/): scheduled multi-key transition + emergency revoke path.
 - [Roll back a bad bundle](https://nativeupdate-docs.aoneahsan.com/how-to/roll-back-bundle/): three-layer strategy from automatic crash-rollback to explicit per-device rollback.
+- [Set an update floor](https://nativeupdate-docs.aoneahsan.com/how-to/set-an-update-floor/): the lowest version each platform of your app still accepts.
 - [Migrate from CodePush](https://nativeupdate-docs.aoneahsan.com/how-to/migrate-from-codepush/): concept mapping plus side-by-side migration.
 - [Integrate with CI/CD (GitHub Actions)](https://nativeupdate-docs.aoneahsan.com/how-to/ci-cd-github-actions/): production workflow with secret management.
 - [Test bundles in development](https://nativeupdate-docs.aoneahsan.com/how-to/test-bundles-locally/): three local-test loops in increasing fidelity.

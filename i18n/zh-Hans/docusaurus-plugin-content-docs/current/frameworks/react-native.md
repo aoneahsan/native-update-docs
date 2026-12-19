@@ -4,7 +4,7 @@ title: React Native
 description: 面向 React Native 0.80+ 应用，通过 native-update-react-native 提供带签名和回滚的 JavaScript 更新包，以及 Google Play 应用内更新与评价。
 keywords: [react native ota, react native code push 替代方案, react native 更新包, hermes ota 更新, native-update-react-native]
 last_update:
-  date: 2026-12-18
+  date: 2026-12-20
   author: Native Update team
 ---
 
@@ -113,6 +113,44 @@ npx native-update deploy ./out --app 550e8400-e29b-41d4-a716-446655440000 --vers
 将 `--min-native` 设为构建此包所针对的应用版本。JavaScript 只能调用二进制文件已有的原生模块，因此增加或修改原生代码时，必须通过应用商店发布新版本。
 
 iOS 上用 `--platform ios --bundle-output out/main.jsbundle` 生成包，再用 `node_modules/hermes-compiler/hermesc/osx-bin/hermesc` 编译。Hermes 包只能在构建它的平台上运行，所以请为每个平台建立单独的 Native Update 应用（各用自己的 `nu_app_` 密钥），并把各平台的包部署到对应的应用。
+
+## 最低版本 {#update-floor}
+
+在 Native Update 中为应用设置最低版本。运行更旧版本的设备会先尝试自行更新，再提示使用者；在拦截模式下，它会停在一个全屏拦截界面。
+
+```ts
+import { AppState } from 'react-native';
+import * as NativeUpdate from 'native-update-react-native';
+
+async function checkFloor(trigger: NativeUpdate.UpdateFloorTrigger) {
+  const floor = await NativeUpdate.checkUpdateFloor(trigger);
+  if (floor.verdict === 'block') showUpdateBlock();
+  else if (floor.verdict === 'notice' && !floor.noticeDismissed) showUpdateNotice(floor.startsLeft);
+}
+
+// In the root component: once the first screen has rendered, then every time the app comes back. Never on a timer.
+useEffect(() => {
+  void checkFloor('cold-start');
+  const sub = AppState.addEventListener('change', (state) => {
+    if (state === 'active') void checkFloor('resume');
+  });
+  return () => sub.remove();
+}, []);
+
+await NativeUpdate.dismissUpdateFloorNotice(); // the notice's close button
+await NativeUpdate.updateFloorNow();           // Update Now
+```
+
+低于最低版本时：
+
+1. 设备先自行更新：Android 上使用 Play 的即时更新，然后准备一个已签名的更新包供下次启动使用。在这次首次运行中，判断结果最多在 10 分钟内为 `'wait'`（最低版本设置中的首次运行等待时间），因此您的应用暂时不显示任何内容。请在 `floor.waitUntil` 到达时或下次返回应用时再次调用 `NativeUpdate.updateFloorStatus()`；它不会发出请求。
+2. 之后的每次冷启动都会显示您的提示以及剩余的启动次数。返回应用不计为一次启动，`restart()` 引起的重新启动也不计入（在 iOS 上，它在同一进程内重新加载 React）。
+3. 到第三次这样的启动时（可设置为 1 到 50 次），设备会向 Native Update 发送一份未达标报告，附带更新日志。在拦截模式下，您的应用从此显示拦截界面；在默认的观察模式下，提示会保留。
+4. 达到最低版本的设备会发送一次恢复信号。
+
+提示和拦截界面属于您的应用，使用您的文字：SDK 不绘制任何内容。“立即更新”会打开最低版本设置中的商店链接、其中提供的其他 HTTPS 链接，或本应用自己的 Play 或 App Store 页面。离线时不计启动次数，也不发送报告；设备沿用上次读取到的最低版本。报告包含版本、操作系统、设备型号、网络类型和更新日志，使用 SDK 生成的随机安装 ID，不含任何个人信息。`checkUpdateFloor(trigger, { storeUpdate: false })` 或 `{ otaUpdate: false }` 会跳过相应的自行更新步骤。
+
+更多信息：[设置最低版本](/how-to/set-an-update-floor)。
 
 ## 提供的保障
 

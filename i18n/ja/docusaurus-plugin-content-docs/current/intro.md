@@ -77,6 +77,8 @@ flowchart LR
 
 現在のメジャーバージョン（`v5.x`）にはCapacitor 9が必要です。`package.json`のプラグインのピア依存は`@capacitor/core ^9.0.0`です。v5はそれ以前のメジャーバージョンに対応しません。アプリのネイティブシェルをアップグレードするまでは、対応する以前のNative Updateメジャーバージョンを使ってください。Capacitor 8 では `native-update@^4.4.7` を使用してください（npm タグは `capacitor8`）。
 
+native-update 4.x（Capacitor 8）に提供されるのは、2027年2月14日までのセキュリティ修正だけです。それ以降のリリースはありません。Capacitor 9 と native-update 5 をご利用ください。
+
 ### 料金は？
 
 npmパッケージはNative Update Licenseの下で、自分で作るアプリへ無料でインストール・利用できます。[nativeupdate.aoneahsan.com](https://nativeupdate.aoneahsan.com)のホスト型サービスにはFreeと有料プランがあり、料金ページに掲載されています。公開契約を実装した独自サーバーを指定することもでき、切り替えは設定1つです。

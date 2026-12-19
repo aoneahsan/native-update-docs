@@ -59,9 +59,10 @@ const info: AppUpdateInfo = await NativeUpdate.getAppUpdateInfo();
 function chooseFlow(info: AppUpdateInfo, platform: 'ios' | 'android' | 'web') {
   if (!info.updateAvailable) return 'none';
   if (platform !== 'android') return 'open-store';                     // iOS / web fallback
-  if (info.updatePriority >= 5 && info.immediateUpdateAllowed) return 'immediate';
-  if (info.updatePriority >= 3 && info.flexibleUpdateAllowed) return 'flexible-modal';
-  if (info.updatePriority >= 1 && info.flexibleUpdateAllowed) return 'flexible-banner';
+  const priority = info.updatePriority ?? 0;
+  if (priority >= 5 && info.immediateUpdateAllowed) return 'immediate';
+  if (priority >= 3 && info.flexibleUpdateAllowed) return 'flexible-modal';
+  if (priority >= 1 && info.flexibleUpdateAllowed) return 'flexible-banner';
   return 'open-store';
 }
 ```

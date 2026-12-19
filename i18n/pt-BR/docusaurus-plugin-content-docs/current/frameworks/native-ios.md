@@ -4,7 +4,7 @@ title: iOS nativo (Swift)
 description: Atualizações de arquivos assinadas pelo ar, com reversão e versão mínima, para apps iOS nativos em Swift e SwiftUI com o pacote Swift NativeUpdateSDK.
 keywords: [native ios ota, swift asset updates, swiftui over the air update, ios minimum version, NativeUpdateSDK]
 last_update:
-  date: 2026-12-18
+  date: 2026-12-20
   author: Native Update team
 ---
 
@@ -103,7 +103,7 @@ npx native-update deploy ./bundle.signed.zip --app 550e8400-e29b-41d4-a716-44665
 - **Disco:** os pacotes ficam em Application Support, fora dos backups. Depois de uma inicialização saudável, só ficam o pacote ativo, o destino da reversão e um download preparado.
 - **Downloads delta:** se o servidor ainda guarda a versão do dispositivo, ele baixa um pequeno patch `NUDELTA/1`, reconstrói o pacote novo a partir do atual e o verifica como um download completo. Qualquer problema leva ao download completo.
 
-## Versão mínima
+## Versão mínima {#update-floor}
 
 `UpdateFloor.check(.coldStart)` na abertura e `UpdateFloor.check(.resume)` quando o app volta leem a versão mais baixa que você aceita no iOS. Abaixo dela, o app tenta primeiro a própria atualização de arquivos, depois mostra o seu aviso por algumas inicializações e então informa o dispositivo; no modo bloqueio, ele bloqueia. O seu app desenha o aviso e o bloqueio; `UpdateFloor.updateNow()` abre a página da App Store.
 

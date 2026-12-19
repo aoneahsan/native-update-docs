@@ -663,8 +663,6 @@ O comportamento em execução para consumidores ESM não mudou.
 
 ### Adicionado
 
-### Adicionado
-
 - Lançamento inicial do plugin Capacitor Native Update.
 - Recursos de atualização Live/OTA:
   - Download e gerenciamento de pacotes.

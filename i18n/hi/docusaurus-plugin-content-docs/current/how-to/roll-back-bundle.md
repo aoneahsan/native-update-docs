@@ -4,7 +4,7 @@ title: खराब बंडल वापस लें
 description: खराब OTA रिलीज़ की नई डिलीवरी रोकें और प्रभावित डिवाइस लौटाएँ। असफल शुरुआत पर अपने आप रोलबैक, डिलीवरी रोकना और ऐप के मूल बंडल पर रीसेट करना समझें।
 keywords: [native-update rollback, ota rollback, capacitor revert bundle, native-update bad release, rollout percentage rollback]
 last_update:
-  date: 2026-05-11
+  date: 2026-12-20
   author: Native Update team
 ---
 
@@ -113,6 +113,7 @@ curl https://your-backend.example.com/api/v1/updates/check \
 ## संबंधित पेज
 
 - [SDK Reference → Live Update → Methods → reset](/reference/sdk/live-update/methods#reset) — ऐप के साथ आया बंडल लौटाएँ।
+- [न्यूनतम वर्शन तय करें](./set-an-update-floor.md)
 - [रिलीज़ चैनल सँभालें](./manage-channels.md) — एक समूह की डिलीवरी दूसरों को प्रभावित किए बिना रोकें।
 
 ## रखरखाव

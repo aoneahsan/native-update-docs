@@ -73,6 +73,8 @@ flowchart LR
 
 वर्तमान प्रमुख संस्करण (`v5.x`) को Capacitor 9 चाहिए। `package.json` में `@capacitor/core` peer dependency `^9.0.0` है। पुराने Capacitor के लिए Native Update का संगत पुराना प्रमुख संस्करण उपयोग करें, जब तक ऐप की मूल परत अपग्रेड न हो। Capacitor 8 के लिए `native-update@^4.4.7` उपयोग करें (npm टैग `capacitor8`)।
 
+native-update 4.x (Capacitor 8) को केवल 14 फ़रवरी 2027 तक सुरक्षा सुधार मिलेंगे। उसके बाद कोई रिलीज़ नहीं आएगी; Capacitor 9 के साथ native-update 5 इस्तेमाल करें।
+
 ### मूल्य क्या है?
 
 Native Update License के तहत npm पैकेज अपने बनाए ऐप में बिना शुल्क इंस्टॉल और उपयोग किया जा सकता है। [होस्टेड सेवा](https://nativeupdate.aoneahsan.com) में Free और मूल्य पन्ने पर दिए सशुल्क प्लान हैं। दस्तावेज़ित अनुबंध लागू करने वाला अपना सर्वर भी जोड़ा जा सकता है; बदलने के लिए एक configuration मान बदलें।

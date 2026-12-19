@@ -130,28 +130,21 @@ void installAvailableUpdate();
 
 ```bash
 # 1. Generate a signing keypair once — keep the private key OUT of git
-npx native-update keys generate --algorithm RSA --bits 2048
+npx native-update keys generate --type rsa --size 4096 --output ~/.secrets/native-update/my-app
 
 # 2. Build a signed bundle from your built web output
-npx native-update bundle create \
-  --source ./dist \
-  --output ./bundles/v1.0.1.zip \
-  --version 1.0.1 \
-  --channel production
+npx native-update bundle create ./dist --version 1.0.1 --channel production
 
-npx native-update bundle sign \
-  --bundle ./bundles/v1.0.1.zip \
-  --key ./private.pem \
-  --algorithm SHA-256
+npx native-update bundle sign ./update-bundles/bundle-1.0.1-*.zip \
+  --key ~/.secrets/native-update/my-app/private-*.pem
 
-# 3. Upload to your server
-#    - If hosted service: upload it in the dashboard at https://nativeupdate.aoneahsan.com/dashboard
-#    - If your own backend: POST the file + signature to your /v1/bundles endpoint
+# 3. Verify the signed copy locally
+npx native-update bundle verify ./update-bundles/bundle-1.0.1-*.signed.zip \
+  --key ~/.secrets/native-update/my-app/public-*.pem
 
-# 4. (Optional) Verify the bundle locally
-npx native-update bundle verify \
-  --bundle ./bundles/v1.0.1.zip \
-  --public-key ./public.pem
+# 4. Publish through the hosted service
+npx native-update deploy ./update-bundles/bundle-1.0.1-*.signed.zip \
+  --app 550e8400-e29b-41d4-a716-446655440000 --version 1.0.1 --channel production --wait
 ```
 
 コマンドの全一覧は[CLIリファレンス](/reference/cli/overview)にあります。

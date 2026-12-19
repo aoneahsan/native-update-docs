@@ -4,7 +4,7 @@ title: Flutter
 description: 通过 pub.dev 的 native_update 包，为 Flutter 应用提供带签名与回滚的 OTA 资源更新、侧载 Android 构建的 Dart 代码更新，以及 Google Play 应用内更新与评价。
 keywords: [flutter ota, flutter 资源更新, flutter code push, flutter dart 代码更新, flutter 应用内更新, native_update pub.dev]
 last_update:
-  date: 2026-12-18
+  date: 2026-12-20
   author: Native Update team
 ---
 
@@ -115,6 +115,39 @@ npx native-update deploy patch.zip --app 550e8400-e29b-41d4-a716-446655440000 --
 - **完整程序，而非差异包。**补丁包含全部已编译 Dart 代码。安装任何 APK 都会停用它，即使 `versionCode` 和 `versionName` 未变；补丁不会超出其目标 APK 的生命周期。
 - **与资源包相同的检查。**引擎启动前验证 SHA-256 和 RSA-SHA256；连续两次启动未调用 `notifyAppReady()` 后回滚；回滚版本不会再次提供给该设备。
 - `NativeUpdate.codeUpdatesActive()` 可判断当前 Dart 代码是否来自补丁。
+
+## 最低版本 {#update-floor}
+
+在 Native Update 中为应用设置最低版本。运行更旧版本的设备会先尝试自行更新，再提示使用者；在拦截模式下，它会停在一个全屏拦截界面。在 Android 和 iOS 上的行为相同。
+
+```dart
+Future<void> checkFloor(UpdateFloorTrigger trigger) async {
+  final floor = await NativeUpdate.checkUpdateFloor(trigger);
+  if (floor.verdict == UpdateFloorVerdict.block) {
+    showUpdateBlock();
+  } else if (floor.verdict == UpdateFloorVerdict.notice && !floor.noticeDismissed) {
+    showUpdateNotice(floor.startsLeft);
+  }
+}
+
+// In the root widget's initState: the first frame of a cold start, then every resume. Never on a timer.
+WidgetsBinding.instance.addPostFrameCallback((_) => checkFloor(UpdateFloorTrigger.coldStart));
+_lifecycle = AppLifecycleListener(onResume: () => checkFloor(UpdateFloorTrigger.resume));
+
+await NativeUpdate.dismissUpdateFloorNotice(); // the notice's close button
+await NativeUpdate.updateFloorNow();           // Update Now
+```
+
+低于最低版本时：
+
+1. 设备先自行更新：Android 上使用 Play 的即时更新，然后准备一个已签名的更新包供下次启动使用。在这次首次运行中，判断结果最多在 10 分钟内为 `wait`（最低版本设置中的首次运行等待时间），因此您的应用暂时不显示任何内容。请在 `floor.waitUntil` 到达时或下次返回应用时再次调用 `NativeUpdate.updateFloorStatus()`；它不会发出请求。
+2. 之后的每次冷启动都会显示您的提示以及剩余的启动次数。返回应用不计为一次启动。
+3. 到第三次这样的启动时（可设置为 1 到 50 次），设备会向 Native Update 发送一份未达标报告，附带更新日志。在拦截模式下，您的应用从此显示拦截界面；在默认的观察模式下，提示会保留。
+4. 达到最低版本的设备会发送一次恢复信号。
+
+提示和拦截界面属于您的应用，使用您的文字：SDK 不绘制任何内容。“立即更新”会打开最低版本设置中的商店链接、其中提供的其他 HTTPS 链接，或本应用自己的 Play 或 App Store 页面。离线时不计启动次数，也不发送报告；设备沿用上次读取到的最低版本。报告包含版本、操作系统、设备型号、网络类型和更新日志，使用 SDK 生成的随机安装 ID，不含任何个人信息。`checkUpdateFloor(trigger, storeUpdate: false)` 或 `otaUpdate: false` 会跳过相应的自行更新步骤。
+
+更多信息：[设置最低版本](/how-to/set-an-update-floor)。
 
 ## 提供的保障
 

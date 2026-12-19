@@ -4,7 +4,7 @@ title: Flutter
 description: pub.devのnative_updateパッケージを使うFlutterアプリ向け。署名付きアセットのOTA更新とロールバック、サイドロードしたAndroidビルドのDartコード更新、Google Playのアプリ内更新とレビューに対応します。
 keywords: [Flutter OTA, Flutterアセット更新, Flutterコードプッシュ, Flutter Dartコード更新, Flutterアプリ内更新, native_update pub.dev]
 last_update:
-  date: 2026-12-18
+  date: 2026-12-20
   author: Native Update team
 ---
 
@@ -82,7 +82,7 @@ switch (result) {
 
 ```bash
 npx native-update bundle sign ./bundle.zip --key ./private.pem
-npx native-update deploy ./bundle.zip --app 550e8400-e29b-41d4-a716-446655440000 --version 1.0.1 --payload-type assets --wait
+npx native-update deploy ./bundle.signed.zip --app 550e8400-e29b-41d4-a716-446655440000 --version 1.0.1 --payload-type assets --wait
 ```
 
 ## Dartコード更新（サイドロードしたAndroidビルド） {#dart-code-updates-sideloaded-android-builds}
@@ -114,6 +114,39 @@ npx native-update deploy patch.zip --app 550e8400-e29b-41d4-a716-446655440000 --
 - **差分ではなくプログラム全体。** パッチにはコンパイル済みDartコードがすべて含まれます。どのAPKのインストールでも、`versionCode`と`versionName`が同じ場合も、以前のパッチは使われなくなります。パッチは元になったAPKより長く残りません。
 - **アセットバンドルと同じ検証。** エンジン起動前にSHA-256とRSA-SHA256を検証し、`notifyAppReady()`が呼ばれない起動が2回続くと戻します。失敗したバージョンをその端末に再提示しません。
 - `NativeUpdate.codeUpdatesActive()`で、現在実行中のDartコードがパッチ由来かどうかを確認できます。
+
+## 最低バージョン {#update-floor}
+
+Native Update でアプリの最低バージョンを設定します。それより古いバージョンの端末は、まず自身の更新を試し、次に利用者へ知らせ、ブロックモードでは全画面のブロック表示で停止します。Android でも iOS でも同じように動作します。
+
+```dart
+Future<void> checkFloor(UpdateFloorTrigger trigger) async {
+  final floor = await NativeUpdate.checkUpdateFloor(trigger);
+  if (floor.verdict == UpdateFloorVerdict.block) {
+    showUpdateBlock();
+  } else if (floor.verdict == UpdateFloorVerdict.notice && !floor.noticeDismissed) {
+    showUpdateNotice(floor.startsLeft);
+  }
+}
+
+// In the root widget's initState: the first frame of a cold start, then every resume. Never on a timer.
+WidgetsBinding.instance.addPostFrameCallback((_) => checkFloor(UpdateFloorTrigger.coldStart));
+_lifecycle = AppLifecycleListener(onResume: () => checkFloor(UpdateFloorTrigger.resume));
+
+await NativeUpdate.dismissUpdateFloorNotice(); // the notice's close button
+await NativeUpdate.updateFloorNow();           // Update Now
+```
+
+最低バージョンを下回ると、次のように動作します。
+
+1. 端末がまず自身を更新します。Android では Play の即時更新を実行し、続いて次回の起動用に署名済みバンドルを用意します。この初回の実行では、判定が最大 10 分間 `wait` になります（最低バージョンに設定した初回の待ち時間）。その間、アプリはまだ何も表示しません。`floor.waitUntil` の時刻か、次にアプリへ戻ったときに、もう一度 `NativeUpdate.updateFloorStatus()` を呼び出してください。リクエストは送信されません。
+2. その後のコールドスタートごとに、残りの起動回数とともにお知らせを表示します。アプリに戻っただけでは起動として数えません。
+3. そのうち 3 回目の起動で（1～50 回の範囲で設定できます）、端末は更新ログを付けたレポートを Native Update へ 1 回送信します。ブロックモードでは、以後アプリがブロック画面を表示します。既定の監視モードでは、お知らせの表示が続きます。
+4. 最低バージョンに達した端末は、復帰の通知を 1 回送信します。
+
+お知らせとブロック画面は、アプリ自身の言葉で作るアプリの画面です。SDK は何も描画しません。「今すぐ更新」は、最低バージョンに設定したストアのリンク、そこに設定した別の HTTPS リンク、またはこのアプリの Play か App Store の掲載ページを開きます。オフラインでは起動を数えず、レポートも送信しません。端末は最後に読み取った最低バージョンに従います。レポートには、バージョン、OS、端末のモデル、ネットワークの種類、更新ログが、SDK の作るランダムなインストール ID とともに含まれます。個人情報は含まれません。`checkUpdateFloor(trigger, storeUpdate: false)` または `otaUpdate: false` を指定すると、自己更新のうち該当する手順を省きます。
+
+詳しくは[最低バージョンを設定する](/how-to/set-an-update-floor)をご覧ください。
 
 ## 保証される動作
 

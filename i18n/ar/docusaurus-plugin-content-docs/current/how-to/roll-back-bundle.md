@@ -4,7 +4,7 @@ title: التراجع عن حزمة معطوبة
 description: كيف تحدّ انتشار إصدار OTA معطوب وتعيد جهازًا متأثرًا. يشمل التراجع التلقائي بعد فشل البدء وإيقاف التسليم وإعادة الجهاز إلى الحزمة الأصلية.
 keywords: [التراجع في native-update, تراجع ota, استعادة حزمة capacitor, إصدار native-update معطوب]
 last_update:
-  date: 2026-05-11
+  date: 2026-12-20
   author: Native Update team
 ---
 
@@ -113,6 +113,7 @@ curl https://your-backend.example.com/api/v1/updates/check \
 ## صفحات ذات صلة
 
 - [مرجع SDK ← Live Update ← Methods ← reset](/reference/sdk/live-update/methods#reset): استعادة الحزمة المضمّنة في التطبيق.
+- [تعيين حد أدنى للإصدار](./set-an-update-floor.md)
 - [إدارة قنوات الإصدار](./manage-channels.md): تتيح القنوات إيقاف التسليم لمجموعة دون التأثير في غيرها.
 
 ## الصيانة

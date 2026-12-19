@@ -12,6 +12,10 @@ last_update:
 
 Все открытые методы Live Update сгруппированы по назначению. Сигнатуры соответствуют `src/definitions.ts` и пакету `native-update` в npm. Методы возвращают `Promise<T>`; ошибка имеет тип `UpdateError` ([коды](./enums.md#updateerrorcode)). Примеры предполагают предварительный `initialize()`.
 
+```typescript
+import { NativeUpdate } from 'native-update';
+```
+
 ## Проверка
 
 ### `sync(options?)`
@@ -29,6 +33,17 @@ sync(options?: SyncOptions): Promise<SyncResult>
 
 Возвращает [`SyncResult`](./types.md#syncresult), на нативных платформах обычно `UP_TO_DATE`, `UPDATE_AVAILABLE` или `ERROR`. `UPDATE_AVAILABLE` **не означает установку**. Возможные ошибки: `NETWORK_ERROR`, `SERVER_ERROR`, `TIMEOUT_ERROR`; ошибка проверки пакета может прийти как `status: ERROR`.
 
+Пример:
+
+```typescript
+const result = await NativeUpdate.sync();
+
+if (result.status === 'UPDATE_AVAILABLE') {
+  const bundle = await NativeUpdate.downloadUpdate();
+  await NativeUpdate.applyUpdate(bundle.bundleId);
+}
+```
+
 ### `getLatest()`
 
 ```typescript
@@ -37,6 +52,15 @@ getLatest(): Promise<LatestVersion>
 
 Только запрашивает у сервера метаданные последнего пакета настроенного канала; ничего не скачивает. [`LatestVersion`](./types.md#latestversion) содержит `available`, `version`, `url`, `mandatory`, `notes`, `size`, `checksum`, `signature`, `signatureAlgorithm` и при наличии `delta`.
 
+Пример:
+
+```typescript
+const latest = await NativeUpdate.getLatest();
+if (latest.available) {
+  // Покажите сообщение о новой версии; для полного контроля скачивайте пакет сами.
+}
+```
+
 ### `checkForUpdate()`
 
 ```typescript
@@ -44,6 +68,15 @@ checkForUpdate(): Promise<CheckForUpdateResult>
 ```
 
 Возвращает сведения `getLatest()` и **текущую** версию устройства, чтобы показать переход «1.0.3 → 1.0.5» без второго запроса. Тип результата — [`CheckForUpdateResult`](./types.md#checkforupdateresult).
+
+Пример:
+
+```typescript
+const check = await NativeUpdate.checkForUpdate();
+if (check.available) {
+  console.log(`${check.currentVersion} → ${check.latestVersion}`);
+}
+```
 
 ## Загрузка
 
@@ -75,6 +108,14 @@ downloadUpdate(options?: DownloadUpdateOptions): Promise<BundleInfo>
 ```
 
 Без аргумента узнаёт последнюю версию канала и скачивает её. Можно указать `version`, `url`, `checksum`, `signature` и `onProgress` для одного вызова. При переопределении `url` нужен хеш и, если включена проверка подписи, подпись. `onProgress` получает данные как событие `downloadProgress`. Возвращает `BundleInfo`.
+
+Пример:
+
+```typescript
+const bundle = await NativeUpdate.downloadUpdate({
+  onProgress: ({ percent }) => setDownloadPercent(percent),
+});
+```
 
 ### `cancelDownload(bundleId)`
 
@@ -142,6 +183,12 @@ applyUpdate(bundleId?: string): Promise<void>
 
 Применяет последний скачанный пакет в состоянии `READY` или конкретный `bundleId`. Внутри использует `set()` и `reload()` с учётом активной стратегии.
 
+Пример:
+
+```typescript
+await NativeUpdate.applyUpdate(); // перезапустить сейчас с последним пакетом READY
+```
+
 ### `reset()`
 
 ```typescript
@@ -157,6 +204,14 @@ notifyAppReady(): Promise<void>
 ```
 
 Вызывайте после первого содержательного отображения приложения. Метод подтверждает успешный запуск активного пакета. Два последовательных холодных запуска без подтверждения приводят к откату при следующем старте. Вызов идемпотентен и безопасен при каждом запуске.
+
+Пример:
+
+```typescript
+useEffect(() => {
+  NativeUpdate.notifyAppReady().catch(console.error);
+}, []);
+```
 
 ## Просмотр
 
@@ -186,6 +241,12 @@ setChannel(channel: string): Promise<void>
 
 Сохраняет новый канал для `sync()` и `getLatest()`. Следующая проверка использует его.
 
+Пример:
+
+```typescript
+await NativeUpdate.setChannel('beta');  // пользователь подключает бета-канал
+```
+
 ### `setUpdateUrl(url)` {#setupdateurl}
 
 ```typescript
@@ -211,6 +272,13 @@ delete(options: DeleteOptions): Promise<void>
 ```
 
 Удаляет пакеты для освобождения места. `options.bundleId` выбирает один пакет, `keepVersions` оставляет N последних, `olderThan` удаляет пакеты старше времени Unix в миллисекундах.
+
+Пример:
+
+```typescript
+// оставить 3 последних пакета, остальные удалить
+await NativeUpdate.delete({ keepVersions: 3 });
+```
 
 ## Частые коды ошибок
 

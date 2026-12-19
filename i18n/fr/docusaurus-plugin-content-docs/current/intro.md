@@ -73,6 +73,8 @@ Oui, pour le principe de livraison : télécharger un bundle JavaScript, le v�
 
 La version majeure actuelle `v5.x` demande Capacitor 9. La dépendance pair du plugin est `@capacitor/core ^9.0.0`. Pour un shell natif plus ancien, utilisez la version majeure correspondante de Native Update jusqu’à la migration. Pour Capacitor 8, utilisez `native-update@^4.4.7` (étiquette npm `capacitor8`).
 
+native-update 4.x (Capacitor 8) ne reçoit que des correctifs de sécurité, jusqu’au 14 février 2027. Il n’y aura plus de version ensuite ; utilisez native-update 5 avec Capacitor 9.
+
 ### Quel est le prix ?
 
 L’installation et l’utilisation du package npm dans vos applications sont gratuites sous la licence Native Update. Le [service hébergé](https://nativeupdate.aoneahsan.com) propose une offre Free et des offres payantes détaillées sur sa page de tarifs. Vous pouvez aussi utiliser un serveur personnel respectant le contrat HTTP.

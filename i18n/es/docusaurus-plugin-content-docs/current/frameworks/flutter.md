@@ -4,7 +4,7 @@ title: Flutter
 description: Actualizaciones firmadas de activos, parches de código Dart para Android instalado fuera de Play, y actualización y reseña dentro de Google Play.
 keywords: [flutter ota, flutter asset updates, flutter code push, flutter dart code update, flutter in-app update, native_update pub.dev]
 last_update:
-  date: 2026-12-18
+  date: 2026-12-20
   author: Native Update team
 ---
 
@@ -46,7 +46,11 @@ Future<void> main() async {
 }
 ```
 
-Tras mostrar correctamente la primera pantalla, confirme **cada inicio** con `await NativeUpdate.notifyAppReady()`.
+Cuando la primera pantalla funcione, confírmelo en **cada inicio**:
+
+```dart
+await NativeUpdate.notifyAppReady();
+```
 
 ## Lectura de activos
 
@@ -79,7 +83,7 @@ Por defecto, la descarga se activa al siguiente inicio en frío. `download(info,
 
 ```bash
 npx native-update bundle sign ./bundle.zip --key ./private.pem
-npx native-update deploy ./bundle.zip --app 550e8400-e29b-41d4-a716-446655440000 --version 1.0.1 --payload-type assets --wait
+npx native-update deploy ./bundle.signed.zip --app 550e8400-e29b-41d4-a716-446655440000 --version 1.0.1 --payload-type assets --wait
 ```
 
 ## Parches de código Dart en Android instalado fuera de Play
@@ -109,6 +113,39 @@ npx native-update deploy patch.zip --app 550e8400-e29b-41d4-a716-446655440000 --
 - **Programa completo:** el parche contiene todo el código Dart compilado, no una diferencia. Cualquier instalación de APK lo retira, incluso si mantiene `versionCode` y `versionName`.
 - **Las mismas comprobaciones:** SHA-256 y RSA-SHA256 antes de iniciar el motor, rollback tras dos inicios sin `notifyAppReady()`, y bloqueo de la versión que falló para ese dispositivo.
 - `NativeUpdate.codeUpdatesActive()` indica si el código Dart activo procede de un parche.
+
+## Versión mínima {#update-floor}
+
+Defina en Native Update una versión mínima para la aplicación. Un dispositivo con una versión más antigua intenta actualizarse solo, después avisa a la persona que lo usa y, en modo de bloqueo, se detiene en una pantalla completa de bloqueo. Funciona igual en Android y en iOS.
+
+```dart
+Future<void> checkFloor(UpdateFloorTrigger trigger) async {
+  final floor = await NativeUpdate.checkUpdateFloor(trigger);
+  if (floor.verdict == UpdateFloorVerdict.block) {
+    showUpdateBlock();
+  } else if (floor.verdict == UpdateFloorVerdict.notice && !floor.noticeDismissed) {
+    showUpdateNotice(floor.startsLeft);
+  }
+}
+
+// In the root widget's initState: the first frame of a cold start, then every resume. Never on a timer.
+WidgetsBinding.instance.addPostFrameCallback((_) => checkFloor(UpdateFloorTrigger.coldStart));
+_lifecycle = AppLifecycleListener(onResume: () => checkFloor(UpdateFloorTrigger.resume));
+
+await NativeUpdate.dismissUpdateFloorNotice(); // the notice's close button
+await NativeUpdate.updateFloorNow();           // Update Now
+```
+
+Por debajo de la versión mínima:
+
+1. El dispositivo se actualiza primero solo: la actualización inmediata de Play en Android y después un paquete firmado para el siguiente inicio. En esa primera ejecución el veredicto es `wait` durante un máximo de 10 minutos (la espera de la primera ejecución que fija la versión mínima), así que su aplicación aún no muestra nada. Llame de nuevo a `NativeUpdate.updateFloorStatus()` cuando llegue `floor.waitUntil` o al volver a la aplicación; no hace ninguna petición.
+2. Cada arranque en frío posterior muestra su aviso con los inicios que quedan. Volver a la aplicación nunca cuenta como un inicio.
+3. En el tercero de esos inicios (se pueden configurar de 1 a 50), el dispositivo envía a Native Update un informe de dispositivo atascado con su registro de actualización. En modo de bloqueo, su aplicación muestra el bloqueo desde ese momento; en modo de observación, el predeterminado, el aviso permanece.
+4. Un dispositivo que alcanza la versión mínima envía una señal de recuperación.
+
+El aviso y el bloqueo son pantallas de su propia aplicación, con sus palabras: el SDK no dibuja nada. Actualizar ahora abre el enlace de la tienda que indica la versión mínima, cualquier otro enlace HTTPS que indique o la ficha de esta aplicación en Play o App Store. Sin conexión no se cuenta ningún inicio ni se envía ningún informe; el dispositivo conserva la última versión mínima que leyó. Un informe lleva las versiones, el sistema operativo, el modelo, el tipo de red y el registro de actualización bajo un id de instalación aleatorio que crea el SDK, y nada personal. `checkUpdateFloor(trigger, storeUpdate: false)` o `otaUpdate: false` omite ese paso de la actualización automática.
+
+Más información: [Definir una versión mínima](/how-to/set-an-update-floor).
 
 ## Garantías para los bundles
 

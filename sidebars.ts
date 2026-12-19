@@ -181,6 +181,7 @@ const sidebars: SidebarsConfig = {
         'how-to/restrict-api-keys',
         'how-to/rotate-signing-keys',
         'how-to/roll-back-bundle',
+        'how-to/set-an-update-floor',
         'how-to/migrate-from-codepush',
         'how-to/ci-cd-github-actions',
         'how-to/test-bundles-locally',

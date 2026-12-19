@@ -4,7 +4,7 @@ title: iOS natif (Swift)
 description: Mises à jour de ressources signées à distance, avec retour arrière et version minimale, pour les apps iOS natives en Swift et SwiftUI, avec le paquet Swift NativeUpdateSDK.
 keywords: [native ios ota, swift asset updates, swiftui over the air update, ios minimum version, NativeUpdateSDK]
 last_update:
-  date: 2026-12-18
+  date: 2026-12-20
   author: Native Update team
 ---
 
@@ -103,7 +103,7 @@ npx native-update deploy ./bundle.signed.zip --app 550e8400-e29b-41d4-a716-44665
 - **Disque :** les bundles sont stockés dans Application Support, exclus des sauvegardes. Après un démarrage sain, seuls le bundle actif, sa cible de retour arrière et un téléchargement en attente sont conservés.
 - **Téléchargements différentiels :** si le serveur conserve encore la version de l’appareil, celui-ci télécharge un petit correctif `NUDELTA/1`, reconstruit le nouveau bundle à partir de l’actuel et le vérifie comme un téléchargement complet. Au moindre problème, il télécharge le bundle complet.
 
-## Version minimale
+## Version minimale {#update-floor}
 
 `UpdateFloor.check(.coldStart)` au lancement et `UpdateFloor.check(.resume)` au retour dans l’app lisent la version la plus basse que vous acceptez sur iOS. En dessous, l’app tente d’abord sa propre mise à jour de ressources, affiche ensuite votre avis pendant quelques démarrages, puis signale l’appareil ; en mode blocage, elle bloque. Votre app dessine l’avis et l’écran de blocage ; `UpdateFloor.updateNow()` ouvre la page App Store.
 

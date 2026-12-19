@@ -17,11 +17,12 @@ yarn add native-update
 
 ## Conceitos principais
 
-O Native Update oferece quatro áreas principais:
+O Native Update oferece cinco áreas principais:
 1. **Live Updates (OTA)** — Publicar atualizações de JS, HTML e CSS sem aprovação da loja
 2. **App Updates** — Gerenciar atualizações do app nativo nas lojas (Google Play, App Store)
 3. **App Reviews** — Solicitar avaliações dentro do app
 4. **Background Update** — Agendar verificações nativas de disponibilidade e notificações opcionais
+5. **Update Floor** — Definir a versão mais antiga que cada plataforma ainda aceita; abaixo dela, o aplicativo se atualiza sozinho, depois mostra um aviso e, no modo bloqueio, uma tela cheia de bloqueio
 
 ## Início rápido
 
@@ -104,6 +105,32 @@ if (eligibility.canRequest) {
 }
 ```
 
+### Versão mínima (camada 3)
+
+```typescript
+import { NativeUpdate } from 'native-update';
+
+// Listen first: every check, the end of the first run's wait and a dismissed notice arrive here.
+await NativeUpdate.addListener('updateFloorChanged', (status) => {
+  // status.verdict: 'allow' | 'wait' | 'notice' | 'block'
+  if (status.verdict === 'block') showUpdateRequired(status); // full screen, role="alertdialog", no close, no back
+  else if (status.verdict === 'notice' && !status.noticeDismissed) showNotice(status.startsLeft);
+});
+
+// After the first paint of each cold start, and on resume. Never on a timer; a resume never counts as a start.
+await NativeUpdate.checkUpdateFloor({ trigger: 'cold-start' });
+document.addEventListener('visibilitychange', () => {
+  if (document.visibilityState === 'visible') void NativeUpdate.checkUpdateFloor({ trigger: 'resume' });
+});
+
+// The notice's and the block's one action: opens the store page.
+await NativeUpdate.updateFloorNow();
+// The notice's second action: hides it until the next start.
+await NativeUpdate.dismissUpdateFloorNotice();
+```
+
+A versão mínima é definida no servidor por aplicativo e plataforma (`npx native-update floor set <app> --platform android --min-version 1.16.0`). A web sempre recebe `allow`. Abaixo dela, o plugin executa por conta própria a atualização imediata do Play e uma consulta OTA, espera até `firstRunWaitMinutes` (10) na primeira execução e depois informa `notice` com `startsLeft`; com `graceStarts` (3) inicializações contadas, `mode: 'block'` informa `block`. Para uma janela do Tauri ou uma extensão de navegador, importe `createUpdateFloor` de `native-update/update-floor` (sem importar o Capacitor) com `tauriUpdateStep` / `extensionUpdateStep`; extensões contam `extensionGraceDays` (7) em vez de inicializações. Formato da comunicação: `docs/protocol/CLIENT-PROTOCOL.md`, seção 6.
+
 ## Referência da API
 
 ### Métodos de Live Update
@@ -139,6 +166,16 @@ if (eligibility.canRequest) {
 |--------|-------------|---------|
 | `requestReview()` | Solicita avaliação dentro do app | `Promise<ReviewResult>` |
 | `canRequestReview()` | Verifica se a solicitação é permitida | `Promise<CanRequestReviewResult>` |
+
+### Métodos da versão mínima
+
+| Método | Descrição | Retorno |
+|--------|-------------|---------|
+| `checkUpdateFloor({ trigger })` | Lê a versão mínima e decide; `trigger` é `cold-start` ou `resume` | `Promise<UpdateFloorStatus>` |
+| `getUpdateFloorStatus()` | A última decisão, sem fazer requisição | `Promise<UpdateFloorStatus>` |
+| `dismissUpdateFloorNotice()` | Oculta o aviso até a próxima inicialização (nunca o bloqueio) | `Promise<UpdateFloorStatus>` |
+| `updateFloorNow()` | Abre a página da loja para atualizar | `Promise<UpdateFloorActionResult>` |
+| `resetUpdateFloor()` | Esquece o estado salvo da versão mínima (para testes) | `Promise<void>` |
 
 ## Opções de configuração
 
@@ -187,6 +224,7 @@ Eventos disponíveis (os tipos de payload estão em `src/definitions.ts`):
 | `appUpdateStateChanged` / `appUpdateProgress` | Mudam o estado ou progresso da atualização nativa pela loja |
 | `appUpdateAvailable` / `appUpdateReady` / `appUpdateFailed` | O ciclo de uma atualização pela loja avança |
 | `appUpdateNotificationClicked` / `appUpdateInstallClicked` | O usuário interage com uma notificação de atualização do app |
+| `updateFloorChanged` | A versão mínima foi avaliada de novo (`UpdateFloorStatus`: `verdict`, `startsLeft`, `daysLeft`, `noticeDismissed`, …) |
 
 ```typescript
 import { NativeUpdate } from 'native-update';
@@ -252,6 +290,8 @@ Resposta: `200` com `available: false` quando não há atualização; caso contr
 ```
 
 `downloadUrl` deve ser uma URL HTTPS que retorne o ZIP do pacote.
+
+A versão mínima acrescenta três rotas para dispositivos com a mesma chave: `GET /v1/update-floor?platform=`, que responde `{"floor": {...}}` ou `{"floor": null}`, além de `POST /v1/update-floor/reports` e `/v1/update-floor/recovered`. Um servidor sem elas deixa todo aplicativo em `allow`. Formatos: `docs/protocol/CLIENT-PROTOCOL.md`, seção 6.
 
 ## Restrinja a chave de API aos seus clientes
 
@@ -365,6 +405,7 @@ curl -H "Authorization: Bearer $NATIVE_UPDATE_TOKEN" \
 | POST | `/apps/{app}/builds/{build}/promote` | Copia para outro canal (`target_channel`) |
 | PATCH | `/apps/{app}/builds/{build}/rollout` | Define `rollout_percentage` (0 interrompe) e/ou `enabled` (pausa/retoma) |
 | DELETE | `/apps/{app}/builds/{build}` | Exclui; exige `builds.delete` |
+| GET · PUT | `/apps/{app}/update-floor` | A versão mínima de cada plataforma com os dispositivos travados · define uma plataforma (`platform` e qualquer um de `min_version`, `min_version_code`, `mode`, `first_run_wait_minutes`, `grace_starts`, `extension_grace_days`, `store_url`; o que é omitido se mantém e `null` limpa) |
 | GET | `/jobs/{jobId}` | Consulta o estado de um trabalho na fila |
 
 Especificação legível por máquina (OpenAPI 3.1):
@@ -461,6 +502,12 @@ npx native-update builds promote 550e8400-e29b-41d4-a716-446655440000 42 --to pr
 npx native-update builds rollout 550e8400-e29b-41d4-a716-446655440000 42 --percent 10
 npx native-update builds status  550e8400-e29b-41d4-a716-446655440000 42 --set paused
 npx native-update jobs status 01hq2xk8... --wait
+
+# Update floor: the lowest version each platform still accepts
+npx native-update floor get 550e8400-e29b-41d4-a716-446655440000
+npx native-update floor set 550e8400-e29b-41d4-a716-446655440000 --platform android --min-version 1.16.0
+npx native-update floor set 550e8400-e29b-41d4-a716-446655440000 --platform android --mode block
+npx native-update floor set 550e8400-e29b-41d4-a716-446655440000 --platform android --clear
 ```
 
 ### Erros

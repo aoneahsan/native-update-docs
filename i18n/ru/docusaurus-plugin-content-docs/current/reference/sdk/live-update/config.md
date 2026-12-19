@@ -47,13 +47,25 @@ interface LiveUpdateConfig {
 
 Обязательный `string` — UUID приложения, выданный сервером Native Update. Он отличается от нативного ID в `capacitor.config.ts` и определяет, какие пакеты разрешено скачивать устройству.
 
+```typescript
+appId: '550e8400-e29b-41d4-a716-446655440000'
+```
+
 ### `serverUrl`
 
 `string`, обязателен для Live Update. HTTPS-адрес сервера; обычный HTTP отклоняется при запуске даже в разработке. Завершающий `/` необязателен. Плагин сам добавляет `/v1/updates/check`.
 
+```typescript
+serverUrl: 'https://nativeupdatebe.aoneahsan.com/api'
+```
+
 ### `apiKey`
 
 `string`, обязателен для размещённого сервиса. Начиная с v3.1.3 передаётся как `X-API-Key` при каждой веб- и нативной проверке. Управление: панель → Приложения → ваше приложение → API-ключи. Одновременно активно не более трёх ключей.
+
+```typescript
+apiKey: 'nu_app_…'
+```
 
 ### `channel`
 
@@ -114,6 +126,10 @@ interface LiveUpdateConfig {
 ### `allowedHosts`
 
 Необязательный `string[]`, по умолчанию `[]` — любой HTTPS-хост. Непустой список ограничивает хосты загрузки пакета и патча; несовпадение даёт `INSECURE_URL`. После инициализации настройки заблокированы: для смены нужны `reset()` и повторная инициализация. `setUpdateUrl()` устарел и ничего не делает.
+
+```typescript
+allowedHosts: ['updates.yourdomain.com', 'cdn.yourdomain.com']
+```
 
 ## Рекомендуемая рабочая конфигурация
 

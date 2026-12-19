@@ -77,6 +77,8 @@ flowchart LR
 
 موجودہ major (`v5.x`) کے لیے Capacitor 9 چاہیے۔ `package.json` میں پلگ اِن کی peer dependency `@capacitor/core ^9.0.0` ہے۔ v5 پرانے Capacitor majors کو معاونت نہیں دیتا؛ native shell اپ گریڈ ہونے تک متعلقہ پرانا Native Update major استعمال کریں۔ Capacitor 8 کے لیے `native-update@^4.4.7` استعمال کریں (npm ٹیگ `capacitor8`)۔
 
+native-update 4.x (Capacitor 8) کو صرف 14 فروری 2027 تک سیکیورٹی اصلاحات ملیں گی۔ اس کے بعد کوئی ریلیز نہیں آئے گی؛ Capacitor 9 کے ساتھ native-update 5 استعمال کریں۔
+
 ### قیمت کیا ہے؟
 
 npm پیکیج Native Update License کے تحت آپ کی بنائی ایپس میں مفت نصب اور استعمال ہوتا ہے۔ [ہوسٹڈ سروس](https://nativeupdate.aoneahsan.com) کا Free پلان اور قیمتوں کے صفحے پر بامعاوضہ پلان ہیں۔ پلگ اِن کو دستاویزی معاہدے والے اپنے سرور کی طرف بھی بھیج سکتے ہیں؛ ایک config تبدیلی کافی ہے۔

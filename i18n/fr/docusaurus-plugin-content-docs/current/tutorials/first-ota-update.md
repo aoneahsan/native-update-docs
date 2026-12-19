@@ -63,7 +63,7 @@ npx native-update bundle sign ./update-bundles/bundle-1.0.1-*.zip \
 npx native-update bundle verify ./update-bundles/bundle-1.0.1-*.signed.zip \
   --key ~/.secrets/native-update/my-app/public-*.pem
 npx native-update deploy ./update-bundles/bundle-1.0.1-*.signed.zip \
-  --app com.yourcompany.yourapp --version 1.0.1 --channel test --wait
+  --app 550e8400-e29b-41d4-a716-446655440000 --version 1.0.1 --channel test --wait
 ```
 
 Le jeton de gestion autorise `deploy` ; la clé API de l’application autorise les vérifications sur appareil. Un contrôle local de signature réussi prouve que les clés correspondent à l’archive, mais un essai sur appareil reste nécessaire.

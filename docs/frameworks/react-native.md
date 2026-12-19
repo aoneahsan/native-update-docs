@@ -4,7 +4,7 @@ title: React Native
 description: Signed over-the-air JavaScript bundle updates with rollback, plus Google Play in-app update and in-app review, for React Native 0.80+ apps with native-update-react-native.
 keywords: [react native ota, react native code push alternative, react native bundle update, hermes ota update, native-update-react-native]
 last_update:
-  date: 2026-12-18
+  date: 2026-12-20
   author: Native Update team
 ---
 
@@ -116,6 +116,53 @@ Set `--min-native` to the app version the bundle was built against. A JavaScript
 modules its binary has, so a release that adds or changes native code goes through the store.
 
 For iOS, build with `--platform ios --bundle-output out/main.jsbundle` and compile it with `node_modules/hermes-compiler/hermesc/osx-bin/hermesc`. A Hermes bundle runs only on the platform it was built for, so give each platform its own Native Update app (its own `nu_app_` key) and deploy each platform's bundle to its own app.
+
+## Update floor
+
+Set a minimum version for the app in Native Update. A device running anything older tries to update itself, then
+tells its user, and in block mode it stops at a full-screen block.
+
+```ts
+import { AppState } from 'react-native';
+import * as NativeUpdate from 'native-update-react-native';
+
+async function checkFloor(trigger: NativeUpdate.UpdateFloorTrigger) {
+  const floor = await NativeUpdate.checkUpdateFloor(trigger);
+  if (floor.verdict === 'block') showUpdateBlock();
+  else if (floor.verdict === 'notice' && !floor.noticeDismissed) showUpdateNotice(floor.startsLeft);
+}
+
+// In the root component: once the first screen has rendered, then every time the app comes back. Never on a timer.
+useEffect(() => {
+  void checkFloor('cold-start');
+  const sub = AppState.addEventListener('change', (state) => {
+    if (state === 'active') void checkFloor('resume');
+  });
+  return () => sub.remove();
+}, []);
+
+await NativeUpdate.dismissUpdateFloorNotice(); // the notice's close button
+await NativeUpdate.updateFloorNow();           // Update Now
+```
+
+Below the floor:
+
+1. The device updates itself first: Play's immediate update on Android, then a signed bundle for the next start. On that first
+   run the verdict is `'wait'` for up to 10 minutes (the floor's first-run wait), so your app shows nothing yet. Call
+   `NativeUpdate.updateFloorStatus()` again at `floor.waitUntil` or on the next resume; it makes no request.
+2. Each later cold start shows your notice with the starts left. A resume never counts as a start, and neither does
+   the relaunch `restart()` makes (on iOS it reloads React in the same process).
+3. At the third of those starts (the floor can set 1 to 50) the device sends Native Update one stuck report with its
+   update log. In block mode your app shows the block from then on; in observe mode, the default, the notice stays.
+4. A device that reaches the floor sends one recovered ping.
+
+The notice and the block are your app's own screens, in your words: the SDK draws nothing. Update Now opens the store
+link the floor gives, any other HTTPS link it gives, or this app's own Play or App Store listing. Offline, no start is counted and
+no report is sent; the device keeps to the last floor it read. A report carries the versions, OS, device model,
+network type and update log under a random install id the SDK makes, and nothing personal.
+`checkUpdateFloor(trigger, { storeUpdate: false })` or `{ otaUpdate: false }` skips that self-update step.
+
+More: [Set an update floor](/how-to/set-an-update-floor).
 
 ## What it guarantees
 

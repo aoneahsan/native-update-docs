@@ -134,10 +134,7 @@ openAppStore(options?: OpenAppStoreOptions): Promise<void>
 **エラー** — `appStoreId` / `packageName` と上書き値のどちらもない場合は `INVALID_CONFIG`。
 
 ```typescript
-// Use configured IDs:
-await NativeUpdate.openAppStore();
-
-// Override (e.g. opening a sister app's store page):
+// Explicit iOS App Store ID, or Android package name:
 await NativeUpdate.openAppStore({ appId: '1234567890' });
 ```
 

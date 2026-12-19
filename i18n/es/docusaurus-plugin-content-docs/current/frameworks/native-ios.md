@@ -4,7 +4,7 @@ title: iOS nativo (Swift)
 description: Actualizaciones firmadas de activos por aire, con reversión y versión mínima, para apps iOS nativas en Swift y SwiftUI con el paquete Swift NativeUpdateSDK.
 keywords: [native ios ota, swift asset updates, swiftui over the air update, ios minimum version, NativeUpdateSDK]
 last_update:
-  date: 2026-12-18
+  date: 2026-12-20
   author: Native Update team
 ---
 
@@ -12,7 +12,7 @@ last_update:
 
 `NativeUpdateSDK` lleva Native Update a una app iOS escrita en Swift o SwiftUI. Usa la misma cuenta, licencia y panel que el plugin de Capacitor.
 
-**Qué actualiza:** un *paquete de activos*, un ZIP con archivos que lee tu app (imágenes, configuración JSON, textos), nunca código. La directriz 2.5.2 de revisión de la App Store no permite que una app nativa descargue código, y el servidor nunca ofrece a una app iOS un paquete de código. Para cambios de código, publica una versión en la App Store; la versión mínima lleva a la gente a ella.
+**Qué actualiza:** un *paquete de activos*, un ZIP con archivos que lee su app (imágenes, configuración JSON, textos), nunca código. La directriz 2.5.2 de revisión de la App Store no permite que una app nativa descargue código, y el servidor nunca ofrece a una app iOS un paquete de código. Para cambios de código, publique una versión en la App Store; la versión mínima lleva a la gente a ella.
 
 | Paquete | `NativeUpdateSDK` (Swift Package Manager) |
 |---|---|
@@ -22,7 +22,7 @@ last_update:
 
 ## Instalar
 
-En Xcode, elige **File → Add Package Dependencies**, escribe `https://github.com/aoneahsan/native-update-ios` y añade la biblioteca `NativeUpdateSDK` al target de tu app. En un `Package.swift`:
+En Xcode, elija **File → Add Package Dependencies**, escriba `https://github.com/aoneahsan/native-update-ios` y añada la biblioteca `NativeUpdateSDK` al target de su app. En un `Package.swift`:
 
 ```swift
 dependencies: [
@@ -37,7 +37,7 @@ El paquete incluye su propio manifiesto de privacidad (`UserDefaults`, motivo `C
 
 ## Iniciarlo
 
-Inicialízalo una vez al arrancar, antes de que cualquier pantalla lea un archivo actualizado. Ahí ejecuta las comprobaciones de arranque en frío: integridad, reversión, binario nuevo.
+Inicialícelo una vez al arrancar, antes de que cualquier pantalla lea un archivo actualizado. Ahí ejecuta las comprobaciones de arranque en frío: integridad, reversión, binario nuevo.
 
 ```swift
 import NativeUpdateSDK
@@ -64,7 +64,7 @@ NativeUpdate.notifyAppReady()
 
 ## Leer archivos actualizados
 
-`file()` devuelve la copia actualizada del paquete activo, o `nil` cuando el paquete no la tiene. Recurre entonces a la copia incluida en la app:
+`file()` devuelve la copia actualizada del paquete activo, o `nil` cuando el paquete no la tiene. Recurra entonces a la copia incluida en la app:
 
 ```swift
 let flags = NativeUpdate.file("config/flags.json")
@@ -96,16 +96,16 @@ npx native-update deploy ./bundle.signed.zip --app 550e8400-e29b-41d4-a716-44665
 
 ## Lo que garantiza
 
-- **Integridad:** un paquete se usa solo cuando su SHA-256 coincide y su firma RSA-SHA256 se verifica con tu clave pública. Ambas se comprueban de nuevo en cada arranque en frío. Las firmas solo pueden desactivarse en una compilación de depuración.
+- **Integridad:** un paquete se usa solo cuando su SHA-256 coincide y su firma RSA-SHA256 se verifica con su clave pública. Ambas se comprueban de nuevo en cada arranque en frío. Las firmas solo pueden desactivarse en una compilación de depuración.
 - **Seguridad:** al descomprimir se rechaza cualquier entrada que salga de su carpeta y todo lo que supere los límites de tamaño (100 MB de descarga y 300 MB descomprimidos por defecto).
 - **Reversión:** un paquete nuevo que no llega a `notifyAppReady()` en dos arranques en frío se revierte, y ese paquete nunca vuelve a ofrecerse a ese dispositivo.
 - **Binario nuevo:** una actualización de la App Store retira los paquetes hechos para la compilación anterior.
 - **Disco:** los paquetes viven en Application Support, excluidos de las copias de seguridad. Tras un arranque correcto solo se conservan el paquete activo, su destino de reversión y una descarga preparada.
 - **Descargas diferenciales:** si el servidor aún conserva la versión del dispositivo, se descarga un pequeño parche `NUDELTA/1` y se reconstruye el paquete nuevo a partir del actual, que se comprueba igual que una descarga completa. Ante cualquier problema se descarga el completo.
 
-## Versión mínima
+## Versión mínima {#update-floor}
 
-`UpdateFloor.check(.coldStart)` al arrancar y `UpdateFloor.check(.resume)` al volver a la app leen la versión más baja que permites en iOS. Por debajo de ella, la app intenta primero su propia actualización de activos, luego muestra tu aviso durante unos arranques y después informa del dispositivo; en modo bloqueo, bloquea. Tu app dibuja el aviso y el bloqueo; `UpdateFloor.updateNow()` abre la página de la App Store.
+`UpdateFloor.check(.coldStart)` al arrancar y `UpdateFloor.check(.resume)` al volver a la app leen la versión más baja que usted permite en iOS. Por debajo de ella, la app intenta primero su propia actualización de activos, luego muestra su aviso durante unos arranques y después informa del dispositivo; en modo bloqueo, bloquea. Su app dibuja el aviso y el bloqueo; `UpdateFloor.updateNow()` abre la página de la App Store.
 
 ```swift
 let status = await UpdateFloor.check(.coldStart)
@@ -116,7 +116,7 @@ default: break
 }
 ```
 
-Define la versión mínima en el panel o con `npx native-update floor set <app> --platform ios --min-version 2.0.0`.
+Defina la versión mínima en el panel o con `npx native-update floor set <app> --platform ios --min-version 2.0.0`.
 
 ## App de ejemplo
 

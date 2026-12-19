@@ -4,7 +4,7 @@ title: Flutter
 description: pub.dev के native_update पैकेज से Flutter ऐप में हस्ताक्षरित OTA एसेट अपडेट, रोलबैक, साइडलोड Android बिल्ड के लिए Dart कोड अपडेट, और Google Play ऐप-भीतर अपडेट तथा समीक्षा।
 keywords: [flutter ota, flutter asset updates, flutter code push, flutter dart code update, flutter in-app update, native_update pub.dev]
 last_update:
-  date: 2026-12-18
+  date: 2026-12-20
   author: Native Update team
 ---
 
@@ -114,6 +114,39 @@ npx native-update deploy patch.zip --app 550e8400-e29b-41d4-a716-446655440000 --
 - **पूरा प्रोग्राम, अंतर वाला पैच नहीं।** पैच पूरा संकलित Dart कोड है। कोई भी APK इंस्टॉल उसे अलग कर देता है, भले `versionCode` और `versionName` समान हों। इसलिए पैच अपने मूल APK से आगे नहीं चलता।
 - **एसेट बंडल जैसी जाँच।** इंजन शुरू होने से पहले SHA-256 और RSA-SHA256 जाँच, `notifyAppReady()` के बिना दो शुरुआतों पर रोलबैक, और वापस लिया संस्करण उस डिवाइस को फिर नहीं दिया जाता।
 - `NativeUpdate.codeUpdatesActive()` बताता है कि चल रहा Dart कोड पैच से आया है या नहीं।
+
+## न्यूनतम वर्शन {#update-floor}
+
+Native Update में ऐप का न्यूनतम वर्शन तय करें। उससे पुराना वर्शन चलाने वाला डिवाइस पहले ख़ुद को अपडेट करने की कोशिश करता है, फिर उपयोगकर्ता को बताता है, और ब्लॉक मोड में पूरी स्क्रीन के ब्लॉक पर रुक जाता है। यह Android और iOS पर एक जैसा काम करता है।
+
+```dart
+Future<void> checkFloor(UpdateFloorTrigger trigger) async {
+  final floor = await NativeUpdate.checkUpdateFloor(trigger);
+  if (floor.verdict == UpdateFloorVerdict.block) {
+    showUpdateBlock();
+  } else if (floor.verdict == UpdateFloorVerdict.notice && !floor.noticeDismissed) {
+    showUpdateNotice(floor.startsLeft);
+  }
+}
+
+// In the root widget's initState: the first frame of a cold start, then every resume. Never on a timer.
+WidgetsBinding.instance.addPostFrameCallback((_) => checkFloor(UpdateFloorTrigger.coldStart));
+_lifecycle = AppLifecycleListener(onResume: () => checkFloor(UpdateFloorTrigger.resume));
+
+await NativeUpdate.dismissUpdateFloorNotice(); // the notice's close button
+await NativeUpdate.updateFloorNow();           // Update Now
+```
+
+न्यूनतम वर्शन से नीचे:
+
+1. डिवाइस पहले ख़ुद को अपडेट करता है: Android पर Play का तुरंत अपडेट, फिर अगली शुरुआत के लिए हस्ताक्षरित बंडल। उस पहली बार में नतीजा ज़्यादा से ज़्यादा 10 मिनट तक `wait` रहता है (न्यूनतम वर्शन में तय पहली बार का इंतज़ार), इसलिए आपका ऐप अभी कुछ नहीं दिखाता। `floor.waitUntil` पर या अगली बार ऐप पर लौटने पर `NativeUpdate.updateFloorStatus()` फिर कॉल करें; इससे कोई अनुरोध नहीं भेजा जाता।
+2. बाद का हर कोल्ड स्टार्ट बची हुई शुरुआतों के साथ आपकी सूचना दिखाता है। ऐप पर लौटना कभी शुरुआत नहीं गिना जाता।
+3. उनमें से तीसरी शुरुआत पर (1 से 50 तक तय कर सकते हैं) डिवाइस अपने अपडेट लॉग के साथ Native Update को एक अटका-डिवाइस रिपोर्ट भेजता है। ब्लॉक मोड में आपका ऐप तब से ब्लॉक स्क्रीन दिखाता है; निगरानी मोड में, जो डिफ़ॉल्ट है, सूचना बनी रहती है।
+4. न्यूनतम वर्शन तक पहुँचने वाला डिवाइस एक रिकवरी संकेत भेजता है।
+
+सूचना और ब्लॉक आपके ऐप की अपनी स्क्रीनें हैं, आपके शब्दों में: SDK कुछ नहीं बनाता। “अभी अपडेट करें” न्यूनतम वर्शन में दिया गया स्टोर लिंक, वहाँ दिया गया कोई दूसरा HTTPS लिंक, या इस ऐप का अपना Play या App Store पेज खोलता है। ऑफ़लाइन होने पर न कोई शुरुआत गिनी जाती है, न कोई रिपोर्ट भेजी जाती है; डिवाइस पिछली बार पढ़े गए न्यूनतम वर्शन पर टिका रहता है। रिपोर्ट में वर्शन, OS, डिवाइस मॉडल, नेटवर्क का प्रकार और अपडेट लॉग होते हैं, SDK के बनाए एक रैंडम इंस्टॉल ID के साथ, और कुछ भी निजी नहीं। `checkUpdateFloor(trigger, storeUpdate: false)` या `otaUpdate: false` ख़ुद को अपडेट करने का वह चरण छोड़ देता है।
+
+और जानकारी: [न्यूनतम वर्शन तय करें](/how-to/set-an-update-floor)।
 
 ## इसकी गारंटी
 

@@ -77,6 +77,8 @@ Yes. CodePush (now in maintenance mode under Microsoft AppCenter) shipped the sa
 
 The current major (`v5.x`) requires Capacitor 9. The plugin's peer dependency in `package.json` is `@capacitor/core ^9.0.0`. Earlier Capacitor majors are not supported by v5; use the matching earlier Native Update major until your app's native shell can be upgraded. For Capacitor 8, use `native-update@^4.4.7` (npm tag `capacitor8`).
 
+native-update 4.x (Capacitor 8) gets security fixes only until 14 February 2027. After that it gets no releases; use native-update 5 with Capacitor 9.
+
 ### What does it cost?
 
 The npm package is free to install and use in the apps you build, under the Native Update License. The hosted service at [nativeupdate.aoneahsan.com](https://nativeupdate.aoneahsan.com) has a Free plan and paid plans listed on its pricing page. You can also point the plugin at your own server that implements the documented contract; switching is one config change.

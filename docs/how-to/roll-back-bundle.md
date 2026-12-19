@@ -4,7 +4,7 @@ title: Roll back a bad bundle
 description: How to contain a bad OTA release and restore an affected device. Covers automatic rollback after failed starts, pausing delivery, and resetting to the app's original bundle.
 keywords: [native-update rollback, ota rollback, capacitor revert bundle, native-update bad release, rollout percentage rollback]
 last_update:
-  date: 2026-05-11
+  date: 2026-12-20
   author: Native Update team
 ---
 
@@ -113,6 +113,7 @@ If a device on 1.3.9 still sees 1.4.0 offered, inspect the release's current sta
 ## Related
 
 - [SDK Reference → Live Update → Methods → reset](/reference/sdk/live-update/methods#reset) — restore the bundle shipped in the app.
+- [Set an update floor](./set-an-update-floor.md)
 - [Manage release channels](./manage-channels.md) — channels let you stop delivery to one cohort without affecting others.
 
 ## Maintained by
