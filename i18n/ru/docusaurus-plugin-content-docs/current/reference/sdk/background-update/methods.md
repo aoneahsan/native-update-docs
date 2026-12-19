@@ -49,6 +49,12 @@ disableBackgroundUpdates(): Promise<void>
 
 Отменяет задачу. Для возобновления снова вызовите `enableBackgroundUpdates(config)` с полной конфигурацией. Подходит для переключателя «Приостановить фоновые проверки» в настройках.
 
+Пример:
+
+```typescript
+await NativeUpdate.disableBackgroundUpdates();
+```
+
 ## `getBackgroundUpdateStatus()` {#getbackgroundupdatestatus}
 
 ```typescript
@@ -56,6 +62,15 @@ getBackgroundUpdateStatus(): Promise<BackgroundUpdateStatus>
 ```
 
 Возвращает сведения о задаче для диагностического экрана: время последней и следующей проверки, число успехов и ошибок, последнюю ошибку.
+
+Пример:
+
+```typescript
+const status = await NativeUpdate.getBackgroundUpdateStatus();
+console.log(`Background updates: ${status.enabled ? 'on' : 'off'}`);
+console.log(`Last check: ${status.lastCheckTime ? new Date(status.lastCheckTime) : 'never'}`);
+console.log(`Failures: ${status.failureCount}`);
+```
 
 ### `BackgroundUpdateStatus` {#backgroundupdatestatus}
 
@@ -93,6 +108,13 @@ triggerBackgroundCheck(): Promise<BackgroundCheckResult>
 
 Для кнопки «Проверить сейчас» с немедленным результатом на обеих платформах используйте `checkForUpdate()`.
 
+Пример:
+
+```typescript
+await NativeUpdate.triggerBackgroundCheck();
+// На Android это лишь подтверждает постановку задачи в очередь. Результат читайте отдельно.
+```
+
 ### `BackgroundCheckResult` {#backgroundcheckresult}
 
 | Поле | Тип | Значение |
@@ -112,6 +134,16 @@ setNotificationPreferences(preferences: NotificationPreferences): Promise<void>
 
 Меняет уведомления без перезапуска фоновой задачи, например после изменения настройки пользователем. Поля перечислены в [`NotificationPreferences`](./config.md#notificationpreferences).
 
+Пример:
+
+```typescript
+await NativeUpdate.setNotificationPreferences({
+  title: 'New version available',
+  soundEnabled: false,
+  priority: NotificationPriority.LOW,
+});
+```
+
 ## `getNotificationPermissions()` {#getnotificationpermissions}
 
 ```typescript
@@ -119,6 +151,15 @@ getNotificationPermissions(): Promise<NotificationPermissionStatus>
 ```
 
 Читает состояние разрешения без показа системного запроса.
+
+Пример:
+
+```typescript
+const perms = await NativeUpdate.getNotificationPermissions();
+if (!perms.granted && perms.canRequest) {
+  await NativeUpdate.requestNotificationPermissions();
+}
+```
 
 ### `NotificationPermissionStatus` {#notificationpermissionstatus}
 

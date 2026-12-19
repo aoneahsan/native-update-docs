@@ -29,6 +29,20 @@ Consulte primero el alcance y permisos del token, especialmente antes de borrar 
 curl -H "Authorization: Bearer $NATIVE_UPDATE_TOKEN" "$NU/token"
 ```
 
+Respuesta:
+
+```json
+{ "data": {
+  "name": "GitHub Actions",
+  "permissions": ["manage"],
+  "all_apps": false,
+  "apps": [{ "id": 12, "app_id": "07a6b603-fefc-4d0d-941e-8989a59ca780", "name": "Example" }],
+  "last_used_at": "2026-07-16T09:12:44+00:00",
+  "expires_at": null,
+  "created_at": "2026-07-16T08:00:00+00:00"
+} }
+```
+
 ## Aplicaciones
 
 ### `GET /apps`
@@ -45,6 +59,21 @@ Devuelve el registro de la aplicación: `id`, `app_id`, `bundle_id`, `name`, `pl
 
 ```bash
 curl -H "Authorization: Bearer $NATIVE_UPDATE_TOKEN" "$NU/apps/07a6b603-fefc-4d0d-941e-8989a59ca780"
+```
+
+Respuesta:
+
+```json
+{ "data": {
+  "id": 12,
+  "app_id": "07a6b603-fefc-4d0d-941e-8989a59ca780",
+  "bundle_id": "com.example.app",
+  "name": "Example",
+  "platform": "android",
+  "platforms": ["android", "ios"],
+  "channels": ["production", "staging"],
+  "created_at": "2026-06-01T10:00:00+00:00"
+} }
 ```
 
 ### `POST /apps` — crear
@@ -80,6 +109,17 @@ curl -X PATCH -H "Authorization: Bearer $NATIVE_UPDATE_TOKEN" \
 
 Exige el permiso `apps.delete`; sin él devuelve `403 TOKEN_PERMISSION_DENIED`. La eliminación es permanente y también borra las versiones y claves API de la aplicación. Devuelve `{"data":{"deleted":true,"id":12}}`.
 
+```bash
+curl -X DELETE -H "Authorization: Bearer $NATIVE_UPDATE_TOKEN" \
+  $NU/apps/07a6b603-fefc-4d0d-941e-8989a59ca780
+```
+
+Respuesta:
+
+```json
+{ "data": { "deleted": true, "id": 12 } }
+```
+
 ## Versiones
 
 ### `GET /apps/{app}/builds`
@@ -94,6 +134,28 @@ curl -H "Authorization: Bearer $NATIVE_UPDATE_TOKEN" \
 ### `GET /apps/{app}/builds/{build}`
 
 Devuelve el registro con `id`, `version`, `channel`, `status`, `checksum`, `checksum_algorithm`, `signature`, `file_size`, `release_notes`, `min_native_version`, `payload_type`, `rollout_percentage`, `mandatory`, `promoted_from_id` y `created_at`.
+
+Respuesta:
+
+```json
+{ "data": {
+  "id": 42,
+  "version": "1.2.0",
+  "channel": "production",
+  "status": "active",
+  "checksum": "e3b0c44298fc1c14…",
+  "checksum_algorithm": "SHA-256",
+  "signature": "…",
+  "file_size": 2438012,
+  "release_notes": "Bug fixes",
+  "min_native_version": null,
+  "payload_type": "web_bundle",
+  "rollout_percentage": 100,
+  "mandatory": false,
+  "promoted_from_id": null,
+  "created_at": "2026-07-16T09:00:00+00:00"
+} }
+```
 
 ### `POST /apps/{app}/builds` — subir
 
@@ -124,6 +186,16 @@ Si la aplicación tiene una clave de firma en el servidor, este firma los paquet
 :::
 
 Antes de crear el trabajo, `409 VERSION_ALREADY_EXISTS` rechaza una versión duplicada y `422 VERSION_NOT_NEWER` una versión inferior o igual a la activa del canal. Así se evitan rebajas accidentales y reutilizar una versión ya corregida.
+
+Respuesta:
+
+```json
+{ "data": {
+  "job_id": "01hq2xk8vt9r3m4n5p6q7s8t9v",
+  "status_url": "https://nativeupdatebe.aoneahsan.com/api/public/v1/jobs/01hq2xk8…",
+  "build": { "id": 42, "version": "1.2.0", "status": "processing" }
+} }
+```
 
 ### `PATCH /apps/{app}/builds/{build}` — pausar, reanudar o archivar
 
@@ -159,6 +231,11 @@ curl -X PATCH -H "Authorization: Bearer $NATIVE_UPDATE_TOKEN" \
 
 Exige `builds.delete` o devuelve `403 TOKEN_PERMISSION_DENIED`. La eliminación es permanente; el objeto se limpia en segundo plano. Una versión promovida a otro canal sigue funcionando porque la limpieza respeta el objeto compartido.
 
+```bash
+curl -X DELETE -H "Authorization: Bearer $NATIVE_UPDATE_TOKEN" \
+  $NU/apps/07a6b603-fefc-4d0d-941e-8989a59ca780/builds/42
+```
+
 ## Claves API de aplicación
 
 Las claves `nu_app_…` autentican el plugin en el plano de dispositivos. El secreto completo solo aparece al crear, rotar o revelar una clave.
@@ -166,6 +243,26 @@ Las claves `nu_app_…` autentican el plugin en el plano de dispositivos. El sec
 ### `GET /apps/{app}/api-keys`
 
 Lista campos seguros: `id`, `name`, `key_preview`, `status`, `recoverable`, `restrictions`, `unrestricted`, `blocked_count`, `last_blocked_at`, `last_blocked_reason`, `last_used_at`, `rotated_at`, `created_at`. Nunca devuelve secretos.
+
+Respuesta:
+
+```json
+{ "data": [ {
+  "id": 5,
+  "name": "production",
+  "key_preview": "nu_app_9f…c2",
+  "status": "active",
+  "recoverable": true,
+  "restrictions": { "origins": ["https://app.example.com"] },
+  "unrestricted": false,
+  "blocked_count": 0,
+  "last_blocked_at": null,
+  "last_blocked_reason": null,
+  "last_used_at": "2026-07-16T09:00:00+00:00",
+  "rotated_at": null,
+  "created_at": "2026-06-01T10:00:00+00:00"
+} ] }
+```
 
 ### `POST /apps/{app}/api-keys` — crear
 
@@ -177,6 +274,12 @@ curl -X POST -H "Authorization: Bearer $NATIVE_UPDATE_TOKEN" \
 
 Devuelve `201` y `plaintext_key`. Solo se permiten **tres claves activas** por aplicación (`422 MAX_KEYS_REACHED`); demasiadas acciones en el período devuelven `429 KEY_ACTION_RATE_LIMITED` y `Retry-After`.
 
+Respuesta:
+
+```json
+{ "data": { "id": 6, "name": "production", "status": "active", "plaintext_key": "nu_app_…" } }
+```
+
 ### `GET /apps/{app}/api-keys/{key}`
 
 Devuelve una clave con los mismos campos seguros de la lista, sin el secreto.
@@ -185,9 +288,21 @@ Devuelve una clave con los mismos campos seguros de la lista, sin el secreto.
 
 Genera un secreto nuevo, invalida inmediatamente el antiguo y devuelve `200` con `plaintext_key`.
 
+Respuesta:
+
+```json
+{ "data": { "id": 6, "name": "production", "status": "active", "plaintext_key": "nu_app_…" } }
+```
+
 ### `POST /apps/{app}/api-keys/{key}/reveal`
 
 Recupera el texto de una clave recuperable y devuelve `200` con `plaintext_key`. Una clave anterior a esa capacidad devuelve `409 PLAINTEXT_UNAVAILABLE`; rótela para obtener otro secreto copiable.
+
+Respuesta:
+
+```json
+{ "data": { "id": 6, "plaintext_key": "nu_app_…" } }
+```
 
 ### `PATCH /apps/{app}/api-keys/{key}/restrictions`
 
@@ -210,6 +325,12 @@ curl -X PATCH -H "Authorization: Bearer $NATIVE_UPDATE_TOKEN" \
 
 Exige `keys.delete`; en otro caso `403 TOKEN_PERMISSION_DENIED`. Devuelve `{"data":{"deleted":true,"id":6}}`. Una clave ausente devuelve `404 KEY_NOT_FOUND`.
 
+Respuesta:
+
+```json
+{ "data": { "deleted": true, "id": 6 } }
+```
+
 ## Clave de firma del servidor
 
 Cada aplicación puede tener como máximo una clave de firma activa. La API solo devuelve la **clave pública** y su huella; la privada nunca sale del servidor.
@@ -217,6 +338,25 @@ Cada aplicación puede tener como máximo una clave de firma activa. La API solo
 ### `GET /apps/{app}/signing-key`
 
 Sin clave devuelve `200 {"data":{"configured":false}}`, no `404`. Con clave devuelve `configured: true`, `id`, `name`, `public_key`, `fingerprint`, `status`, `created_at` y `rotated_at`.
+
+Respuesta:
+
+```json
+{ "data": { "configured": false } }
+```
+
+```json
+{ "data": {
+  "configured": true,
+  "id": 3,
+  "name": "release",
+  "public_key": "-----BEGIN PUBLIC KEY-----\n…",
+  "fingerprint": "e3b0c44298fc1c14…",
+  "status": "active",
+  "created_at": "2026-06-01T10:00:00+00:00",
+  "rotated_at": null
+} }
+```
 
 ### `POST /apps/{app}/signing-key` — crear
 
@@ -233,6 +373,22 @@ Puede guardar una copia ZIP del keystore de firma Android para recuperarla desde
 ### `GET /apps/{app}/keystore`
 
 Sin copia devuelve `{"data":{"configured":false}}`. Si existe, devuelve metadatos: `configured`, `original_name`, `size_bytes`, `sha256`, `uploaded_at`.
+
+Respuesta:
+
+```json
+{ "data": { "configured": false } }
+```
+
+```json
+{ "data": {
+  "configured": true,
+  "original_name": "example-release.zip",
+  "size_bytes": 4821,
+  "sha256": "e3b0c44298fc1c14…",
+  "uploaded_at": "2026-07-16T09:00:00+00:00"
+} }
+```
 
 ### `POST /apps/{app}/keystore` — subir o sustituir
 
@@ -257,6 +413,12 @@ curl -H "Authorization: Bearer $NATIVE_UPDATE_TOKEN" -o keystore.zip \
 
 Elimina la copia y devuelve `{"data":{"deleted":true}}`.
 
+Respuesta:
+
+```json
+{ "data": { "deleted": true } }
+```
+
 ## Trabajos
 
 ### `GET /jobs/{jobId}`
@@ -265,6 +427,22 @@ Devuelve `id`, `type`, `status`, `attempts`, `result`, `error`, `status_url`, `q
 
 ```bash
 curl -H "Authorization: Bearer $NATIVE_UPDATE_TOKEN" "$NU/jobs/01hq2xk8…"
+```
+
+Respuesta:
+
+```json
+{ "data": {
+  "id": "01hq2xk8vt9r3m4n5p6q7s8t9v",
+  "type": "build.process",
+  "status": "completed",
+  "attempts": 1,
+  "result": { "build_id": 42, "version": "1.2.0", "channel": "production" },
+  "error": null,
+  "status_url": "https://nativeupdatebe.aoneahsan.com/api/public/v1/jobs/01hq2xk8…",
+  "queued_at": "2026-07-16T09:00:00+00:00",
+  "finished_at": "2026-07-16T09:00:12+00:00"
+} }
 ```
 
 ## Errores

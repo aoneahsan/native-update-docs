@@ -87,6 +87,13 @@ Android поднимает интервалы менее 15 минут до ми
 
 Поле принимается, но текущий SDK не использует его для выбора имени нативной задачи. iOS применяет фиксированный ID `com.aoneahsan.nativeupdate.background`: добавьте именно его в `BGTaskSchedulerPermittedIdentifiers` файла `Info.plist` приложения. Android использует собственное фиксированное имя задания.
 
+```xml title="ios/App/App/Info.plist"
+<key>BGTaskSchedulerPermittedIdentifiers</key>
+<array>
+  <string>com.aoneahsan.nativeupdate.background</string>
+</array>
+```
+
 ## `BackgroundUpdateType` {#backgroundupdatetype}
 
 | Элемент | Значение | Поведение |

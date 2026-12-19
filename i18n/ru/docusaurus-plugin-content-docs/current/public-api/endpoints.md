@@ -103,6 +103,12 @@ curl -X DELETE -H "Authorization: Bearer $NATIVE_UPDATE_TOKEN" \
 
 Ответ: `{"data":{"deleted":true,"id":12}}`.
 
+Ответ:
+
+```json
+{ "data": { "deleted": true, "id": 12 } }
+```
+
 ## Пакеты
 
 ### `GET /apps/{app}/builds`
@@ -197,6 +203,26 @@ curl -X PATCH -H "Authorization: Bearer $NATIVE_UPDATE_TOKEN" \
 
 Список ключей без полных секретов. Ответ содержит `id`, `name`, `key_preview`, `status`, `recoverable`, `restrictions`, `unrestricted`, `blocked_count`, `last_blocked_at`, `last_blocked_reason`, `last_used_at`, `rotated_at` и `created_at`.
 
+Ответ:
+
+```json
+{ "data": [ {
+  "id": 5,
+  "name": "production",
+  "key_preview": "nu_app_9f…c2",
+  "status": "active",
+  "recoverable": true,
+  "restrictions": { "origins": ["https://app.example.com"] },
+  "unrestricted": false,
+  "blocked_count": 0,
+  "last_blocked_at": null,
+  "last_blocked_reason": null,
+  "last_used_at": "2026-07-16T09:00:00+00:00",
+  "rotated_at": null,
+  "created_at": "2026-06-01T10:00:00+00:00"
+} ] }
+```
+
 ### `POST /apps/{app}/api-keys` — создание
 
 ```bash
@@ -207,6 +233,12 @@ curl -X POST -H "Authorization: Bearer $NATIVE_UPDATE_TOKEN" \
 
 Ответ **201** содержит `plaintext_key`. Ошибки: **422 `MAX_KEYS_REACHED`** при трёх активных ключах и **429 `KEY_ACTION_RATE_LIMITED`** при слишком частых операциях. При 429 дождитесь срока из `Retry-After`.
 
+Ответ:
+
+```json
+{ "data": { "id": 6, "name": "production", "status": "active", "plaintext_key": "nu_app_…" } }
+```
+
 ### `GET /apps/{app}/api-keys/{key}`
 
 Один ключ; только безопасные поля, без полного секрета.
@@ -215,9 +247,21 @@ curl -X POST -H "Authorization: Bearer $NATIVE_UPDATE_TOKEN" \
 
 Выдаёт новый `plaintext_key` и немедленно делает старый недействительным. Ответ **200**.
 
+Ответ:
+
+```json
+{ "data": { "id": 6, "name": "production", "status": "active", "plaintext_key": "nu_app_…" } }
+```
+
 ### `POST /apps/{app}/api-keys/{key}/reveal`
 
 Повторно показывает секрет восстанавливаемого ключа. Ответ **200**. Для ключа, выпущенного до появления восстановления, ответ **409 `PLAINTEXT_UNAVAILABLE`**; смените его.
+
+Ответ:
+
+```json
+{ "data": { "id": 6, "plaintext_key": "nu_app_…" } }
+```
 
 ### `PATCH /apps/{app}/api-keys/{key}/restrictions`
 
@@ -244,6 +288,12 @@ curl -X PATCH -H "Authorization: Bearer $NATIVE_UPDATE_TOKEN" \
 
 Требуется **`keys.delete`**, иначе **403 `TOKEN_PERMISSION_DENIED`**. Отсутствующий ключ даёт **404 `KEY_NOT_FOUND`**.
 
+Ответ:
+
+```json
+{ "data": { "deleted": true, "id": 6 } }
+```
+
 ## Ключ подписи
 
 У приложения может быть не больше одного активного ключа подписи. API возвращает только **открытый** ключ и его отпечаток; закрытый ключ никогда не покидает сервер.
@@ -251,6 +301,25 @@ curl -X PATCH -H "Authorization: Bearer $NATIVE_UPDATE_TOKEN" \
 ### `GET /apps/{app}/signing-key`
 
 Без ключа: **200** и `{"data":{"configured":false}}`, а не 404. С ключом ответ содержит `configured`, `id`, `name`, `public_key`, `fingerprint`, `status`, `created_at`, `rotated_at`.
+
+Ответ:
+
+```json
+{ "data": { "configured": false } }
+```
+
+```json
+{ "data": {
+  "configured": true,
+  "id": 3,
+  "name": "release",
+  "public_key": "-----BEGIN PUBLIC KEY-----\n…",
+  "fingerprint": "e3b0c44298fc1c14…",
+  "status": "active",
+  "created_at": "2026-06-01T10:00:00+00:00",
+  "rotated_at": null
+} }
+```
 
 ### `POST /apps/{app}/signing-key` — создание
 
@@ -267,6 +336,12 @@ curl -X PATCH -H "Authorization: Bearer $NATIVE_UPDATE_TOKEN" \
 ### `GET /apps/{app}/keystore`
 
 Без копии: `{"data":{"configured":false}}`. При наличии возвращаются только `original_name`, `size_bytes`, `sha256` и `uploaded_at`.
+
+Ответ:
+
+```json
+{ "data": { "configured": false } }
+```
 
 ### `POST /apps/{app}/keystore` — загрузка или замена
 
@@ -290,6 +365,12 @@ curl -H "Authorization: Bearer $NATIVE_UPDATE_TOKEN" -o keystore.zip \
 ### `DELETE /apps/{app}/keystore`
 
 Удаляет копию. Ответ: `{"data":{"deleted":true}}`.
+
+Ответ:
+
+```json
+{ "data": { "deleted": true } }
+```
 
 ## Задания
 

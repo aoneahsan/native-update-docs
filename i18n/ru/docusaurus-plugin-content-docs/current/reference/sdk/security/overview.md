@@ -75,6 +75,10 @@ interface SecurityConfig {
 
 Тип `boolean`, по умолчанию `true`. URL сервера, пакета и патча должны использовать HTTPS. Значение `false` отклоняется; для разработки используйте доверенный локальный TLS-сервер или туннель.
 
+```typescript
+security: { enforceHttps: true }
+```
+
 ### `certificatePinning`
 
 Тип [`CertificatePinning`](./certificate-pinning.md), по умолчанию `{ enabled: false, pins: [] }`. При `enabled: true` нативный SDK сравнивает SPKI-хеши открытых ключей проверенной TLS-цепочки в формате `sha256/<base64>` с `pins`. Получение и смена ключей описаны [отдельно](./certificate-pinning.md).

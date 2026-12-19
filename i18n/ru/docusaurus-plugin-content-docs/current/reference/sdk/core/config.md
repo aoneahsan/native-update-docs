@@ -16,6 +16,10 @@ last_update:
 
 Начиная с 5.0.1, Android-плагин также читает `plugins.NativeUpdate` из `capacitor.config.ts`. Полный блок конфигурации запускает плагин до выполнения JavaScript. Последующий вызов `initialize()` переопределяет переданные поля. Блок включается в приложение, поэтому ограничьте API-ключ его Android-пакетом и сертификатом подписи. В веб-сборке используются значения из `initialize()`.
 
+```typescript
+import type { PluginInitConfig } from 'native-update';
+```
+
 ## Сервер и соединение
 
 ### `appId`
@@ -119,6 +123,8 @@ last_update:
 ## Рекомендуемая рабочая конфигурация
 
 ```typescript
+import { NativeUpdate, ChecksumAlgorithm } from 'native-update';
+
 await NativeUpdate.initialize({
   appId: '550e8400-e29b-41d4-a716-446655440000',
   appStoreId: '1234567890',
@@ -140,7 +146,7 @@ await NativeUpdate.initialize({
     enforceHttps: true,
     certificatePinning: {
       enabled: true,
-      pins: [{ hostname: 'updates.yourdomain.com', sha256: [import.meta.env.VITE_UPDATE_TLS_PIN_CURRENT, import.meta.env.VITE_UPDATE_TLS_PIN_BACKUP] }],
+      pins: [{ hostname: 'updates.yourdomain.com', sha256: [import.meta.env.VITE_UPDATE_ACTIVE_SPKI_PIN, import.meta.env.VITE_UPDATE_BACKUP_SPKI_PIN] }],
     },
     logSecurityEvents: true,
   },
@@ -149,7 +155,7 @@ await NativeUpdate.initialize({
 });
 ```
 
-Значения `VITE_UPDATE_TLS_PIN_CURRENT` и `VITE_UPDATE_TLS_PIN_BACKUP` должны иметь вид `sha256/<base64>` и соответствовать открытым ключам проверенной TLS-цепочки.
+Значения `VITE_UPDATE_ACTIVE_SPKI_PIN` и `VITE_UPDATE_BACKUP_SPKI_PIN` должны иметь вид `sha256/<base64>` и соответствовать открытым ключам проверенной TLS-цепочки.
 
 ---
 

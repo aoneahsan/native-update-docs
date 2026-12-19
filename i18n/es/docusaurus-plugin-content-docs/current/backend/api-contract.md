@@ -159,6 +159,17 @@ Registra una instalación correcta, fallida o revertida. Usa las mismas cabecera
 
 `status` admite `complete`, `failed` o `rollback`. La reversión ocurre tras detectar un fallo de inicio. `error` es opcional, de hasta 500 caracteres; `previous_version`, opcional, admite hasta 50. Devuelve `200 {"success": true}` o `404 BUILD_NOT_FOUND`. El servicio alojado actualiza `builds.installs_count` y `builds.rollbacks_count`; el dashboard muestra esos contadores.
 
+Respuesta:
+
+```json
+{
+  "bundle_id": "0193abcd-ef01-7000-8000-aaaaaaaaaaaa",
+  "status": "complete",
+  "error": null,
+  "previous_version": "1.3.9"
+}
+```
+
 ## Formato de errores
 
 ```json

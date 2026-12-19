@@ -195,6 +195,33 @@ await NativeUpdate.dismissUpdateFloorNotice();
 | `checksumAlgorithm` | `'SHA-256'` или `'SHA-512'`; по умолчанию `'SHA-256'`. |
 | `checkInterval` | Поле совместимости в миллисекундах; само по себе не планирует нативные проверки. |
 
+```typescript
+interface UpdateConfig {
+  liveUpdate?: LiveUpdateConfig;             // OTA-обновления
+  appUpdate?: AppUpdateConfig;               // обновления через магазин
+  appReview?: AppReviewConfig;               // отзывы в приложении
+  backgroundUpdate?: BackgroundUpdateConfig; // фоновые проверки и уведомления
+  security?: SecurityConfig;                 // обязательный HTTPS, закрепление сертификатов
+}
+
+interface LiveUpdateConfig {
+  appId: string;                    // идентификатор приложения (обязательно)
+  serverUrl?: string;               // базовый URL сервера; проверки идут на {serverUrl}/v1/updates/check (в production нужен HTTPS)
+  apiKey?: string;                  // отправляется как X-API-Key при каждой проверке (панель: Apps → приложение → API Keys). С версии 3.1.3
+  channel?: string;                 // канал обновлений (по умолчанию 'production')
+  autoUpdate?: boolean;             // поле совместимости; нативный sync() только проверяет
+  updateStrategy?: 'immediate' | 'background' | 'manual';
+  publicKey?: string;               // открытый ключ RSA для проверки RSA-SHA256
+  requireSignature?: boolean;       // отклонять неподписанные пакеты (по умолчанию true)
+  allowUnsignedDevelopmentUpdates?: boolean; // явное исключение только для отладочных сборок
+  enableDeltaUpdates?: boolean;     // использовать проверенные патчи NUDELTA/1, если они есть
+  maxBundleSize?: number;           // предел размера сжатой загрузки (по умолчанию 100 МиБ)
+  maxUncompressedBundleSize?: number; // предел размера при распаковке (по умолчанию 500 МиБ)
+  checksumAlgorithm?: 'SHA-256' | 'SHA-512'; // (по умолчанию 'SHA-256')
+  checkInterval?: number;           // поле совместимости в мс; не планирует нативные проверки
+}
+```
+
 ## События
 
 Типы данных событий смотрите в `src/definitions.ts`.
