@@ -4,7 +4,7 @@ title: "تعارف"
 description: "native-update، Capacitor پلگ اِن ہے جو ایپ دوبارہ بنائے یا اسٹور میں جمع کرائے بغیر موبائل ایپس کو JavaScript بنڈل کی OTA اپ ڈیٹس، اسٹور اپ ڈیٹ prompts اور native review prompts دیتا ہے۔"
 keywords: [capacitor, native-update, OTA, live updates, hot reload, app updates, in-app updates, app review, code-push alternative]
 last_update:
-  date: 2026-12-08
+  date: 2026-12-20
   author: Native Update team
 ---
 
@@ -76,6 +76,8 @@ flowchart LR
 ### کیا یہ Capacitor 7 یا 6 پر چلتا ہے؟
 
 موجودہ major (`v5.x`) کے لیے Capacitor 9 چاہیے۔ `package.json` میں پلگ اِن کی peer dependency `@capacitor/core ^9.0.0` ہے۔ v5 پرانے Capacitor majors کو معاونت نہیں دیتا؛ native shell اپ گریڈ ہونے تک متعلقہ پرانا Native Update major استعمال کریں۔ Capacitor 8 کے لیے `native-update@^4.4.7` استعمال کریں (npm ٹیگ `capacitor8`)۔
+
+native-update 4.x (Capacitor 8) کو صرف 14 فروری 2027 تک سیکیورٹی اصلاحات ملیں گی۔ اس کے بعد کوئی ریلیز نہیں آئے گی؛ Capacitor 9 کے ساتھ native-update 5 استعمال کریں۔
 
 ### قیمت کیا ہے؟
 

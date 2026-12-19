@@ -4,7 +4,7 @@ title: 問題のあるバンドルから復旧する
 description: 問題のあるOTAリリースの新規配信を止め、影響を受けたデバイスを復旧する方法。起動失敗時の自動ロールバック、配信停止、アプリに同梱されたバンドルへのリセットを扱います。
 keywords: [native-updateロールバック, OTAロールバック, Capacitorバンドル復旧, 問題のあるリリース, 段階的配信停止]
 last_update:
-  date: 2026-05-11
+  date: 2026-12-20
   author: Native Update team
 ---
 
@@ -113,6 +113,7 @@ curl https://your-backend.example.com/api/v1/updates/check \
 ## 関連資料
 
 - [SDKリファレンス → Live Update → メソッド → reset](/reference/sdk/live-update/methods#reset) — アプリ本体に同梱されたバンドルへ戻します。
+- [最低バージョンを設定する](./set-an-update-floor.md)
 - [リリースチャネルの管理](./manage-channels.md) — ほかの利用者群に影響を与えず、一つの群への新規配信を止められます。
 
 ## 保守担当

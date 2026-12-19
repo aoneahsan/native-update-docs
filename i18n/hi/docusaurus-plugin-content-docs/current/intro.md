@@ -4,7 +4,7 @@ title: परिचय
 description: native-update एक Capacitor प्लगइन है जो वेब बंडल के OTA अपडेट, स्टोर अपडेट जाँच, समीक्षा अनुरोध और पृष्ठभूमि जाँच करता है।
 keywords: [capacitor, native-update, OTA, live updates, hot reload, app updates, in-app updates, app review, code-push alternative]
 last_update:
-  date: 2026-12-08
+  date: 2026-12-20
   author: Native Update टीम
 ---
 
@@ -72,6 +72,8 @@ flowchart LR
 ### क्या यह Capacitor 7 या 6 पर चलता है?
 
 वर्तमान प्रमुख संस्करण (`v5.x`) को Capacitor 9 चाहिए। `package.json` में `@capacitor/core` peer dependency `^9.0.0` है। पुराने Capacitor के लिए Native Update का संगत पुराना प्रमुख संस्करण उपयोग करें, जब तक ऐप की मूल परत अपग्रेड न हो। Capacitor 8 के लिए `native-update@^4.4.7` उपयोग करें (npm टैग `capacitor8`)।
+
+native-update 4.x (Capacitor 8) को केवल 14 फ़रवरी 2027 तक सुरक्षा सुधार मिलेंगे। उसके बाद कोई रिलीज़ नहीं आएगी; Capacitor 9 के साथ native-update 5 इस्तेमाल करें।
 
 ### मूल्य क्या है?
 

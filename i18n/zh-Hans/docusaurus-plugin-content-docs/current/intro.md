@@ -4,7 +4,7 @@ title: 简介
 description: native-update 是 Capacitor 插件，提供 OTA Web 更新包、商店版本检查、原生评价提示和后台更新检查。
 keywords: [capacitor, native-update, OTA, live updates, hot reload, app updates, in-app updates, app review, code-push alternative]
 last_update:
-  date: 2026-12-08
+  date: 2026-12-20
   author: Native Update team
 ---
 
@@ -74,6 +74,8 @@ flowchart LR
 ### 支持 Capacitor 7 或 6 吗？
 
 当前主版本 v5.x 要求 Capacitor 9。`package.json` 中的 peer dependency 为 `@capacitor/core ^9.0.0`。v5 不支持更早的 Capacitor 主版本；在升级应用的原生外壳之前，请使用与之匹配的旧版 Native Update。对于 Capacitor 8，请使用 `native-update@^4.4.7`（npm 标签为 `capacitor8`）。
+
+native-update 4.x（Capacitor 8）仅在 2027 年 2 月 14 日之前获得安全修复。此后不再发布任何版本；请使用 native-update 5 和 Capacitor 9。
 
 ### 费用是多少？
 

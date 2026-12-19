@@ -4,7 +4,7 @@ title: Flutter
 description: "Mises à jour OTA signées des ressources avec retour arrière, correctifs Dart pour les builds Android distribués hors Play, mises à jour intégrées et avis pour Flutter."
 keywords: [OTA Flutter, ressources Flutter, correctif code Dart, mise à jour intégrée Flutter, native_update pub.dev]
 last_update:
-  date: 2026-12-18
+  date: 2026-12-20
   author: Native Update team
 ---
 
@@ -115,6 +115,39 @@ Fonctionnement :
 - **Programme complet.** Le correctif contient tout le code Dart compilé, pas seulement les différences. Toute installation d’APK le met de côté, même si `versionCode` et `versionName` restent identiques.
 - **Mêmes contrôles que pour les ressources.** SHA-256 et RSA-SHA256 sont vérifiés avant le démarrage du moteur. Deux démarrages sans `notifyAppReady()` déclenchent un retour arrière ; cette version n’est plus proposée au même appareil.
 - `NativeUpdate.codeUpdatesActive()` indique si le code Dart exécuté provient d’un correctif.
+
+## Version minimale {#update-floor}
+
+Définissez dans Native Update une version minimale pour l’application. Un appareil qui exécute une version plus ancienne essaie de se mettre à jour seul, prévient ensuite la personne qui l’utilise et, en mode blocage, s’arrête sur un plein écran de blocage. Le fonctionnement est identique sur Android et iOS.
+
+```dart
+Future<void> checkFloor(UpdateFloorTrigger trigger) async {
+  final floor = await NativeUpdate.checkUpdateFloor(trigger);
+  if (floor.verdict == UpdateFloorVerdict.block) {
+    showUpdateBlock();
+  } else if (floor.verdict == UpdateFloorVerdict.notice && !floor.noticeDismissed) {
+    showUpdateNotice(floor.startsLeft);
+  }
+}
+
+// In the root widget's initState: the first frame of a cold start, then every resume. Never on a timer.
+WidgetsBinding.instance.addPostFrameCallback((_) => checkFloor(UpdateFloorTrigger.coldStart));
+_lifecycle = AppLifecycleListener(onResume: () => checkFloor(UpdateFloorTrigger.resume));
+
+await NativeUpdate.dismissUpdateFloorNotice(); // the notice's close button
+await NativeUpdate.updateFloorNow();           // Update Now
+```
+
+Sous la version minimale :
+
+1. L’appareil se met d’abord à jour seul : mise à jour immédiate de Play sur Android, puis un bundle signé pour le prochain démarrage. Lors de cette première exécution, le verdict est `wait` pendant 10 minutes au plus (l’attente de première exécution fixée avec la version minimale) : votre application n’affiche encore rien. Rappelez `NativeUpdate.updateFloorStatus()` à `floor.waitUntil` ou au prochain retour dans l’application ; aucune requête n’est envoyée.
+2. Chaque démarrage à froid suivant affiche votre avis avec le nombre de démarrages restants. Un retour dans l’application ne compte jamais comme un démarrage.
+3. Au troisième de ces démarrages (réglable de 1 à 50), l’appareil envoie à Native Update un rapport d’appareil en retard avec son journal de mise à jour. En mode blocage, votre application affiche le blocage à partir de là ; en mode observation, le mode par défaut, l’avis reste.
+4. Un appareil qui atteint la version minimale envoie un signal de rétablissement.
+
+L’avis et le blocage sont les écrans de votre application, avec vos mots : le SDK ne dessine rien. Mettre à jour ouvre le lien de store indiqué avec la version minimale, tout autre lien HTTPS indiqué, ou la fiche de cette application sur Play ou l’App Store. Hors ligne, aucun démarrage n’est compté et aucun rapport n’est envoyé ; l’appareil s’en tient à la dernière version minimale lue. Un rapport contient les versions, le système, le modèle, le type de réseau et le journal de mise à jour, sous un identifiant d’installation aléatoire créé par le SDK, et rien de personnel. `checkUpdateFloor(trigger, storeUpdate: false)` ou `otaUpdate: false` saute cette étape de la mise à jour automatique.
+
+Pour aller plus loin : [Définir une version minimale](/how-to/set-an-update-floor).
 
 ## Garanties
 

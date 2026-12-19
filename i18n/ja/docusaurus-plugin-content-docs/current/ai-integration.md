@@ -17,11 +17,12 @@ yarn add native-update
 
 ## 主な機能
 
-Native Update には主に四つの機能があります。
+Native Update には主に五つの機能があります。
 1. **ライブ更新（OTA）** — ストアの審査を待たずに JS/HTML/CSS の更新を配信します。
 2. **アプリ更新** — Google Play や App Store でのネイティブアプリ更新を管理します。
 3. **アプリレビュー** — アプリ内でレビューを依頼します。
 4. **バックグラウンド更新** — ネイティブ側で更新の有無を確認し、必要に応じて通知します。
+5. **最低バージョン（Update Floor）** — 各プラットフォームが受け入れる最も古いバージョンです。下回るとアプリは自身を更新し、次にお知らせを、ブロックモードでは全画面のブロックを表示します。
 
 ## クイックスタート
 
@@ -104,6 +105,32 @@ if (eligibility.canRequest) {
 }
 ```
 
+### 最低バージョン（第 3 層）
+
+```typescript
+import { NativeUpdate } from 'native-update';
+
+// Listen first: every check, the end of the first run's wait and a dismissed notice arrive here.
+await NativeUpdate.addListener('updateFloorChanged', (status) => {
+  // status.verdict: 'allow' | 'wait' | 'notice' | 'block'
+  if (status.verdict === 'block') showUpdateRequired(status); // full screen, role="alertdialog", no close, no back
+  else if (status.verdict === 'notice' && !status.noticeDismissed) showNotice(status.startsLeft);
+});
+
+// After the first paint of each cold start, and on resume. Never on a timer; a resume never counts as a start.
+await NativeUpdate.checkUpdateFloor({ trigger: 'cold-start' });
+document.addEventListener('visibilitychange', () => {
+  if (document.visibilityState === 'visible') void NativeUpdate.checkUpdateFloor({ trigger: 'resume' });
+});
+
+// The notice's and the block's one action: opens the store page.
+await NativeUpdate.updateFloorNow();
+// The notice's second action: hides it until the next start.
+await NativeUpdate.dismissUpdateFloorNotice();
+```
+
+最低バージョンは、サーバー上でアプリとプラットフォームごとに設定します（`npx native-update floor set <app> --platform android --min-version 1.16.0`）。Web には常に `allow` が返ります。下回った場合、プラグインは Play の即時更新と OTA の確認を自ら実行し、初回は最大 `firstRunWaitMinutes`（10）分待ってから、`startsLeft` とともに `notice` を報告します。数えた起動が `graceStarts`（3）回に達すると、`mode: 'block'` では `block` を報告します。Tauri のウィンドウやブラウザー拡張機能では、`native-update/update-floor` から `createUpdateFloor` を読み込み（Capacitor は読み込みません）、`tauriUpdateStep` / `extensionUpdateStep` と組み合わせます。拡張機能は起動回数の代わりに `extensionGraceDays`（7）日を数えます。通信形式は `docs/protocol/CLIENT-PROTOCOL.md` の第 6 節にあります。
+
 ## API リファレンス
 
 ### ライブ更新のメソッド
@@ -139,6 +166,16 @@ if (eligibility.canRequest) {
 |--------|-------------|---------|
 | `requestReview()` | アプリ内レビューを依頼 | `Promise<ReviewResult>` |
 | `canRequestReview()` | レビューを依頼できるか確認 | `Promise<CanRequestReviewResult>` |
+
+### 最低バージョンのメソッド
+
+| メソッド | 説明 | 戻り値 |
+|--------|-------------|---------|
+| `checkUpdateFloor({ trigger })` | 最低バージョンを読み取って判定。`trigger` は `cold-start` または `resume` | `Promise<UpdateFloorStatus>` |
+| `getUpdateFloorStatus()` | 直近の判定（リクエストなし） | `Promise<UpdateFloorStatus>` |
+| `dismissUpdateFloorNotice()` | 次の起動までお知らせを非表示（ブロック画面は対象外） | `Promise<UpdateFloorStatus>` |
+| `updateFloorNow()` | 更新用のストアページを開く | `Promise<UpdateFloorActionResult>` |
+| `resetUpdateFloor()` | 保存した最低バージョンの状態を消去（テスト用） | `Promise<void>` |
 
 ## 設定オプション
 
@@ -186,6 +223,7 @@ interface LiveUpdateConfig {
 | `appUpdateStateChanged` / `appUpdateProgress` | ネイティブアプリのストア更新状態・進捗が変わるとき |
 | `appUpdateAvailable` / `appUpdateReady` / `appUpdateFailed` | ストア更新の各段階で |
 | `appUpdateNotificationClicked` / `appUpdateInstallClicked` | ユーザーがアプリ更新通知を操作したとき |
+| `updateFloorChanged` | 最低バージョンの判定が更新されたとき（`UpdateFloorStatus`：`verdict`、`startsLeft`、`daysLeft`、`noticeDismissed` など） |
 
 ```typescript
 import { NativeUpdate } from 'native-update';
@@ -245,6 +283,8 @@ const stateListener = await NativeUpdate.addListener('updateStateChanged', (even
 ```
 
 `downloadUrl` はバンドル ZIP を返す HTTPS URL でなければなりません。
+
+最低バージョンでは、同じキーで使う端末向けのルートが三つ加わります。`{"floor": {...}}` または `{"floor": null}` を返す `GET /v1/update-floor?platform=` と、`POST /v1/update-floor/reports`、`/v1/update-floor/recovered` です。これらのないサーバーでは、どのアプリも `allow` のままです。データ形式は `docs/protocol/CLIENT-PROTOCOL.md` の第 6 節にあります。
 
 ## API キーをクライアントに制限する
 
@@ -358,6 +398,7 @@ curl -H "Authorization: Bearer $NATIVE_UPDATE_TOKEN" \
 | POST | `/apps/{app}/builds/{build}/promote` | 別チャネルにコピー（`target_channel`） |
 | PATCH | `/apps/{app}/builds/{build}/rollout` | `rollout_percentage` を設定（0 は新規配信停止）、または `enabled` で一時停止・再開 |
 | DELETE | `/apps/{app}/builds/{build}` | 削除。`builds.delete` 権限が必要 |
+| GET · PUT | `/apps/{app}/update-floor` | 各プラットフォームの最低バージョンと更新できない端末 · 一つのプラットフォームを設定（`platform` と、`min_version`、`min_version_code`、`mode`、`first_run_wait_minutes`、`grace_starts`、`extension_grace_days`、`store_url` のいずれか。省略すると維持、`null` で消去） |
 | GET | `/jobs/{jobId}` | キューに入った処理の状態 |
 
 機械可読の仕様（OpenAPI 3.1）:
@@ -454,6 +495,12 @@ npx native-update builds promote 550e8400-e29b-41d4-a716-446655440000 42 --to pr
 npx native-update builds rollout 550e8400-e29b-41d4-a716-446655440000 42 --percent 10
 npx native-update builds status  550e8400-e29b-41d4-a716-446655440000 42 --set paused
 npx native-update jobs status 01hq2xk8... --wait
+
+# Update floor: the lowest version each platform still accepts
+npx native-update floor get 550e8400-e29b-41d4-a716-446655440000
+npx native-update floor set 550e8400-e29b-41d4-a716-446655440000 --platform android --min-version 1.16.0
+npx native-update floor set 550e8400-e29b-41d4-a716-446655440000 --platform android --mode block
+npx native-update floor set 550e8400-e29b-41d4-a716-446655440000 --platform android --clear
 ```
 
 ### エラー

@@ -4,7 +4,7 @@ title: نیٹو iOS (Swift)
 description: Swift پیکیج NativeUpdateSDK کے ساتھ Swift اور SwiftUI کی نیٹو iOS ایپس کے لیے دستخط شدہ over-the-air asset updates، rollback اور کم از کم ورژن۔
 keywords: [native ios ota, swift asset updates, swiftui over the air update, ios minimum version, NativeUpdateSDK]
 last_update:
-  date: 2026-12-18
+  date: 2026-12-20
   author: Native Update team
 ---
 
@@ -103,7 +103,7 @@ npx native-update deploy ./bundle.signed.zip --app 550e8400-e29b-41d4-a716-44665
 - **ڈسک:** بنڈل Application Support میں رہتے ہیں اور بیک اپ میں شامل نہیں ہوتے۔ کامیاب start کے بعد صرف فعال بنڈل، اس کا rollback ہدف اور ایک تیار ڈاؤن لوڈ رکھے جاتے ہیں۔
 - **Delta ڈاؤن لوڈ:** موجودہ ورژن سرور پر موجود ہو تو چھوٹا `NUDELTA/1` patch آتا ہے، جس سے نیا بنڈل بنتا اور مکمل ڈاؤن لوڈ جیسی جانچ سے گزرتا ہے۔ مسئلہ ہو تو مکمل بنڈل لیا جاتا ہے۔
 
-## کم از کم ورژن
+## کم از کم ورژن {#update-floor}
 
 لانچ پر `UpdateFloor.check(.coldStart)` اور ایپ میں واپسی پر `UpdateFloor.check(.resume)` وہ سب سے کم ورژن پڑھتے ہیں جس کی آپ iOS پر اجازت دیتے ہیں۔ اس سے نیچے ایپ پہلے اپنی asset اپڈیٹ آزماتی ہے، پھر کچھ starts تک آپ کا نوٹس دکھاتی ہے، پھر ڈیوائس کی رپورٹ کرتی ہے؛ block mode میں وہ روک دیتی ہے۔ نوٹس اور block اسکرین آپ کی ایپ بناتی ہے؛ `UpdateFloor.updateNow()` App Store کا صفحہ کھولتا ہے۔
 

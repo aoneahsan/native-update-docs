@@ -4,7 +4,7 @@ title: Нативный Android (Kotlin и Java)
 description: Подписанные OTA-обновления ресурсов, обновление через Google Play и запрос оценки для нативных Android-приложений на Kotlin или Java с com.aoneahsan:native-update-android.
 keywords: [ota для нативного android, обновление ресурсов kotlin, библиотека обновления android, оценка google play kotlin, native-update-android]
 last_update:
-  date: 2026-11-20
+  date: 2026-12-20
   author: Native Update team
 ---
 
@@ -16,7 +16,7 @@ last_update:
 
 | Пакет | `com.aoneahsan:native-update-android` |
 |---|---|
-| Версия | 1.2.0 |
+| Версия | 1.3.0 |
 | Android | minSdk 26, сборка с API 36, Java 21 |
 | Зависимости | kotlinx-coroutines, androidx.activity, Play app-update и review. HTTP-библиотека не нужна. |
 
@@ -42,7 +42,7 @@ dependencyResolutionManagement {
 
 // app/build.gradle.kts
 dependencies {
-    implementation("com.aoneahsan:native-update-android:1.2.0")
+    implementation("com.aoneahsan:native-update-android:1.3.0")
 }
 ```
 
@@ -99,10 +99,42 @@ lifecycleScope.launch {
 
 ```bash
 npx native-update bundle sign ./bundle.zip --key ./private.pem
-npx native-update deploy ./bundle.zip --app 550e8400-e29b-41d4-a716-446655440000 --version 1.0.1 --payload-type assets --wait
+npx native-update deploy ./bundle.signed.zip --app 550e8400-e29b-41d4-a716-446655440000 --version 1.0.1 --payload-type assets --wait
 ```
 
 `--payload-type assets` помечает ZIP как набор файлов. Приложение Capacitor или React Native не получит такой пакет, а эта библиотека не получит веб-пакет.
+
+## Минимальная версия {#update-floor}
+
+Задайте в Native Update минимальную версию приложения. Устройство с более старой версией пробует обновиться само, затем предупреждает пользователя, а в режиме блокировки останавливается на полноэкранном сообщении. Приложение читает минимальную версию, когда отрисован первый экран холодного запуска, и снова при каждом возвращении. По таймеру ничего не запускается.
+
+```kotlin
+// After the first frame of a cold start. In onResume, pass FloorTrigger.RESUME.
+lifecycleScope.launch {
+    val floor = UpdateFloor.check(this@MainActivity, FloorTrigger.COLD_START)
+    when (floor.verdict) {
+        FloorVerdict.NOTICE -> if (!floor.noticeDismissed) showUpdateNotice(floor.startsLeft)
+        FloorVerdict.BLOCK -> showUpdateBlock()
+        FloorVerdict.WAIT, FloorVerdict.ALLOW -> Unit
+    }
+}
+
+UpdateFloor.dismissNotice()                                        // the notice's close button
+lifecycleScope.launch { UpdateFloor.updateNow(this@MainActivity) } // Update Now
+```
+
+Если версия ниже минимальной:
+
+1. Сначала устройство обновляется само: немедленное обновление Play на Android, затем подписанный пакет для следующего запуска. При этом первом запуске вердикт — `WAIT` в течение не более 10 минут (время ожидания первого запуска из настроек минимальной версии), поэтому приложение пока ничего не показывает. Вызовите `UpdateFloor.status(context)` ещё раз в момент `floor.waitUntil` или при следующем возвращении в приложение; запрос при этом не отправляется.
+2. Каждый следующий холодный запуск показывает ваше уведомление с числом оставшихся запусков. Возвращение в приложение никогда не считается запуском.
+3. На третьем из этих запусков (можно задать от 1 до 50) устройство отправляет в Native Update один отчёт об отставании с журналом обновлений. В режиме блокировки приложение с этого момента показывает блокировку; в режиме наблюдения, который включён по умолчанию, остаётся уведомление.
+4. Устройство, которое дошло до минимальной версии, отправляет один сигнал о восстановлении.
+
+Уведомление и блокировка — это экраны вашего приложения с вашими словами: SDK ничего не рисует. Кнопка «Обновить сейчас» открывает ссылку на Play из настроек минимальной версии, любую другую указанную там HTTPS-ссылку или страницу этого приложения в Play. Без сети запуски не считаются и отчёты не отправляются; устройство держится последней прочитанной минимальной версии. Отчёт содержит версии, ОС, модель устройства, тип сети и журнал обновлений под случайным идентификатором установки, который создаёт SDK, и ничего личного.
+
+`UpdateFloorOptions(storeUpdate = false)` или `UpdateFloorOptions(otaUpdate = false)` пропускает этот шаг самообновления. Java: `UpdateFloor.checkAsync(activity, FloorTrigger.COLD_START, callback)`, а также `statusAsync`, `updateNowAsync` и `resetAsync`.
+
+Подробнее: [Минимальная версия приложения](/how-to/set-an-update-floor).
 
 ## Гарантии
 

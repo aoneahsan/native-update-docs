@@ -4,7 +4,7 @@ title: Android الأصلي (Kotlin وJava)
 description: تحديثات OTA موقّعة للملفات، وتحديث Google Play وتقييمه داخل التطبيق، لتطبيقات Android الأصلية باستخدام com.aoneahsan:native-update-android.
 keywords: [native android ota, تحديث ملفات kotlin, مكتبة android in-app update, play in-app review kotlin]
 last_update:
-  date: 2026-11-20
+  date: 2026-12-20
   author: Native Update team
 ---
 
@@ -16,7 +16,7 @@ last_update:
 
 | الحزمة | `com.aoneahsan:native-update-android` |
 |---|---|
-| الإصدار | 1.2.0 |
+| الإصدار | 1.3.0 |
 | Android | minSdk 26، وتجميع مقابل API 36، وJava 21 |
 | التبعيات | kotlinx-coroutines وandroidx.activity وتحديث Play وتقييمه؛ لا مكتبة HTTP. |
 
@@ -42,7 +42,7 @@ dependencyResolutionManagement {
 
 // app/build.gradle.kts
 dependencies {
-    implementation("com.aoneahsan:native-update-android:1.2.0")
+    implementation("com.aoneahsan:native-update-android:1.3.0")
 }
 ```
 
@@ -103,6 +103,38 @@ npx native-update deploy ./bundle.signed.zip --app 550e8400-e29b-41d4-a716-44665
 ```
 
 يحدد `--payload-type assets` أن ZIP يحتوي ملفات. لا يُعرض على تطبيق Capacitor أو React Native، ولا تُعرض حزمة ويب على هذه المكتبة.
+
+## الحد الأدنى للإصدار {#update-floor}
+
+يمكنك تعيين حد أدنى لإصدار التطبيق في Native Update. يحاول الجهاز الذي يشغّل إصدارًا أقدم أن يحدّث نفسه، ثم يُعلم المستخدم، وفي وضع الحظر يتوقف عند شاشة حظر كاملة. يقرأ التطبيق الحد الأدنى بعد رسم الشاشة الأولى من التشغيل البارد، ثم عند كل عودة إليه. ولا يعمل شيء على مؤقّت.
+
+```kotlin
+// After the first frame of a cold start. In onResume, pass FloorTrigger.RESUME.
+lifecycleScope.launch {
+    val floor = UpdateFloor.check(this@MainActivity, FloorTrigger.COLD_START)
+    when (floor.verdict) {
+        FloorVerdict.NOTICE -> if (!floor.noticeDismissed) showUpdateNotice(floor.startsLeft)
+        FloorVerdict.BLOCK -> showUpdateBlock()
+        FloorVerdict.WAIT, FloorVerdict.ALLOW -> Unit
+    }
+}
+
+UpdateFloor.dismissNotice()                                        // the notice's close button
+lifecycleScope.launch { UpdateFloor.updateNow(this@MainActivity) } // Update Now
+```
+
+دون الحد الأدنى:
+
+1. يحدّث الجهاز نفسه أولًا: تحديث Play الفوري على Android، ثم حزمة موقّعة للتشغيل التالي. وفي هذه المرة الأولى يكون الحكم `WAIT` مدة لا تتجاوز 10 دقائق (مدة انتظار التشغيل الأول المحددة مع الحد الأدنى)، فلا يعرض تطبيقك شيئًا بعد. يُستدعى `UpdateFloor.status(context)` مرة أخرى عند `floor.waitUntil` أو عند العودة التالية إلى التطبيق، من دون إرسال أي طلب.
+2. يعرض كل تشغيل بارد لاحق إشعارك مع عدد مرات التشغيل المتبقية. ولا تُحسب العودة إلى التطبيق تشغيلًا أبدًا.
+3. في الثالث من مرات التشغيل هذه (يمكن ضبط العدد من 1 إلى 50) يرسل الجهاز إلى Native Update تقريرًا واحدًا عن كونه عالقًا مع سجل تحديثه. وفي وضع الحظر يعرض تطبيقك شاشة الحظر منذ ذلك الحين، وفي وضع المراقبة، وهو الافتراضي، يبقى الإشعار.
+4. يرسل الجهاز الذي يبلغ الحد الأدنى إشارة تعافٍ واحدة.
+
+الإشعار وشاشة الحظر من شاشات تطبيقك وبكلماتك: لا يرسم SDK شيئًا. يفتح زر «التحديث الآن» رابط Play المحدد مع الحد الأدنى، أو أي رابط HTTPS آخر محدد معه، أو صفحة هذا التطبيق في Play. ومن دون اتصال لا يُحسب أي تشغيل ولا يُرسل أي تقرير، ويلتزم الجهاز بآخر حد أدنى قرأه. يحمل التقرير الإصدارات ونظام التشغيل وطراز الجهاز ونوع الشبكة وسجل التحديث مع معرّف تثبيت عشوائي ينشئه SDK، ولا شيء شخصيًا.
+
+يتخطى `UpdateFloorOptions(storeUpdate = false)` أو `UpdateFloorOptions(otaUpdate = false)` تلك الخطوة من التحديث الذاتي. في Java: `UpdateFloor.checkAsync(activity, FloorTrigger.COLD_START, callback)`، ومعه `statusAsync` و`updateNowAsync` و`resetAsync`.
+
+للمزيد: [تعيين حد أدنى للإصدار](/how-to/set-an-update-floor).
 
 ## ما الذي تضمنه؟
 

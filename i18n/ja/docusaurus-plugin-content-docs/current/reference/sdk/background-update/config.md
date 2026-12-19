@@ -235,11 +235,7 @@ const backgroundUpdate: BackgroundUpdateConfig = {
   updateTypes: [BackgroundUpdateType.BOTH],
   autoInstall: false,                            // native background workers check only
   respectBatteryOptimization: true,
-  allowMeteredConnection: false,
-  minimumBatteryLevel: 20,
   requireWifi: true,
-  maxRetries: 2,
-  retryDelay: 30_000,
   notificationPreferences: {
     title: 'YourApp update available',
     soundEnabled: false,

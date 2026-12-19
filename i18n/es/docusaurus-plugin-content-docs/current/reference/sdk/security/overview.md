@@ -4,7 +4,7 @@ title: Seguridad — Descripción general
 description: HTTPS, firma de paquetes, getSecurityInfo, SecurityConfig, fijación de certificados y códigos de error de native-update.
 keywords: [seguridad de native-update, getSecurityInfo, SecurityConfig, fijación de certificados, seguridad OTA]
 last_update:
-  date: 2026-05-11
+  date: 2026-12-20
   author: Native Update team
 ---
 
@@ -20,10 +20,10 @@ La API de seguridad de `native-update` permite consultar las protecciones activa
 | Capa | Protege frente a | Configuración |
 |---|---|---|
 | **Transporte**: HTTPS y fijación de certificados | Intermediarios de red, secuestro de DNS y Wi-Fi malicioso | [`SecurityConfig.enforceHttps`](#enforcehttps), [`SecurityConfig.certificatePinning`](#certificatepinning) |
-| **Integridad**: sumas de comprobación | Corrupción de bits, descargas incompletas y archivos modificados | [`LiveUpdateConfig.checksumAlgorithm`](../live-update/config.md#checksumalgorithm) |
-| **Autenticidad**: firmas | Paquetes que un servidor comprometido intenta distribuir sin la clave de firma | [`LiveUpdateConfig.requireSignature`](../live-update/config.md#requiresignature) y `publicKey` |
+| **Integridad**: sumas de comprobación | Diferencias entre los bytes descargados y la suma indicada en los metadatos de la actualización | [`LiveUpdateConfig.checksumAlgorithm`](../live-update/config.md#checksumalgorithm) |
+| **Autenticidad**: firmas | Verificación con la clave de firma en la que confía la aplicación | [`LiveUpdateConfig.requireSignature`](../live-update/config.md#requiresignature) y `publicKey` |
 
-La suma comprueba que los bytes descargados coinciden con los metadatos. La firma comprueba que los firmó quien posee la clave privada de confianza. Ambas verificaciones cumplen funciones distintas.
+Una suma de comprobación detecta diferencias con los metadatos recibidos del servidor; no demuestra por sí sola quién eligió esos bytes. Con la verificación de firma activada, una firma válida vincula el paquete con la clave privada que corresponde a la clave pública en la que confía la aplicación. Si el servidor gestiona la clave de firma, también forma parte de ese límite de confianza.
 
 ## `getSecurityInfo()`
 
@@ -38,14 +38,14 @@ interface SecurityInfo {
 }
 ```
 
-Es una consulta local de la configuración activa; puede mostrarla en diagnósticos, registrarla en su sistema de supervisión o comprobarla en pruebas.
+Consulta la configuración de seguridad que informa el plugin. Para evaluar una integración, revise también los valores reales de inicialización y el resultado de una verificación en un dispositivo; esta respuesta no demuestra por sí sola que se haya verificado cada descarga.
 
 | Campo | Tipo | Descripción |
 |---|---|---|
 | `enforceHttps` | `boolean` | `true` si se rechazan las URL HTTP. |
 | `certificatePinning` | [`CertificatePinning`](./certificate-pinning.md) | Configuración de pines; `enabled: false` si está desactivada. |
-| `validateInputs` | `boolean` | Validación de entradas de JavaScript; siempre `true` desde v2. |
-| `secureStorage` | `boolean` | Almacenamiento cifrado por el sistema operativo para configuración sensible; siempre `true` desde v2 y de solo lectura. |
+| `validateInputs` | `boolean` | Informa del ajuste de validación de entradas; el valor predeterminado actual es `true`. No garantiza que se haya comprobado cada valor recibido. |
+| `secureStorage` | `boolean` | Informa de la capacidad nativa de almacenamiento seguro. En Android, la utilidad cifra los valores con una clave AES-GCM de AndroidKeyStore antes de guardarlos en preferencias privadas; iOS dispone de una utilidad de Keychain. No significa que todos los valores de estado del SDK la usen. |
 
 ```typescript
 const security = await NativeUpdate.getSecurityInfo();
@@ -85,37 +85,40 @@ Su valor predeterminado es `{ enabled: false, pins: [] }`. Cuando se activa, el 
 
 ### `validateInputs`
 
-Es `boolean` y siempre vale `true` desde v2. Se ignora `false`. El SDK valida URL, límites de tamaño, rutas de entradas del archivo que intentan salir del directorio (`../../../etc/passwd`) y datos JSON en el puente entre JavaScript y el código nativo.
+Es `boolean` y su valor predeterminado es `true`. El gestor de seguridad nativo valida URL y rutas, y el tratamiento de paquetes comprueba las entradas del archivo y los límites de tamaño. `getSecurityInfo()` devuelve actualmente `true` en este campo; valide el recorrido de datos concreto del que depende en lugar de tomar ese valor como prueba de que se comprueba cada argumento del puente.
 
 ### `secureStorage` (obsoleto)
 
-Siempre vale `true` desde v2; se ignora `false`. Android usa `EncryptedSharedPreferences` respaldado por Android Keystore; iOS usa Keychain y Secure Enclave cuando está disponible. En la web, los campos sensibles permanecen solo durante la ejecución y no se guardan en `localStorage`.
+Siempre vale `true`; está obsoleto desde v2 y se ignora `false`. El ajuste no puede desactivar la utilidad nativa de almacenamiento seguro:
+
+- **Android:** los valores escritos con la utilidad se cifran con AES-GCM y una clave de AndroidKeyStore, y se guardan en `SharedPreferences` privadas.
+- **iOS:** los valores escritos con la utilidad usan Keychain; el plugin también guarda en `UserDefaults` el estado no secreto de los paquetes.
+- **Web:** revise aparte la configuración y el almacenamiento de la aplicación; este indicador nativo no describe lo que se guarda en el navegador.
 
 ### `logSecurityEvents`
 
-Es `boolean` y su valor predeterminado es `false`. Si vale `true`, el SDK registra eventos de seguridad estructurados: URL rechazadas, firmas inválidas, fallos de pin y entradas no válidas. Conecte estos eventos a su registro mediante `enableLogging` de `PluginInitConfig`.
+Es `boolean` y su valor predeterminado es `false`. Cuando está activado, los gestores de seguridad nativos pueden emitir diagnósticos locales para los fallos de validación admitidos. No envía telemetría a su servicio de supervisión ni garantiza un evento por cada fallo de seguridad. No incluya claves de API ni secretos de los paquetes en los registros.
 
 ## Configuración recomendada para producción
 
 ```typescript
 const security: SecurityConfig = {
   enforceHttps: true,
-  certificatePinning: {
-    enabled: true,
-    pins: [
-      { hostname: 'updates.yourdomain.com', sha256: [import.meta.env.VITE_UPDATE_TLS_PIN_CURRENT, import.meta.env.VITE_UPDATE_TLS_PIN_BACKUP] },
-    ],
-  },
-  validateInputs: true,
-  logSecurityEvents: true,
+  certificatePinning: { enabled: false, pins: [] },
+  validateInputs: true,         // always; explicitly stated for clarity
+  logSecurityEvents: false,
 };
+```
 
+Y en `LiveUpdateConfig`:
+
+```typescript
 liveUpdate: {
   // ...
-  requireSignature: true,
+  requireSignature: true,                   // refuse unsigned bundles
   checksumAlgorithm: ChecksumAlgorithm.SHA256,
   publicKey: import.meta.env.VITE_NATIVE_UPDATE_PUBLIC_KEY,
-  allowedHosts: ['updates.yourdomain.com'],
+  allowedHosts: ['updates.yourdomain.com'], // belt + braces
 }
 ```
 
@@ -123,9 +126,9 @@ liveUpdate: {
 
 | Amenaza | Control |
 |---|---|
-| Intermediario en la descarga | `enforceHttps` y fijación de certificados. |
-| Certificado fraudulento emitido por una autoridad comprometida | Fijación de certificados. |
-| Servidor comprometido que intenta distribuir un paquete malicioso | Verificación de firma con `requireSignature: true`. |
+| Intermediario en la descarga | HTTPS; fijación de certificados opcional si puede gestionar la rotación de pines con seguridad. |
+| Certificado fraudulento emitido por una autoridad comprometida | La fijación de certificados bien configurada reduce las claves TLS aceptadas. |
+| Servidor comprometido que distribuye un paquete malicioso en un canal | La verificación de un paquete firmado por usted puede rechazarlo si la clave de firma no está en ese servidor; la firma gestionada por el servidor no ofrece esa separación. |
 | Descarga parcial o corrupta | Verificación de suma de comprobación, siempre activa. |
 | Ruta maliciosa en una entrada ZIP | Saneamiento del archivo; error `PATH_TRAVERSAL`. |
 | Paquete demasiado grande | `maxBundleSize`; error `SIZE_LIMIT_EXCEEDED`. |

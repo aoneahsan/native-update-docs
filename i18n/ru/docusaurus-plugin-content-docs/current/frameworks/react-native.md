@@ -4,7 +4,7 @@ title: React Native
 description: Подписанные OTA-обновления JavaScript-пакетов с откатом, обновление через Google Play и запрос оценки для приложений React Native 0.80+ через native-update-react-native.
 keywords: [ota react native, альтернатива code push react native, обновление пакета react native, hermes ota, native-update-react-native]
 last_update:
-  date: 2026-12-18
+  date: 2026-12-20
   author: Native Update team
 ---
 
@@ -112,6 +112,44 @@ npx native-update deploy ./out --app 550e8400-e29b-41d4-a716-446655440000 --vers
 Задайте `--min-native` равным версии приложения, под которую собран пакет. JavaScript может обращаться только к нативным модулям установленного бинарного файла, поэтому релиз с добавлением или изменением нативного кода нужно выпускать через магазин.
 
 Для iOS соберите пакет с `--platform ios --bundle-output out/main.jsbundle` и скомпилируйте его через `node_modules/hermes-compiler/hermesc/osx-bin/hermesc`. Пакет Hermes работает только на той платформе, для которой собран, поэтому заведите для каждой платформы своё приложение Native Update (со своим ключом `nu_app_`) и публикуйте туда пакет этой платформы.
+
+## Минимальная версия {#update-floor}
+
+Задайте в Native Update минимальную версию приложения. Устройство с более старой версией пробует обновиться само, затем предупреждает пользователя, а в режиме блокировки останавливается на полноэкранном сообщении.
+
+```ts
+import { AppState } from 'react-native';
+import * as NativeUpdate from 'native-update-react-native';
+
+async function checkFloor(trigger: NativeUpdate.UpdateFloorTrigger) {
+  const floor = await NativeUpdate.checkUpdateFloor(trigger);
+  if (floor.verdict === 'block') showUpdateBlock();
+  else if (floor.verdict === 'notice' && !floor.noticeDismissed) showUpdateNotice(floor.startsLeft);
+}
+
+// In the root component: once the first screen has rendered, then every time the app comes back. Never on a timer.
+useEffect(() => {
+  void checkFloor('cold-start');
+  const sub = AppState.addEventListener('change', (state) => {
+    if (state === 'active') void checkFloor('resume');
+  });
+  return () => sub.remove();
+}, []);
+
+await NativeUpdate.dismissUpdateFloorNotice(); // the notice's close button
+await NativeUpdate.updateFloorNow();           // Update Now
+```
+
+Если версия ниже минимальной:
+
+1. Сначала устройство обновляется само: немедленное обновление Play на Android, затем подписанный пакет для следующего запуска. При этом первом запуске вердикт — `'wait'` в течение не более 10 минут (время ожидания первого запуска из настроек минимальной версии), поэтому приложение пока ничего не показывает. Вызовите `NativeUpdate.updateFloorStatus()` ещё раз в момент `floor.waitUntil` или при следующем возвращении в приложение; запрос при этом не отправляется.
+2. Каждый следующий холодный запуск показывает ваше уведомление с числом оставшихся запусков. Возвращение в приложение никогда не считается запуском, как и перезапуск через `restart()` (на iOS он перезагружает React в том же процессе).
+3. На третьем из этих запусков (можно задать от 1 до 50) устройство отправляет в Native Update один отчёт об отставании с журналом обновлений. В режиме блокировки приложение с этого момента показывает блокировку; в режиме наблюдения, который включён по умолчанию, остаётся уведомление.
+4. Устройство, которое дошло до минимальной версии, отправляет один сигнал о восстановлении.
+
+Уведомление и блокировка — это экраны вашего приложения с вашими словами: SDK ничего не рисует. Кнопка «Обновить сейчас» открывает ссылку на магазин из настроек минимальной версии, любую другую указанную там HTTPS-ссылку или страницу этого приложения в Play или App Store. Без сети запуски не считаются и отчёты не отправляются; устройство держится последней прочитанной минимальной версии. Отчёт содержит версии, ОС, модель устройства, тип сети и журнал обновлений под случайным идентификатором установки, который создаёт SDK, и ничего личного. `checkUpdateFloor(trigger, { storeUpdate: false })` или `{ otaUpdate: false }` пропускает этот шаг самообновления.
+
+Подробнее: [Минимальная версия приложения](/how-to/set-an-update-floor).
 
 ## Гарантии
 

@@ -17,12 +17,13 @@ yarn add native-update
 
 ## بنیادی تصورات
 
-Native Update کی چار بنیادی خصوصیات ہیں:
+Native Update کی پانچ بنیادی خصوصیات ہیں:
 
 1. **Live Updates (OTA)** — ایپ اسٹور کی منظوری کے بغیر JS/HTML/CSS اپ ڈیٹس فراہم کرنا۔
 2. **App Updates** — مقامی ایپ اسٹور اپ ڈیٹس کا انتظام (Google Play، App Store)۔
 3. **App Reviews** — ایپ کے اندر review کی درخواست۔
 4. **Background Update** — مقامی طور پر طے شدہ دستیابی کی جانچ اور اختیاری اطلاعات۔
+5. **Update Floor** — وہ سب سے پرانا ورژن جسے ہر پلیٹ فارم اب بھی قبول کرتا ہے؛ اس سے نیچے ایپ خود کو اپ ڈیٹ کرتی ہے، پھر اطلاع دکھاتی ہے، اور بلاک موڈ میں پوری اسکرین کا بلاک۔
 
 ## فوری آغاز
 
@@ -105,6 +106,32 @@ if (eligibility.canRequest) {
 }
 ```
 
+### کم از کم ورژن (تہہ 3)
+
+```typescript
+import { NativeUpdate } from 'native-update';
+
+// Listen first: every check, the end of the first run's wait and a dismissed notice arrive here.
+await NativeUpdate.addListener('updateFloorChanged', (status) => {
+  // status.verdict: 'allow' | 'wait' | 'notice' | 'block'
+  if (status.verdict === 'block') showUpdateRequired(status); // full screen, role="alertdialog", no close, no back
+  else if (status.verdict === 'notice' && !status.noticeDismissed) showNotice(status.startsLeft);
+});
+
+// After the first paint of each cold start, and on resume. Never on a timer; a resume never counts as a start.
+await NativeUpdate.checkUpdateFloor({ trigger: 'cold-start' });
+document.addEventListener('visibilitychange', () => {
+  if (document.visibilityState === 'visible') void NativeUpdate.checkUpdateFloor({ trigger: 'resume' });
+});
+
+// The notice's and the block's one action: opens the store page.
+await NativeUpdate.updateFloorNow();
+// The notice's second action: hides it until the next start.
+await NativeUpdate.dismissUpdateFloorNotice();
+```
+
+کم از کم ورژن سرور پر ہر ایپ اور پلیٹ فارم کے لیے مقرر ہوتا ہے (`npx native-update floor set <app> --platform android --min-version 1.16.0`)۔ ویب کو ہمیشہ `allow` ملتا ہے۔ اس سے نیچے پلگ اِن خود Play کی فوری اپ ڈیٹ اور OTA جانچ چلاتا ہے، پہلی بار `firstRunWaitMinutes` (10) تک انتظار کرتا ہے، پھر `startsLeft` کے ساتھ `notice` بتاتا ہے؛ گنے گئے اسٹارٹس `graceStarts` (3) ہونے پر `mode: 'block'` میں `block` بتاتا ہے۔ Tauri ونڈو یا براؤزر ایکسٹینشن کے لیے `native-update/update-floor` سے `createUpdateFloor` import کریں (Capacitor import نہیں ہوتا)، ساتھ میں `tauriUpdateStep` / `extensionUpdateStep`؛ ایکسٹینشنز اسٹارٹس کے بجائے `extensionGraceDays` (7) گنتی ہیں۔ رابطے کی ساخت: `docs/protocol/CLIENT-PROTOCOL.md`، حصہ 6۔
+
 ## API حوالہ
 
 ### Live Update methods
@@ -140,6 +167,16 @@ if (eligibility.canRequest) {
 |--------|-------------|---------|
 | `requestReview()` | ایپ کے اندر review مانگتا ہے | `Promise<ReviewResult>` |
 | `canRequestReview()` | review کی اہلیت دیکھتا ہے | `Promise<CanRequestReviewResult>` |
+
+### کم از کم ورژن کے methods
+
+| Method | وضاحت | واپس |
+|--------|-------------|---------|
+| `checkUpdateFloor({ trigger })` | کم از کم ورژن پڑھ کر فیصلہ کرتا ہے؛ `trigger` کی قدر `cold-start` یا `resume` | `Promise<UpdateFloorStatus>` |
+| `getUpdateFloorStatus()` | آخری فیصلہ، بغیر درخواست کے | `Promise<UpdateFloorStatus>` |
+| `dismissUpdateFloorNotice()` | اطلاع اگلے اسٹارٹ تک چھپاتا ہے (بلاک اسکرین کبھی نہیں) | `Promise<UpdateFloorStatus>` |
+| `updateFloorNow()` | اپ ڈیٹ کے لیے اسٹور کا صفحہ کھولتا ہے | `Promise<UpdateFloorActionResult>` |
+| `resetUpdateFloor()` | کم از کم ورژن کی محفوظ حالت مٹاتا ہے (جانچ کے لیے) | `Promise<void>` |
 
 ## ترتیب کے اختیارات
 
@@ -187,6 +224,7 @@ interface LiveUpdateConfig {
 | `appUpdateStateChanged` / `appUpdateProgress` | مقامی ایپ اسٹور اپ ڈیٹ کی حالت یا پیش رفت بدلے |
 | `appUpdateAvailable` / `appUpdateReady` / `appUpdateFailed` | ایپ اسٹور اپ ڈیٹ کے مراحل |
 | `appUpdateNotificationClicked` / `appUpdateInstallClicked` | صارف اپ ڈیٹ اطلاع استعمال کرے |
+| `updateFloorChanged` | کم از کم ورژن پر نیا فیصلہ ہو (`UpdateFloorStatus`: `verdict`، `startsLeft`، `daysLeft`، `noticeDismissed` وغیرہ) |
 
 ```typescript
 import { NativeUpdate } from 'native-update';
@@ -246,6 +284,8 @@ const stateListener = await NativeUpdate.addListener('updateStateChanged', (even
 ```
 
 `downloadUrl` ایسا HTTPS URL ہو جو بنڈل ZIP واپس دے۔
+
+کم از کم ورژن اسی کلید پر ڈیوائسز کے لیے تین routes شامل کرتا ہے: `GET /v1/update-floor?platform=`، جس کا جواب `{"floor": {...}}` یا `{"floor": null}` ہوتا ہے، اور `POST /v1/update-floor/reports` اور `/v1/update-floor/recovered`۔ جس سرور میں یہ نہ ہوں وہ ہر ایپ کو `allow` پر رہنے دیتا ہے۔ ساخت: `docs/protocol/CLIENT-PROTOCOL.md`، حصہ 6۔
 
 ## API key صرف اپنے clients کے لیے رکھیں (پابندیاں)
 
@@ -358,6 +398,7 @@ curl -H "Authorization: Bearer $NATIVE_UPDATE_TOKEN" \
 | POST | `/apps/{app}/builds/{build}/promote` | دوسرے چینل میں نقل (`target_channel`) |
 | PATCH | `/apps/{app}/builds/{build}/rollout` | `rollout_percentage` (0 پر نئی فراہمی بند) یا `enabled` (روکنا/چلانا) |
 | DELETE | `/apps/{app}/builds/{build}` | حذف؛ `builds.delete` permission درکار |
+| GET · PUT | `/apps/{app}/update-floor` | ہر پلیٹ فارم کا کم از کم ورژن اور اس کی اٹکی ہوئی ڈیوائسز · ایک پلیٹ فارم مقرر کریں (`platform` اور ان میں سے کوئی بھی: `min_version`، `min_version_code`، `mode`، `first_run_wait_minutes`، `grace_starts`، `extension_grace_days`، `store_url`؛ جو نہ دیا جائے وہ برقرار رہتا ہے، `null` اسے ہٹا دیتا ہے) |
 | GET | `/jobs/{jobId}` | queue میں موجود کام کی حالت |
 
 مشین سے پڑھی جانے والی تفصیل (OpenAPI 3.1):
@@ -454,6 +495,12 @@ npx native-update builds promote 550e8400-e29b-41d4-a716-446655440000 42 --to pr
 npx native-update builds rollout 550e8400-e29b-41d4-a716-446655440000 42 --percent 10
 npx native-update builds status  550e8400-e29b-41d4-a716-446655440000 42 --set paused
 npx native-update jobs status 01hq2xk8... --wait
+
+# Update floor: the lowest version each platform still accepts
+npx native-update floor get 550e8400-e29b-41d4-a716-446655440000
+npx native-update floor set 550e8400-e29b-41d4-a716-446655440000 --platform android --min-version 1.16.0
+npx native-update floor set 550e8400-e29b-41d4-a716-446655440000 --platform android --mode block
+npx native-update floor set 550e8400-e29b-41d4-a716-446655440000 --platform android --clear
 ```
 
 ### غلطیاں

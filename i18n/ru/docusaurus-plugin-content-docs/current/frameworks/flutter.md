@@ -4,7 +4,7 @@ title: Flutter
 description: Подписанные OTA-обновления ресурсов с откатом, обновления Dart-кода для Android-сборок вне магазина, обновление через Google Play и запрос оценки для приложений Flutter с пакетом native_update из pub.dev.
 keywords: [flutter ota, обновление ресурсов flutter, flutter code push, обновление dart-кода flutter, flutter in-app update, native_update pub.dev]
 last_update:
-  date: 2026-12-18
+  date: 2026-12-20
   author: Native Update team
 ---
 
@@ -82,7 +82,7 @@ switch (result) {
 
 ```bash
 npx native-update bundle sign ./bundle.zip --key ./private.pem
-npx native-update deploy ./bundle.zip --app 550e8400-e29b-41d4-a716-446655440000 --version 1.0.1 --payload-type assets --wait
+npx native-update deploy ./bundle.signed.zip --app 550e8400-e29b-41d4-a716-446655440000 --version 1.0.1 --payload-type assets --wait
 ```
 
 ## Обновления Dart-кода для Android-сборок вне магазина {#dart-code-updates-sideloaded-android-builds}
@@ -114,6 +114,39 @@ npx native-update deploy patch.zip --app 550e8400-e29b-41d4-a716-446655440000 --
 - **Вся программа, а не разница.** Патч содержит весь скомпилированный Dart-код. Любая установка APK выводит патч из обращения, даже если `versionCode` и `versionName` не изменились. Патч не переживает APK, для которого собран.
 - **Проверки как для ресурсов.** SHA-256 и RSA-SHA256 проверяются до запуска движка. После двух запусков без `notifyAppReady()` происходит откат, и тот же патч больше не предлагается устройству.
 - `NativeUpdate.codeUpdatesActive()` сообщает, выполняется ли сейчас Dart-код из патча.
+
+## Минимальная версия {#update-floor}
+
+Задайте в Native Update минимальную версию приложения. Устройство с более старой версией пробует обновиться само, затем предупреждает пользователя, а в режиме блокировки останавливается на полноэкранном сообщении. На Android и iOS это работает одинаково.
+
+```dart
+Future<void> checkFloor(UpdateFloorTrigger trigger) async {
+  final floor = await NativeUpdate.checkUpdateFloor(trigger);
+  if (floor.verdict == UpdateFloorVerdict.block) {
+    showUpdateBlock();
+  } else if (floor.verdict == UpdateFloorVerdict.notice && !floor.noticeDismissed) {
+    showUpdateNotice(floor.startsLeft);
+  }
+}
+
+// In the root widget's initState: the first frame of a cold start, then every resume. Never on a timer.
+WidgetsBinding.instance.addPostFrameCallback((_) => checkFloor(UpdateFloorTrigger.coldStart));
+_lifecycle = AppLifecycleListener(onResume: () => checkFloor(UpdateFloorTrigger.resume));
+
+await NativeUpdate.dismissUpdateFloorNotice(); // the notice's close button
+await NativeUpdate.updateFloorNow();           // Update Now
+```
+
+Если версия ниже минимальной:
+
+1. Сначала устройство обновляется само: немедленное обновление Play на Android, затем подписанный пакет для следующего запуска. При этом первом запуске вердикт — `wait` в течение не более 10 минут (время ожидания первого запуска из настроек минимальной версии), поэтому приложение пока ничего не показывает. Вызовите `NativeUpdate.updateFloorStatus()` ещё раз в момент `floor.waitUntil` или при следующем возвращении в приложение; запрос при этом не отправляется.
+2. Каждый следующий холодный запуск показывает ваше уведомление с числом оставшихся запусков. Возвращение в приложение никогда не считается запуском.
+3. На третьем из этих запусков (можно задать от 1 до 50) устройство отправляет в Native Update один отчёт об отставании с журналом обновлений. В режиме блокировки приложение с этого момента показывает блокировку; в режиме наблюдения, который включён по умолчанию, остаётся уведомление.
+4. Устройство, которое дошло до минимальной версии, отправляет один сигнал о восстановлении.
+
+Уведомление и блокировка — это экраны вашего приложения с вашими словами: SDK ничего не рисует. Кнопка «Обновить сейчас» открывает ссылку на магазин из настроек минимальной версии, любую другую указанную там HTTPS-ссылку или страницу этого приложения в Play или App Store. Без сети запуски не считаются и отчёты не отправляются; устройство держится последней прочитанной минимальной версии. Отчёт содержит версии, ОС, модель устройства, тип сети и журнал обновлений под случайным идентификатором установки, который создаёт SDK, и ничего личного. `checkUpdateFloor(trigger, storeUpdate: false)` или `otaUpdate: false` пропускает этот шаг самообновления.
+
+Подробнее: [Минимальная версия приложения](/how-to/set-an-update-floor).
 
 ## Гарантии
 

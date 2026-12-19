@@ -4,7 +4,7 @@ title: Revertir un paquete defectuoso
 description: Cómo contener una publicación OTA defectuosa y recuperar un dispositivo afectado. Reversión automática tras fallos de inicio, pausa de la entrega y restablecimiento al paquete original.
 keywords: [reversión en native update, rollback ota, revertir paquete capacitor, versión defectuosa native update, detener distribución gradual]
 last_update:
-  date: 2026-05-11
+  date: 2026-12-20
   author: Equipo de Native Update
 ---
 
@@ -113,6 +113,7 @@ Si un dispositivo en 1.3.9 todavía recibe la oferta de 1.4.0, comprueba el esta
 ## Relacionado
 
 - [Referencia del SDK → Live Update → Métodos → reset](/reference/sdk/live-update/methods#reset): recupera el paquete incluido en la aplicación.
+- [Definir una versión mínima](./set-an-update-floor.md)
 - [Administrar canales de publicación](./manage-channels.md): detén la entrega a un grupo sin afectar a los demás.
 
 ## Mantenimiento

@@ -4,7 +4,7 @@ title: Android nativo (Kotlin y Java)
 description: Actualizaciones OTA de activos firmados, actualizaciones dentro de Google Play y reseñas para aplicaciones Android nativas con com.aoneahsan:native-update-android.
 keywords: [native android ota, kotlin asset updates, android in-app update library, play in-app review kotlin, native-update-android]
 last_update:
-  date: 2026-11-20
+  date: 2026-12-20
   author: Native Update team
 ---
 
@@ -17,7 +17,7 @@ last_update:
 | Propiedad | Valor |
 |---|---|
 | Paquete | `com.aoneahsan:native-update-android` |
-| Versión | 1.2.0 |
+| Versión | 1.3.0 |
 | Android | minSdk 26, compilado con API 36 y Java 21 |
 | Dependencias | kotlinx-coroutines, androidx.activity, Play app-update y review; sin biblioteca HTTP |
 
@@ -43,7 +43,7 @@ dependencyResolutionManagement {
 
 // app/build.gradle.kts
 dependencies {
-    implementation("com.aoneahsan:native-update-android:1.2.0")
+    implementation("com.aoneahsan:native-update-android:1.3.0")
 }
 ```
 
@@ -100,10 +100,42 @@ Por defecto, la descarga entra en uso al **siguiente inicio**, para no cambiar a
 
 ```bash
 npx native-update bundle sign ./bundle.zip --key ./private.pem
-npx native-update deploy ./bundle.zip --app 550e8400-e29b-41d4-a716-446655440000 --version 1.0.1 --payload-type assets --wait
+npx native-update deploy ./bundle.signed.zip --app 550e8400-e29b-41d4-a716-446655440000 --version 1.0.1 --payload-type assets --wait
 ```
 
 `--payload-type assets` distingue este ZIP de un bundle web. Ni una aplicación Capacitor o React Native recibe el bundle de activos, ni esta biblioteca recibe uno web.
+
+## Versión mínima {#update-floor}
+
+Defina en Native Update una versión mínima para la aplicación. Un dispositivo con una versión más antigua intenta actualizarse solo, después avisa a la persona que lo usa y, en modo de bloqueo, se detiene en una pantalla completa de bloqueo. La aplicación lee la versión mínima cuando ya se dibujó la primera pantalla de un arranque en frío, y de nuevo cada vez que se vuelve a ella. Nada se ejecuta con un temporizador.
+
+```kotlin
+// After the first frame of a cold start. In onResume, pass FloorTrigger.RESUME.
+lifecycleScope.launch {
+    val floor = UpdateFloor.check(this@MainActivity, FloorTrigger.COLD_START)
+    when (floor.verdict) {
+        FloorVerdict.NOTICE -> if (!floor.noticeDismissed) showUpdateNotice(floor.startsLeft)
+        FloorVerdict.BLOCK -> showUpdateBlock()
+        FloorVerdict.WAIT, FloorVerdict.ALLOW -> Unit
+    }
+}
+
+UpdateFloor.dismissNotice()                                        // the notice's close button
+lifecycleScope.launch { UpdateFloor.updateNow(this@MainActivity) } // Update Now
+```
+
+Por debajo de la versión mínima:
+
+1. El dispositivo se actualiza primero solo: la actualización inmediata de Play en Android y después un paquete firmado para el siguiente inicio. En esa primera ejecución el veredicto es `WAIT` durante un máximo de 10 minutos (la espera de la primera ejecución que fija la versión mínima), así que su aplicación aún no muestra nada. Llame de nuevo a `UpdateFloor.status(context)` cuando llegue `floor.waitUntil` o al volver a la aplicación; no hace ninguna petición.
+2. Cada arranque en frío posterior muestra su aviso con los inicios que quedan. Volver a la aplicación nunca cuenta como un inicio.
+3. En el tercero de esos inicios (se pueden configurar de 1 a 50), el dispositivo envía a Native Update un informe de dispositivo atascado con su registro de actualización. En modo de bloqueo, su aplicación muestra el bloqueo desde ese momento; en modo de observación, el predeterminado, el aviso permanece.
+4. Un dispositivo que alcanza la versión mínima envía una señal de recuperación.
+
+El aviso y el bloqueo son pantallas de su propia aplicación, con sus palabras: el SDK no dibuja nada. Actualizar ahora abre el enlace de Play que indica la versión mínima, cualquier otro enlace HTTPS que indique o la ficha de esta aplicación en Play. Sin conexión no se cuenta ningún inicio ni se envía ningún informe; el dispositivo conserva la última versión mínima que leyó. Un informe lleva las versiones, el sistema operativo, el modelo, el tipo de red y el registro de actualización bajo un id de instalación aleatorio que crea el SDK, y nada personal.
+
+`UpdateFloorOptions(storeUpdate = false)` o `UpdateFloorOptions(otaUpdate = false)` omite ese paso de la actualización automática. Java: `UpdateFloor.checkAsync(activity, FloorTrigger.COLD_START, callback)`, junto con `statusAsync`, `updateNowAsync` y `resetAsync`.
+
+Más información: [Definir una versión mínima](/how-to/set-an-update-floor).
 
 ## Garantías
 

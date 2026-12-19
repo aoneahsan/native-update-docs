@@ -82,14 +82,8 @@ const certificatePinning: CertificatePinning = {
     {
       hostname: 'updates.yourdomain.com',
       sha256: [
-        'sha256/MTIzNDU2Nzg5MGFiY2RlZjEyMzQ1Njc4OTBhYmNkZWYxMjM0NTY3ODkwYWI=', // текущий конечный ключ
-        'sha256/YWJjZGVmMTIzNDU2Nzg5MGFiY2RlZjEyMzQ1Njc4OTBhYmNkZWYxMjM0NTY=', // запасной промежуточный ключ
-      ],
-    },
-    {
-      hostname: 'cdn.yourdomain.com',
-      sha256: [
-        'sha256/YWJjZGVmMTIzNDU2Nzg5MGFiY2RlZjEyMzQ1Njc4OTBhYmNkZWYxMjM0NTY=',
+        import.meta.env.VITE_UPDATE_TLS_PIN_CURRENT,
+        import.meta.env.VITE_UPDATE_TLS_PIN_BACKUP,
       ],
     },
   ],

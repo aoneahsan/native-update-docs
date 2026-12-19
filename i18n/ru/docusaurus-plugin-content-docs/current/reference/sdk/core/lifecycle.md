@@ -36,7 +36,7 @@ initialize(config: PluginInitConfig): Promise<void>
 Повторный вызов при активной инициализации игнорируется, даже если значения отличаются. Чтобы изменить заблокированные настройки, вызовите `reset()` и инициализируйте заново.
 
 ```typescript
-import { NativeUpdate, UpdateStrategy, ChecksumAlgorithm } from 'native-update';
+import { NativeUpdate, ChecksumAlgorithm } from 'native-update';
 
 await NativeUpdate.initialize({
   appId: '550e8400-e29b-41d4-a716-446655440000',
@@ -63,7 +63,10 @@ isInitialized(): Promise<boolean>
 Асинхронно возвращает `true` после завершения `initialize()`.
 
 ```typescript
-if (!(await NativeUpdate.isInitialized())) return;
+if (!(await NativeUpdate.isInitialized())) {
+  console.warn('[native-update] plugin not initialised yet');
+  return;
+}
 await NativeUpdate.sync();
 ```
 

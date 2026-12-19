@@ -30,7 +30,7 @@ npx native-update bundle flutter-patch <apk> [-o patch.zip] [--assets <dir>]
 ```bash
 flutter build apk --release
 npx native-update bundle flutter-patch build/app/outputs/flutter-apk/app-release.apk -o patch.zip
-npx native-update deploy patch.zip --app com.example.app --version 1.0.2 --payload-type dart_aot --wait
+npx native-update deploy patch.zip --app 550e8400-e29b-41d4-a716-446655440000 --version 1.0.2 --payload-type dart_aot --wait
 ```
 
 `deploy` lit automatiquement `patch.zip.runtime-keys`. Sans `--signature`, le serveur signe le correctif avec la clé de l’application. Si vous utilisez votre propre clé, exécutez d’abord [`bundle sign`](./bundle-sign.md).

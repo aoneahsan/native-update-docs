@@ -4,7 +4,7 @@ title: Revenir sur un bundle défectueux
 description: "Arrêtez la diffusion d’une version OTA défectueuse et rétablissez les appareils concernés : retour automatique après un échec au démarrage, mise en pause et réinitialisation locale."
 keywords: [Native Update rollback, retour OTA, restaurer bundle Capacitor, version défectueuse, déploiement progressif]
 last_update:
-  date: 2026-05-11
+  date: 2026-12-20
   author: Native Update team
 ---
 
@@ -102,6 +102,7 @@ Si 1.4.0 est toujours proposée, vérifiez son statut et son pourcentage dans le
 ## À lire aussi
 
 - [`reset()` dans la référence du SDK](/reference/sdk/live-update/methods#reset) : rétablir le bundle livré dans l’application.
+- [Définir une version minimale](./set-an-update-floor.md)
 - [Gérer les canaux de diffusion](./manage-channels.md) : arrêter la livraison à un groupe sans toucher aux autres.
 
 ## Maintenance

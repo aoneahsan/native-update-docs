@@ -4,7 +4,7 @@ title: React Native
 description: React Native 0.80+ ऐप में native-update-react-native से हस्ताक्षरित OTA JavaScript बंडल, रोलबैक, Google Play ऐप-भीतर अपडेट और समीक्षा अनुरोध।
 keywords: [react native ota, react native code push alternative, react native bundle update, hermes ota update, native-update-react-native]
 last_update:
-  date: 2026-12-18
+  date: 2026-12-20
   author: Native Update team
 ---
 
@@ -112,6 +112,44 @@ npx native-update deploy ./out --app 550e8400-e29b-41d4-a716-446655440000 --vers
 `--min-native` में वह ऐप संस्करण दें जिसके साथ बंडल बना था। JavaScript केवल बाइनरी में मौजूद नेटिव मॉड्यूल बुला सकता है, इसलिए नेटिव कोड जोड़ने या बदलने वाली रिलीज़ स्टोर से जारी करें।
 
 iOS के लिए `--platform ios --bundle-output out/main.jsbundle` से बंडल बनाएँ और `node_modules/hermes-compiler/hermesc/osx-bin/hermesc` से कंपाइल करें। Hermes बंडल केवल उसी प्लेटफ़ॉर्म पर चलता है जिसके लिए वह बना है, इसलिए हर प्लेटफ़ॉर्म को अपना Native Update ऐप (अपनी `nu_app_` कुंजी) दें और हर प्लेटफ़ॉर्म का बंडल उसी के ऐप पर डिप्लॉय करें।
+
+## न्यूनतम वर्शन {#update-floor}
+
+Native Update में ऐप का न्यूनतम वर्शन तय करें। उससे पुराना वर्शन चलाने वाला डिवाइस पहले ख़ुद को अपडेट करने की कोशिश करता है, फिर उपयोगकर्ता को बताता है, और ब्लॉक मोड में पूरी स्क्रीन के ब्लॉक पर रुक जाता है।
+
+```ts
+import { AppState } from 'react-native';
+import * as NativeUpdate from 'native-update-react-native';
+
+async function checkFloor(trigger: NativeUpdate.UpdateFloorTrigger) {
+  const floor = await NativeUpdate.checkUpdateFloor(trigger);
+  if (floor.verdict === 'block') showUpdateBlock();
+  else if (floor.verdict === 'notice' && !floor.noticeDismissed) showUpdateNotice(floor.startsLeft);
+}
+
+// In the root component: once the first screen has rendered, then every time the app comes back. Never on a timer.
+useEffect(() => {
+  void checkFloor('cold-start');
+  const sub = AppState.addEventListener('change', (state) => {
+    if (state === 'active') void checkFloor('resume');
+  });
+  return () => sub.remove();
+}, []);
+
+await NativeUpdate.dismissUpdateFloorNotice(); // the notice's close button
+await NativeUpdate.updateFloorNow();           // Update Now
+```
+
+न्यूनतम वर्शन से नीचे:
+
+1. डिवाइस पहले ख़ुद को अपडेट करता है: Android पर Play का तुरंत अपडेट, फिर अगली शुरुआत के लिए हस्ताक्षरित बंडल। उस पहली बार में नतीजा ज़्यादा से ज़्यादा 10 मिनट तक `'wait'` रहता है (न्यूनतम वर्शन में तय पहली बार का इंतज़ार), इसलिए आपका ऐप अभी कुछ नहीं दिखाता। `floor.waitUntil` पर या अगली बार ऐप पर लौटने पर `NativeUpdate.updateFloorStatus()` फिर कॉल करें; इससे कोई अनुरोध नहीं भेजा जाता।
+2. बाद का हर कोल्ड स्टार्ट बची हुई शुरुआतों के साथ आपकी सूचना दिखाता है। ऐप पर लौटना कभी शुरुआत नहीं गिना जाता, और न ही `restart()` से होने वाली दोबारा शुरुआत (iOS पर यह उसी प्रोसेस में React को फिर लोड करता है)।
+3. उनमें से तीसरी शुरुआत पर (1 से 50 तक तय कर सकते हैं) डिवाइस अपने अपडेट लॉग के साथ Native Update को एक अटका-डिवाइस रिपोर्ट भेजता है। ब्लॉक मोड में आपका ऐप तब से ब्लॉक स्क्रीन दिखाता है; निगरानी मोड में, जो डिफ़ॉल्ट है, सूचना बनी रहती है।
+4. न्यूनतम वर्शन तक पहुँचने वाला डिवाइस एक रिकवरी संकेत भेजता है।
+
+सूचना और ब्लॉक आपके ऐप की अपनी स्क्रीनें हैं, आपके शब्दों में: SDK कुछ नहीं बनाता। “अभी अपडेट करें” न्यूनतम वर्शन में दिया गया स्टोर लिंक, वहाँ दिया गया कोई दूसरा HTTPS लिंक, या इस ऐप का अपना Play या App Store पेज खोलता है। ऑफ़लाइन होने पर न कोई शुरुआत गिनी जाती है, न कोई रिपोर्ट भेजी जाती है; डिवाइस पिछली बार पढ़े गए न्यूनतम वर्शन पर टिका रहता है। रिपोर्ट में वर्शन, OS, डिवाइस मॉडल, नेटवर्क का प्रकार और अपडेट लॉग होते हैं, SDK के बनाए एक रैंडम इंस्टॉल ID के साथ, और कुछ भी निजी नहीं। `checkUpdateFloor(trigger, { storeUpdate: false })` या `{ otaUpdate: false }` ख़ुद को अपडेट करने का वह चरण छोड़ देता है।
+
+और जानकारी: [न्यूनतम वर्शन तय करें](/how-to/set-an-update-floor)।
 
 ## इसकी गारंटी
 

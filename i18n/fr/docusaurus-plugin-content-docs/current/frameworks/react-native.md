@@ -4,7 +4,7 @@ title: React Native
 description: "Mises à jour OTA signées des bundles JavaScript avec retour arrière, mise à jour Google Play intégrée et demande d’avis pour React Native 0.80 ou une version ultérieure."
 keywords: [OTA React Native, alternative CodePush React Native, mise à jour bundle Hermes, native-update-react-native]
 last_update:
-  date: 2026-12-18
+  date: 2026-12-20
   author: Native Update team
 ---
 
@@ -107,12 +107,50 @@ npx react-native bundle --platform android --dev false --entry-file index.js \
 node_modules/hermes-compiler/hermesc/linux64-bin/hermesc -O -emit-binary \
   -out out/index.android.bundle.hbc out/index.android.bundle
 mv out/index.android.bundle.hbc out/index.android.bundle
-npx native-update deploy ./out --app com.example.app --version 1.0.1 --min-native 1.0.0 --wait
+npx native-update deploy ./out --app 550e8400-e29b-41d4-a716-446655440000 --version 1.0.1 --min-native 1.0.0 --wait
 ```
 
 Réglez `--min-native` sur la version de l’application avec laquelle le bundle a été construit. Un bundle JavaScript ne peut appeler que les modules natifs présents dans son binaire : toute version ajoutant ou modifiant du code natif doit passer par la boutique.
 
 Pour iOS, générez le bundle avec `--platform ios --bundle-output out/main.jsbundle` et compilez-le avec `node_modules/hermes-compiler/hermesc/osx-bin/hermesc`. Un bundle Hermes ne fonctionne que sur la plateforme pour laquelle il a été compilé : donnez à chaque plateforme sa propre app Native Update (avec sa propre clé `nu_app_`) et déployez-y le bundle de cette plateforme.
+
+## Version minimale {#update-floor}
+
+Définissez dans Native Update une version minimale pour l’application. Un appareil qui exécute une version plus ancienne essaie de se mettre à jour seul, prévient ensuite la personne qui l’utilise et, en mode blocage, s’arrête sur un plein écran de blocage.
+
+```ts
+import { AppState } from 'react-native';
+import * as NativeUpdate from 'native-update-react-native';
+
+async function checkFloor(trigger: NativeUpdate.UpdateFloorTrigger) {
+  const floor = await NativeUpdate.checkUpdateFloor(trigger);
+  if (floor.verdict === 'block') showUpdateBlock();
+  else if (floor.verdict === 'notice' && !floor.noticeDismissed) showUpdateNotice(floor.startsLeft);
+}
+
+// In the root component: once the first screen has rendered, then every time the app comes back. Never on a timer.
+useEffect(() => {
+  void checkFloor('cold-start');
+  const sub = AppState.addEventListener('change', (state) => {
+    if (state === 'active') void checkFloor('resume');
+  });
+  return () => sub.remove();
+}, []);
+
+await NativeUpdate.dismissUpdateFloorNotice(); // the notice's close button
+await NativeUpdate.updateFloorNow();           // Update Now
+```
+
+Sous la version minimale :
+
+1. L’appareil se met d’abord à jour seul : mise à jour immédiate de Play sur Android, puis un bundle signé pour le prochain démarrage. Lors de cette première exécution, le verdict est `'wait'` pendant 10 minutes au plus (l’attente de première exécution fixée avec la version minimale) : votre application n’affiche encore rien. Rappelez `NativeUpdate.updateFloorStatus()` à `floor.waitUntil` ou au prochain retour dans l’application ; aucune requête n’est envoyée.
+2. Chaque démarrage à froid suivant affiche votre avis avec le nombre de démarrages restants. Un retour dans l’application ne compte jamais comme un démarrage, pas plus que la relance faite par `restart()` (sur iOS, elle recharge React dans le même processus).
+3. Au troisième de ces démarrages (réglable de 1 à 50), l’appareil envoie à Native Update un rapport d’appareil en retard avec son journal de mise à jour. En mode blocage, votre application affiche le blocage à partir de là ; en mode observation, le mode par défaut, l’avis reste.
+4. Un appareil qui atteint la version minimale envoie un signal de rétablissement.
+
+L’avis et le blocage sont les écrans de votre application, avec vos mots : le SDK ne dessine rien. Mettre à jour ouvre le lien de store indiqué avec la version minimale, tout autre lien HTTPS indiqué, ou la fiche de cette application sur Play ou l’App Store. Hors ligne, aucun démarrage n’est compté et aucun rapport n’est envoyé ; l’appareil s’en tient à la dernière version minimale lue. Un rapport contient les versions, le système, le modèle, le type de réseau et le journal de mise à jour, sous un identifiant d’installation aléatoire créé par le SDK, et rien de personnel. `checkUpdateFloor(trigger, { storeUpdate: false })` ou `{ otaUpdate: false }` saute cette étape de la mise à jour automatique.
+
+Pour aller plus loin : [Définir une version minimale](/how-to/set-an-update-floor).
 
 ## Garanties
 

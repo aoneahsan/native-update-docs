@@ -4,7 +4,7 @@ title: مقدمة
 description: native-update إضافة Capacitor لتحديث حزم الويب عبر OTA، وفحص تحديثات المتجر، وطلبات التقييم، وفحوص التحديث في الخلفية.
 keywords: [capacitor, native-update, OTA, تحديثات مباشرة, تحديث التطبيقات, تقييم التطبيقات, بديل code-push]
 last_update:
-  date: 2026-12-08
+  date: 2026-12-20
   author: Native Update team
 ---
 
@@ -74,6 +74,8 @@ flowchart LR
 ### هل تعمل مع Capacitor 7 أو 6؟
 
 يتطلب الإصدار الرئيسي الحالي (`v5.x`) Capacitor 9. تحدد تبعية `@capacitor/core ^9.0.0` في `package.json` ذلك. لا يدعم v5 الإصدارات الرئيسية الأقدم؛ استخدم إصدار Native Update الأقدم الموافق إلى أن تتمكن من ترقية الغلاف الأصلي لتطبيقك. لتطبيقات Capacitor 8، استخدم `native-update@^4.4.7` (وسم npm هو `capacitor8`).
+
+يحصل native-update 4.x (Capacitor 8) على إصلاحات أمنية فقط حتى 14 فبراير 2027. ولن تصدر له أي إصدارات بعد ذلك؛ البديل هو native-update 5 مع Capacitor 9.
 
 ### ما التكلفة؟
 

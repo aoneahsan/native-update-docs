@@ -4,7 +4,7 @@ title: 原生 iOS（Swift）
 description: 通过 Swift 包 NativeUpdateSDK，为 Swift 和 SwiftUI 原生 iOS 应用提供带签名的资源空中更新、回滚和最低版本。
 keywords: [native ios ota, swift asset updates, swiftui over the air update, ios minimum version, NativeUpdateSDK]
 last_update:
-  date: 2026-12-18
+  date: 2026-12-20
   author: Native Update team
 ---
 
@@ -96,16 +96,16 @@ npx native-update deploy ./bundle.signed.zip --app 550e8400-e29b-41d4-a716-44665
 
 ## 它保证什么
 
-- **完整性：**只有 SHA-256 一致且 RSA-SHA256 签名经你的公钥验证通过，包才会被使用。每次冷启动都会再次检查两者。只有调试构建才能关闭签名验证。
+- **完整性：**只有 SHA-256 一致且 RSA-SHA256 签名经您的公钥验证通过，包才会被使用。每次冷启动都会再次检查两者。只有调试构建才能关闭签名验证。
 - **安全：**解压时拒绝任何跳出所在文件夹的条目，以及超过大小上限的内容（默认下载 100 MB、解压后 300 MB）。
 - **回滚：**新包若在两次冷启动内未到达 `notifyAppReady()` 就会被回滚，且不会再提供给这台设备。
 - **新二进制：**从 App Store 更新后，为旧构建制作的包会被停用。
 - **磁盘：**包存放在 Application Support 中，不纳入备份。正常启动后只保留当前包、它的回滚目标和一个已准备好的下载。
 - **差量下载：**设备当前版本仍保存在服务器时，会下载较小的 `NUDELTA/1` 补丁，用当前包重建新包，再按完整下载的方式验证；出现问题时回退到完整下载。
 
-## 最低版本
+## 最低版本 {#update-floor}
 
-启动时的 `UpdateFloor.check(.coldStart)` 和回到应用时的 `UpdateFloor.check(.resume)` 会读取你在 iOS 上允许的最低版本。低于它时，应用先尝试自己的资源更新，再在几次启动中显示你的提示，之后上报设备；在阻止模式下会阻止使用。提示和阻止界面由你的应用绘制；`UpdateFloor.updateNow()` 会打开 App Store 页面。
+启动时的 `UpdateFloor.check(.coldStart)` 和回到应用时的 `UpdateFloor.check(.resume)` 会读取您在 iOS 上允许的最低版本。低于它时，应用先尝试自己的资源更新，再在几次启动中显示您的提示，之后上报设备；在阻止模式下会阻止使用。提示和阻止界面由您的应用绘制；`UpdateFloor.updateNow()` 会打开 App Store 页面。
 
 ```swift
 let status = await UpdateFloor.check(.coldStart)

@@ -16,12 +16,13 @@ yarn add native-update
 
 ## Основные возможности
 
-Native Update объединяет четыре направления:
+Native Update объединяет пять направлений:
 
 1. **Live Update (OTA)** — доставка обновлений JS/HTML/CSS без проверки в магазине приложений.
 2. **App Update** — управление обновлением нативного приложения через Google Play или App Store.
 3. **App Review** — запрос оценки внутри приложения.
 4. **Background Update** — плановые нативные проверки наличия обновлений и необязательные уведомления.
+5. **Update Floor** — самая старая версия, которую ещё принимает каждая платформа; если версия ниже, приложение обновляется само, затем показывает уведомление, а в режиме блокировки — полноэкранную блокировку.
 
 ## Быстрый старт
 
@@ -102,6 +103,32 @@ if (eligibility.canRequest) {
 }
 ```
 
+### Минимальная версия (уровень 3)
+
+```typescript
+import { NativeUpdate } from 'native-update';
+
+// Listen first: every check, the end of the first run's wait and a dismissed notice arrive here.
+await NativeUpdate.addListener('updateFloorChanged', (status) => {
+  // status.verdict: 'allow' | 'wait' | 'notice' | 'block'
+  if (status.verdict === 'block') showUpdateRequired(status); // full screen, role="alertdialog", no close, no back
+  else if (status.verdict === 'notice' && !status.noticeDismissed) showNotice(status.startsLeft);
+});
+
+// After the first paint of each cold start, and on resume. Never on a timer; a resume never counts as a start.
+await NativeUpdate.checkUpdateFloor({ trigger: 'cold-start' });
+document.addEventListener('visibilitychange', () => {
+  if (document.visibilityState === 'visible') void NativeUpdate.checkUpdateFloor({ trigger: 'resume' });
+});
+
+// The notice's and the block's one action: opens the store page.
+await NativeUpdate.updateFloorNow();
+// The notice's second action: hides it until the next start.
+await NativeUpdate.dismissUpdateFloorNotice();
+```
+
+Минимальная версия задаётся на сервере для каждого приложения и платформы (`npx native-update floor set <app> --platform android --min-version 1.16.0`). Веб всегда получает `allow`. Если версия ниже, плагин сам запускает немедленное обновление Play и проверку OTA, при первом запуске ждёт до `firstRunWaitMinutes` (10), затем сообщает `notice` со `startsLeft`; после `graceStarts` (3) учтённых запусков `mode: 'block'` сообщает `block`. Для окна Tauri или браузерного расширения импортируйте `createUpdateFloor` из `native-update/update-floor` (без импорта Capacitor) вместе с `tauriUpdateStep` / `extensionUpdateStep`; расширения считают `extensionGraceDays` (7) вместо запусков. Формат обмена: `docs/protocol/CLIENT-PROTOCOL.md`, раздел 6.
+
 ## Справочник API
 
 ### Методы Live Update
@@ -138,6 +165,16 @@ if (eligibility.canRequest) {
 | `requestReview()` | Запрос оценки в приложении. | `Promise<ReviewResult>` |
 | `canRequestReview()` | Проверка допустимости запроса оценки. | `Promise<CanRequestReviewResult>` |
 
+### Методы минимальной версии
+
+| Метод | Назначение | Результат |
+|---|---|---|
+| `checkUpdateFloor({ trigger })` | Чтение минимальной версии и решение; `trigger` — `cold-start` или `resume`. | `Promise<UpdateFloorStatus>` |
+| `getUpdateFloorStatus()` | Последнее решение, без запроса. | `Promise<UpdateFloorStatus>` |
+| `dismissUpdateFloorNotice()` | Скрытие уведомления до следующего запуска (но не блокировки). | `Promise<UpdateFloorStatus>` |
+| `updateFloorNow()` | Открытие страницы магазина для обновления. | `Promise<UpdateFloorActionResult>` |
+| `resetUpdateFloor()` | Сброс сохранённого состояния минимальной версии (для тестов). | `Promise<void>` |
+
 ## Настройки
 
 `configure()` принимает вложенный `UpdateConfig` с необязательным разделом для каждой возможности: `liveUpdate`, `appUpdate`, `appReview`, `backgroundUpdate`, `security`. Плоский `PluginInitConfig` передаётся в `initialize()`; полный перечень полей приведён в `src/definitions.ts` и [руководстве по конфигурации](https://nativeupdate-docs.aoneahsan.com/reference/sdk/core/config/).
@@ -171,6 +208,7 @@ if (eligibility.canRequest) {
 | `appUpdateStateChanged`, `appUpdateProgress` | Состояние и ход обновления через магазин. |
 | `appUpdateAvailable`, `appUpdateReady`, `appUpdateFailed` | Этапы жизненного цикла обновления через магазин. |
 | `appUpdateNotificationClicked`, `appUpdateInstallClicked` | Действия с уведомлением об обновлении. |
+| `updateFloorChanged` | Новое решение по минимальной версии (`UpdateFloorStatus`: `verdict`, `startsLeft`, `daysLeft`, `noticeDismissed`, …). |
 
 ```typescript
 import { NativeUpdate } from 'native-update';
@@ -200,7 +238,34 @@ const stateListener = await NativeUpdate.addListener('updateStateChanged', (even
 
 ### `GET {serverUrl}/v1/updates/check?channel={channel}`
 
-Плагин передаёт `X-API-Key`, `X-Device-ID`, `X-Current-Version`, `X-Platform` и при наличии `X-App-Version`. Нативные сборки также отправляют `X-Android-Package`, `X-Android-Cert-Sha256`/`-Sha1` или `X-Ios-Bundle-Id`. При отсутствии обновления ответ — `200` с `available: false`. При наличии он содержит `available: true`, `version`, `bundleId`, абсолютный HTTPS-`downloadUrl` на ZIP, `checksum`, `signature`, `signatureAlgorithm`, `size`, `mandatory`, `releaseNotes` и при наличии метаданные патча `delta` формата `NUDELTA/1` (`fromVersion`, `patchUrl`, `patchSize`, `patchChecksum`, `targetChecksum`).
+Плагин передаёт `X-API-Key`, `X-Device-ID`, `X-Current-Version`, `X-Platform` и при наличии `X-App-Version`. Нативные сборки также отправляют `X-Android-Package`, `X-Android-Cert-Sha256`/`-Sha1` или `X-Ios-Bundle-Id`. При отсутствии обновления ответ — `200` с `available: false`. При наличии он содержит `available: true`, `version`, `bundleId`, абсолютный HTTPS-`downloadUrl` на ZIP, `checksum`, `signature`, `signatureAlgorithm`, `size`, `mandatory`, `releaseNotes` и при наличии метаданные патча `delta` формата `NUDELTA/1` (`fromVersion`, `patchUrl`, `patchSize`, `patchChecksum`, `targetChecksum`):
+
+```json
+{
+  "available": true,
+  "version": "1.2.0",
+  "bundleId": "bundle-ulid",
+  "downloadUrl": "https://cdn.example.com/bundles/1.2.0.zip",
+  "checksum": "sha256-hex...",
+  "signature": "base64signature...",
+  "signatureAlgorithm": "RSA-SHA256",
+  "delta": {
+    "format": "NUDELTA/1",
+    "fromVersion": "1.1.0",
+    "patchUrl": "https://cdn.example.com/delta.json",
+    "patchSize": 32768,
+    "patchChecksum": "sha256-hex...",
+    "targetChecksum": "sha256-hex..."
+  },
+  "size": 1048576,
+  "mandatory": false,
+  "releaseNotes": "Bug fixes and improvements"
+}
+```
+
+`downloadUrl` должен быть HTTPS-адресом, который возвращает ZIP пакета.
+
+Минимальная версия добавляет три маршрута для устройств с тем же ключом: `GET /v1/update-floor?platform=` с ответом `{"floor": {...}}` или `{"floor": null}`, а также `POST /v1/update-floor/reports` и `/v1/update-floor/recovered`. Если на сервере их нет, каждое приложение получает `allow`. Форматы: `docs/protocol/CLIENT-PROTOCOL.md`, раздел 6.
 
 ## Ограничение API-ключа по клиентам
 
@@ -210,7 +275,21 @@ const stateListener = await NativeUpdate.addListener('updateStateChanged', (even
 - **Android:** имя пакета и SHA-256/SHA-1 сертификата подписи. Добавьте сертификат загрузки и сертификат Play App Signing.
 - **iOS:** bundle ID приложения.
 
-Ключ без ограничений работает откуда угодно. Для неподходящего клиента ограниченный ключ возвращает `403 API_KEY_RESTRICTED`, не раскрывая список разрешений. Нативная проверка добавляет идентификационные заголовки сама; при собственном HTTP-запросе получите их через `NativeUpdate.getAppIdentity()`.
+Ключ без ограничений работает откуда угодно. Для неподходящего клиента ограниченный ключ возвращает `403 API_KEY_RESTRICTED`, не раскрывая список разрешений. Нативная проверка добавляет идентификационные заголовки сама; при собственном HTTP-запросе получите их через `NativeUpdate.getAppIdentity()`:
+
+```typescript
+import { NativeUpdate } from 'native-update';
+
+const id = await NativeUpdate.getAppIdentity();
+const headers: Record<string, string> = { 'X-API-Key': apiKey, /* … */ };
+if (id.platform === 'android') {
+  if (id.packageName) headers['X-Android-Package'] = id.packageName;
+  if (id.certSha256) headers['X-Android-Cert-Sha256'] = id.certSha256;
+  if (id.certSha1) headers['X-Android-Cert-Sha1'] = id.certSha1;
+} else if (id.platform === 'ios') {
+  if (id.bundleId) headers['X-Ios-Bundle-Id'] = id.bundleId;
+}
+```
 
 Ограничения Android/iOS требуют сборки с **native-update 3.2.0 или новее**; прежние сборки не передают заголовки и будут заблокированы. Веб-ограничения работают с любой версией. Нативные заголовки предоставляются самим клиентом: они препятствуют случайному повторному использованию ключа и злоупотреблению квотой, но могут быть воспроизведены злоумышленником. В браузере `Origin` контролирует браузер; вне его заголовок можно подделать.
 
@@ -240,11 +319,23 @@ npx native-update keys generate --type rsa --size 4096
 
 ### Авторизация
 
-Передавайте `Authorization: Bearer nu_pat_…` к базовому URL `https://nativeupdatebe.aoneahsan.com/api/public/v1`. Заголовок `X-Access-Token: nu_pat_…` также поддерживается, если `Authorization` занят транспортом. Сначала вызовите `GET /token`: он покажет `all_apps` и список доступных приложений без догадок об ID.
+```
+Authorization: Bearer nu_pat_…
+```
+
+Передавайте этот заголовок к базовому URL `https://nativeupdatebe.aoneahsan.com/api/public/v1`. Заголовок `X-Access-Token: nu_pat_…` также поддерживается, если `Authorization` занят транспортом. Сначала вызовите `GET /token`: он покажет `all_apps` и список доступных приложений без догадок об ID.
 
 ```bash
 curl -H "Authorization: Bearer $NATIVE_UPDATE_TOKEN" \
   https://nativeupdatebe.aoneahsan.com/api/public/v1/token
+```
+
+```json
+{ "data": {
+  "name": "GitHub Actions",
+  "permissions": ["manage"],
+  "apps": [{ "id": 12, "app_id": "550e8400-e29b-41d4-a716-446655440000", "name": "Example" }]
+} }
 ```
 
 ### Маршруты
@@ -269,6 +360,7 @@ curl -H "Authorization: Bearer $NATIVE_UPDATE_TOKEN" \
 | GET, PATCH, DELETE | `/apps/{app}/builds/{build}` | Просмотр, изменение, удаление с `builds.delete`. |
 | POST | `/apps/{app}/builds/{build}/promote` | Продвижение в другой канал. |
 | PATCH | `/apps/{app}/builds/{build}/rollout` | Процент охвата (0 останавливает новую выдачу), приостановка/возобновление. |
+| GET, PUT | `/apps/{app}/update-floor` | Минимальная версия каждой платформы с отстающими устройствами; настройка одной платформы (`platform` и любые из `min_version`, `min_version_code`, `mode`, `first_run_wait_minutes`, `grace_starts`, `extension_grace_days`, `store_url`; пропущенное сохраняется, `null` очищает). |
 | GET | `/jobs/{jobId}` | Состояние задания. |
 
 Страницы публичного API, интеграции с ИИ и истории изменений доступны также как Markdown без frontmatter по `/raw/<name>.md`; индекс: <https://nativeupdate-docs.aoneahsan.com/raw/manifest.json>.
@@ -278,11 +370,26 @@ curl -H "Authorization: Bearer $NATIVE_UPDATE_TOKEN" \
 Подпись и сохранение пакета занимают время, поэтому загрузка всегда ставится в очередь. Ответ **202 означает «принято», а не «уже доступно»**. Получите `job_id` и `status_url`, затем читайте задание, пока оно не дойдёт до `completed` или `failed`. Пока статус пакета `processing`, устройства его не видят. При `failed` прочитайте `error`: выпуск не появляется, владелец получает письмо. Ответ задания содержит блок `live` — канал Supabase Realtime Broadcast: подключитесь к `realtime:<topic>` с публикуемым ключом `key`, прочитайте задание один раз после подключения и снова при каждом `signal`, у которого `kind` равно `jobs`. Сообщение — только сигнал перечитать; ответ даёт само чтение задания. `live` равно `null` для токена другого аккаунта или сервера без сигналов: тогда читайте с растущими интервалами (2 с, 4 с … 30 с). Обычно обработка занимает меньше минуты, а `npx native-update jobs status <id> --wait` делает всё это за вас.
 
 ```bash
-curl -X POST -H "Authorization: Bearer $NATIVE_UPDATE_TOKEN" \
-  -F "file=@./bundle.zip" -F "version=1.2.0" \
-  -F "channel=production" -F "release_notes=Bug fixes" \
+# 1. Upload → 202
+curl -X POST \
+  -H "Authorization: Bearer $NATIVE_UPDATE_TOKEN" \
+  -F "file=@./bundle.zip" \
+  -F "version=1.2.0" \
+  -F "channel=production" \
+  -F "release_notes=Bug fixes" \
   https://nativeupdatebe.aoneahsan.com/api/public/v1/apps/550e8400-e29b-41d4-a716-446655440000/builds
+```
 
+```json
+{ "data": {
+  "job_id": "01hq2xk8...",
+  "status_url": "https://nativeupdatebe.aoneahsan.com/api/public/v1/jobs/01hq2xk8...",
+  "build": { "id": 42, "version": "1.2.0", "status": "processing" }
+} }
+```
+
+```bash
+# 2. Read the job: once now, then again after each signal its `live` block announces
 curl -H "Authorization: Bearer $NATIVE_UPDATE_TOKEN" \
   https://nativeupdatebe.aoneahsan.com/api/public/v1/jobs/01hq2xk8...
 ```
@@ -295,45 +402,73 @@ curl -H "Authorization: Bearer $NATIVE_UPDATE_TOKEN" \
 } }
 ```
 
+```json
+{ "data": {
+  "status": "completed",
+  "result": { "build_id": 42, "version": "1.2.0", "channel": "production" }
+} }
+```
+
 ### Эквивалентные команды CLI
 
 ```bash
-export NATIVE_UPDATE_TOKEN=nu_pat_…
-npx native-update token info
+export NATIVE_UPDATE_TOKEN=nu_pat_…   # never pass --token in CI; it leaks into logs
+
+npx native-update token info                     # who am I, which apps?
+
+# Apps
 npx native-update apps list
 npx native-update apps create --name "Example" --bundle-id com.example.app --platform both
-npx native-update apps show 550e8400-e29b-41d4-a716-446655440000
+npx native-update apps show   550e8400-e29b-41d4-a716-446655440000
 npx native-update apps update 550e8400-e29b-41d4-a716-446655440000 --name "Example (renamed)"
 npx native-update apps delete 550e8400-e29b-41d4-a716-446655440000
-npx native-update apps keys list 550e8400-e29b-41d4-a716-446655440000
-npx native-update apps keys create 550e8400-e29b-41d4-a716-446655440000 --name production
-npx native-update apps keys show 550e8400-e29b-41d4-a716-446655440000 6
-npx native-update apps keys rotate 550e8400-e29b-41d4-a716-446655440000 6
-npx native-update apps keys reveal 550e8400-e29b-41d4-a716-446655440000 6
+
+# API keys
+npx native-update apps keys list     550e8400-e29b-41d4-a716-446655440000
+npx native-update apps keys create   550e8400-e29b-41d4-a716-446655440000 --name production   # prints the secret once
+npx native-update apps keys show     550e8400-e29b-41d4-a716-446655440000 6
+npx native-update apps keys rotate   550e8400-e29b-41d4-a716-446655440000 6
+npx native-update apps keys reveal   550e8400-e29b-41d4-a716-446655440000 6
 npx native-update apps keys restrict 550e8400-e29b-41d4-a716-446655440000 6 --origins https://app.example.com
-npx native-update apps keys revoke 550e8400-e29b-41d4-a716-446655440000 6
+npx native-update apps keys revoke   550e8400-e29b-41d4-a716-446655440000 6
 npx native-update apps keys deprecate 550e8400-e29b-41d4-a716-446655440000 6
-npx native-update apps keys delete 550e8400-e29b-41d4-a716-446655440000 6
-npx native-update apps signing show 550e8400-e29b-41d4-a716-446655440000
+npx native-update apps keys delete   550e8400-e29b-41d4-a716-446655440000 6
+
+# Signing key (public key + fingerprint only) and keystore backup
+npx native-update apps signing show   550e8400-e29b-41d4-a716-446655440000
 npx native-update apps signing create 550e8400-e29b-41d4-a716-446655440000 --name release
 npx native-update apps signing rotate 550e8400-e29b-41d4-a716-446655440000
-npx native-update apps keystore upload 550e8400-e29b-41d4-a716-446655440000 ./example-release.zip
-npx native-update apps keystore info 550e8400-e29b-41d4-a716-446655440000
+npx native-update apps keystore upload   550e8400-e29b-41d4-a716-446655440000 ./example-release.zip
+npx native-update apps keystore info     550e8400-e29b-41d4-a716-446655440000
 npx native-update apps keystore download 550e8400-e29b-41d4-a716-446655440000 ./keystore.zip
-npx native-update apps keystore delete 550e8400-e29b-41d4-a716-446655440000
+npx native-update apps keystore delete   550e8400-e29b-41d4-a716-446655440000
+
+# Builds — deploy: zips the directory, uploads, and (with --wait) blocks until
+# live. Exits non-zero if the release fails, so CI fails too.
 npx native-update deploy ./dist --app 550e8400-e29b-41d4-a716-446655440000 --version 1.2.0 --wait
-npx native-update builds list 550e8400-e29b-41d4-a716-446655440000
+
+npx native-update builds list    550e8400-e29b-41d4-a716-446655440000
 npx native-update builds promote 550e8400-e29b-41d4-a716-446655440000 42 --to production
 npx native-update builds rollout 550e8400-e29b-41d4-a716-446655440000 42 --percent 10
-npx native-update builds status 550e8400-e29b-41d4-a716-446655440000 42 --set paused
+npx native-update builds status  550e8400-e29b-41d4-a716-446655440000 42 --set paused
 npx native-update jobs status 01hq2xk8... --wait
+
+# Update floor: the lowest version each platform still accepts
+npx native-update floor get 550e8400-e29b-41d4-a716-446655440000
+npx native-update floor set 550e8400-e29b-41d4-a716-446655440000 --platform android --min-version 1.16.0
+npx native-update floor set 550e8400-e29b-41d4-a716-446655440000 --platform android --mode block
+npx native-update floor set 550e8400-e29b-41d4-a716-446655440000 --platform android --clear
 ```
 
 Храните токен в `NATIVE_UPDATE_TOKEN`; параметр `--token` может попасть в журналы CI и историю команд. `deploy --wait` ждёт публикации и завершает CI с ошибкой при неуспешном выпуске.
 
 ### Ошибки
 
-Все ошибки имеют оболочку `{"error":{"code":"APP_NOT_FOUND","message":"…","details":{}}}`.
+Все ошибки имеют одну оболочку:
+
+```json
+{ "error": { "code": "APP_NOT_FOUND", "message": "…", "details": { } } }
+```
 
 | Статус | Код | Значение |
 |---|---|---|

@@ -16,12 +16,13 @@ yarn add native-update
 
 ## मुख्य अवधारणाएँ {#core-concepts}
 
-Native Update में चार मुख्य सुविधाएँ हैं:
+Native Update में पाँच मुख्य सुविधाएँ हैं:
 
 1. **Live Updates (OTA)** — ऐप स्टोर की मंज़ूरी के बिना JS/HTML/CSS अपडेट जारी करें।
 2. **App Updates** — Google Play और App Store से मिलने वाले नेटिव ऐप अपडेट सँभालें।
 3. **App Reviews** — ऐप के भीतर समीक्षा का अनुरोध करें।
 4. **Background Update** — निर्धारित समय पर नेटिव उपलब्धता जाँच और वैकल्पिक सूचनाएँ।
+5. **Update Floor** — वह सबसे पुराना वर्शन जिसे हर प्लेटफ़ॉर्म अब भी स्वीकार करता है; उससे नीचे ऐप ख़ुद को अपडेट करता है, फिर सूचना दिखाता है, और ब्लॉक मोड में पूरी स्क्रीन का ब्लॉक।
 
 ## त्वरित शुरुआत {#quick-start}
 
@@ -106,6 +107,32 @@ if (eligibility.canRequest) {
 }
 ```
 
+### न्यूनतम वर्शन (परत 3) {#update-floor-layer-3}
+
+```typescript
+import { NativeUpdate } from 'native-update';
+
+// Listen first: every check, the end of the first run's wait and a dismissed notice arrive here.
+await NativeUpdate.addListener('updateFloorChanged', (status) => {
+  // status.verdict: 'allow' | 'wait' | 'notice' | 'block'
+  if (status.verdict === 'block') showUpdateRequired(status); // full screen, role="alertdialog", no close, no back
+  else if (status.verdict === 'notice' && !status.noticeDismissed) showNotice(status.startsLeft);
+});
+
+// After the first paint of each cold start, and on resume. Never on a timer; a resume never counts as a start.
+await NativeUpdate.checkUpdateFloor({ trigger: 'cold-start' });
+document.addEventListener('visibilitychange', () => {
+  if (document.visibilityState === 'visible') void NativeUpdate.checkUpdateFloor({ trigger: 'resume' });
+});
+
+// The notice's and the block's one action: opens the store page.
+await NativeUpdate.updateFloorNow();
+// The notice's second action: hides it until the next start.
+await NativeUpdate.dismissUpdateFloorNotice();
+```
+
+न्यूनतम वर्शन सर्वर पर हर ऐप और प्लेटफ़ॉर्म के लिए तय होता है (`npx native-update floor set <app> --platform android --min-version 1.16.0`)। वेब को हमेशा `allow` मिलता है। उससे नीचे प्लगइन ख़ुद Play का तुरंत अपडेट और OTA जाँच चलाता है, पहली बार में `firstRunWaitMinutes` (10) तक इंतज़ार करता है, फिर `startsLeft` के साथ `notice` बताता है; गिनी गई शुरुआतें `graceStarts` (3) होने पर `mode: 'block'` में `block` बताता है। Tauri विंडो या ब्राउज़र एक्सटेंशन के लिए `native-update/update-floor` से `createUpdateFloor` इंपोर्ट करें (Capacitor इंपोर्ट नहीं होता), साथ में `tauriUpdateStep` / `extensionUpdateStep`; एक्सटेंशन शुरुआतों के बजाय `extensionGraceDays` (7) गिनते हैं। संचार का प्रारूप: `docs/protocol/CLIENT-PROTOCOL.md`, भाग 6।
+
 ## API संदर्भ {#api-reference}
 
 ### Live Update विधियाँ {#live-update-methods}
@@ -141,6 +168,16 @@ if (eligibility.canRequest) {
 |---|---|---|
 | `requestReview()` | ऐप के भीतर समीक्षा का अनुरोध करें | `Promise<ReviewResult>` |
 | `canRequestReview()` | समीक्षा अनुरोध की पात्रता जाँचें | `Promise<CanRequestReviewResult>` |
+
+### न्यूनतम वर्शन की विधियाँ {#update-floor-methods}
+
+| विधि | विवरण | परिणाम |
+|---|---|---|
+| `checkUpdateFloor({ trigger })` | न्यूनतम वर्शन पढ़कर फ़ैसला करें; `trigger` का मान `cold-start` या `resume` | `Promise<UpdateFloorStatus>` |
+| `getUpdateFloorStatus()` | पिछला फ़ैसला, बिना अनुरोध के | `Promise<UpdateFloorStatus>` |
+| `dismissUpdateFloorNotice()` | सूचना अगली शुरुआत तक छिपाएँ (ब्लॉक स्क्रीन कभी नहीं) | `Promise<UpdateFloorStatus>` |
+| `updateFloorNow()` | अपडेट के लिए स्टोर पेज खोलें | `Promise<UpdateFloorActionResult>` |
+| `resetUpdateFloor()` | न्यूनतम वर्शन की सहेजी स्थिति मिटाएँ (परीक्षण के लिए) | `Promise<void>` |
 
 ## कॉन्फ़िगरेशन विकल्प {#configuration-options}
 
@@ -188,6 +225,7 @@ interface LiveUpdateConfig {
 | `appUpdateStateChanged` / `appUpdateProgress` | नेटिव ऐप स्टोर अपडेट की स्थिति या प्रगति बदलने पर |
 | `appUpdateAvailable` / `appUpdateReady` / `appUpdateFailed` | ऐप स्टोर अपडेट के चरणों पर |
 | `appUpdateNotificationClicked` / `appUpdateInstallClicked` | उपयोगकर्ता के ऐप अपडेट सूचना से इंटरैक्ट करने पर |
+| `updateFloorChanged` | न्यूनतम वर्शन पर नया फ़ैसला होने पर (`UpdateFloorStatus`: `verdict`, `startsLeft`, `daysLeft`, `noticeDismissed`, …) |
 
 ```typescript
 import { NativeUpdate } from 'native-update';
@@ -247,6 +285,8 @@ const stateListener = await NativeUpdate.addListener('updateStateChanged', (even
 ```
 
 `downloadUrl` ऐसी HTTPS URL होनी चाहिए जो बंडल की zip फ़ाइल लौटाए।
+
+न्यूनतम वर्शन उसी कुंजी पर डिवाइस के लिए तीन रूट जोड़ता है: `GET /v1/update-floor?platform=`, जिसका जवाब `{"floor": {...}}` या `{"floor": null}` होता है, और `POST /v1/update-floor/reports` तथा `/v1/update-floor/recovered`। जिस सर्वर में ये न हों, वह हर ऐप को `allow` पर रहने देता है। प्रारूप: `docs/protocol/CLIENT-PROTOCOL.md`, भाग 6।
 
 ## API key को अपने क्लाइंट तक सीमित करें {#lock-your-api-key-to-your-clients-restrictions}
 
@@ -359,6 +399,7 @@ curl -H "Authorization: Bearer $NATIVE_UPDATE_TOKEN" \
 | POST | `/apps/{app}/builds/{build}/promote` | दूसरे चैनल में कॉपी (`target_channel`) |
 | PATCH | `/apps/{app}/builds/{build}/rollout` | `rollout_percentage` (0 से रुकता है) और/या `enabled` (रोकना/फिर चलाना) |
 | DELETE | `/apps/{app}/builds/{build}` | हटाना; `builds.delete` अनुमति चाहिए |
+| GET · PUT | `/apps/{app}/update-floor` | हर प्लेटफ़ॉर्म का न्यूनतम वर्शन और उसके अटके डिवाइस · एक प्लेटफ़ॉर्म तय करें (`platform` और इनमें से कोई भी: `min_version`, `min_version_code`, `mode`, `first_run_wait_minutes`, `grace_starts`, `extension_grace_days`, `store_url`; जो न दिया जाए वह वैसा ही रहता है, `null` उसे हटा देता है) |
 | GET | `/jobs/{jobId}` | कतार के काम की स्थिति |
 
 मशीन से पढ़ने योग्य विवरण (OpenAPI 3.1): <https://nativeupdate-docs.aoneahsan.com/openapi/public-api.json>
@@ -454,6 +495,12 @@ npx native-update builds promote 550e8400-e29b-41d4-a716-446655440000 42 --to pr
 npx native-update builds rollout 550e8400-e29b-41d4-a716-446655440000 42 --percent 10
 npx native-update builds status  550e8400-e29b-41d4-a716-446655440000 42 --set paused
 npx native-update jobs status 01hq2xk8... --wait
+
+# Update floor: the lowest version each platform still accepts
+npx native-update floor get 550e8400-e29b-41d4-a716-446655440000
+npx native-update floor set 550e8400-e29b-41d4-a716-446655440000 --platform android --min-version 1.16.0
+npx native-update floor set 550e8400-e29b-41d4-a716-446655440000 --platform android --mode block
+npx native-update floor set 550e8400-e29b-41d4-a716-446655440000 --platform android --clear
 ```
 
 ### त्रुटियाँ {#errors}

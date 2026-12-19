@@ -100,8 +100,7 @@ npx cap run ios     # or: npx cap run android
 مرحلہ 1 کے بعد CLI فوراً `npx native-update <command>` سے چلتی ہے۔ عالمی binary چاہیے تو:
 
 ```bash
-yarn global add native-update
-# or: npm install -g native-update
+npm install -g native-update
 
 native-update --help
 ```

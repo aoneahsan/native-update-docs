@@ -1,6 +1,6 @@
 # Packages — native-update-docs
 
-**Last Updated:** 2026-12-11 (the five Noto script faces, finding F40); 2026-12-01 (plugin 5.0.0 docs sync and latest compatible type packages; Node 26.13.1). Internal record: excluded from the site by `exclude` in `docusaurus.config.ts`. Vulnerable transitive pins that
+**Last Updated:** 2026-12-20 (type packages, lockfile refresh, advisories listed below); 2026-12-11 (the five Noto script faces, finding F40); 2026-12-01 (plugin 5.0.0 docs sync and latest compatible type packages; Node 26.13.1). Internal record: excluded from the site by `exclude` in `docusaurus.config.ts`. Vulnerable transitive pins that
 Docusaurus still carries are tracked in `../native-update/docs/PACKAGES.md`.
 
 | Package | Range | Kind |
@@ -25,8 +25,8 @@ Docusaurus still carries are tracked in `../native-update/docs/PACKAGES.md`.
 | `@docusaurus/module-type-aliases` | ^3.10.2 | devDependencies |
 | `@docusaurus/plugin-content-blog` | ^3.10.2 | devDependencies |
 | `@docusaurus/types` | ^3.10.2 | devDependencies |
-| `@types/node` | ^26.6.11 | devDependencies |
-| `@types/react` | ^19.3.3 | devDependencies |
+| `@types/node` | ^26.6.12 | devDependencies |
+| `@types/react` | ^19.3.4 | devDependencies |
 | `typescript` | ~7.0.2 | devDependencies |
 
 TypeScript is on `~7.0.2`: this site uses no typescript-eslint or Capacitor CLI, the two tools the fleet TypeScript 7 pin
@@ -52,3 +52,20 @@ the loader's options, so a cached build keeps the fonts it inlined before.
   removes that global; the docs never use it at build time.
 - **Re-check when:** Docusaurus is upgraded, or Node's web storage leaves experimental status.
 - **Remove:** drop the prefix from `build`, run `yarn build`, and confirm no `ExperimentalWarning` line.
+
+## Open advisories (`yarn npm audit --recursive`, 2026-12-20)
+
+Eighteen entries over six packages. Each is held by the range of a parent whose latest release still asks for it, and
+each runs only in the build or the dev server; the published site is static files and ships none of them.
+
+| Package | Held by | Where it runs |
+|---|---|---|
+| `tinypool` 1.1.1 | `@docusaurus/core` 3.10.2 | build workers, on this repo's own pages |
+| `serialize-javascript` 6.0.2 | `copy-webpack-plugin` 11 (Docusaurus) | build |
+| `css-what` 6.2.2 | `cheerio-select` 2.1.0 | build, reading our own HTML |
+| `whatwg-encoding` 3.1.1 | `encoding-sniffer` 0.2.1 | build (deprecation notice) |
+| `websocket-driver` 0.7.5, `uuid` 8.3.2 | `sockjs` 0.3.24 (webpack-dev-server) | `yarn start` on localhost only |
+
+- **No `resolutions`:** every fixed version is a new major outside its parent's range, so forcing one would run
+  Docusaurus on versions it was never tested with.
+- **Re-check when:** Docusaurus releases a version after 3.10.2, or at the next package pass.

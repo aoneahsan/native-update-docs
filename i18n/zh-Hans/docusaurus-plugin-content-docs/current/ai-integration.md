@@ -16,12 +16,13 @@ yarn add native-update
 
 ## 核心概念
 
-Native Update 提供四项主要功能：
+Native Update 提供五项主要功能：
 
 1. **Live Update（OTA）**：无需等待应用商店审核即可交付 JS、HTML、CSS 更新。
 2. **App Update**：管理 Google Play 和 App Store 中的原生应用更新。
 3. **App Review**：请求应用内评价。
 4. **Background Update**：通过原生定时任务检查更新是否可用，并可选择通知用户。
+5. **Update Floor**：每个平台仍接受的最低版本；低于它时应用先自行更新，再显示提示，拦截模式下显示全屏拦截界面。
 
 ## 快速开始
 
@@ -106,6 +107,32 @@ if (eligibility.canRequest) {
 }
 ```
 
+### 最低版本（第 3 层）
+
+```typescript
+import { NativeUpdate } from 'native-update';
+
+// Listen first: every check, the end of the first run's wait and a dismissed notice arrive here.
+await NativeUpdate.addListener('updateFloorChanged', (status) => {
+  // status.verdict: 'allow' | 'wait' | 'notice' | 'block'
+  if (status.verdict === 'block') showUpdateRequired(status); // full screen, role="alertdialog", no close, no back
+  else if (status.verdict === 'notice' && !status.noticeDismissed) showNotice(status.startsLeft);
+});
+
+// After the first paint of each cold start, and on resume. Never on a timer; a resume never counts as a start.
+await NativeUpdate.checkUpdateFloor({ trigger: 'cold-start' });
+document.addEventListener('visibilitychange', () => {
+  if (document.visibilityState === 'visible') void NativeUpdate.checkUpdateFloor({ trigger: 'resume' });
+});
+
+// The notice's and the block's one action: opens the store page.
+await NativeUpdate.updateFloorNow();
+// The notice's second action: hides it until the next start.
+await NativeUpdate.dismissUpdateFloorNotice();
+```
+
+最低版本在服务器上按应用和平台设置（`npx native-update floor set <app> --platform android --min-version 1.16.0`）。Web 始终得到 `allow`。低于最低版本时，插件会自行运行 Play 的即时更新和 OTA 检查，首次运行时最多等待 `firstRunWaitMinutes`（10）分钟，然后报告 `notice` 和 `startsLeft`；计入的启动达到 `graceStarts`（3）次时，`mode: 'block'` 会报告 `block`。对于 Tauri 窗口或浏览器扩展，请从 `native-update/update-floor` 导入 `createUpdateFloor`（不导入 Capacitor），并搭配 `tauriUpdateStep` / `extensionUpdateStep`；扩展按 `extensionGraceDays`（7）天计算，而不是启动次数。通信格式：`docs/protocol/CLIENT-PROTOCOL.md` 第 6 节。
+
 ## API 参考
 
 ### Live Update 方法
@@ -141,6 +168,16 @@ if (eligibility.canRequest) {
 |---|---|---|
 | `requestReview()` | 请求应用内评价 | `Promise<ReviewResult>` |
 | `canRequestReview()` | 检查是否符合请求条件 | `Promise<CanRequestReviewResult>` |
+
+### 最低版本方法
+
+| 方法 | 说明 | 返回值 |
+|---|---|---|
+| `checkUpdateFloor({ trigger })` | 读取最低版本并作出判断；`trigger` 为 `cold-start` 或 `resume` | `Promise<UpdateFloorStatus>` |
+| `getUpdateFloorStatus()` | 上一次的判断结果，不发出请求 | `Promise<UpdateFloorStatus>` |
+| `dismissUpdateFloorNotice()` | 隐藏提示直到下次启动（不会隐藏拦截界面） | `Promise<UpdateFloorStatus>` |
+| `updateFloorNow()` | 打开商店页面进行更新 | `Promise<UpdateFloorActionResult>` |
+| `resetUpdateFloor()` | 清除已保存的最低版本状态（用于测试） | `Promise<void>` |
 
 ## 配置选项
 
@@ -188,6 +225,7 @@ interface LiveUpdateConfig {
 | `appUpdateStateChanged` / `appUpdateProgress` | 原生应用商店更新状态或进度变化 |
 | `appUpdateAvailable` / `appUpdateReady` / `appUpdateFailed` | 应用商店更新生命周期事件 |
 | `appUpdateNotificationClicked` / `appUpdateInstallClicked` | 用户操作应用更新通知 |
+| `updateFloorChanged` | 最低版本重新作出判断（`UpdateFloorStatus`：`verdict`、`startsLeft`、`daysLeft`、`noticeDismissed` 等） |
 
 ```typescript
 import { NativeUpdate } from 'native-update';
@@ -247,6 +285,8 @@ const stateListener = await NativeUpdate.addListener('updateStateChanged', (even
 ```
 
 `downloadUrl` 必须是返回更新包 ZIP 的 HTTPS URL。
+
+最低版本功能使用同一密钥，新增三个设备路由：`GET /v1/update-floor?platform=` 返回 `{"floor": {...}}` 或 `{"floor": null}`，另有 `POST /v1/update-floor/reports` 和 `/v1/update-floor/recovered`。没有这些路由的服务器会让所有应用保持 `allow`。数据格式：`docs/protocol/CLIENT-PROTOCOL.md` 第 6 节。
 
 ## 将 API 密钥限制为指定客户端
 
@@ -359,6 +399,7 @@ curl -H "Authorization: Bearer $NATIVE_UPDATE_TOKEN" \
 | POST | `/apps/{app}/builds/{build}/promote` | 通过 `target_channel` 复制到另一渠道 |
 | PATCH | `/apps/{app}/builds/{build}/rollout` | 修改 `rollout_percentage`（0 停止）或 `enabled`（暂停/恢复） |
 | DELETE | `/apps/{app}/builds/{build}` | 删除；需要 `builds.delete` 权限 |
+| GET · PUT | `/apps/{app}/update-floor` | 每个平台的最低版本及其未达标设备 · 设置一个平台（`platform` 加上 `min_version`、`min_version_code`、`mode`、`first_run_wait_minutes`、`grace_starts`、`extension_grace_days`、`store_url` 中的任意项；省略则保留，`null` 则清除） |
 | GET | `/jobs/{jobId}` | 查询队列任务状态 |
 
 机器可读的 OpenAPI 3.1 规范：<https://nativeupdate-docs.aoneahsan.com/openapi/public-api.json>
@@ -454,6 +495,12 @@ npx native-update builds promote 550e8400-e29b-41d4-a716-446655440000 42 --to pr
 npx native-update builds rollout 550e8400-e29b-41d4-a716-446655440000 42 --percent 10
 npx native-update builds status  550e8400-e29b-41d4-a716-446655440000 42 --set paused
 npx native-update jobs status 01hq2xk8... --wait
+
+# Update floor: the lowest version each platform still accepts
+npx native-update floor get 550e8400-e29b-41d4-a716-446655440000
+npx native-update floor set 550e8400-e29b-41d4-a716-446655440000 --platform android --min-version 1.16.0
+npx native-update floor set 550e8400-e29b-41d4-a716-446655440000 --platform android --mode block
+npx native-update floor set 550e8400-e29b-41d4-a716-446655440000 --platform android --clear
 ```
 
 ### 错误

@@ -4,7 +4,7 @@ title: Reverter um pacote com defeito
 description: Saiba como conter uma versão OTA defeituosa e restaurar um dispositivo afetado, com reversão automática após falhas de inicialização, pausa de distribuição e retorno ao pacote original do app.
 keywords: [reversão native-update, reversão ota, reverter pacote capacitor, versão defeituosa native-update, reversão percentual de distribuição]
 last_update:
-  date: 2026-05-11
+  date: 2026-12-20
   author: Native Update team
 ---
 
@@ -113,6 +113,7 @@ Se um dispositivo com 1.3.9 ainda receber a oferta de 1.4.0, confira o estado at
 ## Relacionados
 
 - [Referência do SDK → Live Update → Métodos → reset](/reference/sdk/live-update/methods#reset) — restaura o pacote incluído no app.
+- [Definir uma versão mínima](./set-an-update-floor.md)
 - [Gerenciar canais de lançamento](./manage-channels.md) — canais permitem interromper a entrega a um grupo sem afetar os demais.
 
 ## Mantido por

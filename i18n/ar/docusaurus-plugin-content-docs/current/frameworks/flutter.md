@@ -4,7 +4,7 @@ title: Flutter
 description: تحديثات OTA موقّعة للملفات مع التراجع، وتحديثات شيفرة Dart لملفات Android المثبّتة خارج المتجر، مع تحديث Google Play والتقييم داخله، باستخدام native_update من pub.dev.
 keywords: [flutter ota, تحديث ملفات flutter, flutter code push, تحديث شيفرة dart, native_update pub.dev]
 last_update:
-  date: 2026-12-18
+  date: 2026-12-20
   author: Native Update team
 ---
 
@@ -114,6 +114,39 @@ npx native-update deploy patch.zip --app 550e8400-e29b-41d4-a716-446655440000 --
 - **البرنامج كاملًا، لا فرقًا جزئيًا.** يحتوي الترقيع شيفرة Dart المجمّعة كاملة. يضع أي تثبيت APK الترقيع جانبًا، حتى لو احتفظ بـ`versionCode` و`versionName`، فلا يبقى ترقيع بعد APK الذي بُني منه.
 - **فحوص حزم الملفات نفسها.** تُفحص SHA-256 وRSA-SHA256 قبل بدء المحرك، ويحدث التراجع بعد محاولتي تشغيل دون `notifyAppReady()`، ولا يُعرض الإصدار المتراجع عنه على الجهاز نفسه مجددًا.
 - يبيّن `NativeUpdate.codeUpdatesActive()` ما إذا كانت شيفرة Dart الجارية جاءت من ترقيع.
+
+## الحد الأدنى للإصدار {#update-floor}
+
+يمكنك تعيين حد أدنى لإصدار التطبيق في Native Update. يحاول الجهاز الذي يشغّل إصدارًا أقدم أن يحدّث نفسه، ثم يُعلم المستخدم، وفي وضع الحظر يتوقف عند شاشة حظر كاملة. ويعمل ذلك بالطريقة نفسها على Android وiOS.
+
+```dart
+Future<void> checkFloor(UpdateFloorTrigger trigger) async {
+  final floor = await NativeUpdate.checkUpdateFloor(trigger);
+  if (floor.verdict == UpdateFloorVerdict.block) {
+    showUpdateBlock();
+  } else if (floor.verdict == UpdateFloorVerdict.notice && !floor.noticeDismissed) {
+    showUpdateNotice(floor.startsLeft);
+  }
+}
+
+// In the root widget's initState: the first frame of a cold start, then every resume. Never on a timer.
+WidgetsBinding.instance.addPostFrameCallback((_) => checkFloor(UpdateFloorTrigger.coldStart));
+_lifecycle = AppLifecycleListener(onResume: () => checkFloor(UpdateFloorTrigger.resume));
+
+await NativeUpdate.dismissUpdateFloorNotice(); // the notice's close button
+await NativeUpdate.updateFloorNow();           // Update Now
+```
+
+دون الحد الأدنى:
+
+1. يحدّث الجهاز نفسه أولًا: تحديث Play الفوري على Android، ثم حزمة موقّعة للتشغيل التالي. وفي هذه المرة الأولى يكون الحكم `wait` مدة لا تتجاوز 10 دقائق (مدة انتظار التشغيل الأول المحددة مع الحد الأدنى)، فلا يعرض تطبيقك شيئًا بعد. يُستدعى `NativeUpdate.updateFloorStatus()` مرة أخرى عند `floor.waitUntil` أو عند العودة التالية إلى التطبيق، من دون إرسال أي طلب.
+2. يعرض كل تشغيل بارد لاحق إشعارك مع عدد مرات التشغيل المتبقية. ولا تُحسب العودة إلى التطبيق تشغيلًا أبدًا.
+3. في الثالث من مرات التشغيل هذه (يمكن ضبط العدد من 1 إلى 50) يرسل الجهاز إلى Native Update تقريرًا واحدًا عن كونه عالقًا مع سجل تحديثه. وفي وضع الحظر يعرض تطبيقك شاشة الحظر منذ ذلك الحين، وفي وضع المراقبة، وهو الافتراضي، يبقى الإشعار.
+4. يرسل الجهاز الذي يبلغ الحد الأدنى إشارة تعافٍ واحدة.
+
+الإشعار وشاشة الحظر من شاشات تطبيقك وبكلماتك: لا يرسم SDK شيئًا. يفتح زر «التحديث الآن» رابط المتجر المحدد مع الحد الأدنى، أو أي رابط HTTPS آخر محدد معه، أو صفحة هذا التطبيق في Play أو App Store. ومن دون اتصال لا يُحسب أي تشغيل ولا يُرسل أي تقرير، ويلتزم الجهاز بآخر حد أدنى قرأه. يحمل التقرير الإصدارات ونظام التشغيل وطراز الجهاز ونوع الشبكة وسجل التحديث مع معرّف تثبيت عشوائي ينشئه SDK، ولا شيء شخصيًا. يتخطى `checkUpdateFloor(trigger, storeUpdate: false)` أو `otaUpdate: false` تلك الخطوة من التحديث الذاتي.
+
+للمزيد: [تعيين حد أدنى للإصدار](/how-to/set-an-update-floor).
 
 ## ما الذي تضمنه؟
 

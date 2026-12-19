@@ -4,7 +4,7 @@ title: はじめに
 description: native-updateはCapacitorアプリ向けのプラグインです。アプリを再ビルド・再提出せずに、JavaScriptバンドルのOTA更新、アプリ内のストア更新案内、ネイティブのレビュー案内を届けます。
 keywords: [Capacitor, native-update, OTA, ライブ更新, ホットリロード, アプリ更新, アプリ内更新, アプリ内レビュー, CodePushの代替]
 last_update:
-  date: 2026-12-08
+  date: 2026-12-20
   author: Native Update team
 ---
 
@@ -76,6 +76,8 @@ flowchart LR
 ### Capacitor 7や6でも動きますか？
 
 現在のメジャーバージョン（`v5.x`）にはCapacitor 9が必要です。`package.json`のプラグインのピア依存は`@capacitor/core ^9.0.0`です。v5はそれ以前のメジャーバージョンに対応しません。アプリのネイティブシェルをアップグレードするまでは、対応する以前のNative Updateメジャーバージョンを使ってください。Capacitor 8 では `native-update@^4.4.7` を使用してください（npm タグは `capacitor8`）。
+
+native-update 4.x（Capacitor 8）に提供されるのは、2027年2月14日までのセキュリティ修正だけです。それ以降のリリースはありません。Capacitor 9 と native-update 5 をご利用ください。
 
 ### 料金は？
 

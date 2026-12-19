@@ -140,14 +140,9 @@ v2 سے deprecated؛ secure storage ہمیشہ فعال ہے:
 ```typescript
 const security: SecurityConfig = {
   enforceHttps: true,
-  certificatePinning: {
-    enabled: true,
-    pins: [
-      { hostname: 'updates.yourdomain.com', sha256: [import.meta.env.VITE_UPDATE_TLS_PIN_CURRENT, import.meta.env.VITE_UPDATE_TLS_PIN_BACKUP] },
-    ],
-  },
+  certificatePinning: { enabled: false, pins: [] },
   validateInputs: true,         // always; explicitly stated for clarity
-  logSecurityEvents: true,      // capture in your monitoring
+  logSecurityEvents: false,
 };
 ```
 

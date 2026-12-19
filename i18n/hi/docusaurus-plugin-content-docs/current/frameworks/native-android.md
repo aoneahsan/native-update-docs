@@ -4,7 +4,7 @@ title: नेटिव Android (Kotlin और Java)
 description: com.aoneahsan:native-update-android से नेटिव Kotlin या Java ऐप में हस्ताक्षरित OTA एसेट अपडेट, Google Play ऐप-भीतर अपडेट और समीक्षा।
 keywords: [native android ota, kotlin asset updates, android in-app update library, play in-app review kotlin, native-update-android]
 last_update:
-  date: 2026-11-20
+  date: 2026-12-20
   author: Native Update team
 ---
 
@@ -16,7 +16,7 @@ last_update:
 
 | पैकेज | `com.aoneahsan:native-update-android` |
 |---|---|
-| संस्करण | 1.2.0 |
+| संस्करण | 1.3.0 |
 | Android | minSdk 26, API 36 से संकलित, Java 21 |
 | निर्भरताएँ | kotlinx-coroutines, androidx.activity, Play app-update और review; कोई HTTP लाइब्रेरी नहीं। |
 
@@ -42,7 +42,7 @@ dependencyResolutionManagement {
 
 // app/build.gradle.kts
 dependencies {
-    implementation("com.aoneahsan:native-update-android:1.2.0")
+    implementation("com.aoneahsan:native-update-android:1.3.0")
 }
 ```
 
@@ -103,6 +103,38 @@ npx native-update deploy ./bundle.signed.zip --app 550e8400-e29b-41d4-a716-44665
 ```
 
 `--payload-type assets` ZIP को फ़ाइलों का बंडल चिह्नित करता है। Capacitor या React Native ऐप को यह नहीं दिया जाता और इस लाइब्रेरी को वेब बंडल नहीं मिलता।
+
+## न्यूनतम वर्शन {#update-floor}
+
+Native Update में ऐप का न्यूनतम वर्शन तय करें। उससे पुराना वर्शन चलाने वाला डिवाइस पहले ख़ुद को अपडेट करने की कोशिश करता है, फिर उपयोगकर्ता को बताता है, और ब्लॉक मोड में पूरी स्क्रीन के ब्लॉक पर रुक जाता है। ऐप न्यूनतम वर्शन को कोल्ड स्टार्ट की पहली स्क्रीन बनने के बाद पढ़ता है, और हर बार ऐप पर लौटने पर दोबारा। टाइमर पर कुछ नहीं चलता।
+
+```kotlin
+// After the first frame of a cold start. In onResume, pass FloorTrigger.RESUME.
+lifecycleScope.launch {
+    val floor = UpdateFloor.check(this@MainActivity, FloorTrigger.COLD_START)
+    when (floor.verdict) {
+        FloorVerdict.NOTICE -> if (!floor.noticeDismissed) showUpdateNotice(floor.startsLeft)
+        FloorVerdict.BLOCK -> showUpdateBlock()
+        FloorVerdict.WAIT, FloorVerdict.ALLOW -> Unit
+    }
+}
+
+UpdateFloor.dismissNotice()                                        // the notice's close button
+lifecycleScope.launch { UpdateFloor.updateNow(this@MainActivity) } // Update Now
+```
+
+न्यूनतम वर्शन से नीचे:
+
+1. डिवाइस पहले ख़ुद को अपडेट करता है: Android पर Play का तुरंत अपडेट, फिर अगली शुरुआत के लिए हस्ताक्षरित बंडल। उस पहली बार में नतीजा ज़्यादा से ज़्यादा 10 मिनट तक `WAIT` रहता है (न्यूनतम वर्शन में तय पहली बार का इंतज़ार), इसलिए आपका ऐप अभी कुछ नहीं दिखाता। `floor.waitUntil` पर या अगली बार ऐप पर लौटने पर `UpdateFloor.status(context)` फिर कॉल करें; इससे कोई अनुरोध नहीं भेजा जाता।
+2. बाद का हर कोल्ड स्टार्ट बची हुई शुरुआतों के साथ आपकी सूचना दिखाता है। ऐप पर लौटना कभी शुरुआत नहीं गिना जाता।
+3. उनमें से तीसरी शुरुआत पर (1 से 50 तक तय कर सकते हैं) डिवाइस अपने अपडेट लॉग के साथ Native Update को एक अटका-डिवाइस रिपोर्ट भेजता है। ब्लॉक मोड में आपका ऐप तब से ब्लॉक स्क्रीन दिखाता है; निगरानी मोड में, जो डिफ़ॉल्ट है, सूचना बनी रहती है।
+4. न्यूनतम वर्शन तक पहुँचने वाला डिवाइस एक रिकवरी संकेत भेजता है।
+
+सूचना और ब्लॉक आपके ऐप की अपनी स्क्रीनें हैं, आपके शब्दों में: SDK कुछ नहीं बनाता। “अभी अपडेट करें” न्यूनतम वर्शन में दिया गया Play लिंक, वहाँ दिया गया कोई दूसरा HTTPS लिंक, या इस ऐप का अपना Play पेज खोलता है। ऑफ़लाइन होने पर न कोई शुरुआत गिनी जाती है, न कोई रिपोर्ट भेजी जाती है; डिवाइस पिछली बार पढ़े गए न्यूनतम वर्शन पर टिका रहता है। रिपोर्ट में वर्शन, OS, डिवाइस मॉडल, नेटवर्क का प्रकार और अपडेट लॉग होते हैं, SDK के बनाए एक रैंडम इंस्टॉल ID के साथ, और कुछ भी निजी नहीं।
+
+`UpdateFloorOptions(storeUpdate = false)` या `UpdateFloorOptions(otaUpdate = false)` ख़ुद को अपडेट करने का वह चरण छोड़ देता है। Java: `UpdateFloor.checkAsync(activity, FloorTrigger.COLD_START, callback)`, साथ में `statusAsync`, `updateNowAsync` और `resetAsync`।
+
+और जानकारी: [न्यूनतम वर्शन तय करें](/how-to/set-an-update-floor)।
 
 ## इसकी गारंटी
 

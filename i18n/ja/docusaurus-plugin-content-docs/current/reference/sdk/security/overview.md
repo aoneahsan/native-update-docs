@@ -142,14 +142,9 @@ v2 から非推奨です。安全な保存は常に有効です。
 ```typescript
 const security: SecurityConfig = {
   enforceHttps: true,
-  certificatePinning: {
-    enabled: true,
-    pins: [
-      { hostname: 'updates.yourdomain.com', sha256: [import.meta.env.VITE_UPDATE_TLS_PIN_CURRENT, import.meta.env.VITE_UPDATE_TLS_PIN_BACKUP] },
-    ],
-  },
+  certificatePinning: { enabled: false, pins: [] },
   validateInputs: true,         // always; explicitly stated for clarity
-  logSecurityEvents: true,      // capture in your monitoring
+  logSecurityEvents: false,
 };
 ```
 

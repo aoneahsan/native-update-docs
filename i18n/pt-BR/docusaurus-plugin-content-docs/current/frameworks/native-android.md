@@ -4,7 +4,7 @@ title: Android nativo (Kotlin e Java)
 description: Atualizações OTA assinadas de arquivos, atualização pela Play Store e avaliação no aplicativo para Android nativo em Kotlin ou Java com com.aoneahsan:native-update-android.
 keywords: [native android ota, kotlin asset updates, android in-app update library, play in-app review kotlin, native-update-android]
 last_update:
-  date: 2026-11-20
+  date: 2026-12-20
   author: Native Update team
 ---
 
@@ -16,7 +16,7 @@ last_update:
 
 | Pacote | `com.aoneahsan:native-update-android` |
 |---|---|
-| Versão | 1.2.0 |
+| Versão | 1.3.0 |
 | Android | minSdk 26, compilado contra API 36, Java 21 |
 | Dependências | kotlinx-coroutines, androidx.activity, Play app-update e review. Nenhuma biblioteca HTTP. |
 
@@ -42,7 +42,7 @@ dependencyResolutionManagement {
 
 // app/build.gradle.kts
 dependencies {
-    implementation("com.aoneahsan:native-update-android:1.2.0")
+    implementation("com.aoneahsan:native-update-android:1.3.0")
 }
 ```
 
@@ -103,6 +103,38 @@ npx native-update deploy ./bundle.signed.zip --app 550e8400-e29b-41d4-a716-44665
 ```
 
 `--payload-type assets` identifica o ZIP como arquivos. Ele nunca é oferecido a um aplicativo Capacitor ou React Native; esta biblioteca nunca recebe pacotes web.
+
+## Versão mínima {#update-floor}
+
+Defina no Native Update uma versão mínima para o aplicativo. Um dispositivo com uma versão mais antiga tenta se atualizar sozinho, depois avisa quem o usa e, no modo bloqueio, para em uma tela cheia de bloqueio. O aplicativo lê a versão mínima depois que a primeira tela de uma inicialização a frio é desenhada e de novo a cada retorno. Nada roda com um temporizador.
+
+```kotlin
+// After the first frame of a cold start. In onResume, pass FloorTrigger.RESUME.
+lifecycleScope.launch {
+    val floor = UpdateFloor.check(this@MainActivity, FloorTrigger.COLD_START)
+    when (floor.verdict) {
+        FloorVerdict.NOTICE -> if (!floor.noticeDismissed) showUpdateNotice(floor.startsLeft)
+        FloorVerdict.BLOCK -> showUpdateBlock()
+        FloorVerdict.WAIT, FloorVerdict.ALLOW -> Unit
+    }
+}
+
+UpdateFloor.dismissNotice()                                        // the notice's close button
+lifecycleScope.launch { UpdateFloor.updateNow(this@MainActivity) } // Update Now
+```
+
+Abaixo da versão mínima:
+
+1. O dispositivo primeiro se atualiza sozinho: a atualização imediata do Play no Android e depois um pacote assinado para a próxima inicialização. Nessa primeira execução, o veredito é `WAIT` por até 10 minutos (a espera da primeira execução configurada na versão mínima), então o seu aplicativo ainda não mostra nada. Chame `UpdateFloor.status(context)` de novo em `floor.waitUntil` ou no próximo retorno ao aplicativo; nenhuma requisição é feita.
+2. Cada inicialização a frio seguinte mostra o seu aviso com as inicializações restantes. Voltar ao aplicativo nunca conta como uma inicialização.
+3. Na terceira dessas inicializações (é possível configurar de 1 a 50), o dispositivo envia ao Native Update um relatório de dispositivo travado com o registro de atualização. No modo bloqueio, o seu aplicativo mostra o bloqueio a partir daí; no modo observação, o padrão, o aviso permanece.
+4. Um dispositivo que alcança a versão mínima envia um sinal de recuperação.
+
+O aviso e o bloqueio são telas do seu aplicativo, com as suas palavras: o SDK não desenha nada. Atualizar agora abre o link do Play informado na versão mínima, qualquer outro link HTTPS informado ou a página deste aplicativo no Play. Sem conexão, nenhuma inicialização é contada e nenhum relatório é enviado; o dispositivo mantém a última versão mínima que leu. Um relatório leva as versões, o sistema operacional, o modelo, o tipo de rede e o registro de atualização sob um id de instalação aleatório criado pelo SDK, e nada pessoal.
+
+`UpdateFloorOptions(storeUpdate = false)` ou `UpdateFloorOptions(otaUpdate = false)` pula essa etapa da atualização automática. Java: `UpdateFloor.checkAsync(activity, FloorTrigger.COLD_START, callback)`, além de `statusAsync`, `updateNowAsync` e `resetAsync`.
+
+Mais: [Definir uma versão mínima](/how-to/set-an-update-floor).
 
 ## Garantias {#what-it-guarantees}
 

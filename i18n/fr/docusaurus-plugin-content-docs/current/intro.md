@@ -4,7 +4,7 @@ title: Introduction
 description: "native-update est un plugin Capacitor pour les mises à jour OTA des ressources web, les vérifications de mises à jour dans les stores, les demandes d’avis et les vérifications en arrière-plan."
 keywords: [Capacitor, native-update, OTA, mises à jour directes, mise à jour application, avis, alternative CodePush]
 last_update:
-  date: 2026-12-08
+  date: 2026-12-20
   author: Native Update team
 ---
 
@@ -72,6 +72,8 @@ Oui, pour le principe de livraison : télécharger un bundle JavaScript, le v�
 ### Fonctionne-t-il avec Capacitor 7 ou 6 ?
 
 La version majeure actuelle `v5.x` demande Capacitor 9. La dépendance pair du plugin est `@capacitor/core ^9.0.0`. Pour un shell natif plus ancien, utilisez la version majeure correspondante de Native Update jusqu’à la migration. Pour Capacitor 8, utilisez `native-update@^4.4.7` (étiquette npm `capacitor8`).
+
+native-update 4.x (Capacitor 8) ne reçoit que des correctifs de sécurité, jusqu’au 14 février 2027. Il n’y aura plus de version ensuite ; utilisez native-update 5 avec Capacitor 9.
 
 ### Quel est le prix ?
 

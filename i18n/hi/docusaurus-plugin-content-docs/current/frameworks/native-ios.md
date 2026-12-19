@@ -4,7 +4,7 @@ title: नेटिव iOS (Swift)
 description: Swift पैकेज NativeUpdateSDK के साथ Swift और SwiftUI वाले नेटिव iOS ऐप के लिए हस्ताक्षरित ओवर-द-एयर एसेट अपडेट, रोलबैक और न्यूनतम वर्शन।
 keywords: [native ios ota, swift asset updates, swiftui over the air update, ios minimum version, NativeUpdateSDK]
 last_update:
-  date: 2026-12-18
+  date: 2026-12-20
   author: Native Update team
 ---
 
@@ -103,7 +103,7 @@ npx native-update deploy ./bundle.signed.zip --app 550e8400-e29b-41d4-a716-44665
 - **डिस्क:** बंडल Application Support में रहते हैं और बैकअप में शामिल नहीं होते। सफल स्टार्ट के बाद केवल सक्रिय बंडल, उसका रोलबैक लक्ष्य और एक तैयार डाउनलोड रखे जाते हैं।
 - **डेल्टा डाउनलोड:** डिवाइस का वर्तमान संस्करण सर्वर पर हो तो छोटा `NUDELTA/1` पैच आता है। उससे नया बंडल बनकर पूर्ण डाउनलोड जैसी जाँच से गुजरता है; समस्या हो तो पूरा डाउनलोड होता है।
 
-## न्यूनतम वर्शन
+## न्यूनतम वर्शन {#update-floor}
 
 लॉन्च पर `UpdateFloor.check(.coldStart)` और ऐप पर लौटने पर `UpdateFloor.check(.resume)` वह सबसे निचला वर्शन पढ़ते हैं जिसे आप iOS पर अनुमति देते हैं। उससे नीचे ऐप पहले अपना एसेट अपडेट आज़माता है, फिर कुछ स्टार्ट तक आपकी सूचना दिखाता है, फिर डिवाइस की रिपोर्ट करता है; ब्लॉक मोड में वह रोक देता है। सूचना और ब्लॉक स्क्रीन आपका ऐप बनाता है; `UpdateFloor.updateNow()` App Store पेज खोलता है।
 

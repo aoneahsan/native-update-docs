@@ -93,7 +93,6 @@ export default {
 
 ```bash
 echo "keys/private-*.pem" >> .gitignore
-echo ".secrets/" >> .gitignore
 ```
 
 Production میں نجی کلید کہاں محفوظ ہو، یہ آپ طے کریں: secret manager (1Password، Doppler، AWS Secrets Manager)، صرف CI کے environment variable، یا encrypted فائل جو `bundle sign` سے پہلے CI میں کھلے۔
