@@ -59,7 +59,7 @@ pod install
 ```xml
 <key>UIBackgroundModes</key>
 <array>
-    <string>background-app-refresh</string>
+    <string>fetch</string>
 </array>
 ```
 

@@ -54,12 +54,12 @@ pod install
 
 ### UIBackgroundModes
 
-تستخدم ميزة التحديث الخلفي الحالية `BGAppRefreshTask` وتتطلب وضع `background-app-refresh`. لا تسجّل `BGProcessingTask`.
+تستخدم ميزة التحديث الخلفي الحالية `BGAppRefreshTask` وتتطلب وضع `fetch`. لا تسجّل `BGProcessingTask`.
 
 ```xml
 <key>UIBackgroundModes</key>
 <array>
-    <string>background-app-refresh</string>
+    <string>fetch</string>
 </array>
 ```
 

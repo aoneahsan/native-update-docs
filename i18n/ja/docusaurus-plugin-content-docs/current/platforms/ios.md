@@ -54,12 +54,12 @@ pod install
 
 ### UIBackgroundModes
 
-現在のバックグラウンド更新には `BGAppRefreshTask` と `background-app-refresh` モードが必要です。プラグインは `BGProcessingTask` を登録しません。
+現在のバックグラウンド更新には `BGAppRefreshTask` と `fetch` モードが必要です。プラグインは `BGProcessingTask` を登録しません。
 
 ```xml
 <key>UIBackgroundModes</key>
 <array>
-    <string>background-app-refresh</string>
+    <string>fetch</string>
 </array>
 ```
 

@@ -59,7 +59,7 @@ O recurso atual usa `BGAppRefreshTask` e exige o modo de atualização em segund
 ```xml
 <key>UIBackgroundModes</key>
 <array>
-    <string>background-app-refresh</string>
+    <string>fetch</string>
 </array>
 ```
 

@@ -50,12 +50,12 @@ La implementación actual usa `BGAppRefreshTask` para **consultar disponibilidad
 
 ### `UIBackgroundModes`
 
-La función actual requiere el modo `background-app-refresh`. **No registra `BGProcessingTask`.**
+La función actual requiere el modo `fetch`. **No registra `BGProcessingTask`.**
 
 ```xml
 <key>UIBackgroundModes</key>
 <array>
-    <string>background-app-refresh</string>
+    <string>fetch</string>
 </array>
 ```
 

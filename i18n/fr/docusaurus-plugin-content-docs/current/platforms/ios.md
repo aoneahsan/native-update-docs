@@ -59,7 +59,7 @@ La tâche actuelle est une `BGAppRefreshTask`, pas une `BGProcessingTask`.
 ```xml
 <key>UIBackgroundModes</key>
 <array>
-    <string>background-app-refresh</string>
+    <string>fetch</string>
 </array>
 ```
 

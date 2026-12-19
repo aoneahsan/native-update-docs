@@ -54,12 +54,12 @@ Background update، `BGTaskScheduler` استعمال کرتی ہے۔ iOS صرف 
 
 ### UIBackgroundModes
 
-موجودہ پس منظر کی جانچ `BGAppRefreshTask` استعمال کرتی ہے اور اسے `background-app-refresh` mode چاہیے۔ یہ `BGProcessingTask` رجسٹر نہیں کرتی۔
+موجودہ پس منظر کی جانچ `BGAppRefreshTask` استعمال کرتی ہے اور اسے `fetch` mode چاہیے۔ یہ `BGProcessingTask` رجسٹر نہیں کرتی۔
 
 ```xml
 <key>UIBackgroundModes</key>
 <array>
-    <string>background-app-refresh</string>
+    <string>fetch</string>
 </array>
 ```
 

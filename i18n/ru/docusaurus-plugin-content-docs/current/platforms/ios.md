@@ -44,12 +44,12 @@ pod install
 
 ### `UIBackgroundModes`
 
-Для фоновой проверки нужен `background-app-refresh`. Плагин не регистрирует `BGProcessingTask`.
+Для фоновой проверки нужен `fetch`. Плагин не регистрирует `BGProcessingTask`.
 
 ```xml
 <key>UIBackgroundModes</key>
 <array>
-    <string>background-app-refresh</string>
+    <string>fetch</string>
 </array>
 ```
 
