@@ -4,7 +4,7 @@ title: Flutter
 description: Signed over-the-air asset updates with rollback, Dart code updates for sideloaded Android builds, plus Google Play in-app update and in-app review, for Flutter apps with the native_update package from pub.dev.
 keywords: [flutter ota, flutter asset updates, flutter code push, flutter dart code update, flutter in-app update, native_update pub.dev]
 last_update:
-  date: 2026-12-18
+  date: 2026-12-20
   author: Native Update team
 ---
 
@@ -127,6 +127,47 @@ How it behaves:
 - **Same checks as asset bundles.** SHA-256 and RSA-SHA256 before the engine starts, rollback after two starts without
   `notifyAppReady()`, and a rolled-back version is not offered to that device again.
 - `NativeUpdate.codeUpdatesActive()` says whether the running Dart code came from a patch.
+
+## Update floor
+
+Set a minimum version for the app in Native Update. A device running anything older tries to update itself, then
+tells its user, and in block mode it stops at a full-screen block. It works the same on Android and iOS.
+
+```dart
+Future<void> checkFloor(UpdateFloorTrigger trigger) async {
+  final floor = await NativeUpdate.checkUpdateFloor(trigger);
+  if (floor.verdict == UpdateFloorVerdict.block) {
+    showUpdateBlock();
+  } else if (floor.verdict == UpdateFloorVerdict.notice && !floor.noticeDismissed) {
+    showUpdateNotice(floor.startsLeft);
+  }
+}
+
+// In the root widget's initState: the first frame of a cold start, then every resume. Never on a timer.
+WidgetsBinding.instance.addPostFrameCallback((_) => checkFloor(UpdateFloorTrigger.coldStart));
+_lifecycle = AppLifecycleListener(onResume: () => checkFloor(UpdateFloorTrigger.resume));
+
+await NativeUpdate.dismissUpdateFloorNotice(); // the notice's close button
+await NativeUpdate.updateFloorNow();           // Update Now
+```
+
+Below the floor:
+
+1. The device updates itself first: Play's immediate update on Android, then a signed bundle for the next start. On that first
+   run the verdict is `wait` for up to 10 minutes (the floor's first-run wait), so your app shows nothing yet. Call
+   `NativeUpdate.updateFloorStatus()` again at `floor.waitUntil` or on the next resume; it makes no request.
+2. Each later cold start shows your notice with the starts left. A resume never counts as a start.
+3. At the third of those starts (the floor can set 1 to 50) the device sends Native Update one stuck report with its
+   update log. In block mode your app shows the block from then on; in observe mode, the default, the notice stays.
+4. A device that reaches the floor sends one recovered ping.
+
+The notice and the block are your app's own screens, in your words: the SDK draws nothing. Update Now opens the store
+link the floor gives, any other HTTPS link it gives, or this app's own Play or App Store listing. Offline, no start is counted and
+no report is sent; the device keeps to the last floor it read. A report carries the versions, OS, device model,
+network type and update log under a random install id the SDK makes, and nothing personal.
+`checkUpdateFloor(trigger, storeUpdate: false)` or `otaUpdate: false` skips that self-update step.
+
+More: [Set an update floor](/how-to/set-an-update-floor).
 
 ## What it guarantees
 

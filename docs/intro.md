@@ -4,7 +4,7 @@ title: Introduction
 description: native-update is a Capacitor plugin for over-the-air web bundle updates, store update checks, review prompts, and background update checks.
 keywords: [capacitor, native-update, OTA, live updates, hot reload, app updates, in-app updates, app review, code-push alternative]
 last_update:
-  date: 2026-12-08
+  date: 2026-12-20
   author: Native Update team
 ---
 
@@ -76,6 +76,8 @@ Yes. CodePush (now in maintenance mode under Microsoft AppCenter) shipped the sa
 ### Does it work on Capacitor 7 or 6?
 
 The current major (`v5.x`) requires Capacitor 9. The plugin's peer dependency in `package.json` is `@capacitor/core ^9.0.0`. Earlier Capacitor majors are not supported by v5; use the matching earlier Native Update major until your app's native shell can be upgraded. For Capacitor 8, use `native-update@^4.4.7` (npm tag `capacitor8`).
+
+native-update 4.x (Capacitor 8) gets security fixes only until 14 February 2027. After that it gets no releases; use native-update 5 with Capacitor 9.
 
 ### What does it cost?
 

@@ -4,7 +4,7 @@ title: Native Android (Kotlin and Java)
 description: Signed over-the-air asset updates, Google Play in-app update and in-app review for native Kotlin or Java Android apps with com.aoneahsan:native-update-android.
 keywords: [native android ota, kotlin asset updates, android in-app update library, play in-app review kotlin, native-update-android]
 last_update:
-  date: 2026-11-20
+  date: 2026-12-20
   author: Native Update team
 ---
 
@@ -19,7 +19,7 @@ For code changes, ship a store release; the library's Play in-app update helper 
 
 | Package | `com.aoneahsan:native-update-android` |
 |---|---|
-| Version | 1.2.0 |
+| Version | 1.3.0 |
 | Android | minSdk 26, compiled against API 36, Java 21 |
 | Dependencies | kotlinx-coroutines, androidx.activity, Play app-update and review. No HTTP library. |
 
@@ -47,7 +47,7 @@ dependencyResolutionManagement {
 
 // app/build.gradle.kts
 dependencies {
-    implementation("com.aoneahsan:native-update-android:1.2.0")
+    implementation("com.aoneahsan:native-update-android:1.3.0")
 }
 ```
 
@@ -113,6 +113,48 @@ npx native-update deploy ./bundle.signed.zip --app 550e8400-e29b-41d4-a716-44665
 
 `--payload-type assets` marks the ZIP as files. A Capacitor or React Native app is never offered it, and this
 library is never offered a web bundle.
+
+## Update floor
+
+Set a minimum version for the app in Native Update. A device running anything older tries to update itself, then
+tells its user, and in block mode it stops at a full-screen block. The app reads the floor once the first screen of
+a cold start is drawn, and again on every resume. Nothing runs on a timer.
+
+```kotlin
+// After the first frame of a cold start. In onResume, pass FloorTrigger.RESUME.
+lifecycleScope.launch {
+    val floor = UpdateFloor.check(this@MainActivity, FloorTrigger.COLD_START)
+    when (floor.verdict) {
+        FloorVerdict.NOTICE -> if (!floor.noticeDismissed) showUpdateNotice(floor.startsLeft)
+        FloorVerdict.BLOCK -> showUpdateBlock()
+        FloorVerdict.WAIT, FloorVerdict.ALLOW -> Unit
+    }
+}
+
+UpdateFloor.dismissNotice()                                        // the notice's close button
+lifecycleScope.launch { UpdateFloor.updateNow(this@MainActivity) } // Update Now
+```
+
+Below the floor:
+
+1. The device updates itself first: Play's immediate update, then a signed bundle for the next start. On that first
+   run the verdict is `WAIT` for up to 10 minutes (the floor's first-run wait), so your app shows nothing yet. Read
+   `UpdateFloor.status(context)` again at `floor.waitUntil` or on the next resume; it makes no request.
+2. Each later cold start shows your notice with the starts left. A resume never counts as a start.
+3. At the third of those starts (the floor can set 1 to 50) the device sends Native Update one stuck report with its
+   update log. In block mode your app shows the block from then on; in observe mode, the default, the notice stays.
+4. A device that reaches the floor sends one recovered ping.
+
+The notice and the block are your app's own screens, in your words: the SDK draws nothing. Update Now opens the Play
+link the floor gives, any other HTTPS link it gives, or this app's own Play listing. Offline, no start is counted and
+no report is sent; the device keeps to the last floor it read. A report carries the versions, OS, device model,
+network type and update log under a random install id the SDK makes, and nothing personal.
+
+`UpdateFloorOptions(storeUpdate = false)` or `UpdateFloorOptions(otaUpdate = false)` skips that self-update step.
+Java: `UpdateFloor.checkAsync(activity, FloorTrigger.COLD_START, callback)`, with `statusAsync`, `updateNowAsync` and
+`resetAsync`.
+
+More: [Set an update floor](/how-to/set-an-update-floor).
 
 ## What it guarantees
 
