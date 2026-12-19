@@ -17,9 +17,9 @@ import { setTimeout as delay } from 'node:timers/promises';
 import type { BlogContent } from '@docusaurus/plugin-content-blog';
 import type { LoadedContent as DocsContent } from '@docusaurus/plugin-content-docs';
 import type { AllContent, LoadContext, Plugin, PluginModule } from '@docusaurus/types';
-import { APPS_LASTMOD } from '../src/data/platforms';
-import { assertLinkLaw } from './link-law';
-import { notFoundHead } from './not-found-head';
+import { APPS_LASTMOD } from '../src/data/platforms.ts';
+import { assertLinkLaw } from './link-law.ts';
+import { notFoundHead } from './not-found-head.ts';
 
 /**
  * Docusaurus writes every route module's path into the client bundle, so the absolute path createData returns

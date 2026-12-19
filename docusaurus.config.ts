@@ -8,17 +8,17 @@ import type { Options as BlogPluginOptions } from '@docusaurus/plugin-content-bl
 // mirrored into this committed file by `yarn sync:from-plugin` (CI cannot read
 // the private plugin repo). Never hardcode the version anywhere in this repo.
 import pluginVersion from './plugin-version.json';
-import ecosystemPages, { ecosystemSitemapItems } from './plugins/ecosystem-pages';
-import sitePages, { withLastmod } from './plugins/site-pages';
-import { provisionalLocaleDates } from './plugins/locale-lastmod';
-import { withAlternates } from './plugins/locale-alternates';
-import { rehypeLinkLaw } from './plugins/link-law';
-import { wordsVcs } from './plugins/words-vcs';
-import { siteRedirects } from './plugins/redirects';
-import { completeLocales } from './plugins/translation-gate';
+import ecosystemPages, { ecosystemSitemapItems } from './plugins/ecosystem-pages.ts';
+import sitePages, { withLastmod } from './plugins/site-pages.ts';
+import { provisionalLocaleDates } from './plugins/locale-lastmod.ts';
+import { withAlternates } from './plugins/locale-alternates.ts';
+import { rehypeLinkLaw } from './plugins/link-law.ts';
+import { wordsVcs } from './plugins/words-vcs.ts';
+import { siteRedirects } from './plugins/redirects.ts';
+import { completeLocales } from './plugins/translation-gate.ts';
 import ownerProfile from './src/data/owner-profile.json';
-import { OTHER_PLATFORMS } from './src/data/platforms';
-import { POSTS_DESCRIPTION, POSTS_PATH, POSTS_TITLE } from './src/data/posts';
+import { OTHER_PLATFORMS } from './src/data/platforms.ts';
+import { POSTS_DESCRIPTION, POSTS_PATH, POSTS_TITLE } from './src/data/posts.ts';
 
 /** The blog's route: the blog plugin's `routeBasePath` below, with its leading slash. */
 const BLOG_PATH = '/blog';
