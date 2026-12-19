@@ -67,6 +67,18 @@ Xcode の Signing & Capabilities では、ホストアプリの「Background Mod
 
 この API に「Remote notifications」は不要です。iOS で任意に表示する更新ありの通知は、バックグラウンド確認後に投稿するローカル通知であり、APNs は使いません。通知を利用する前にローカル通知の許可を求めてください。
 
+アプリの起動時にバックグラウンドタスクを登録してください。iOS が画面を表示せずにアプリを開いたときにも、更新を確認できます。
+
+```swift
+import NativeUpdatePlugin
+
+func application(_ application: UIApplication,
+                 didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
+    NativeUpdateBackgroundTask.register()
+    return true
+}
+```
+
 ### NSAppTransportSecurity
 
 バンドルのダウンロードには HTTPS の URLSession を使います。Apple の App Transport Security（ATS）は既定で有効で、平文 HTTP を拒否します。プラグインのフレームワーク側 Info.plist も `NSAllowsArbitraryLoads*` を明示的に `false` にします。

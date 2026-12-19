@@ -55,6 +55,18 @@ pod install
 
 В Xcode то же настраивается через Signing & Capabilities → Background Modes → Background fetch. Возможность Remote notifications не требуется: после фоновой проверки плагин может показать локальное уведомление о доступном обновлении, без APNs. Если вы рассчитываете на него, сначала запросите разрешение на локальные уведомления.
 
+Регистрируйте фоновую задачу при запуске приложения, чтобы iOS могла выполнить проверку, даже когда открывает приложение без экрана:
+
+```swift
+import NativeUpdatePlugin
+
+func application(_ application: UIApplication,
+                 didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
+    NativeUpdateBackgroundTask.register()
+    return true
+}
+```
+
 ### `NSAppTransportSecurity`
 
 Пакеты загружаются через URLSession по HTTPS. App Transport Security по умолчанию отклоняет HTTP. `Info.plist` фреймворка явно выключает `NSAllowsArbitraryLoads*`. Команда `server start` — локальный сервер для просмотра пакетов, а не сервер обновлений v5; исключение ATS не сделает его совместимым с SDK. Для проверки устройства используйте размещённый сервис или HTTPS-сервер по [API-контракту](/backend/api-contract).

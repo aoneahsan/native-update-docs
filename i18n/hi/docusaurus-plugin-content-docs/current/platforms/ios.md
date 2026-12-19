@@ -67,6 +67,18 @@ Xcode के Signing & Capabilities में होस्ट ऐप की back
 
 इस API के लिए “Remote notifications” क्षमता आवश्यक नहीं। वैकल्पिक iOS अपडेट सूचना बैकग्राउंड जाँच के बाद स्थानीय रूप से आती है; APNs नहीं लेती। इस पर निर्भर होने से पहले स्थानीय सूचना अनुमति माँगें।
 
+ऐप शुरू होते ही बैकग्राउंड task पंजीकृत करें, ताकि iOS ऐप को बिना स्क्रीन के खोले, तब भी जाँच चल सके:
+
+```swift
+import NativeUpdatePlugin
+
+func application(_ application: UIApplication,
+                 didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
+    NativeUpdateBackgroundTask.register()
+    return true
+}
+```
+
 ### NSAppTransportSecurity
 
 प्लगइन URLSession से HTTPS पर बंडल डाउनलोड करता है। Apple का App Transport Security (ATS) डिफ़ॉल्ट रूप से चालू है और साधारण HTTP रोकता है। प्लगइन के अपने framework Info.plist में सभी `NSAllowsArbitraryLoads*` मान स्पष्ट रूप से `false` हैं, ताकि होस्ट ऐप गलती से मनमाने लोड स्वीकार करे तो भी सुरक्षा रहे।

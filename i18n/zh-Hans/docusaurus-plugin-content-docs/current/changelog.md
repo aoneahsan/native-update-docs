@@ -10,6 +10,50 @@ mdx:
 
 标为“开发草稿”的条目从未发布到 npm。已发布版本的日期以 npm 注册表为准；1.0.6、1.0.7 和 1.4.0 的日期已修正。
 
+## [5.2.1] - 2026-12-19
+
+### 修复
+
+- **iOS：iOS 重新启动应用后，后台检查仍可运行。** 设置、服务器 URL 和密钥保存在设备上，检查不再需要先运行 Web 代码。请在 AppDelegate 中添加 `NativeUpdateBackgroundTask.register()`。
+- **iOS 和 Android：已回滚的版本不会再提供给该设备。** 修正后的构建照常提供。
+- **iOS：后台模式是 `fetch`。** 较早的指南写了一个 Apple 并不存在的模式。请检查您的 `Info.plist`。
+
+## [5.2.0] - 2026-12-18
+
+### 新增
+
+- **iOS 实时更新已重建并通过验证**，测试环境为 iPhone 17 模拟器（iOS 26），遵循与 Android 相同的规则。已签名的更新包可以应用并在冷启动后继续生效；活动更新包在首个页面加载之前就已提供，因此不会闪现内置文件。两次未确认的冷启动会触发回滚，完整性校验失败会立即回滚，新的 App Store 构建会停用较旧的更新包，`notifyAppReady()` 会清理活动更新包及其回滚目标以外的所有内容。更新包移至 Application Support，并排除在备份之外；5.1.0 及更早版本的更新包会在首次启动时迁移。
+- **Swift Package Manager。** 软件包附带 `Package.swift`，`npx cap add ios` 在 Capacitor 9 上会使用它。CocoaPods（`NativeUpdate.podspec`）仍然可用。
+- **隐私清单。** iOS 插件按 App Store Connect 的要求声明其对 UserDefaults 和文件时间戳的使用（`PrivacyInfo.xcprivacy`）。
+- **原生 iOS SDK。** `NativeUpdateSDK` 1.4.0 是一个 Swift 软件包，从独立的公开仓库（[aoneahsan/native-update-ios](https://github.com/aoneahsan/native-update-ios)）发布，为原生 Swift 应用带来已签名的资源更新、增量补丁和最低版本（`sdk/ios/README.md`）。Flutter（`native_update` 1.4.0）和 React Native（`native-update-react-native` 1.4.0）现在基于同一个 Swift 核心支持 iOS。
+
+### 变更
+
+- 在 iOS 上，应用更新后以相同设置调用 `configure()` 会成功返回，而不再拒绝，与 Android 一致，因此新更新包的启动代码可以运行。不同的配置在 `reset()` 之前仍会被拒绝。
+- iOS 的 `requestReview()` 使用 `AppStore.requestReview(in:)`，并返回 `shown`/`displayed` 和 `allowed`/`canRequest`，键名与 Android 相同。
+- 当应用未在设备所在地区的商店上架时，iOS 的 `getAppUpdateInfo()` 返回 `updateAvailable: false`，而不是失败。`openAppStore()` 只接受数字形式的 App Store ID，并直接打开 `apps.apple.com`。
+- 只有当应用的 `Info.plist` 允许该任务 ID 时，iOS 才注册后台检查，因此缺少该条目不再导致应用在启动时崩溃。
+
+### 修复
+
+- iOS 错误现在以正确的 `code` 和 `message` 传到 JavaScript。此前，App Store 更新调用中两者是颠倒的。
+- 无法连接服务器时，iOS 的 `getLatest()` 会以 `NETWORK_ERROR` 拒绝，与 Android 一致（ISSUE-14）。
+
+## [5.1.0] - 2026-12-14
+
+### 新增
+
+- 最低版本（更新流程的第 3 层）：应用的每个平台仍接受的最低版本，在服务器上按应用和平台（Android、iOS、桌面端、扩展）设置。`checkUpdateFloor({ trigger })` 在每次冷启动的首次绘制之后以及恢复到前台时读取它，仅在联网时读取，从不使用定时器。低于最低版本时，插件会运行 Play 的即时应用内更新（Android），并通过常规的验证路径检查和应用 OTA 更新，首次运行时最多等待 10 分钟，然后报告 `notice` 以及剩余的启动次数。当更新变为必需时，`observe` 模式保留提示，`block` 模式报告 `block`，应用以全屏界面显示它，界面上只有一个“立即更新”操作。Web 应用始终得到 `allow`。
+- `getUpdateFloorStatus()`、`dismissUpdateFloorNotice()`、`updateFloorNow()`、`resetUpdateFloor()` 以及 `updateFloorChanged` 事件。`updateFloorNow()` 打开应用的商店页面（链接属于 Play 或 App Store 时，打开对应的商店应用）。
+- 当更新变为必需时，设备会发送一份未达标报告：最近 50 次自更新尝试及其结果代码和耗时、插件、操作系统和设备型号、网络类型、已安装版本和最低版本，以及一个随机安装 ID。更新之后，它会发送一次恢复信号。两者都不包含个人数据。
+- `native-update/update-floor`：不依赖 Capacitor 的同一客户端，用于 Tauri 窗口或浏览器扩展，附带 `extensionUpdateNow`、`extensionUpdateStep`、`tauriUpdateNow` 和 `tauriUpdateStep`（扩展按天数计算，默认 7 天，而不是按启动次数）。纯函数 `decideFloor()` 也已导出，供其他运行环境使用。
+- `native-update floor get <app>` 和 `native-update floor set <app> --platform <platform>` 通过管理 API 读取和更改应用的最低版本。未提供的设置保持原值；新的最低版本会得到建议的版本代码。
+- 最低版本功能需要提供 `/v1/update-floor` 的后端版本。面对较旧的服务器，每次检查都返回 `allow`，因此在设置最低版本之前，应用不会有任何变化。
+
+### 弃用
+
+- native-update 4.x（Capacitor 8）仅在 2027 年 2 月 14 日之前获得安全修复。此后不再发布任何版本；请使用 native-update 5 和 Capacitor 9。
+
 ## [5.0.4] - 2026-12-08
 
 ### 变更
@@ -57,6 +101,12 @@ mdx:
 - Android 插件升级到 AGP 9.4.1、Gradle 9.8.2、编译 SDK 37 和最低 SDK 26。Kotlin 由 AGP 提供；AndroidX Core 改用 `androidx.core:core` 1.19.1；仍包含 R8 消费者规则。
 - iOS 插件部署目标设为 16，并将 CocoaPods Capacitor 依赖限定为主版本 9。
 - 同一插件以 `native-update-capacitor` 名称发布 5.0.0。宿主应用迁移步骤见 `docs/MIGRATION.md`。
+
+## [4.4.7] - 2026-12-04
+
+### 修复
+
+- Capacitor 8 插件的对等依赖现在保持在 8.x 系列。全新 npm 安装 4.4.x CLI 时，不会再选中 Capacitor 9 插件并在命令启动前失败（ISSUE-31）。
 
 ## [4.4.6] - 2026-11-21
 

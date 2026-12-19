@@ -67,6 +67,18 @@ pod install
 
 لا تحتاج هذه الواجهة إلى قدرة «Remote notifications». إن فعّلت إشعار توفر تحديث على iOS، فهو إشعار محلي يُنشَر بعد فحص الخلفية، ولا يستخدم APNs. اطلب إذن الإشعارات المحلية قبل الاعتماد عليه.
 
+يجب تسجيل المهمة الخلفية عند بدء تشغيل التطبيق، حتى يتمكن iOS من إجراء الفحص حتى عندما يفتح التطبيق من دون شاشة:
+
+```swift
+import NativeUpdatePlugin
+
+func application(_ application: UIApplication,
+                 didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
+    NativeUpdateBackgroundTask.register()
+    return true
+}
+```
+
 ### NSAppTransportSecurity
 
 تستخدم الإضافة URLSession عبر HTTPS لتنزيل الحزم. تفعّل Apple App Transport Security (ATS) افتراضيًا، فتمنع HTTP العادي. يضبط ملف `Info.plist` الخاص بإطار الإضافة، لا التطبيق المضيف، كل خيارات `NSAllowsArbitraryLoads*` على `false` صراحةً كطبقة حماية إضافية.

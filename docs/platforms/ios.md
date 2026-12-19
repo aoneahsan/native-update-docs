@@ -67,6 +67,18 @@ In Xcode's Signing & Capabilities pane, enable the background fetch/app refresh 
 
 A capability you do not need for this API: "Remote notifications". Its optional iOS update-available notification is a local notification posted after a background check; it does not use APNs. Request local notification permission before relying on it.
 
+Register the background task when the app starts, so iOS can run a check even when it opens the app without a screen:
+
+```swift
+import NativeUpdatePlugin
+
+func application(_ application: UIApplication,
+                 didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
+    NativeUpdateBackgroundTask.register()
+    return true
+}
+```
+
 ### NSAppTransportSecurity
 
 The plugin's bundle download uses URLSession over HTTPS. Apple's App Transport Security (ATS) is on by default and rejects plain HTTP. The plugin's own Info.plist (for the framework, not the host app) sets all `NSAllowsArbitraryLoads*` flags to `false` explicitly — defense-in-depth in case a host app accidentally permits arbitrary loads.

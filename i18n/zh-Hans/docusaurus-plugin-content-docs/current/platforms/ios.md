@@ -67,6 +67,18 @@ pod install
 
 此 API 不需要“Remote notifications”能力。可选的 iOS “有可用更新”通知是在后台检查后发送的本地通知，不使用 APNs。若要依赖此通知，请先请求本地通知权限。
 
+请在应用启动时注册后台任务，这样即使 iOS 在不显示界面的情况下打开应用，也能执行检查：
+
+```swift
+import NativeUpdatePlugin
+
+func application(_ application: UIApplication,
+                 didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
+    NativeUpdateBackgroundTask.register()
+    return true
+}
+```
+
 ### NSAppTransportSecurity
 
 插件通过 HTTPS 的 URLSession 下载更新包。Apple 默认启用 App Transport Security（ATS），会拒绝普通 HTTP。插件自己的 Info.plist（属于框架，不属于宿主应用）明确将所有 `NSAllowsArbitraryLoads*` 标志设为 `false`，防止宿主应用意外允许任意网络加载时降低安全性。

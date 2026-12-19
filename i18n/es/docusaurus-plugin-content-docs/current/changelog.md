@@ -10,6 +10,50 @@ Los cambios importantes de este proyecto se documentan aquí. El formato sigue [
 
 Las entradas marcadas como «borrador de desarrollo» nunca se publicaron en npm. Las fechas de las versiones publicadas siguen el registro de npm; se corrigieron las de 1.0.6, 1.0.7 y 1.4.0.
 
+## [5.2.1] - 2026-12-19
+
+### Corregido
+
+- **iOS: las consultas en segundo plano funcionan después de que iOS reinicia la aplicación.** La configuración, la URL del servidor y la clave se guardan en el dispositivo, así que una consulta ya no necesita que antes se ejecute el código web. Agregue `NativeUpdateBackgroundTask.register()` a su AppDelegate.
+- **iOS y Android: una versión que se revirtió no se vuelve a ofrecer a ese dispositivo.** Una compilación corregida se ofrece como siempre.
+- **iOS: el modo en segundo plano es `fetch`.** Las guías anteriores nombraban un modo que Apple no tiene. Revise su `Info.plist`.
+
+## [5.2.0] - 2026-12-18
+
+### Añadido
+
+- **Las actualizaciones en vivo de iOS se rehicieron y se comprobaron** en el simulador de iPhone 17 (iOS 26). Siguen las mismas reglas que en Android. Un paquete firmado se aplica y sobrevive a un arranque en frío, y el paquete activo se sirve antes de que cargue la primera página, así que los archivos integrados nunca aparecen por un instante. Dos arranques en frío sin confirmar provocan la reversión, un fallo de integridad revierte de inmediato, una nueva compilación de App Store retira los paquetes anteriores y `notifyAppReady()` elimina todo salvo el paquete activo y su destino de reversión. Los paquetes pasan a Application Support, fuera de las copias de seguridad; los de la versión 5.1.0 y anteriores se migran en el primer inicio.
+- **Swift Package Manager.** El paquete incluye un `Package.swift`, que `npx cap add ios` usa en Capacitor 9. CocoaPods (`NativeUpdate.podspec`) sigue funcionando.
+- **Manifiesto de privacidad.** El plugin de iOS declara su uso de UserDefaults y de las marcas de tiempo de archivos (`PrivacyInfo.xcprivacy`), como exige App Store Connect.
+- **SDK nativo para iOS.** `NativeUpdateSDK` 1.4.0, un paquete Swift publicado desde su propio repositorio público ([aoneahsan/native-update-ios](https://github.com/aoneahsan/native-update-ios)), lleva las actualizaciones firmadas de recursos, los parches delta y la versión mínima a las aplicaciones nativas en Swift (`sdk/ios/README.md`). Flutter (`native_update` 1.4.0) y React Native (`native-update-react-native` 1.4.0) ya funcionan en iOS con el mismo núcleo Swift.
+
+### Cambios
+
+- En iOS, `configure()` con los mismos ajustes después de aplicar una actualización se resuelve en lugar de rechazarse, como en Android, de modo que se ejecuta el código de arranque del paquete nuevo. Una configuración distinta se sigue rechazando hasta llamar a `reset()`.
+- En iOS, `requestReview()` usa `AppStore.requestReview(in:)` y responde `shown`/`displayed` y `allowed`/`canRequest`, las mismas claves que en Android.
+- En iOS, `getAppUpdateInfo()` responde `updateAvailable: false` cuando la aplicación no figura en la tienda del país del dispositivo, en lugar de fallar. `openAppStore()` acepta solo un id numérico de App Store y abre `apps.apple.com` directamente.
+- Las consultas en segundo plano de iOS se registran solo cuando el `Info.plist` de la aplicación permite el id de la tarea, así que una entrada ausente ya no cierra la aplicación al iniciar.
+
+### Corregido
+
+- Los errores de iOS llegan ahora a JavaScript con el `code` y el `message` correctos. Antes estaban intercambiados en las llamadas de actualización de App Store.
+- En iOS, `getLatest()` se rechaza con `NETWORK_ERROR` cuando no se puede llegar al servidor, como en Android (ISSUE-14).
+
+## [5.1.0] - 2026-12-14
+
+### Añadido
+
+- La versión mínima (capa 3 del flujo de actualización): la versión más antigua que cada plataforma de una aplicación todavía acepta, definida en el servidor por aplicación y plataforma (Android, iOS, escritorio, extensión). `checkUpdateFloor({ trigger })` la lee después del primer pintado en cada arranque en frío y al volver a la aplicación, solo con conexión y nunca con un temporizador. Por debajo de la versión mínima, el plugin ejecuta la actualización inmediata de Play dentro de la aplicación (Android) y una consulta y aplicación OTA por la vía verificada habitual, espera hasta 10 minutos en la primera ejecución y después informa un `notice` con los inicios restantes. Cuando la actualización pasa a ser obligatoria, el modo `observe` mantiene el aviso y el modo `block` informa `block`, que la aplicación muestra a pantalla completa con una única acción, «Actualizar ahora». Una aplicación web siempre recibe `allow`.
+- `getUpdateFloorStatus()`, `dismissUpdateFloorNotice()`, `updateFloorNow()`, `resetUpdateFloor()` y el evento `updateFloorChanged`. `updateFloorNow()` abre la página de la aplicación en la tienda (la app de Play o App Store cuando el enlace es de ellas).
+- Cuando la actualización pasa a ser obligatoria, el dispositivo envía un informe de dispositivo atascado: sus últimos 50 intentos de actualizarse con códigos de resultado y tiempos, el plugin, el sistema operativo y el modelo, el tipo de red, las versiones instalada y mínima, y un id de instalación aleatorio. Después de actualizarse envía una señal de recuperación. Ninguno de los dos lleva datos personales.
+- `native-update/update-floor`: el mismo cliente sin Capacitor, para una ventana de Tauri o una extensión de navegador, con `extensionUpdateNow`, `extensionUpdateStep`, `tauriUpdateNow` y `tauriUpdateStep` (las extensiones cuentan días, 7 de forma predeterminada, en lugar de inicios). La función pura `decideFloor()` se exporta para otros entornos.
+- `native-update floor get <app>` y `native-update floor set <app> --platform <platform>` leen y cambian la versión mínima de una aplicación mediante la API de administración. Los ajustes que se omiten conservan su valor; una versión mínima nueva recibe su código de versión sugerido.
+- La versión mínima necesita la versión del backend que sirve `/v1/update-floor`. Con un servidor anterior, cada consulta responde `allow`, así que nada cambia para una aplicación hasta que se define una versión mínima.
+
+### Obsoleto
+
+- native-update 4.x (Capacitor 8) recibe correcciones de seguridad solo hasta el 14 de febrero de 2027. Después no habrá más versiones; use native-update 5 con Capacitor 9.
+
 ## [5.0.4] - 2026-12-08
 
 ### Cambios
@@ -57,6 +101,12 @@ Las entradas marcadas como «borrador de desarrollo» nunca se publicaron en npm
 - Android pasa a AGP 9.4.1, Gradle 9.8.2, SDK de compilación 37 y SDK mínimo 26. AGP proporciona Kotlin; AndroidX Core usa `androidx.core:core` 1.19.1. Se mantienen las reglas R8 para consumidores.
 - iOS exige versión mínima 16 y la dependencia CocoaPods de Capacitor queda limitada a la versión principal 9.
 - El mismo plugin se publica como `native-update-capacitor` 5.0.0. Consulte `docs/MIGRATION.md` para actualizar la aplicación anfitriona.
+
+## [4.4.7] - 2026-12-04
+
+### Corregido
+
+- Las dependencias peer de los plugins de Capacitor 8 se mantienen ahora en la línea 8.x. Una instalación limpia con npm de la CLI 4.4.x ya no elige plugins de Capacitor 9 ni falla antes de que el comando arranque (ISSUE-31).
 
 ## [4.4.6] - 2026-11-21
 

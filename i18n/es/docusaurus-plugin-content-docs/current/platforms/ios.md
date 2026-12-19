@@ -61,6 +61,18 @@ La función actual requiere el modo `fetch`. **No registra `BGProcessingTask`.**
 
 Active también la capacidad de actualización en segundo plano en **Signing & Capabilities** de Xcode y compruebe el `UIBackgroundModes` de la aplicación compilada. No necesita «Remote notifications»: el aviso opcional es una notificación local tras una consulta, sin APNs. Solicite permiso de notificaciones locales si va a usarlo.
 
+Registre la tarea en segundo plano al iniciar la aplicación, para que iOS pueda hacer una consulta incluso cuando abre la aplicación sin mostrar una pantalla:
+
+```swift
+import NativeUpdatePlugin
+
+func application(_ application: UIApplication,
+                 didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
+    NativeUpdateBackgroundTask.register()
+    return true
+}
+```
+
 ### Seguridad de transporte
 
 La descarga usa `URLSession` sobre HTTPS. App Transport Security (ATS) rechaza HTTP de forma predeterminada; el `Info.plist` del framework establece los indicadores `NSAllowsArbitraryLoads*` en `false`. El comando CLI `server start` es un servidor de **inspección local**, no un backend v5 para dispositivos. Una excepción de ATS no lo convierte en compatible. Para pruebas, use el servicio alojado o un servidor HTTPS que implemente el [contrato de API](/backend/api-contract).

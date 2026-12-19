@@ -13,6 +13,50 @@ mdx:
 
 「開発時の草案」と記した項目は npm に公開されていません。公開済みリリースの日付は npm レジストリに従い、1.0.6、1.0.7、1.4.0 の日付も修正しました。
 
+## [5.2.1] - 2026-12-19
+
+### 修正
+
+- **iOS：iOS がアプリを再起動した後も、バックグラウンド確認が動作します。** 設定、サーバー URL、キーを端末に保存するため、先に Web コードを実行しなくても確認できます。AppDelegate に `NativeUpdateBackgroundTask.register()` を追加してください。
+- **iOS と Android：ロールバックしたリリースは、その端末に再び提供されません。** 修正したビルドは通常どおり提供されます。
+- **iOS：バックグラウンドモードは `fetch` です。** 以前のガイドには、Apple に存在しないモードが記載されていました。`Info.plist` を確認してください。
+
+## [5.2.0] - 2026-12-18
+
+### 追加
+
+- **iOS のライブアップデートを作り直し、動作を確認しました。** 確認には iPhone 17 シミュレーター（iOS 26）を使用しました。Android と同じルールに従います。署名付きバンドルは適用後、コールドスタートをまたいで維持されます。有効なバンドルは最初のページの読み込み前に配信されるため、内蔵ファイルが一瞬表示されることはありません。確認されないコールドスタートが 2 回続くとロールバックし、整合性の検証に失敗した場合はただちにロールバックします。App Store の新しいビルドは古いバンドルを無効にし、`notifyAppReady()` は有効なバンドルとそのロールバック先以外をすべて削除します。バンドルの保存先は Application Support に移り、バックアップの対象外になりました。5.1.0 以前のバンドルは初回起動時に移行されます。
+- **Swift Package Manager。** パッケージに `Package.swift` が含まれ、Capacitor 9 の `npx cap add ios` はこれを使用します。CocoaPods（`NativeUpdate.podspec`）も引き続き利用できます。
+- **プライバシーマニフェスト。** iOS プラグインは、App Store Connect の要件に従い、UserDefaults とファイルのタイムスタンプの使用を宣言します（`PrivacyInfo.xcprivacy`）。
+- **ネイティブ iOS SDK。** `NativeUpdateSDK` 1.4.0 は、専用の公開リポジトリ（[aoneahsan/native-update-ios](https://github.com/aoneahsan/native-update-ios)）から公開される Swift パッケージです。署名付きのアセット更新、差分パッチ、最低バージョンをネイティブの Swift アプリで利用できます（`sdk/ios/README.md`）。Flutter（`native_update` 1.4.0）と React Native（`native-update-react-native` 1.4.0）も、同じ Swift コアで iOS に対応しました。
+
+### 変更
+
+- iOS で更新の適用後に同じ設定で `configure()` を呼び出すと、Android と同様に、拒否されずに成功します。そのため、新しいバンドルの起動コードが実行されます。異なる設定は、`reset()` を呼び出すまで引き続き拒否されます。
+- iOS の `requestReview()` は `AppStore.requestReview(in:)` を使用し、Android と同じキーの `shown`/`displayed` と `allowed`/`canRequest` を返します。
+- iOS の `getAppUpdateInfo()` は、端末の地域のストアにアプリが掲載されていない場合、失敗せずに `updateAvailable: false` を返します。`openAppStore()` は数字の App Store ID だけを受け付け、`apps.apple.com` を直接開きます。
+- iOS のバックグラウンド確認は、アプリの `Info.plist` でタスク ID が許可されている場合にだけ登録されます。項目がなくても、起動時にアプリがクラッシュすることはなくなりました。
+
+### 修正
+
+- iOS のエラーが、正しい `code` と `message` で JavaScript に届くようになりました。以前は、App Store の更新に関する呼び出しで両者が入れ替わっていました。
+- iOS の `getLatest()` は、サーバーに接続できない場合、Android と同様に `NETWORK_ERROR` で拒否されます（ISSUE-14）。
+
+## [5.1.0] - 2026-12-14
+
+### 追加
+
+- 最低バージョン（更新フローの第 3 層）：アプリの各プラットフォームが受け入れる最も古いバージョンです。サーバー上で、アプリとプラットフォーム（Android、iOS、デスクトップ、拡張機能）ごとに設定します。`checkUpdateFloor({ trigger })` は、コールドスタートのたびに最初の描画の後と、アプリに戻ったときにこれを読み取ります。読み取るのはオンラインのときだけで、タイマーは使いません。最低バージョンを下回ると、プラグインは Play の即時アプリ内更新（Android）と、通常の検証済みの経路による OTA の確認と適用を実行します。初回は最大 10 分待ち、その後、残りの起動回数とともに `notice` を報告します。更新が必須になると、`observe` モードではお知らせを表示し続け、`block` モードでは `block` を報告します。アプリはこれを、「今すぐ更新」だけを操作できる全画面で表示します。Web アプリには常に `allow` が返ります。
+- `getUpdateFloorStatus()`、`dismissUpdateFloorNotice()`、`updateFloorNow()`、`resetUpdateFloor()` と、`updateFloorChanged` イベント。`updateFloorNow()` はアプリのストアページを開きます（リンクが Play または App Store のものであれば、そのストアアプリで開きます）。
+- 更新が必須になると、端末はレポートを 1 回送信します。内容は、直近 50 回の自己更新の試行とその結果コードおよび所要時間、プラグイン、OS、端末のモデル、ネットワークの種類、インストール済みのバージョンと最低バージョン、ランダムなインストール ID です。更新後は、復帰の通知を 1 回送信します。どちらにも個人データは含まれません。
+- `native-update/update-floor`：Capacitor を使わない同じクライアントです。Tauri のウィンドウやブラウザー拡張機能で使用でき、`extensionUpdateNow`、`extensionUpdateStep`、`tauriUpdateNow`、`tauriUpdateStep` が付属します（拡張機能では起動回数の代わりに日数を数え、既定は 7 日です）。純粋関数 `decideFloor()` も、ほかの実行環境向けにエクスポートされます。
+- `native-update floor get <app>` と `native-update floor set <app> --platform <platform>` は、管理 API を通じてアプリの最低バージョンを読み取り、変更します。省略した設定は元の値のままです。新しい最低バージョンには、推奨のバージョンコードが設定されます。
+- 最低バージョンには、`/v1/update-floor` を提供するバックエンドのリリースが必要です。古いサーバーでは、どの確認にも `allow` が返るため、最低バージョンを設定するまでアプリの動作は変わりません。
+
+### 非推奨
+
+- native-update 4.x（Capacitor 8）に提供されるのは、2027年2月14日までのセキュリティ修正だけです。それ以降のリリースはありません。Capacitor 9 と native-update 5 をご利用ください。
+
 ## [5.0.4] - 2026-12-08
 
 ### 変更
@@ -60,6 +104,12 @@ mdx:
 - Android プラグインを AGP 9.4.1、Gradle 9.8.2、compile SDK 37、min SDK 26 に更新しました。Kotlin は AGP が提供し、AndroidX Core は `androidx.core:core` 1.19.1 を使用します。R8 の利用側ルールは引き続き同梱します。
 - iOS プラグインの最低対応バージョンを 16 に上げ、CocoaPods の Capacitor 依存をメジャー 9 に限定しました。
 - 同じプラグインを `native-update-capacitor` の 5.0.0 として公開しました。ホストアプリ側の手順は `docs/MIGRATION.md` を参照してください。
+
+## [4.4.7] - 2026-12-04
+
+### 修正
+
+- Capacitor 8 プラグインのピア依存関係が 8.x 系に固定されました。4.4.x の CLI を npm で新規インストールしても、Capacitor 9 のプラグインが選ばれてコマンドの起動前に失敗することはなくなりました（ISSUE-31）。
 
 ## [4.4.6] - 2026-11-21
 

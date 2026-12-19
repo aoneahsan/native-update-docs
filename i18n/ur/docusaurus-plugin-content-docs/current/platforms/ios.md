@@ -65,6 +65,18 @@ Background update، `BGTaskScheduler` استعمال کرتی ہے۔ iOS صرف 
 
 Xcode کے Signing & Capabilities میں میزبان ایپ کے لیے background fetch/app refresh فعال کریں اور تیار شدہ ایپ میں `UIBackgroundModes` کی قدر دیکھیں۔ اس API کے لیے “Remote notifications” ضروری نہیں۔ اختیاری update-available اطلاع، background check کے بعد مقامی notification ہے؛ APNs استعمال نہیں کرتی۔ اس پر انحصار سے پہلے مقامی notification کی اجازت مانگیں۔
 
+ایپ شروع ہوتے ہی پس منظر کا ٹاسک رجسٹر کریں، تاکہ iOS ایپ کو اسکرین کے بغیر کھولے تب بھی جانچ چل سکے:
+
+```swift
+import NativeUpdatePlugin
+
+func application(_ application: UIApplication,
+                 didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
+    NativeUpdateBackgroundTask.register()
+    return true
+}
+```
+
 ### NSAppTransportSecurity
 
 بنڈل download، HTTPS کے ساتھ URLSession استعمال کرتا ہے۔ Apple کی App Transport Security پہلے سے عام HTTP روکتی ہے۔ پلگ اِن framework کے Info.plist میں `NSAllowsArbitraryLoads*` سب `false` رکھتا ہے، اگر host ایپ غلطی سے arbitrary loads کھول بھی دے۔

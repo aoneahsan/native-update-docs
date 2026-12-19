@@ -67,6 +67,18 @@ No painel **Signing & Capabilities** do Xcode, ative a capacidade de busca/atual
 
 “Remote notifications” não é necessário. O aviso opcional de atualização disponível é uma notificação local após a consulta; não usa APNs. Peça permissão para notificações locais antes de depender dele.
 
+Registre a tarefa em segundo plano quando o aplicativo iniciar, para que o iOS possa fazer uma consulta mesmo ao abrir o aplicativo sem tela:
+
+```swift
+import NativeUpdatePlugin
+
+func application(_ application: UIApplication,
+                 didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
+    NativeUpdateBackgroundTask.register()
+    return true
+}
+```
+
 ### NSAppTransportSecurity {#nsapptransportsecurity}
 
 O download usa URLSession sobre HTTPS. App Transport Security (ATS) da Apple vem ativo e rejeita HTTP simples. O `Info.plist` do framework do plugin define explicitamente todas as opções `NSAllowsArbitraryLoads*` como `false`, mesmo que o aplicativo permita tráfego arbitrário por engano.

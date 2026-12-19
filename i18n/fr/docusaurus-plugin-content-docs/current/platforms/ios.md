@@ -67,6 +67,18 @@ Dans **Signing & Capabilities** de Xcode, activez le mode Background fetch / app
 
 La capacité **Remote notifications** n’est pas nécessaire : la notification facultative de disponibilité est locale, sans APNs. Demandez l’autorisation de notification avant d’en dépendre.
 
+Enregistrez la tâche en arrière-plan au démarrage de l’application, afin qu’iOS puisse lancer une vérification même lorsqu’il ouvre l’application sans écran :
+
+```swift
+import NativeUpdatePlugin
+
+func application(_ application: UIApplication,
+                 didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
+    NativeUpdateBackgroundTask.register()
+    return true
+}
+```
+
 ### NSAppTransportSecurity
 
 Le téléchargement utilise `URLSession` et HTTPS. App Transport Security (ATS) est activé par défaut et refuse HTTP simple. Le fichier Info.plist du framework règle explicitement les options `NSAllowsArbitraryLoads*` sur `false`.
