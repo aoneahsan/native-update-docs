@@ -16,8 +16,8 @@ const ZAIONS_ID = `${ownerProfile.organization.url}/#organization`;
 const FREE = {'@type': 'Offer', price: '0', priceCurrency: 'USD'} as const;
 
 /**
- * One released surface as the schema type it is. A new platform id fails the typecheck here until it has one. The SDKs
- * name Android only: their update features run on Android today (each README's platform table).
+ * One released surface as the schema type it is. A new platform id fails the typecheck here until it has one. Both SDKs
+ * run on Android and iOS; the framework pages say what each can update on which.
  */
 function surfaceSchema(platform: Platform, description: string): Record<string, unknown> {
   const credit = {author: {'@id': PERSON_ID}, publisher: {'@id': ZAIONS_ID}};
@@ -27,7 +27,7 @@ function surfaceSchema(platform: Platform, description: string): Record<string, 
     url: platform.href,
     description,
     applicationCategory: 'DeveloperApplication',
-    operatingSystem: 'Android',
+    operatingSystem: 'Android, iOS',
     offers: FREE,
     ...credit,
   });

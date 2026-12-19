@@ -4,7 +4,7 @@ sidebar_label: "Revopush"
 description: "Revopush 让迁离 App Center 的 React Native 应用保留 CodePush SDK 调用；Native Update 的 Android SDK 使用自己的 API。"
 keywords: [revopush alternative, codepush react native]
 last_update:
-  date: 2026-11-20
+  date: 2026-12-20
   author: Native Update team
 ---
 
@@ -18,7 +18,7 @@ Revopush 兼容 CodePush。离开 Microsoft App Center 的 React Native 应用�
 
 ## 从 App Center 迁出
 
-如果 Android React Native 应用可以改动几处调用，[React Native SDK](/frameworks/react-native)会在启动时加载已签名更新包，两次启动未确认后回滚，并提供 Play 更新与评价流程。如果必须保留 CodePush 调用，或现在就需要 iOS 更新，Revopush 更合适。
+如果 React Native 应用可以改动几处调用，[React Native SDK](/frameworks/react-native) 适用于 Android 和 iOS：启动时加载已签名更新包，两次启动未确认后回滚，并提供评价提示，在 Android 上还有 Play 更新流程。如果必须保留 CodePush 调用，Revopush 更合适。
 
 Capacitor 或 Cordova 应用的迁移另有路径：[从 CodePush 迁移](/how-to/migrate-from-codepush)逐项对应调用，也介绍如何在删除旧插件前并行运行。
 

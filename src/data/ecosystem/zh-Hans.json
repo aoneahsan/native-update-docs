@@ -57,25 +57,29 @@
       "card.achat": "无需账户即可开设匿名聊天室，也可以通过用户名、邀请链接或二维码找到测试者，全程不涉及手机号码。",
       "card.callvault": "用户在电话里描述 bug 时，CallVault 会把通话保存在您的 Android 手机上，方便回放、搜索、添加注释和导出。",
       "card.capacitor-auth-manager": "4.x 版本只做一件事：Google 登录。网页、Android 和 iOS 共用一个调用，依赖中也不需要 Firebase。",
-      "card.clearhire": "在两个客户项目之间，把您的工作经历整理成适合 ATS 的简历，并附上经过验证的雇佣记录。",
+      "card.clearhire": "在两个客户项目之间，把工作经历整理成真正的 PDF 或 DOCX 简历，以前的雇主还能确认其中的任职记录。",
       "card.eatthis": "在伏案工作的漫长一天里，按所需营养素、当下感受或时段找食物，并查看一份能提供多少营养。",
-      "card.empora": "如果您也搭建 WooCommerce 网店，Empora 把店铺模块集中在一个 WordPress 插件中，商家只开启自己用得到的模块。",
+      "card.empora": "除了应用还在用 WooCommerce 卖东西？Empora 把各个商店模块放在一个插件里，您打开哪个，哪个才运行。",
       "card.habitforge": "选一个习惯，比如每天发布一点点。每次打卡都会让绳子变粗，在您中断的地方，绳子会磨损。",
       "card.labflow": "经过签名的 Native Update 更新包在设备安装前要通过签名校验。LabFlow 的化验结果在发布前要通过验证。",
-      "card.lifewell": "如果您的生命体征、饮水、用药和睡眠记录分散在好几个应用里，LifeWell 把它们集中到一处，网页和 Android 都能用。",
+      "card.lifewell": "忙着发布的那一周，生日最容易忘。LifeWell 为每个重要的人留一页：说过的话、喜欢的东西和那天的照片。",
       "card.linux-cleanup": "就像先推送给少量设备的发布，linux-cleanup 会先试运行再正式运行，完成后留下一份回执。",
-      "card.macleanup": "有些检查不该被绕过。macleanup 无条件拒绝处理个人文件夹，并在删除任何内容之前做一次真正的试运行。",
+      "card.macleanup": "先读，再运行：macleanup 把 Mac 清理分成 28 个编号部分，试运行不会删除任何东西。",
       "card.netcage": "想看看您的应用只用移动数据或完全断网时表现如何？NetCage 可以对单个 Android 应用禁用 Wi-Fi、移动数据或两者。",
-      "card.pregnancypal": "孕期的每一周都有对应的营养和运动建议，旁边还能记录生命体征、症状、情绪和产检预约。",
-      "card.rentparty": "今晚没人有空？就和电脑角色玩 RentParty；朋友在的时候，开一个在线房间。银行由游戏来管。",
-      "card.smsapp": "登记 Android 手机，管理由志愿者设备组成的设备池，并通过它们发送单条、批量或定时短信。",
-      "card.strata-storage": "零依赖的存储软件包：一套 API 覆盖 localStorage、IndexedDB、cookie 和原生存储，在手机上使用 Keychain 和 Keystore。",
+      "card.pregnancypal": "怀孕的每一周都有对应的营养和运动说明，旁边是血压、症状、胎动和就诊的记录。",
+      "card.rentparty": "今晚没人有空？就和电脑角色玩 Rent Party；朋友在的时候，开一个在线房间。银行由游戏来管。",
+      "card.smsapp": "不看邮件的测试人员还是会看短信。等您放行任务后，SMS App 用您自己的 Android 手机把一条短信发给一批巴基斯坦号码。",
+      "card.strata-storage": "零依赖的存储软件包：一套 API 覆盖 localStorage、IndexedDB、cookie 和原生存储，机密内容存入 iOS 的 Keychain 和 Android 的加密偏好设置。",
       "card.tilawah": "录播的 Tajweed 和 Tafseer 课程会记录您的学习进度，一对一的在线诵读课按您所在的时区预约。",
-      "card.trizlink": "在版本说明里放一个品牌短链接，统计点击次数。自定义短链后缀、自定义域名和个人简介链接页都包含在内。",
+      "card.trizlink": "在版本说明里放一个自选后缀的短链接。页面搬家时，只改链接的去向，说明不用动。",
       "card.video-controls-plus": "当 bug 报告是一段录屏时，把它放慢到 0.1×，循环播放出问题的片段，再逐帧查看。",
-      "card.waylock": "Waylock 是叠加在 Google Maps 之上的路线规划层，面向司机和快递员：固定那些不能变动的站点，其余站点会自动排好顺序。",
+      "card.waylock": "暂时还不能安装：Waylock 是处于内部测试的 Android 规划应用，替司机排好站点，再在 Google Maps 中打开。",
       "card.windowsweep": "在终端运行 npx windowsweep，或打开 Windows 桌面应用。无论哪种方式，每条路径都会列出，并先做一次真正的试运行。",
-      "card.ztools": "直接在浏览器里格式化、转换或编码您正在调试的内容。ZTools 不上传任何东西。"
+      "card.ztools": "格式化、转换或编码您正在调试的内容。每个 ZTools 工具都写明是在浏览器里运行，还是把文本发到服务器。",
+      "category.slack-app": "Slack 应用",
+      "category.developer-site": "开发者本人的网站",
+      "card.aoneahsan-portfolio": "没有时间自己接入 SDK？Native Update 的开发者也承接客户项目：先通话确定范围，小功能 800 美元起。",
+      "card.slackvault": "留住当初争论某次发布的那段话题：SlackVault 把 Slack 消息和表情回应复制到团队自己的 Firebase 项目。"
     },
     "site": {
       "sitemap.page.aboutDev.title": "关于开发者",
@@ -138,167 +142,77 @@
     }
   },
   "pages": {
-    "achat": {
-      "title": "AchatAI：在测试者注册账户之前就和他们聊起来",
-      "intro": "AchatAI 是 Zaions 推出的即时通讯应用，面向您选择的人，支持网页和 Android。别人找到您不需要手机号码，匿名聊天室更是完全不需要账户。",
+    "rentparty": {
+      "title": "Rent Party：可以暂停的房产交易游戏",
+      "intro": "Rent Party 是 Zaions 推出的房产交易游戏，可以随时暂停。继续游戏时，每张地契都还在您离开时的位置。",
       "sections": [
         {
-          "heading": "应用团队为什么会用它？",
-          "body": "Beta 版本会发给您可能永远见不到的人。AchatAI 让任何人无需账户就能开设匿名聊天室，所以关于某个版本的第一次对话，可以在任何人注册之前就开始。"
+          "heading": "没人有空一起玩怎么办？",
+          "body": "和电脑角色对战。朋友在的时候，为大家开一个在线房间，或者在同一个房间里轮流传递一部手机一起玩。"
         },
         {
-          "heading": "测试者怎样找到您？",
-          "body": "通过您的用户名、邀请链接或二维码。这三种方式都不需要手机号码。面对陌生人时，这一点很重要。"
+          "heading": "谁来管账？",
+          "body": "游戏来管。它为每位玩家处理银行事务，所以桌上没人需要记账，也没人需要核对别人的算数。"
         },
         {
           "heading": "在哪里获取？",
-          "body": "在浏览器中使用 AchatAI，或在 Android 上从 Google Play 安装。文档有独立的网站。"
+          "body": "在网页上玩，或在 Android 上从 Google Play 安装，暂停的游戏可以稍后继续。文档有独立的网站。"
         }
       ],
       "facts": [
-        "achat-1",
-        "achat-2",
-        "achat-3"
+        "rentparty-1",
+        "rentparty-2",
+        "rentparty-3"
       ]
     },
-    "callvault": {
-      "title": "CallVault：以电话形式送来的 bug 报告",
-      "intro": "CallVault 是 Zaions 推出的 Android 应用，通过手机提供的音频源录制通话。除非您开启私有云备份，录音都只保存在手机上。",
+    "lifewell": {
+      "title": "LifeWell：为每个重要的人留一页",
+      "intro": "LifeWell 是 Zaions 推出的应用，用来记录生活中的人和时刻。每个人都有自己的一页，记下他们说过的话和喜欢的东西，网页和 Android 都能用。",
       "sections": [
         {
-          "heading": "录音什么时候能帮到应用团队？",
-          "body": "有些用户宁愿打电话也不愿写字。他们会描述自己点了什么、哪里出了错，而通话一结束，这些细节就很容易丢失，偏偏这正是您坐下来复现 bug 的时候。保存下来的通话会留住他们的原话。"
+          "heading": "一个人的页面上写什么？",
+          "body": "写那些忙着发布时容易忘掉的事：对方告诉过您什么、喜欢什么，以及你们一起度过的那天留下的照片和笔记。"
         },
         {
-          "heading": "录音可以拿来做什么？",
-          "body": "回放、在录音库中搜索、添加注释并导出。所有操作都在手机上完成。"
+          "heading": "除了人，还有别的吗？",
+          "body": "有一棵可以跨越几代人的家谱。日常、健康、心理和人生阶段等版块也都在，不需要的话可以不用。"
         },
         {
           "heading": "在哪里获取？",
-          "body": "从 CallVault 的网站开始。它的文档在另一个独立网站上。"
+          "body": "在浏览器中使用，或在 Android 上从 Google Play 安装。文档有独立的网站。"
         }
       ],
       "facts": [
-        "callvault-1",
-        "callvault-2",
-        "callvault-3"
+        "lifewell-1",
+        "lifewell-2",
+        "lifewell-3",
+        "lifewell-4"
       ]
     },
-    "capacitor-auth-manager": {
-      "title": "Capacitor Auth Manager：一次调用完成 Google 登录",
-      "intro": "Capacitor Auth Manager 是 Zaions 推出的软件包，为 Capacitor 应用提供一个适用于网页、Android 和 iOS 的 Google 登录调用。它不依赖 Firebase。",
+    "aoneahsan-portfolio": {
+      "title": "aoneahsan.com：聘请 Native Update 的开发者",
+      "intro": "aoneahsan.com 是 Ahsan Mahmood 的个人网站，他是拉合尔的全栈开发者，也是 Native Update 的开发者。网站列出了他已上线的 29 款产品，以及他为世界各地客户承接的工作。",
       "sections": [
         {
-          "heading": "范围窄为什么是好事？",
-          "body": "一个号称支持所有登录方式的插件，会让您先去读完细则，才敢把每位用户第一眼看到的页面交给它。4.x 版本只启用 Google 这一种方式，所以您清楚自己加进来的是什么。"
+          "heading": "他能为您的应用做什么？",
+          "body": "常见的做法是用一套 React 和 TypeScript 代码，同时做出网页应用、Android 应用和浏览器扩展。如果您的应用已经存在，范围明确的小功能 800 美元起。"
         },
         {
-          "heading": "什么不会进入您的构建？",
-          "body": "Firebase。只需要 Google 登录的应用，不必为此引入 Firebase，而且同一个调用就能覆盖三个平台。"
+          "heading": "项目怎么开始？",
+          "body": "先通一次电话，在电话里确定范围，然后给出报价。项目结束时，您会得到带完整历史记录的代码仓库、一份能让另一位开发者接手的 README，以及三十天的错误修复。"
         },
         {
-          "heading": "在哪里获取？",
-          "body": "从 npm 安装。它的文档有独立的网站。"
+          "heading": "先看哪里？",
+          "body": "先看项目页面，上面列出了已在网页、Google Play 和扩展商店上线的产品。他从 2018 年 1 月起交付生产软件，在 npm 上有 25 个软件包。"
         }
       ],
       "facts": [
-        "capacitor-auth-manager-1",
-        "capacitor-auth-manager-2",
-        "capacitor-auth-manager-3"
-      ]
-    },
-    "clearhire": {
-      "title": "ClearHire：从您的工作经历生成简历",
-      "intro": "ClearHire 是 Zaions 推出的简历工具，提供结构化个人档案、适合 ATS 的简历和 50 多种职业工具。",
-      "sections": [
-        {
-          "heading": "发布应用的人为什么需要它？",
-          "body": "合同工作结束了，下一个客户要看简历。您发布过的应用就是证明。可要把它们写好很花时间，所以 ClearHire 把您的经历保存在结构化档案里，每次有新的申请时，都从档案生成简历。"
-        },
-        {
-          "heading": "它会检查什么？",
-          "body": "它的工具从撰写要点到 ATS 检查都有。经过验证的雇佣记录流程能增加可信度。"
-        },
-        {
-          "heading": "在哪里获取？",
-          "body": "ClearHire 支持网页，也可以在 Android 上通过 Google Play 使用，它的文档在另一个独立网站上。"
-        }
-      ],
-      "facts": [
-        "clearhire-1",
-        "clearhire-2",
-        "clearhire-3",
-        "clearhire-4"
-      ]
-    },
-    "eatthis": {
-      "title": "Eat This：按营养素、心情或时段找食物",
-      "intro": "Eat This 是 Zaions 推出的应用，可以按您想要的营养素、您的感受或一天中的时段找食物，并显示一份食物能提供多少该营养素。",
-      "sections": [
-        {
-          "heading": "它为什么出现在一个讲发布的网站上？",
-          "body": "发布日总是很漫长，午饭往往就是离得最近的那一顿。Eat This 从一个更小的问题出发：哪种食物能提供您想要的营养素，一份里又有多少。"
-        },
-        {
-          "heading": "它还会告诉您什么？",
-          "body": "它会指出实惠的选择，也会说明什么时候这个问题应该去问医生，而不是问应用。"
-        },
-        {
-          "heading": "在哪里获取？",
-          "body": "前往 Eat This 网站。文档有独立的网站。"
-        }
-      ],
-      "facts": [
-        "eatthis-1",
-        "eatthis-2",
-        "eatthis-3"
-      ]
-    },
-    "empora": {
-      "title": "Empora：把 WooCommerce 店铺模块装进一个插件",
-      "intro": "Empora 是 Zaions 推出的 WordPress 插件，把 WooCommerce 店铺模块集中在一处，由商家决定开启哪些。",
-      "sections": [
-        {
-          "heading": "它适合谁？",
-          "body": "很多应用开发者也会为客户搭建网店。一家只需要几项店铺功能的网店，常常每项功能都要装一个插件。Empora 把它们集中在一个插件里，网店只运行商家开启的模块。"
-        },
-        {
-          "heading": "控制台负责什么？",
-          "body": "Empora 的网页控制台负责许可证管理，并为需要的网店提供店铺连接。插件本身留在 WordPress 中，也就是网店本来所在的地方。"
-        },
-        {
-          "heading": "在哪里获取？",
-          "body": "从 Empora 的网站开始。文档有独立的网站。"
-        }
-      ],
-      "facts": [
-        "empora-1",
-        "empora-2",
-        "empora-3"
-      ]
-    },
-    "habitforge": {
-      "title": "HabitForge：把习惯看成一根绳子",
-      "intro": "HabitForge 是 Zaions 推出的习惯追踪应用，用一根绳子来呈现坚持程度。每次打卡都让它变粗，而在您中断的地方，它会磨损。",
-      "sections": [
-        {
-          "heading": "应用团队会追踪什么？",
-          "body": "每天发布一点点，和其他习惯没什么两样。用 HabitForge 追踪它，绳子会显示这段连续记录持续了多久，以及具体在哪里断开。"
-        },
-        {
-          "heading": "可以和别人一起吗？",
-          "body": "可以。有好友、挑战和排行榜。您可以随时退出排行榜。"
-        },
-        {
-          "heading": "在哪里获取？",
-          "body": "一个账户同时适用于网页和 Android，Android 版可从 Google Play 安装。文档有独立的网站。"
-        }
-      ],
-      "facts": [
-        "habitforge-1",
-        "habitforge-2",
-        "habitforge-3",
-        "habitforge-4"
+        "aoneahsan-portfolio-1",
+        "aoneahsan-portfolio-2",
+        "aoneahsan-portfolio-3",
+        "aoneahsan-portfolio-4",
+        "aoneahsan-portfolio-5",
+        "aoneahsan-portfolio-6"
       ]
     },
     "labflow": {
@@ -325,28 +239,314 @@
         "labflow-4"
       ]
     },
-    "lifewell": {
-      "title": "LifeWell：生命体征、饮水、用药和睡眠，集中在一个应用里",
-      "intro": "LifeWell 是 Zaions 推出的健康追踪应用，记录生命体征、饮水、用药、睡眠和营养。它支持网页和 Android，并在您的设备间同步，在一台设备上记下的读数会出现在另一台上。",
+    "video-controls-plus": {
+      "title": "Video Controls Plus：把录屏放慢到 0.1×",
+      "intro": "Video Controls Plus 是 Zaions 推出的浏览器扩展，适用于任何 HTML5 视频，速度从 0.1× 到 16×，支持 A–B 循环和逐帧播放。",
       "sections": [
         {
-          "heading": "为什么用一个应用，而不是好几个？",
-          "body": "健康记录往往会分散到不同的应用里，每追踪一样东西就多一个应用。LifeWell 把它们放在一起并同步，手机和浏览器显示的是同一份记录。"
+          "heading": "它对 bug 报告有什么帮助？",
+          "body": "用户会发来录屏。出问题的那一刻往往一眨眼就过去了。在 A 和 B 之间循环播放，放慢速度，再逐帧查看。然后截一张附带时间戳备注的截图，贴到工单里。"
         },
         {
-          "heading": "它还能追踪什么？",
-          "body": "还有经期和生育。宝宝的成长里程碑也包含在内。"
+          "heading": "它还能做什么？",
+          "body": "它能把音量提升到 400%，还提供滤镜和色彩校正。键盘快捷键超过 40 个。"
         },
         {
           "heading": "在哪里获取？",
-          "body": "在浏览器中使用，或在 Android 上从 Google Play 安装。文档有独立的网站。"
+          "body": "从 Chrome Web Store 安装。网站和文档各有自己的地址。"
         }
       ],
       "facts": [
-        "lifewell-1",
-        "lifewell-2",
-        "lifewell-3",
-        "lifewell-4"
+        "video-controls-plus-1",
+        "video-controls-plus-2",
+        "video-controls-plus-3",
+        "video-controls-plus-4"
+      ]
+    },
+    "ztools": {
+      "title": "ZTools：调试途中随手可用的小工具",
+      "intro": "ZTools 是 Zaions 的工具箱，把格式化、转换、编码和生成工具放在一起。其中许多在您的浏览器里运行，另一些会用到服务器，每个工具都会写明。",
+      "sections": [
+        {
+          "heading": "为什么要看工具在哪里运行？",
+          "body": "发布内容和配置文件里可能有您不会粘贴到陌生网站的东西。先看工具上的说明：如果在浏览器里运行，文本就留在您的电脑上；如果用到服务器，您在粘贴之前就知道。"
+        },
+        {
+          "heading": "发布当天会用它做什么？",
+          "body": "格式化、转换或编码您正在查看的内容。还有一个在浏览器里从名单中公平抽取的随机选择器，可以用来决定谁先试用新版本。"
+        },
+        {
+          "heading": "在哪里获取？",
+          "body": "在网页上打开 ztools.zaions.com，在 Android 上从 Google Play 安装，或从 Chrome Web Store 添加。文档有独立的网站。"
+        }
+      ],
+      "facts": [
+        "ztools-1",
+        "ztools-2",
+        "ztools-3",
+        "ztools-4",
+        "ztools-5"
+      ]
+    },
+    "windowsweep": {
+      "title": "windowsweep：会列出每条路径的 Windows 清理工具",
+      "intro": "windowsweep 是 Zaions 推出的 Windows 清理工具。它可以在终端中以 npx windowsweep 运行，也可以作为桌面应用运行，并且在处理任何路径之前都会先把它列出来。",
+      "sections": [
+        {
+          "heading": "终端还是窗口？",
+          "body": "看哪种适合这台机器。命令行无需安装，在构建机上很方便。在笔记本电脑上，桌面应用做的是同样的事。两者都会列出每条路径，并先试运行。"
+        },
+        {
+          "heading": "删除任何内容之前会发生什么？",
+          "body": "它依次处理 33 个编号部分。试运行不会删除任何东西，个人文件由您逐行选择，清理过程本身不发起任何网络请求。"
+        },
+        {
+          "heading": "在哪里获取？",
+          "body": "从 windowsweep 网站开始。"
+        }
+      ],
+      "facts": [
+        "windowsweep-1",
+        "windowsweep-2",
+        "windowsweep-3",
+        "windowsweep-4"
+      ]
+    },
+    "achat": {
+      "title": "AchatAI：在测试者注册账户之前就和他们聊起来",
+      "intro": "AchatAI 是 Zaions 推出的即时通讯应用，面向您选择的人，支持网页和 Android。别人找到您不需要手机号码，匿名聊天室更是完全不需要账户。",
+      "sections": [
+        {
+          "heading": "应用团队为什么会用它？",
+          "body": "Beta 版本会发给您可能永远见不到的人。AchatAI 让任何人无需账户就能开设匿名聊天室，所以关于某个版本的第一次对话，可以在任何人注册之前就开始。"
+        },
+        {
+          "heading": "测试者怎样找到您？",
+          "body": "通过您的用户名、邀请链接或二维码。这三种方式都不需要手机号码。面对陌生人时，这一点很重要。"
+        },
+        {
+          "heading": "在哪里获取？",
+          "body": "在浏览器中使用 AchatAI，或在 Android 上从 Google Play 安装。文档有独立的网站。"
+        }
+      ],
+      "facts": [
+        "achat-1",
+        "achat-2",
+        "achat-3"
+      ]
+    },
+    "clearhire": {
+      "title": "ClearHire：从您的工作经历生成简历",
+      "intro": "ClearHire 是 Zaions 推出的简历工具，提供结构化个人档案、适合 ATS 的简历和 50 多种职业工具。",
+      "sections": [
+        {
+          "heading": "发布应用的人为什么需要它？",
+          "body": "合同工作结束了，下一个客户要看简历。您发布过的应用就是证明。可要把它们写好很花时间，所以 ClearHire 把您的经历保存在结构化档案里，每次有新的申请时，都从档案生成简历。"
+        },
+        {
+          "heading": "它会检查什么？",
+          "body": "它的工具从撰写要点到 ATS 检查都有，而且免费。以前的雇主可以确认公司、职位和日期，答复会显示在那一行旁边。在您发布个人资料或简历链接之前，什么都不会公开。"
+        },
+        {
+          "heading": "在哪里获取？",
+          "body": "ClearHire 支持网页，也可以在 Android 上通过 Google Play 使用，它的文档在另一个独立网站上。"
+        }
+      ],
+      "facts": [
+        "clearhire-1",
+        "clearhire-2",
+        "clearhire-3",
+        "clearhire-4",
+        "clearhire-6",
+        "clearhire-8"
+      ]
+    },
+    "netcage": {
+      "title": "NetCage：让一个 Android 应用断网",
+      "intro": "NetCage 是 Zaions 推出的 Android 应用，可以对您选择的某一个应用禁用 Wi-Fi、移动数据或两者，手机上的其他应用照常联网。",
+      "sections": [
+        {
+          "heading": "测试应用时，这有什么用？",
+          "body": "网络不正常时，更新检查也必须表现正常。切断您自己应用的网络，看看它在离线或只有移动数据时怎么表现，同时其他应用都保持连接。"
+        },
+        {
+          "heading": "规则能按计划生效吗？",
+          "body": "可以。配置方案可以把多个应用分为一组，在您选定的日期和时间应用规则，测试环境就能自动开启。"
+        },
+        {
+          "heading": "在哪里获取？",
+          "body": "NetCage 有自己的网站，它的文档在另一个独立网站上。"
+        }
+      ],
+      "facts": [
+        "netcage-1",
+        "netcage-2",
+        "netcage-3"
+      ]
+    },
+    "habitforge": {
+      "title": "HabitForge：把习惯看成一根绳子",
+      "intro": "HabitForge 是 Zaions 推出的习惯追踪应用，用一根绳子来呈现坚持程度。每次打卡都让它变粗，而在您中断的地方，它会磨损。",
+      "sections": [
+        {
+          "heading": "应用团队会追踪什么？",
+          "body": "每天发布一点点，和其他习惯没什么两样。用 HabitForge 追踪它，绳子会显示这段连续记录持续了多久，以及具体在哪里断开。"
+        },
+        {
+          "heading": "可以和别人一起吗？",
+          "body": "可以。有好友、挑战和排行榜。您可以随时退出排行榜。"
+        },
+        {
+          "heading": "在哪里获取？",
+          "body": "一个账户同时适用于网页和 Android，Android 版可从 Google Play 安装。文档有独立的网站。"
+        }
+      ],
+      "facts": [
+        "habitforge-1",
+        "habitforge-2",
+        "habitforge-3",
+        "habitforge-4"
+      ]
+    },
+    "empora": {
+      "title": "Empora：把 WooCommerce 店铺模块装进一个插件",
+      "intro": "Empora 是 Zaions 推出的 WordPress 插件，把 WooCommerce 店铺模块集中在一处，由商家决定开启哪些。",
+      "sections": [
+        {
+          "heading": "它适合谁？",
+          "body": "很多应用开发者也会为客户搭建网店。一家只需要几项店铺功能的网店，常常每项功能都要装一个插件。Empora 把它们集中在一个插件里，网店只运行商家开启的模块。"
+        },
+        {
+          "heading": "控制台负责什么？",
+          "body": "Empora 的网页控制台负责许可证管理，并为需要的网店提供店铺连接。插件本身留在 WordPress 中，也就是网店本来所在的地方。"
+        },
+        {
+          "heading": "在哪里获取？",
+          "body": "从 Empora 的网站开始。文档有独立的网站。"
+        }
+      ],
+      "facts": [
+        "empora-1",
+        "empora-2",
+        "empora-3"
+      ]
+    },
+    "trizlink": {
+      "title": "Trizlink：发布之后仍能改指向的短链接",
+      "intro": "Trizlink 是 Zaions 的链接服务，提供短链接、个人简介链接页和点击分析。",
+      "sections": [
+        {
+          "heading": "发布时会在哪里用到它？",
+          "body": "放在版本说明、更新日志或已经印出来的东西上。后缀由您来定；当它指向的页面搬走时，您改一下目标地址，链接本身不变。"
+        },
+        {
+          "heading": "它包含哪些功能？",
+          "body": "每个链接都有二维码，另有服务自己尽力统计的点击次数，以及个人简介链接页。您也可以在里面起草社交帖子，但发布功能还没有开启。"
+        },
+        {
+          "heading": "在哪里获取？",
+          "body": "Trizlink 的网页版在 trizlink.com，Android 版可通过 Google Play 获取。文档有独立的网站。"
+        }
+      ],
+      "facts": [
+        "trizlink-1",
+        "trizlink-2",
+        "trizlink-3",
+        "trizlink-4"
+      ]
+    },
+    "callvault": {
+      "title": "CallVault：以电话形式送来的 bug 报告",
+      "intro": "CallVault 是 Zaions 推出的 Android 应用，通过手机提供的音频源录制通话。除非您开启私有云备份，录音都只保存在手机上。",
+      "sections": [
+        {
+          "heading": "录音什么时候能帮到应用团队？",
+          "body": "有些用户宁愿打电话也不愿写字。他们会描述自己点了什么、哪里出了错，而通话一结束，这些细节就很容易丢失，偏偏这正是您坐下来复现 bug 的时候。保存下来的通话会留住他们的原话。"
+        },
+        {
+          "heading": "录音可以拿来做什么？",
+          "body": "回放、在录音库中搜索、添加注释并导出。所有操作都在手机上完成。"
+        },
+        {
+          "heading": "在哪里获取？",
+          "body": "从 CallVault 的网站开始。它的文档在另一个独立网站上。"
+        }
+      ],
+      "facts": [
+        "callvault-1",
+        "callvault-2",
+        "callvault-3"
+      ]
+    },
+    "pregnancypal": {
+      "title": "PregnancyPal：每周陪伴您的平静伙伴",
+      "intro": "PregnancyPal 是 Zaions 推出的孕期记录应用。它逐周提供营养和运动说明，旁边就是血压、症状、胎动和就诊的记录。",
+      "sections": [
+        {
+          "heading": "每一周会带来什么？",
+          "body": "当周的营养和运动建议就放在您的记录旁边，打开时，这一周的变化和您记下的内容都在同一个地方。它的初衷是在每一周都做一个平静的伙伴。"
+        },
+        {
+          "heading": "产检时可以带上什么？",
+          "body": "在 Plus 和 Family 方案中，可以带上一页的就诊报告，以及您所记录内容的 PDF。"
+        },
+        {
+          "heading": "在哪里获取？",
+          "body": "PregnancyPal 支持网页，也可以在 Android 上通过 Google Play 使用。文档在另一个独立网站上。"
+        }
+      ],
+      "facts": [
+        "pregnancypal-1",
+        "pregnancypal-2",
+        "pregnancypal-3",
+        "pregnancypal-4"
+      ]
+    },
+    "tilawah": {
+      "title": "Tilawah：从您上次停下的地方继续的《古兰经》课程",
+      "intro": "Tilawah 是 Zaions 推出的《古兰经》学习网站，提供 Tajweed 和 Tafseer 录播课程，以及一对一的在线诵读课。",
+      "sections": [
+        {
+          "heading": "它怎样融入忙碌的一周？",
+          "body": "学习常常是在其他工作之间的零碎时间里进行的。录播课程按您自己的节奏进行并记录进度，每次学习都从上一次结束的地方开始。您不会找不到自己学到哪里。"
+        },
+        {
+          "heading": "可以跟老师学吗？",
+          "body": "可以。一对一的在线诵读课按您所在的时区预约，您选的时间就是上课时间，无论老师身在何处。"
+        },
+        {
+          "heading": "在哪里获取？",
+          "body": "Tilawah 在它的网站上运行，直接在浏览器中使用，无需安装任何东西。"
+        }
+      ],
+      "facts": [
+        "tilawah-1",
+        "tilawah-2",
+        "tilawah-3"
+      ]
+    },
+    "macleanup": {
+      "title": "macleanup：运行之前就能看清楚的 Mac 清理工具",
+      "intro": "macleanup 是 Zaions 的 macOS 清理工具，分为 28 个编号部分。每一部分都可以先看再运行，试运行会显示将要清理的内容，但不删除任何东西。",
+      "sections": [
+        {
+          "heading": "文件会怎么处理？",
+          "body": "会删除文件的部分默认先询问。有些部分把文件移到废纸篓，有些则永久删除，所以请先确认您要运行的是哪一种。"
+        },
+        {
+          "heading": "它清理什么？",
+          "body": "它使用与 linux-cleanup 相同的分区目录，并针对 macOS 做了调整。您会先看到试运行，再看到正式运行。"
+        },
+        {
+          "heading": "在哪里获取？",
+          "body": "macleanup 有自己的网站，软件包在 npm 上。建议先看网站。"
+        }
+      ],
+      "facts": [
+        "macleanup-1",
+        "macleanup-2",
+        "macleanup-3",
+        "macleanup-4"
       ]
     },
     "linux-cleanup": {
@@ -373,111 +573,111 @@
         "linux-cleanup-4"
       ]
     },
-    "macleanup": {
-      "title": "macleanup：不碰个人文件夹的 Mac 清理工具",
-      "intro": "macleanup 是 Zaions 推出的 macOS 清理和维护工具，默认安全。它无一例外地拒绝处理个人文件夹，并在删除任何内容之前做一次真正的试运行。",
+    "waylock": {
+      "title": "Waylock：排好站点顺序，在 Google Maps 中打开",
+      "intro": "Waylock 是 Zaions 为司机和快递员做的 Android 路线规划应用。它排好站点的顺序，再在 Google Maps 中打开。目前处于内部测试阶段，还不能公开安装。",
       "sections": [
         {
-          "heading": "拒绝为什么是一项功能？",
-          "body": "有些规则即使在有人赶时间的时候也应该守住。无论发布多么紧急，Native Update 都不会安装签名校验失败的更新包；macleanup 对个人文件夹也守着同样的标准。答案永远是不。"
+          "heading": "为什么把路线交给 Google Maps？",
+          "body": "司机本来就熟悉 Google Maps，所以 Waylock 只负责排出站点顺序，行车导航仍由地图完成。"
         },
         {
-          "heading": "它清理什么？",
-          "body": "它使用与 linux-cleanup 相同的分区目录，并针对 macOS 做了调整。您会先看到试运行，再看到正式运行。"
+          "heading": "接下来计划做什么？",
+          "body": "一个能把选定站点固定住、让其余站点围绕它重新排序的控件。走错路之后，计划是让选定的路线留在地图上，旁边可以选择返回或改走新路线。"
         },
         {
           "heading": "在哪里获取？",
-          "body": "macleanup 在 GitHub 上。从代码仓库开始。"
+          "body": "现在还不能安装。它的网站说明了应用目前的进展，文档在另一个网站上。"
         }
       ],
       "facts": [
-        "macleanup-1",
-        "macleanup-2",
-        "macleanup-3",
-        "macleanup-4"
+        "waylock-1",
+        "waylock-2",
+        "waylock-3"
       ]
     },
-    "netcage": {
-      "title": "NetCage：让一个 Android 应用断网",
-      "intro": "NetCage 是 Zaions 推出的 Android 应用，可以对您选择的某一个应用禁用 Wi-Fi、移动数据或两者，手机上的其他应用照常联网。",
+    "capacitor-auth-manager": {
+      "title": "Capacitor Auth Manager：一次调用完成 Google 登录",
+      "intro": "Capacitor Auth Manager 是 Zaions 推出的软件包，为 Capacitor 应用提供一个适用于网页、Android 和 iOS 的 Google 登录调用。它不依赖 Firebase。",
       "sections": [
         {
-          "heading": "测试应用时，这有什么用？",
-          "body": "网络不正常时，更新检查也必须表现正常。切断您自己应用的网络，看看它在离线或只有移动数据时怎么表现，同时其他应用都保持连接。"
+          "heading": "范围窄为什么是好事？",
+          "body": "一个号称支持所有登录方式的插件，会让您先去读完细则，才敢把每位用户第一眼看到的页面交给它。4.x 版本只启用 Google 这一种方式，所以您清楚自己加进来的是什么。"
         },
         {
-          "heading": "规则能按计划生效吗？",
-          "body": "可以。配置方案可以把多个应用分为一组，在您选定的日期和时间应用规则，测试环境就能自动开启。"
+          "heading": "什么不会进入您的构建？",
+          "body": "Firebase。只需要 Google 登录的应用，不必为此引入 Firebase，而且同一个调用就能覆盖三个平台。"
         },
         {
           "heading": "在哪里获取？",
-          "body": "NetCage 有自己的网站，它的文档在另一个独立网站上。"
+          "body": "从 npm 安装。它的文档有独立的网站。"
         }
       ],
       "facts": [
-        "netcage-1",
-        "netcage-2",
-        "netcage-3"
+        "capacitor-auth-manager-1",
+        "capacitor-auth-manager-2",
+        "capacitor-auth-manager-3"
       ]
     },
-    "pregnancypal": {
-      "title": "PregnancyPal：每周陪伴您的平静伙伴",
-      "intro": "PregnancyPal 是 Zaions 推出的孕期追踪应用。它按周提供营养和运动建议，旁边还能记录生命体征、症状、情绪和产检预约。",
+    "eatthis": {
+      "title": "Eat This：按营养素、心情或时段找食物",
+      "intro": "Eat This 是 Zaions 推出的应用，可以按您想要的营养素、您的感受或一天中的时段找食物，并显示一份食物能提供多少该营养素。",
       "sections": [
         {
-          "heading": "每一周会带来什么？",
-          "body": "当周的营养和运动建议就放在您的记录旁边，打开时，这一周的变化和您记下的内容都在同一个地方。它的初衷是在每一周都做一个平静的伙伴。"
+          "heading": "它为什么出现在一个讲发布的网站上？",
+          "body": "发布日总是很漫长，午饭往往就是离得最近的那一顿。Eat This 从一个更小的问题出发：哪种食物能提供您想要的营养素，一份里又有多少。"
         },
         {
-          "heading": "产检时可以带上什么？",
-          "body": "一份 PDF 导出文件，包含您记录的内容，排版方便医生阅读。"
+          "heading": "它还会告诉您什么？",
+          "body": "它会指出实惠的选择，也会说明什么时候这个问题应该去问医生，而不是问应用。"
         },
         {
           "heading": "在哪里获取？",
-          "body": "PregnancyPal 支持网页，也可以在 Android 上通过 Google Play 使用。文档在另一个独立网站上。"
+          "body": "前往 Eat This 网站。文档有独立的网站。"
         }
       ],
       "facts": [
-        "pregnancypal-1",
-        "pregnancypal-2",
-        "pregnancypal-3",
-        "pregnancypal-4"
+        "eatthis-1",
+        "eatthis-2",
+        "eatthis-3"
       ]
     },
-    "rentparty": {
-      "title": "RentParty：可以暂停的房产交易游戏",
-      "intro": "RentParty 是 Zaions 推出的房产交易游戏，可以随时暂停。继续游戏时，每张地契都还在您离开时的位置。",
+    "slackvault": {
+      "title": "SlackVault：留住发布背后的 Slack 讨论",
+      "intro": "SlackVault 把团队的 Slack 消息、话题和表情回应复制到团队自己的 Firebase 项目里，这样以后还能查到某个版本当初为什么那样发布。",
       "sections": [
         {
-          "heading": "没人有空一起玩怎么办？",
-          "body": "和电脑角色对战。朋友在的时候，为大家开一个在线房间，或者在同一个房间里轮流传递一部手机一起玩。"
+          "heading": "复制是怎么进行的？",
+          "body": "浏览器打开时，SlackVault 每 15 分钟同步一次；中断之后，下一次运行会补上漏掉的内容。它申请的 Slack 权限全部是只读的，所以无法发布、编辑或删除任何内容。"
         },
         {
-          "heading": "谁来管账？",
-          "body": "游戏来管。它为每位玩家处理银行事务，所以桌上没人需要记账，也没人需要核对别人的算数。"
+          "heading": "消息还能导出来吗？",
+          "body": "可以。单个频道或整个存档都能导出为 JSON、CSV、HTML 或 Markdown。您也可以导入 Slack 官方导出文件，让更早的记录和新的副本放在一起。"
         },
         {
           "heading": "在哪里获取？",
-          "body": "在网页上玩，或在 Android 上从 Google Play 安装，暂停的游戏可以稍后继续。文档有独立的网站。"
+          "body": "从 SlackVault 网站开始。只有一个方案，费用为 0 美元，也不按席位计数。文档有单独的网站。"
         }
       ],
       "facts": [
-        "rentparty-1",
-        "rentparty-2",
-        "rentparty-3"
+        "slackvault-1",
+        "slackvault-2",
+        "slackvault-3",
+        "slackvault-4",
+        "slackvault-5"
       ]
     },
     "smsapp": {
-      "title": "SMS App：从您自己的 Android 手机发出短信",
-      "intro": "SMS App 是 Zaions 推出的 Android 应用，通过您自己的 Android 设备大规模发送短信：单条、批量或定时发送。",
+      "title": "SMS App：一条短信发给所有测试人员",
+      "intro": "SMS App 是 Zaions 推出的 Android 应用，用您自己的手机把一条短信发给许多巴基斯坦手机号码，并配有网页控制台。",
       "sections": [
         {
           "heading": "短信是怎样发出去的？",
-          "body": "您登记 Android 手机，并把它们作为志愿者设备池来管理。发送短信时，短信会从其中一部手机发出。真正发送的是手机。"
+          "body": "您可以用通讯录、CSV 文件或手动输入的号码创建任务，在您放行之前什么都不会发送。放行后，手机会在每条短信之间留出间隔，您可以暂停、继续或取消。"
         },
         {
           "heading": "应用团队什么时候会用到它？",
-          "body": "当一条消息必须通过短信送达某些人时，比如一组测试者，可以在您提前选好的时间发送，也可以马上作为一批发出。"
+          "body": "当巴基斯坦的测试人员今天就得知道某件事，而又没人看邮件的时候：版本准备好了、测试改期了，或者某次发布被停止了。"
         },
         {
           "heading": "在哪里获取？",
@@ -487,7 +687,8 @@
       "facts": [
         "smsapp-1",
         "smsapp-2",
-        "smsapp-3"
+        "smsapp-3",
+        "smsapp-4"
       ]
     },
     "strata-storage": {
@@ -500,7 +701,7 @@
         },
         {
           "heading": "这一套 API 覆盖哪些存储？",
-          "body": "浏览器中的 localStorage、IndexedDB 和 cookie，以及 iOS 和 Android 上的原生存储，都在同一个接口之后。在手机上，数据在 iOS 上存入 Keychain，在 Android 上存入 Keystore。"
+          "body": "浏览器里的 localStorage、IndexedDB 和 cookie，以及 iOS 和 Android 上的原生存储，都在同一个接口之后。需要保密的值在 iOS 上存入 Keychain，在 Android 上存入加密的偏好设置。"
         },
         {
           "heading": "在哪里获取？",
@@ -512,148 +713,6 @@
         "strata-storage-2",
         "strata-storage-3",
         "strata-storage-4"
-      ]
-    },
-    "tilawah": {
-      "title": "Tilawah：从您上次停下的地方继续的《古兰经》课程",
-      "intro": "Tilawah 是 Zaions 推出的《古兰经》学习网站，提供 Tajweed 和 Tafseer 录播课程，以及一对一的在线诵读课。",
-      "sections": [
-        {
-          "heading": "它怎样融入忙碌的一周？",
-          "body": "学习常常是在其他工作之间的零碎时间里进行的。录播课程按您自己的节奏进行并记录进度，每次学习都从上一次结束的地方开始。您不会找不到自己学到哪里。"
-        },
-        {
-          "heading": "可以跟老师学吗？",
-          "body": "可以。一对一的在线诵读课按您所在的时区预约，您选的时间就是上课时间，无论老师身在何处。"
-        },
-        {
-          "heading": "在哪里获取？",
-          "body": "Tilawah 在它的网站上运行，直接在浏览器中使用，无需安装任何东西。"
-        }
-      ],
-      "facts": [
-        "tilawah-1",
-        "tilawah-2",
-        "tilawah-3"
-      ]
-    },
-    "trizlink": {
-      "title": "Trizlink：会统计点击的品牌短链接",
-      "intro": "Trizlink 是 Zaions 推出的链接服务，提供品牌短链接、个人简介链接页和点击分析。",
-      "sections": [
-        {
-          "heading": "发布时会在哪里用到它？",
-          "body": "版本说明、商店描述和更新日志里都有链接。在每一处都放一个带您自己后缀的短链接，点击数就能显示每个地方带来了多少人。品牌链接看起来也像是出自您之手，人们决定要不要点开时，这一点很有帮助。"
-        },
-        {
-          "heading": "它包含哪些功能？",
-          "body": "自定义短链后缀、自定义域名、个人简介链接页，以及 50 多种内置工具。全部都在一个服务里。"
-        },
-        {
-          "heading": "在哪里获取？",
-          "body": "Trizlink 的网页版在 trizlink.com，Android 版可通过 Google Play 获取。文档有独立的网站。"
-        }
-      ],
-      "facts": [
-        "trizlink-1",
-        "trizlink-2",
-        "trizlink-3",
-        "trizlink-4"
-      ]
-    },
-    "video-controls-plus": {
-      "title": "Video Controls Plus：把录屏放慢到 0.1×",
-      "intro": "Video Controls Plus 是 Zaions 推出的浏览器扩展，适用于任何 HTML5 视频，速度从 0.1× 到 16×，支持 A–B 循环和逐帧播放。",
-      "sections": [
-        {
-          "heading": "它对 bug 报告有什么帮助？",
-          "body": "用户会发来录屏。出问题的那一刻往往一眨眼就过去了。在 A 和 B 之间循环播放，放慢速度，再逐帧查看。然后截一张附带时间戳备注的截图，贴到工单里。"
-        },
-        {
-          "heading": "它还能做什么？",
-          "body": "它能把音量提升到 400%，还提供滤镜和色彩校正。键盘快捷键超过 40 个。"
-        },
-        {
-          "heading": "在哪里获取？",
-          "body": "从 Chrome Web Store 安装。网站和文档各有自己的地址。"
-        }
-      ],
-      "facts": [
-        "video-controls-plus-1",
-        "video-controls-plus-2",
-        "video-controls-plus-3",
-        "video-controls-plus-4"
-      ]
-    },
-    "waylock": {
-      "title": "Waylock：守住那些不能变动的站点",
-      "intro": "Waylock 是 Zaions 推出的 Android 应用，为司机和快递员在 Google Maps 之上加了一层路线规划。",
-      "sections": [
-        {
-          "heading": "为什么是叠加在 Google Maps 之上的一层？",
-          "body": "司机本来就熟悉 Google Maps，所以 Waylock 不改动它，只在上面加上规划：您固定那些不能变动的站点，其余站点会围绕它们排好顺序。固定的站点始终不变。"
-        },
-        {
-          "heading": "走错路之后会怎样？",
-          "body": "您选择的路线会留在屏幕上，旁边是两个选项：回到原路线，或者走一条新路线。错过一个出口，不会让您的计划有任何丢失。"
-        },
-        {
-          "heading": "在哪里获取？",
-          "body": "Waylock 有自己的网站。文档在另一个独立网站上。"
-        }
-      ],
-      "facts": [
-        "waylock-1",
-        "waylock-2",
-        "waylock-3"
-      ]
-    },
-    "windowsweep": {
-      "title": "windowsweep：会列出每条路径的 Windows 清理工具",
-      "intro": "windowsweep 是 Zaions 推出的 Windows 清理工具。它可以在终端中以 npx windowsweep 运行，也可以作为桌面应用运行，并且在处理任何路径之前都会先把它列出来。",
-      "sections": [
-        {
-          "heading": "终端还是窗口？",
-          "body": "看哪种适合这台机器。命令行无需安装，在构建机上很方便。在笔记本电脑上，桌面应用做的是同样的事。两者都会列出每条路径，并先试运行。"
-        },
-        {
-          "heading": "删除任何内容之前会发生什么？",
-          "body": "它会逐一检查 30 个分区，先做一次真正的试运行，然后让您逐行选择个人文件；整个过程中它不进行任何网络调用。"
-        },
-        {
-          "heading": "在哪里获取？",
-          "body": "从 windowsweep 网站开始。"
-        }
-      ],
-      "facts": [
-        "windowsweep-1",
-        "windowsweep-2",
-        "windowsweep-3",
-        "windowsweep-4"
-      ]
-    },
-    "ztools": {
-      "title": "ZTools：留在您浏览器里的开发者工具",
-      "intro": "ZTools 是 Zaions 推出的开发者和创作者工具箱，格式化、转换、编码和生成工具都集中在一处，并在您的浏览器中运行。",
-      "sections": [
-        {
-          "heading": "什么都不上传，为什么重要？",
-          "body": "发布用的数据和配置文件里，常常有您不愿粘贴到陌生网站上的内容，所以 ZTools 在浏览器中运行每一个工具，您正在检查的文件始终留在您的电脑上。"
-        },
-        {
-          "heading": "它能离线使用吗？",
-          "body": "能。它可以离线使用，也支持搜索，并且以深色模式为先。"
-        },
-        {
-          "heading": "在哪里获取？",
-          "body": "在网页上打开 ztools.zaions.com，在 Android 上从 Google Play 安装，或从 Chrome Web Store 添加。文档有独立的网站。"
-        }
-      ],
-      "facts": [
-        "ztools-1",
-        "ztools-2",
-        "ztools-3",
-        "ztools-4"
       ]
     }
   }

@@ -123,10 +123,10 @@
     "message": "اتصل بنا"
   },
   "home.meta.title": {
-    "message": "توثيق Native Update — تحديثات OTA والمتجر لتطبيقات Capacitor وReact Native وFlutter وAndroid"
+    "message": "تحديث تطبيقات Capacitor وReact Native وFlutter"
   },
   "home.meta.description": {
-    "message": "توثيق Native Update: تحديثات OTA وتحديثات المتجر وطلبات التقييم لتطبيقات Capacitor، ولتطبيقات React Native وFlutter وAndroid الأصلية على Android."
+    "message": "ثبّت Native Update ووقّع إصدارًا وأرسله إلى الهواتف وتراجع عنه عند الحاجة. أدلة لتقنيات Capacitor وReact Native وFlutter وAndroid وiOS، مع مرجع SDK وCLI."
   },
   "docs.compare.checked": {
     "message": "آخر تحقق: {date}"
@@ -1061,5 +1061,176 @@
   },
   "docs.compare.note.capawesome-app-update-review.plugins": {
     "message": "ترخيص MIT على npm؛ لا تشمل هاتان الحزمتان خدمة تحديثات مباشرة"
+  },
+  "home.intro.title": {
+    "message": "ما الذي يفعله Native Update"
+  },
+  "home.intro.what": {
+    "message": "يغيّر Native Update تطبيقًا موجودًا على هواتف الناس. تنشر إصدارًا موقّعًا، فينزّله التطبيق ويفحص التوقيع بالمفتاح الذي وضعته فيه، ثم يشغّله عند فتحه في المرة التالية. لا تمر العملية بمراجعة المتجر ما دام التغيير مما تسمح قواعده بتسليمه بهذه الطريقة."
+  },
+  "home.intro.stacks": {
+    "message": "ما يمكن إرساله يتوقف على تقنيتك. يستبدل تطبيق Capacitor حزمة الويب كاملة، ويستبدل تطبيق React Native شيفرة JavaScript. أما تطبيقات Flutter وAndroid وiOS الأصلية فتستبدل الملفات التي تقرؤها، مثل الصور والإعدادات والنصوص. الشيفرة الأصلية الجديدة تمر دائمًا عبر المتجر، ويذكر كل دليل هنا أين يقع هذا الحد."
+  },
+  "home.intro.service": {
+    "message": "تستطيع الحزمة نفسها أن تطلب تحديثًا من المتجر أو تقييمًا، وأن تبحث عن إصدار والتطبيق مغلق. استخدمها مع خدمتنا المستضافة بلوحتها وقنواتها وطرحها التدريجي، أو مع خادمك إن كان يتبع واجهة API الموثقة."
+  },
+  "home.intro.links": {
+    "message": "يعرض {home} لوحة التحكم أثناء العمل، وتذكر {plans} الحدود والأسعار، وتجمع {apps} كل حزم SDK في مكان واحد. هذه الوثائق للإصدار 5."
+  },
+  "home.intro.links.home": {
+    "message": "موقع المنتج"
+  },
+  "home.intro.links.plans": {
+    "message": "صفحة الخطط"
+  },
+  "home.intro.links.apps": {
+    "message": "صفحة التنزيل"
+  },
+  "home.start.title": {
+    "message": "ابدأ من هنا"
+  },
+  "home.start.install.title": {
+    "message": "ثبّت الحزمة"
+  },
+  "home.start.install.body": {
+    "message": "أضفها إلى تطبيق Capacitor وزامن المشاريع الأصلية واستدعِ initialize() مرة واحدة عند البدء."
+  },
+  "home.start.keys.title": {
+    "message": "أنشئ مفتاح توقيع"
+  },
+  "home.start.keys.body": {
+    "message": "أمر واحد ينشئ الزوج. يوضع المفتاح العام في التطبيق ويبقى الخاص معك."
+  },
+  "home.start.first.title": {
+    "message": "أرسل أول تحديث"
+  },
+  "home.start.first.body": {
+    "message": "غيّر سطرًا من النص، ثم ابنِ ووقّع وارفع، وشاهده يصل إلى الهاتف."
+  },
+  "home.start.rollback.title": {
+    "message": "تدرّب على التراجع"
+  },
+  "home.start.rollback.body": {
+    "message": "اسحب ذلك الإصدار مرة وليس هناك ما تخسره، لتعرف الخطوات."
+  },
+  "home.start.ci.title": {
+    "message": "انقله إلى CI"
+  },
+  "home.start.ci.body": {
+    "message": "دع عملية البناء توقّع كل إصدار وتنشره، مع حفظ المفاتيح كأسرار."
+  },
+  "home.guides.title": {
+    "message": "الأدلة الأكثر قراءة"
+  },
+  "home.guide.reactNative": {
+    "message": "حمّل حزمة JavaScript موقّعة قبل بدء React على Android وiOS."
+  },
+  "home.guide.flutter": {
+    "message": "حدّث الملفات التي يقرؤها تطبيقك، ومتى يمكن إرسال شيفرة Dart أيضًا."
+  },
+  "home.guide.android.title": {
+    "message": "Android الأصلي"
+  },
+  "home.guide.android": {
+    "message": "مكتبة Kotlin للتطبيقات التي لا تستخدم إطارًا متعدد المنصات."
+  },
+  "home.guide.ios.title": {
+    "message": "iOS الأصلي"
+  },
+  "home.guide.ios": {
+    "message": "حزمة Swift لتطبيقات UIKit وSwiftUI."
+  },
+  "home.guide.reference.title": {
+    "message": "مرجع SDK وCLI"
+  },
+  "home.guide.reference": {
+    "message": "كل دالة ونوع وحدث وإعداد وأمر في قائمة واحدة."
+  },
+  "home.guide.channels.title": {
+    "message": "القنوات"
+  },
+  "home.guide.channels": {
+    "message": "أعطِ المختبرين الإصدار قبل أن يصل إلى الجميع."
+  },
+  "home.guide.rotate.title": {
+    "message": "تغيير مفتاح التوقيع"
+  },
+  "home.guide.rotate": {
+    "message": "استبدل المفتاح من دون أن تفقد التطبيقات المثبتة."
+  },
+  "home.guide.codepush.title": {
+    "message": "الانتقال من CodePush"
+  },
+  "home.guide.codepush": {
+    "message": "أي استدعاء يحل محل أي، وما الذي يتغير عند الانتقال."
+  },
+  "home.guide.server.title": {
+    "message": "خادمك الخاص"
+  },
+  "home.guide.server": {
+    "message": "خادم Express صغير يجيب عن الطلبات التي ترسلها الحزمة."
+  },
+  "home.guide.trouble.title": {
+    "message": "حل المشكلات"
+  },
+  "home.guide.trouble": {
+    "message": "تحديث لا يصل، أو توقيع يفشل، وما الذي تنظر إليه."
+  },
+  "home.features.title": {
+    "message": "ما تغطيه هذه الوثائق"
+  },
+  "home.faq.title": {
+    "message": "أول ما يسأل عنه الناس"
+  },
+  "home.faq.store.q": {
+    "message": "هل ما زلت أحتاج إلى إصدارات المتجر؟"
+  },
+  "home.faq.store.a": {
+    "message": "نعم، للشيفرة الأصلية: إضافة جديدة أو إذن جديد أو تغيير في Kotlin أو Swift. أما حزم الويب وحزم JavaScript والملفات التي يقرؤها التطبيق فتخرج من دون إصدار متجر."
+  },
+  "home.faq.broken.q": {
+    "message": "ماذا لو عطّل تحديث تطبيقي؟"
+  },
+  "home.faq.broken.a": {
+    "message": "يستدعي تطبيقك notifyAppReady() بعد أن يبدأ. الحزمة التي لا تجري هذا الاستدعاء تُترك بعد تشغيلين باردين، ويعود التطبيق إلى آخر حزمة عملت."
+  },
+  "home.faq.ios.q": {
+    "message": "هل يعمل على iOS؟"
+  },
+  "home.faq.ios.a": {
+    "message": "نعم. تحدّث تطبيقات Capacitor وReact Native حزمتها على iOS، وتحدّث تطبيقات Flutter وiOS الأصلية الملفات التي تقرؤها. تحديثات شيفرة Dart لتطبيقات Android الموزعة خارج Google Play فقط."
+  },
+  "home.faq.server.q": {
+    "message": "هل يمكنني تشغيل الخادم بنفسي؟"
+  },
+  "home.faq.server.a": {
+    "message": "نعم. تتواصل الحزمة مع أي خادم يتبع عقد API في هذه الوثائق. أما لوحة التحكم والطرح التدريجي فمن الخدمة المستضافة."
+  },
+  "home.faq.cost.q": {
+    "message": "كم تكلفة التجربة؟"
+  },
+  "home.faq.cost.a": {
+    "message": "لا شيء. تشمل الخطة المجانية {apps} تطبيقًا و{mau} مستخدم نشط شهريًا. ترفع الخطط المدفوعة هذه الحدود، وتضيف خطة Team مقاعد."
+  },
+  "home.updated": {
+    "message": "حُدّثت الصفحة في {date}"
+  },
+  "docs.related.title": {
+    "message": "صفحات ذات صلة"
+  },
+  "docs.compare.sum.title": {
+    "message": "باختصار"
+  },
+  "docs.compare.sum.both": {
+    "message": "لدى الاثنين"
+  },
+  "docs.compare.sum.ours": {
+    "message": "لدى Native Update، وتنفيه {name}"
+  },
+  "docs.compare.sum.theirs": {
+    "message": "لدى {name}، وجزئيًا لدى Native Update"
+  },
+  "docs.compare.sum.price": {
+    "message": "أقل سعر شهري مدفوع معلن"
   }
 }

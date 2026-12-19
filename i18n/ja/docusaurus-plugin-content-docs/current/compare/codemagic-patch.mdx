@@ -4,7 +4,7 @@ sidebar_label: "Codemagic Patch"
 description: "Codemagic PatchはCodemagicのビルドサービスから提供されるReact Native向けOTA更新です。ホスト型と自己運用を選べます。Native UpdateのReact Native SDKはAndroidでビルド後の配信を担当します。"
 keywords: [Codemagic Patchの代替, 自己ホストのReact Native OTA]
 last_update:
-  date: 2026-12-04
+  date: 2026-12-20
   author: Native Update team
 ---
 
@@ -18,7 +18,7 @@ Codemagic Patchは、Codemagicのビルドサービスを提供するチーム�
 
 ## Codemagicのビルド後に配信
 
-ビルドには引き続きCodemagicを使えます。当社の[React Native SDK](/frameworks/react-native)はネイティブのビルド場所を問いません。ビルド後に[`deploy`](/reference/cli/deploy)の手順を加え、Androidで署名付きバンドルを読み込みます。Expoアプリや現在iOS更新が必要なアプリはPatchを使い続けてください。当社はExpoを検証しておらず、SDKのiOS対応もまだ完成していません。
+ビルドには引き続きCodemagicを使えます。当社の[React Native SDK](/frameworks/react-native)はネイティブのビルド場所を問いません。ビルド後に[`deploy`](/reference/cli/deploy)の手順を加え、AndroidとiOSで署名付きバンドルを読み込みます。Expoは検証していないため、ExpoアプリはPatchを使い続けてください。
 
 [CIガイド](/how-to/ci-cd-github-actions)で、ビルド後に配信手順を置く場所を説明しています。
 

@@ -63,10 +63,10 @@
     "message": "Contact"
   },
   "home.meta.title": {
-    "message": "Native Update Docs — OTA + In-App Updates for Capacitor, React Native, Flutter and Android"
+    "message": "Capacitor, React Native and Flutter updates"
   },
   "home.meta.description": {
-    "message": "Documentation for Native Update: OTA updates, in-app store update prompts and review prompts for Capacitor apps, and for React Native, Flutter and native Android apps on Android."
+    "message": "Install Native Update, sign a release, send it to phones and roll it back. Guides for Capacitor, React Native, Flutter, Android and iOS, plus the SDK and CLI reference."
   },
   "docs.compare.checked": {
     "message": "Last checked {date}"
@@ -1061,5 +1061,176 @@
   },
   "docs.compare.note.capawesome-app-update-review.plugins": {
     "message": "MIT on npm; no live update service in these two packages"
+  },
+  "home.intro.title": {
+    "message": "What Native Update does"
+  },
+  "home.intro.what": {
+    "message": "Native Update changes an app that is already on people’s phones. You publish a signed release. The app downloads it, checks the signature with a key you built in, and runs it the next time it opens. No store review sits in between, as long as the change is one the store rules let you deliver this way."
+  },
+  "home.intro.stacks": {
+    "message": "What can travel depends on your stack. A Capacitor app replaces its whole web bundle, and a React Native app its JavaScript. Flutter and native Android or iOS apps replace the files they read, such as images, configuration and text. New native code always ships through the store, and each guide here says where that line is."
+  },
+  "home.intro.service": {
+    "message": "The same package can ask for a store update or a review, and look for a release while the app is closed. Run it against our hosted service, with its dashboard, channels and rollouts, or against your own server that follows the documented API."
+  },
+  "home.intro.links": {
+    "message": "The {home} shows the dashboard at work, the {plans} lists limits and prices, and the {apps} has every SDK in one place. These docs cover version 5."
+  },
+  "home.intro.links.home": {
+    "message": "product site"
+  },
+  "home.intro.links.plans": {
+    "message": "plans page"
+  },
+  "home.intro.links.apps": {
+    "message": "download page"
+  },
+  "home.start.title": {
+    "message": "Start here"
+  },
+  "home.start.install.title": {
+    "message": "Install the package"
+  },
+  "home.start.install.body": {
+    "message": "Add it to a Capacitor app, sync the native projects and call initialize() once at start."
+  },
+  "home.start.keys.title": {
+    "message": "Make a signing key"
+  },
+  "home.start.keys.body": {
+    "message": "One command writes the pair. The public key goes in the app; the private one stays with you."
+  },
+  "home.start.first.title": {
+    "message": "Send your first update"
+  },
+  "home.start.first.body": {
+    "message": "Change a line of text, build, sign, upload, and watch it arrive on a phone."
+  },
+  "home.start.rollback.title": {
+    "message": "Practise a rollback"
+  },
+  "home.start.rollback.body": {
+    "message": "Take that release back once while nothing is at stake, so you know the steps."
+  },
+  "home.start.ci.title": {
+    "message": "Move it into CI"
+  },
+  "home.start.ci.body": {
+    "message": "Let your build sign and publish each release, with the keys kept as secrets."
+  },
+  "home.guides.title": {
+    "message": "Popular guides"
+  },
+  "home.guide.reactNative": {
+    "message": "Load a signed JavaScript bundle before React starts, on Android and iOS."
+  },
+  "home.guide.flutter": {
+    "message": "Update the files your app reads, and when Dart code can travel too."
+  },
+  "home.guide.android.title": {
+    "message": "Native Android"
+  },
+  "home.guide.android": {
+    "message": "The Kotlin library for apps without a cross-platform framework."
+  },
+  "home.guide.ios.title": {
+    "message": "Native iOS"
+  },
+  "home.guide.ios": {
+    "message": "The Swift package for UIKit and SwiftUI apps."
+  },
+  "home.guide.reference.title": {
+    "message": "SDK and CLI reference"
+  },
+  "home.guide.reference": {
+    "message": "Every method, type, event, setting and command, on one list."
+  },
+  "home.guide.channels.title": {
+    "message": "Channels"
+  },
+  "home.guide.channels": {
+    "message": "Give testers a release before everyone else gets it."
+  },
+  "home.guide.rotate.title": {
+    "message": "Change a signing key"
+  },
+  "home.guide.rotate": {
+    "message": "Replace a key without locking out the apps already installed."
+  },
+  "home.guide.codepush.title": {
+    "message": "Leaving CodePush"
+  },
+  "home.guide.codepush": {
+    "message": "Which call replaces which, and what changes when you switch."
+  },
+  "home.guide.server.title": {
+    "message": "Your own server"
+  },
+  "home.guide.server": {
+    "message": "A small Express server that answers the calls the package makes."
+  },
+  "home.guide.trouble.title": {
+    "message": "Troubleshooting"
+  },
+  "home.guide.trouble": {
+    "message": "An update that never arrives, a signature that fails, and what to look at."
+  },
+  "home.features.title": {
+    "message": "What these docs cover"
+  },
+  "home.faq.title": {
+    "message": "Questions people ask first"
+  },
+  "home.faq.store.q": {
+    "message": "Do I still need store releases?"
+  },
+  "home.faq.store.a": {
+    "message": "Yes, for native code: a new plugin, a new permission, or a change in Kotlin or Swift. Web bundles, JavaScript bundles and the files an app reads can go out without one."
+  },
+  "home.faq.broken.q": {
+    "message": "What if an update breaks my app?"
+  },
+  "home.faq.broken.a": {
+    "message": "Your app calls notifyAppReady() once it has started. A bundle that never makes that call is dropped after two cold starts, and the app goes back to the last one that worked."
+  },
+  "home.faq.ios.q": {
+    "message": "Does it work on iOS?"
+  },
+  "home.faq.ios.a": {
+    "message": "Yes. Capacitor and React Native apps update their bundle on iOS, and Flutter and native iOS apps update the files they read. Dart code updates are for Android apps shipped outside Google Play only."
+  },
+  "home.faq.server.q": {
+    "message": "Can I run the server myself?"
+  },
+  "home.faq.server.a": {
+    "message": "Yes. The package talks to any server that follows the API contract in these docs. The dashboard and rollouts belong to the hosted service."
+  },
+  "home.faq.cost.q": {
+    "message": "What does it cost to try?"
+  },
+  "home.faq.cost.a": {
+    "message": "Nothing. The Free plan covers {apps} apps and {mau} monthly active users. Paid plans raise those limits, and Team adds seats."
+  },
+  "home.updated": {
+    "message": "Page last updated {date}"
+  },
+  "docs.related.title": {
+    "message": "Related pages"
+  },
+  "docs.compare.sum.title": {
+    "message": "In short"
+  },
+  "docs.compare.sum.both": {
+    "message": "Both have"
+  },
+  "docs.compare.sum.ours": {
+    "message": "Native Update has it, {name} says no"
+  },
+  "docs.compare.sum.theirs": {
+    "message": "{name} has it, Native Update in part"
+  },
+  "docs.compare.sum.price": {
+    "message": "Lowest paid monthly price listed"
   }
 }

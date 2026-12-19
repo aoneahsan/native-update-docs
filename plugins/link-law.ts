@@ -5,7 +5,7 @@ import ownerProfile from '../src/data/owner-profile.json';
 /**
  * The link law (rules/seo-aeo-ranking.md, SA-P23): a link to our own products, docs sites, store listings or the
  * owner's profiles is followed; every other absolute link carries `nofollow`. The owned list is vendored from
- * projects-finalization-record into `src/data/owner-profile.json`; refresh it there, never here.
+ * the shared roster into `src/data/owner-profile.json`; refresh it there, never here.
  */
 const OWNED_LINKS: readonly string[] = ownerProfile.ownedLinks;
 

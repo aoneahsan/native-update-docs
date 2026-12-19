@@ -4,7 +4,7 @@ sidebar_label: "CodePushGo"
 description: "CodePushGo cifra paquetes de React Native en canales de desarrollo, beta y producción. Nuestro SDK los firma en Android. Datos fechados."
 keywords: [alternativa a CodePushGo, actualizaciones React Native]
 last_update:
-  date: 2026-11-20
+  date: 2026-12-20
   author: Equipo de Native Update
 ---
 
@@ -14,11 +14,11 @@ import {CheckedLine, CompareFacts, RivalLink} from '@site/src/components/Compare
 
 <CheckedLine slug="codepushgo" />
 
-CodePushGo vende actualizaciones alojadas para React Native, con canales de desarrollo, beta y producción y entrega cifrada, a 12 USD al mes con facturación anual. Si su aplicación React Native se actualiza en Android, compárala con nuestro SDK y los otros servicios de [la lista](/compare). Si también necesita actualizaciones en vivo en iOS, conserva por ahora un proveedor para iOS.
+CodePushGo vende actualizaciones alojadas para React Native, con canales de desarrollo, beta y producción y entrega cifrada, a 12 USD al mes con facturación anual. Compárelo con nuestro SDK y los otros servicios de [la lista](/compare).
 
 ## Firmados, no cifrados
 
-Una aplicación React Native en Android puede migrar: el [SDK de React Native](/frameworks/react-native) carga un paquete firmado de Native Update y conserva el incluido en el APK como alternativa. En iOS aún no está listo; si necesita actualizaciones allí, mantén CodePushGo.
+Una aplicación React Native puede migrar en Android e iOS: el [SDK de React Native](/frameworks/react-native) carga un paquete firmado de Native Update y conserva el incluido en la aplicación como alternativa. Requiere React Native 0.80 o posterior con la Nueva Arquitectura; una aplicación más antigua debe seguir con CodePushGo.
 
 Conviene entender la diferencia antes de migrar: CodePushGo cifra los paquetes para que solo su aplicación pueda leerlos. Nosotros los firmamos; el dispositivo rechaza un paquete si su firma o suma de comprobación no coincide. [Firma e integridad](/concepts/bundle-integrity-and-signing) explica el alcance y los límites de esa protección. Aquí también existen canales de desarrollo, preparación y producción.
 

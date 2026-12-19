@@ -27,6 +27,20 @@ export function websiteUrl(pathname: string, locale: string): string {
   return `${platformHref('web')}${locale === 'en' ? '' : `/${locale}`}${pathname}`;
 }
 
+/** The roster's one person's site: a website about its owner, never an application. */
+const PORTFOLIO_ID = 'aoneahsan-portfolio';
+
+/**
+ * A roster entry as the schema type it is.
+ *
+ * @param id - the product's id
+ * @param personId - the owner's `@id`
+ * @returns the type and, for the owner's own site, whom it is about
+ */
+export function productType(id: string, personId: string): Record<string, unknown> {
+  return id === PORTFOLIO_ID ? { '@type': 'WebSite', about: { '@id': personId } } : { '@type': 'SoftwareApplication' };
+}
+
 /** The roster and the website's words in the reader's language, with the helpers every ecosystem surface uses. */
 export interface Ecosystem {
   readonly products: readonly EcosystemCard[];

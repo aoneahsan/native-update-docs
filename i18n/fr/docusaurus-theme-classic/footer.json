@@ -102,5 +102,23 @@
   "copyright": {
     "message": "© {year} Native Update",
     "description": "The footer copyright"
+  },
+  "link.title.Product": {
+    "message": "Produit"
+  },
+  "link.item.label.SDK and CLI reference": {
+    "message": "Référence du SDK et de la CLI"
+  },
+  "link.item.label.Native Update home": {
+    "message": "Accueil de Native Update"
+  },
+  "link.item.label.Plans and pricing": {
+    "message": "Offres et prix"
+  },
+  "link.item.label.Download the SDKs": {
+    "message": "Télécharger les SDK"
+  },
+  "link.item.label.The Native Update project page": {
+    "message": "La page du projet Native Update"
   }
 }

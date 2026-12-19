@@ -4,7 +4,7 @@ title: Введение
 description: native-update — плагин Capacitor для OTA-обновлений JavaScript-пакетов, обновления приложения через магазин и нативных запросов оценки без пересборки и повторной отправки мобильного приложения.
 keywords: [capacitor, native-update, OTA, быстрые обновления, hot reload, обновления приложения, обновления внутри приложения, оценка приложения, альтернатива code-push]
 last_update:
-  date: 2026-12-08
+  date: 2026-12-20
   author: Native Update team
 ---
 
@@ -14,7 +14,7 @@ last_update:
 
 Пакет [`native-update`](https://www.npmjs.com/package/native-update) опубликован на npm; его создаёт и поддерживает команда Native Update. С версии 4.1.2 он распространяется по собственной лицензии Native Update License. Более ранние версии сохраняют условия лицензий, действовавших при их публикации.
 
-Не используете Capacitor? Та же учётная запись, тарифы и панель обслуживают [SDK для React Native](/frameworks/react-native), [SDK для Flutter](/frameworks/flutter) и [нативный Android SDK](/frameworks/native-android). Сейчас они работают на Android; поддержка iOS для них ещё не готова.
+Не используете Capacitor? Та же учётная запись, тарифы и панель обслуживают [SDK для React Native](/frameworks/react-native), [SDK для Flutter](/frameworks/flutter) и нативные SDK для [Android](/frameworks/native-android) и [iOS](/frameworks/native-ios). В каждом руководстве указано, что и на какой платформе обновляется.
 
 ## Возможности
 

@@ -4,7 +4,7 @@ title: Setting up a white-label deployment
 description: The steps from payment to your customers' first release on a white-labelled Native Update — the license email, domains and DNS, branding, the deploy and the license file.
 keywords: [white label setup, native update deployment, custom domain ota server, white label onboarding]
 last_update:
-  date: 2026-11-13
+  date: 2026-12-20
   author: Native Update team
 ---
 
@@ -24,3 +24,12 @@ last_update:
    place of ours.
 
 Your included months of updates count from the day you paid, not from the day the deployment went live.
+
+## Check it before you invite customers
+
+1. Open the license file on both domains and [verify it](./verify.md).
+2. Make a key pair with [`keys generate`](../reference/cli/keys-generate.md). The private key stays with whoever signs
+   the releases; your deployment never needs it.
+3. Send one release to a test app on a channel of its own and check it with
+   [`bundle verify`](../reference/cli/bundle-verify.md).
+4. [Roll it back](../how-to/roll-back-bundle.md) once, so your support team has seen it happen.

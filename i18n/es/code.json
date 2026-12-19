@@ -123,10 +123,10 @@
     "message": "Contacto"
   },
   "home.meta.title": {
-    "message": "Documentación de Native Update — OTA y actualizaciones dentro de aplicaciones Capacitor, React Native, Flutter y Android"
+    "message": "Actualizar Capacitor, React Native y Flutter"
   },
   "home.meta.description": {
-    "message": "Documentación de Native Update: actualizaciones OTA, avisos de actualización de tienda y solicitudes de reseña para Capacitor y para aplicaciones React Native, Flutter y Android nativo en Android."
+    "message": "Instale Native Update, firme una versión, envíela a los teléfonos y reviértala si hace falta. Guías para Capacitor, React Native, Flutter, Android e iOS, y la referencia del SDK y la CLI."
   },
   "docs.compare.checked": {
     "message": "Última comprobación: {date}"
@@ -1061,5 +1061,176 @@
   },
   "docs.compare.note.capawesome-app-update-review.plugins": {
     "message": "MIT en npm; estos dos paquetes no incluyen un servicio de actualizaciones en vivo"
+  },
+  "home.intro.title": {
+    "message": "Qué hace Native Update"
+  },
+  "home.intro.what": {
+    "message": "Native Update cambia una aplicación que ya está en los teléfonos de la gente. Usted publica una versión firmada. La aplicación la descarga, comprueba la firma con la clave que usted incluyó y la ejecuta la próxima vez que se abre. No hay revisión de la tienda de por medio, siempre que el cambio sea de los que sus normas permiten entregar así."
+  },
+  "home.intro.stacks": {
+    "message": "Lo que puede viajar depende de su tecnología. Una aplicación Capacitor reemplaza todo su paquete web, y una de React Native, su JavaScript. Las de Flutter y las nativas de Android o iOS reemplazan los archivos que leen, como imágenes, configuración y textos. El código nativo nuevo siempre pasa por la tienda, y cada guía dice dónde está ese límite."
+  },
+  "home.intro.service": {
+    "message": "El mismo paquete puede pedir una actualización de la tienda o una reseña, y buscar una versión con la aplicación cerrada. Úselo con nuestro servicio alojado, que trae panel, canales y despliegue gradual, o con su propio servidor, si sigue la API documentada."
+  },
+  "home.intro.links": {
+    "message": "El {home} muestra el panel en uso, la {plans} indica límites y precios, y la {apps} reúne todos los SDK. Esta documentación es de la versión 5."
+  },
+  "home.intro.links.home": {
+    "message": "sitio del producto"
+  },
+  "home.intro.links.plans": {
+    "message": "página de planes"
+  },
+  "home.intro.links.apps": {
+    "message": "página de descargas"
+  },
+  "home.start.title": {
+    "message": "Empiece aquí"
+  },
+  "home.start.install.title": {
+    "message": "Instale el paquete"
+  },
+  "home.start.install.body": {
+    "message": "Añádalo a una aplicación Capacitor, sincronice los proyectos nativos y llame a initialize() una vez al arrancar."
+  },
+  "home.start.keys.title": {
+    "message": "Cree una clave de firma"
+  },
+  "home.start.keys.body": {
+    "message": "Un comando genera el par. La clave pública va en la aplicación; la privada se queda con usted."
+  },
+  "home.start.first.title": {
+    "message": "Envíe su primera actualización"
+  },
+  "home.start.first.body": {
+    "message": "Cambie una línea de texto, compile, firme, suba y vea cómo llega a un teléfono."
+  },
+  "home.start.rollback.title": {
+    "message": "Practique una reversión"
+  },
+  "home.start.rollback.body": {
+    "message": "Retire esa versión una vez, mientras no hay nada en juego, para conocer los pasos."
+  },
+  "home.start.ci.title": {
+    "message": "Pásela a CI"
+  },
+  "home.start.ci.body": {
+    "message": "Deje que su compilación firme y publique cada versión, con las claves guardadas como secretos."
+  },
+  "home.guides.title": {
+    "message": "Guías más consultadas"
+  },
+  "home.guide.reactNative": {
+    "message": "Cargue un paquete de JavaScript firmado antes de que arranque React, en Android e iOS."
+  },
+  "home.guide.flutter": {
+    "message": "Actualice los archivos que lee su aplicación, y cuándo puede viajar también el código Dart."
+  },
+  "home.guide.android.title": {
+    "message": "Android nativo"
+  },
+  "home.guide.android": {
+    "message": "La biblioteca de Kotlin para aplicaciones sin framework multiplataforma."
+  },
+  "home.guide.ios.title": {
+    "message": "iOS nativo"
+  },
+  "home.guide.ios": {
+    "message": "El paquete Swift para aplicaciones UIKit y SwiftUI."
+  },
+  "home.guide.reference.title": {
+    "message": "Referencia del SDK y la CLI"
+  },
+  "home.guide.reference": {
+    "message": "Cada método, tipo, evento, ajuste y comando, en una sola lista."
+  },
+  "home.guide.channels.title": {
+    "message": "Canales"
+  },
+  "home.guide.channels": {
+    "message": "Dé una versión a los testers antes que a los demás."
+  },
+  "home.guide.rotate.title": {
+    "message": "Cambiar una clave de firma"
+  },
+  "home.guide.rotate": {
+    "message": "Reemplace una clave sin dejar fuera las aplicaciones ya instaladas."
+  },
+  "home.guide.codepush.title": {
+    "message": "Dejar CodePush"
+  },
+  "home.guide.codepush": {
+    "message": "Qué llamada sustituye a cuál, y qué cambia al pasarse."
+  },
+  "home.guide.server.title": {
+    "message": "Su propio servidor"
+  },
+  "home.guide.server": {
+    "message": "Un servidor Express pequeño que responde a las llamadas del paquete."
+  },
+  "home.guide.trouble.title": {
+    "message": "Solución de problemas"
+  },
+  "home.guide.trouble": {
+    "message": "Una actualización que no llega, una firma que falla, y qué mirar."
+  },
+  "home.features.title": {
+    "message": "Qué cubre esta documentación"
+  },
+  "home.faq.title": {
+    "message": "Lo primero que se suele preguntar"
+  },
+  "home.faq.store.q": {
+    "message": "¿Sigo necesitando versiones en la tienda?"
+  },
+  "home.faq.store.a": {
+    "message": "Sí, para el código nativo: un plugin nuevo, un permiso nuevo o un cambio en Kotlin o Swift. Los paquetes web, los de JavaScript y los archivos que lee la aplicación pueden salir sin una."
+  },
+  "home.faq.broken.q": {
+    "message": "¿Y si una actualización rompe mi aplicación?"
+  },
+  "home.faq.broken.a": {
+    "message": "Su aplicación llama a notifyAppReady() cuando ha arrancado. Un paquete que nunca hace esa llamada se descarta tras dos arranques en frío, y la aplicación vuelve al último que funcionó."
+  },
+  "home.faq.ios.q": {
+    "message": "¿Funciona en iOS?"
+  },
+  "home.faq.ios.a": {
+    "message": "Sí. Las aplicaciones Capacitor y React Native actualizan su paquete en iOS, y las de Flutter y iOS nativo, los archivos que leen. Las actualizaciones de código Dart son solo para aplicaciones Android distribuidas fuera de Google Play."
+  },
+  "home.faq.server.q": {
+    "message": "¿Puedo tener mi propio servidor?"
+  },
+  "home.faq.server.a": {
+    "message": "Sí. El paquete habla con cualquier servidor que siga el contrato de la API de esta documentación. El panel y el despliegue gradual pertenecen al servicio alojado."
+  },
+  "home.faq.cost.q": {
+    "message": "¿Cuánto cuesta probarlo?"
+  },
+  "home.faq.cost.a": {
+    "message": "Nada. El plan gratuito cubre {apps} aplicaciones y {mau} usuarios activos al mes. Los planes de pago amplían esos límites, y Team añade puestos."
+  },
+  "home.updated": {
+    "message": "Página actualizada el {date}"
+  },
+  "docs.related.title": {
+    "message": "Páginas relacionadas"
+  },
+  "docs.compare.sum.title": {
+    "message": "En resumen"
+  },
+  "docs.compare.sum.both": {
+    "message": "Ambos tienen"
+  },
+  "docs.compare.sum.ours": {
+    "message": "Native Update lo tiene, {name} dice que no"
+  },
+  "docs.compare.sum.theirs": {
+    "message": "{name} lo tiene, Native Update en parte"
+  },
+  "docs.compare.sum.price": {
+    "message": "Precio mensual de pago más bajo publicado"
   }
 }

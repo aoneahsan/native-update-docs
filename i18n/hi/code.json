@@ -123,10 +123,10 @@
     "message": "संपर्क"
   },
   "home.meta.title": {
-    "message": "Native Update दस्तावेज़ — Capacitor, React Native, Flutter और Android के लिए OTA और ऐप अपडेट"
+    "message": "Capacitor, React Native और Flutter के अपडेट"
   },
   "home.meta.description": {
-    "message": "Native Update का दस्तावेज़: Capacitor ऐप के लिए OTA, स्टोर अपडेट और समीक्षा अनुरोध; React Native, Flutter और मूल Android ऐप के लिए Android समर्थन।"
+    "message": "Native Update इंस्टॉल करें, रिलीज़ साइन करें, फ़ोन तक भेजें और ज़रूरत पर वापस लें। Capacitor, React Native, Flutter, Android और iOS की गाइड, साथ में SDK और CLI का रेफ़रेंस।"
   },
   "docs.compare.checked": {
     "message": "आखिरी जाँच {date} को"
@@ -1061,5 +1061,176 @@
   },
   "docs.compare.note.capawesome-app-update-review.plugins": {
     "message": "npm पर MIT; इन दोनों पैकेज में लाइव अपडेट सेवा नहीं है"
+  },
+  "home.intro.title": {
+    "message": "Native Update क्या करता है"
+  },
+  "home.intro.what": {
+    "message": "Native Update उस ऐप को बदलता है जो लोगों के फ़ोन पर पहले से है। आप साइन की हुई रिलीज़ प्रकाशित करते हैं। ऐप उसे डाउनलोड करता है, आपकी डाली हुई कुंजी से साइन जाँचता है और अगली बार खुलने पर उसे चलाता है। बीच में स्टोर की समीक्षा नहीं होती, बशर्ते बदलाव वैसा हो जिसे स्टोर के नियम इस तरह भेजने देते हैं।"
+  },
+  "home.intro.stacks": {
+    "message": "क्या भेजा जा सकता है, यह आपके स्टैक पर है। Capacitor ऐप अपना पूरा वेब बंडल बदलता है और React Native ऐप अपना JavaScript। Flutter और नेटिव Android या iOS ऐप वे फ़ाइलें बदलते हैं जिन्हें वे पढ़ते हैं, जैसे तस्वीरें, कॉन्फ़िगरेशन और टेक्स्ट। नया नेटिव कोड हमेशा स्टोर से जाता है, और यहाँ की हर गाइड बताती है कि सीमा कहाँ है।"
+  },
+  "home.intro.service": {
+    "message": "यही पैकेज स्टोर अपडेट या रिव्यू के लिए पूछ सकता है, और ऐप बंद होने पर भी रिलीज़ देख सकता है। इसे हमारी होस्ट की हुई सेवा के साथ चलाएँ, जिसमें डैशबोर्ड, चैनल और रोलआउट हैं, या अपने सर्वर के साथ जो यहाँ लिखे API का पालन करता हो।"
+  },
+  "home.intro.links": {
+    "message": "{home} पर डैशबोर्ड काम करता दिखता है, {plans} पर सीमाएँ और कीमतें हैं, और {apps} पर हर SDK एक जगह है। ये दस्तावेज़ संस्करण 5 के लिए हैं।"
+  },
+  "home.intro.links.home": {
+    "message": "प्रोडक्ट की साइट"
+  },
+  "home.intro.links.plans": {
+    "message": "प्लान वाले पेज"
+  },
+  "home.intro.links.apps": {
+    "message": "डाउनलोड पेज"
+  },
+  "home.start.title": {
+    "message": "यहाँ से शुरू करें"
+  },
+  "home.start.install.title": {
+    "message": "पैकेज इंस्टॉल करें"
+  },
+  "home.start.install.body": {
+    "message": "इसे Capacitor ऐप में जोड़ें, नेटिव प्रोजेक्ट सिंक करें और शुरू में एक बार initialize() कॉल करें।"
+  },
+  "home.start.keys.title": {
+    "message": "साइनिंग कुंजी बनाएँ"
+  },
+  "home.start.keys.body": {
+    "message": "एक कमांड जोड़ी बना देता है। सार्वजनिक कुंजी ऐप में जाती है, निजी आपके पास रहती है।"
+  },
+  "home.start.first.title": {
+    "message": "पहला अपडेट भेजें"
+  },
+  "home.start.first.body": {
+    "message": "एक पंक्ति बदलें, बिल्ड करें, साइन करें, अपलोड करें और उसे फ़ोन पर आते देखें।"
+  },
+  "home.start.rollback.title": {
+    "message": "रोलबैक का अभ्यास करें"
+  },
+  "home.start.rollback.body": {
+    "message": "जब कुछ दाँव पर न हो, तब वह रिलीज़ एक बार वापस लें, ताकि कदम याद रहें।"
+  },
+  "home.start.ci.title": {
+    "message": "इसे CI में ले जाएँ"
+  },
+  "home.start.ci.body": {
+    "message": "बिल्ड को हर रिलीज़ साइन और प्रकाशित करने दें, कुंजियाँ सीक्रेट में रखकर।"
+  },
+  "home.guides.title": {
+    "message": "सबसे ज़्यादा खुलने वाली गाइड"
+  },
+  "home.guide.reactNative": {
+    "message": "React शुरू होने से पहले साइन किया हुआ JavaScript बंडल लोड करें, Android और iOS पर।"
+  },
+  "home.guide.flutter": {
+    "message": "ऐप जो फ़ाइलें पढ़ता है उन्हें अपडेट करें, और जानें कि Dart कोड कब भेजा जा सकता है।"
+  },
+  "home.guide.android.title": {
+    "message": "नेटिव Android"
+  },
+  "home.guide.android": {
+    "message": "बिना क्रॉस-प्लेटफ़ॉर्म फ़्रेमवर्क वाले ऐप के लिए Kotlin लाइब्रेरी।"
+  },
+  "home.guide.ios.title": {
+    "message": "नेटिव iOS"
+  },
+  "home.guide.ios": {
+    "message": "UIKit और SwiftUI ऐप के लिए Swift पैकेज।"
+  },
+  "home.guide.reference.title": {
+    "message": "SDK और CLI का रेफ़रेंस"
+  },
+  "home.guide.reference": {
+    "message": "हर मेथड, टाइप, इवेंट, सेटिंग और कमांड, एक ही सूची में।"
+  },
+  "home.guide.channels.title": {
+    "message": "चैनल"
+  },
+  "home.guide.channels": {
+    "message": "रिलीज़ पहले टेस्टरों को दें, फिर बाकी सबको।"
+  },
+  "home.guide.rotate.title": {
+    "message": "साइनिंग कुंजी बदलें"
+  },
+  "home.guide.rotate": {
+    "message": "पहले से इंस्टॉल ऐप को रोके बिना कुंजी बदलें।"
+  },
+  "home.guide.codepush.title": {
+    "message": "CodePush छोड़ना"
+  },
+  "home.guide.codepush": {
+    "message": "कौन सी कॉल किसकी जगह लेती है, और बदलने पर क्या अलग होता है।"
+  },
+  "home.guide.server.title": {
+    "message": "आपका अपना सर्वर"
+  },
+  "home.guide.server": {
+    "message": "एक छोटा Express सर्वर जो पैकेज की कॉल का जवाब देता है।"
+  },
+  "home.guide.trouble.title": {
+    "message": "समस्या सुलझाना"
+  },
+  "home.guide.trouble": {
+    "message": "अपडेट पहुँचता नहीं, साइन की जाँच फ़ेल होती है: तब क्या देखें।"
+  },
+  "home.features.title": {
+    "message": "इन दस्तावेज़ों में क्या है"
+  },
+  "home.faq.title": {
+    "message": "लोग सबसे पहले क्या पूछते हैं"
+  },
+  "home.faq.store.q": {
+    "message": "क्या स्टोर रिलीज़ अब भी चाहिए?"
+  },
+  "home.faq.store.a": {
+    "message": "हाँ, नेटिव कोड के लिए: नया प्लगइन, नई अनुमति, या Kotlin और Swift में बदलाव। वेब बंडल, JavaScript बंडल और ऐप की पढ़ी जाने वाली फ़ाइलें उसके बिना जा सकती हैं।"
+  },
+  "home.faq.broken.q": {
+    "message": "अगर अपडेट से ऐप टूट जाए?"
+  },
+  "home.faq.broken.a": {
+    "message": "आपका ऐप शुरू हो जाने पर notifyAppReady() कॉल करता है। जो बंडल यह कॉल कभी नहीं करता, वह दो कोल्ड स्टार्ट के बाद हटा दिया जाता है और ऐप पिछले चलते हुए बंडल पर लौट आता है।"
+  },
+  "home.faq.ios.q": {
+    "message": "क्या यह iOS पर चलता है?"
+  },
+  "home.faq.ios.a": {
+    "message": "हाँ। Capacitor और React Native ऐप iOS पर अपना बंडल अपडेट करते हैं, और Flutter व नेटिव iOS ऐप अपनी पढ़ी जाने वाली फ़ाइलें। Dart कोड के अपडेट सिर्फ़ उन Android ऐप के लिए हैं जो Google Play के बाहर बाँटे जाते हैं।"
+  },
+  "home.faq.server.q": {
+    "message": "क्या मैं सर्वर ख़ुद चला सकता हूँ?"
+  },
+  "home.faq.server.a": {
+    "message": "हाँ। पैकेज ऐसे किसी भी सर्वर से बात करता है जो इन दस्तावेज़ों के API अनुबंध का पालन करे। डैशबोर्ड और रोलआउट होस्ट की हुई सेवा का हिस्सा हैं।"
+  },
+  "home.faq.cost.q": {
+    "message": "आज़माने में कितना खर्च है?"
+  },
+  "home.faq.cost.a": {
+    "message": "कुछ नहीं। मुफ़्त प्लान में {apps} ऐप और {mau} मासिक सक्रिय उपयोगकर्ता आते हैं। पेड प्लान ये सीमाएँ बढ़ाते हैं, और Team में सीटें जुड़ती हैं।"
+  },
+  "home.updated": {
+    "message": "पेज {date} को अपडेट हुआ"
+  },
+  "docs.related.title": {
+    "message": "संबंधित पेज"
+  },
+  "docs.compare.sum.title": {
+    "message": "संक्षेप में"
+  },
+  "docs.compare.sum.both": {
+    "message": "दोनों में है"
+  },
+  "docs.compare.sum.ours": {
+    "message": "Native Update में है, {name} मना करता है"
+  },
+  "docs.compare.sum.theirs": {
+    "message": "{name} में है, Native Update में आंशिक"
+  },
+  "docs.compare.sum.price": {
+    "message": "सबसे कम पेड मासिक कीमत जो लिखी है"
   }
 }

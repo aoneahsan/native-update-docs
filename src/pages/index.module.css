@@ -82,3 +82,53 @@
 /* Hero "get it" row: the install command and every other surface, small, above the fold (2026-11-20). */
 .also { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: .4rem 1rem; margin: 1.25rem 0 0; position: relative; }
 .also a { color: inherit; text-decoration: underline; min-height: 2.75rem; display: inline-flex; align-items: center; }
+
+.section {
+  padding: 2rem 0;
+}
+
+.prose {
+  max-width: 50rem;
+}
+
+.gap {
+  margin-top: 2.5rem;
+}
+
+.steps {
+  display: grid;
+  gap: 1rem;
+  max-width: 50rem;
+  margin: 0;
+  padding-inline-start: 1.5rem;
+}
+
+.guides {
+  display: grid;
+  gap: 1rem 2rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.steps a,
+.guides a {
+  font-weight: 600;
+}
+
+.steps p,
+.guides p {
+  margin: 0.125rem 0 0;
+  color: var(--ifm-color-emphasis-800);
+}
+
+.updated {
+  margin-top: 2rem;
+  color: var(--ifm-color-emphasis-700);
+}
+
+@media (min-width: 768px) {
+  .guides {
+    grid-template-columns: 1fr 1fr;
+  }
+}

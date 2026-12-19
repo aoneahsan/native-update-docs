@@ -9,8 +9,9 @@ import { wordsVcs } from './words-vcs';
 /**
  * "More from Zaions" and `/about-developer` on this docs site (aoneahsan-cccs-ecosystem-showcase, -about-developer).
  *
- * The words are the website's own, copied per locale by `yarn sync:ecosystem` into src/data/ecosystem/, so both hosts
- * say the same thing. This plugin:
+ * The page words are the website's own, copied per locale by `yarn sync:ecosystem` into src/data/ecosystem/. The band's
+ * lede and each product's card line are this site's: src/data/ecosystem/lines/<locale>.json, which the sync never writes,
+ * takes the place of the copied ones. This plugin:
  * - fails the build when a locale lacks a word or a product page that English has;
  * - gives every page the roster and the words the band, the footer credit, `/ecosystem` and `/about-developer` read;
  * - adds one `/ecosystem/<id>` route per product with its own data module. Each repeats the website's page about that
@@ -26,6 +27,10 @@ export interface EcosystemProduct {
   readonly name: string;
   readonly category: string;
   readonly url: string;
+  /** Set on the products the band shows, in this order; the roster lists them first. */
+  readonly mainOrder?: number;
+  /** The name a "Visit" link uses when it is not the product's (a person's site goes by its address). */
+  readonly visitName?: string;
   readonly docs?: string;
   readonly logo: string;
   readonly places: readonly { readonly id: string; readonly href: string }[];
@@ -89,6 +94,24 @@ function readData<T>(siteDir: string, file: string): T {
 }
 
 /**
+ * A locale's words and pages, with this site's own band lede and card lines in place of the website's.
+ *
+ * @param siteDir - the site's root
+ * @param locale - the locale
+ * @param roster - the vendored roster
+ * @returns the locale's file, as every page reads it
+ * @throws naming the keys, when the locale's own lines are not exactly the lede and one per product
+ */
+function readLocale(siteDir: string, locale: string, roster: Roster): LocaleFile {
+  const file = readData<LocaleFile>(siteDir, `${locale}.json`);
+  const lines = readData<Record<string, string>>(siteDir, path.join('lines', `${locale}.json`));
+  const wanted = ['band.lede', ...roster.products.map((product) => `card.${product.id}`)];
+  const wrong = [...wanted.filter((key) => !lines[key]?.trim()), ...Object.keys(lines).filter((key) => !wanted.includes(key))];
+  if (wrong.length > 0) throw new Error(`ecosystem-pages: lines/${locale}.json must hold exactly the lede and a line per product: ${wrong.join(', ')}`);
+  return { ...file, words: { ...file.words, ecosystem: { ...file.words.ecosystem, ...lines } } };
+}
+
+/**
  * A day as the reader's language writes it. Arabic and Urdu keep Western digits, as the website prints them.
  *
  * @param day - `YYYY-MM-DD`
@@ -117,10 +140,10 @@ function filled(value: EcosystemMessage | undefined): boolean {
  * @throws listing the first missing words, and how many more there are
  */
 export function assertEcosystemWords(siteDir: string, locales: readonly string[], roster: Roster): void {
-  const english = readData<LocaleFile>(siteDir, 'en.json');
+  const english = readLocale(siteDir, 'en', roster);
   const problems: string[] = [];
   for (const locale of locales) {
-    const file = locale === 'en' ? english : readData<LocaleFile>(siteDir, `${locale}.json`);
+    const file = locale === 'en' ? english : readLocale(siteDir, locale, roster);
     for (const space of ['ecosystem', 'site', 'shell', 'common'] as const) {
       const source: Readonly<Record<string, EcosystemMessage>> = english.words[space];
       const target: Readonly<Record<string, EcosystemMessage>> = file.words[space];
@@ -171,7 +194,9 @@ export async function ecosystemSitemapItems<Item extends { readonly url: string;
   const sources = (page: string, locale: string): string[] => [
     path.join(siteDir, 'src', 'pages', `${page}.tsx`),
     path.join(siteDir, ...DATA_DIR, `${locale}.json`),
-    page === 'ecosystem' ? path.join(siteDir, ...DATA_DIR, 'roster.json') : path.join(siteDir, 'src', 'data', 'owner-profile.json'),
+    ...(page === 'ecosystem'
+      ? [path.join(siteDir, ...DATA_DIR, 'roster.json'), path.join(siteDir, ...DATA_DIR, 'lines', `${locale}.json`)]
+      : [path.join(siteDir, 'src', 'data', 'owner-profile.json')]),
   ];
   const kept = items.filter((item) => !detail.test(new URL(item.url).pathname));
   return Promise.all(
@@ -195,20 +220,20 @@ export default function ecosystemPages(context: LoadContext): Plugin {
   return {
     name: 'ecosystem-pages',
 
-    getPathsToWatch: () => [path.join(dataDir, '*.json')],
+    getPathsToWatch: () => [path.join(dataDir, '**', '*.json')],
 
     async contentLoaded({ actions }) {
       const { currentLocale, locales } = context.i18n;
       const roster = readData<Roster>(context.siteDir, 'roster.json');
       assertEcosystemWords(context.siteDir, locales, roster);
-      const file = readData<LocaleFile>(context.siteDir, `${currentLocale}.json`);
+      const file = readLocale(context.siteDir, currentLocale, roster);
       // A product never shows itself: the sync leaves it out, and this filter holds if a roster ever carries it.
       const products = roster.products.filter((product) => product.id !== roster.currentProductId);
       const days = Object.fromEntries(
         [roster.vendored, ...JOURNEY.map((step) => step.day)].map((day) => [day, formatDay(day, currentLocale)])
       );
       const data: EcosystemGlobalData = {
-        products: products.map(({ id, name, category, url, docs, logo, places }) => ({ id, name, category, url, docs, logo, places })),
+        products: products.map(({ facts: _facts, ...card }) => card),
         words: file.words,
         days,
         vendored: roster.vendored,

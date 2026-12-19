@@ -27,7 +27,7 @@ Chacune ne donne accès qu’aux applications appartenant à votre compte. Les a
 
 - **Les secrets ne sont réaffichés que juste après une connexion.** Jeton, clé d’application ou secret de signature de webhook : leur réaffichage exige une connexion Google datant de moins de 10 minutes et, si la connexion en deux étapes est active, un code de votre application d’authentification. Voir [Connexion en deux étapes](/developers/two-step-sign-in).
 - **Les suppressions sont facultatives.** Un jeton d’accès ne peut rien supprimer sans l’autorisation de suppression que vous lui avez attribuée. Une application IA peut demander une suppression, mais vous devez la confirmer dans Native Update.
-- **Chaque outil a ses limites selon l’offre.** L’espace Développeur affiche l’utilisation et les limites de vos jetons, des requêtes API quotidiennes (remise à zéro à 00 h 00 UTC), des adresses de webhook et des connexions IA. Les chiffres par offre figurent sur la [page des tarifs](https://nativeupdate.aoneahsan.com/pricing/).
+- **Chaque outil a ses limites selon l’offre.** L’espace Développeur affiche l’utilisation et les limites de vos jetons, des requêtes API quotidiennes (remise à zéro à 00 h 00 UTC), des adresses de webhook et des connexions IA. Les chiffres par offre figurent sur la [page des tarifs](https://nativeupdate.aoneahsan.com/pricing).
 
 ## Documentation lisible par machine {#machine-readable}
 

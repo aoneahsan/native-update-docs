@@ -8,7 +8,7 @@ import Layout from '@theme/Layout';
 import type { EcosystemDetailData } from '@site/plugins/ecosystem-pages';
 import ownerProfile from '@site/src/data/owner-profile.json';
 import { EcoLogo, OwnLink, PlaceChips, VisitLink } from './parts';
-import { useEcosystem, websiteUrl } from './useEcosystem';
+import { productType, useEcosystem, websiteUrl } from './useEcosystem';
 import styles from './styles.module.css';
 
 const PERSON_ID = `${ownerProfile.person.url}/#person`;
@@ -31,7 +31,7 @@ export default function EcosystemDetailPage({ detail }: { readonly detail: Ecosy
     '@context': 'https://schema.org',
     '@graph': [
       {
-        '@type': 'SoftwareApplication',
+        ...productType(product.id, PERSON_ID),
         '@id': `${canonical}#software`,
         name: product.name,
         description: page.intro,

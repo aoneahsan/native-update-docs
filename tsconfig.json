@@ -23,7 +23,8 @@
       "@site/*": [
         "./*"
       ]
-    }
+    },
+    "allowImportingTsExtensions": true
   },
   "include": [
     "docusaurus.config.ts",

@@ -4,7 +4,7 @@ title: Introdução
 description: O native-update é um plugin Capacitor para atualizações OTA de recursos web, atualizações pelas lojas, avaliações e verificações em segundo plano.
 keywords: [capacitor, native-update, OTA, atualizações ao vivo, atualizações do aplicativo, avaliação no aplicativo, alternativa ao CodePush]
 last_update:
-  date: 2026-12-08
+  date: 2026-12-20
   author: Equipe Native Update
 ---
 
@@ -14,7 +14,7 @@ last_update:
 
 O pacote está no npm como [`native-update`](https://www.npmjs.com/package/native-update) e é mantido pela equipe Native Update. A partir da versão 4.1.2, ele é distribuído sob a licença proprietária Native Update License; versões anteriores mantêm a licença com que foram publicadas.
 
-Não usa Capacitor? A mesma conta, os mesmos planos e o mesmo painel atendem ao [SDK React Native](/frameworks/react-native), ao [SDK Flutter](/frameworks/flutter) e ao [SDK Android nativo](/frameworks/native-android). Eles funcionam no Android hoje; o suporte a iOS desses SDKs ainda não está pronto.
+Não usa Capacitor? A mesma conta, os mesmos planos e o mesmo painel atendem ao [SDK React Native](/frameworks/react-native), ao [SDK Flutter](/frameworks/flutter) e aos SDKs nativos para [Android](/frameworks/native-android) e [iOS](/frameworks/native-ios). Cada guia informa o que é atualizado em cada plataforma.
 
 ## O que ele faz
 

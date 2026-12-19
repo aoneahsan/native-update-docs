@@ -4,7 +4,7 @@ sidebar_label: "Expo EAS Update"
 description: "EAS Update is wired into the Expo toolchain for React Native. Our React Native SDK serves bare React Native on Android; Expo apps stay on Expo. Dated prices."
 keywords: [eas update alternative, expo updates capacitor]
 last_update:
-  date: 2026-11-20
+  date: 2026-12-20
   author: Native Update team
 ---
 
@@ -20,7 +20,7 @@ EAS Update ships updates to React Native apps built with `expo-updates`, and its
 
 EAS Update is built into `expo-updates`, and we haven't tested our SDK in an Expo app, so an Expo project is better off where it is.
 
-A bare React Native app on Android is another matter. The [React Native SDK](/frameworks/react-native) swaps the bundle the app loads for a signed one from Native Update, rolls back a bundle that never confirms its start, and runs the Play update and review flows. Releases go out with [`deploy`](/reference/cli/deploy) and a rollout percentage, the way EAS branches and channels work for you now. On iOS the SDK isn't ready, so an app that needs iOS updates today stays where it is.
+A bare React Native app is another matter. The [React Native SDK](/frameworks/react-native) swaps the bundle the app loads for a signed one from Native Update on Android and iOS, rolls back a bundle that never confirms its start, and runs the review prompt and, on Android, the Play update flow. Releases go out with [`deploy`](/reference/cli/deploy) and a rollout percentage, the way EAS branches and channels work for you now.
 
 ## The facts, dated
 

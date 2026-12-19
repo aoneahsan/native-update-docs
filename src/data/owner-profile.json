@@ -1,6 +1,4 @@
 {
-  "$comment": "Vendored copy; never edit by hand. Re-vendor from projects-finalization-record ecosystem/owner-profile.json and ecosystem/products.json.",
-  "source": "projects-finalization-record: ecosystem/owner-profile.json + ecosystem/products.json",
   "sourceCommit": "61976ef",
   "vendored": "2026-12-08",
   "person": {

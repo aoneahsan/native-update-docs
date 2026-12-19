@@ -4,7 +4,7 @@ sidebar_label: "Codemagic Patch"
 description: "Codemagic Patch entrega OTA para React Native a partir do serviço de builds Codemagic, hospedado ou em servidor próprio. Nosso SDK React Native publica após qualquer build no Android. Preços datados."
 keywords: [alternativa ao codemagic patch, react native ota auto-hospedado]
 last_update:
-  date: 2026-12-04
+  date: 2026-12-20
   author: Native Update team
 ---
 
@@ -18,7 +18,7 @@ O Codemagic Patch entrega atualizações OTA para React Native, inclusive apps E
 
 ## Depois do build no Codemagic
 
-Você pode continuar criando builds no Codemagic. Nosso [SDK React Native](/frameworks/react-native) independe do serviço de build: adiciona uma etapa de publicação com [`deploy`](/reference/cli/deploy) e carrega o bundle assinado no Android. Apps Expo e apps que precisam de atualizações iOS hoje devem continuar com o Patch. Ainda não testamos Expo e a parte iOS do SDK não está pronta.
+Você pode continuar criando builds no Codemagic. Nosso [SDK React Native](/frameworks/react-native) independe do serviço de build: adiciona uma etapa de publicação com [`deploy`](/reference/cli/deploy) e carrega o bundle assinado no Android e no iOS. Ainda não testamos Expo, então apps Expo devem continuar com o Patch.
 
 O [guia de CI](/how-to/ci-cd-github-actions) mostra onde entra essa etapa depois do build.
 

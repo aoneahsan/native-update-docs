@@ -123,10 +123,10 @@
     "message": "联系"
   },
   "home.meta.title": {
-    "message": "Native Update 文档：Capacitor、React Native、Flutter 和 Android 的 OTA 与应用内更新"
+    "message": "Capacitor、React Native 和 Flutter 更新文档"
   },
   "home.meta.description": {
-    "message": "Native Update 文档：Capacitor 应用的 OTA 更新、商店更新和评价提示，以及 React Native、Flutter 和原生 Android 应用在 Android 上的对应功能。"
+    "message": "安装 Native Update，为发布签名，送到手机上，需要时再还原。包含 Capacitor、React Native、Flutter、Android 和 iOS 的指南，以及 SDK 和 CLI 参考。"
   },
   "docs.compare.checked": {
     "message": "最近核对：{date}"
@@ -1061,5 +1061,176 @@
   },
   "docs.compare.note.capawesome-app-update-review.plugins": {
     "message": "npm 上的 MIT 软件包；这两款软件包不提供实时更新服务"
+  },
+  "home.intro.title": {
+    "message": "Native Update 做什么"
+  },
+  "home.intro.what": {
+    "message": "Native Update 用来修改已经装在用户手机上的应用。您发布一个签名的版本，应用下载它，用您内置的公钥检查签名，并在下次打开时运行。只要改动属于商店规则允许这样发布的范围，中间就不需要商店审核。"
+  },
+  "home.intro.stacks": {
+    "message": "能更新什么取决于您的技术栈。Capacitor 应用替换整个网页包，React Native 应用替换 JavaScript。Flutter 和原生 Android、iOS 应用替换它们读取的文件，例如图片、配置和文案。新的原生代码始终通过商店发布，这里的每篇指南都会说明界线在哪里。"
+  },
+  "home.intro.service": {
+    "message": "同一个软件包还能请求商店更新或评价，并在应用关闭时检查新版本。您可以使用我们的托管服务，它带有控制台、渠道和分批发布，也可以使用遵循公开 API 的自建服务器。"
+  },
+  "home.intro.links": {
+    "message": "{home}展示控制台的实际使用，{plans}列出上限和价格，{apps}汇集了所有 SDK。这些文档针对版本 5。"
+  },
+  "home.intro.links.home": {
+    "message": "产品网站"
+  },
+  "home.intro.links.plans": {
+    "message": "方案页面"
+  },
+  "home.intro.links.apps": {
+    "message": "下载页面"
+  },
+  "home.start.title": {
+    "message": "从这里开始"
+  },
+  "home.start.install.title": {
+    "message": "安装软件包"
+  },
+  "home.start.install.body": {
+    "message": "把它加入 Capacitor 应用，同步原生项目，并在启动时调用一次 initialize()。"
+  },
+  "home.start.keys.title": {
+    "message": "生成签名密钥"
+  },
+  "home.start.keys.body": {
+    "message": "一条命令生成一对密钥。公钥放进应用，私钥由您保管。"
+  },
+  "home.start.first.title": {
+    "message": "发送第一次更新"
+  },
+  "home.start.first.body": {
+    "message": "改一行文字，构建、签名、上传，然后看着它出现在手机上。"
+  },
+  "home.start.rollback.title": {
+    "message": "练习一次还原"
+  },
+  "home.start.rollback.body": {
+    "message": "趁没有风险的时候把那次发布撤回一次，这样您就熟悉步骤了。"
+  },
+  "home.start.ci.title": {
+    "message": "接入 CI"
+  },
+  "home.start.ci.body": {
+    "message": "让构建流程签名并发布每个版本，密钥保存为机密变量。"
+  },
+  "home.guides.title": {
+    "message": "常用指南"
+  },
+  "home.guide.reactNative": {
+    "message": "在 React 启动之前加载签名的 JavaScript 包，支持 Android 和 iOS。"
+  },
+  "home.guide.flutter": {
+    "message": "更新应用读取的文件，以及 Dart 代码在什么情况下也能更新。"
+  },
+  "home.guide.android.title": {
+    "message": "原生 Android"
+  },
+  "home.guide.android": {
+    "message": "给不使用跨平台框架的应用准备的 Kotlin 库。"
+  },
+  "home.guide.ios.title": {
+    "message": "原生 iOS"
+  },
+  "home.guide.ios": {
+    "message": "适用于 UIKit 和 SwiftUI 应用的 Swift 软件包。"
+  },
+  "home.guide.reference.title": {
+    "message": "SDK 和 CLI 参考"
+  },
+  "home.guide.reference": {
+    "message": "所有方法、类型、事件、设置和命令，都在一个列表里。"
+  },
+  "home.guide.channels.title": {
+    "message": "渠道"
+  },
+  "home.guide.channels": {
+    "message": "先把版本发给测试人员，再发给所有人。"
+  },
+  "home.guide.rotate.title": {
+    "message": "更换签名密钥"
+  },
+  "home.guide.rotate": {
+    "message": "替换密钥，同时不影响已经安装的应用。"
+  },
+  "home.guide.codepush.title": {
+    "message": "离开 CodePush"
+  },
+  "home.guide.codepush": {
+    "message": "哪个调用对应哪个，切换后有什么变化。"
+  },
+  "home.guide.server.title": {
+    "message": "自建服务器"
+  },
+  "home.guide.server": {
+    "message": "一个小型 Express 服务器，能响应软件包发出的请求。"
+  },
+  "home.guide.trouble.title": {
+    "message": "故障排查"
+  },
+  "home.guide.trouble": {
+    "message": "更新一直不到、签名验证失败时，该检查什么。"
+  },
+  "home.features.title": {
+    "message": "这些文档包含什么"
+  },
+  "home.faq.title": {
+    "message": "大家最先问的问题"
+  },
+  "home.faq.store.q": {
+    "message": "我还需要发布商店版本吗？"
+  },
+  "home.faq.store.a": {
+    "message": "需要，用于原生代码：新插件、新权限，或者 Kotlin、Swift 的改动。网页包、JavaScript 包和应用读取的文件可以不经商店发布。"
+  },
+  "home.faq.broken.q": {
+    "message": "如果更新让应用无法使用怎么办？"
+  },
+  "home.faq.broken.a": {
+    "message": "应用启动完成后会调用 notifyAppReady()。从未调用它的包会在两次冷启动后被弃用，应用回到上一个正常的版本。"
+  },
+  "home.faq.ios.q": {
+    "message": "支持 iOS 吗？"
+  },
+  "home.faq.ios.a": {
+    "message": "支持。Capacitor 和 React Native 应用在 iOS 上更新自己的包，Flutter 和原生 iOS 应用更新它们读取的文件。Dart 代码更新仅限在 Google Play 之外分发的 Android 应用。"
+  },
+  "home.faq.server.q": {
+    "message": "我可以自己运行服务器吗？"
+  },
+  "home.faq.server.a": {
+    "message": "可以。软件包能与任何遵循本文档 API 约定的服务器通信。控制台和分批发布属于托管服务。"
+  },
+  "home.faq.cost.q": {
+    "message": "试用要花多少钱？"
+  },
+  "home.faq.cost.a": {
+    "message": "不用花钱。免费方案包含 {apps} 个应用和 {mau} 名月活跃用户。付费方案提高这些上限，Team 方案还增加席位。"
+  },
+  "home.updated": {
+    "message": "页面更新于 {date}"
+  },
+  "docs.related.title": {
+    "message": "相关页面"
+  },
+  "docs.compare.sum.title": {
+    "message": "简要对比"
+  },
+  "docs.compare.sum.both": {
+    "message": "双方都有"
+  },
+  "docs.compare.sum.ours": {
+    "message": "Native Update 有，{name} 写明没有"
+  },
+  "docs.compare.sum.theirs": {
+    "message": "{name} 有，Native Update 部分支持"
+  },
+  "docs.compare.sum.price": {
+    "message": "列出的最低付费月费"
   }
 }

@@ -35,6 +35,11 @@ function words() {
       partial: translate({ id: 'docs.compare.status.partial', message: 'Partly' }),
       'not-stated': translate({ id: 'docs.compare.status.not_stated', message: 'Not stated on the pages we checked' }),
     } satisfies Record<Status, string>,
+    short: translate({ id: 'docs.compare.sum.title', message: 'In short' }),
+    both: translate({ id: 'docs.compare.sum.both', message: 'Both have' }),
+    oursOnly: (name: string) => translate({ id: 'docs.compare.sum.ours', message: 'Native Update has it, {name} says no' }, { name }),
+    theirsMore: (name: string) => translate({ id: 'docs.compare.sum.theirs', message: '{name} has it, Native Update in part' }, { name }),
+    lowest: translate({ id: 'docs.compare.sum.price', message: 'Lowest paid monthly price listed' }),
     costsTitle: (name: string) => translate({ id: 'docs.compare.costs', message: '{name} prices' }, { name }),
     ourCostsTitle: translate({ id: 'docs.compare.costs.ours', message: 'Native Update prices' }),
     featuresTitle: translate({ id: 'docs.compare.features', message: 'Feature by feature' }),
@@ -105,6 +110,43 @@ export function CheckedLine({ slug }: { slug: string }) {
   );
 }
 
+/**
+ * The page's answer before its tables, read from the same rows: what both have, where each goes further, and the lowest
+ * paid monthly plan on either side. A group with nothing in it is left out.
+ */
+function InShort({ rival }: { rival: Rival }) {
+  const { i18n: { currentLocale } } = useDocusaurusContext();
+  const w = words();
+  const labels = featureLabels();
+  const pick = (test: (theirs: string, ours: string) => boolean) =>
+    data.features.filter((row) => test(rival.features[row.key].status, ourFeatures[row.key].status)).map((row) => labels[row.key]).join(' · ');
+  const paid = rival.prices.filter((price) => price.period === 'month' && (price.amount ?? 0) > 0);
+  const cheapest = paid.length > 0 ? paid.reduce((low, price) => ((price.amount ?? 0) < (low.amount ?? 0) ? price : low)) : undefined;
+  const pro = ourPlans.find((plan) => plan.key === 'pro');
+  const price = cheapest && pro
+    ? `${rival.name} ${translate({ id: `docs.compare.plan.${rival.slug}.${cheapest.id}`, message: cheapest.plan })}: ${w.perMonth(money(cheapest.amount ?? 0, cheapest.currency, currentLocale))} · Native Update ${pro.name}: ${w.perMonth(money((pro.price_month_cents ?? 0) / 100, pro.currency, currentLocale))}, ${w.mau(new Intl.NumberFormat(currentLocale).format(pro.limits.mau ?? 0))}`
+    : '';
+  const rows = [
+    [w.both, pick((theirs, ours) => theirs === 'yes' && ours === 'yes')],
+    [w.oursOnly(rival.name), pick((theirs, ours) => theirs === 'no' && ours === 'yes')],
+    [w.theirsMore(rival.name), pick((theirs, ours) => theirs === 'yes' && ours !== 'yes')],
+    [w.lowest, price],
+  ].filter(([, text]) => text);
+  return (
+    <>
+      <p className={styles.label}>{w.short}</p>
+      <dl className={styles.short}>
+        {rows.map(([label, text]) => (
+          <div key={label}>
+            <dt>{label}</dt>
+            <dd>{text}</dd>
+          </div>
+        ))}
+      </dl>
+    </>
+  );
+}
+
 /** A table wider than a phone scrolls inside its own named, focusable region, never the page. */
 function Scroller({ labelId, children }: { labelId: string; children: ReactNode }) {
   return (
@@ -132,6 +174,7 @@ export function CompareFacts({ slug, hideNotStated = false }: { slug: string; hi
   };
   return (
     <div className={styles.facts}>
+      <InShort rival={rival} />
       <p className={styles.label} id={`${id}-theirs`}>{w.costsTitle(rival.name)}</p>
       <Scroller labelId={`${id}-theirs`}>
         <table>

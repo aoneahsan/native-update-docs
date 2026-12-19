@@ -7,8 +7,8 @@
 
 - [All places](https://nativeupdate-docs.aoneahsan.com/apps/): every released surface of Native Update.
 - [Capacitor plugin](https://www.npmjs.com/package/native-update): `npm install native-update`.
-- [Flutter SDK](https://pub.dev/packages/native_update): `flutter pub add native_update`. Assets such as images and config update over the air on Android; Dart code in a Google Play app still ships through the store.
-- [React Native SDK](https://www.npmjs.com/package/native-update-react-native): `npm install native-update-react-native`. The JavaScript bundle updates over the air on Android, signed and checked like every release.
+- [Flutter SDK](https://pub.dev/packages/native_update): `flutter pub add native_update`. Assets such as images and config update over the air on Android and iOS; Dart code in a Google Play app still ships through the store.
+- [React Native SDK](https://www.npmjs.com/package/native-update-react-native): `npm install native-update-react-native`. The JavaScript bundle updates over the air on Android and iOS, signed and checked like every release.
 - [Dashboard](https://nativeupdate.aoneahsan.com): apps, channels, bundles, releases and keys.
 
 ## About
@@ -44,6 +44,8 @@ Native Update is made by the Native Update team at Zaions (https://zaions.com), 
 - [Test bundles in development](https://nativeupdate-docs.aoneahsan.com/how-to/test-bundles-locally/): three local-test loops in increasing fidelity.
 
 ## SDK Reference
+
+- [All reference pages](https://nativeupdate-docs.aoneahsan.com/reference/): every SDK and CLI page on one list, each with its description.
 
 ### Core
 - [Lifecycle](https://nativeupdate-docs.aoneahsan.com/reference/sdk/core/lifecycle/): `initialize`, `isInitialized`, `configure`, `reset`, `cleanup`.

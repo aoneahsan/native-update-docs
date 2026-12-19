@@ -4,7 +4,7 @@ sidebar_label: "Cresc"
 description: "يقيس Cresc تحديثات OTA لتطبيقات React Native بعدد فحوص التحديث اليومية بسعر شهري ثابت. تقيس خطط SDK لدينا عدد المستخدمين النشطين شهريًا بدلًا من ذلك."
 keywords: [بديل cresc, تحديثات react native ota]
 last_update:
-  date: 2026-11-20
+  date: 2026-12-20
   author: Native Update team
 ---
 
@@ -18,7 +18,7 @@ import {CheckedLine, CompareFacts, RivalLink} from '@site/src/components/Compare
 
 ## طريقتان لاحتساب الاستخدام
 
-يمكن لتطبيق React Native على Android استخدام Native Update عبر [SDK لـReact Native](/frameworks/react-native). جانب iOS غير جاهز بعد؛ فاحتفظ بـCresc إذا كان تطبيقك يحتاج إلى تحديثات iOS اليوم.
+يمكن لتطبيق React Native بالإصدار 0.80 أو أحدث وبالبنية الجديدة الانتقال إلى [SDK لـReact Native](/frameworks/react-native) على Android وعلى iOS 16 أو أحدث. وإن كان تطبيقك أقدم فاحتفظ بـCresc إلى أن ترقّيه.
 
 الفرق الأكبر هو أساس الفوترة. يحسب Cresc فحوص التحديث اليومية، بينما نحسب المستخدمين النشطين شهريًا لكل خطة، كما في [الخطط والحدود](/backend/plans-and-limits). اقرأ الصفحة قبل المقارنة؛ فعدد الفحوص في اليوم لا يُحوَّل مباشرة إلى عدد المستخدمين النشطين.
 

@@ -17,11 +17,12 @@ function motionReduced(): boolean {
  * "More from Zaions": the carousel above the footer of every page (the Footer wrapper renders it once), the website's
  * band in this site's colours, inverted: dark on the light theme, light on the dark one. A slide moves every 10 s and
  * stops on hover, on keyboard focus inside the band and on the pause button; it never moves with reduced motion or in
- * a hidden tab. CSS scroll-snap does the moving, so a swipe works too, and the track runs right to left in Arabic and
+ * a hidden tab. It shows the main products only; `/ecosystem` lists them all. CSS scroll-snap does the moving, so a swipe works too, and the track runs right to left in Arabic and
  * Urdu.
  */
 export default function EcosystemBand(): ReactNode {
-  const { products, eco } = useEcosystem();
+  const { products: roster, eco } = useEcosystem();
+  const products = roster.filter((product) => product.mainOrder !== undefined);
   const total = products.length;
   const trackRef = useRef<HTMLUListElement>(null);
   const frame = useRef(0);

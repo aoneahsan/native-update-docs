@@ -4,7 +4,7 @@ title: 简介
 description: native-update 是 Capacitor 插件，提供 OTA Web 更新包、商店版本检查、原生评价提示和后台更新检查。
 keywords: [capacitor, native-update, OTA, live updates, hot reload, app updates, in-app updates, app review, code-push alternative]
 last_update:
-  date: 2026-12-08
+  date: 2026-12-20
   author: Native Update team
 ---
 
@@ -14,7 +14,7 @@ last_update:
 
 软件包在 npm 上以 [`native-update`](https://www.npmjs.com/package/native-update) 发布，由 Native Update 团队构建和维护。从 4.1.2 版起使用专有的 Native Update License；较早版本保留发布时的许可。
 
-不用 Capacitor？同一个账户、方案和控制台也服务于 [React Native SDK](/frameworks/react-native)、[Flutter SDK](/frameworks/flutter)和[原生 Android SDK](/frameworks/native-android)。这三种 SDK 当前运行在 Android 上；iOS 更新路径尚未就绪。
+不用 Capacitor？同一个账户、方案和控制台也服务于 [React Native SDK](/frameworks/react-native)、[Flutter SDK](/frameworks/flutter)，以及 [Android](/frameworks/native-android) 和 [iOS](/frameworks/native-ios) 的原生 SDK。每篇指南都列出在哪个平台上能更新什么。
 
 ## 提供哪些功能？
 

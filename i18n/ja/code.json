@@ -123,10 +123,10 @@
     "message": "お問い合わせ"
   },
   "home.meta.title": {
-    "message": "Native Updateドキュメント — Capacitor・React Native・Flutter・Android向けOTAとアプリ内更新"
+    "message": "Capacitor・React Native・Flutter の更新"
   },
   "home.meta.description": {
-    "message": "Native Updateのドキュメントです。Capacitor向けのOTA更新、アプリ内ストア更新、レビュー案内と、Android上のReact Native・Flutter・ネイティブAndroidアプリについて説明します。"
+    "message": "Native Update を導入し、リリースに署名して端末へ届け、必要なら元に戻すまで。Capacitor、React Native、Flutter、Android、iOS のガイドと、SDK・CLI のリファレンスです。"
   },
   "docs.feed.item.published": {
     "message": "{published_date}に公開"
@@ -1061,5 +1061,176 @@
   },
   "docs.compare.note.capawesome-app-update-review.plugins": {
     "message": "npm 上では MIT。この 2 パッケージにライブアップデートサービスはない"
+  },
+  "home.intro.title": {
+    "message": "Native Update でできること"
+  },
+  "home.intro.what": {
+    "message": "Native Update は、すでに利用者の端末に入っているアプリを更新します。署名したリリースを公開すると、アプリがそれをダウンロードし、組み込んだ鍵で署名を確かめ、次に開いたときに実行します。ストアの規約でこの方法が認められている変更なら、間にストアの審査は入りません。"
+  },
+  "home.intro.stacks": {
+    "message": "届けられる内容は環境によって違います。Capacitor アプリはウェブバンドル全体を、React Native アプリは JavaScript を置き換えます。Flutter とネイティブの Android / iOS アプリは、画像、設定、文言など、アプリが読み込むファイルを置き換えます。新しいネイティブコードは必ずストア経由で、その境目は各ガイドに書いてあります。"
+  },
+  "home.intro.service": {
+    "message": "同じパッケージで、ストア更新やレビューの案内、アプリを閉じている間のリリース確認もできます。ダッシュボード、チャンネル、段階配信のある当社のホスティングサービスでも、公開している API に従う自前のサーバーでも使えます。"
+  },
+  "home.intro.links": {
+    "message": "{home}ではダッシュボードの動きを、{plans}では上限と料金を、{apps}ではすべての SDK をまとめて確認できます。このドキュメントはバージョン 5 を対象にしています。"
+  },
+  "home.intro.links.home": {
+    "message": "製品サイト"
+  },
+  "home.intro.links.plans": {
+    "message": "プランのページ"
+  },
+  "home.intro.links.apps": {
+    "message": "ダウンロードページ"
+  },
+  "home.start.title": {
+    "message": "はじめに読むページ"
+  },
+  "home.start.install.title": {
+    "message": "パッケージを入れる"
+  },
+  "home.start.install.body": {
+    "message": "Capacitor アプリに追加し、ネイティブプロジェクトを同期して、起動時に initialize() を一度呼びます。"
+  },
+  "home.start.keys.title": {
+    "message": "署名鍵を作る"
+  },
+  "home.start.keys.body": {
+    "message": "コマンド一つで鍵ペアができます。公開鍵はアプリに入れ、秘密鍵は手元に置きます。"
+  },
+  "home.start.first.title": {
+    "message": "最初の更新を送る"
+  },
+  "home.start.first.body": {
+    "message": "文言を一行変え、ビルド、署名、アップロードして、端末に届くところを確かめます。"
+  },
+  "home.start.rollback.title": {
+    "message": "元に戻す練習をする"
+  },
+  "home.start.rollback.body": {
+    "message": "影響のないうちに、そのリリースを一度取り消して手順を覚えておきます。"
+  },
+  "home.start.ci.title": {
+    "message": "CI に組み込む"
+  },
+  "home.start.ci.body": {
+    "message": "鍵をシークレットとして保存し、ビルドのたびに署名と公開を任せます。"
+  },
+  "home.guides.title": {
+    "message": "よく読まれるガイド"
+  },
+  "home.guide.reactNative": {
+    "message": "React の起動前に署名付きの JavaScript バンドルを読み込みます。Android と iOS に対応。"
+  },
+  "home.guide.flutter": {
+    "message": "アプリが読み込むファイルの更新と、Dart コードも送れる条件。"
+  },
+  "home.guide.android.title": {
+    "message": "ネイティブ Android"
+  },
+  "home.guide.android": {
+    "message": "クロスプラットフォームのフレームワークを使わないアプリ向けの Kotlin ライブラリ。"
+  },
+  "home.guide.ios.title": {
+    "message": "ネイティブ iOS"
+  },
+  "home.guide.ios": {
+    "message": "UIKit と SwiftUI のアプリ向けの Swift パッケージ。"
+  },
+  "home.guide.reference.title": {
+    "message": "SDK と CLI のリファレンス"
+  },
+  "home.guide.reference": {
+    "message": "メソッド、型、イベント、設定、コマンドを一つの一覧に。"
+  },
+  "home.guide.channels.title": {
+    "message": "チャンネル"
+  },
+  "home.guide.channels": {
+    "message": "全員に届ける前に、テスターへリリースを渡します。"
+  },
+  "home.guide.rotate.title": {
+    "message": "署名鍵を変える"
+  },
+  "home.guide.rotate": {
+    "message": "インストール済みのアプリを取り残さずに鍵を入れ替えます。"
+  },
+  "home.guide.codepush.title": {
+    "message": "CodePush からの移行"
+  },
+  "home.guide.codepush": {
+    "message": "どの呼び出しがどれに当たるか、移行で何が変わるか。"
+  },
+  "home.guide.server.title": {
+    "message": "自前のサーバー"
+  },
+  "home.guide.server": {
+    "message": "パッケージからの呼び出しに応える、小さな Express サーバー。"
+  },
+  "home.guide.trouble.title": {
+    "message": "困ったときは"
+  },
+  "home.guide.trouble": {
+    "message": "更新が届かない、署名の検証に失敗する。そんなときの確認場所。"
+  },
+  "home.features.title": {
+    "message": "このドキュメントの内容"
+  },
+  "home.faq.title": {
+    "message": "最初によく聞かれること"
+  },
+  "home.faq.store.q": {
+    "message": "ストアでのリリースはまだ必要ですか？"
+  },
+  "home.faq.store.a": {
+    "message": "ネイティブコードには必要です。新しいプラグイン、新しい権限、Kotlin や Swift の変更が当たります。ウェブバンドル、JavaScript バンドル、アプリが読み込むファイルは、ストアを通さずに届けられます。"
+  },
+  "home.faq.broken.q": {
+    "message": "更新でアプリが壊れたらどうなりますか？"
+  },
+  "home.faq.broken.a": {
+    "message": "アプリは起動が終わると notifyAppReady() を呼びます。一度も呼ばないバンドルはコールドスタート 2 回の後に外され、最後に動いたバンドルに戻ります。"
+  },
+  "home.faq.ios.q": {
+    "message": "iOS でも使えますか？"
+  },
+  "home.faq.ios.a": {
+    "message": "使えます。Capacitor と React Native のアプリは iOS でもバンドルを更新し、Flutter とネイティブ iOS のアプリは読み込むファイルを更新します。Dart コードの更新は、Google Play 以外で配布する Android アプリだけが対象です。"
+  },
+  "home.faq.server.q": {
+    "message": "サーバーを自分で用意できますか？"
+  },
+  "home.faq.server.a": {
+    "message": "できます。このドキュメントの API 仕様に従うサーバーなら、パッケージはそのまま通信します。ダッシュボードと段階配信はホスティングサービスの機能です。"
+  },
+  "home.faq.cost.q": {
+    "message": "試すのに費用はかかりますか？"
+  },
+  "home.faq.cost.a": {
+    "message": "かかりません。無料プランではアプリ {apps} 個、月間アクティブユーザー {mau} 人まで使えます。有料プランでは上限が上がり、Team ではメンバーの席が加わります。"
+  },
+  "home.updated": {
+    "message": "このページの最終更新日：{date}"
+  },
+  "docs.related.title": {
+    "message": "関連ページ"
+  },
+  "docs.compare.sum.title": {
+    "message": "要点"
+  },
+  "docs.compare.sum.both": {
+    "message": "両方にあるもの"
+  },
+  "docs.compare.sum.ours": {
+    "message": "Native Update にあり、{name} は「なし」と記載"
+  },
+  "docs.compare.sum.theirs": {
+    "message": "{name} にあり、Native Update は一部対応"
+  },
+  "docs.compare.sum.price": {
+    "message": "掲載されている有料プランの最安月額"
   }
 }

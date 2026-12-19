@@ -4,7 +4,7 @@ sidebar_label: "Appcircle CodePush"
 description: "Appcircle CodePush intègre les mises à jour OTA à sa plateforme CI/CD React Native, y compris sur Kubernetes ou OpenShift. Notre SDK publie après votre chaîne existante, sur Android."
 keywords: [alternative Appcircle CodePush, OTA React Native entreprise]
 last_update:
-  date: 2026-11-20
+  date: 2026-12-20
   author: Native Update team
 ---
 
@@ -18,7 +18,7 @@ Appcircle place les mises à jour OTA React Native dans la plateforme qui compil
 
 ## Conserver la chaîne, changer l’outil de mise à jour
 
-Appcircle compile et distribue les applications ; Native Update ne le fait pas. Si vous conservez cette chaîne et ne déplacez que les mises à jour en direct, une application React Native sur Android peut charger un bundle signé avec le [SDK React Native](/frameworks/react-native), puis le publier avec une étape [`deploy`](/reference/cli/deploy) après compilation. La prise en charge iOS n’est pas prête ; une application qui en dépend conserve le parcours Appcircle correspondant.
+Appcircle compile et distribue les applications ; Native Update ne le fait pas. Si vous conservez cette chaîne et ne déplacez que les mises à jour en direct, une application React Native peut, sur Android et iOS, charger un bundle signé avec le [SDK React Native](/frameworks/react-native), publié par une étape [`deploy`](/reference/cli/deploy) après la compilation.
 
 Le guide [Fonctionnement des mises à jour OTA](/concepts/how-ota-updates-work) explique ce qu’un bundle peut modifier.
 

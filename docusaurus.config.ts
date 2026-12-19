@@ -4,15 +4,13 @@ import { themes as prismThemes } from 'prism-react-renderer';
 import type { Config, PluginConfig } from '@docusaurus/types';
 import type * as Preset from '@docusaurus/preset-classic';
 import type { Options as BlogPluginOptions } from '@docusaurus/plugin-content-blog';
-// Plugin version single source of truth: the ROOT native-update package.json,
-// mirrored into this committed file by `yarn sync:from-plugin` (CI cannot read
-// the private plugin repo). Never hardcode the version anywhere in this repo.
-import pluginVersion from './plugin-version.json';
 import ecosystemPages, { ecosystemSitemapItems } from './plugins/ecosystem-pages';
 import sitePages, { withLastmod } from './plugins/site-pages';
 import { provisionalLocaleDates } from './plugins/locale-lastmod';
 import { withAlternates } from './plugins/locale-alternates';
+import { entityGraph } from './plugins/entity-graph';
 import { rehypeLinkLaw } from './plugins/link-law';
+import relatedPages from './plugins/related-pages';
 import { wordsVcs } from './plugins/words-vcs';
 import { siteRedirects } from './plugins/redirects';
 import { completeLocales } from './plugins/translation-gate';
@@ -35,11 +33,8 @@ const LOCALES = ['en', 'zh-Hans', 'hi', 'es', 'ar', 'fr', 'pt-BR', 'ru', 'ja', '
 const BUILD_LOCALE = process.env.DOCUSAURUS_CURRENT_LOCALE ?? 'en';
 const SCRIPT_FACE_LOCALES: ReadonlySet<string> = new Set(['zh-Hans', 'hi', 'ar', 'ja', 'ur']);
 
-// The owner and Zaions entity every page states (aoneahsan-cccs-seo-aeo-standard, owner-entity-keywords): values come
-// from the vendored src/data/owner-profile.json, never typed here.
-const { person, organization } = ownerProfile;
-const PERSON_ID = `${person.url}/#person`;
-const ORGANIZATION_ID = `${organization.url}/#organization`;
+const { person } = ownerProfile;
+const PRODUCT_SITE = 'https://nativeupdate.aoneahsan.com';
 
 const PROVISIONAL_LOCALE_DATES = provisionalLocaleDates(__dirname, LOCALES);
 // Docusaurus otherwise serves English source pages at untranslated locale URLs (plugins/translation-gate.ts).
@@ -141,63 +136,7 @@ const config: Config = {
       attributes: {
         type: 'application/ld+json',
       },
-      innerHTML: JSON.stringify({
-        '@context': 'https://schema.org',
-        '@graph': [
-          {
-            '@type': 'WebSite',
-            '@id': 'https://nativeupdate-docs.aoneahsan.com/#website',
-            name: 'Native Update Documentation',
-            url: 'https://nativeupdate-docs.aoneahsan.com/',
-            description:
-              'Documentation for Native Update: the Capacitor plugin, the React Native, Flutter and native Android SDKs, and the hosted service for over-the-air updates, in-app store update checks and review prompts.',
-            inLanguage: COMPLETE_LOCALES,
-            publisher: { '@id': ORGANIZATION_ID },
-            author: { '@id': PERSON_ID },
-          },
-          {
-            '@type': 'SoftwareApplication',
-            name: 'Native Update',
-            alternateName: 'native-update',
-            applicationCategory: 'DeveloperApplication',
-            operatingSystem: 'Android, iOS, Web',
-            offers: {
-              '@type': 'Offer',
-              price: '0',
-              priceCurrency: 'USD',
-            },
-            url: 'https://www.npmjs.com/package/native-update',
-            sameAs: 'https://nativeupdate.aoneahsan.com/',
-            author: { '@id': PERSON_ID },
-            creator: { '@id': PERSON_ID },
-            publisher: { '@id': ORGANIZATION_ID },
-            description:
-              'Capacitor plugin for over-the-air bundle updates, in-app store update checks, and platform-native review prompts.',
-            softwareVersion: pluginVersion.version,
-            license: 'https://nativeupdate.aoneahsan.com/terms',
-          },
-          {
-            '@type': 'Organization',
-            '@id': ORGANIZATION_ID,
-            name: organization.name,
-            alternateName: organization.alternateName,
-            url: organization.url,
-            logo: organization.logo,
-            sameAs: organization.sameAs,
-            founder: { '@id': PERSON_ID },
-          },
-          {
-            '@type': 'Person',
-            '@id': PERSON_ID,
-            name: person.name,
-            alternateName: person.alternateName,
-            url: person.url,
-            jobTitle: person.jobTitle,
-            sameAs: person.sameAs,
-            worksFor: { '@id': ORGANIZATION_ID },
-          },
-        ],
-      }),
+      innerHTML: JSON.stringify(entityGraph(COMPLETE_LOCALES)),
     },
   ],
 
@@ -256,6 +195,7 @@ const config: Config = {
             '**/__tests__/**',
             'MANUAL-TASKS.md',
             'PACKAGES.md',
+            'search-consoles/**',
           ],
           routeBasePath: '/',
           editUrl: 'https://github.com/aoneahsan/native-update-docs/edit/main/',
@@ -350,6 +290,8 @@ const config: Config = {
     sitePages({ blogPath: BLOG_PATH, postsPath: HAS_POSTS ? POSTS_PATH : undefined }),
     // More from Zaions: the band above the footer, /ecosystem, its product pages and /about-developer.
     ecosystemPages,
+    // Related pages at the foot of every doc, and the list on /reference.
+    relatedPages,
     ...(HAS_POSTS ? [POSTS_BLOG] : []),
     [
       '@docusaurus/plugin-client-redirects',
@@ -442,6 +384,7 @@ const config: Config = {
             { label: 'Introduction', to: '/intro' },
             { label: 'Installation', to: '/getting-started/installation' },
             { label: 'Quick Start', to: '/getting-started/quick-start' },
+            { label: 'SDK and CLI reference', to: '/reference' },
             { label: 'Developers', to: '/developers' },
             { label: 'Two-step sign-in', to: '/developers/two-step-sign-in' },
           ],
@@ -458,6 +401,15 @@ const config: Config = {
             { label: 'feed.xml', href: 'pathname:///feed.xml' },
             { label: 'sitemap.xml', href: 'pathname:///sitemap.xml' },
             { label: 'llms.txt', href: 'pathname:///llms.txt' },
+          ],
+        },
+        {
+          title: 'Product',
+          items: [
+            { label: 'Native Update home', href: PRODUCT_SITE },
+            { label: 'Plans and pricing', href: `${PRODUCT_SITE}/pricing` },
+            { label: 'Download the SDKs', href: `${PRODUCT_SITE}/apps` },
+            { label: 'The Native Update project page', href: 'https://aoneahsan.com/projects/com.aoneahsan.nativeupdate' },
           ],
         },
         {

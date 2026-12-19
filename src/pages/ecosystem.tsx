@@ -8,7 +8,7 @@ import { useQueryString } from '@docusaurus/theme-common';
 import Heading from '@theme/Heading';
 import Layout from '@theme/Layout';
 import { DetailsLink, EcoLogo, PlaceChips, VisitLink } from '@site/src/components/Ecosystem/parts';
-import { useEcosystem } from '@site/src/components/Ecosystem/useEcosystem';
+import { productType, useEcosystem } from '@site/src/components/Ecosystem/useEcosystem';
 import ownerProfile from '@site/src/data/owner-profile.json';
 import styles from '@site/src/components/Ecosystem/styles.module.css';
 
@@ -49,7 +49,7 @@ export default function EcosystemList(): ReactNode {
           itemListElement: products.map((product, index) => ({
             '@type': 'ListItem',
             position: index + 1,
-            item: { '@type': 'SoftwareApplication', name: product.name, url: product.url, creator: { '@id': PERSON_ID }, publisher: { '@id': ZAIONS_ID } },
+            item: { ...productType(product.id, PERSON_ID), name: product.name, url: product.url, creator: { '@id': PERSON_ID }, publisher: { '@id': ZAIONS_ID } },
           })),
         },
       },

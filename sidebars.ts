@@ -1,11 +1,8 @@
 import type { SidebarsConfig } from '@docusaurus/plugin-content-docs';
 
 /**
- * Sidebar layout for native-update docs.
- *
- * Sections marked "(Batch N)" are populated in the indicated batch of the
- * docs-site project plan. Empty categories show only existing pages until
- * later batches add the missing files.
+ * Sidebar layout for native-update docs. Every published doc is listed: plugins/related-pages.ts links the pages to each
+ * other in this order, and stops the build when one is missing.
  */
 const sidebars: SidebarsConfig = {
   mainSidebar: [
@@ -17,7 +14,6 @@ const sidebars: SidebarsConfig = {
       items: [
         'getting-started/installation',
         'getting-started/quick-start',
-        // 'getting-started/configuration',  // Batch 4
       ],
     },
     {
@@ -30,6 +26,7 @@ const sidebars: SidebarsConfig = {
       type: 'category',
       label: 'SDK Reference',
       collapsed: false,
+      link: { type: 'doc', id: 'reference/index' },
       items: [
         {
           type: 'category',
@@ -148,6 +145,7 @@ const sidebars: SidebarsConfig = {
         'backend/overview',
         'backend/node-express-minimal',
         'backend/api-contract',
+        'backend/plans-and-limits',
       ],
     },
     {
@@ -232,40 +230,6 @@ const sidebars: SidebarsConfig = {
         'concepts/error-handling-philosophy',
       ],
     },
-    // {
-    //   type: 'category',
-    //   label: 'SDK Reference (placeholder for later batches)',
-    //   collapsed: true,
-    //   items: [
-    //     {
-    //       type: 'category',
-    //       label: 'Background Update',  // Batch 4
-    //       items: [
-    //         'reference/sdk/background-update/overview',
-    //         'reference/sdk/background-update/methods',
-    //         'reference/sdk/background-update/config',
-    //         'reference/sdk/background-update/events',
-    //       ],
-    //     },
-    //     {
-    //       type: 'category',
-    //       label: 'Security',  // Batch 4
-    //       items: [
-    //         'reference/sdk/security/overview',
-    //         'reference/sdk/security/error-codes',
-    //         'reference/sdk/security/certificate-pinning',
-    //       ],
-    //     },
-    //     {
-    //       type: 'category',
-    //       label: 'Core',  // Batch 4
-    //       items: [
-    //         'reference/sdk/core/lifecycle',
-    //         'reference/sdk/core/config',
-    //       ],
-    //     },
-    //   ],
-    // },
     'ai-integration',
     'changelog',
     {

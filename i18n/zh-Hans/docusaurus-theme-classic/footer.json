@@ -102,5 +102,23 @@
   "copyright": {
     "message": "© {year} Native Update",
     "description": "The footer copyright"
+  },
+  "link.title.Product": {
+    "message": "产品"
+  },
+  "link.item.label.SDK and CLI reference": {
+    "message": "SDK 和 CLI 参考"
+  },
+  "link.item.label.Native Update home": {
+    "message": "Native Update 首页"
+  },
+  "link.item.label.Plans and pricing": {
+    "message": "方案与价格"
+  },
+  "link.item.label.Download the SDKs": {
+    "message": "下载 SDK"
+  },
+  "link.item.label.The Native Update project page": {
+    "message": "Native Update 项目页面"
   }
 }

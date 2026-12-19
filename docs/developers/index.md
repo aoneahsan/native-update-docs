@@ -27,7 +27,7 @@ Each one reaches only the apps your own account owns. Apps you work on through a
 
 - **Secrets are shown again only right after a sign-in.** A token, an app key or a webhook signing secret is shown again only within 10 minutes of a Google sign-in, and with a code from your authenticator app when two-step sign-in is on. [Two-step sign-in](/developers/two-step-sign-in) explains both.
 - **Deletes are opt-in.** An access token deletes nothing unless you ticked a delete permission for it. An AI app can only ask to delete; you say yes in Native Update.
-- **Each has its own place on your plan.** The Developer area shows your use against the plan's limits: access tokens, API requests a day (reset at 00:00 UTC), webhook addresses and AI connections. The numbers per plan are on the [pricing page](https://nativeupdate.aoneahsan.com/pricing/).
+- **Each has its own place on your plan.** The Developer area shows your use against the plan's limits: access tokens, API requests a day (reset at 00:00 UTC), webhook addresses and AI connections. The numbers per plan are on the [pricing page](https://nativeupdate.aoneahsan.com/pricing).
 
 ## Machine-readable {#machine-readable}
 

@@ -123,10 +123,10 @@
     "message": "رابطہ"
   },
   "home.meta.title": {
-    "message": "Native Update دستاویزات — Capacitor، React Native، Flutter اور Android کے لیے OTA اور ایپ میں اپ ڈیٹس"
+    "message": "Capacitor، React Native اور Flutter کی اپ ڈیٹس"
   },
   "home.meta.description": {
-    "message": "Native Update کی دستاویزات: Capacitor ایپس کے لیے OTA، اسٹور اپ ڈیٹ اور جائزے کے اشارے؛ React Native، Flutter اور مقامی Android ایپس کے لیے Android سہولت۔"
+    "message": "Native Update انسٹال کریں، ریلیز سائن کریں، فونز تک بھیجیں اور ضرورت پر واپس لیں۔ Capacitor، React Native، Flutter، Android اور iOS کی گائیڈز، ساتھ میں SDK اور CLI کا ریفرنس۔"
   },
   "docs.compare.checked": {
     "message": "آخری جانچ {date}"
@@ -1061,5 +1061,176 @@
   },
   "docs.compare.note.capawesome-app-update-review.plugins": {
     "message": "npm پر MIT؛ ان دو پیکیجز میں لائیو اپ ڈیٹ سروس نہیں"
+  },
+  "home.intro.title": {
+    "message": "Native Update کیا کرتا ہے"
+  },
+  "home.intro.what": {
+    "message": "Native Update اس ایپ کو بدلتا ہے جو لوگوں کے فون پر پہلے سے ہے۔ آپ سائن شدہ ریلیز شائع کرتے ہیں۔ ایپ اسے ڈاؤن لوڈ کرتی ہے، آپ کی رکھی ہوئی کی سے دستخط جانچتی ہے اور اگلی بار کھلنے پر اسے چلاتی ہے۔ بیچ میں اسٹور کا جائزہ نہیں ہوتا، بشرطیکہ تبدیلی ایسی ہو جسے اسٹور کے قواعد اس طرح بھیجنے دیتے ہیں۔"
+  },
+  "home.intro.stacks": {
+    "message": "کیا بھیجا جا سکتا ہے، یہ آپ کے اسٹیک پر ہے۔ Capacitor ایپ اپنا پورا ویب بنڈل بدلتی ہے اور React Native ایپ اپنا JavaScript۔ Flutter اور نیٹو Android یا iOS ایپس وہ فائلیں بدلتی ہیں جو وہ پڑھتی ہیں، جیسے تصاویر، کنفیگریشن اور متن۔ نیا نیٹو کوڈ ہمیشہ اسٹور سے جاتا ہے، اور یہاں ہر گائیڈ بتاتی ہے کہ حد کہاں ہے۔"
+  },
+  "home.intro.service": {
+    "message": "یہی پیکیج اسٹور اپ ڈیٹ یا ریویو کے لیے پوچھ سکتا ہے، اور ایپ بند ہونے پر بھی ریلیز دیکھ سکتا ہے۔ اسے ہماری ہوسٹ شدہ سروس کے ساتھ چلائیں، جس میں ڈیش بورڈ، چینل اور رول آؤٹ ہیں، یا اپنے سرور کے ساتھ جو یہاں لکھے API پر چلتا ہو۔"
+  },
+  "home.intro.links": {
+    "message": "{home} پر ڈیش بورڈ کام کرتا نظر آتا ہے، {plans} پر حدیں اور قیمتیں ہیں، اور {apps} پر ہر SDK ایک جگہ ہے۔ یہ دستاویزات ورژن 5 کے لیے ہیں۔"
+  },
+  "home.intro.links.home": {
+    "message": "پروڈکٹ کی سائٹ"
+  },
+  "home.intro.links.plans": {
+    "message": "پلانز کے صفحے"
+  },
+  "home.intro.links.apps": {
+    "message": "ڈاؤن لوڈ کے صفحے"
+  },
+  "home.start.title": {
+    "message": "یہاں سے شروع کریں"
+  },
+  "home.start.install.title": {
+    "message": "پیکیج انسٹال کریں"
+  },
+  "home.start.install.body": {
+    "message": "اسے Capacitor ایپ میں شامل کریں، نیٹو پروجیکٹس سِنک کریں اور شروع میں ایک بار initialize() کال کریں۔"
+  },
+  "home.start.keys.title": {
+    "message": "سائننگ کی بنائیں"
+  },
+  "home.start.keys.body": {
+    "message": "ایک کمانڈ جوڑا بنا دیتی ہے۔ پبلک کی ایپ میں جاتی ہے، پرائیویٹ کی آپ کے پاس رہتی ہے۔"
+  },
+  "home.start.first.title": {
+    "message": "پہلی اپ ڈیٹ بھیجیں"
+  },
+  "home.start.first.body": {
+    "message": "متن کی ایک سطر بدلیں، بلڈ کریں، سائن کریں، اپ لوڈ کریں اور اسے فون پر آتے دیکھیں۔"
+  },
+  "home.start.rollback.title": {
+    "message": "رول بیک کی مشق کریں"
+  },
+  "home.start.rollback.body": {
+    "message": "جب کچھ داؤ پر نہ ہو، تب وہ ریلیز ایک بار واپس لیں، تاکہ قدم یاد رہیں۔"
+  },
+  "home.start.ci.title": {
+    "message": "اسے CI میں لے جائیں"
+  },
+  "home.start.ci.body": {
+    "message": "بلڈ کو ہر ریلیز سائن اور شائع کرنے دیں، کیز کو سیکرٹ میں رکھ کر۔"
+  },
+  "home.guides.title": {
+    "message": "زیادہ پڑھی جانے والی گائیڈز"
+  },
+  "home.guide.reactNative": {
+    "message": "React شروع ہونے سے پہلے سائن شدہ JavaScript بنڈل لوڈ کریں، Android اور iOS پر۔"
+  },
+  "home.guide.flutter": {
+    "message": "ایپ جو فائلیں پڑھتی ہے انہیں اپ ڈیٹ کریں، اور جانیں کہ Dart کوڈ کب بھیجا جا سکتا ہے۔"
+  },
+  "home.guide.android.title": {
+    "message": "نیٹو Android"
+  },
+  "home.guide.android": {
+    "message": "بغیر کراس پلیٹ فارم فریم ورک والی ایپس کے لیے Kotlin لائبریری۔"
+  },
+  "home.guide.ios.title": {
+    "message": "نیٹو iOS"
+  },
+  "home.guide.ios": {
+    "message": "UIKit اور SwiftUI ایپس کے لیے Swift پیکیج۔"
+  },
+  "home.guide.reference.title": {
+    "message": "SDK اور CLI کا ریفرنس"
+  },
+  "home.guide.reference": {
+    "message": "ہر میتھڈ، ٹائپ، ایونٹ، ترتیب اور کمانڈ، ایک ہی فہرست میں۔"
+  },
+  "home.guide.channels.title": {
+    "message": "چینل"
+  },
+  "home.guide.channels": {
+    "message": "ریلیز پہلے ٹیسٹرز کو دیں، پھر باقی سب کو۔"
+  },
+  "home.guide.rotate.title": {
+    "message": "سائننگ کی بدلیں"
+  },
+  "home.guide.rotate": {
+    "message": "پہلے سے انسٹال ایپس کو روکے بغیر کی بدلیں۔"
+  },
+  "home.guide.codepush.title": {
+    "message": "CodePush چھوڑنا"
+  },
+  "home.guide.codepush": {
+    "message": "کون سی کال کس کی جگہ لیتی ہے، اور بدلنے پر کیا مختلف ہوتا ہے۔"
+  },
+  "home.guide.server.title": {
+    "message": "آپ کا اپنا سرور"
+  },
+  "home.guide.server": {
+    "message": "ایک چھوٹا Express سرور جو پیکیج کی کالز کا جواب دیتا ہے۔"
+  },
+  "home.guide.trouble.title": {
+    "message": "مسائل کا حل"
+  },
+  "home.guide.trouble": {
+    "message": "اپ ڈیٹ پہنچتی نہیں، دستخط کی جانچ ناکام ہوتی ہے: تب کیا دیکھیں۔"
+  },
+  "home.features.title": {
+    "message": "ان دستاویزات میں کیا ہے"
+  },
+  "home.faq.title": {
+    "message": "لوگ سب سے پہلے کیا پوچھتے ہیں"
+  },
+  "home.faq.store.q": {
+    "message": "کیا اسٹور ریلیز اب بھی چاہیے؟"
+  },
+  "home.faq.store.a": {
+    "message": "ہاں، نیٹو کوڈ کے لیے: نیا پلگ اِن، نئی اجازت، یا Kotlin اور Swift میں تبدیلی۔ ویب بنڈل، JavaScript بنڈل اور ایپ کی پڑھی جانے والی فائلیں اس کے بغیر جا سکتی ہیں۔"
+  },
+  "home.faq.broken.q": {
+    "message": "اگر اپ ڈیٹ سے ایپ خراب ہو جائے؟"
+  },
+  "home.faq.broken.a": {
+    "message": "آپ کی ایپ شروع ہو جانے پر notifyAppReady() کال کرتی ہے۔ جو بنڈل یہ کال کبھی نہیں کرتا، وہ دو کولڈ اسٹارٹ کے بعد ہٹا دیا جاتا ہے اور ایپ پچھلے چلتے ہوئے بنڈل پر لوٹ آتی ہے۔"
+  },
+  "home.faq.ios.q": {
+    "message": "کیا یہ iOS پر چلتا ہے؟"
+  },
+  "home.faq.ios.a": {
+    "message": "ہاں۔ Capacitor اور React Native ایپس iOS پر اپنا بنڈل اپ ڈیٹ کرتی ہیں، اور Flutter اور نیٹو iOS ایپس اپنی پڑھی جانے والی فائلیں۔ Dart کوڈ کی اپ ڈیٹس صرف ان Android ایپس کے لیے ہیں جو Google Play سے باہر تقسیم ہوتی ہیں۔"
+  },
+  "home.faq.server.q": {
+    "message": "کیا میں سرور خود چلا سکتا ہوں؟"
+  },
+  "home.faq.server.a": {
+    "message": "ہاں۔ پیکیج ہر اس سرور سے بات کرتا ہے جو ان دستاویزات کے API معاہدے پر چلے۔ ڈیش بورڈ اور رول آؤٹ ہوسٹ شدہ سروس کا حصہ ہیں۔"
+  },
+  "home.faq.cost.q": {
+    "message": "آزمانے میں کتنا خرچ ہے؟"
+  },
+  "home.faq.cost.a": {
+    "message": "کچھ نہیں۔ مفت پلان میں {apps} ایپس اور {mau} ماہانہ فعال صارفین شامل ہیں۔ بامعاوضہ پلان یہ حدیں بڑھاتے ہیں، اور Team میں سیٹیں شامل ہوتی ہیں۔"
+  },
+  "home.updated": {
+    "message": "صفحہ {date} کو اپ ڈیٹ ہوا"
+  },
+  "docs.related.title": {
+    "message": "متعلقہ صفحات"
+  },
+  "docs.compare.sum.title": {
+    "message": "مختصراً"
+  },
+  "docs.compare.sum.both": {
+    "message": "دونوں میں ہے"
+  },
+  "docs.compare.sum.ours": {
+    "message": "Native Update میں ہے، {name} انکار کرتا ہے"
+  },
+  "docs.compare.sum.theirs": {
+    "message": "{name} میں ہے، Native Update میں جزوی"
+  },
+  "docs.compare.sum.price": {
+    "message": "سب سے کم بامعاوضہ ماہانہ قیمت جو درج ہے"
   }
 }

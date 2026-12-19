@@ -4,7 +4,7 @@ title: مقدمة
 description: native-update إضافة Capacitor لتحديث حزم الويب عبر OTA، وفحص تحديثات المتجر، وطلبات التقييم، وفحوص التحديث في الخلفية.
 keywords: [capacitor, native-update, OTA, تحديثات مباشرة, تحديث التطبيقات, تقييم التطبيقات, بديل code-push]
 last_update:
-  date: 2026-12-08
+  date: 2026-12-20
   author: Native Update team
 ---
 
@@ -14,7 +14,7 @@ last_update:
 
 تتوفر الحزمة على npm باسم [`native-update`](https://www.npmjs.com/package/native-update)، ويطوّرها ويصونها فريق Native Update. تُنشر منذ الإصدار 4.1.2 بموجب ترخيص Native Update الخاص؛ وتبقى الإصدارات الأقدم على الترخيص الذي نُشرت به.
 
-لا تستخدم Capacitor؟ يخدم الحساب والخطط ولوحة التحكم نفسها [SDK لـReact Native](/frameworks/react-native) و[SDK لـFlutter](/frameworks/flutter) و[SDK لـAndroid الأصلي](/frameworks/native-android). تعمل جميعها على Android حاليًا، ولم يجهز جانب iOS منها بعد.
+لا تستخدم Capacitor؟ يخدم الحساب والخطط ولوحة التحكم نفسها [SDK لـReact Native](/frameworks/react-native) و[SDK لـFlutter](/frameworks/flutter) وحزمتي SDK الأصليتين لنظامي [Android](/frameworks/native-android) و[iOS](/frameworks/native-ios). يذكر كل دليل ما الذي يُحدَّث على كل منصة.
 
 ## ماذا تفعل الإضافة؟
 

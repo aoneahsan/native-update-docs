@@ -86,7 +86,7 @@ export function VisitLink({ product, className }: { readonly product: EcosystemC
   const { eco } = useEcosystem();
   return (
     <OwnLink href={product.url} className={className}>
-      {eco('visit', { name: product.name })}
+      {eco('visit', { name: product.visitName ?? product.name })}
     </OwnLink>
   );
 }

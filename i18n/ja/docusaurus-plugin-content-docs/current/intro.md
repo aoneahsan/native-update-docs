@@ -4,7 +4,7 @@ title: はじめに
 description: native-updateはCapacitorアプリ向けのプラグインです。アプリを再ビルド・再提出せずに、JavaScriptバンドルのOTA更新、アプリ内のストア更新案内、ネイティブのレビュー案内を届けます。
 keywords: [Capacitor, native-update, OTA, ライブ更新, ホットリロード, アプリ更新, アプリ内更新, アプリ内レビュー, CodePushの代替]
 last_update:
-  date: 2026-12-08
+  date: 2026-12-20
   author: Native Update team
 ---
 
@@ -14,7 +14,7 @@ last_update:
 
 パッケージはnpmの[`native-update`](https://www.npmjs.com/package/native-update)で公開され、Native Updateチームが開発・保守しています。4.1.2以降には独自のNative Update Licenseが適用され、それ以前のバージョンには公開当時のライセンスが引き続き適用されます。
 
-Capacitor以外を使っていますか？ 同じアカウント、プラン、ダッシュボードで[React Native SDK](/frameworks/react-native)、[Flutter SDK](/frameworks/flutter)、[AndroidネイティブSDK](/frameworks/native-android)も利用できます。現在はいずれもAndroidで動作し、iOS対応はまだ完成していません。
+Capacitor以外を使っていますか？ 同じアカウント、プラン、ダッシュボードで[React Native SDK](/frameworks/react-native)、[Flutter SDK](/frameworks/flutter)、[Android](/frameworks/native-android)と[iOS](/frameworks/native-ios)のネイティブSDKも利用できます。どのプラットフォームで何を更新できるかは、各ガイドに記載しています。
 
 ## できること
 

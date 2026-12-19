@@ -27,7 +27,7 @@ Cada opción solo alcanza las aplicaciones de las que su cuenta es propietaria. 
 
 - **Los secretos solo vuelven a mostrarse poco después de iniciar sesión.** Un token, una clave de aplicación o un secreto de firma se puede volver a ver durante diez minutos después de iniciar sesión con Google. Si activó el inicio de sesión en dos pasos, también necesita un código de la aplicación de autenticación. [Inicio de sesión en dos pasos](/developers/two-step-sign-in) explica ambos controles.
 - **Eliminar requiere permiso expreso.** Un token no puede borrar nada si no le dio un permiso de eliminación. Una aplicación de IA solo puede solicitar la eliminación; usted la confirma en Native Update.
-- **Cada canal tiene su propio límite en el plan.** El área Desarrolladores muestra el uso de tokens, peticiones diarias a la API (se restablecen a las 00:00 UTC), direcciones de webhook y conexiones de IA. Consulta las cifras de cada plan en la [página de precios](https://nativeupdate.aoneahsan.com/pricing/).
+- **Cada canal tiene su propio límite en el plan.** El área Desarrolladores muestra el uso de tokens, peticiones diarias a la API (se restablecen a las 00:00 UTC), direcciones de webhook y conexiones de IA. Consulta las cifras de cada plan en la [página de precios](https://nativeupdate.aoneahsan.com/pricing).
 
 ## Para herramientas automáticas {#machine-readable}
 

@@ -27,7 +27,7 @@ last_update:
 
 - **近期登录后才能重新显示机密。** 令牌、应用密钥或 Webhook 签名密钥，仅在最近 10 分钟内完成 Google 登录后才能再次显示。启用两步登录时，还须在此次登录中输入验证器应用的验证码。[两步登录](/developers/two-step-sign-in)说明这两项要求。
 - **删除权限需要主动开启。** 未勾选删除权限的访问令牌不能删除对象。AI 应用只能提出删除请求；您须在 Native Update 中确认。
-- **方案限制分别计算。** 开发者区域显示访问令牌数量、每天 API 请求次数（UTC 00:00 重置）、Webhook 地址数量和 AI 连接数量。各方案限制见[价格页面](https://nativeupdate.aoneahsan.com/pricing/)。
+- **方案限制分别计算。** 开发者区域显示访问令牌数量、每天 API 请求次数（UTC 00:00 重置）、Webhook 地址数量和 AI 连接数量。各方案限制见[价格页面](https://nativeupdate.aoneahsan.com/pricing)。
 
 ## 机器可读资料 {#machine-readable}
 

@@ -5,13 +5,13 @@ slug: /compare
 description: "Capacitor、React Native 或 Flutter 应用可以从哪些服务迁移，Android 与 iOS 上有哪些差别，以及何时应保留现有服务。"
 keywords: [native-update migration, capacitor live update alternatives, react native codepush alternative, flutter ota alternative, move to native update]
 last_update:
-  date: 2026-11-20
+  date: 2026-12-20
   author: Native Update team
 ---
 
 # 迁移到 Native Update
 
-Native Update 为 Capacitor、React Native、Flutter 和原生 Android 提供 SDK。Capacitor 应用可在 Android 和 iOS 上更新；另外三种 SDK 目前只支持 Android 更新，iOS 路径尚未就绪。能否迁移取决于您的技术栈和当前是否需要 iOS 更新。下列页面逐项说明。
+Native Update 为 Capacitor、React Native、Flutter 以及原生 Android 和 iOS 应用提供 SDK。Capacitor 和 React Native 应用在两个平台上都能替换自己的包。Flutter 和原生应用替换它们读取的文件，Dart 代码更新仅限 Android。因此能否迁移取决于您的技术栈和要修改的内容，下列页面逐项说明。
 
 每个页面都列出从该服务自身资料核对的价格和功能，并注明核对日期。“所核对页面未说明”不等于“没有此功能”。并排对比请看[网站上的比较页](https://nativeupdate.aoneahsan.com/compare)。
 
@@ -27,7 +27,7 @@ Native Update 为 Capacitor、React Native、Flutter 和原生 Android 提供 SD
 
 ## 从 React Native 或 Flutter 服务迁移
 
-Android 应用可通过 [React Native SDK](/frameworks/react-native)或 [Flutter SDK](/frameworks/flutter)迁移。现在需要 iOS 更新或使用 Expo 的应用，更适合保留原有服务。各页面会说明原因。
+这些应用也能通过 [React Native SDK](/frameworks/react-native) 或 [Flutter SDK](/frameworks/flutter) 迁移。Expo 应用，或在 iOS 上修补 Dart 代码的 Flutter 应用，更适合保留原有服务。各页面会说明原因。
 
 - [Expo EAS Update](/compare/expo-eas-update)
 - [Shorebird](/compare/shorebird)：Flutter

@@ -74,7 +74,7 @@ export function completeLocales<Locale extends string>(siteDir: string, locales:
   const sourceI18n = path.join(siteDir, 'i18n', 'en');
   assertComparisonFacts(siteDir, readJson<Catalogue>(path.join(sourceI18n, 'code.json')));
   const docFiles = readdirSync(sourceDocs, { recursive: true, encoding: 'utf8' }).map(String).filter((name) =>
-    /\.mdx?$/.test(name) && name !== 'MANUAL-TASKS.md' && name !== 'PACKAGES.md');
+    /\.mdx?$/.test(name) && name !== 'MANUAL-TASKS.md' && name !== 'PACKAGES.md' && !name.startsWith('search-consoles'));
   const blogFiles = readdirSync(sourceBlog, { recursive: true, encoding: 'utf8' }).map(String).filter((name) => /\.mdx?$/.test(name));
 
   const localeDocsComplete = (locale: string): boolean => {

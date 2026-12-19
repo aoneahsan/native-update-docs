@@ -4,7 +4,7 @@ sidebar_label: "Expo EAS Update"
 description: "EAS Update 属于 Expo 的 React Native 工具链；Native Update 的 React Native SDK 目前面向 Android 上的裸 React Native 应用。"
 keywords: [eas update alternative, expo updates capacitor]
 last_update:
-  date: 2026-11-20
+  date: 2026-12-20
   author: Native Update team
 ---
 
@@ -20,7 +20,7 @@ EAS Update 向使用 `expo-updates` 构建的 React Native 应用发送更新。
 
 我们的 SDK 尚未在 Expo 应用中测试，而 EAS Update 已与 `expo-updates` 集成，因此这里不建议把 Expo 项目迁过来。
 
-裸 React Native Android 应用则可以考虑 [React Native SDK](/frameworks/react-native)。它改用 Native Update 的已签名更新包，在启动未确认时回滚，并提供 Play 更新和评价流程。发布时用 [`deploy`](/reference/cli/deploy) 指定分批比例。iOS 更新路径尚未就绪，需要 iOS 更新的应用应继续使用现有服务。
+裸 React Native 应用则可以考虑 [React Native SDK](/frameworks/react-native)。它在 Android 和 iOS 上改用 Native Update 的已签名更新包，在启动未确认时回滚，并提供评价提示，在 Android 上还提供 Play 更新流程。发布时用 [`deploy`](/reference/cli/deploy) 指定分批比例，与您现在使用 EAS 分支和频道的方式相近。
 
 ## 已核对的资料
 

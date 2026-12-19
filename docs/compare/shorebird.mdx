@@ -4,7 +4,7 @@ sidebar_label: "Shorebird"
 description: "Shorebird patches compiled Dart on every platform. Native Update ships signed files to Flutter apps on Android and Dart code to sideloaded builds. Dated prices and rows."
 keywords: [shorebird alternative, flutter code push, capacitor ota]
 last_update:
-  date: 2026-11-20
+  date: 2026-12-20
   author: Native Update team
 ---
 
@@ -18,7 +18,7 @@ Shorebird patches compiled Dart in Flutter apps, and its free Hobby plan covers 
 
 ## Two different Flutter jobs
 
-Shorebird patches the Dart code of apps installed from the App Store and Google Play. We don't load downloaded code in an app that came from Google Play, and our Flutter package doesn't update iOS apps yet, so for those installs Shorebird is the tool.
+Shorebird patches the Dart code of apps installed from the App Store and Google Play. We don't load downloaded code in an app that came from Google Play, and on iOS our Flutter package updates files but not Dart code, so for those installs Shorebird is the tool.
 
 The [Flutter SDK](/frameworks/flutter) does two other things. It replaces the files a Flutter app reads (images, config, copy) on every Android install, signed and checked on each cold start. And for an app you hand out yourself (a direct APK, an enterprise rollout, a test group) it can replace the Dart code too: [`bundle flutter-patch`](/reference/cli/bundle-flutter-patch) turns a release APK into a patch that only runs on the exact Flutter engine it was built for.
 

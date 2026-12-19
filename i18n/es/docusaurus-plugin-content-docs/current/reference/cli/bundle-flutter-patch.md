@@ -1,6 +1,6 @@
 ---
 sidebar_position: 6
-title: bundle flutter-patch — crear una actualización de código Dart desde un APK
+title: bundle flutter-patch — Actualizar código Dart desde un APK
 description: Extrae de un APK de Flutter el código Dart compilado y la huella del motor necesaria para distribuirlo a instalaciones Android independientes de Google Play.
 keywords: [native-update flutter-patch, actualización OTA de Flutter, dart_aot, parche de libapp.so]
 last_update:

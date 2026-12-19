@@ -48,6 +48,8 @@
       "category.wordpress-plugin": "WordPress plugin",
       "category.desktop-cli": "Desktop app and CLI",
       "category.browser-extension": "Browser extension",
+      "category.developer-site": "The developer’s own site",
+      "category.slack-app": "Slack app",
       "place.website": "Website",
       "place.docs": "Docs",
       "place.desktop": "Desktop download",
@@ -55,28 +57,30 @@
       "place.npm": "npm",
       "place.github": "GitHub",
       "place.chrome": "Chrome Web Store",
+      "card.aoneahsan-portfolio": "No time to wire the SDK in yourself? The developer of Native Update takes client work: scoped on a call, from $800 for a small feature.",
       "card.achat": "Open an anonymous room without an account, or find a tester by username, invite link or QR code, with no phone number involved.",
       "card.callvault": "When a user explains a bug over the phone, CallVault keeps the call on your Android phone to play back, search, annotate and export.",
       "card.capacitor-auth-manager": "Version 4.x does one job: Google sign-in, with one call for web, Android and iOS, and no Firebase in your dependencies.",
-      "card.clearhire": "Between client projects, turn your work history into an ATS-friendly resume, with verified employment behind it.",
+      "card.clearhire": "Between client projects, turn your work history into a resume as a real PDF or DOCX, with past jobs the employer can confirm.",
       "card.eatthis": "On a long day at the desk, look for food by the nutrient you need, how you feel or the hour, and see what one serving gives.",
-      "card.empora": "If you build WooCommerce shops too, Empora puts the store modules in one WordPress plugin, and the merchant switches on only what they use.",
+      "card.empora": "Selling through WooCommerce as well as an app? Empora gathers the shop’s modules in a single plugin, and each stays off until you turn it on.",
       "card.habitforge": "Pick a habit, say shipping a little every day. Each check-in thickens the rope, and it frays where you stopped.",
       "card.labflow": "A signed Native Update bundle passes a signature check before a device installs it. A LabFlow lab result passes validation before it’s released.",
-      "card.lifewell": "If your vitals, water, meds and sleep notes are spread over several apps, LifeWell keeps them in one, on the web and Android.",
+      "card.lifewell": "A release week swallows birthdays. LifeWell gives each person who matters a page: what they told you, what they like and the photos from that day.",
       "card.linux-cleanup": "Like a rollout that starts small, linux-cleanup shows a dry run before the real run, then leaves a receipt.",
-      "card.macleanup": "Some checks shouldn’t have an override. macleanup refuses personal folders unconditionally and runs a real dry run before it removes anything.",
+      "card.macleanup": "Read a section, then run it: macleanup splits a Mac cleanup into 28 numbered parts, and its dry run deletes nothing.",
       "card.netcage": "Want to see how your app behaves on mobile data only, or with no network at all? NetCage can refuse one Android app Wi-Fi, mobile data or both.",
-      "card.pregnancypal": "Each week of a pregnancy comes with its own nutrition and exercise notes, beside a log for vitals, symptoms, mood and appointments.",
-      "card.rentparty": "No one free tonight? Play RentParty against CPU characters, or open an online room when friends are around. The game keeps the bank.",
-      "card.smsapp": "Register Android phones, manage a volunteer pool of devices, and send single, batched or scheduled SMS through them.",
-      "card.strata-storage": "A storage package with zero dependencies: one API over localStorage, IndexedDB, cookies and native storage, with Keychain and Keystore on phones.",
+      "card.pregnancypal": "Each week of a pregnancy comes with its own nutrition and exercise notes, beside a log for blood pressure, symptoms, kicks and visits.",
+      "card.rentparty": "No one free tonight? Play Rent Party against CPU characters, or open an online room when friends are around. The game keeps the bank.",
+      "card.slackvault": "Keep the thread where a release was argued over: SlackVault copies Slack messages and reactions into a Firebase project your team owns.",
+      "card.smsapp": "Testers who skip email still read a text. SMS App sends one message to a list of Pakistani numbers from your own Android phone, once you release the job.",
+      "card.strata-storage": "A storage package with zero dependencies: one API over localStorage, IndexedDB, cookies and native storage, with the iOS Keychain and Android’s encrypted preferences for secrets.",
       "card.tilawah": "Recorded Tajweed and Tafseer lessons keep track of how far you’ve come, and live one-on-one recitation is booked in your timezone.",
-      "card.trizlink": "Put one branded short link in your release notes and count the clicks. Custom slugs, custom domains and link-in-bio pages come with it.",
+      "card.trizlink": "Put one short link in your release notes under a slug you choose. When the page moves, change where the link goes and leave the notes alone.",
       "card.video-controls-plus": "When a bug report arrives as a screen recording, slow it to 0.1×, loop the broken moment and step through it frame by frame.",
-      "card.waylock": "Waylock is a planning layer over Google Maps for drivers and couriers: pin the stops that can’t move, and the rest fall into order.",
+      "card.waylock": "Not installable yet: Waylock, an Android planner in internal testing, orders a driver’s stops and opens them in Google Maps.",
       "card.windowsweep": "Run npx windowsweep in a terminal or open the Windows desktop app. Either way, every path is named and a real dry run comes first.",
-      "card.ztools": "Format, convert or encode what you are debugging, right in your browser. ZTools uploads nothing."
+      "card.ztools": "Format, convert or encode what you are debugging. Each ZTools tool says whether it runs in your browser or sends your text to a server."
     },
     "site": {
       "sitemap.page.aboutDev.title": "About the developer",
@@ -139,167 +143,77 @@
     }
   },
   "pages": {
-    "achat": {
-      "title": "AchatAI: talk to your testers before they make an account",
-      "intro": "AchatAI is a messaging app from Zaions for the people you choose, on the web and on Android. Nobody needs a phone number to be found. An anonymous room needs no account at all.",
+    "rentparty": {
+      "title": "Rent Party: a property-trading game you can pause",
+      "intro": "Rent Party is a property-trading game from Zaions that you can pause. When play resumes, every deed is where you left it.",
       "sections": [
         {
-          "heading": "Why would an app team use it?",
-          "body": "A beta build goes out to people you may never meet. AchatAI lets anyone open an anonymous room without an account, so the first conversation about a build can start before anyone has signed up for anything."
+          "heading": "What if nobody is free to play?",
+          "body": "Play against CPU characters. When friends are around, open an online room for everyone, or pass one phone around the table and play together in the same room."
         },
         {
-          "heading": "How do testers find you?",
-          "body": "By your username, an invite link or a QR code. None of the three asks for a phone number. That matters with strangers."
+          "heading": "Who keeps the money straight?",
+          "body": "The game does. It handles the bank for every player, so nobody at the table has to keep the books or check anyone’s sums."
         },
         {
           "heading": "Where do I get it?",
-          "body": "Use AchatAI in the browser, or install it on Android from Google Play. The documentation has a site of its own."
+          "body": "Play it on the web or install it on Android from Google Play, and pick up a paused game later. The documentation has its own site."
         }
       ],
       "facts": [
-        "achat-1",
-        "achat-2",
-        "achat-3"
+        "rentparty-1",
+        "rentparty-2",
+        "rentparty-3"
       ]
     },
-    "callvault": {
-      "title": "CallVault: the bug report that came in as a call",
-      "intro": "CallVault is an Android app from Zaions that records calls through the audio source the phone makes available. Recordings stay on the phone unless you turn on private cloud backup.",
+    "lifewell": {
+      "title": "LifeWell: a page for each person who matters",
+      "intro": "LifeWell is an app from Zaions for the people and moments of your life. Each person gets a page for what they told you and what they like, on the web and Android.",
       "sections": [
         {
-          "heading": "When does a recording help an app team?",
-          "body": "Some users would rather call than write. They describe what they tapped and what went wrong, and once the call ends, those details are easy to lose, which is exactly when you sit down to reproduce the bug. Saved calls keep their words."
+          "heading": "What goes on a person’s page?",
+          "body": "The things a busy release week makes you forget: what someone told you, what they like, and the photos and notes from a day you spent together."
         },
         {
-          "heading": "What can you do with a recording?",
-          "body": "Play it back, search the library, add notes and export it. All of it happens on the phone."
+          "heading": "Is there more than people?",
+          "body": "A family tree grows across generations. There are sections for the everyday, health, mind and life stages too, and you can leave them alone if you don’t want them."
         },
         {
           "heading": "Where do I get it?",
-          "body": "Start on CallVault’s website. Its documentation lives on a separate site."
+          "body": "Use it in the browser, or install it on Android from Google Play. The documentation has a separate site."
         }
       ],
       "facts": [
-        "callvault-1",
-        "callvault-2",
-        "callvault-3"
+        "lifewell-1",
+        "lifewell-2",
+        "lifewell-3",
+        "lifewell-4"
       ]
     },
-    "capacitor-auth-manager": {
-      "title": "Capacitor Auth Manager: Google sign-in in one call",
-      "intro": "Capacitor Auth Manager is a package from Zaions that gives a Capacitor app one Google sign-in call for the web, Android and iOS. It does not need Firebase as a dependency.",
+    "aoneahsan-portfolio": {
+      "title": "aoneahsan.com: hire the developer of Native Update",
+      "intro": "aoneahsan.com is the site of Ahsan Mahmood, the full-stack developer in Lahore who builds Native Update. It lists his 29 live products and the work he takes on for clients worldwide.",
       "sections": [
         {
-          "heading": "Why does a narrow scope help?",
-          "body": "A sign-in plugin that promises every provider sends you to the fine print before you can trust it with the screen every user sees first. Version 4.x enables one provider, Google, so you know what you are adding."
+          "heading": "What could he build for your app?",
+          "body": "The usual shape is one React and TypeScript codebase that becomes a web app, an Android app and a browser extension. If your app already exists, a small, well-defined feature starts at $800."
         },
         {
-          "heading": "What stays out of your build?",
-          "body": "Firebase. An app that needs only Google sign-in doesn’t have to take on Firebase to get it, and the same call covers all three platforms."
+          "heading": "How does a project start?",
+          "body": "With a call. The work is scoped there and quoted afterwards. When it ends you have the repository with its full history, a README a second developer can start from, and thirty days of bug fixes."
         },
         {
-          "heading": "Where do I get it?",
-          "body": "Install it from npm. Its documentation has its own site."
+          "heading": "Where do I look first?",
+          "body": "At the projects page, which shows what is live on the web, on Google Play and in the extension stores. He has shipped production software since January 2018 and has 25 packages on npm."
         }
       ],
       "facts": [
-        "capacitor-auth-manager-1",
-        "capacitor-auth-manager-2",
-        "capacitor-auth-manager-3"
-      ]
-    },
-    "clearhire": {
-      "title": "ClearHire: a resume built from your work history",
-      "intro": "ClearHire is a resume builder from Zaions with structured profiles, ATS-friendly resumes and more than 50 career tools.",
-      "sections": [
-        {
-          "heading": "Why would someone who ships apps need it?",
-          "body": "Contract work ends, and the next client asks for a resume. The apps you shipped are the evidence. Writing them up well takes time, so ClearHire keeps your history in a structured profile and builds each resume from it when the next application comes along."
-        },
-        {
-          "heading": "What does it check?",
-          "body": "Its tools range from writing bullet points to ATS checks. Verified-employment workflows add trust."
-        },
-        {
-          "heading": "Where do I get it?",
-          "body": "ClearHire works on the web and on Android through Google Play, and its documentation is on a separate site."
-        }
-      ],
-      "facts": [
-        "clearhire-1",
-        "clearhire-2",
-        "clearhire-3",
-        "clearhire-4"
-      ]
-    },
-    "eatthis": {
-      "title": "Eat This: food by nutrient, mood or time of day",
-      "intro": "Eat This is an app from Zaions that finds food by the nutrient you want, how you feel or the time of day, then shows how much of a nutrient one serving gives.",
-      "sections": [
-        {
-          "heading": "Why is it on a site about releases?",
-          "body": "Release days run long. Lunch becomes whatever is nearest. Eat This starts from a smaller question: which food gives you the nutrient you’re after, and how much of it one serving holds."
-        },
-        {
-          "heading": "What else does it tell you?",
-          "body": "It points out a cheap pick, and it says when a question belongs with a doctor rather than an app."
-        },
-        {
-          "heading": "Where do I get it?",
-          "body": "Go to the Eat This website. The documentation has a site of its own."
-        }
-      ],
-      "facts": [
-        "eatthis-1",
-        "eatthis-2",
-        "eatthis-3"
-      ]
-    },
-    "empora": {
-      "title": "Empora: WooCommerce store modules in one plugin",
-      "intro": "Empora is a WordPress plugin from Zaions that puts WooCommerce store modules in one place, and the merchant decides which of them to switch on.",
-      "sections": [
-        {
-          "heading": "Who is it for?",
-          "body": "Plenty of app developers build shops for clients too. A shop that needs a handful of store features often ends up with a separate plugin for each. Empora keeps them in one. The shop runs only the modules the merchant turned on."
-        },
-        {
-          "heading": "What does the dashboard do?",
-          "body": "Empora’s web dashboard handles licenses, plus store connections for shops that want them. The plugin itself stays in WordPress, where the shop already lives."
-        },
-        {
-          "heading": "Where do I get it?",
-          "body": "Start on Empora’s website. The documentation is on its own site."
-        }
-      ],
-      "facts": [
-        "empora-1",
-        "empora-2",
-        "empora-3"
-      ]
-    },
-    "habitforge": {
-      "title": "HabitForge: a habit you can see as a rope",
-      "intro": "HabitForge is a habit tracker from Zaions that shows consistency as a rope. Every check-in makes it thicker, and it frays at the point where you stopped.",
-      "sections": [
-        {
-          "heading": "What would an app team track?",
-          "body": "Shipping a little every day is a habit like any other, so track it in HabitForge and the rope shows how long the run has lasted and exactly where it broke."
-        },
-        {
-          "heading": "Can you do it with other people?",
-          "body": "Yes. There are friends, challenges and a leaderboard. You can leave the leaderboard whenever you like."
-        },
-        {
-          "heading": "Where do I get it?",
-          "body": "One account works on the web and on Android, which you can install from Google Play. The documentation has a separate site."
-        }
-      ],
-      "facts": [
-        "habitforge-1",
-        "habitforge-2",
-        "habitforge-3",
-        "habitforge-4"
+        "aoneahsan-portfolio-1",
+        "aoneahsan-portfolio-2",
+        "aoneahsan-portfolio-3",
+        "aoneahsan-portfolio-4",
+        "aoneahsan-portfolio-5",
+        "aoneahsan-portfolio-6"
       ]
     },
     "labflow": {
@@ -326,28 +240,314 @@
         "labflow-4"
       ]
     },
-    "lifewell": {
-      "title": "LifeWell: vitals, water, meds and sleep in one app",
-      "intro": "LifeWell is a health tracker from Zaions for vitals, water, medication, sleep and nutrition. It works on the web and Android and syncs across your devices, so a reading taken on one shows up on the other.",
+    "video-controls-plus": {
+      "title": "Video Controls Plus: slow a screen recording to 0.1×",
+      "intro": "Video Controls Plus is a browser extension from Zaions for any HTML5 video, with speeds from 0.1× to 16×, an A–B loop and frame-by-frame stepping.",
       "sections": [
         {
-          "heading": "Why one app instead of several?",
-          "body": "Health notes tend to end up in a different app for each thing you track, while LifeWell keeps them together and syncs them so the phone and the browser show the same record."
+          "heading": "How does it help with bug reports?",
+          "body": "Users send screen recordings. The broken moment is often over in a blink. Loop it between A and B, slow it down and step through it. Then take a screenshot with a timestamped note for the ticket."
         },
         {
-          "heading": "What else can it track?",
-          "body": "Periods and fertility, too. Baby milestones are included as well."
+          "heading": "What else can it do?",
+          "body": "It boosts audio to 400% and adds filters and color correction. There are more than 40 keyboard shortcuts."
         },
         {
           "heading": "Where do I get it?",
-          "body": "Use it in the browser, or install it on Android from Google Play. The documentation has a separate site."
+          "body": "Install it from the Chrome Web Store. The website and the documentation each have their own address."
         }
       ],
       "facts": [
-        "lifewell-1",
-        "lifewell-2",
-        "lifewell-3",
-        "lifewell-4"
+        "video-controls-plus-1",
+        "video-controls-plus-2",
+        "video-controls-plus-3",
+        "video-controls-plus-4"
+      ]
+    },
+    "ztools": {
+      "title": "ZTools: small tools for the middle of a debug session",
+      "intro": "ZTools is a toolbox from Zaions: formatters, converters, encoders and generators in one place. Many of them run in your browser, others use a server, and each tool says which.",
+      "sections": [
+        {
+          "heading": "Why check where a tool runs?",
+          "body": "Release payloads and config files can hold things you wouldn’t paste into an unknown website. Read the tool’s note first. If it runs in your browser, the text stays on your machine; if it uses a server, you know before you paste."
+        },
+        {
+          "heading": "What would you open it for on release day?",
+          "body": "To format, convert or encode whatever you’re looking at. There is also a random picker that draws fairly from a list, in the browser, which settles who tries the build first."
+        },
+        {
+          "heading": "Where do I get it?",
+          "body": "Open it on the web at ztools.zaions.com, install it on Android from Google Play, or add it from the Chrome Web Store. The documentation has its own site."
+        }
+      ],
+      "facts": [
+        "ztools-1",
+        "ztools-2",
+        "ztools-3",
+        "ztools-4",
+        "ztools-5"
+      ]
+    },
+    "windowsweep": {
+      "title": "windowsweep: a Windows cleanup that names every path",
+      "intro": "windowsweep is a Windows cleanup tool from Zaions. It runs as npx windowsweep in a terminal or as a desktop app, and it names every path before it touches one.",
+      "sections": [
+        {
+          "heading": "Terminal or window?",
+          "body": "Whichever suits the machine. The command line needs no install, which helps on a build box. On a laptop, the desktop app does the same job. Both name every path and run the dry run first."
+        },
+        {
+          "heading": "What happens before anything is deleted?",
+          "body": "It works through 33 numbered sections. The dry run removes nothing, you choose personal files row by row, and the cleanup itself makes no network calls."
+        },
+        {
+          "heading": "Where do I get it?",
+          "body": "Start on the windowsweep website."
+        }
+      ],
+      "facts": [
+        "windowsweep-1",
+        "windowsweep-2",
+        "windowsweep-3",
+        "windowsweep-4"
+      ]
+    },
+    "achat": {
+      "title": "AchatAI: talk to your testers before they make an account",
+      "intro": "AchatAI is a messaging app from Zaions for the people you choose, on the web and on Android. Nobody needs a phone number to be found. An anonymous room needs no account at all.",
+      "sections": [
+        {
+          "heading": "Why would an app team use it?",
+          "body": "A beta build goes out to people you may never meet. AchatAI lets anyone open an anonymous room without an account, so the first conversation about a build can start before anyone has signed up for anything."
+        },
+        {
+          "heading": "How do testers find you?",
+          "body": "By your username, an invite link or a QR code. None of the three asks for a phone number. That matters with strangers."
+        },
+        {
+          "heading": "Where do I get it?",
+          "body": "Use AchatAI in the browser, or install it on Android from Google Play. The documentation has a site of its own."
+        }
+      ],
+      "facts": [
+        "achat-1",
+        "achat-2",
+        "achat-3"
+      ]
+    },
+    "clearhire": {
+      "title": "ClearHire: a resume built from your work history",
+      "intro": "ClearHire is a resume builder from Zaions with structured profiles, ATS-friendly resumes and more than 50 career tools.",
+      "sections": [
+        {
+          "heading": "Why would someone who ships apps need it?",
+          "body": "Contract work ends, and the next client asks for a resume. The apps you shipped are the evidence. Writing them up well takes time, so ClearHire keeps your history in a structured profile and builds each resume from it when the next application comes along."
+        },
+        {
+          "heading": "What does it check?",
+          "body": "Its tools range from bullet writing to ATS checks, and they’re free. A past employer can confirm the company, the job title and the dates, and the answer shows beside that line. Nothing is public until you publish a profile or a resume link."
+        },
+        {
+          "heading": "Where do I get it?",
+          "body": "ClearHire works on the web and on Android through Google Play, and its documentation is on a separate site."
+        }
+      ],
+      "facts": [
+        "clearhire-1",
+        "clearhire-2",
+        "clearhire-3",
+        "clearhire-4",
+        "clearhire-6",
+        "clearhire-8"
+      ]
+    },
+    "netcage": {
+      "title": "NetCage: take one Android app offline",
+      "intro": "NetCage is an Android app from Zaions that refuses Wi-Fi, mobile data or both to one app you choose, while the rest of the phone stays online.",
+      "sections": [
+        {
+          "heading": "How does that help when you test an app?",
+          "body": "An update check has to behave when the network doesn’t. Cut your own app off and watch what it does offline, or on mobile data only, while every other app keeps its connection."
+        },
+        {
+          "heading": "Can rules follow a schedule?",
+          "body": "Yes. Profiles group several apps and apply their rules on the days and at the times you choose, so a test setup can switch itself on."
+        },
+        {
+          "heading": "Where do I get it?",
+          "body": "NetCage has a website, and its documentation is on a separate site."
+        }
+      ],
+      "facts": [
+        "netcage-1",
+        "netcage-2",
+        "netcage-3"
+      ]
+    },
+    "habitforge": {
+      "title": "HabitForge: a habit you can see as a rope",
+      "intro": "HabitForge is a habit tracker from Zaions that shows consistency as a rope. Every check-in makes it thicker, and it frays at the point where you stopped.",
+      "sections": [
+        {
+          "heading": "What would an app team track?",
+          "body": "Shipping a little every day is a habit like any other, so track it in HabitForge and the rope shows how long the run has lasted and exactly where it broke."
+        },
+        {
+          "heading": "Can you do it with other people?",
+          "body": "Yes. There are friends, challenges and a leaderboard. You can leave the leaderboard whenever you like."
+        },
+        {
+          "heading": "Where do I get it?",
+          "body": "One account works on the web and on Android, which you can install from Google Play. The documentation has a separate site."
+        }
+      ],
+      "facts": [
+        "habitforge-1",
+        "habitforge-2",
+        "habitforge-3",
+        "habitforge-4"
+      ]
+    },
+    "empora": {
+      "title": "Empora: WooCommerce store modules in one plugin",
+      "intro": "Empora is a WordPress plugin from Zaions that puts WooCommerce store modules in one place, and the merchant decides which of them to switch on.",
+      "sections": [
+        {
+          "heading": "Who is it for?",
+          "body": "Plenty of app developers build shops for clients too. A shop that needs a handful of store features often ends up with a separate plugin for each. Empora keeps them in one. The shop runs only the modules the merchant turned on."
+        },
+        {
+          "heading": "What does the dashboard do?",
+          "body": "Empora’s web dashboard handles licenses, plus store connections for shops that want them. The plugin itself stays in WordPress, where the shop already lives."
+        },
+        {
+          "heading": "Where do I get it?",
+          "body": "Start on Empora’s website. The documentation is on its own site."
+        }
+      ],
+      "facts": [
+        "empora-1",
+        "empora-2",
+        "empora-3"
+      ]
+    },
+    "trizlink": {
+      "title": "Trizlink: short links you can repoint after a release",
+      "intro": "Trizlink is a link service from Zaions for short links, link-in-bio pages and click analytics.",
+      "sections": [
+        {
+          "heading": "Where would a release use one?",
+          "body": "In release notes, a changelog or anything already printed. You choose the slug, and when the page behind it moves, you change the destination and the link stays the same."
+        },
+        {
+          "heading": "What comes with it?",
+          "body": "A QR code on every link, the service’s own best-effort click count, and link-in-bio pages. You can draft social posts there too; publishing them isn’t switched on."
+        },
+        {
+          "heading": "Where do I get it?",
+          "body": "Trizlink is on the web at trizlink.com and on Android through Google Play. The documentation has a separate site."
+        }
+      ],
+      "facts": [
+        "trizlink-1",
+        "trizlink-2",
+        "trizlink-3",
+        "trizlink-4"
+      ]
+    },
+    "callvault": {
+      "title": "CallVault: the bug report that came in as a call",
+      "intro": "CallVault is an Android app from Zaions that records calls through the audio source the phone makes available. Recordings stay on the phone unless you turn on private cloud backup.",
+      "sections": [
+        {
+          "heading": "When does a recording help an app team?",
+          "body": "Some users would rather call than write. They describe what they tapped and what went wrong, and once the call ends, those details are easy to lose, which is exactly when you sit down to reproduce the bug. Saved calls keep their words."
+        },
+        {
+          "heading": "What can you do with a recording?",
+          "body": "Play it back, search the library, add notes and export it. All of it happens on the phone."
+        },
+        {
+          "heading": "Where do I get it?",
+          "body": "Start on CallVault’s website. Its documentation lives on a separate site."
+        }
+      ],
+      "facts": [
+        "callvault-1",
+        "callvault-2",
+        "callvault-3"
+      ]
+    },
+    "pregnancypal": {
+      "title": "PregnancyPal: a calm companion, week by week",
+      "intro": "PregnancyPal is a pregnancy tracker from Zaions. It follows each week with nutrition and exercise notes, beside a log for blood pressure, symptoms, kicks and visits.",
+      "sections": [
+        {
+          "heading": "What does each week bring?",
+          "body": "Nutrition and exercise notes for that week sit next to the log you keep, so what the week brings and what you recorded are in the same place when you open it. It’s meant to be a calm companion through every week."
+        },
+        {
+          "heading": "What can you take to an appointment?",
+          "body": "On the Plus and Family plans, a one-page doctor-visit report and a PDF record of what you logged."
+        },
+        {
+          "heading": "Where do I get it?",
+          "body": "PregnancyPal works on the web and on Android through Google Play. The documentation is on a separate site."
+        }
+      ],
+      "facts": [
+        "pregnancypal-1",
+        "pregnancypal-2",
+        "pregnancypal-3",
+        "pregnancypal-4"
+      ]
+    },
+    "tilawah": {
+      "title": "Tilawah: Quran lessons that pick up where you stopped",
+      "intro": "Tilawah is a Quran learning site from Zaions with recorded Tajweed and Tafseer lessons and live one-on-one recitation sessions.",
+      "sections": [
+        {
+          "heading": "How does it fit around a busy week?",
+          "body": "Study often happens in short sessions between other work; the recorded lessons are self-paced and track your progress, so each session starts where the last one ended. You never lose your place."
+        },
+        {
+          "heading": "Can I learn with a teacher?",
+          "body": "Yes. Live one-on-one recitation sessions are booked in your own timezone, so the time you pick is the time you meet, wherever the teacher happens to be."
+        },
+        {
+          "heading": "Where do I get it?",
+          "body": "Tilawah runs on its website, in the browser, so there’s nothing to install."
+        }
+      ],
+      "facts": [
+        "tilawah-1",
+        "tilawah-2",
+        "tilawah-3"
+      ]
+    },
+    "macleanup": {
+      "title": "macleanup: a Mac cleanup you can read before you run it",
+      "intro": "macleanup is a macOS cleanup tool from Zaions in 28 numbered sections. You can look at each section before you run it, and a dry run shows what would go without deleting anything.",
+      "sections": [
+        {
+          "heading": "What happens to the files?",
+          "body": "Sections that delete files ask first by default. Some move files to the Trash and some delete them for good, so check which kind you’re about to run."
+        },
+        {
+          "heading": "What does it clean?",
+          "body": "It works through the same section catalogue as linux-cleanup, adapted for macOS. You see the dry run before the real one."
+        },
+        {
+          "heading": "Where do I get it?",
+          "body": "macleanup has its own site, and the package is on npm. Start on the site."
+        }
+      ],
+      "facts": [
+        "macleanup-1",
+        "macleanup-2",
+        "macleanup-3",
+        "macleanup-4"
       ]
     },
     "linux-cleanup": {
@@ -374,111 +574,111 @@
         "linux-cleanup-4"
       ]
     },
-    "macleanup": {
-      "title": "macleanup: a Mac cleanup that leaves personal folders alone",
-      "intro": "macleanup is a macOS cleanup and maintenance tool from Zaions, safe by default. It refuses personal folders without exception and runs a real dry run before it removes anything.",
+    "waylock": {
+      "title": "Waylock: your stops in order, in Google Maps",
+      "intro": "Waylock is an Android route planner from Zaions for drivers and couriers. It puts your stops in order and opens them in Google Maps. It is in internal testing, with no public install yet.",
       "sections": [
         {
-          "heading": "Why is a refusal a feature?",
-          "body": "Some rules should hold even when someone is in a hurry. However urgent the release, Native Update won’t install a signed bundle whose signature fails to verify; macleanup holds personal folders to the same standard. The answer is always no."
+          "heading": "Why hand the route to Google Maps?",
+          "body": "Drivers already know Google Maps, so Waylock works out the order of the stops and leaves the driving directions to the map."
         },
         {
-          "heading": "What does it clean?",
-          "body": "It works through the same section catalogue as linux-cleanup, adapted for macOS. You see the dry run before the real one."
+          "heading": "What is planned next?",
+          "body": "A control that holds a chosen stop in place while the others are reordered around it. After a wrong turn, the plan is for the chosen route to stay on the map beside the option to return to it or take a new one."
         },
         {
           "heading": "Where do I get it?",
-          "body": "macleanup is on GitHub. The repository is the place to start."
+          "body": "You can’t install it yet. Its website says where the app stands, and the documentation is on a separate site."
         }
       ],
       "facts": [
-        "macleanup-1",
-        "macleanup-2",
-        "macleanup-3",
-        "macleanup-4"
+        "waylock-1",
+        "waylock-2",
+        "waylock-3"
       ]
     },
-    "netcage": {
-      "title": "NetCage: take one Android app offline",
-      "intro": "NetCage is an Android app from Zaions that refuses Wi-Fi, mobile data or both to one app you choose, while the rest of the phone stays online.",
+    "capacitor-auth-manager": {
+      "title": "Capacitor Auth Manager: Google sign-in in one call",
+      "intro": "Capacitor Auth Manager is a package from Zaions that gives a Capacitor app one Google sign-in call for the web, Android and iOS. It does not need Firebase as a dependency.",
       "sections": [
         {
-          "heading": "How does that help when you test an app?",
-          "body": "An update check has to behave when the network doesn’t. Cut your own app off and watch what it does offline, or on mobile data only, while every other app keeps its connection."
+          "heading": "Why does a narrow scope help?",
+          "body": "A sign-in plugin that promises every provider sends you to the fine print before you can trust it with the screen every user sees first. Version 4.x enables one provider, Google, so you know what you are adding."
         },
         {
-          "heading": "Can rules follow a schedule?",
-          "body": "Yes. Profiles group several apps and apply their rules on the days and at the times you choose, so a test setup can switch itself on."
+          "heading": "What stays out of your build?",
+          "body": "Firebase. An app that needs only Google sign-in doesn’t have to take on Firebase to get it, and the same call covers all three platforms."
         },
         {
           "heading": "Where do I get it?",
-          "body": "NetCage has a website, and its documentation is on a separate site."
+          "body": "Install it from npm. Its documentation has its own site."
         }
       ],
       "facts": [
-        "netcage-1",
-        "netcage-2",
-        "netcage-3"
+        "capacitor-auth-manager-1",
+        "capacitor-auth-manager-2",
+        "capacitor-auth-manager-3"
       ]
     },
-    "pregnancypal": {
-      "title": "PregnancyPal: a calm companion, week by week",
-      "intro": "PregnancyPal is a pregnancy tracker from Zaions. It follows each week with nutrition and exercise notes, beside a log for vitals, symptoms, mood and appointments.",
+    "eatthis": {
+      "title": "Eat This: food by nutrient, mood or time of day",
+      "intro": "Eat This is an app from Zaions that finds food by the nutrient you want, how you feel or the time of day, then shows how much of a nutrient one serving gives.",
       "sections": [
         {
-          "heading": "What does each week bring?",
-          "body": "Nutrition and exercise notes for that week sit next to the log you keep, so what the week brings and what you recorded are in the same place when you open it. It’s meant to be a calm companion through every week."
+          "heading": "Why is it on a site about releases?",
+          "body": "Release days run long. Lunch becomes whatever is nearest. Eat This starts from a smaller question: which food gives you the nutrient you’re after, and how much of it one serving holds."
         },
         {
-          "heading": "What can you take to an appointment?",
-          "body": "A PDF export of what you logged, laid out for your doctor to read."
+          "heading": "What else does it tell you?",
+          "body": "It points out a cheap pick, and it says when a question belongs with a doctor rather than an app."
         },
         {
           "heading": "Where do I get it?",
-          "body": "PregnancyPal works on the web and on Android through Google Play. The documentation is on a separate site."
+          "body": "Go to the Eat This website. The documentation has a site of its own."
         }
       ],
       "facts": [
-        "pregnancypal-1",
-        "pregnancypal-2",
-        "pregnancypal-3",
-        "pregnancypal-4"
+        "eatthis-1",
+        "eatthis-2",
+        "eatthis-3"
       ]
     },
-    "rentparty": {
-      "title": "RentParty: a property-trading game you can pause",
-      "intro": "RentParty is a property-trading game from Zaions that you can pause. When play resumes, every deed is where you left it.",
+    "slackvault": {
+      "title": "SlackVault: keep the Slack threads behind a release",
+      "intro": "SlackVault copies your team’s Slack messages, threads and reactions into a Firebase project the team owns, so you can still read why a release went out the way it did.",
       "sections": [
         {
-          "heading": "What if nobody is free to play?",
-          "body": "Play against CPU characters. When friends are around, open an online room for everyone, or pass one phone around the table and play together in the same room."
+          "heading": "How does the copying work?",
+          "body": "SlackVault syncs every 15 minutes while the browser is open, and after a gap it picks up what it missed on the next run. Every Slack permission it asks for is read-only, so it can’t post, edit or delete anything."
         },
         {
-          "heading": "Who keeps the money straight?",
-          "body": "The game does. It handles the bank for every player, so nobody at the table has to keep the books or check anyone’s sums."
+          "heading": "Can you get the messages out again?",
+          "body": "Yes. Export one channel or the whole archive as JSON, CSV, HTML or Markdown. You can also import an official Slack export, so older history sits beside the new copy."
         },
         {
           "heading": "Where do I get it?",
-          "body": "Play it on the web or install it on Android from Google Play, and pick up a paused game later. The documentation has its own site."
+          "body": "Start on the SlackVault website. There is one plan, it costs $0, and nobody counts seats. The documentation has its own site."
         }
       ],
       "facts": [
-        "rentparty-1",
-        "rentparty-2",
-        "rentparty-3"
+        "slackvault-1",
+        "slackvault-2",
+        "slackvault-3",
+        "slackvault-4",
+        "slackvault-5"
       ]
     },
     "smsapp": {
-      "title": "SMS App: texts sent from your own Android phones",
-      "intro": "SMS App is an Android app from Zaions for sending SMS at scale from your own Android devices: one message, a batch, or a schedule.",
+      "title": "SMS App: one text to your whole tester list",
+      "intro": "SMS App is an Android app from Zaions that sends one text to many Pakistani mobile numbers from your own phone, with a web dashboard beside it.",
       "sections": [
         {
           "heading": "How do the messages go out?",
-          "body": "You register Android phones and manage them as a volunteer pool, and when a message goes out, it leaves through one of those phones. The phones do the sending."
+          "body": "You build a job from your contacts, a CSV file or typed numbers, and nothing sends until you release it. The phone then leaves gaps between messages, and you can pause, resume or cancel the job."
         },
         {
           "heading": "When would an app team use it?",
-          "body": "When a message has to reach people by text, such as a group of testers, at a time you pick in advance, or as one batch right away."
+          "body": "When testers in Pakistan need to hear something today and nobody reads the email: the build is ready, the test has moved, or a release was stopped."
         },
         {
           "heading": "Where do I get it?",
@@ -488,7 +688,8 @@
       "facts": [
         "smsapp-1",
         "smsapp-2",
-        "smsapp-3"
+        "smsapp-3",
+        "smsapp-4"
       ]
     },
     "strata-storage": {
@@ -501,7 +702,7 @@
         },
         {
           "heading": "What does the one API cover?",
-          "body": "localStorage, IndexedDB and cookies in the browser, and native storage on iOS and Android, behind one interface. On a phone, values go to the Keychain on iOS and the Keystore on Android."
+          "body": "localStorage, IndexedDB and cookies in the browser, and native storage on iOS and Android, behind one interface. Secure values go to the Keychain on iOS and to encrypted preferences on Android."
         },
         {
           "heading": "Where do I get it?",
@@ -513,148 +714,6 @@
         "strata-storage-2",
         "strata-storage-3",
         "strata-storage-4"
-      ]
-    },
-    "tilawah": {
-      "title": "Tilawah: Quran lessons that pick up where you stopped",
-      "intro": "Tilawah is a Quran learning site from Zaions with recorded Tajweed and Tafseer lessons and live one-on-one recitation sessions.",
-      "sections": [
-        {
-          "heading": "How does it fit around a busy week?",
-          "body": "Study often happens in short sessions between other work; the recorded lessons are self-paced and track your progress, so each session starts where the last one ended. You never lose your place."
-        },
-        {
-          "heading": "Can I learn with a teacher?",
-          "body": "Yes. Live one-on-one recitation sessions are booked in your own timezone, so the time you pick is the time you meet, wherever the teacher happens to be."
-        },
-        {
-          "heading": "Where do I get it?",
-          "body": "Tilawah runs on its website, in the browser, so there’s nothing to install."
-        }
-      ],
-      "facts": [
-        "tilawah-1",
-        "tilawah-2",
-        "tilawah-3"
-      ]
-    },
-    "trizlink": {
-      "title": "Trizlink: branded short links that count their clicks",
-      "intro": "Trizlink is a link service from Zaions for branded short links, link-in-bio pages and click analytics.",
-      "sections": [
-        {
-          "heading": "Where would a release use one?",
-          "body": "Release notes, store descriptions and changelogs all carry links. Put a short link with your own slug in each of them, and the click counts show how many people came through from each place. A branded link also looks like it comes from you, which helps when people decide whether to tap it."
-        },
-        {
-          "heading": "What comes with it?",
-          "body": "Custom slugs, custom domains, link-in-bio pages and more than 50 built-in utilities. All of it is one service."
-        },
-        {
-          "heading": "Where do I get it?",
-          "body": "Trizlink is on the web at trizlink.com and on Android through Google Play. The documentation has a separate site."
-        }
-      ],
-      "facts": [
-        "trizlink-1",
-        "trizlink-2",
-        "trizlink-3",
-        "trizlink-4"
-      ]
-    },
-    "video-controls-plus": {
-      "title": "Video Controls Plus: slow a screen recording to 0.1×",
-      "intro": "Video Controls Plus is a browser extension from Zaions for any HTML5 video, with speeds from 0.1× to 16×, an A–B loop and frame-by-frame stepping.",
-      "sections": [
-        {
-          "heading": "How does it help with bug reports?",
-          "body": "Users send screen recordings. The broken moment is often over in a blink. Loop it between A and B, slow it down and step through it. Then take a screenshot with a timestamped note for the ticket."
-        },
-        {
-          "heading": "What else can it do?",
-          "body": "It boosts audio to 400% and adds filters and color correction. There are more than 40 keyboard shortcuts."
-        },
-        {
-          "heading": "Where do I get it?",
-          "body": "Install it from the Chrome Web Store. The website and the documentation each have their own address."
-        }
-      ],
-      "facts": [
-        "video-controls-plus-1",
-        "video-controls-plus-2",
-        "video-controls-plus-3",
-        "video-controls-plus-4"
-      ]
-    },
-    "waylock": {
-      "title": "Waylock: hold the stops that can’t move",
-      "intro": "Waylock is an Android app from Zaions that adds a planning layer over Google Maps for drivers and couriers.",
-      "sections": [
-        {
-          "heading": "Why a layer over Google Maps?",
-          "body": "Drivers already know Google Maps, so Waylock leaves it as it is and adds the planning on top: you hold the stops that can’t move and the rest are put in order around them. The fixed stops stay fixed."
-        },
-        {
-          "heading": "What happens after a wrong turn?",
-          "body": "The route you chose stays on screen, beside the choice to return to it or take a new route. Nothing about your plan is lost to one missed exit."
-        },
-        {
-          "heading": "Where do I get it?",
-          "body": "Waylock has a website. The documentation is on a separate site."
-        }
-      ],
-      "facts": [
-        "waylock-1",
-        "waylock-2",
-        "waylock-3"
-      ]
-    },
-    "windowsweep": {
-      "title": "windowsweep: a Windows cleanup that names every path",
-      "intro": "windowsweep is a Windows cleanup tool from Zaions. It runs as npx windowsweep in a terminal or as a desktop app, and it names every path before it touches one.",
-      "sections": [
-        {
-          "heading": "Terminal or window?",
-          "body": "Whichever suits the machine. The command line needs no install, which helps on a build box. On a laptop, the desktop app does the same job. Both name every path and run the dry run first."
-        },
-        {
-          "heading": "What happens before anything is deleted?",
-          "body": "It works through 30 sections and runs a real dry run first, then lets you choose personal files row by row; it makes no network calls at any point."
-        },
-        {
-          "heading": "Where do I get it?",
-          "body": "Start on the windowsweep website."
-        }
-      ],
-      "facts": [
-        "windowsweep-1",
-        "windowsweep-2",
-        "windowsweep-3",
-        "windowsweep-4"
-      ]
-    },
-    "ztools": {
-      "title": "ZTools: developer utilities that stay in your browser",
-      "intro": "ZTools is a toolbox of developer and creator utilities from Zaions, with formatters, converters, encoders and generators in one place that run in your browser.",
-      "sections": [
-        {
-          "heading": "Why does it matter that nothing is uploaded?",
-          "body": "Release payloads and config files often hold things you wouldn’t paste into an unknown website, so ZTools runs every utility in the browser and the file you’re inspecting stays on your machine."
-        },
-        {
-          "heading": "Does it work offline?",
-          "body": "Yes. It works offline. It’s also searchable, and dark mode comes first."
-        },
-        {
-          "heading": "Where do I get it?",
-          "body": "Open it on the web at ztools.zaions.com, install it on Android from Google Play, or add it from the Chrome Web Store. The documentation has its own site."
-        }
-      ],
-      "facts": [
-        "ztools-1",
-        "ztools-2",
-        "ztools-3",
-        "ztools-4"
       ]
     }
   }

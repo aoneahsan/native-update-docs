@@ -4,7 +4,7 @@ title: ホワイトラベル環境の設定
 description: お支払いから利用者の最初のリリースまで。ライセンスメール、ドメインとDNS、ブランド設定、デプロイ、ライセンスファイルの手順。
 keywords: [ホワイトラベルの設定, Native Updateのデプロイ, 独自ドメインのOTAサーバー, ホワイトラベルの導入]
 last_update:
-  date: 2026-11-13
+  date: 2026-12-20
   author: Native Update team
 ---
 
@@ -17,3 +17,10 @@ last_update:
 5. **利用者が開始。** 利用者は`native-update`をインストールし、`serverUrl`にお客様の更新用ドメインを指定して、最初の署名付きバンドルをアップロードします。[クイックスタート](../getting-started/quick-start.md)の手順は、当社のサーバーをお客様のサーバーに置き換える以外は同じです。
 
 付属する更新期間はお支払いの日から数えます。環境が稼働を始めた日からではありません。
+
+## お客様を招待する前の確認
+
+1. 両方のドメインでライセンスファイルを開き、[検証](./verify.md)します。
+2. [`keys generate`](../reference/cli/keys-generate.md) で鍵ペアを作ります。秘密鍵はリリースに署名する人が保管し、お客様の環境には必要ありません。
+3. 専用のチャンネルでテスト用アプリにリリースを一つ送り、[`bundle verify`](../reference/cli/bundle-verify.md) で確かめます。
+4. 一度[元に戻して](../how-to/roll-back-bundle.md)、サポート担当の方に流れを見ておいてもらいます。

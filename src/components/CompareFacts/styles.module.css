@@ -10,3 +10,8 @@
   .facts table { min-width: 0; font-size: 0.875rem; }
   .checked { font-size: 0.875rem; }
 }
+
+.short { margin: 0 0 1.5rem; }
+.short > div { padding: 0.625rem 0; border-top: 1px solid var(--ifm-color-emphasis-300); }
+.short dt { font-weight: 600; }
+.short dd { margin-inline-start: 0; color: var(--ifm-color-emphasis-800); }

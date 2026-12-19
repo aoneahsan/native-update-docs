@@ -1,0 +1,9 @@
+.related { margin-top: 2.5rem; padding-top: 1.25rem; border-top: 1px solid var(--ifm-color-emphasis-300); }
+.title { margin: 0 0 0.5rem; font-weight: 700; }
+.list { display: grid; gap: 0.25rem 2rem; margin: 0; padding: 0; list-style: none; }
+.list a { display: inline-flex; align-items: center; min-height: 2.75rem; }
+
+@media (min-width: 48rem) {
+  .list { grid-template-columns: 1fr 1fr; }
+  .list a { min-height: 2rem; }
+}

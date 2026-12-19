@@ -4,7 +4,7 @@ title: "تعارف"
 description: "native-update، Capacitor پلگ اِن ہے جو ایپ دوبارہ بنائے یا اسٹور میں جمع کرائے بغیر موبائل ایپس کو JavaScript بنڈل کی OTA اپ ڈیٹس، اسٹور اپ ڈیٹ prompts اور native review prompts دیتا ہے۔"
 keywords: [capacitor, native-update, OTA, live updates, hot reload, app updates, in-app updates, app review, code-push alternative]
 last_update:
-  date: 2026-12-08
+  date: 2026-12-20
   author: Native Update team
 ---
 
@@ -14,7 +14,7 @@ last_update:
 
 پیکیج npm پر [`native-update`](https://www.npmjs.com/package/native-update) کے نام سے ہے، اور Native Update کی ٹیم اسے بناتی اور سنبھالتی ہے۔ 4.1.2 سے یہ ملکیتی Native Update License کے تحت جاری ہوتا ہے؛ پرانے ورژن اپنے اشاعت کے وقت کے لائسنس پر رہتے ہیں۔
 
-Capacitor استعمال نہیں کرتے؟ یہی اکاؤنٹ، پلان اور ڈیش بورڈ [React Native SDK](/frameworks/react-native)، [Flutter SDK](/frameworks/flutter) اور [مقامی Android SDK](/frameworks/native-android) کے لیے بھی ہیں۔ فی الحال یہ Android پر چلتے ہیں؛ ان کا iOS حصہ تیار نہیں۔
+Capacitor استعمال نہیں کرتے؟ یہی اکاؤنٹ، پلان اور ڈیش بورڈ [React Native SDK](/frameworks/react-native)، [Flutter SDK](/frameworks/flutter) اور [Android](/frameworks/native-android) اور [iOS](/frameworks/native-ios) کے مقامی SDK کے لیے بھی ہیں۔ ہر گائیڈ بتاتی ہے کہ کس پلیٹ فارم پر کیا اپ ڈیٹ ہوتا ہے۔
 
 ## یہ کیا کرتا ہے
 

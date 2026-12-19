@@ -123,10 +123,10 @@
     "message": "Contact"
   },
   "home.meta.title": {
-    "message": "Documentation Native Update — Mises à jour OTA et intégrées pour Capacitor, React Native, Flutter et Android"
+    "message": "Mettre à jour Capacitor, React Native et Flutter"
   },
   "home.meta.description": {
-    "message": "Documentation Native Update : mises à jour OTA, invitations à mettre à jour depuis les stores et demandes d’avis pour Capacitor, ainsi que pour React Native, Flutter et Android natif sur Android."
+    "message": "Installez Native Update, signez une version, envoyez-la aux téléphones et revenez en arrière si besoin. Guides Capacitor, React Native, Flutter, Android et iOS, avec la référence du SDK et de la CLI."
   },
   "docs.compare.checked": {
     "message": "Vérifié le {date}"
@@ -1061,5 +1061,176 @@
   },
   "docs.compare.note.capawesome-app-update-review.plugins": {
     "message": "MIT sur npm ; ces deux modules ne comprennent pas de service de mises à jour en direct"
+  },
+  "home.intro.title": {
+    "message": "Ce que fait Native Update"
+  },
+  "home.intro.what": {
+    "message": "Native Update modifie une application déjà installée sur les téléphones. Vous publiez une version signée. L’application la télécharge, vérifie la signature avec la clé que vous y avez placée et la lance à la prochaine ouverture. Aucune validation de la boutique entre les deux, tant que le changement fait partie de ceux que ses règles permettent de livrer ainsi."
+  },
+  "home.intro.stacks": {
+    "message": "Ce qui peut voyager dépend de votre technologie. Une application Capacitor remplace tout son bundle web, une application React Native son JavaScript. Les applications Flutter et natives Android ou iOS remplacent les fichiers qu’elles lisent, comme les images, la configuration et les textes. Le nouveau code natif passe toujours par la boutique, et chaque guide indique où se trouve cette limite."
+  },
+  "home.intro.service": {
+    "message": "Le même paquet peut demander une mise à jour en boutique ou un avis, et chercher une version quand l’application est fermée. Utilisez-le avec notre service hébergé, son tableau de bord, ses canaux et ses déploiements progressifs, ou avec votre propre serveur s’il suit l’API documentée."
+  },
+  "home.intro.links": {
+    "message": "Le {home} montre le tableau de bord en action, la {plans} donne les limites et les prix, et la {apps} réunit tous les SDK. Cette documentation couvre la version 5."
+  },
+  "home.intro.links.home": {
+    "message": "site du produit"
+  },
+  "home.intro.links.plans": {
+    "message": "page des offres"
+  },
+  "home.intro.links.apps": {
+    "message": "page de téléchargement"
+  },
+  "home.start.title": {
+    "message": "Commencer ici"
+  },
+  "home.start.install.title": {
+    "message": "Installer le paquet"
+  },
+  "home.start.install.body": {
+    "message": "Ajoutez-le à une application Capacitor, synchronisez les projets natifs et appelez initialize() une fois au démarrage."
+  },
+  "home.start.keys.title": {
+    "message": "Créer une clé de signature"
+  },
+  "home.start.keys.body": {
+    "message": "Une commande écrit la paire. La clé publique va dans l’application, la clé privée reste chez vous."
+  },
+  "home.start.first.title": {
+    "message": "Envoyer une première mise à jour"
+  },
+  "home.start.first.body": {
+    "message": "Changez une ligne de texte, compilez, signez, envoyez, et regardez-la arriver sur un téléphone."
+  },
+  "home.start.rollback.title": {
+    "message": "S’entraîner au retour arrière"
+  },
+  "home.start.rollback.body": {
+    "message": "Retirez cette version une fois, pendant que rien n’est en jeu, pour connaître les étapes."
+  },
+  "home.start.ci.title": {
+    "message": "Passer par la CI"
+  },
+  "home.start.ci.body": {
+    "message": "Laissez votre build signer et publier chaque version, avec les clés gardées comme secrets."
+  },
+  "home.guides.title": {
+    "message": "Guides les plus lus"
+  },
+  "home.guide.reactNative": {
+    "message": "Chargez un bundle JavaScript signé avant le démarrage de React, sur Android et iOS."
+  },
+  "home.guide.flutter": {
+    "message": "Mettez à jour les fichiers que lit votre application, et quand le code Dart peut voyager aussi."
+  },
+  "home.guide.android.title": {
+    "message": "Android natif"
+  },
+  "home.guide.android": {
+    "message": "La bibliothèque Kotlin pour les applications sans framework multiplateforme."
+  },
+  "home.guide.ios.title": {
+    "message": "iOS natif"
+  },
+  "home.guide.ios": {
+    "message": "Le paquet Swift pour les applications UIKit et SwiftUI."
+  },
+  "home.guide.reference.title": {
+    "message": "Référence du SDK et de la CLI"
+  },
+  "home.guide.reference": {
+    "message": "Chaque méthode, type, événement, réglage et commande, dans une seule liste."
+  },
+  "home.guide.channels.title": {
+    "message": "Canaux"
+  },
+  "home.guide.channels": {
+    "message": "Donnez une version aux testeurs avant tout le monde."
+  },
+  "home.guide.rotate.title": {
+    "message": "Changer de clé de signature"
+  },
+  "home.guide.rotate": {
+    "message": "Remplacez une clé sans perdre les applications déjà installées."
+  },
+  "home.guide.codepush.title": {
+    "message": "Quitter CodePush"
+  },
+  "home.guide.codepush": {
+    "message": "Quel appel remplace lequel, et ce qui change au passage."
+  },
+  "home.guide.server.title": {
+    "message": "Votre propre serveur"
+  },
+  "home.guide.server": {
+    "message": "Un petit serveur Express qui répond aux appels du paquet."
+  },
+  "home.guide.trouble.title": {
+    "message": "Dépannage"
+  },
+  "home.guide.trouble": {
+    "message": "Une mise à jour qui n’arrive pas, une signature refusée, et où regarder."
+  },
+  "home.features.title": {
+    "message": "Ce que couvre cette documentation"
+  },
+  "home.faq.title": {
+    "message": "Les premières questions que l’on pose"
+  },
+  "home.faq.store.q": {
+    "message": "Faut-il encore publier en boutique ?"
+  },
+  "home.faq.store.a": {
+    "message": "Oui, pour le code natif : un nouveau plugin, une nouvelle autorisation ou un changement en Kotlin ou Swift. Les bundles web, les bundles JavaScript et les fichiers lus par l’application peuvent partir sans cela."
+  },
+  "home.faq.broken.q": {
+    "message": "Et si une mise à jour casse mon application ?"
+  },
+  "home.faq.broken.a": {
+    "message": "Votre application appelle notifyAppReady() une fois démarrée. Un bundle qui ne fait jamais cet appel est abandonné après deux démarrages à froid, et l’application revient au dernier qui fonctionnait."
+  },
+  "home.faq.ios.q": {
+    "message": "Est-ce que cela marche sur iOS ?"
+  },
+  "home.faq.ios.a": {
+    "message": "Oui. Les applications Capacitor et React Native mettent à jour leur bundle sur iOS, et les applications Flutter et iOS natives les fichiers qu’elles lisent. Les mises à jour de code Dart concernent seulement les applications Android distribuées hors de Google Play."
+  },
+  "home.faq.server.q": {
+    "message": "Puis-je gérer le serveur moi-même ?"
+  },
+  "home.faq.server.a": {
+    "message": "Oui. Le paquet parle à tout serveur qui respecte le contrat d’API de cette documentation. Le tableau de bord et les déploiements progressifs font partie du service hébergé."
+  },
+  "home.faq.cost.q": {
+    "message": "Combien coûte un essai ?"
+  },
+  "home.faq.cost.a": {
+    "message": "Rien. L’offre gratuite couvre {apps} applications et {mau} utilisateurs actifs par mois. Les offres payantes relèvent ces limites, et Team ajoute des places."
+  },
+  "home.updated": {
+    "message": "Page mise à jour le {date}"
+  },
+  "docs.related.title": {
+    "message": "Pages liées"
+  },
+  "docs.compare.sum.title": {
+    "message": "En bref"
+  },
+  "docs.compare.sum.both": {
+    "message": "Les deux ont"
+  },
+  "docs.compare.sum.ours": {
+    "message": "Native Update l’a, {name} indique que non"
+  },
+  "docs.compare.sum.theirs": {
+    "message": "{name} l’a, Native Update en partie"
+  },
+  "docs.compare.sum.price": {
+    "message": "Prix mensuel payant le plus bas affiché"
   }
 }

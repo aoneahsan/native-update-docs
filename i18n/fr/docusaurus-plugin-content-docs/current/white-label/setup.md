@@ -4,7 +4,7 @@ title: Mettre en place un déploiement en marque blanche
 description: "Du paiement à la première version publiée par vos clients : licence, domaines, DNS, identité visuelle et déploiement."
 keywords: [marque blanche configuration, déploiement Native Update, domaine OTA personnalisé, licence marque blanche]
 last_update:
-  date: 2026-11-13
+  date: 2026-12-20
   author: Native Update team
 ---
 
@@ -17,3 +17,10 @@ last_update:
 5. **Vos clients publient leur première version.** Ils installent `native-update`, règlent `serverUrl` sur votre domaine de mises à jour et téléversent leur premier bundle signé. Le [guide de démarrage](../getting-started/quick-start.md) s’applique, en remplaçant notre serveur par le vôtre.
 
 La période de mises à jour incluse commence le jour du paiement, et non celui de la mise en ligne du déploiement.
+
+## À vérifier avant d’inviter vos clients
+
+1. Ouvrez le fichier de licence sur les deux domaines et [vérifiez-le](./verify.md).
+2. Créez une paire de clés avec [`keys generate`](../reference/cli/keys-generate.md). La clé privée reste chez la personne qui signe les versions ; votre déploiement n’en a pas besoin.
+3. Envoyez une version à une application de test, sur un canal à part, et contrôlez-la avec [`bundle verify`](../reference/cli/bundle-verify.md).
+4. [Revenez en arrière](../how-to/roll-back-bundle.md) une fois, pour que votre équipe de support l’ait déjà vu.

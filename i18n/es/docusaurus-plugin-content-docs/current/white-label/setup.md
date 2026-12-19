@@ -4,7 +4,7 @@ title: Configurar una instalación de marca blanca
 description: "Pasos desde el pago hasta la primera versión de sus clientes: licencia, dominios, DNS, marca y despliegue."
 keywords: [configurar marca blanca, desplegar native update, dominio propio para OTA]
 last_update:
-  date: 2026-12-02
+  date: 2026-12-20
   author: Equipo de Native Update
 ---
 
@@ -17,3 +17,10 @@ last_update:
 5. **Sus clientes empiezan.** Instalan `native-update`, apuntan `serverUrl` a su dominio de actualizaciones y suben su primer paquete firmado. El [inicio rápido](../getting-started/quick-start.md) se sigue igual, usando su servidor en lugar del nuestro.
 
 Los meses de actualizaciones incluidos se cuentan desde el día del pago, no desde la fecha de puesta en marcha.
+
+## Compruébelo antes de invitar a sus clientes
+
+1. Abra el archivo de licencia en ambos dominios y [verifíquelo](./verify.md).
+2. Cree un par de claves con [`keys generate`](../reference/cli/keys-generate.md). La clave privada se queda con quien firma las versiones; su despliegue no la necesita.
+3. Envíe una versión a una aplicación de prueba, en un canal propio, y compruébela con [`bundle verify`](../reference/cli/bundle-verify.md).
+4. [Reviértala](../how-to/roll-back-bundle.md) una vez, para que su equipo de soporte ya lo haya visto.

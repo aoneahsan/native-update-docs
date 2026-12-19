@@ -123,10 +123,10 @@
     "message": "Контакты"
   },
   "home.meta.title": {
-    "message": "Документация Native Update — OTA-обновления и обновления через магазин"
+    "message": "Обновления Capacitor, React Native и Flutter"
   },
   "home.meta.description": {
-    "message": "Документация Native Update: OTA-обновления, запросы на обновление через магазин и оценку в приложениях Capacitor, а также в приложениях React Native, Flutter и нативных Android-приложениях на Android."
+    "message": "Установите Native Update, подпишите релиз, отправьте его на телефоны и при необходимости откатите. Руководства для Capacitor, React Native, Flutter, Android и iOS, справочник SDK и CLI."
   },
   "docs.compare.checked": {
     "message": "Последняя проверка: {date}"
@@ -1061,5 +1061,176 @@
   },
   "docs.compare.note.capawesome-app-update-review.plugins": {
     "message": "MIT на npm; эти два пакета не предоставляют сервис живых обновлений"
+  },
+  "home.intro.title": {
+    "message": "Что делает Native Update"
+  },
+  "home.intro.what": {
+    "message": "Native Update меняет приложение, которое уже стоит на телефонах. Вы публикуете подписанный релиз. Приложение скачивает его, проверяет подпись ключом, который вы в него встроили, и запускает при следующем открытии. Проверки магазина между этими шагами нет, если правила магазина разрешают доставлять такое изменение этим путём."
+  },
+  "home.intro.stacks": {
+    "message": "Что можно отправить, зависит от вашей платформы. Приложение на Capacitor заменяет весь веб-бандл, приложение на React Native — свой JavaScript. Приложения на Flutter и нативные приложения Android и iOS заменяют файлы, которые они читают: изображения, конфигурацию, тексты. Новый нативный код всегда выходит через магазин, и каждое руководство говорит, где проходит эта граница."
+  },
+  "home.intro.service": {
+    "message": "Тот же пакет может попросить обновиться из магазина или оставить отзыв и искать релиз при закрытом приложении. Используйте его с нашим сервисом, где есть панель, каналы и постепенная раскатка, или со своим сервером, который следует описанному здесь API."
+  },
+  "home.intro.links": {
+    "message": "{home} показывает панель в работе, {plans} перечисляет лимиты и цены, а {apps} собирает все SDK в одном месте. Эта документация относится к версии 5."
+  },
+  "home.intro.links.home": {
+    "message": "Сайт продукта"
+  },
+  "home.intro.links.plans": {
+    "message": "страница тарифов"
+  },
+  "home.intro.links.apps": {
+    "message": "страница загрузки"
+  },
+  "home.start.title": {
+    "message": "Начните отсюда"
+  },
+  "home.start.install.title": {
+    "message": "Установите пакет"
+  },
+  "home.start.install.body": {
+    "message": "Добавьте его в приложение на Capacitor, синхронизируйте нативные проекты и один раз вызовите initialize() при запуске."
+  },
+  "home.start.keys.title": {
+    "message": "Создайте ключ подписи"
+  },
+  "home.start.keys.body": {
+    "message": "Одна команда записывает пару. Открытый ключ идёт в приложение, закрытый остаётся у вас."
+  },
+  "home.start.first.title": {
+    "message": "Отправьте первое обновление"
+  },
+  "home.start.first.body": {
+    "message": "Измените строку текста, соберите, подпишите, загрузите и посмотрите, как она появится на телефоне."
+  },
+  "home.start.rollback.title": {
+    "message": "Потренируйтесь в откате"
+  },
+  "home.start.rollback.body": {
+    "message": "Отзовите этот релиз один раз, пока ничего не поставлено на карту, чтобы знать порядок действий."
+  },
+  "home.start.ci.title": {
+    "message": "Перенесите в CI"
+  },
+  "home.start.ci.body": {
+    "message": "Пусть сборка подписывает и публикует каждый релиз, а ключи хранятся как секреты."
+  },
+  "home.guides.title": {
+    "message": "Популярные руководства"
+  },
+  "home.guide.reactNative": {
+    "message": "Загрузка подписанного бандла JavaScript до запуска React, на Android и iOS."
+  },
+  "home.guide.flutter": {
+    "message": "Обновление файлов, которые читает приложение, и когда можно отправить и код Dart."
+  },
+  "home.guide.android.title": {
+    "message": "Нативный Android"
+  },
+  "home.guide.android": {
+    "message": "Библиотека на Kotlin для приложений без кроссплатформенного фреймворка."
+  },
+  "home.guide.ios.title": {
+    "message": "Нативный iOS"
+  },
+  "home.guide.ios": {
+    "message": "Пакет Swift для приложений на UIKit и SwiftUI."
+  },
+  "home.guide.reference.title": {
+    "message": "Справочник SDK и CLI"
+  },
+  "home.guide.reference": {
+    "message": "Все методы, типы, события, настройки и команды одним списком."
+  },
+  "home.guide.channels.title": {
+    "message": "Каналы"
+  },
+  "home.guide.channels": {
+    "message": "Дайте релиз тестировщикам раньше, чем всем остальным."
+  },
+  "home.guide.rotate.title": {
+    "message": "Смена ключа подписи"
+  },
+  "home.guide.rotate": {
+    "message": "Замените ключ, не потеряв уже установленные приложения."
+  },
+  "home.guide.codepush.title": {
+    "message": "Уход с CodePush"
+  },
+  "home.guide.codepush": {
+    "message": "Какой вызов заменяет какой и что меняется при переходе."
+  },
+  "home.guide.server.title": {
+    "message": "Свой сервер"
+  },
+  "home.guide.server": {
+    "message": "Небольшой сервер на Express, который отвечает на запросы пакета."
+  },
+  "home.guide.trouble.title": {
+    "message": "Решение проблем"
+  },
+  "home.guide.trouble": {
+    "message": "Обновление не приходит, подпись не проходит: куда смотреть."
+  },
+  "home.features.title": {
+    "message": "О чём эта документация"
+  },
+  "home.faq.title": {
+    "message": "Что спрашивают первым делом"
+  },
+  "home.faq.store.q": {
+    "message": "Нужны ли по-прежнему релизы в магазине?"
+  },
+  "home.faq.store.a": {
+    "message": "Да, для нативного кода: новый плагин, новое разрешение, правка в Kotlin или Swift. Веб-бандлы, бандлы JavaScript и файлы, которые читает приложение, могут выходить без него."
+  },
+  "home.faq.broken.q": {
+    "message": "Что, если обновление сломает приложение?"
+  },
+  "home.faq.broken.a": {
+    "message": "После запуска приложение вызывает notifyAppReady(). Бандл, который ни разу не сделал этот вызов, отбрасывается после двух холодных запусков, и приложение возвращается к последнему рабочему."
+  },
+  "home.faq.ios.q": {
+    "message": "Работает ли это на iOS?"
+  },
+  "home.faq.ios.a": {
+    "message": "Да. Приложения на Capacitor и React Native обновляют свой бандл на iOS, а приложения на Flutter и нативные приложения iOS — файлы, которые они читают. Обновления кода Dart доступны только приложениям Android, которые распространяются вне Google Play."
+  },
+  "home.faq.server.q": {
+    "message": "Можно ли держать сервер самому?"
+  },
+  "home.faq.server.a": {
+    "message": "Да. Пакет общается с любым сервером, который соблюдает контракт API из этой документации. Панель и постепенная раскатка относятся к нашему сервису."
+  },
+  "home.faq.cost.q": {
+    "message": "Сколько стоит попробовать?"
+  },
+  "home.faq.cost.a": {
+    "message": "Нисколько. Бесплатный тариф рассчитан на {apps} приложений и {mau} активных пользователей в месяц. Платные тарифы поднимают эти лимиты, а Team добавляет места."
+  },
+  "home.updated": {
+    "message": "Страница обновлена: {date}"
+  },
+  "docs.related.title": {
+    "message": "Связанные страницы"
+  },
+  "docs.compare.sum.title": {
+    "message": "Коротко"
+  },
+  "docs.compare.sum.both": {
+    "message": "Есть у обоих"
+  },
+  "docs.compare.sum.ours": {
+    "message": "Есть у Native Update, у {name} указано «нет»"
+  },
+  "docs.compare.sum.theirs": {
+    "message": "Есть у {name}, у Native Update частично"
+  },
+  "docs.compare.sum.price": {
+    "message": "Самая низкая указанная платная цена за месяц"
   }
 }

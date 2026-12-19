@@ -4,7 +4,7 @@ title: White-label deploy की तैयारी
 description: भुगतान से ग्राहकों की पहली रिलीज़ तक के चरण—लाइसेंस ईमेल, डोमेन, DNS, ब्रांडिंग, deploy और लाइसेंस फ़ाइल।
 keywords: [white label setup, native update deployment, custom domain ota server, white label onboarding]
 last_update:
-  date: 2026-11-13
+  date: 2026-12-20
   author: Native Update टीम
 ---
 
@@ -17,3 +17,10 @@ last_update:
 5. **आपके ग्राहक शुरू करते हैं।** वे `native-update` इंस्टॉल करते हैं, `serverUrl` में आपका अपडेट डोमेन देते हैं और पहला हस्ताक्षरित बंडल भेजते हैं। [त्वरित शुरुआत](../getting-started/quick-start.md) वैसे ही लागू होती है; हमारे सर्वर की जगह आपका सर्वर होगा।
 
 शामिल अपडेट महीनों की गिनती भुगतान वाले दिन से होती है, deploy चालू होने वाले दिन से नहीं।
+
+## ग्राहकों को बुलाने से पहले जाँच लें
+
+1. दोनों डोमेन पर लाइसेंस फ़ाइल खोलें और [उसे सत्यापित करें](./verify.md)।
+2. [`keys generate`](../reference/cli/keys-generate.md) से कुंजियों की जोड़ी बनाएँ। निजी कुंजी उसी के पास रहती है जो रिलीज़ साइन करता है; आपकी तैनाती को उसकी ज़रूरत नहीं।
+3. एक टेस्ट ऐप को अलग चैनल पर एक रिलीज़ भेजें और [`bundle verify`](../reference/cli/bundle-verify.md) से जाँचें।
+4. उसे एक बार [वापस लें](../how-to/roll-back-bundle.md), ताकि आपकी सपोर्ट टीम यह होते देख चुकी हो।
