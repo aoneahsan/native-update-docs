@@ -168,6 +168,12 @@ html:is([lang='ar'], [lang='ur']) {
   --nu-measure: min(38rem, 26em);
 }
 
+/* Code keeps its own left-to-right order inside an Arabic or Urdu sentence. Without this, `register()` shows its
+   brackets on the wrong side. No `direction` here: the right-to-left build flips that property back. */
+[dir='rtl'] :where(code, kbd, samp) {
+  unicode-bidi: plaintext;
+}
+
 /* Doc prose keeps the reading measure; tables, code and images keep the whole column. A list item holding a code block
    or a table keeps the column for them, and its words sit in their own paragraph, which keeps the measure. */
 .markdown :where(p, li:not(:has(pre, table)), dd, blockquote) {

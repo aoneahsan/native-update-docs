@@ -17,7 +17,7 @@ mdx:
 
 ### 修正
 
-- **iOS：iOS がアプリを再起動した後も、バックグラウンド確認が動作します。** 設定、サーバー URL、キーを端末に保存するため、先に Web コードを実行しなくても確認できます。AppDelegate に `NativeUpdateBackgroundTask.register()` を追加してください。
+- **iOS：システムがアプリを再起動した後も、バックグラウンド確認が動作します。** 設定、サーバー URL、キーを端末に保存するため、先に Web コードを実行しなくても確認できます。AppDelegate に `NativeUpdateBackgroundTask.register()` を追加してください。
 - **iOS と Android：ロールバックしたリリースは、その端末に再び提供されません。** 修正したビルドは通常どおり提供されます。
 - **iOS：バックグラウンドモードは `fetch` です。** 以前のガイドには、Apple に存在しないモードが記載されていました。`Info.plist` を確認してください。
 

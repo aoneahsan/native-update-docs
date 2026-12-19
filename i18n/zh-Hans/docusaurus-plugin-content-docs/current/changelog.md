@@ -14,7 +14,7 @@ mdx:
 
 ### 修复
 
-- **iOS：iOS 重新启动应用后，后台检查仍可运行。** 设置、服务器 URL 和密钥保存在设备上，检查不再需要先运行 Web 代码。请在 AppDelegate 中添加 `NativeUpdateBackgroundTask.register()`。
+- **iOS：系统重新启动应用后，后台检查仍可运行。** 设置、服务器 URL 和密钥保存在设备上，检查不再需要先运行 Web 代码。请在 AppDelegate 中添加 `NativeUpdateBackgroundTask.register()`。
 - **iOS 和 Android：已回滚的版本不会再提供给该设备。** 修正后的构建照常提供。
 - **iOS：后台模式是 `fetch`。** 较早的指南写了一个 Apple 并不存在的模式。请检查您的 `Info.plist`。
 
