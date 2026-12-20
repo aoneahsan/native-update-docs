@@ -5,13 +5,13 @@ been seen live.
 
 ## 2026-12-20: comparison guides, rival facts read again
 
-State: pending deploy. `yarn typecheck` passes; no build was run in this pass.
+State: live 2026-12-20. `yarn typecheck` passes; no build was run in this pass.
 
 | Item | Change | Where | Live proof |
 |---|---|---|---|
-| Rival rows dated 2026-11-07 and 2026-12-04 | All 15 rivals read again on their own pages; every price and feature row carries 2026-12-20 | `src/data/competitors.json` (written by `yarn sync:compare`) | pending deploy |
-| Shorebird plan notes out of date | Pro: $200 a year, 25,000 patch installs, $0.002 per extra install. Business: $4,000 a year, 500,000 patch installs. Ten languages | `i18n/*/code.json` | pending deploy |
-| Three guides still dated 2026-11-07 or 2026-12-01 | Capgo, Capawesome Cloud and the Capawesome plugins guides carry today's date in every language, since their checked line changed | `docs/compare/`, `i18n/*/docusaurus-plugin-content-docs/current/compare/` | pending deploy |
+| Rival rows dated 2026-11-07 and 2026-12-04 | All 15 rivals read again on their own pages; every price and feature row carries 2026-12-20 | `src/data/competitors.json` (written by `yarn sync:compare`) | live 2026-12-20 |
+| Shorebird plan notes out of date | Pro: $200 a year, 25,000 patch installs, $0.002 per extra install. Business: $4,000 a year, 500,000 patch installs. Ten languages | `i18n/*/code.json` | live 2026-12-20 |
+| Three guides still dated 2026-11-07 or 2026-12-01 | Capgo, Capawesome Cloud and the Capawesome plugins guides carry today's date in every language, since their checked line changed | `docs/compare/`, `i18n/*/docusaurus-plugin-content-docs/current/compare/` | live 2026-12-20 |
 
 Retest: open `/compare/shorebird/` and expect "$200 billed yearly; 25,000 patch installs/month" in the plan table.
 
