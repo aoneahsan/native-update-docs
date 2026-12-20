@@ -14,13 +14,14 @@ import styles from './apps.module.css';
 const PERSON_ID = `${ownerProfile.person.url}/#person`;
 const ZAIONS_ID = `${ownerProfile.organization.url}/#organization`;
 const FREE = {'@type': 'Offer', price: '0', priceCurrency: 'USD'} as const;
+const APP_IMAGE = 'https://nativeupdate.aoneahsan.com/og-image.png';
 
 /**
  * One released surface as the schema type it is. A new platform id fails the typecheck here until it has one. Both SDKs
  * run on Android and iOS; the framework pages say what each can update on which.
  */
 function surfaceSchema(platform: Platform, description: string): Record<string, unknown> {
-  const credit = {author: {'@id': PERSON_ID}, publisher: {'@id': ZAIONS_ID}};
+  const credit = {image: APP_IMAGE, author: {'@id': PERSON_ID}, publisher: {'@id': ZAIONS_ID}};
   const sdk = (name: string): Record<string, unknown> => ({
     '@type': 'SoftwareApplication',
     name,
