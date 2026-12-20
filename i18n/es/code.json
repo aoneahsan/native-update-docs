@@ -862,13 +862,13 @@
     "message": "Pro"
   },
   "docs.compare.note.shorebird.pro": {
-    "message": "$240 facturados al año; 50,000 instalaciones de parches al mes, $1 por cada 2,500 adicionales"
+    "message": "$200 facturados al año; 25,000 instalaciones de parches al mes, $0.002 por cada instalación adicional"
   },
   "docs.compare.plan.shorebird.business": {
     "message": "Business"
   },
   "docs.compare.note.shorebird.business": {
-    "message": "$4,800 facturados al año; 1,000,000 de instalaciones de parches al mes"
+    "message": "$4,000 facturados al año; 500,000 instalaciones de parches al mes, $0.002 por cada instalación adicional"
   },
   "docs.compare.plan.shorebird.enterprise": {
     "message": "Enterprise"

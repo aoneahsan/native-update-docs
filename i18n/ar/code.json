@@ -862,13 +862,13 @@
     "message": "Pro"
   },
   "docs.compare.note.shorebird.pro": {
-    "message": "تُحصّل $240 سنويًا؛ 50,000 تثبيت لتحديثات الرمز شهريًا، ثم $1 لكل 2,500 تثبيت إضافي"
+    "message": "تُحصّل $200 سنويًا؛ 25,000 تثبيت لتحديثات الرمز شهريًا، ثم $0.002 لكل تثبيت إضافي"
   },
   "docs.compare.plan.shorebird.business": {
     "message": "Business"
   },
   "docs.compare.note.shorebird.business": {
-    "message": "تُحصّل $4,800 سنويًا؛ 1,000,000 تثبيت لتحديثات الرمز شهريًا"
+    "message": "تُحصّل $4,000 سنويًا؛ 500,000 تثبيت لتحديثات الرمز شهريًا، ثم $0.002 لكل تثبيت إضافي"
   },
   "docs.compare.plan.shorebird.enterprise": {
     "message": "Enterprise"
@@ -1048,7 +1048,7 @@
     "message": "Self-hosted"
   },
   "docs.compare.note.hot-updater.self-hosted": {
-    "message": "ترخيص MIT مع شرط يتعلق بإعادة البيع كخدمة مستضافة؛ تدفع تكاليف حسابك السحابي بنفسك"
+    "message": "ترخيص MIT مع شرط يتعلق بإعادة البيع كخدمة مستضافة؛ تكاليف حسابك السحابي عليك"
   },
   "docs.compare.plan.code-push-server.self-hosted": {
     "message": "Self-hosted"

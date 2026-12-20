@@ -862,13 +862,13 @@
     "message": "Pro"
   },
   "docs.compare.note.shorebird.pro": {
-    "message": "US$ 240 cobrados anualmente; 50.000 instalações de correções/mês; US$ 1 por 2.500 adicionais"
+    "message": "US$ 200 cobrados anualmente; 25.000 instalações de correções/mês; US$ 0,002 por instalação adicional"
   },
   "docs.compare.plan.shorebird.business": {
     "message": "Business"
   },
   "docs.compare.note.shorebird.business": {
-    "message": "US$ 4.800 cobrados anualmente; 1.000.000 de instalações de correções/mês"
+    "message": "US$ 4.000 cobrados anualmente; 500.000 instalações de correções/mês; US$ 0,002 por instalação adicional"
   },
   "docs.compare.plan.shorebird.enterprise": {
     "message": "Enterprise"

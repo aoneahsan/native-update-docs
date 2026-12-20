@@ -862,13 +862,13 @@
     "message": "Pro"
   },
   "docs.compare.note.shorebird.pro": {
-    "message": "سالانہ بل $240؛ ماہانہ 50,000 patch تنصیبات، اضافی 2,500 پر $1"
+    "message": "سالانہ بل $200؛ ماہانہ 25,000 patch تنصیبات، ہر اضافی تنصیب پر $0.002"
   },
   "docs.compare.plan.shorebird.business": {
     "message": "Business"
   },
   "docs.compare.note.shorebird.business": {
-    "message": "سالانہ بل $4,800؛ ماہانہ 1,000,000 patch تنصیبات"
+    "message": "سالانہ بل $4,000؛ ماہانہ 500,000 patch تنصیبات، ہر اضافی تنصیب پر $0.002"
   },
   "docs.compare.plan.shorebird.enterprise": {
     "message": "Enterprise"

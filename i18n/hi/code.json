@@ -862,13 +862,13 @@
     "message": "Pro"
   },
   "docs.compare.note.shorebird.pro": {
-    "message": "सालाना $240 का बिल; महीने में 50,000 पैच इंस्टॉल, उसके बाद हर 2,500 पर $1"
+    "message": "सालाना $200 का बिल; महीने में 25,000 पैच इंस्टॉल, उसके बाद हर इंस्टॉल पर $0.002"
   },
   "docs.compare.plan.shorebird.business": {
     "message": "Business"
   },
   "docs.compare.note.shorebird.business": {
-    "message": "सालाना $4,800 का बिल; महीने में 1,000,000 पैच इंस्टॉल"
+    "message": "सालाना $4,000 का बिल; महीने में 500,000 पैच इंस्टॉल, उसके बाद हर इंस्टॉल पर $0.002"
   },
   "docs.compare.plan.shorebird.enterprise": {
     "message": "Enterprise"
@@ -1048,7 +1048,7 @@
     "message": "Self-hosted"
   },
   "docs.compare.note.hot-updater.self-hosted": {
-    "message": "होस्टेड पुनर्विक्रय की शर्त वाला MIT लाइसेंस; अपने क्लाउड का बिल आप चुकाते हैं"
+    "message": "होस्टेड पुनर्विक्रय की शर्त वाला MIT लाइसेंस; अपने क्लाउड का बिल आपके ज़िम्मे"
   },
   "docs.compare.plan.code-push-server.self-hosted": {
     "message": "Self-hosted"

@@ -862,13 +862,13 @@
     "message": "Pro"
   },
   "docs.compare.note.shorebird.pro": {
-    "message": "$240 при годовой оплате; 50 000 установок патчей в месяц, $1 за каждые дополнительные 2 500"
+    "message": "$200 при годовой оплате; 25 000 установок патчей в месяц, $0,002 за каждую дополнительную установку"
   },
   "docs.compare.plan.shorebird.business": {
     "message": "Business"
   },
   "docs.compare.note.shorebird.business": {
-    "message": "$4 800 при годовой оплате; 1 000 000 установок патчей в месяц"
+    "message": "$4 000 при годовой оплате; 500 000 установок патчей в месяц, $0,002 за каждую дополнительную установку"
   },
   "docs.compare.plan.shorebird.enterprise": {
     "message": "Enterprise"

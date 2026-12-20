@@ -862,13 +862,13 @@
     "message": "Pro"
   },
   "docs.compare.note.shorebird.pro": {
-    "message": "年払い $240、月 50,000 回のパッチインストール。超過分は 2,500 回につき $1"
+    "message": "年払い $200、月 25,000 回のパッチインストール。超過分は 1 回につき $0.002"
   },
   "docs.compare.plan.shorebird.business": {
     "message": "Business"
   },
   "docs.compare.note.shorebird.business": {
-    "message": "年払い $4,800、月 1,000,000 回のパッチインストール"
+    "message": "年払い $4,000、月 500,000 回のパッチインストール。超過分は 1 回につき $0.002"
   },
   "docs.compare.plan.shorebird.enterprise": {
     "message": "Enterprise"

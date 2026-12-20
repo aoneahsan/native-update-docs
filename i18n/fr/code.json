@@ -862,13 +862,13 @@
     "message": "Pro"
   },
   "docs.compare.note.shorebird.pro": {
-    "message": "240 $ facturés par an ; 50 000 installations de correctifs par mois, puis 1 $ par tranche de 2 500"
+    "message": "200 $ facturés par an ; 25 000 installations de correctifs par mois, puis 0,002 $ par installation"
   },
   "docs.compare.plan.shorebird.business": {
     "message": "Business"
   },
   "docs.compare.note.shorebird.business": {
-    "message": "4 800 $ facturés par an ; 1 000 000 d’installations de correctifs par mois"
+    "message": "4 000 $ facturés par an ; 500 000 installations de correctifs par mois, puis 0,002 $ par installation"
   },
   "docs.compare.plan.shorebird.enterprise": {
     "message": "Enterprise"

@@ -862,13 +862,13 @@
     "message": "Pro"
   },
   "docs.compare.note.shorebird.pro": {
-    "message": "$240 billed yearly; 50,000 patch installs/month, $1 per 2,500 over"
+    "message": "$200 billed yearly; 25,000 patch installs/month, then $0.002 per install"
   },
   "docs.compare.plan.shorebird.business": {
     "message": "Business"
   },
   "docs.compare.note.shorebird.business": {
-    "message": "$4,800 billed yearly; 1,000,000 patch installs/month"
+    "message": "$4,000 billed yearly; 500,000 patch installs/month, then $0.002 per install"
   },
   "docs.compare.plan.shorebird.enterprise": {
     "message": "Enterprise"

@@ -862,13 +862,13 @@
     "message": "Pro"
   },
   "docs.compare.note.shorebird.pro": {
-    "message": "按年支付 $240；每月 50,000 次补丁安装，超出后每 2,500 次收费 $1"
+    "message": "按年支付 $200；每月 25,000 次补丁安装，超出后每次收费 $0.002"
   },
   "docs.compare.plan.shorebird.business": {
     "message": "Business"
   },
   "docs.compare.note.shorebird.business": {
-    "message": "按年支付 $4,800；每月 1,000,000 次补丁安装"
+    "message": "按年支付 $4,000；每月 500,000 次补丁安装，超出后每次收费 $0.002"
   },
   "docs.compare.plan.shorebird.enterprise": {
     "message": "Enterprise"
