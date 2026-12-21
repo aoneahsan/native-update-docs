@@ -36,3 +36,10 @@ Comparison facts were last checked on 2026-12-04 and are unchanged.
 ### Pending
 
 - Search Console, Bing and Yandex: resubmit the sitemaps after the deploy. Indexing is the search engines' decision.
+
+### 2026-12-21 · seo-submit · docs
+
+- IndexNow: 1200 addresses, 200
+- Google sitemap: sc-domain:aoneahsan.com, 204
+- Bing API: not sent, no key (IndexNow covers Bing)
+- Yandex API: not sent, no token (IndexNow covers Yandex)
