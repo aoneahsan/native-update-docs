@@ -1108,7 +1108,7 @@ Signature invalid | Regenerate keys, re-sign bundle |
 - Security Guide
 
 Edit this page
-Last updated on Dec 16, 2026
+Last updated on Dec 21, 2026
 
 ---
 
@@ -3659,7 +3659,7 @@ warning and the call is a no-op. Pass serverUrl to initialize() .
 - Delta updates require server-side implementation
 
 Edit this page
-Last updated on Dec 19, 2026
+Last updated on Dec 21, 2026
 
 ---
 
