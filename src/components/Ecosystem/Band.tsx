@@ -144,14 +144,14 @@ export default function EcosystemBand(): ReactNode {
         </div>
         <ul ref={trackRef} className={styles.track} onScroll={onScroll}>
           {products.map((product, i) => (
-            <li
-              key={product.id}
-              className={styles.slide}
-              role="group"
-              aria-roledescription="slide"
-              aria-label={eco('band.position', { current: i + 1, total })}
-            >
-              <article className={styles.bandCard}>
+            <li key={product.id} className={styles.slide}>
+              {/* The slide role sits on the card, so the list keeps its items. */}
+              <article
+                className={styles.bandCard}
+                role="group"
+                aria-roledescription="slide"
+                aria-label={eco('band.position', { current: i + 1, total })}
+              >
                 <div className={styles.identity}>
                   <EcoLogo product={product} eager={i < 4} />
                   <div className={styles.identityText}>
