@@ -127,6 +127,37 @@
   color: var(--ifm-color-emphasis-700);
 }
 
+.stepTitle {
+  margin: 0;
+  font-size: 1.05rem;
+}
+
+.command {
+  margin: 0.5rem 0 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.terms {
+  display: grid;
+  gap: 0.875rem;
+  margin: 0;
+}
+
+.terms dt {
+  font-weight: 600;
+}
+
+.terms dd {
+  margin: 0.125rem 0 0;
+  color: var(--ifm-color-emphasis-800);
+}
+
+.more {
+  margin-top: 1rem;
+  font-weight: 600;
+}
+
 @media (min-width: 768px) {
   .guides {
     grid-template-columns: 1fr 1fr;

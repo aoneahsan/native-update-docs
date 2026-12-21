@@ -1238,5 +1238,362 @@
   },
   "docs.compare.sum.price": {
     "message": "掲載されている有料プランの最安月額"
+  },
+  "home.setup.needs": {
+    "message": "Native Update v5 には、アプリをビルドするマシンに Node.js 24.16 以降、アプリに Capacitor 9、端末に iOS 16 以降または Android 8.0（API 26）以降が必要です。Android のビルドには JDK 21 と Android Studio Hedgehog 以降を使います。インストールガイドに、それぞれの要件とその理由を載せています。"
+  },
+  "home.setup.source": {
+    "message": "リリースの配信元も必要です。ホスト型サービスを使うには Native Update のアカウントが要ります。製品サイトで Google でサインインすれば作れます。アプリ ID、アプリごとの API キー、そしてダッシュボードが手に入ります。代わりに自分のサーバーを使う場合は、API 契約に書かれた呼び出しに応答する必要があり、ダッシュボードは使えません。"
+  },
+  "home.setup.otherStacks": {
+    "message": "React Native、Flutter、ネイティブの Android や iOS のアプリは、この npm パッケージではなくそれぞれの SDK を使います。セットアップは異なり、下にそれぞれのガイドがあります。チャネル、段階配信、ダッシュボードはどれでも同じように動きます。"
+  },
+  "home.release.install.title": {
+    "message": "パッケージをインストールする"
+  },
+  "home.release.install.body": {
+    "message": "パッケージを追加し、ネイティブプロジェクトを同期します。iOS では、Xcode があれば同期時に pod install も実行されます。"
+  },
+  "home.release.app.title": {
+    "message": "ダッシュボードでアプリを追加する"
+  },
+  "home.release.app.body": {
+    "message": "製品サイトでサインインし、アプリを追加します。アプリ ID と API キーをコピーします。キーは、Web のオリジン、Android のパッケージと署名証明書、または iOS のバンドル ID に制限できます。"
+  },
+  "home.release.keys.title": {
+    "message": "署名用の鍵ペアを作る"
+  },
+  "home.release.keys.body": {
+    "message": "アプリごとに一度だけ行います。公開鍵はアプリに入れます。秘密鍵は git に入れず、自分のシークレット保管庫か CI のシークレットに置きます。"
+  },
+  "home.release.init.title": {
+    "message": "起動時に initialize() を呼ぶ"
+  },
+  "home.release.init.body": {
+    "message": "アプリの起動時に一度だけ、次のセクションの設定を渡して呼びます。この呼び出しのあと、設定は固定されます。別の値でやり直したいときは reset() で消せます。"
+  },
+  "home.release.ready.title": {
+    "message": "正常な起動を毎回知らせる"
+  },
+  "home.release.ready.body": {
+    "message": "最初の画面が表示されたら notifyAppReady() を呼びます。この呼び出しを一度もしない新しいバンドルは、コールドスタート 2 回の後に失敗とみなされ、アプリは一つ前のバンドルに戻ります。"
+  },
+  "home.release.publish.title": {
+    "message": "ビルドし、署名し、公開する"
+  },
+  "home.release.publish.body": {
+    "message": "Web アプリをビルドし、出力をバンドルにまとめ、署名してチャネルに公開します。ホスト型サービスに公開するには、NATIVE_UPDATE_TOKEN に管理用のアクセストークンが必要です。このトークンはアプリの API キーとは別のもので、アプリに入れることはありません。"
+  },
+  "home.release.watch.title": {
+    "message": "届くのを確かめ、一度取り消してみる"
+  },
+  "home.release.watch.body": {
+    "message": "テスト端末でアプリを開きます。アプリはチャネルを確認し、バンドルをダウンロードし、チェックサムと署名を確かめてから適用します。そのあと、影響のないうちにダッシュボードからそのリリースの新規配信を止めてみます。本当に必要になる日の前に、手順に慣れておけます。"
+  },
+  "home.config.appId": {
+    "message": "ダッシュボードがこのアプリに発行したアプリ ID。API キーと同じアプリのものでなければ、確認しても何も返ってきません。"
+  },
+  "home.config.serverUrl": {
+    "message": "更新サーバーのアドレス。ホスト型サービスでは https://nativeupdatebe.aoneahsan.com/api で、/v1/updates/check はパッケージが自分で付け足します。ここで指定してください。setUpdateUrl() は非推奨で、何もしません。"
+  },
+  "home.config.apiKey": {
+    "message": "ダッシュボードにあるアプリの API キー。端末は確認のたびにこれを送ります。CLI が公開に使うアクセストークンとは別物です。"
+  },
+  "home.config.channel": {
+    "message": "この端末が確認するただ一つのチャネル。production や staging など。テスターのビルドを staging に向ければ、リリースが先に届きます。"
+  },
+  "home.config.autoUpdate": {
+    "message": "設定の形に残している古いオプションで、既定値は false。Android と iOS の sync() は確認しかしないので、downloadUpdate() のあと、コードが選んだタイミングで applyUpdate() を呼んでインストールします。"
+  },
+  "home.config.publicKey": {
+    "message": "作成した鍵ペアの、PEM 形式の公開鍵。端末はこれで各バンドルの RSA-SHA256 署名を確かめます。"
+  },
+  "home.config.requireSignature": {
+    "message": "true にすると、署名のないバンドルは拒否されます。実際のユーザーが使うものでは、常にオンにしておいてください。"
+  },
+  "home.config.checksum": {
+    "message": "SHA-256 または SHA-512。チェックサムが合わないバンドルは決してインストールされません。"
+  },
+  "home.flow.upload": {
+    "message": "署名済みのバンドルを一つのチャネルにアップロードします。バージョン番号は、すでに配信中のものより大きくします。ホスト型サービスはジョブの中でチェックサムと署名を確かめ、できるときは差分を作ります。"
+  },
+  "home.flow.check": {
+    "message": "アプリが確認するとき、チャネル、現在のバージョン、プラットフォーム、端末 ID を送ります。サーバーはそのチャネルの最新リリースを返しますが、それはこの端末が配信の割合に入っていて、バンドルに足りるだけ新しいネイティブビルドで動いている場合に限ります。"
+  },
+  "home.flow.download": {
+    "message": "アプリは HTTPS でダウンロードします。差分が使えるときは差分を、使えないときはバンドル全体を。そして、アプリに同梱された公開鍵でチェックサムと署名を確かめます。"
+  },
+  "home.flow.apply": {
+    "message": "確認済みのバンドルは、コードの選択に応じて、すぐ適用されるか、次のコールドスタートまで待機します。"
+  },
+  "home.flow.confirm": {
+    "message": "新しいバンドルが起動します。notifyAppReady() を呼べば、そのまま残ります。その呼び出しがないままコールドスタートが 2 回終わると、パッケージは一つ前の確認済みバンドルか、アプリに同梱されたバンドルに戻します。タイマーはないので、起動が遅いだけでは失敗になりません。"
+  },
+  "home.stacks.capacitor": {
+    "message": "Web バンドル全体。HTML、CSS、JavaScript と、その横にあるアセットです。新しいプラグインやネイティブコードの変更はストア経由になります。"
+  },
+  "home.stacks.reactNative": {
+    "message": "JavaScript バンドルとそのアセット。React が起動する前に読み込みます。Android と iOS の両方に対応します。アップロードごとにビルド元のアプリのバージョンを記録するので、端末にないネイティブコードを呼ぶ JavaScript が届くことはありません。"
+  },
+  "home.stacks.flutter": {
+    "message": "画像、設定、テキストなど、アプリが読み込むファイル。Dart コードを届けられるのは、Google Play の外でインストールした Android アプリだけで、bundle flutter-patch を使います。pub.dev の 1.2.0 は Android に対応しています。iOS 対応は 1.4.0 に入りますが、まだ pub.dev には公開されていません。"
+  },
+  "home.stacks.android.title": {
+    "message": "ネイティブ Android"
+  },
+  "home.stacks.android": {
+    "message": "Kotlin アプリが読み込むファイル。効果があるときは差分でダウンロードし、新しいネイティブコードが必要なリリースでは Play の即時アップデートを始めます。"
+  },
+  "home.stacks.ios.title": {
+    "message": "ネイティブ iOS"
+  },
+  "home.stacks.ios": {
+    "message": "UIKit や SwiftUI のアプリが読み込む署名付きのファイル。差分ダウンロードに対応します。Swift のコードは届けません。Apple が審査後にダウンロードしたコードを認めていないためです。"
+  },
+  "home.server.hosted": {
+    "message": "ホスト型サービスには、ダッシュボード、チャネル、段階配信、分析、ジョブのログ、API キーの制限、更新の下限があります。Free プランではアプリ {apps} 個、月間アクティブユーザー {mau} 人まで使え、有料プランではその上限が上がります。"
+  },
+  "home.server.own": {
+    "message": "自分のサーバーは、API 契約の呼び出しに応答する HTTPS バックエンドなら何でもかまいません。パッケージはどちらに対しても同じように動き、端末側のチェックも変わりません。チェックサム、署名、ロールバックです。手放すのはダッシュボードで、配信対象の判定、段階配信、上限は自分のコードで決めることになります。小さな Express の例は呼び出しの形を示すもので、出発点であり、本番用のサーバーではありません。"
+  },
+  "home.versions.line": {
+    "message": "このドキュメントが扱うのは native-update {version} で、私たちが保守する唯一のメジャーバージョンであるバージョン 5 に属します。新機能と修正はバージョン 5 にだけ入ります。Capacitor 8 向けのバージョン 4 は 2027年2月14日までセキュリティ修正のみを受け、その後は何も出ません。それまでに Capacitor 9 への移行を計画してください。"
+  },
+  "home.versions.floor": {
+    "message": "5.1.0 からは更新の下限を設定できます。アプリの各プラットフォームがまだ受け入れる、最も古いバージョンです。下限より古い端末は、まず自分で更新を試み、次にアプリが描く通知を表示し、ブロックモードでは更新を求める全画面を表示します。ダッシュボードで設定するか、CI から native-update floor set で設定します。"
+  },
+  "home.terms.bundle.term": {
+    "message": "バンドル"
+  },
+  "home.terms.bundle": {
+    "message": "アプリのビルド出力から作る ZIP。バージョン、チェックサム、署名を持ちます。圧縮時 100 MB、展開時 500 MB まで。"
+  },
+  "home.terms.channel.term": {
+    "message": "チャネル"
+  },
+  "home.terms.channel": {
+    "message": "名前の付いたリリースの系列。端末が確認するのは、そのうち一つだけです。"
+  },
+  "home.terms.rollout.term": {
+    "message": "段階配信"
+  },
+  "home.terms.rollout": {
+    "message": "次の確認でリリースを提示する端末の割合。対象外の端末は、正しく「最新です」と返します。"
+  },
+  "home.terms.stop.term": {
+    "message": "新規配信の停止"
+  },
+  "home.terms.stop": {
+    "message": "リリースの配信の割合を 0% にします。新しい端末には届かず、すでに入っている端末は修正版が届くまでそのまま使います。"
+  },
+  "home.terms.rollback.term": {
+    "message": "ロールバック"
+  },
+  "home.terms.rollback": {
+    "message": "最後に正常だったバンドルに戻すこと。起動の確認がないままコールドスタートが 2 回続くと、パッケージが自動で行います。ネイティブコードや、不具合のあるバンドルがすでに書き込んだデータは元に戻せません。"
+  },
+  "home.terms.ready": {
+    "message": "実行中のバンドルを正常と記録する呼び出し。最初の画面が表示されたあとに呼びます。"
+  },
+  "home.terms.delta.term": {
+    "message": "差分"
+  },
+  "home.terms.delta": {
+    "message": "変わったファイルだけのダウンロード。形式は NUDELTA/1 で、使えないときはバンドル全体が届きます。"
+  },
+  "home.terms.key.term": {
+    "message": "アプリの API キー"
+  },
+  "home.terms.key": {
+    "message": "端末が確認のたびに送るキー。オリジン、Android のパッケージ、iOS のバンドル ID に制限できます。"
+  },
+  "home.terms.token.term": {
+    "message": "アクセストークン"
+  },
+  "home.terms.token": {
+    "message": "CLI、CI、公開 API 向けの nu_pat_ トークン。選んだアプリにだけアクセスでき、1 回の操作で取り消せます。"
+  },
+  "home.fix.none.title": {
+    "message": "更新が提示されない"
+  },
+  "home.fix.none": {
+    "message": "端末のチャネルがアップロード先と一致しているか、アプリ ID とキーが同じアプリのものか、新しいバージョンのほうが大きいか、端末が配信の割合に入っているかを確かめます。/v1/updates/check に直接リクエストすれば、サーバーに提示できるものがあるか分かります。"
+  },
+  "home.fix.download.title": {
+    "message": "ダウンロードが止まる"
+  },
+  "home.fix.download": {
+    "message": "downloadProgress と updateStateChanged のイベントを見ます。暗号化されていない http のダウンロード先は拒否されます。バンドルは HTTPS で配信し、再試行は間隔をあけて行います。"
+  },
+  "home.fix.checksum.title": {
+    "message": "チェックサムが合わない"
+  },
+  "home.fix.checksum": {
+    "message": "署名のあとでバンドルが変わっています。同じファイルで再試行せず、もう一度ビルドして署名します。"
+  },
+  "home.fix.signature.title": {
+    "message": "署名の検証に失敗する"
+  },
+  "home.fix.signature": {
+    "message": "アプリの公開鍵が、バンドルに署名した秘密鍵と対になっていません。鍵を変えた場合は、鍵の切り替えガイドに従ってください。"
+  },
+  "home.fix.rolledBack.title": {
+    "message": "アプリが古いバージョンに戻った"
+  },
+  "home.fix.rolledBack": {
+    "message": "新しいバンドルが notifyAppReady() を一度も呼ばなかったため、コールドスタート 2 回の後にパッケージがロールバックしました。最初の画面が表示されたあとに呼んでください。"
+  },
+  "home.fix.native.title": {
+    "message": "バンドルに新しいネイティブビルドが必要"
+  },
+  "home.fix.native": {
+    "message": "必要な最低ネイティブバージョンが端末より新しいバンドルは、サーバーが提示しません。先にストアの更新を出してください。"
+  },
+  "home.fix.plugin.title": {
+    "message": "プラグインが Android や iOS で実装されていない"
+  },
+  "home.fix.plugin": {
+    "message": "ネイティブのソースが取り込まれていません。もう一度 npx cap sync を実行し、ネイティブビルドをクリーンにします。"
+  },
+  "home.fix.stuck.title": {
+    "message": "いつまでも更新されない端末がある"
+  },
+  "home.fix.stuck": {
+    "message": "更新の下限を設定します。下限より古い端末は自分で更新を試み、それでも止まったままの端末は、直近の更新の記録を含むレポートを送ります。"
+  },
+  "home.setup.title": {
+    "message": "インストールの前に"
+  },
+  "home.release.title": {
+    "message": "最初のリリース：インストールから端末まで"
+  },
+  "home.release.lede": {
+    "message": "この 7 つの手順で、Capacitor アプリを更新のない状態から、署名済みの最初のリリースが端末に届く状態まで進めます。各手順から、詳しいページに移れます。本当に必要になる前に、テスト端末で一度通しておきましょう。"
+  },
+  "home.config.title": {
+    "message": "initialize() に渡す設定"
+  },
+  "home.config.lede": {
+    "message": "ほとんどのアプリが設定するのは同じ 8 つの値です。残りの設定と各既定値は、設定のリファレンスにあります。"
+  },
+  "home.flow.title": {
+    "message": "更新がビルドから端末に届くまで"
+  },
+  "home.stacks.title": {
+    "message": "スタックごとに更新できるもの"
+  },
+  "home.stacks.lede": {
+    "message": "リリースの手順は共通ですが、リリースで運べるものは違います。その線を引くのはストアのルールで、各ガイドにどこまでかを書いています。"
+  },
+  "home.server.title": {
+    "message": "ホスト型サービスか、自分のサーバーか"
+  },
+  "home.versions.title": {
+    "message": "バージョンと更新の下限"
+  },
+  "home.terms.title": {
+    "message": "このドキュメントで使う言葉"
+  },
+  "home.fix.title": {
+    "message": "うまくいかないときは"
+  },
+  "home.fix.lede": {
+    "message": "目の前の症状から始めてください。各行から、ガイドの該当箇所に移れます。"
+  },
+  "home.setup.more": {
+    "message": "すべての要件はインストールガイドに"
+  },
+  "home.config.more": {
+    "message": "設定のリファレンス（全項目）"
+  },
+  "home.flow.more": {
+    "message": "同じライフサイクルを図で見る"
+  },
+  "home.server.overview": {
+    "message": "選び方"
+  },
+  "home.server.contract": {
+    "message": "API 契約"
+  },
+  "home.server.example": {
+    "message": "Express の例"
+  },
+  "home.versions.floorLink": {
+    "message": "更新の下限を設定する"
+  },
+  "home.versions.changelog": {
+    "message": "変更履歴"
+  },
+  "home.fix.more": {
+    "message": "トラブルシューティングガイド（全文）"
+  },
+  "home.prod.test.title": {
+    "message": "実機でバンドルを試す"
+  },
+  "home.prod.test": {
+    "message": "bundle verify が確かめるのは、公開鍵による署名だけです。JavaScript が動くことも、端末がバンドルをインストールできることも証明しません。それを確かめるには、テスト用チャネルに公開し、そこを向いたテストビルドをインストールして、端末で checkForUpdate()、downloadUpdate()、applyUpdate()、notifyAppReady() を順に実行します。署名が間違ったバンドルも送って、拒否されることを確認してください。"
+  },
+  "home.prod.restrict.title": {
+    "message": "キーの制限で守れるものを知る"
+  },
+  "home.prod.restrict": {
+    "message": "アプリのキーをオリジン、パッケージ、バンドル ID に制限すると、気軽な使い回しやクォータの乱用を防げます。ただし端末の証明ではありません。ブラウザ外のクライアントは、どんなオリジンやアプリのヘッダーでも送れます。アプリに入れて配るキーは、上限付きのクライアント用認証情報として扱い、サーバーのシークレットとしては扱わないでください。"
+  },
+  "home.prod.rotate.title": {
+    "message": "端末を置き去りにせずに署名鍵を変える"
+  },
+  "home.prod.rotate": {
+    "message": "インストール済みのアプリは、同梱された公開鍵を信頼しています。鍵の切り替えガイドに沿えば、端末にあるアプリがリリースを受け入れ続けたまま、新しい鍵に移れます。"
+  },
+  "home.prod.ci.title": {
+    "message": "CI からリリースする"
+  },
+  "home.prod.ci": {
+    "message": "秘密鍵とアクセストークンは CI のシークレットに置きます。変更のたびにビルドと検証を行い、まずテスト用チャネルに公開し、問題がなければ production に昇格させます。"
+  },
+  "home.prod.automate.title": {
+    "message": "スクリプトや AI アプリから操作する"
+  },
+  "home.prod.automate": {
+    "message": "ダッシュボードでリリースに対して行う操作は、nu_pat_ アクセストークンと公開 API でも、MCP 経由の AI アプリでも行えます。AI アプリの権限はあなたがチェックして選びます。署名付きの Webhooks は、何かが変わるとあなたのサーバーに知らせます。削除の権限を与えない限り、トークンが何かを削除することはありません。"
+  },
+  "home.prod.title": {
+    "message": "実際のユーザーにリリースが届く前に"
+  },
+  "home.setup.codepush": {
+    "message": "Capacitor や Cordova のアプリで CodePush から移ってきましたか。デプロイメントはチャネルに、デプロイメントキーはアプリの API キーに対応します。移行ガイドでは Native Update を CodePush と並べてインストールするので、古いほうを外すまで両方が動きます。react-native-code-push を使う React Native アプリは、バンドルの形式が違うため別の手順が必要です。"
+  },
+  "home.terms.cold.term": {
+    "message": "コールドスタート"
+  },
+  "home.terms.cold": {
+    "message": "バックグラウンドからの復帰ではなく、閉じた状態からアプリを起動すること。ロールバックが数えるのはこの起動です。"
+  },
+  "home.terms.next.term": {
+    "message": "次回起動"
+  },
+  "home.terms.next": {
+    "message": "確認済みのバンドルを今すぐではなく、次のコールドスタートで読み込むよう待機させること。再読み込みせずに終えるべき作業の途中で使います。"
+  },
+  "home.fix.network.title": {
+    "message": "サーバーに接続できない"
+  },
+  "home.fix.network": {
+    "message": "端末が serverUrl に届いていません。端末から直接そのアドレスを開いてみてください。iOS では App Transport Security が暗号化されていない http をブロックします。"
+  },
+  "home.fix.quota.title": {
+    "message": "端末にバンドルを入れる空きがない"
+  },
+  "home.fix.quota": {
+    "message": "ローカルのキャッシュがいっぱいです。次のダウンロードの前に、delete() で古いバンドルを消してください。"
+  },
+  "home.prod.limits.title": {
+    "message": "ロールバックでできないことを知る"
+  },
+  "home.prod.limits": {
+    "message": "ロールバックが入れ替えるのはバンドルだけです。ストア経由で出したネイティブの変更は取り消せず、オフラインの端末には届かず、不具合のあるバンドルがすでに書き込んだデータも元に戻せません。障害に必要な後始末を、あわせて計画しておいてください。"
+  },
+  "home.setup.codepushLink": {
+    "message": "CodePush からの移行"
   }
 }

@@ -10,11 +10,13 @@ import Translate, {translate} from '@docusaurus/Translate';
 import { platformCopy } from '@site/src/components/platformCopy';
 import comparison from '@site/src/data/competitors.json';
 import { OTHER_PLATFORMS } from '@site/src/data/platforms';
+import pluginVersion from '@site/plugin-version.json';
+import { ChoiceSections, HelpSections, SetupSections } from '@site/src/components/HomeGuide';
 import styles from './index.module.css';
 
 const SITE = 'https://nativeupdate.aoneahsan.com';
 /** The day this page's words last changed. Change it with the words, never alone. */
-const UPDATED = '2026-12-20';
+const UPDATED = '2026-12-22';
 
 type Feature = {
   title: string;
@@ -92,7 +94,7 @@ function Introduction(): ReactNode {
   return (
     <section className={styles.section}>
       <div className={clsx('container', styles.prose)}>
-        <Heading as="h2">{translate({id: 'home.intro.title', message: 'What Native Update does'})}</Heading>
+        <Heading as="h2" id="what-native-update-does">{translate({id: 'home.intro.title', message: 'What Native Update does'})}</Heading>
         <p>{translate({id: 'home.intro.what', message: 'Native Update changes an app that is already on people’s phones. You publish a signed release. The app downloads it, checks the signature with a key you built in, and runs it the next time it opens. No store review sits in between, as long as the change is one the store rules let you deliver this way.'})}</p>
         <p>{translate({id: 'home.intro.stacks', message: 'What can travel depends on your stack. A Capacitor app replaces its whole web bundle, and a React Native app its JavaScript. Flutter and native Android or iOS apps replace the files they read, such as images, configuration and text. New native code always ships through the store, and each guide here says where that line is.'})}</p>
         <p>{translate({id: 'home.intro.service', message: 'The same package can ask for a store update or a review, and look for a release while the app is closed. Run it against our hosted service, with its dashboard, channels and rollouts, or against your own server that follows the documented API.'})}</p>
@@ -144,7 +146,7 @@ function StartAndGuides(): ReactNode {
   return (
     <section className={styles.section}>
       <div className="container">
-        <Heading as="h2">{translate({id: 'home.start.title', message: 'Start here'})}</Heading>
+        <Heading as="h2" id="start-here">{translate({id: 'home.start.title', message: 'Start here'})}</Heading>
         <ol className={styles.steps}>
           {startSteps().map((step) => (
             <li key={step.to}>
@@ -153,7 +155,7 @@ function StartAndGuides(): ReactNode {
             </li>
           ))}
         </ol>
-        <Heading as="h2" className={styles.gap}>{translate({id: 'home.guides.title', message: 'Popular guides'})}</Heading>
+        <Heading as="h2" id="popular-guides" className={styles.gap}>{translate({id: 'home.guides.title', message: 'Popular guides'})}</Heading>
         <ul className={styles.guides}>
           {guides().map((guide) => (
             <li key={guide.to}>
@@ -196,10 +198,10 @@ function Questions(): ReactNode {
         <script type="application/ld+json">{JSON.stringify(schema).replace(/</g, '\\u003c')}</script>
       </Head>
       <div className={clsx('container', styles.prose)}>
-        <Heading as="h2">{translate({id: 'home.faq.title', message: 'Questions people ask first'})}</Heading>
-        {faq.map(({ q, a }) => (
+        <Heading as="h2" id="questions-people-ask">{translate({id: 'home.faq.title', message: 'Questions people ask first'})}</Heading>
+        {faq.map(({ q, a }, index) => (
           <div key={q}>
-            <Heading as="h3">{q}</Heading>
+            <Heading as="h3" id={`question-${index + 1}`}>{q}</Heading>
             <p>{a}</p>
           </div>
         ))}
@@ -215,12 +217,12 @@ function HomepageFeatures(): ReactNode {
   return (
     <section className={styles.featuresWrap}>
       <div className="container">
-        <Heading as="h2">{translate({id: 'home.features.title', message: 'What these docs cover'})}</Heading>
+        <Heading as="h2" id="what-these-docs-cover">{translate({id: 'home.features.title', message: 'What these docs cover'})}</Heading>
         <div className="row">
-          {FEATURES.map((f) => (
+          {FEATURES.map((f, index) => (
             <div key={f.title} className="col col--4" style={{ marginBottom: '1.5rem' }}>
               <div className={styles.featureCard}>
-                <h3 className={styles.featureTitle}>{f.title}</h3>
+                <h3 id={`covers-${index + 1}`} className={styles.featureTitle}>{f.title}</h3>
                 <p className={styles.featureBody}>{f.body}</p>
               </div>
             </div>
@@ -246,6 +248,14 @@ function AuthorStrip(): ReactNode {
   );
 }
 
+/** The Free plan's limits as this locale writes numbers, for the hosted-or-own-server section. */
+function FreeLimits(): ReactNode {
+  const { i18n: { currentLocale } } = useDocusaurusContext();
+  const free = comparison.ours.plans.find((plan) => plan.key === 'free');
+  const count = (value: number | null | undefined): string => new Intl.NumberFormat(currentLocale).format(value ?? 0);
+  return <ChoiceSections freeApps={count(free?.limits.apps)} freeMau={count(free?.limits.mau)} version={pluginVersion.version} />;
+}
+
 export default function Home(): ReactNode {
   return (
     <Layout
@@ -256,7 +266,10 @@ export default function Home(): ReactNode {
       <main>
         <Introduction />
         <StartAndGuides />
+        <SetupSections />
+        <FreeLimits />
         <HomepageFeatures />
+        <HelpSections />
         <Questions />
         <AuthorStrip />
       </main>
