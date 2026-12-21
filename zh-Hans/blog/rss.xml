@@ -3,7 +3,7 @@
     <channel>
         <title>Native Update releases</title>
         <link>https://nativeupdate-docs.aoneahsan.com/zh-Hans/blog/</link>
-        <description>Release notes for each published version of native-update, newest first.</description>
+        <description>Release notes for each published version of native-update, newest first: what each one added, changed, fixed or deprecated, and when it reached npm.</description>
         <lastBuildDate>Mon, 14 Dec 2026 00:00:00 GMT</lastBuildDate>
         <docs>https://validator.w3.org/feed/docs/rss2.html</docs>
         <generator>https://github.com/jpmonette/feed</generator>
