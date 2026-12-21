@@ -1,7 +1,7 @@
 ---
 sidebar_position: 3
 title: Prepare OTA bundles in CI
-description: Build, sign, and verify an OTA bundle in CI, then publish it through an authorized release step.
+description: "Build, sign and verify a native-update OTA bundle in a CI pipeline, then publish it through an authorized release step that holds the signing key."
 keywords: [native-update CI, GitHub Actions OTA, Capacitor bundle signing]
 last_update:
   date: 2026-12-02

@@ -1,7 +1,7 @@
 ---
 sidebar_position: 1
 title: Android Platform Guide
-description: Everything you need to wire native-update into an Android Capacitor app — required permissions, manifest additions for background updates, WorkManager constraints, Play Core integration, ProGuard rules, signing setup, and Play Console-compliance pitfalls.
+description: "Wire native-update into an Android Capacitor app: permissions, manifest entries for background updates, WorkManager, Play Core, ProGuard and signing."
 keywords: [native-update android, capacitor android ota, workmanager background update, play core in-app update, proguard rules native update]
 last_update:
   date: 2026-12-03

@@ -1,7 +1,7 @@
 ---
 sidebar_position: 2
 title: App Update — Methods
-description: Reference for all 5 App Update API methods in native-update — getAppUpdateInfo, performImmediateUpdate, startFlexibleUpdate, completeFlexibleUpdate, openAppStore. Each entry includes signature, parameters, errors, and a runnable example.
+description: "All five App Update methods in native-update, from getAppUpdateInfo to openAppStore: signature, parameters, errors and a runnable example for each."
 keywords: [getAppUpdateInfo, performImmediateUpdate, startFlexibleUpdate, completeFlexibleUpdate, openAppStore, native-update methods]
 last_update:
   date: 2026-12-03

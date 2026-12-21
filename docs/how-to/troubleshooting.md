@@ -1,7 +1,7 @@
 ---
 sidebar_position: 7
 title: Troubleshoot updates
-description: Diagnose the most common native-update failures — updates not detected, downloads failing, installs rejected, crash rollbacks, and dashboard mismatches — with the real SDK methods.
+description: "Fix the common native-update failures: updates not detected, downloads failing, installs rejected, crash rollbacks and dashboard mismatches."
 keywords: [native-update troubleshooting, capacitor ota not working, update not detected, download fails, rollback after update, native-update debug]
 last_update:
   date: 2026-07-14

@@ -1,7 +1,7 @@
 ---
 slug: native-update-3-4-0
 title: Native Update 3.4.0
-description: "Native Update 3.4.0 release notes: the full app lifecycle on the Public Management API, the all_apps token scope and new CLI commands."
+description: "Native Update 3.4.0 release notes: the full app lifecycle on the Public Management API, the all_apps token scope and new CLI commands to drive them."
 date: 2026-07-23
 mdx:
   format: md

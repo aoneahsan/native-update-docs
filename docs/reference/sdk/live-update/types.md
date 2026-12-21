@@ -1,7 +1,7 @@
 ---
 sidebar_position: 3
 title: Live Update — Types
-description: TypeScript type reference for the Live Update API of native-update. Field-by-field breakdown of BundleInfo, SyncOptions, SyncResult, DownloadOptions, LatestVersion, CheckForUpdateResult, DownloadUpdateOptions, ValidateOptions, ValidationResult, and DeleteOptions.
+description: "The Live Update types in native-update, field by field: BundleInfo, SyncOptions, SyncResult, DownloadOptions, CheckForUpdateResult, ValidationResult and more."
 keywords: [native-update types, BundleInfo, SyncOptions, SyncResult, DownloadOptions, LatestVersion, ValidationResult]
 last_update:
   date: 2026-08-05

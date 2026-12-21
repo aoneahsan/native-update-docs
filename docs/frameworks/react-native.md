@@ -1,7 +1,7 @@
 ---
 sidebar_position: 2
 title: React Native
-description: Signed over-the-air JavaScript bundle updates with rollback, plus Google Play in-app update and in-app review, for React Native 0.80+ apps with native-update-react-native.
+description: "Signed over-the-air JavaScript bundle updates with rollback, plus Play in-app update and review, for React Native 0.80+ with native-update-react-native."
 keywords: [react native ota, react native code push alternative, react native bundle update, hermes ota update, native-update-react-native]
 last_update:
   date: 2026-12-20

@@ -99,7 +99,7 @@
     "message": "Native Update دستاویزات"
   },
   "home.tagline": {
-    "message": "Capacitor، React Native، Flutter اور Android ایپس کے لیے OTA اپ ڈیٹس، ایپ میں اسٹور اپ ڈیٹس اور جائزے کے اشارے۔"
+    "message": "Capacitor، React Native، Flutter اور مقامی Android ایپس کے لیے دستخط شدہ لائیو اپ ڈیٹس۔"
   },
   "home.quickStart": {
     "message": "فوری آغاز — 5 منٹ"
@@ -200,6 +200,9 @@
   "docs.feed.title": {
     "message": "فیڈ"
   },
+  "docs.feed.meta.title": {
+    "message": "Native Update ریلیز نوٹس کی فیڈ"
+  },
   "docs.feed.meta.description": {
     "message": "Native Update کے ریلیز نوٹس، تازہ ترین پہلے، آپ کے فیڈ ریڈر کے لیے RSS اور Atom لنکس کے ساتھ۔"
   },
@@ -259,6 +262,9 @@
   },
   "docs.sitemap.title": {
     "message": "سائٹ کے صفحات"
+  },
+  "docs.sitemap.meta.title": {
+    "message": "Native Update دستاویزات کے تمام صفحات"
   },
   "docs.sitemap.meta.description": {
     "message": "Native Update دستاویزات کے تمام صفحات ایک جگہ، گروپس اور تلاش کے ساتھ: آغاز، SDK و backend حوالہ، عوامی Management API، رہنما صفحات اور ریلیز نوٹس۔"

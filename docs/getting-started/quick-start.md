@@ -1,7 +1,7 @@
 ---
 sidebar_position: 2
 title: Quick Start
-description: Ship your first OTA update with native-update in five minutes — install, configure, sync, and listen for download progress events.
+description: "Ship your first OTA update with native-update in five minutes: install the plugin, configure it, sync the native projects and listen for download progress."
 keywords: [native-update quick start, capacitor OTA quick start, first OTA update, capacitor live update tutorial]
 last_update:
   date: 2026-12-01

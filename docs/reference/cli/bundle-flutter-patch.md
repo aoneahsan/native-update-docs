@@ -1,7 +1,8 @@
 ---
 sidebar_position: 6
-title: bundle flutter-patch — Turn a Flutter APK into a Dart code update
-description: native-update bundle flutter-patch takes a Flutter release APK and writes a dart_aot patch ZIP plus the engine hash it runs on, ready to deploy to sideloaded Android installs of the native_update package.
+title: bundle flutter-patch — Turn a Flutter APK into a Dart patch
+sidebar_label: bundle flutter-patch — Turn a Flutter APK into a Dart code update
+description: "native-update bundle flutter-patch turns a Flutter release APK into a dart_aot patch ZIP and the engine hash it runs on, for sideloaded Android installs."
 keywords: [native-update flutter-patch, flutter code push, dart_aot, flutter ota code update, libapp.so patch]
 last_update:
   date: 2026-11-20

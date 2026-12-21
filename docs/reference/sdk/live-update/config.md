@@ -1,7 +1,7 @@
 ---
 sidebar_position: 6
 title: Live Update — Config
-description: Field-by-field reference for LiveUpdateConfig — every option that controls Live Update behaviour at initialise time, with defaults, types, and recommended production values.
+description: "Every LiveUpdateConfig option that controls native-update's Live Update behaviour at start, with its default, type and a recommended production value."
 keywords: [LiveUpdateConfig, native-update config, native-update options, native-update channel, native-update publicKey]
 last_update:
   date: 2026-08-05

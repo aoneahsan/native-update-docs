@@ -1,7 +1,7 @@
 ---
 sidebar_position: 2
 title: Bundle integrity and signing
-description: A conceptual explanation of the two-layer integrity model native-update uses for OTA bundles — SHA-256 for transit integrity and RSA-SHA256 signing for source authentication. Covers what each layer protects against, the trust chain, and the threats the model does not address.
+description: "The two integrity layers native-update uses for OTA bundles: SHA-256 for transit and RSA-SHA256 signatures for the source, and what each one stops."
 keywords: [bundle integrity, ota bundle signing, sha-256 checksum capacitor, rsa-sha256 signature, native-update trust chain]
 last_update:
   date: 2026-12-01

@@ -6,6 +6,7 @@ import type * as Preset from '@docusaurus/preset-classic';
 import type { Options as BlogPluginOptions } from '@docusaurus/plugin-content-blog';
 import ecosystemPages, { ecosystemSitemapItems } from './plugins/ecosystem-pages.ts';
 import sitePages, { withLastmod } from './plugins/site-pages.ts';
+import sitemapLocales from './plugins/sitemap-locales.ts';
 import { provisionalLocaleDates } from './plugins/locale-lastmod.ts';
 import { withAlternates } from './plugins/locale-alternates.ts';
 import { entityGraph } from './plugins/entity-graph.ts';
@@ -84,7 +85,7 @@ const POSTS_BLOG: PluginConfig = [
 
 const config: Config = {
   title: 'Native Update Docs',
-  tagline: 'OTA updates, in-app store updates and review prompts for Capacitor, React Native, Flutter and Android apps.',
+  tagline: 'Signed live updates for Capacitor, React Native, Flutter and native Android apps.',
   favicon: 'img/favicon.svg',
 
   // Production URL — served from GitHub Pages (custom domain).
@@ -213,7 +214,7 @@ const config: Config = {
           path: 'blog',
           routeBasePath: 'blog',
           blogTitle: 'Native Update releases',
-          blogDescription: 'Release notes for each published version of native-update, newest first.',
+          blogDescription: 'Release notes for each published version of native-update, newest first: what each one added, changed, fixed or deprecated, and when it reached npm.',
           blogSidebarTitle: 'Recent releases',
           showReadingTime: false,
           // A post's last update comes from git: shown under the post, and its sitemap lastmod.
@@ -230,7 +231,7 @@ const config: Config = {
             type: ['rss', 'atom'],
             xslt: true,
             title: 'Native Update releases',
-            description: 'Release notes for each published version of native-update, newest first.',
+            description: 'Release notes for each published version of native-update, newest first: what each one added, changed, fixed or deprecated, and when it reached npm.',
             copyright: `Copyright © ${new Date().getFullYear()} Native Update.`,
             language: 'en-US',
           },
@@ -288,6 +289,8 @@ const config: Config = {
   // `/sitemap` and `/feed` for people, and `/feed.xml` beside `/sitemap.xml` for machines.
   plugins: [
     sitePages({ blogPath: BLOG_PATH, postsPath: HAS_POSTS ? POSTS_PATH : undefined }),
+    // The root sitemap.xml lists every locale's pages with that locale's own dates (plugins/sitemap-locales.ts).
+    sitemapLocales,
     // More from Zaions: the band above the footer, /ecosystem, its product pages and /about-developer.
     ecosystemPages,
     // Related pages at the foot of every doc, and the list on /reference.

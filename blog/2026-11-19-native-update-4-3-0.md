@@ -1,7 +1,7 @@
 ---
 slug: native-update-4-3-0
 title: Native Update 4.3.0
-description: "Native Update 4.3.0 release notes: every update check names its SDK and version, so the server offers only builds that SDK can run."
+description: "Native Update 4.3.0 release notes: every update check names its SDK and version, so the server offers only the builds that SDK can actually run."
 date: 2026-11-19
 mdx:
   format: md
@@ -18,7 +18,7 @@ share this licence and backend (`docs/protocol/CLIENT-PROTOCOL.md`).
 
 ### Added
 
-- **Every update check sends `X-Client-Sdk: capacitor` and `X-Sdk-Version`** (web, Android and iOS). The server uses
+- **Every [update check](/backend/api-contract) sends `X-Client-Sdk: capacitor` and `X-Sdk-Version`** (web, Android and iOS). The server uses
   them to offer only builds this plugin can run.
 - **`payloadType` on the update-check response** (server field; a Capacitor app is only ever offered `web_bundle`).
 - **CLI `deploy --payload-type <web_bundle|assets>`** (default `web_bundle`) and the matching `payload_type` field on the

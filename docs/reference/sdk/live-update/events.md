@@ -1,7 +1,7 @@
 ---
 sidebar_position: 5
 title: Live Update — Events
-description: Event reference for the Live Update API of native-update — downloadProgress and updateStateChanged. Includes payload shapes, when they fire, and a complete listener-and-cleanup pattern.
+description: "The Live Update events in native-update, downloadProgress and updateStateChanged: their payloads, when they fire, and a listener and cleanup pattern."
 keywords: [native-update events, downloadProgress, updateStateChanged, native-update addListener]
 last_update:
   date: 2026-05-10

@@ -1,6 +1,6 @@
 ---
 title: Two-step sign-in
-description: Turn on two-step sign-in for your Native Update account, keep ten recovery codes, remember a browser for 7 days if you choose, and see what still asks for a code. Covers the dashboard and the Nova admin panel.
+description: "Turn on two-step sign-in for your Native Update account, keep ten recovery codes, remember a browser for 7 days, and see what still asks for a code."
 topics: [developers, security, two-step sign-in, 2fa]
 keywords: [native-update two-step sign-in, native-update 2fa, authenticator app native update, recovery codes, remember this browser]
 last_update:

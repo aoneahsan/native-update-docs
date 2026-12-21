@@ -1,7 +1,7 @@
 ---
 sidebar_position: 5
 title: App Update — Config
-description: How App Update settings reach the Android, iOS, and web implementations in v5.
+description: "How native-update's App Update settings reach the Android, iOS and web implementations in version 5, and which of them each platform actually reads."
 keywords: [AppUpdateConfig, native-update config, appStoreId, packageName, in-app update config]
 last_update:
   date: 2026-12-02

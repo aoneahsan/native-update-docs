@@ -1,7 +1,7 @@
 ---
 sidebar_position: 4
 title: Architecture
-description: A diagrammed walkthrough of how the native-update system is layered — the CLI, the backend, the SDK runtime, the platform-native modules, and the storage tier. Includes mermaid diagrams of the build-time, deploy-time, and runtime data flows.
+description: "How the native-update system is layered: the CLI, the backend, the SDK runtime, the native modules and storage, with diagrams of each data flow."
 keywords: [native-update architecture, ota system architecture, capacitor live update diagram, native-update data flow, ota trust boundaries]
 last_update:
   date: 2026-05-11

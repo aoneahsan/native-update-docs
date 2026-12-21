@@ -15,7 +15,7 @@ Native Update 4.0.0 was published on npm on 2026-08-05. The full release history
 
 ### Added
 
-- **Real delta delivery.** The canonical backend generates deterministic `NUDELTA/1` copy/literal
+- **Real [delta delivery](/concepts/how-ota-updates-work).** The canonical backend generates deterministic `NUDELTA/1` copy/literal
   patches from the last three compatible active builds, stores only patches smaller than 85% of the
   full target archive, and advertises them on the existing update-check response. Web, Android, and
   iOS validate the patch checksum, source checksum, operation bounds, target size, and final target

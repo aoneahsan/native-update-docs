@@ -206,7 +206,7 @@ export default function SitemapPage({ site }: SitemapPageProps): ReactNode {
   };
 
   return (
-    <Layout title={words.title} description={words.metaDescription}>
+    <Layout title={words.metaTitle} description={words.metaDescription}>
       <main className={`container ${styles.page}`}>
         <header className={styles.header}>
           <h1 className={styles.title}>{words.title}</h1>

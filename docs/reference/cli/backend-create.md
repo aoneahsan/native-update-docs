@@ -1,7 +1,7 @@
 ---
 sidebar_position: 9
 title: backend create — Write a self-hosted Express update server
-description: native-update backend create express writes a small Express server that answers the plugin's update check, signs every bundle you upload and serves it to devices behind your HTTPS proxy.
+description: "native-update backend create express writes a small Express server that answers the update check, signs each bundle you upload and serves it."
 keywords: [native-update backend create, self-hosted OTA update server, capacitor live update server, native-update express server, v1 updates check server]
 last_update:
   date: 2026-12-08

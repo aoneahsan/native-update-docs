@@ -1,7 +1,7 @@
 ---
 sidebar_position: 2
 title: Core — Config (PluginInitConfig)
-description: Field-by-field reference for PluginInitConfig — the single configuration object passed to NativeUpdate.initialize() at app boot. Covers every flag across server, security, live-update, app-update, and review settings.
+description: "Every field of PluginInitConfig, the one object passed to NativeUpdate.initialize() at app start: server, security, live update, app update and review."
 keywords: [PluginInitConfig, NativeUpdate.initialize, native-update config, capacitor update config, apiKey, publicKey]
 last_update:
   date: 2026-12-03

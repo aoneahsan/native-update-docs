@@ -1,7 +1,7 @@
 ---
 sidebar_position: 2
 title: iOS Platform Guide
-description: Everything you need to wire native-update into an iOS Capacitor app — Info.plist keys, BGTaskScheduler permitted identifiers, background mode capabilities, ATS exceptions, SKStoreReviewController throttling, keychain usage, App Store Review guideline compliance, privacy manifest entries.
+description: "Wire native-update into an iOS Capacitor app: Info.plist keys, BGTaskScheduler identifiers, background modes, review throttling and the privacy manifest."
 keywords: [native-update ios, capacitor ios ota, bgtaskscheduler permitted identifiers, skstorereviewcontroller throttling, ios background app refresh native update, app store review guidelines ota]
 last_update:
   date: 2026-12-18

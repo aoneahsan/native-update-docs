@@ -39,7 +39,7 @@
     "message": "Use the hosted Native Update service, with its dashboard, rollouts and analytics, or point the plugin at your own server that implements the documented HTTP contract."
   },
   "home.tagline": {
-    "message": "OTA updates, in-app store updates and review prompts for Capacitor, React Native, Flutter and Android apps."
+    "message": "Signed live updates for Capacitor, React Native, Flutter and native Android apps."
   },
   "home.quickStart": {
     "message": "Quick Start — 5 min"
@@ -66,7 +66,7 @@
     "message": "Capacitor, React Native and Flutter updates"
   },
   "home.meta.description": {
-    "message": "Install Native Update, sign a release, send it to phones and roll it back. Guides for Capacitor, React Native, Flutter, Android and iOS, plus the SDK and CLI reference."
+    "message": "Install Native Update, sign a release, send it to phones and roll it back. Guides for Capacitor, React Native, Flutter and Android, plus SDK and CLI reference."
   },
   "docs.compare.checked": {
     "message": "Last checked {date}"
@@ -191,8 +191,11 @@
   "docs.feed.title": {
     "message": "Feed"
   },
+  "docs.feed.meta.title": {
+    "message": "Native Update release notes feed"
+  },
   "docs.feed.meta.description": {
-    "message": "Native Update release notes, newest first, with RSS and Atom links for your feed-reader app."
+    "message": "Native Update release notes, newest first, with RSS and Atom links for your feed-reader app, so each new version of the plugin and SDKs reaches you."
   },
   "docs.feed.intro": {
     "message": "Every Native Update release post, newest first."
@@ -251,8 +254,11 @@
   "docs.sitemap.title": {
     "message": "Sitemap"
   },
+  "docs.sitemap.meta.title": {
+    "message": "Every page of the Native Update docs"
+  },
   "docs.sitemap.meta.description": {
-    "message": "Every page of the Native Update docs in one place, grouped and searchable: getting started, the SDK and backend reference, the Public Management API, guides and release notes."
+    "message": "Every page of the Native Update docs in one place, grouped and searchable: getting started, the SDK and backend reference, the management API and release notes."
   },
   "docs.sitemap.intro": {
     "message": "Every page of the Native Update docs, grouped and searchable."
@@ -718,7 +724,7 @@
     "message": "Get Native Update"
   },
   "apps.description": {
-    "message": "Every place Native Update is released: the Capacitor plugin and the React Native SDK on npm, the Flutter SDK on pub.dev, the dashboard for releases, and these docs."
+    "message": "Every place Native Update is released: the Capacitor plugin and React Native SDK on npm, the Flutter SDK on pub.dev, the dashboard and these docs."
   },
   "apps.lead": {
     "message": "The SDK for your stack goes into your app from npm or pub.dev, releases go out from the dashboard, and these docs cover both."

@@ -1,7 +1,7 @@
 ---
 slug: native-update-5-0-0
 title: Native Update 5.0.0
-description: "Native Update 5.0.0 release notes: Capacitor 9 peers, the Android toolchain on AGP 9.4.1 and compile SDK 37, and iOS 16 as the lowest target; the public API is unchanged."
+description: "Native Update 5.0.0 release notes: Capacitor 9 peers, the Android toolchain on AGP 9.4.1 and compile SDK 37, and iOS 16 as the lowest target."
 date: 2026-12-01
 mdx:
   format: md
@@ -54,7 +54,7 @@ Native Update 5.0.0 was published on npm on 2026-12-01. Its patch releases, up t
 
 ### Changed
 
-- Require Capacitor 9 peers and build against its current official plugins. The public JavaScript API, signed OTA format, CLI protocol and server contract are unchanged.
+- Require Capacitor 9 peers ([installation](/getting-started/installation)) and build against its current official plugins. The public JavaScript API, signed OTA format, CLI protocol and server contract are unchanged.
 - Move the Android plugin to AGP 9.4.1, Gradle 9.8.2, compile SDK 37 and min SDK 26. AGP supplies Kotlin; AndroidX Core now uses `androidx.core:core` 1.19.1. R8 consumer rules remain included.
 - Set the iOS plugin deployment target to 16 and constrain its CocoaPods Capacitor dependency to major 9.
 - Release the same plugin under `native-update-capacitor` at 5.0.0. See `docs/MIGRATION.md` for the host-app steps.

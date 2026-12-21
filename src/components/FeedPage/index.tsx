@@ -140,7 +140,7 @@ export default function FeedPage({ site }: FeedPageProps): ReactNode {
   const hasTeamPosts = site.postsBlog !== null && site.postsBlog.posts.length > 0;
 
   return (
-    <Layout title={words.title} description={hasTeamPosts ? words.metaDescriptionWithPosts : words.metaDescription}>
+    <Layout title={words.metaTitle} description={hasTeamPosts ? words.metaDescriptionWithPosts : words.metaDescription}>
       <main className={`container ${styles.page}`}>
         <header className={styles.header}>
           <h1 id="feed-title" className={styles.title}>

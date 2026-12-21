@@ -1,7 +1,7 @@
 ---
 sidebar_position: 5
 title: Verify a white-label license
-description: Every white-label deployment serves a license file at a fixed address. Anyone can check a license by its key or by the domain it runs on; verification is run by our licensing service.
+description: "Every white-label Native Update deployment serves a license file at a fixed address. Anyone can check a license by its key or by the domain it runs on."
 keywords: [verify native update license, white label license file, well-known license json, license key check]
 last_update:
   date: 2026-11-13

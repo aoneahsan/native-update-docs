@@ -11,10 +11,11 @@ import { translate } from '@docusaurus/Translate';
 export function sitemapWords() {
   return {
     title: translate({ id: 'docs.sitemap.title', message: 'Sitemap' }),
+    metaTitle: translate({ id: 'docs.sitemap.meta.title', message: 'Every page of the Native Update docs' }),
     metaDescription: translate({
       id: 'docs.sitemap.meta.description',
       message:
-        'Every page of the Native Update docs in one place, grouped and searchable: getting started, the SDK and backend reference, the Public Management API, guides and release notes.',
+        'Every page of the Native Update docs in one place, grouped and searchable: getting started, the SDK and backend reference, the management API and release notes.',
     }),
     intro: translate({
       id: 'docs.sitemap.intro',

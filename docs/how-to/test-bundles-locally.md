@@ -1,7 +1,7 @@
 ---
 sidebar_position: 6
 title: Test OTA bundles before release
-description: Verify a signed bundle locally, inspect local metadata, and exercise check, download, and apply on a test channel.
+description: "Verify a signed native-update bundle on your machine, inspect its local metadata, then exercise check, download and apply against a test channel."
 keywords: [native-update local testing, bundle verify, ota test channel, capacitor bundle testing]
 last_update:
   date: 2026-12-02

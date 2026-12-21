@@ -1,7 +1,7 @@
 ---
 sidebar_position: 4
 title: Native Update supporter licence
-description: Buy a Native Update supporter licence once or monthly at an amount you choose. Polar delivers the licence key; your plan stays the same.
+description: "Buy a Native Update supporter licence once or monthly at an amount you choose. Polar delivers the licence key, and your plan stays exactly as it is."
 keywords: [native update supporter licence, capacitor ota licence key, support native update]
 last_update:
   date: 2026-10-27

@@ -99,7 +99,7 @@
     "message": "Native Update 文档"
   },
   "home.tagline": {
-    "message": "为 Capacitor、React Native、Flutter 和 Android 应用提供 OTA 更新、商店更新和评价提示。"
+    "message": "为 Capacitor、React Native、Flutter 和原生 Android 应用提供经过签名的实时更新。"
   },
   "home.quickStart": {
     "message": "快速开始：5 分钟"
@@ -248,6 +248,9 @@
   "docs.sitemap.title": {
     "message": "站点地图"
   },
+  "docs.sitemap.meta.title": {
+    "message": "Native Update 文档的全部页面"
+  },
   "docs.sitemap.meta.description": {
     "message": "在一处按类别查找 Native Update 文档的全部页面：入门、SDK 与后端参考、公共管理 API、指南和发布说明。"
   },
@@ -334,6 +337,9 @@
   },
   "docs.feed.title": {
     "message": "订阅"
+  },
+  "docs.feed.meta.title": {
+    "message": "Native Update 版本说明订阅源"
   },
   "docs.feed.meta.description": {
     "message": "按时间倒序阅读 Native Update 发布说明，也可通过 RSS 或 Atom 订阅。"

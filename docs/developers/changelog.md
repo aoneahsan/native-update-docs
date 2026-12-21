@@ -1,7 +1,7 @@
 ---
 title: Developer changelog
 sidebar_label: Changelog
-description: Changes to Native Update's Public Management API, MCP server, webhooks and two-step sign-in, newest first.
+description: "Changes to Native Update's Public Management API, MCP server, webhooks and two-step sign-in, newest first, with the date each change went live."
 topics: [developers, changelog]
 keywords: [native-update api changelog, native-update mcp changelog, native-update webhooks changelog]
 last_update:

@@ -1,7 +1,7 @@
 ---
 sidebar_position: 1
 title: Security — Overview
-description: Security primitives in native-update — getSecurityInfo, SecurityConfig, certificate pinning, and the full UpdateErrorCode catalogue. Covers HTTPS enforcement, bundle signing, and input validation.
+description: "Security in native-update: getSecurityInfo, SecurityConfig, certificate pinning and the UpdateErrorCode list, with HTTPS enforcement and bundle signing."
 keywords: [native-update security, getSecurityInfo, SecurityConfig, certificate pinning, capacitor security, OTA security]
 last_update:
   date: 2026-05-11

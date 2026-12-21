@@ -1,7 +1,7 @@
 ---
 sidebar_position: 1
 title: App Update — Overview
-description: The App Update API of native-update wraps Google Play In-App Updates and the iOS App Store version check behind one cross-platform interface, letting your Capacitor app prompt users to update the binary from inside the app.
+description: "The native-update App Update API wraps Google Play In-App Updates and the App Store version check, so a Capacitor app can ask users to update in place."
 keywords: [native-update app update, capacitor in-app updates, play in-app updates, ios app store version check, openAppStore]
 last_update:
   date: 2026-05-10

@@ -1,7 +1,7 @@
 ---
 sidebar_position: 1
 title: CLI — Overview
-description: The native-update CLI ships with the npm package and provides project bootstrap, key-pair generation, bundle creation, signing, verification, a local dev server, deployment monitoring, and a self-hosted update server. Read this first.
+description: "The native-update CLI ships with the npm package: project setup, key generation, bundle creation, signing, verification, a dev server and monitoring."
 keywords: [native-update cli, capacitor cli, ota bundle cli, native-update commands, bundle signing cli]
 last_update:
   date: 2026-12-08

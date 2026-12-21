@@ -1,7 +1,7 @@
 ---
 sidebar_position: 1
 title: White-label and licensing
-description: Run Native Update under your own name and domain, hosted by the Native Update team, or buy the source of every repository outright. What each path includes and where to buy it.
+description: "Run Native Update under your own name and domain, hosted by the Native Update team, or buy the source of every repository outright. What each includes."
 keywords: [native-update white label, white label capacitor ota, rebrand live updates, native update license, native update source buyout]
 last_update:
   date: 2026-11-13

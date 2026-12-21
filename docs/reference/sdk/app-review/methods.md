@@ -1,7 +1,7 @@
 ---
 sidebar_position: 2
 title: App Review — Methods
-description: Reference for the two App Review API methods in native-update — requestReview and canRequestReview. Includes signatures, return types (ReviewResult and CanRequestReviewResult), and a complete usage pattern.
+description: "The two App Review methods in native-update, requestReview and canRequestReview: signatures, the ReviewResult types and a complete usage pattern."
 keywords: [requestReview, canRequestReview, ReviewResult, CanRequestReviewResult, native-update app review methods]
 last_update:
   date: 2026-05-10

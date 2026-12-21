@@ -1,7 +1,7 @@
 ---
 sidebar_position: 2
 title: Security — Error Codes
-description: UpdateErrorCode catalogue for native-update, including codes emitted by the SDK and compatibility values reserved in 5.x.
+description: "Every UpdateErrorCode in native-update, the codes the SDK emits and the values kept for compatibility in 5.x, with what each one means for your app."
 keywords: [UpdateErrorCode, native-update error codes, NETWORK_ERROR, VERIFICATION_ERROR, SIGNATURE_ERROR, capacitor update errors]
 last_update:
   date: 2026-12-03

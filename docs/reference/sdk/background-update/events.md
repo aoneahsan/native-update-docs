@@ -1,7 +1,7 @@
 ---
 sidebar_position: 4
 title: Background Update — Events
-description: Events emitted when a scheduled check finishes or an update notification is shown or used.
+description: "The events native-update emits when a scheduled background check finishes, and when an update notification is shown, tapped or dismissed by the user."
 keywords: [backgroundUpdateProgress, backgroundUpdateNotification, native-update background events]
 last_update:
   date: 2026-12-02

@@ -1,7 +1,7 @@
 ---
 sidebar_position: 3
 title: Setting up a white-label deployment
-description: The steps from payment to your customers' first release on a white-labelled Native Update — the license email, domains and DNS, branding, the deploy and the license file.
+description: "From payment to your customers' first release on a white-labelled Native Update: the license email, domains and DNS, branding, deploy and license file."
 keywords: [white label setup, native update deployment, custom domain ota server, white label onboarding]
 last_update:
   date: 2026-12-20

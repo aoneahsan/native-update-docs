@@ -1,7 +1,7 @@
 ---
 sidebar_position: 5
 title: Security model
-description: The threat model native-update is designed to defend against, the three layers of defense it implements (transport, content, runtime), what's in scope and what isn't, and the operational practices the model assumes you follow.
+description: "The threats native-update defends against, its three layers of defence (transport, content, runtime), what is out of scope, and what it expects of you."
 keywords: [native-update security model, ota threat model, capacitor secure updates, native-update certificate pinning, ota three-layer security]
 last_update:
   date: 2026-05-11

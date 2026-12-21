@@ -99,7 +99,7 @@
     "message": "Documentation Native Update"
   },
   "home.tagline": {
-    "message": "Mises à jour OTA, mises à jour intégrées des stores et demandes d’avis pour les applications Capacitor, React Native, Flutter et Android."
+    "message": "Mises à jour directes signées pour les applications Capacitor, React Native, Flutter et Android natif."
   },
   "home.quickStart": {
     "message": "Démarrage rapide — 5 min"
@@ -200,6 +200,9 @@
   "docs.feed.title": {
     "message": "Flux"
   },
+  "docs.feed.meta.title": {
+    "message": "Flux des notes de version de Native Update"
+  },
   "docs.feed.meta.description": {
     "message": "Notes de version Native Update, de la plus récente à la plus ancienne, avec liens RSS et Atom."
   },
@@ -259,6 +262,9 @@
   },
   "docs.sitemap.title": {
     "message": "Plan du site"
+  },
+  "docs.sitemap.meta.title": {
+    "message": "Toutes les pages de la documentation Native Update"
   },
   "docs.sitemap.meta.description": {
     "message": "Toutes les pages de la documentation Native Update, regroupées et consultables : démarrage, références SDK, backend et API publique, guides et notes de version."

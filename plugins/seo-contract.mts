@@ -36,9 +36,15 @@ const decode = (text: string): string =>
   text
     .replace(/&quot;/g, '"').replace(/&#x27;|&#39;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&nbsp;/g, '\u00a0').replace(/&amp;/g, '&');
 
-/** The text a reader sees: no scripts, styles, noscript or tags. */
+/** The text a reader sees: no scripts, styles, noscript or tags. An inline tag (`<code>` in a sentence) adds no space, as in the browser. */
 const visible = (html: string): string =>
-  decode(html.replace(/<(script|style|noscript|head)\b[\s\S]*?<\/\1>/g, ' ').replace(/<!--[\s\S]*?-->/g, '').replace(/<[^>]+>/g, ' ')).replace(/\s+/g, ' ');
+  decode(
+    html
+      .replace(/<(script|style|noscript|head)\b[\s\S]*?<\/\1>/g, ' ')
+      .replace(/<!--[\s\S]*?-->/g, '')
+      .replace(/<\/?(?:a|abbr|b|code|em|i|kbd|mark|q|s|small|span|strong|sub|sup|u|var)\b[^>]*>/g, '')
+      .replace(/<[^>]+>/g, ' ')
+  ).replace(/\s+/g, ' ');
 
 /** The file an address of this site is served from; GitHub Pages redirects an address that needs its slash added. */
 const fileOf = (url: string): string => {
@@ -160,7 +166,10 @@ for (const locale of LOCALES) {
     fail(base, 'has no sitemap.xml');
     continue;
   }
-  const urls = [...readFileSync(sitemap, 'utf8').matchAll(/<loc>([^<]+)<\/loc>/g)].map(([, url]) => decode(url));
+  // The root sitemap also lists every other locale (plugins/sitemap-locales.ts); each is checked under its own.
+  const urls = [...readFileSync(sitemap, 'utf8').matchAll(/<loc>([^<]+)<\/loc>/g)]
+    .map(([, url]) => decode(url))
+    .filter((url) => locale !== 'en' || !LOCALES.some((other) => other !== 'en' && url.startsWith(`${HOST}/${other}/`)));
   const pages = urls.flatMap((url) => read(url) ?? []);
   const titles = new Map<string, string>();
   for (const page of pages) {

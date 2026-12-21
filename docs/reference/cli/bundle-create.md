@@ -1,7 +1,7 @@
 ---
 sidebar_position: 4
 title: bundle create — Package a web build into an OTA bundle
-description: native-update bundle create packages your built web directory (./dist, ./www, etc.) into a versioned ZIP plus a JSON metadata file with SHA-256 checksum, channel, and arbitrary release notes.
+description: "native-update bundle create packs your built web directory into a versioned ZIP and a metadata file with its SHA-256 checksum, channel and notes."
 keywords: [native-update bundle create, ota bundle zip, capacitor live update package, native-update sha256, ota bundle metadata]
 last_update:
   date: 2026-05-11

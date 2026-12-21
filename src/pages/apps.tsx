@@ -63,7 +63,7 @@ function surfaceSchema(platform: Platform, description: string): Record<string, 
 /** `/apps` — "Get {Product}": every released surface, from `src/data/platforms.ts`, with one schema entry each. */
 export default function Apps(): ReactNode {
   const title = translate({id: 'apps.title', message: 'Get Native Update'});
-  const description = translate({id: 'apps.description', message: 'Every place Native Update is released: the Capacitor plugin and the React Native SDK on npm, the Flutter SDK on pub.dev, the dashboard for releases, and these docs.'});
+  const description = translate({id: 'apps.description', message: 'Every place Native Update is released: the Capacitor plugin and React Native SDK on npm, the Flutter SDK on pub.dev, the dashboard and these docs.'});
   const lead = translate({id: 'apps.lead', message: 'The SDK for your stack goes into your app from npm or pub.dev, releases go out from the dashboard, and these docs cover both.'});
   const copy = platformCopy();
   const pageUrl = useBaseUrl('/apps/', {absolute: true});

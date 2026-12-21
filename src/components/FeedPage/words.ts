@@ -11,9 +11,10 @@ import { translate } from '@docusaurus/Translate';
 export function feedWords() {
   return {
     title: translate({ id: 'docs.feed.title', message: 'Feed' }),
+    metaTitle: translate({ id: 'docs.feed.meta.title', message: 'Native Update release notes feed' }),
     metaDescription: translate({
       id: 'docs.feed.meta.description',
-      message: 'Native Update release notes, newest first, with RSS and Atom links for your feed-reader app.',
+      message: 'Native Update release notes, newest first, with RSS and Atom links for your feed-reader app, so each new version of the plugin and SDKs reaches you.',
     }),
     intro: translate({ id: 'docs.feed.intro', message: 'Every Native Update release post, newest first.' }),
     introWithPosts: translate({

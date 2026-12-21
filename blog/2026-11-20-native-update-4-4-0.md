@@ -1,7 +1,7 @@
 ---
 slug: native-update-4-4-0
 title: Native Update 4.4.0
-description: "Native Update 4.4.0 release notes: Dart code patches for Flutter apps from the CLI, offered only to the engine they were built for."
+description: "Native Update 4.4.0 release notes: Dart code patches for Flutter apps from the CLI, offered only to the engine they were built for, up to patch 4.4.7."
 date: 2026-11-20
 mdx:
   format: md
@@ -103,7 +103,7 @@ protocol for the Flutter SDK 1.1.0 (`native_update` on pub.dev).
 
 ### Added
 
-- **CLI `bundle flutter-patch <release.apk>`** turns a release APK into a Dart code patch (`lib/<abi>/libapp.so`) and
+- **CLI `bundle flutter-patch <release.apk>`** ([reference](/reference/cli/bundle-flutter-patch)) turns a release APK into a Dart code patch (`lib/<abi>/libapp.so`) and
   writes the engine it fits beside it (`.runtime-keys`: the SHA-256 of that APK's `libflutter.so`).
 - **CLI `deploy --payload-type dart_aot`** uploads that patch. `--runtime-keys` overrides the engine list; by default
   the sibling `.runtime-keys` file is read.

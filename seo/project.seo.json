@@ -1,0 +1,125 @@
+{
+  "id": "native-update",
+  "name": "Native Update",
+  "alternateNames": [
+    "native-update",
+    "Native Update Docs"
+  ],
+  "kind": "product",
+  "tagline": "Ship the fix today. The store build can follow.",
+  "definition": "Signed live updates for Capacitor, React Native, Flutter and native Android apps.",
+  "description": "Capacitor live updates with signed bundles, staged rollouts and rollback, plus store update and review prompts. SDKs for React Native, Flutter and Android.",
+  "primaryKeyword": "capacitor live updates",
+  "secondaryKeywords": [
+    "capacitor ota updates",
+    "react native ota updates",
+    "flutter ota updates",
+    "signed bundles",
+    "automatic rollback"
+  ],
+  "audience": "Developers who ship Capacitor, React Native, Flutter or native Android apps and need to fix a release without waiting for store review.",
+  "category": "DeveloperApplication",
+  "platforms": [
+    "Android",
+    "iOS",
+    "Web"
+  ],
+  "pages": {
+    "pricing": "/pricing",
+    "features": "/features",
+    "download": "/apps",
+    "about": "/about",
+    "aboutDeveloper": "/about-developer",
+    "ecosystem": "/ecosystem",
+    "changelog": "/feed",
+    "compare": "/compare",
+    "faq": "/#faq-title"
+  },
+  "pricing": [
+    {
+      "name": "Free",
+      "price": 0,
+      "currency": "USD",
+      "unit": "month",
+      "includes": "30 apps and 5,000 monthly active users, every feature"
+    },
+    {
+      "name": "Pro",
+      "price": 9.99,
+      "currency": "USD",
+      "unit": "month",
+      "includes": "unlimited apps and 50,000 monthly active users"
+    },
+    {
+      "name": "Team",
+      "price": 8.99,
+      "currency": "USD",
+      "unit": "seat per month",
+      "includes": "unlimited apps and 100,000 monthly active users per member, 3 seats minimum"
+    }
+  ],
+  "releaseDate": "2025-08-14",
+  "version": "5.2.1",
+  "themeColor": "#f7f8f4",
+  "author": {
+    "name": "Ahsan Mahmood",
+    "url": "https://aoneahsan.com",
+    "sameAs": [
+      "https://github.com/aoneahsan",
+      "https://www.linkedin.com/in/aoneahsan",
+      "https://zaions.com"
+    ]
+  },
+  "publisher": {
+    "name": "Zaions",
+    "url": "https://zaions.com",
+    "logo": "https://zaions.com/assets/logos/zaions-mark.png"
+  },
+  "images": {
+    "logo": "/icons/icon-512.png",
+    "og": "/og-image.png",
+    "screenshots": [
+      "/walkthrough/walk-1-1440.webp",
+      "/walkthrough/walk-4-1440.webp"
+    ]
+  },
+  "alternatives": [],
+  "facts": [],
+  "related": [],
+  "retired": [],
+  "privatePaths": [
+    "/dashboard",
+    "/admin",
+    "/auth",
+    "/oauth",
+    "/login",
+    "/signup"
+  ],
+  "locales": [
+    "en",
+    "zh-Hans",
+    "hi",
+    "es",
+    "ar",
+    "fr",
+    "pt-BR",
+    "ru",
+    "ja",
+    "ur"
+  ],
+  "socials": [],
+  "sites": {
+    "product": {
+      "origin": "https://nativeupdate.aoneahsan.com",
+      "indexNowKey": "a16091f7a6325a05a0b861dd409cc325",
+      "touchIcon": "/apple-touch-icon.png"
+    },
+    "docs": {
+      "origin": "https://nativeupdate-docs.aoneahsan.com",
+      "indexNowKey": "a16091f7a6325a05a0b861dd409cc325",
+      "touchIcon": "/img/apple-touch-icon.png",
+      "ecosystem": "/ecosystem/"
+    }
+  },
+  "lastReviewed": "2026-12-21"
+}

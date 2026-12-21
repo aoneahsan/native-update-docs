@@ -99,7 +99,7 @@
     "message": "Native Updateドキュメント"
   },
   "home.tagline": {
-    "message": "Capacitor、React Native、Flutter、Androidアプリ向けのOTA更新、アプリ内ストア更新、レビュー案内。"
+    "message": "Capacitor、React Native、Flutter、Androidネイティブのアプリ向け署名付きライブ更新です。"
   },
   "home.quickStart": {
     "message": "クイックスタート — 5分"
@@ -133,6 +133,9 @@
   },
   "docs.feed.title": {
     "message": "フィード"
+  },
+  "docs.feed.meta.title": {
+    "message": "Native Update リリースノートのフィード"
   },
   "docs.feed.meta.description": {
     "message": "Native Updateのリリースノートを新しい順に掲載。フィードリーダー用のRSSとAtomリンクもあります。"
@@ -259,6 +262,9 @@
   },
   "docs.sitemap.title": {
     "message": "サイトマップ"
+  },
+  "docs.sitemap.meta.title": {
+    "message": "Native Update ドキュメントの全ページ"
   },
   "docs.sitemap.meta.description": {
     "message": "Native Updateドキュメントの全ページを、入門、SDKとバックエンドのリファレンス、公開管理API、ガイド、リリースノートに分けて検索できます。"

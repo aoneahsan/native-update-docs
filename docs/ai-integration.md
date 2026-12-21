@@ -1,6 +1,6 @@
 ---
 title: AI Integration Guide
-description: Quick reference for AI development agents integrating native-update.
+description: "A quick reference for AI coding agents integrating native-update into an app: install, configure, the update flow, signing and the calls that matter most."
 sidebar_position: 9
 mdx:
   format: md

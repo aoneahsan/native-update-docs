@@ -4,7 +4,7 @@
     "description": "The title for the blog used in SEO"
   },
   "description": {
-    "message": "Release notes for each published version of native-update, newest first.",
+    "message": "Release notes for each published version of native-update, newest first: what each one added, changed, fixed or deprecated, and when it reached npm.",
     "description": "The description for the blog used in SEO"
   },
   "sidebar.title": {

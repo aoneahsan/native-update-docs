@@ -1,7 +1,7 @@
 ---
 sidebar_position: 1
 title: How OTA updates work
-description: A conceptual walkthrough of the over-the-air update lifecycle in native-update, from the moment you push a release to the moment the user sees the new bundle. Covers bundle creation, delivery, sync, verification, atomic apply, and rollback.
+description: "The life of a native-update OTA release, from push to the new bundle on screen: bundle creation, delivery, sync, verification, atomic apply, rollback."
 keywords: [how ota updates work, capacitor ota internals, native-update lifecycle, bundle apply atomic swap, over-the-air update explained]
 last_update:
   date: 2026-05-11

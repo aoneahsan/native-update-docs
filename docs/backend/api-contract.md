@@ -1,7 +1,7 @@
 ---
 sidebar_position: 4
 title: API Contract
-description: The exact HTTP contract every native-update backend must satisfy. Six endpoints, full request and response shapes, authentication, status codes, error envelopes, and the field semantics the SDK enforces.
+description: "The HTTP contract every native-update backend must meet: six endpoints with full request and response shapes, authentication, status codes and errors."
 keywords: [native-update api contract, capacitor ota api spec, native-update http endpoints, native-update signed url, native-update api key auth]
 last_update:
   date: 2026-05-11

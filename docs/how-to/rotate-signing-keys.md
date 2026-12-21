@@ -1,7 +1,7 @@
 ---
 sidebar_position: 2
 title: Rotate bundle signing keys
-description: Plan a signing-key rotation around the single public key trusted by each installed app binary.
+description: "Rotate a native-update signing key safely: each installed app binary trusts a single public key, so plan the new key around the store builds in use."
 keywords: [native-update key rotation, ota signing key, rotate rsa key capacitor]
 last_update:
   date: 2026-12-02

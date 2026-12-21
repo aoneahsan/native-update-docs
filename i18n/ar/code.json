@@ -99,7 +99,7 @@
     "message": "توثيق Native Update"
   },
   "home.tagline": {
-    "message": "تحديثات OTA وتحديثات المتجر وطلبات التقييم داخل تطبيقات Capacitor وReact Native وFlutter وAndroid."
+    "message": "تحديثات مباشرة موقّعة لتطبيقات Capacitor وReact Native وFlutter وAndroid الأصلية."
   },
   "home.quickStart": {
     "message": "بدء سريع — 5 دقائق"
@@ -200,6 +200,9 @@
   "docs.feed.title": {
     "message": "الخلاصة"
   },
+  "docs.feed.meta.title": {
+    "message": "موجز ملاحظات إصدارات Native Update"
+  },
   "docs.feed.meta.description": {
     "message": "ملاحظات إصدارات Native Update، الأحدث أولًا، مع روابط RSS وAtom لقارئ الخلاصات."
   },
@@ -259,6 +262,9 @@
   },
   "docs.sitemap.title": {
     "message": "خريطة الموقع"
+  },
+  "docs.sitemap.meta.title": {
+    "message": "كل صفحات وثائق Native Update"
   },
   "docs.sitemap.meta.description": {
     "message": "جميع صفحات توثيق Native Update في موضع واحد، مجمعة وقابلة للبحث: البدء ومرجع SDK والخادم وواجهة الإدارة العامة والأدلة وملاحظات الإصدارات."

@@ -1,7 +1,7 @@
 ---
 sidebar_position: 2
 title: Plans, limits and update delivery
-description: What happens on the hosted Native Update service when an account goes over its plan's app or monthly active user limit, how update delivery pauses after a 7-day grace period, and what your app's users see.
+description: "What happens on hosted Native Update when an account goes over its app or monthly active user limit: a 7-day grace period, then delivery pauses."
 keywords: [native-update plans, monthly active users limit, ota update paused, billing hold, native-update held]
 last_update:
   date: 2026-10-26

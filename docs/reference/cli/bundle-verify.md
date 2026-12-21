@@ -1,7 +1,7 @@
 ---
 sidebar_position: 6
 title: bundle verify — Verify a signed bundle with your public key
-description: native-update bundle verify confirms an OTA bundle's RSA-SHA256 signature against your public key. Use it as a CI safety net before uploading — exits 1 if the signature is invalid.
+description: "native-update bundle verify checks an OTA bundle's RSA-SHA256 signature against your public key. Run it in CI before uploading; it exits 1 when invalid."
 keywords: [native-update bundle verify, ota signature verification, capacitor bundle integrity, native-update ci safety net]
 last_update:
   date: 2026-05-11

@@ -1,7 +1,7 @@
 ---
 sidebar_position: 7
 title: server start — Run a local dev update server
-description: native-update server start runs a local Express server for inspecting generated bundle metadata and files. It does not implement the v5 device update-check contract.
+description: "native-update server start runs a local Express server to inspect generated bundle metadata and files. It does not serve the v5 update-check contract."
 keywords: [native-update server start, local ota dev server, capacitor update test server, native-update express dev]
 last_update:
   date: 2026-12-08

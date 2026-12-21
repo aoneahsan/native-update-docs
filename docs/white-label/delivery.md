@@ -1,7 +1,7 @@
 ---
 sidebar_position: 2
 title: What a white-label license delivers
-description: The two parts you can license — the dashboard and update server, and the native-update plugin and CLI in your customers' apps — and what the Native Update team runs for each.
+description: "The two parts of Native Update you can license, the dashboard and update server and the plugin and CLI in your customers' apps, and who runs each."
 keywords: [white label ota dashboard, white label update server, native-update plugin license, capacitor ota for agencies]
 last_update:
   date: 2026-11-13

@@ -99,7 +99,7 @@
     "message": "Documentación de Native Update"
   },
   "home.tagline": {
-    "message": "Actualizaciones OTA, actualizaciones de tienda y solicitudes de reseña para aplicaciones Capacitor, React Native, Flutter y Android."
+    "message": "Actualizaciones en vivo firmadas para aplicaciones Capacitor, React Native, Flutter y Android nativo."
   },
   "home.quickStart": {
     "message": "Inicio rápido — 5 min"
@@ -200,6 +200,9 @@
   "docs.feed.title": {
     "message": "Novedades"
   },
+  "docs.feed.meta.title": {
+    "message": "Feed de notas de versión de Native Update"
+  },
   "docs.feed.meta.description": {
     "message": "Notas de versión de Native Update, de más reciente a más antigua, con enlaces RSS y Atom para su lector."
   },
@@ -259,6 +262,9 @@
   },
   "docs.sitemap.title": {
     "message": "Mapa del sitio"
+  },
+  "docs.sitemap.meta.title": {
+    "message": "Todas las páginas de la documentación de Native Update"
   },
   "docs.sitemap.meta.description": {
     "message": "Todas las páginas de la documentación de Native Update en un lugar, agrupadas y con búsqueda: primeros pasos, referencias del SDK y el backend, API de gestión pública, guías y notas de versión."

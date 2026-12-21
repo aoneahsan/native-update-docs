@@ -54,7 +54,7 @@ function HomepageHeader(): ReactNode {
     <header className={clsx('hero', styles.heroBanner)}>
       <div className="container">
         <h1 className={styles.heroTitle}>{translate({id: 'home.brand', message: 'Native Update Docs'})}</h1>
-        <p className={styles.heroTagline}>{translate({id: 'home.tagline', message: 'OTA updates, in-app store updates and review prompts for Capacitor, React Native, Flutter and Android apps.'})}</p>
+        <p className={styles.heroTagline}>{translate({id: 'home.tagline', message: 'Signed live updates for Capacitor, React Native, Flutter and native Android apps.'})}</p>
         <div className={styles.buttons}>
           <Link
             className="button button--primary button--lg"
@@ -250,7 +250,7 @@ export default function Home(): ReactNode {
   return (
     <Layout
       title={translate({id: 'home.meta.title', message: 'Capacitor, React Native and Flutter updates'})}
-      description={translate({id: 'home.meta.description', message: 'Install Native Update, sign a release, send it to phones and roll it back. Guides for Capacitor, React Native, Flutter, Android and iOS, plus the SDK and CLI reference.'})}
+      description={translate({id: 'home.meta.description', message: 'Install Native Update, sign a release, send it to phones and roll it back. Guides for Capacitor, React Native, Flutter and Android, plus SDK and CLI reference.'})}
     >
       <HomepageHeader />
       <main>

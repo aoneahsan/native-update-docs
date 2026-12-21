@@ -1,7 +1,7 @@
 ---
 sidebar_position: 3
 title: Web Platform Guide
-description: How Native Update behaves in a browser and how a deployed web app receives a new build.
+description: "How Native Update behaves in a browser, what the web build of the plugin can and cannot do, and how a deployed web app picks up a new build of itself."
 keywords: [native-update web, capacitor web, service worker updates, PWA]
 last_update:
   date: 2026-12-02

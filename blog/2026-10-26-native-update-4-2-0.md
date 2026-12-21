@@ -1,7 +1,7 @@
 ---
 slug: native-update-4-2-0
 title: Native Update 4.2.0
-description: "Native Update 4.2.0 release notes: the update check reports a billing hold, with a message an app may show."
+description: "Native Update 4.2.0 release notes: the update check reports a billing hold, with a message an app may show, plus the fixes in its patch releases up to 4.2.4."
 date: 2026-10-26
 mdx:
   format: md
@@ -21,7 +21,7 @@ Android native fixes, found and proven on a physical phone. They are in native c
 - **Android OTA never started for a flat `configure({ config })` without `maxBundleSize`.** Optional fields were read with
   org.json getters that throw on a missing key, so configuration failed and OTA stayed off. Every optional field is now
   read null-safely (ISSUE-14).
-- **A failed update check read as "no update".** The native check now logs why it failed and `checkForUpdate()` rejects
+- **A failed [update check](/backend/api-contract) read as "no update".** The native check now logs why it failed and `checkForUpdate()` rejects
   `NETWORK_ERROR`, as on the web.
 - **`applyUpdate()` could not find a downloaded bundle on Android.** `list()` returned its bundles as a string; it is an
   array again, so a bundle is applied and is not downloaded twice (ISSUE-15).

@@ -1,7 +1,7 @@
 ---
 sidebar_position: 1
 title: Live Update — Overview
-description: The Live Update API ships JavaScript bundles to installed Capacitor apps over the air. Read this first before diving into method, type, enum, event, or config reference pages.
+description: "The native-update Live Update API ships web bundles to installed Capacitor apps over the air. Start here before the method, type and config pages."
 keywords: [native-update live update, capacitor OTA api, live update overview, native-update sync, native-update bundle]
 last_update:
   date: 2026-12-01

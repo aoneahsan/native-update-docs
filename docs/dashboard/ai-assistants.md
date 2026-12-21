@@ -1,7 +1,7 @@
 ---
 sidebar_position: 1
 title: AI assistants and Speak
-description: The two dashboard assistants. The release notes writer drafts a release's notes and changelog from what you type or say; the docs assistant answers setup questions from these docs and names the page it used.
+description: "The two dashboard assistants: one drafts a release's notes and changelog from what you type or say, the other answers setup questions from these docs."
 keywords: [native-update ai, release notes writer, docs assistant, speak, ota release notes]
 last_update:
   date: 2026-10-27

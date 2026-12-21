@@ -1,7 +1,7 @@
 ---
 sidebar_position: 2
 title: Jobs page
-description: Every slow piece of work in the dashboard runs as a job — bundle processing, release notes drafts and docs assistant answers. The Jobs page shows each one's status, attempts and errors.
+description: "Slow dashboard work runs as a job: bundle processing, release notes drafts and docs assistant answers. The Jobs page shows status, attempts and errors."
 keywords: [native-update jobs, bundle processing status, queued upload, ota upload failed]
 last_update:
   date: 2026-10-27

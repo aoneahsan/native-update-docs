@@ -1,7 +1,7 @@
 ---
 sidebar_position: 4
 title: Updates and renewals
-description: What counts as an update to a white-label deployment, how long updates are included, and how a renewal extends them.
+description: "What counts as an update to a white-label Native Update deployment, how long updates are included after you pay, and how a renewal extends them."
 keywords: [white label updates, license renewal, native update renewal, white label maintenance]
 last_update:
   date: 2026-12-20

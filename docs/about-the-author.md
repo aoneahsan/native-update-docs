@@ -2,7 +2,7 @@
 sidebar_position: 99
 slug: /about
 title: About Native Update
-description: Native Update delivers signed live updates for Capacitor, React Native, Flutter and native Android apps. Learn how to reach the team and how the SDKs are licensed.
+description: Native Update delivers signed live updates for Capacitor, React Native, Flutter and native Android apps. How to reach the team and how the SDKs are licensed.
 keywords: [Native Update, native-update, Capacitor OTA updates, React Native OTA, Flutter updates, Native Update License]
 last_update:
   date: 2026-10-26

@@ -1,7 +1,7 @@
 ---
 sidebar_position: 3
 title: Node and Express reference backend
-description: Read the small Express example's v5 check endpoint and understand what must change before a production deployment.
+description: "Read the small Express example's v5 update-check endpoint for native-update, and see what has to change before you run it as a production deployment."
 keywords: [native-update Express, OTA backend example, update check contract]
 last_update:
   date: 2026-12-08

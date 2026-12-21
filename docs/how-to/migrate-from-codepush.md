@@ -1,7 +1,7 @@
 ---
 sidebar_position: 4
 title: Migrate from CodePush
-description: A practical migration guide from Microsoft CodePush (App Center) to native-update. Maps CodePush concepts to native-update equivalents, covers running both side-by-side during the transition, and lists the gotchas that bite real migrations.
+description: "Move from Microsoft CodePush (App Center) to native-update: map each CodePush concept, run both side by side during the switch, and avoid the usual traps."
 keywords: [codepush migration, native-update vs codepush, app center retirement migration, capacitor codepush alternative, react-native-code-push migration]
 last_update:
   date: 2026-05-11

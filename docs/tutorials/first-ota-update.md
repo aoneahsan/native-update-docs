@@ -1,7 +1,7 @@
 ---
 sidebar_position: 1
 title: Your first OTA update
-description: Publish a signed web bundle to a test channel, then check, download, apply, and confirm it on a Capacitor 9 device.
+description: "Publish a signed web bundle to a test channel, then check for it, download it, apply it and confirm it on a Capacitor 9 device, one step at a time."
 keywords: [native-update tutorial, Capacitor 9 OTA, first live update]
 last_update:
   date: 2026-12-02

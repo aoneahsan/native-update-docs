@@ -1,7 +1,7 @@
 ---
 sidebar_position: 6
 title: Error handling philosophy
-description: Handle update failures without applying unverified bundles or blocking the app's normal launch.
+description: "How native-update handles a failed update: it never applies an unverified bundle and never blocks the app's normal launch, whatever goes wrong."
 keywords: [native-update error handling, ota signature failure, capacitor ota resilience]
 last_update:
   date: 2026-12-02

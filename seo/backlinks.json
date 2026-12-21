@@ -1,0 +1,27 @@
+{
+  "project": "native-update",
+  "note": "Pages outside nativeupdate-docs.aoneahsan.com that link to it. `live` means the link was read in the page's HTML on `checked`. Nothing here is bought or exchanged.",
+  "links": [
+    {
+      "source": "https://aoneahsan.com",
+      "target": "https://nativeupdate-docs.aoneahsan.com",
+      "rel": "follow",
+      "status": "live",
+      "checked": "2026-12-21"
+    },
+    {
+      "source": "https://nativeupdate.aoneahsan.com",
+      "target": "https://nativeupdate-docs.aoneahsan.com",
+      "rel": "follow",
+      "status": "live",
+      "checked": "2026-12-21"
+    },
+    {
+      "source": "https://pub.dev/packages/native_update",
+      "target": "https://nativeupdate-docs.aoneahsan.com",
+      "rel": "ugc",
+      "status": "live",
+      "checked": "2026-12-21"
+    }
+  ]
+}

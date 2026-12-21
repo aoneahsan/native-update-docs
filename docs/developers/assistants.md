@@ -1,7 +1,7 @@
 ---
 title: Connect Claude, ChatGPT, Claude Code or Cursor
 sidebar_label: AI apps (MCP)
-description: Connect an AI app to Native Update over MCP so it can check releases and change rollouts with the permissions you tick. Deletes wait for your yes, and disconnecting ends its access at once.
+description: "Connect an AI app to Native Update over MCP to check releases and change rollouts with the permissions you tick. Deletes wait for your yes first."
 topics: [developers, mcp, ai, oauth]
 keywords: [native-update mcp, claude connector native update, chatgpt mcp ota, claude code mcp capacitor, cursor mcp native update]
 last_update:

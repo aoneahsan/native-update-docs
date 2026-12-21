@@ -1,7 +1,7 @@
 ---
 sidebar_position: 3
 title: keys generate — Generate signing key pair
-description: native-update keys generate produces an RSA-2048 or RSA-4096 key pair for RSA-SHA256 bundle signing. The private key is chmod 600; the public key goes into your app's native-update config.
+description: "native-update keys generate makes an RSA-2048 or RSA-4096 key pair for bundle signing. The private key is chmod 600; the public key goes in your app."
 keywords: [native-update keys generate, ota bundle signing keys, rsa 4096 capacitor, native-update private key]
 last_update:
   date: 2026-08-05

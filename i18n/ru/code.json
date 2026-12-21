@@ -99,7 +99,7 @@
     "message": "Документация Native Update"
   },
   "home.tagline": {
-    "message": "OTA-обновления, обновления через магазин и запросы оценки для приложений Capacitor, React Native, Flutter и Android."
+    "message": "Подписанные прямые обновления для Capacitor, React Native, Flutter и нативного Android."
   },
   "home.quickStart": {
     "message": "Быстрый старт — 5 минут"
@@ -200,6 +200,9 @@
   "docs.feed.title": {
     "message": "Лента"
   },
+  "docs.feed.meta.title": {
+    "message": "Лента заметок о выпусках Native Update"
+  },
   "docs.feed.meta.description": {
     "message": "Заметки о релизах Native Update от новых к старым, со ссылками RSS и Atom."
   },
@@ -259,6 +262,9 @@
   },
   "docs.sitemap.title": {
     "message": "Карта сайта"
+  },
+  "docs.sitemap.meta.title": {
+    "message": "Все страницы документации Native Update"
   },
   "docs.sitemap.meta.description": {
     "message": "Все страницы документации Native Update: быстрый старт, справочники SDK и сервера, публичный Management API, руководства и заметки о релизах."

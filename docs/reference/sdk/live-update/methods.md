@@ -1,7 +1,7 @@
 ---
 sidebar_position: 2
 title: Live Update — Methods
-description: Complete reference for all 20 Live Update API methods in native-update. Each entry includes the TypeScript signature, parameters, return value, errors thrown, and a runnable example.
+description: "All 20 Live Update methods in native-update, each with its TypeScript signature, parameters, return value, the errors it throws and a runnable example."
 keywords: [native-update methods, live update api, native-update sync, native-update download, native-update applyUpdate]
 last_update:
   date: 2026-12-01

@@ -1,7 +1,7 @@
 ---
 sidebar_position: 3
 title: Referrals
-description: Share your referral link. When someone signs up with it and verifies their email, you earn points and a dated badge, and every few confirmed referrals add a month of Pro.
+description: "Share your referral link. When someone signs up with it and verifies their email, you earn points and a badge; confirmed referrals add months of Pro."
 keywords: [native-update referral, referral link, free pro month]
 last_update:
   date: 2026-10-27

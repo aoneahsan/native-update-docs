@@ -1,7 +1,7 @@
 ---
 sidebar_position: 1
 title: Core — Lifecycle
-description: Reference for the core lifecycle methods of native-update — initialize, isInitialized, configure, reset, cleanup. Covers what each does, when to call it, and the ordering rules between them.
+description: "The native-update core lifecycle methods (initialize, isInitialized, configure, reset, cleanup): what each does, when to call it, and in which order."
 keywords: [native-update initialize, isInitialized, NativeUpdate cleanup, native-update lifecycle, plugin lifecycle]
 last_update:
   date: 2026-08-05

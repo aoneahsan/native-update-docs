@@ -1,7 +1,7 @@
 ---
 sidebar_position: 5
 title: bundle sign — Sign an OTA bundle with your private key
-description: native-update bundle sign creates an RSA-SHA256 signature in a local .sig JSON sidecar. The CLI uploads its signature value with the bundle; the device verifies the signature from update metadata.
+description: "native-update bundle sign writes an RSA-SHA256 signature to a .sig sidecar. The CLI uploads it with the bundle, and the device checks it before applying."
 keywords: [native-update bundle sign, rsa sha256 ota signing, capacitor bundle signature, native-update sig sidecar]
 last_update:
   date: 2026-12-08

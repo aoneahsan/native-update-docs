@@ -1,7 +1,7 @@
 ---
 sidebar_position: 3
 title: Choosing when to apply an update
-description: Compare the explicit immediate and next-start installation flows for Native Update bundles, and understand what background checks can do.
+description: "Compare the immediate and next-start installation flows for Native Update bundles, when each one suits a release, and what background checks can do."
 keywords: [native-update update timing, capacitor OTA next start, applyUpdate, downloadUpdate, background update checks]
 last_update:
   date: 2026-12-02

@@ -1,7 +1,7 @@
 ---
 sidebar_position: 3
 title: Security — Certificate Pinning
-description: Reference for the CertificatePinning and CertificatePin types in native-update plus a working OpenSSL recipe to extract SHA-256 pins from your update server's TLS certificate.
+description: "The CertificatePinning and CertificatePin types in native-update, plus an OpenSSL recipe to take SHA-256 pins from your update server's certificate."
 keywords: [certificate pinning, native-update TLS, CertificatePin, SHA-256 pin, update server pinning, MITM defence]
 last_update:
   date: 2026-05-11

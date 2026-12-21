@@ -1,6 +1,6 @@
 ---
 title: Changelog
-description: Release history for the native-update plugin.
+description: "Release history for the native-update plugin, newest first: what each version added, changed, fixed and deprecated, with the date it was published."
 sidebar_position: 10
 mdx:
   format: md

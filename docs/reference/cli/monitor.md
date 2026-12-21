@@ -1,7 +1,7 @@
 ---
 sidebar_position: 8
 title: monitor — Read deployment stats once
-description: native-update monitor reads the /api/stats route of a backend you run, prints the current version, channel, downloads, active installs and recent activity once, and exits.
+description: "native-update monitor reads the /api/stats route of a backend you run, prints version, channel, downloads, active installs and recent activity, and exits."
 keywords: [native-update monitor, ota deployment stats, capacitor update stats cli, native-update self-hosted backend]
 last_update:
   date: 2026-12-08

@@ -1,7 +1,7 @@
 ---
 sidebar_position: 4
 title: App Update — Events
-description: Event reference for the App Update API of native-update — appUpdateStateChanged, appUpdateProgress, appUpdateAvailable, appUpdateReady, appUpdateFailed, appUpdateNotificationClicked, appUpdateInstallClicked. Includes payload shapes, fire conditions, and the InstallStatus enum.
+description: "Events of the native-update App Update API, from appUpdateStateChanged to appUpdateInstallClicked: payloads, when each fires, and the InstallStatus enum."
 keywords: [appUpdateStateChanged, appUpdateProgress, appUpdateReady, appUpdateFailed, InstallStatus, native-update events]
 last_update:
   date: 2026-05-10

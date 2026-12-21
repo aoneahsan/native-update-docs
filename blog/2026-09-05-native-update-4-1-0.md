@@ -15,7 +15,7 @@ Native Update 4.1.0 was published on npm on 2026-09-05. The full release history
 
 ### Fixed
 
-- **A locally-signed bundle can now actually be uploaded (ISSUE-08).** `builds.signature` existed, the model
+- **A [locally-signed bundle](/reference/cli/bundle-sign) can now actually be uploaded (ISSUE-08).** `builds.signature` existed, the model
   exposed it and `/v1/updates/check` already served it — but no upload validation accepted a signature and
   neither store path set one from input. So `native-update bundle sign` produced a detached `.sig` that
   nothing could carry to the server, every build landed `signature: null`, and an app configured

@@ -1,7 +1,7 @@
 ---
 sidebar_position: 3
 title: Roll back a bad bundle
-description: How to contain a bad OTA release and restore an affected device. Covers automatic rollback after failed starts, pausing delivery, and resetting to the app's original bundle.
+description: "Contain a bad native-update OTA release and restore affected devices: automatic rollback after failed starts, pausing delivery, resetting to the original."
 keywords: [native-update rollback, ota rollback, capacitor revert bundle, native-update bad release, rollout percentage rollback]
 last_update:
   date: 2026-12-20

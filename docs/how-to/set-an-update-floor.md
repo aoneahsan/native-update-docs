@@ -1,7 +1,7 @@
 ---
 sidebar_position: 4.5
 title: Set an update floor
-description: Set the lowest version each platform of your app still accepts. Below it the app updates itself first, then shows a notice, and in block mode it stops until it is updated.
+description: "Set the lowest version each platform of your app still accepts. Below it the app updates itself first, then shows a notice; block mode stops the app."
 keywords: [minimum app version, force update capacitor, update floor, required update screen, native-update floor]
 last_update:
   date: 2026-12-20

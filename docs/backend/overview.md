@@ -1,7 +1,7 @@
 ---
 sidebar_position: 1
 title: Backend — Overview
-description: native-update needs a backend that serves bundle metadata and the bundle ZIP. Use the hosted Native Update service, or your own server that implements the documented contract. This page helps you pick.
+description: "native-update needs a backend that serves bundle metadata and the bundle ZIP. Pick the hosted Native Update service or your own server on the contract."
 keywords: [native-update backend, capacitor ota backend, hosted ota service, custom ota server, native-update api contract]
 last_update:
   date: 2026-12-08

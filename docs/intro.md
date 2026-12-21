@@ -1,7 +1,7 @@
 ---
 sidebar_position: 1
 title: Introduction
-description: native-update is a Capacitor plugin for over-the-air web bundle updates, store update checks, review prompts, and background update checks.
+description: "native-update is a Capacitor plugin for over-the-air web bundle updates, store update checks, in-app review prompts and background update checks."
 keywords: [capacitor, native-update, OTA, live updates, hot reload, app updates, in-app updates, app review, code-push alternative]
 last_update:
   date: 2026-12-20

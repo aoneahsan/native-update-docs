@@ -1,7 +1,7 @@
 ---
 sidebar_position: 4
 title: Live Update — Enums
-description: Enum reference for the Live Update API of native-update — UpdateStrategy, UpdateMode, ChecksumAlgorithm, SyncStatus, BundleStatus, and the Live-Update-relevant subset of UpdateErrorCode.
+description: "The Live Update enums in native-update: UpdateStrategy, UpdateMode, ChecksumAlgorithm, SyncStatus, BundleStatus and the matching UpdateErrorCode values."
 keywords: [native-update enums, UpdateStrategy, UpdateMode, BundleStatus, SyncStatus, ChecksumAlgorithm, UpdateErrorCode]
 last_update:
   date: 2026-05-10

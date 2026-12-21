@@ -99,7 +99,7 @@
     "message": "Native Update दस्तावेज़"
   },
   "home.tagline": {
-    "message": "Capacitor, React Native, Flutter और Android ऐप के लिए OTA अपडेट, स्टोर अपडेट और समीक्षा अनुरोध।"
+    "message": "Capacitor, React Native, Flutter और नेटिव Android ऐप के लिए हस्ताक्षरित लाइव अपडेट।"
   },
   "home.quickStart": {
     "message": "त्वरित शुरुआत — 5 मिनट"
@@ -200,6 +200,9 @@
   "docs.feed.title": {
     "message": "फ़ीड"
   },
+  "docs.feed.meta.title": {
+    "message": "Native Update रिलीज़ नोट्स फ़ीड"
+  },
   "docs.feed.meta.description": {
     "message": "Native Update की रिलीज़ जानकारी, नई से पुरानी; आपके फ़ीड रीडर के लिए RSS और Atom लिंक।"
   },
@@ -259,6 +262,9 @@
   },
   "docs.sitemap.title": {
     "message": "साइटमैप"
+  },
+  "docs.sitemap.meta.title": {
+    "message": "Native Update दस्तावेज़ के सभी पेज"
   },
   "docs.sitemap.meta.description": {
     "message": "Native Update दस्तावेज़ के सभी पन्ने एक जगह, समूहों में और खोजने योग्य: शुरुआत, SDK और सर्वर संदर्भ, प्रबंधन API, गाइड और रिलीज़ जानकारी।"

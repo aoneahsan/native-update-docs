@@ -1,7 +1,7 @@
 ---
 sidebar_position: 2
 title: init — Scaffold native-update config
-description: native-update init scaffolds a native-update.config.js file by prompting for app ID, server URL, app API key, and default channel. Optional --example flag writes a working integration snippet.
+description: "native-update init writes a native-update.config.js after asking for app ID, server URL, API key and channel; --example adds a working integration snippet."
 keywords: [native-update init, capacitor ota config, native-update.config.js, native-update setup]
 last_update:
   date: 2026-12-08
