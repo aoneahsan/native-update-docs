@@ -110,6 +110,9 @@
   "docs.compare.costs.ours": {
     "message": "Native Update prices"
   },
+  "docs.compare.ours.free": {
+    "message": "See what the Free plan includes"
+  },
   "docs.compare.features": {
     "message": "Feature by feature"
   },
@@ -1204,7 +1207,7 @@
     "message": "Does it work on iOS?"
   },
   "home.faq.ios.a": {
-    "message": "Yes. Capacitor and React Native apps update their bundle on iOS, and Flutter and native iOS apps update the files they read. Dart code updates are for Android apps shipped outside Google Play only."
+    "message": "Yes. Capacitor and React Native apps update their bundle on iOS, and Flutter and native iOS apps update the files they read. Dart code updates are for Android apps shipped outside Google Play only. Flutter on iOS comes with 1.4.0, which isn't on pub.dev yet."
   },
   "home.faq.server.q": {
     "message": "Can I run the server myself?"

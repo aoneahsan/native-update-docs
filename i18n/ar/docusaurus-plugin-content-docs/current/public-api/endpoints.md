@@ -536,6 +536,7 @@ curl -H "Authorization: Bearer $NATIVE_UPDATE_TOKEN" $NU/jobs/01hq2xk8…
 | 401 | `INVALID_ACCESS_TOKEN_CHECKSUM` | الرمز مقتطع أو كُتب خطأً |
 | 401 | `ACCESS_TOKEN_NOT_FOUND` | الرمز غير معروف أو مبطل |
 | 401 | `ACCESS_TOKEN_INVALID` | انتهت صلاحية الرمز |
+| 403 | `ACCOUNT_SUSPENDED` | الحساب الذي يتبعه الرمز موقوف |
 | 403 | `TOKEN_PERMISSION_DENIED` | ينقصه إذن اختياري مثل `builds.delete` أو `apps.delete` أو `keys.delete`؛ راجع `details.required_permission` |
 | 404 | `APP_NOT_FOUND` · `BUILD_NOT_FOUND` · `KEY_NOT_FOUND` · `KEYSTORE_NOT_FOUND` · `JOB_NOT_FOUND` | العنصر غائب **أو** خارج نطاق تطبيقات الرمز |
 | 409 | `VERSION_ALREADY_EXISTS` · `BUNDLE_ID_TAKEN` · `SIGNING_KEY_EXISTS` · `NO_ACTIVE_SIGNING_KEY` · `PLAINTEXT_UNAVAILABLE` | تعارض أو شرط مسبق غير متحقق |

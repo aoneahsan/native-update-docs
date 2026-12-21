@@ -4,7 +4,7 @@ sidebar_label: "Shorebird"
 description: "Shorebird corrige le Dart compilé sur plusieurs plateformes. Native Update livre des fichiers signés aux applications Flutter sur Android et du code Dart aux versions distribuées hors boutique."
 keywords: [alternative Shorebird, correctif Flutter, OTA Capacitor]
 last_update:
-  date: 2026-12-20
+  date: 2026-12-22
   author: Native Update team
 ---
 
@@ -18,7 +18,7 @@ Shorebird corrige le Dart compilé dans les applications Flutter. Son offre Hobb
 
 ## Deux usages distincts pour Flutter
 
-Shorebird corrige le code Dart des applications installées depuis l’App Store ou Google Play. Nous ne chargeons pas de code téléchargé dans une application installée depuis Google Play, et sur iOS notre paquet Flutter met à jour des fichiers, pas le code Dart. Pour ces installations, utilisez Shorebird.
+Shorebird corrige le code Dart des applications installées depuis l’App Store ou Google Play. Nous ne chargeons pas de code téléchargé dans une application installée depuis Google Play, et sur iOS notre paquet Flutter met à jour des fichiers, pas le code Dart. Pour ces installations, utilisez Shorebird. Flutter sur iOS arrive avec la 1.4.0, qui n’est pas encore sur pub.dev.
 
 Le [SDK Flutter](/frameworks/flutter) répond à deux autres besoins. Il remplace les fichiers lus par une application Flutter sur Android, comme les images, la configuration ou les textes, avec signature et vérification à chaque démarrage à froid. Pour une application distribuée directement (APK, déploiement d’entreprise ou groupe de test), il peut également remplacer le code Dart : [`bundle flutter-patch`](/reference/cli/bundle-flutter-patch) transforme un APK de version en correctif valable uniquement pour le moteur Flutter exact utilisé lors de sa compilation.
 

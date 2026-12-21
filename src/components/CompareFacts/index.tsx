@@ -1,4 +1,5 @@
 import React, { type ReactNode, useId } from 'react';
+import Link from '@docusaurus/Link';
 import { translate } from '@docusaurus/Translate';
 import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
 import data from '@site/src/data/competitors.json';
@@ -18,6 +19,9 @@ interface OurPlan { readonly key: string; readonly name: string; readonly curren
 const rivals = data.competitors as unknown as readonly Rival[];
 const ourFeatures = data.ours.features as Readonly<Record<string, { readonly status: string }>>;
 const ourPlans = (data.ours.plans as readonly OurPlan[]).filter((plan) => plan.key !== 'enterprise');
+
+/** Our plans page in the reader's language: English has no prefix on the product site either. */
+const pricingUrl = (locale: string) => `https://nativeupdate.aoneahsan.com${locale === 'en' ? '' : `/${locale}`}/pricing`;
 
 function words() {
   return {
@@ -42,6 +46,7 @@ function words() {
     lowest: translate({ id: 'docs.compare.sum.price', message: 'Lowest paid monthly price listed' }),
     costsTitle: (name: string) => translate({ id: 'docs.compare.costs', message: '{name} prices' }, { name }),
     ourCostsTitle: translate({ id: 'docs.compare.costs.ours', message: 'Native Update prices' }),
+    freePlan: translate({ id: 'docs.compare.ours.free', message: 'See what the Free plan includes' }),
     featuresTitle: translate({ id: 'docs.compare.features', message: 'Feature by feature' }),
     perMonth: (amount: string) => translate({ id: 'docs.compare.price.month', message: '{amount} a month' }, { amount }),
     perSeat: (amount: string, min: number) => translate({ id: 'docs.compare.price.seat', message: '{amount} per seat a month, {min} seats minimum' }, { amount, min }),
@@ -227,6 +232,9 @@ export function CompareFacts({ slug, hideNotStated = false }: { slug: string; hi
           </tbody>
         </table>
       </Scroller>
+      <p>
+        <Link href={pricingUrl(currentLocale)}>{w.freePlan}</Link>
+      </p>
       <p className={styles.label} id={`${id}-features`}>{w.featuresTitle}</p>
       <Scroller labelId={`${id}-features`}>
         <table>

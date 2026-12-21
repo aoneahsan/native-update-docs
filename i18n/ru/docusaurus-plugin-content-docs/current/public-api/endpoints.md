@@ -391,6 +391,7 @@ curl -H "Authorization: Bearer $NATIVE_UPDATE_TOKEN" $NU/jobs/01hq2xk8…
 | 401 | `INVALID_ACCESS_TOKEN_CHECKSUM` | Токен обрезан или набран с ошибкой. |
 | 401 | `ACCESS_TOKEN_NOT_FOUND` | Неизвестный или отозванный токен. |
 | 401 | `ACCESS_TOKEN_INVALID` | Срок действия истёк. |
+| 403 | `ACCOUNT_SUSPENDED` | Аккаунт, которому принадлежит токен, заблокирован. |
 | 403 | `TOKEN_PERMISSION_DENIED` | Не хватает отдельного права `builds.delete`, `apps.delete` или `keys.delete`; смотрите `details.required_permission`. |
 | 404 | `APP_NOT_FOUND`, `BUILD_NOT_FOUND`, `KEY_NOT_FOUND`, `KEYSTORE_NOT_FOUND`, `JOB_NOT_FOUND` | Объект отсутствует или недоступен токену. |
 | 409 | `VERSION_ALREADY_EXISTS`, `BUNDLE_ID_TAKEN`, `SIGNING_KEY_EXISTS`, `NO_ACTIVE_SIGNING_KEY`, `PLAINTEXT_UNAVAILABLE` | Конфликт или невыполненное предварительное условие. |

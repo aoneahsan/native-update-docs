@@ -115,7 +115,7 @@ npx native-update deploy ./out --app 550e8400-e29b-41d4-a716-446655440000 --vers
 Set `--min-native` to the app version the bundle was built against. A JavaScript bundle can only call the native
 modules its binary has, so a release that adds or changes native code goes through the store.
 
-For iOS, build with `--platform ios --bundle-output out/main.jsbundle` and compile it with `node_modules/hermes-compiler/hermesc/osx-bin/hermesc`. A Hermes bundle runs only on the platform it was built for, so give each platform its own Native Update app (its own `nu_app_` key) and deploy each platform's bundle to its own app.
+For iOS, build with `--platform ios --bundle-output out/main.jsbundle` and compile it with `node_modules/hermes-compiler/hermesc/osx-bin/hermesc`. A Hermes bundle runs only on the platform it was built for, so deploy each one with its platform: `--platform android` and `--platform ios`. Devices are offered only the bundle for their platform, or one deployed for all. Apps that already use one Native Update app per platform keep working as they are.
 
 ## Update floor
 

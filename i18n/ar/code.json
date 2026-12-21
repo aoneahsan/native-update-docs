@@ -170,6 +170,9 @@
   "docs.compare.costs.ours": {
     "message": "أسعار Native Update"
   },
+  "docs.compare.ours.free": {
+    "message": "ما الذي تشمله الخطة المجانية"
+  },
   "docs.compare.features": {
     "message": "مقارنة الوظائف"
   },
@@ -1204,7 +1207,7 @@
     "message": "هل يعمل على iOS؟"
   },
   "home.faq.ios.a": {
-    "message": "نعم. تحدّث تطبيقات Capacitor وReact Native حزمتها على iOS، وتحدّث تطبيقات Flutter وiOS الأصلية الملفات التي تقرؤها. تحديثات شيفرة Dart لتطبيقات Android الموزعة خارج Google Play فقط."
+    "message": "نعم. تحدّث تطبيقات Capacitor وReact Native حزمتها على iOS، وتحدّث تطبيقات Flutter وiOS الأصلية الملفات التي تقرؤها. تحديثات شيفرة Dart لتطبيقات Android الموزعة خارج Google Play فقط. أما دعم Flutter على iOS فيأتي مع 1.4.0، ولم يصل إلى pub.dev بعد."
   },
   "home.faq.server.q": {
     "message": "هل يمكنني تشغيل الخادم بنفسي؟"

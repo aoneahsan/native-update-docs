@@ -170,6 +170,9 @@
   "docs.compare.costs.ours": {
     "message": "Native Update 的价格"
   },
+  "docs.compare.ours.free": {
+    "message": "查看免费方案包含的内容"
+  },
   "docs.compare.features": {
     "message": "逐项功能"
   },
@@ -1204,7 +1207,7 @@
     "message": "支持 iOS 吗？"
   },
   "home.faq.ios.a": {
-    "message": "支持。Capacitor 和 React Native 应用在 iOS 上更新自己的包，Flutter 和原生 iOS 应用更新它们读取的文件。Dart 代码更新仅限在 Google Play 之外分发的 Android 应用。"
+    "message": "支持。Capacitor 和 React Native 应用在 iOS 上更新自己的包，Flutter 和原生 iOS 应用更新它们读取的文件。Dart 代码更新仅限在 Google Play 之外分发的 Android 应用。Flutter 的 iOS 支持在 1.4.0 中，这个版本还没有发布到 pub.dev。"
   },
   "home.faq.server.q": {
     "message": "我可以自己运行服务器吗？"

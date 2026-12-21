@@ -535,6 +535,7 @@ curl -H "Authorization: Bearer $NATIVE_UPDATE_TOKEN" $NU/jobs/01hq2xk8…
 | 401 | `INVALID_ACCESS_TOKEN_CHECKSUM` | قدر نامکمل یا غلط لکھی گئی |
 | 401 | `ACCESS_TOKEN_NOT_FOUND` | نامعلوم یا منسوخ |
 | 401 | `ACCESS_TOKEN_INVALID` | مدت ختم |
+| 403 | `ACCOUNT_SUSPENDED` | جس اکاؤنٹ کا یہ ٹوکن ہے وہ معطل ہے |
 | 403 | `TOKEN_PERMISSION_DENIED` | الگ سے دی جانے والی permission نہیں (`builds.delete` · `apps.delete` · `keys.delete`)؛ `details.required_permission` دیکھیں |
 | 404 | `APP_NOT_FOUND` · `BUILD_NOT_FOUND` · `KEY_NOT_FOUND` · `KEYSTORE_NOT_FOUND` · `JOB_NOT_FOUND` | اندراج موجود نہیں **یا** ٹوکن کی ایپس سے باہر |
 | 409 | `VERSION_ALREADY_EXISTS` · `BUNDLE_ID_TAKEN` · `SIGNING_KEY_EXISTS` · `NO_ACTIVE_SIGNING_KEY` · `PLAINTEXT_UNAVAILABLE` | متصادم یا نامکمل پیشگی شرط |

@@ -163,6 +163,8 @@ npx native-update deploy ./update-bundles/bundle-1.0.1-*.signed.zip \
 
 Приложение проверяет обновления при вызове `installAvailableUpdate()`, скачивает и проверяет подписанный пакет, применяет его в выбранный момент, откатывает после повторных неудачных запусков и выдаёт события для интерфейса. Дальше можно настроить [каналы](/how-to/manage-channels), [фоновые проверки](/reference/sdk/background-update/overview), [обновления из магазина](/reference/sdk/app-update/overview), [запрос оценки](/reference/sdk/app-review/overview) и [сервер](/backend/overview).
 
+Чтобы увидеть всё в работе, запустите [примеры проектов](https://github.com/aoneahsan/native-update-examples): приложение на Capacitor и сервер на Express, который раздаёт ему обновления.
+
 ---
 
 <div className="nu-author-card">

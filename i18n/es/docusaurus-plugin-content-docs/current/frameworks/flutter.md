@@ -4,7 +4,7 @@ title: Flutter
 description: Actualizaciones firmadas de activos, parches de código Dart para Android instalado fuera de Play, y actualización y reseña dentro de Google Play.
 keywords: [flutter ota, flutter asset updates, flutter code push, flutter dart code update, flutter in-app update, native_update pub.dev]
 last_update:
-  date: 2026-12-20
+  date: 2026-12-22
   author: Native Update team
 ---
 
@@ -17,15 +17,15 @@ last_update:
 | Propiedad | Valor |
 |---|---|
 | Paquete | `native_update` |
-| Versión | 1.4.0 |
+| Versión | 1.2.0 |
 | Android | minSdk 26; admitido completamente |
-| iOS | 16.0: actualizaciones de activos, reversión, descargas diferenciales, la versión mínima y reseñas en la app. Las actualizaciones de código Dart siguen solo en Android |
+| iOS | 16.0: actualizaciones de activos, reversión, descargas diferenciales, la versión mínima y reseñas en la app. Las actualizaciones de código Dart siguen solo en Android. Flutter en iOS llega con la 1.4.0, que todavía no está en pub.dev. |
 
 ## Instalación
 
 ```yaml
 dependencies:
-  native_update: ^1.4.0
+  native_update: ^1.2.0
 ```
 
 Configure minSdk 26 o superior. El plugin declara por sí mismo el permiso `INTERNET`.
@@ -115,6 +115,8 @@ npx native-update deploy patch.zip --app 550e8400-e29b-41d4-a716-446655440000 --
 - `NativeUpdate.codeUpdatesActive()` indica si el código Dart activo procede de un parche.
 
 ## Versión mínima {#update-floor}
+
+La versión mínima llega con la 1.4.0, que todavía no está en pub.dev. El código siguiente es para esa versión.
 
 Defina en Native Update una versión mínima para la aplicación. Un dispositivo con una versión más antigua intenta actualizarse solo, después avisa a la persona que lo usa y, en modo de bloqueo, se detiene en una pantalla completa de bloqueo. Funciona igual en Android y en iOS.
 

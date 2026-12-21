@@ -146,7 +146,7 @@ export default function EcosystemBand(): ReactNode {
           {products.map((product, i) => (
             <li key={product.id} className={styles.slide}>
               {/* The slide role sits on the card, so the list keeps its items. */}
-              <article
+              <div
                 className={styles.bandCard}
                 role="group"
                 aria-roledescription="slide"
@@ -164,7 +164,7 @@ export default function EcosystemBand(): ReactNode {
                   <VisitLink product={product} className={styles.visit} />
                   <DetailsLink product={product} className={styles.details} />
                 </div>
-              </article>
+              </div>
             </li>
           ))}
         </ul>

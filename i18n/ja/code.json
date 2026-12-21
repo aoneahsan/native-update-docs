@@ -236,6 +236,9 @@
   "docs.compare.costs.ours": {
     "message": "Native Updateの料金"
   },
+  "docs.compare.ours.free": {
+    "message": "無料プランに含まれる内容を見る"
+  },
   "docs.compare.features": {
     "message": "機能ごとに比較"
   },
@@ -1204,7 +1207,7 @@
     "message": "iOS でも使えますか？"
   },
   "home.faq.ios.a": {
-    "message": "使えます。Capacitor と React Native のアプリは iOS でもバンドルを更新し、Flutter とネイティブ iOS のアプリは読み込むファイルを更新します。Dart コードの更新は、Google Play 以外で配布する Android アプリだけが対象です。"
+    "message": "使えます。Capacitor と React Native のアプリは iOS でもバンドルを更新し、Flutter とネイティブ iOS のアプリは読み込むファイルを更新します。Dart コードの更新は、Google Play 以外で配布する Android アプリだけが対象です。Flutter の iOS 対応は 1.4.0 に入っていますが、まだ pub.dev には公開されていません。"
   },
   "home.faq.server.q": {
     "message": "サーバーを自分で用意できますか？"

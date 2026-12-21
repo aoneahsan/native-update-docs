@@ -4,7 +4,7 @@ title: Flutter
 description: 通过 pub.dev 的 native_update 包，为 Flutter 应用提供带签名与回滚的 OTA 资源更新、侧载 Android 构建的 Dart 代码更新，以及 Google Play 应用内更新与评价。
 keywords: [flutter ota, flutter 资源更新, flutter code push, flutter dart 代码更新, flutter 应用内更新, native_update pub.dev]
 last_update:
-  date: 2026-12-20
+  date: 2026-12-22
   author: Native Update team
 ---
 
@@ -17,15 +17,15 @@ last_update:
 | 项目 | 要求 |
 |---|---|
 | 软件包 | `native_update` |
-| 版本 | 1.4.0 |
+| 版本 | 1.2.0 |
 | Android | minSdk 26；完整支持 |
-| iOS | 16.0：资源更新、回滚、差量下载、最低版本和应用内评价。Dart 代码更新仍只支持 Android |
+| iOS | 16.0：资源更新、回滚、差量下载、最低版本和应用内评价。Dart 代码更新仍只支持 Android。Flutter 的 iOS 支持在 1.4.0 中，这个版本还没有发布到 pub.dev。 |
 
 ## 安装
 
 ```yaml
 dependencies:
-  native_update: ^1.4.0
+  native_update: ^1.2.0
 ```
 
 将 Android 应用的 `minSdk` 设为 26 或以上。插件自身会声明 INTERNET 权限。
@@ -117,6 +117,8 @@ npx native-update deploy patch.zip --app 550e8400-e29b-41d4-a716-446655440000 --
 - `NativeUpdate.codeUpdatesActive()` 可判断当前 Dart 代码是否来自补丁。
 
 ## 最低版本 {#update-floor}
+
+最低版本功能在 1.4.0 中提供，这个版本还没有发布到 pub.dev。下面的代码适用于该版本。
 
 在 Native Update 中为应用设置最低版本。运行更旧版本的设备会先尝试自行更新，再提示使用者；在拦截模式下，它会停在一个全屏拦截界面。在 Android 和 iOS 上的行为相同。
 

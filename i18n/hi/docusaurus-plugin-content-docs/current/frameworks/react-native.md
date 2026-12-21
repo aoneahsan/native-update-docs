@@ -111,7 +111,7 @@ npx native-update deploy ./out --app 550e8400-e29b-41d4-a716-446655440000 --vers
 
 `--min-native` में वह ऐप संस्करण दें जिसके साथ बंडल बना था। JavaScript केवल बाइनरी में मौजूद नेटिव मॉड्यूल बुला सकता है, इसलिए नेटिव कोड जोड़ने या बदलने वाली रिलीज़ स्टोर से जारी करें।
 
-iOS के लिए `--platform ios --bundle-output out/main.jsbundle` से बंडल बनाएँ और `node_modules/hermes-compiler/hermesc/osx-bin/hermesc` से कंपाइल करें। Hermes बंडल केवल उसी प्लेटफ़ॉर्म पर चलता है जिसके लिए वह बना है, इसलिए हर प्लेटफ़ॉर्म को अपना Native Update ऐप (अपनी `nu_app_` कुंजी) दें और हर प्लेटफ़ॉर्म का बंडल उसी के ऐप पर डिप्लॉय करें।
+iOS के लिए `--platform ios --bundle-output out/main.jsbundle` से बंडल बनाएँ और `node_modules/hermes-compiler/hermesc/osx-bin/hermesc` से कंपाइल करें। Hermes बंडल केवल उसी प्लेटफ़ॉर्म पर चलता है जिसके लिए वह बना है, इसलिए हर बंडल को उसके प्लेटफ़ॉर्म के साथ डिप्लॉय करें: `--platform android` और `--platform ios`। डिवाइस को सिर्फ़ उसके प्लेटफ़ॉर्म का बंडल दिया जाता है, या वह जो सभी के लिए डिप्लॉय हुआ हो। जो ऐप पहले से हर प्लेटफ़ॉर्म के लिए अलग Native Update ऐप इस्तेमाल करते हैं, वे पहले की तरह चलते रहेंगे।
 
 ## न्यूनतम वर्शन {#update-floor}
 

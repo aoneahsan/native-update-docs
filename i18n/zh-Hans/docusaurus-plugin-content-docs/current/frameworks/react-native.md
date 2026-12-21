@@ -112,7 +112,7 @@ npx native-update deploy ./out --app 550e8400-e29b-41d4-a716-446655440000 --vers
 
 将 `--min-native` 设为构建此包所针对的应用版本。JavaScript 只能调用二进制文件已有的原生模块，因此增加或修改原生代码时，必须通过应用商店发布新版本。
 
-iOS 上用 `--platform ios --bundle-output out/main.jsbundle` 生成包，再用 `node_modules/hermes-compiler/hermesc/osx-bin/hermesc` 编译。Hermes 包只能在构建它的平台上运行，所以请为每个平台建立单独的 Native Update 应用（各用自己的 `nu_app_` 密钥），并把各平台的包部署到对应的应用。
+iOS 上用 `--platform ios --bundle-output out/main.jsbundle` 生成包，再用 `node_modules/hermes-compiler/hermesc/osx-bin/hermesc` 编译。Hermes 包只能在构建它的平台上运行，所以请在部署时指明各自的平台：`--platform android` 和 `--platform ios`。设备只会收到适用于其平台的包，或面向所有平台部署的包。已经为每个平台使用单独 Native Update 应用的项目可照常运行。
 
 ## 最低版本 {#update-floor}
 

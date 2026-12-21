@@ -111,7 +111,7 @@ npx native-update deploy ./out --app 550e8400-e29b-41d4-a716-446655440000 --vers
 
 اضبط `--min-native` على إصدار التطبيق الذي بُنيت الحزمة مقابله. لا تستطيع حزمة JavaScript استدعاء إلا الوحدات الأصلية الموجودة في ملف التطبيق؛ ولذلك يمر الإصدار الذي يضيف شيفرة أصلية أو يغيّرها عبر المتجر.
 
-على iOS، ابنِ الحزمة بـ`--platform ios --bundle-output out/main.jsbundle` وترجمها بـ`node_modules/hermes-compiler/hermesc/osx-bin/hermesc`. لا تعمل حزمة Hermes إلا على المنصة التي بُنيت لها، لذا خصّص لكل منصة تطبيقًا مستقلًا في Native Update (بمفتاح `nu_app_` خاص به)، وانشر حزمة كل منصة على تطبيقها.
+على iOS، ابنِ الحزمة بـ`--platform ios --bundle-output out/main.jsbundle` وترجمها بـ`node_modules/hermes-compiler/hermesc/osx-bin/hermesc`. لا تعمل حزمة Hermes إلا على المنصة التي بُنيت لها، لذا انشر كل حزمة مع منصتها: `--platform android` و`--platform ios`. لا تُعرض على الأجهزة إلا الحزمة الخاصة بمنصتها، أو حزمة منشورة لكل المنصات. أما التطبيقات التي تستخدم بالفعل تطبيقًا منفصلًا في Native Update لكل منصة فتستمر في العمل كما هي.
 
 ## الحد الأدنى للإصدار {#update-floor}
 

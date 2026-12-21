@@ -170,6 +170,9 @@
   "docs.compare.costs.ours": {
     "message": "Preços do Native Update"
   },
+  "docs.compare.ours.free": {
+    "message": "Ver o que o plano gratuito inclui"
+  },
   "docs.compare.features": {
     "message": "Comparação de recursos"
   },
@@ -1204,7 +1207,7 @@
     "message": "Funciona no iOS?"
   },
   "home.faq.ios.a": {
-    "message": "Sim. Aplicativos Capacitor e React Native atualizam o pacote no iOS, e os de Flutter e iOS nativo, os arquivos que leem. Atualizações de código Dart são só para aplicativos Android distribuídos fora do Google Play."
+    "message": "Sim. Aplicativos Capacitor e React Native atualizam o pacote no iOS, e os de Flutter e iOS nativo, os arquivos que leem. Atualizações de código Dart são só para aplicativos Android distribuídos fora do Google Play. Flutter no iOS chega com a 1.4.0, que ainda não está no pub.dev."
   },
   "home.faq.server.q": {
     "message": "Posso rodar o servidor eu mesmo?"

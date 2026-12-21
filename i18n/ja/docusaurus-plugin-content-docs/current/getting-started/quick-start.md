@@ -192,6 +192,8 @@ npx native-update deploy ./update-bundles/bundle-1.0.1-*.signed.zip \
 - **アプリ内レビュー案内：** 適切なタイミングでネイティブの評価画面を表示（[リファレンス](/reference/sdk/app-review/overview)）。
 - **本番バックエンド：** ホスト型サービスまたは独自サーバー（[バックエンドの概要](/backend/overview)）。
 
+全体の動きを確かめるには、[サンプルプロジェクト](https://github.com/aoneahsan/native-update-examples)を実行してください。Capacitor アプリと、そのアップデートを配信する Express サーバーが入っています。
+
 ---
 
 <div className="nu-author-card">

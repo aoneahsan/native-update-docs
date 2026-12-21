@@ -4,7 +4,7 @@ title: Flutter
 description: pub.dev के native_update पैकेज से Flutter ऐप में हस्ताक्षरित OTA एसेट अपडेट, रोलबैक, साइडलोड Android बिल्ड के लिए Dart कोड अपडेट, और Google Play ऐप-भीतर अपडेट तथा समीक्षा।
 keywords: [flutter ota, flutter asset updates, flutter code push, flutter dart code update, flutter in-app update, native_update pub.dev]
 last_update:
-  date: 2026-12-20
+  date: 2026-12-22
   author: Native Update team
 ---
 
@@ -16,15 +16,15 @@ last_update:
 
 | पैकेज | `native_update` |
 |---|---|
-| संस्करण | 1.4.0 |
+| संस्करण | 1.2.0 |
 | Android | minSdk 26; पूरा समर्थन |
-| iOS | 16.0: एसेट अपडेट, रोलबैक, डेल्टा डाउनलोड, न्यूनतम वर्शन और ऐप-भीतर समीक्षा। Dart कोड अपडेट केवल Android पर रहते हैं |
+| iOS | 16.0: एसेट अपडेट, रोलबैक, डेल्टा डाउनलोड, न्यूनतम वर्शन और ऐप-भीतर समीक्षा। Dart कोड अपडेट केवल Android पर रहते हैं। iOS पर Flutter का सपोर्ट 1.4.0 में है, जो अभी pub.dev पर नहीं आया है। |
 
 ## इंस्टॉल करें
 
 ```yaml
 dependencies:
-  native_update: ^1.4.0
+  native_update: ^1.2.0
 ```
 
 Android ऐप का `minSdk` कम से कम 26 रखें। प्लगइन स्वयं INTERNET अनुमति घोषित करता है।
@@ -116,6 +116,8 @@ npx native-update deploy patch.zip --app 550e8400-e29b-41d4-a716-446655440000 --
 - `NativeUpdate.codeUpdatesActive()` बताता है कि चल रहा Dart कोड पैच से आया है या नहीं।
 
 ## न्यूनतम वर्शन {#update-floor}
+
+न्यूनतम वर्शन की सुविधा 1.4.0 में आती है, जो अभी pub.dev पर नहीं आया है। नीचे का कोड उसी वर्शन के लिए है।
 
 Native Update में ऐप का न्यूनतम वर्शन तय करें। उससे पुराना वर्शन चलाने वाला डिवाइस पहले ख़ुद को अपडेट करने की कोशिश करता है, फिर उपयोगकर्ता को बताता है, और ब्लॉक मोड में पूरी स्क्रीन के ब्लॉक पर रुक जाता है। यह Android और iOS पर एक जैसा काम करता है।
 

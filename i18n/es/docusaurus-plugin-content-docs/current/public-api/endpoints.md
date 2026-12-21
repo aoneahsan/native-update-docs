@@ -454,6 +454,7 @@ Respuesta:
 | 401 | `INVALID_ACCESS_TOKEN_CHECKSUM` | Token truncado o mal escrito. |
 | 401 | `ACCESS_TOKEN_NOT_FOUND` | Desconocido o revocado. |
 | 401 | `ACCESS_TOKEN_INVALID` | Caducado. |
+| 403 | `ACCOUNT_SUSPENDED` | La cuenta a la que pertenece el token está suspendida. |
 | 403 | `TOKEN_PERMISSION_DENIED` | Falta un permiso optativo (`builds.delete`, `apps.delete`, `keys.delete`); consulte `details.required_permission`. |
 | 404 | `APP_NOT_FOUND`, `BUILD_NOT_FOUND`, `KEY_NOT_FOUND`, `KEYSTORE_NOT_FOUND`, `JOB_NOT_FOUND` | No existe o queda fuera del alcance del token. |
 | 409 | `VERSION_ALREADY_EXISTS`, `BUNDLE_ID_TAKEN`, `SIGNING_KEY_EXISTS`, `NO_ACTIVE_SIGNING_KEY`, `PLAINTEXT_UNAVAILABLE` | Conflicto o condición previa incumplida. |

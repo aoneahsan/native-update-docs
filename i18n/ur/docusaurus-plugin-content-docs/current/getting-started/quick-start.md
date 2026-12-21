@@ -192,6 +192,8 @@ npx native-update deploy ./update-bundles/bundle-1.0.1-*.signed.zip \
 - **App Review** — مناسب وقت پر native rating sheet ([حوالہ](/reference/sdk/app-review/overview))
 - **Production backend** — ہوسٹڈ یا اپنا سرور ([تعارف](/backend/overview))
 
+سب کچھ چلتا ہوا دیکھنے کے لیے [نمونہ پروجیکٹس](https://github.com/aoneahsan/native-update-examples) چلائیں: ایک Capacitor ایپ اور اسے اپ ڈیٹس دینے والا Express سرور۔
+
 ---
 
 <div className="nu-author-card">

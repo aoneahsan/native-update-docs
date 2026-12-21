@@ -432,7 +432,9 @@ const config: Config = {
     prism: {
       theme: prismThemes.github,
       darkTheme: prismThemes.dracula,
-      additionalLanguages: ['bash', 'json', 'typescript', 'kotlin', 'swift', 'php', 'yaml', 'diff'],
+      // Each one registers on every page load, so only what the pages use and the highlighter doesn't already carry: it
+      // has TypeScript, JSON, Kotlin, Swift, YAML and XML.
+      additionalLanguages: ['bash', 'php', 'dart'],
     },
   } satisfies Preset.ThemeConfig,
 };

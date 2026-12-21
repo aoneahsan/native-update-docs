@@ -192,6 +192,8 @@ O que este início rápido não aborda, mas está na documentação completa:
 - **Convites de avaliação dentro do app:** mostram a interface nativa de avaliação em um momento adequado ([referência](/reference/sdk/app-review/overview)).
 - **Backend de produção:** serviço hospedado ou servidor próprio ([visão geral](/backend/overview)).
 
+Para ver tudo funcionando, rode os [projetos de exemplo](https://github.com/aoneahsan/native-update-examples): um aplicativo Capacitor e o servidor Express que entrega as atualizações dele.
+
 ---
 
 <div className="nu-author-card">

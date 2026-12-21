@@ -192,6 +192,8 @@ npx native-update deploy ./update-bundles/bundle-1.0.1-*.signed.zip \
 - **ऐप-भीतर समीक्षा अनुरोध** — उचित समय पर नेटिव रेटिंग शीट माँगना ([संदर्भ](/reference/sdk/app-review/overview))।
 - **प्रोडक्शन बैकएंड** — होस्टेड सेवा या अपना सर्वर ([बैकएंड परिचय](/backend/overview))।
 
+सब कुछ साथ चलता देखना हो तो [सैंपल प्रोजेक्ट](https://github.com/aoneahsan/native-update-examples) चलाएँ: एक Capacitor ऐप और उसे अपडेट देने वाला Express सर्वर।
+
 ---
 
 <div className="nu-author-card">

@@ -10,6 +10,33 @@ Ce fichier retrace les changements notables du projet. Il suit le format [Keep a
 
 Les entrées marquées « brouillon de développement » n’ont jamais été publiées sur npm. Les dates des versions publiées suivent le registre npm ; celles de 1.0.6, 1.0.7 et 1.4.0 ont été corrigées.
 
+## [5.2.3] - 2026-12-22
+
+### Ajouté
+
+- **Des projets d’exemple prêts à lancer.** Une application Capacitor et le serveur Express qui lui fournit ses mises à jour sont publics sur [native-update-examples](https://github.com/aoneahsan/native-update-examples). Le lien du dépôt sur npm y mène désormais.
+- La section Licence du README précise ce que couvre l’offre gratuite : toutes les fonctionnalités, 30 applications et 5 000 utilisateurs actifs par mois.
+
+### Modifié
+
+- Compilé avec Rollup 5. Les points d’entrée et l’API du paquet sont les mêmes qu’en 5.2.2.
+
+## [5.2.2] - 2026-12-22
+
+### Corrigé
+
+- **Web : `checkForUpdate()` ne lève plus d’erreur lors d’une première visite.** Un navigateur où rien n’est encore installé reçoit une réponse au lieu d’une erreur.
+- **Une URL de téléchargement refusée par le plugin est signalée comme refusée,** avec son propre code d’erreur, et non comme une panne réseau.
+- **L’installation par Swift Package Manager fonctionne de nouveau.** Dans 5.2.0 et 5.2.1, `Package.swift` pointait vers le dossier de notre application d’exemple ; il pointe de nouveau vers le plugin.
+
+### Ajouté
+
+- **`native-update deploy --platform android|ios|all`.** Une même application Native Update peut désormais contenir un bundle distinct pour chaque plateforme, ce qu’exigent les bundles Hermes de React Native. La valeur par défaut reste `all`.
+
+### Sécurité
+
+- Le service derrière le plugin a reçu une série de correctifs le 2026-12-20 : les adresses de webhook IPv6 tunnelisées sont refusées, la suppression du compte et le téléchargement des keystores exigent une connexion récente, et un autre compte ne peut plus savoir quels identifiants d’application existent. Rien à changer dans votre application.
+
 ## [5.2.1] - 2026-12-19
 
 ### Corrigé

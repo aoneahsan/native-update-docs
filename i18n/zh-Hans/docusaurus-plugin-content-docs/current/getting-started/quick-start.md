@@ -192,6 +192,8 @@ npx native-update deploy ./update-bundles/bundle-1.0.1-*.signed.zip \
 - **应用内评价提示**：在合适的时机显示系统评价界面（[参考](/reference/sdk/app-review/overview)）。
 - **生产后端**：托管服务或自有服务器（[后端概览](/backend/overview)）。
 
+想看完整的运行效果，可以运行[示例项目](https://github.com/aoneahsan/native-update-examples)：一个 Capacitor 应用，以及为它提供更新的 Express 服务器。
+
 ---
 
 <div className="nu-author-card">

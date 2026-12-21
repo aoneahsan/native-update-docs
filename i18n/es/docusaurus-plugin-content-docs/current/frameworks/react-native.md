@@ -112,7 +112,7 @@ npx native-update deploy ./out --app 550e8400-e29b-41d4-a716-446655440000 --vers
 
 Pon en `--min-native` la versión de la aplicación con la que se generó el paquete. El JavaScript solo puede llamar a los módulos nativos incluidos en ese binario, así que cualquier versión que añada o cambie código nativo debe pasar por la tienda.
 
-Para iOS, genera el paquete con `--platform ios --bundle-output out/main.jsbundle` y compílalo con `node_modules/hermes-compiler/hermesc/osx-bin/hermesc`. Un paquete Hermes solo funciona en la plataforma para la que se compiló, así que da a cada plataforma su propia app de Native Update (con su propia clave `nu_app_`) y despliega en ella el paquete de esa plataforma.
+Para iOS, genera el paquete con `--platform ios --bundle-output out/main.jsbundle` y compílalo con `node_modules/hermes-compiler/hermesc/osx-bin/hermesc`. Un paquete Hermes solo funciona en la plataforma para la que se compiló, así que despliega cada uno con su plataforma: `--platform android` y `--platform ios`. A cada dispositivo solo se le ofrece el paquete de su plataforma o uno desplegado para todas. Las apps que ya usan una app de Native Update por plataforma siguen funcionando igual.
 
 ## Versión mínima {#update-floor}
 

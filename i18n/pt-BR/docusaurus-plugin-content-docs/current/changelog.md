@@ -13,6 +13,33 @@ O formato segue o [Keep a Changelog](https://keepachangelog.com/en/1.0.0/), e o 
 
 As entradas marcadas como “rascunho de desenvolvimento” nunca foram publicadas no npm. As datas dos lançamentos publicados seguem o registro do npm, inclusive as datas corrigidas das versões 1.0.6, 1.0.7 e 1.4.0.
 
+## [5.2.3] - 2026-12-22
+
+### Adicionado
+
+- **Projetos de exemplo prontos para rodar.** Um aplicativo Capacitor e o servidor Express que entrega as atualizações dele estão públicos em [native-update-examples](https://github.com/aoneahsan/native-update-examples). O link do repositório no npm agora leva até lá.
+- A seção de licença do README diz o que o plano gratuito cobre: todos os recursos, 30 aplicativos e 5.000 usuários ativos por mês.
+
+### Alterado
+
+- Compilado com Rollup 5. Os pontos de entrada e a API do pacote são os mesmos da 5.2.2.
+
+## [5.2.2] - 2026-12-22
+
+### Corrigido
+
+- **Web: `checkForUpdate()` não gera mais um erro na primeira visita.** Um navegador que ainda não tem nada instalado recebe uma resposta em vez de um erro.
+- **Uma URL de download que o plugin recusa é informada como recusada,** com seu próprio código de erro, e não como falha de rede.
+- **O Swift Package Manager volta a instalar o plugin.** Nas versões 5.2.0 e 5.2.1, o `Package.swift` apontava para a pasta do nosso aplicativo de exemplo; agora ele aponta de novo para o plugin.
+
+### Adicionado
+
+- **`native-update deploy --platform android|ios|all`.** Um único aplicativo do Native Update agora pode ter um bundle separado para cada plataforma, o que os bundles Hermes do React Native exigem. O padrão continua sendo `all`.
+
+### Segurança
+
+- O serviço por trás do plugin recebeu uma série de correções em 2026-12-20: endereços de webhook IPv6 tunelados são recusados, excluir a conta e baixar keystores exigem um login recente, e outra conta não consegue mais descobrir quais IDs de aplicativo existem. Não é preciso mudar nada no seu aplicativo.
+
 ## [5.2.1] - 2026-12-19
 
 ### Corrigido

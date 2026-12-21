@@ -111,7 +111,7 @@ npx native-update deploy ./out --app 550e8400-e29b-41d4-a716-446655440000 --vers
 
 Defina `--min-native` como a versão do app para a qual o pacote foi compilado. Um pacote JavaScript só pode chamar os módulos nativos presentes no binário; uma versão que adiciona ou altera código nativo precisa ser publicada pela loja.
 
-No iOS, gere o pacote com `--platform ios --bundle-output out/main.jsbundle` e compile com `node_modules/hermes-compiler/hermesc/osx-bin/hermesc`. Um pacote Hermes só roda na plataforma para a qual foi compilado, então dê a cada plataforma seu próprio app no Native Update (com sua própria chave `nu_app_`) e publique nele o pacote daquela plataforma.
+No iOS, gere o pacote com `--platform ios --bundle-output out/main.jsbundle` e compile com `node_modules/hermes-compiler/hermesc/osx-bin/hermesc`. Um pacote Hermes só roda na plataforma para a qual foi compilado, então publique cada um com sua plataforma: `--platform android` e `--platform ios`. Cada dispositivo recebe apenas a oferta do pacote da sua plataforma ou de um publicado para todas. Os apps que já usam um app do Native Update por plataforma continuam funcionando como estão.
 
 ## Versão mínima {#update-floor}
 

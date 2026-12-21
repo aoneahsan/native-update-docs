@@ -170,6 +170,9 @@
   "docs.compare.costs.ours": {
     "message": "Native Update کی قیمتیں"
   },
+  "docs.compare.ours.free": {
+    "message": "دیکھیں کہ مفت پلان میں کیا شامل ہے"
+  },
   "docs.compare.features": {
     "message": "خصوصیت بہ خصوصیت"
   },
@@ -1204,7 +1207,7 @@
     "message": "کیا یہ iOS پر چلتا ہے؟"
   },
   "home.faq.ios.a": {
-    "message": "ہاں۔ Capacitor اور React Native ایپس iOS پر اپنا بنڈل اپ ڈیٹ کرتی ہیں، اور Flutter اور نیٹو iOS ایپس اپنی پڑھی جانے والی فائلیں۔ Dart کوڈ کی اپ ڈیٹس صرف ان Android ایپس کے لیے ہیں جو Google Play سے باہر تقسیم ہوتی ہیں۔"
+    "message": "ہاں۔ Capacitor اور React Native ایپس iOS پر اپنا بنڈل اپ ڈیٹ کرتی ہیں، اور Flutter اور نیٹو iOS ایپس اپنی پڑھی جانے والی فائلیں۔ Dart کوڈ کی اپ ڈیٹس صرف ان Android ایپس کے لیے ہیں جو Google Play سے باہر تقسیم ہوتی ہیں۔ iOS پر Flutter کی سپورٹ 1.4.0 میں ہے، جو ابھی pub.dev پر نہیں آیا۔"
   },
   "home.faq.server.q": {
     "message": "کیا میں سرور خود چلا سکتا ہوں؟"

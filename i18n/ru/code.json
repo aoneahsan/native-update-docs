@@ -170,6 +170,9 @@
   "docs.compare.costs.ours": {
     "message": "Цены Native Update"
   },
+  "docs.compare.ours.free": {
+    "message": "Что входит в бесплатный тариф"
+  },
   "docs.compare.features": {
     "message": "Сравнение функций"
   },
@@ -1204,7 +1207,7 @@
     "message": "Работает ли это на iOS?"
   },
   "home.faq.ios.a": {
-    "message": "Да. Приложения на Capacitor и React Native обновляют свой бандл на iOS, а приложения на Flutter и нативные приложения iOS — файлы, которые они читают. Обновления кода Dart доступны только приложениям Android, которые распространяются вне Google Play."
+    "message": "Да. Приложения на Capacitor и React Native обновляют свой бандл на iOS, а приложения на Flutter и нативные приложения iOS — файлы, которые они читают. Обновления кода Dart доступны только приложениям Android, которые распространяются вне Google Play. Flutter на iOS появится в 1.4.0, которой на pub.dev пока нет."
   },
   "home.faq.server.q": {
     "message": "Можно ли держать сервер самому?"

@@ -192,6 +192,8 @@ npx native-update deploy ./update-bundles/bundle-1.0.1-*.signed.zip \
 - **طلبات التقييم داخل التطبيق:** عرض واجهة التقييم الأصلية في الوقت المناسب؛ [المرجع](/reference/sdk/app-review/overview).
 - **خادم الإنتاج:** الخدمة المستضافة أو خادمك؛ [نظرة عامة على الخادم](/backend/overview).
 
+لرؤية كل ذلك وهو يعمل، شغّل [المشاريع التجريبية](https://github.com/aoneahsan/native-update-examples): تطبيق Capacitor وخادم Express الذي يقدّم تحديثاته.
+
 ---
 
 <div className="nu-author-card">

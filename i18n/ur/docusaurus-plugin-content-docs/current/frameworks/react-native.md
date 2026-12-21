@@ -111,7 +111,7 @@ npx native-update deploy ./out --app 550e8400-e29b-41d4-a716-446655440000 --vers
 
 `--min-native` میں وہ ایپ ورژن دیں جس کے لیے بنڈل بنایا گیا تھا۔ JavaScript بنڈل صرف اپنی binary کے native modules کال کر سکتا ہے؛ native code شامل یا تبدیل کرنے والی ریلیز اسٹور سے جاری ہوگی۔
 
-iOS کے لیے `--platform ios --bundle-output out/main.jsbundle` سے بنڈل بنائیں اور `node_modules/hermes-compiler/hermesc/osx-bin/hermesc` سے compile کریں۔ Hermes بنڈل صرف اسی پلیٹ فارم پر چلتا ہے جس کے لیے بنا ہو، اس لیے ہر پلیٹ فارم کو اپنی Native Update ایپ (اپنی `nu_app_` key) دیں اور ہر پلیٹ فارم کا بنڈل اسی کی ایپ پر deploy کریں۔
+iOS کے لیے `--platform ios --bundle-output out/main.jsbundle` سے بنڈل بنائیں اور `node_modules/hermes-compiler/hermesc/osx-bin/hermesc` سے compile کریں۔ Hermes بنڈل صرف اسی پلیٹ فارم پر چلتا ہے جس کے لیے بنا ہو، اس لیے ہر بنڈل کو اس کے پلیٹ فارم کے ساتھ deploy کریں: `--platform android` اور `--platform ios`۔ ڈیوائس کو صرف اس کے پلیٹ فارم کا بنڈل پیش کیا جاتا ہے، یا وہ جو سب کے لیے deploy ہوا ہو۔ جو ایپس پہلے سے ہر پلیٹ فارم کے لیے الگ Native Update ایپ استعمال کرتی ہیں، وہ اسی طرح چلتی رہیں گی۔
 
 ## کم از کم ورژن {#update-floor}
 
