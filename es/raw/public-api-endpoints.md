@@ -568,6 +568,7 @@ strand an in-flight deploy.
 | 401 | `INVALID_ACCESS_TOKEN_CHECKSUM` | Truncated or mistyped |
 | 401 | `ACCESS_TOKEN_NOT_FOUND` | Unknown or revoked |
 | 401 | `ACCESS_TOKEN_INVALID` | Expired |
+| 403 | `ACCOUNT_SUSPENDED` | The account the token belongs to is suspended |
 | 403 | `TOKEN_PERMISSION_DENIED` | Missing an opt-in permission (`builds.delete` · `apps.delete` · `keys.delete`) — see `details.required_permission` |
 | 404 | `APP_NOT_FOUND` · `BUILD_NOT_FOUND` · `KEY_NOT_FOUND` · `KEYSTORE_NOT_FOUND` · `JOB_NOT_FOUND` | Absent **or** outside this token's apps |
 | 409 | `VERSION_ALREADY_EXISTS` · `BUNDLE_ID_TAKEN` · `SIGNING_KEY_EXISTS` · `NO_ACTIVE_SIGNING_KEY` · `PLAINTEXT_UNAVAILABLE` | A conflicting or missing precondition |

@@ -1,0 +1,1 @@
+"use strict";(Array.isArray(globalThis.webpackChunknative_update_docs)?globalThis.webpackChunknative_update_docs:globalThis.webpackChunknative_update_docs=[]).push([[1903],{1912(a){a.exports=JSON.parse('{"blogBasePath":"/pt-BR/blog","blogTitle":"Vers\xf5es do Native Update","authorsListPath":"/pt-BR/blog/authors"}')}}]);

@@ -189,7 +189,7 @@ Side-by-side phase: keep `cordova-plugin-code-push` installed while you wire `na
 | Fact | Value |
 |---|---|
 | npm package | `native-update` |
-| Current version | 5.2.1 |
+| Current version | 5.2.3 |
 | License | Native Update License (proprietary) from 4.1.2 |
 | Capacitor compatibility | 8+ |
 | Android min SDK | 22 (Android 5.1) |
@@ -218,12 +218,353 @@ From 4.1.2, the `native-update` package ships under the proprietary Native Updat
 
 Source: https://nativeupdate-docs.aoneahsan.com/
 
-### Rent Party
+## What Native Update does
 
-Web app
+Native Update changes an app that is already on people’s phones. You publish a signed release. The app downloads it, checks the signature with a key you built in, and runs it the next time it opens. No store review sits in between, as long as the change is one the store rules let you deliver this way.
+What can travel depends on your stack. A Capacitor app replaces its whole web bundle, and a React Native app its JavaScript. Flutter and native Android or iOS apps replace the files they read, such as images, configuration and text. New native code always ships through the store, and each guide here says where that line is.
+The same package can ask for a store update or a review, and look for a release while the app is closed. Run it against our hosted service, with its dashboard, channels and rollouts, or against your own server that follows the documented API.
+The product site shows the dashboard at work, the plans page lists limits and prices, and the download page has every SDK in one place. These docs cover version 5.
 
-Waiting for a build? Rent Party pauses in the middle of a game, and the deeds are where you left them when you come back.
-Visit Rent Party (opens in a new tab) Details
+## Start here
+
+- Install the package Add it to a Capacitor app, sync the native projects and call initialize() once at start.
+
+- Make a signing key One command writes the pair. The public key goes in the app; the private one stays with you.
+
+- Send your first update Change a line of text, build, sign, upload, and watch it arrive on a phone.
+
+- Practise a rollback Take that release back once while nothing is at stake, so you know the steps.
+
+- Move it into CI Let your build sign and publish each release, with the keys kept as secrets.
+
+## Popular guides
+
+- React Native Load a signed JavaScript bundle before React starts, on Android and iOS.
+
+- Flutter Update the files your app reads, and when Dart code can travel too.
+
+- Native Android The Kotlin library for apps without a cross-platform framework.
+
+- Native iOS The Swift package for UIKit and SwiftUI apps.
+
+- SDK and CLI reference Every method, type, event, setting and command, on one list.
+
+- Channels Give testers a release before everyone else gets it.
+
+- Change a signing key Replace a key without locking out the apps already installed.
+
+- Leaving CodePush Which call replaces which, and what changes when you switch.
+
+- Your own server A small Express server that answers the calls the package makes.
+
+- Troubleshooting An update that never arrives, a signature that fails, and what to look at.
+
+## Before you install
+
+Native Update v5 expects Node.js 24.16 or newer on the machine that builds your app, Capacitor 9 in the app, and iOS 16 or newer or Android 8.0 (API 26) or newer on the phones. Android builds use JDK 21 and Android Studio Hedgehog or newer. The installation guide lists each one with the reason for it.
+You also need a place for releases to come from. The hosted service needs a Native Update account, which you open by signing in with Google on the product site. It gives you an app id, an API key for each app and the dashboard. If you run your own server instead, it has to answer the calls in the API contract, and you work without the dashboard.
+React Native, Flutter and native Android or iOS apps use their own SDKs instead of this npm package. Their setup differs, and each has a guide below. Channels, rollouts and the dashboard work the same way for all of them.
+Coming from CodePush in a Capacitor or Cordova app? A deployment becomes a channel, and a deployment key becomes an app API key. The migration guide installs Native Update beside CodePush, so both run until you remove the old one. React Native apps on react-native-code-push need a different path, because the bundle format differs.
+Every requirement, in the installation guide · Moving from CodePush
+
+## Your first release, from install to phone
+
+These seven steps take a Capacitor app from no updates to its first signed release on a phone. Each step links to the page with the detail. Do it once on a test phone before you need it for real.
+
+-
+
+### Install the package
+
+Add the package and sync the native projects. On iOS the sync also runs pod install when Xcode is present.
+
+```
+yarn add native-update
+npx cap sync
+```
+
+-
+
+### Add the app in the dashboard
+
+Sign in on the product site and add an app. Copy its app id and API key. The key can be limited to your web origins, your Android package and its signing certificate, or your iOS bundle id.
+
+-
+
+### Make a signing key pair
+
+Do this once per app. The public key goes into the app. The private key stays out of git, in your own secret store or your CI secrets.
+
+```
+npx native-update keys generate --type rsa --size 4096 --output ~/.secrets/native-update/my-app
+```
+
+-
+
+### Call initialize() at start
+
+Call it once when the app starts, with the settings in the next section. The settings are locked after that call. reset() clears them if you need to start again with other values.
+
+-
+
+### Confirm each good start
+
+Call notifyAppReady() after the first screen has rendered. A new bundle that never makes this call is treated as failed after two cold starts, and the app goes back to the bundle before it.
+
+-
+
+### Build, sign and publish
+
+Build your web app, pack the output into a bundle, sign it and publish it to a channel. Publishing to the hosted service needs a management access token in NATIVE_UPDATE_TOKEN. That token is not the app’s API key, and it never goes into the app.
+
+```
+npx native-update bundle create ./dist --version 1.0.1 --channel production
+npx native-update bundle sign ./update-bundles/bundle-1.0.1-*.zip --key
+npx native-update deploy ./update-bundles/bundle-1.0.1-*.signed.zip --app --version 1.0.1 --channel production --wait
+```
+
+-
+
+### Watch it arrive, then take it back once
+
+Open the app on a test phone. It checks its channel, downloads the bundle, checks the checksum and the signature, and applies it. Then stop delivery of that release from the dashboard while nothing is at stake, so the steps are familiar before a day when they matter.
+
+## The settings you pass to initialize()
+
+Most apps set the same eight values. The configuration reference has the rest, with every default.
+appId
+The app id the dashboard issued for this app. It must belong to the same app as the API key, or the check returns nothing.
+
+serverUrl
+The address of your update server. For the hosted service it is https://nativeupdatebe.aoneahsan.com/api, and the package adds /v1/updates/check itself. Choose it here: setUpdateUrl() is deprecated and does nothing.
+
+apiKey
+The app’s API key from the dashboard. Devices send it with every check. It is a different thing from the access token the CLI uses to publish.
+
+channel
+The one channel this device checks, such as production or staging. Point a tester’s build at staging and it gets releases first.
+
+autoUpdate
+A legacy option kept in the settings shape, false by default. On Android and iOS, sync() only checks, so install with downloadUpdate() and then applyUpdate() at a moment your code chooses.
+
+publicKey
+The public key in PEM form, from the key pair you made. The device uses it to check each bundle’s RSA-SHA256 signature.
+
+requireSignature
+Set it to true and an unsigned bundle is refused. Keep it on for anything real users run.
+
+checksumAlgorithm
+SHA-256 or SHA-512. A bundle whose checksum does not match is never installed.
+
+The full configuration reference
+
+## How an update moves from your build to a phone
+
+- You upload a signed bundle to one channel, with a version number higher than the one already out. The hosted service checks its checksum and signature in a job, and builds a delta when it can.
+
+- When the app checks, it sends its channel, its current version, its platform and a device id. The server answers with the newest release on that channel, but only if this device falls inside the rollout and runs a native build new enough for the bundle.
+
+- The app downloads over HTTPS: a delta when one applies, the full bundle when it does not. It checks the checksum and the signature against the public key it shipped with.
+
+- The verified bundle is applied now, or staged for the next cold start, whichever your code chose.
+
+- The new bundle starts. If it calls notifyAppReady(), it stays. If two cold starts end without that call, the package restores the previous verified bundle, or the one shipped inside the app. There is no timer, so a slow start is not a failure.
+
+The same lifecycle, with a diagram
+
+## What each stack can update
+
+The release steps are shared; what a release may carry is not. Store rules draw that line, and each guide says where it falls.
+
+### Capacitor
+
+The whole web bundle: HTML, CSS, JavaScript and the assets beside them. New plugins and changes to native code go through the store.
+
+### React Native
+
+The JavaScript bundle and its assets, loaded before React starts, on Android and iOS. Each upload names the app version it was built for, so no phone receives JavaScript that calls native code it lacks.
+
+### Flutter
+
+The files the app reads, such as images, configuration and text. Dart code can travel only to Android apps installed outside Google Play, through bundle flutter-patch. Version 1.2.0 on pub.dev covers Android; iOS support comes with 1.4.0, which is not on pub.dev yet.
+
+### Native Android
+
+The files a Kotlin app reads, with delta downloads when they help, and Play’s immediate update when a release needs new native code.
+
+### Native iOS
+
+The signed files a UIKit or SwiftUI app reads, with delta downloads. Never Swift code: Apple does not allow code downloaded after review.
+
+## Hosted service or your own server
+
+The hosted service gives you the dashboard, channels, staged rollouts, analytics, the job log, API key limits and the update floor. Its Free plan covers 30 apps and 5,000 monthly active users, and the paid plans raise those limits.
+Your own server is any HTTPS backend that answers the calls in the API contract. The package works the same against either, and the checks on the device do not change: checksum, signature and rollback. What you give up is the dashboard, so eligibility, rollouts and limits become your own code. The small Express example shows the calls; it is a starting point, not a production server.
+How to choose · The API contract · The Express example
+
+## Versions and the update floor
+
+These docs describe native-update 5.2.3, in version 5, the one major we maintain. New features and fixes land in 5 only. Version 4, for Capacitor 8, takes security fixes until 14 February 2027 and nothing after that, so plan the move to Capacitor 9 before then.
+From 5.1.0 you can set an update floor: the oldest version each platform of your app still accepts. A device below it first tries to update itself, then shows the notice your app draws, and in block mode a full-screen prompt to update. Set it in the dashboard, or with native-update floor set from CI.
+Set an update floor · Changelog
+
+## What these docs cover
+
+### Live OTA bundle updates
+
+Deliver eligible JavaScript and asset changes to installed Capacitor apps through signed bundles. Channels, rollback and integrity checks are included.
+
+### In-app store updates
+
+Check for a newer store version on Android and iOS. Android can request a Play immediate or flexible update; iOS opens the App Store.
+
+### In-app review prompts
+
+Request the native review sheet after a completed task. The plugin applies a local cooldown; the store decides whether to show the prompt.
+
+### Background update checks
+
+WorkManager on Android and Background App Refresh on iOS can check availability at system-chosen times. Download and installation stay in the foreground flow.
+
+### Bundle integrity & signing
+
+SHA-256 / SHA-512 checksums and RSA-SHA256 signatures. Public-key verification on device. Optional certificate pinning. Signing CLI included.
+
+### Hosted service or your own server
+
+Use the hosted Native Update service, with its dashboard, rollouts and analytics, or point the plugin at your own server that implements the documented HTTP contract.
+
+## Before real users get a release
+
+### Test a bundle on a real phone
+
+bundle verify checks the signature against your public key, and nothing more. It does not prove the JavaScript runs or that a phone can install the bundle. For that, publish to a test channel, install a test build pointed at it, and step through checkForUpdate(), downloadUpdate(), applyUpdate() and notifyAppReady() on the device. Send a bundle with the wrong signature too, and confirm it is refused.
+
+### Know what a key restriction protects
+
+Limiting an app key to your origins, package or bundle id stops casual reuse and quota abuse. It is not attestation: a client outside a browser can send any origin or app header it likes. Treat a key that ships inside an app as a client credential with limits, never as a server secret.
+
+### Change a signing key without stranding phones
+
+Installed apps trust the public key they shipped with. The rotation guide moves you to a new key while the apps already on phones keep accepting your releases.
+
+### Know what a rollback cannot do
+
+A rollback swaps the bundle only. It does not take back a native change that shipped through the store, reach a phone that is offline, or undo data the bad bundle already wrote. Plan the clean-up an incident needs alongside it.
+
+### Release from CI
+
+Keep the private key and the access token as CI secrets. Build and verify on every change, publish to a test channel first, and promote to production once the test channel looks right.
+
+### Drive it from a script or an AI app
+
+Whatever you do to a release in the dashboard, you can also do with a nu_pat_ access token and the public API, or from an AI app over MCP with the permissions you tick. Signed webhooks tell your own server when something changes. A token deletes nothing unless you gave it a delete permission.
+
+## Words these docs use
+
+Bundle
+A ZIP made from your app’s build output, with a version, a checksum and a signature. Up to 100 MB compressed and 500 MB uncompressed.
+
+Channel
+A named line of releases. Each device checks exactly one.
+
+Rollout
+The share of devices offered a release at their next check. A device outside it correctly reports that it is up to date.
+
+Stop delivery
+Sets a release’s rollout to 0%. No new device picks it up; devices already on it keep it until a fixed release arrives.
+
+Rollback
+Going back to the last bundle that worked. The package does it on its own after two cold starts without a confirmed start. It cannot undo native code or data the bad bundle already wrote.
+
+notifyAppReady()
+The call that marks the running bundle as good. Make it after the first screen renders.
+
+Delta
+A download of only the files that changed, in the NUDELTA/1 format. The full bundle is the fallback.
+
+App API key
+The key a device sends with each check. Limit it to your origins, your Android package or your iOS bundle id.
+
+Cold start
+The app starting from closed, not returning from the background. Rollback counts these.
+
+Next start
+Staging a verified bundle so it loads at the next cold start instead of now, for work that must finish without a reload.
+
+Access token
+A nu_pat_ token for the CLI, CI and the public API. It reaches only the apps you pick, and you can revoke it in one step.
+
+## When something goes wrong
+
+Start from what you see. Each line points to the part of the guides that covers it.
+
+### No update is offered
+
+Check that the device’s channel matches the upload, that the app id and key belong to the same app, that the new version is higher, and that the device falls inside the rollout. A direct request to /v1/updates/check shows whether the server has anything to offer.
+
+### The download stops
+
+Watch the downloadProgress and updateStateChanged events. Plain http download addresses are refused; serve bundles over HTTPS, and retry with a pause between attempts.
+
+### The checksum fails
+
+VERIFICATION_ERROR The bundle changed after it was signed. Build and sign it again instead of retrying the same file.
+
+### The signature fails
+
+SIGNATURE_ERROR The public key in the app does not pair with the private key that signed the bundle. If you changed keys, follow the key rotation guide.
+
+### The app went back to the old version
+
+The new bundle never called notifyAppReady(), so the package rolled it back after two cold starts. Make the call after the first screen renders.
+
+### A bundle needs a newer native build
+
+The server does not offer a bundle whose minimum native version is above the device’s. Ship the store update first.
+
+### The server cannot be reached
+
+NETWORK_ERROR The device cannot reach serverUrl. Open it from the phone itself; on iOS, App Transport Security blocks plain http.
+
+### The phone has no room for the bundle
+
+QUOTA_EXCEEDED The local cache is full. Remove old bundles with delete() before the next download.
+
+### The plugin is not implemented on Android or iOS
+
+The native sources were not picked up. Run npx cap sync again and clean the native build.
+
+### Some phones never update
+
+Set an update floor. Devices below it try to update themselves, and the ones that stay stuck send a report with their last update attempts.
+
+The full troubleshooting guide
+
+## Questions people ask first
+
+### Do I still need store releases?
+
+Yes, for native code: a new plugin, a new permission, or a change in Kotlin or Swift. Web bundles, JavaScript bundles and the files an app reads can go out without one.
+
+### What if an update breaks my app?
+
+Your app calls notifyAppReady() once it has started. A bundle that never makes that call is dropped after two cold starts, and the app goes back to the last one that worked.
+
+### Does it work on iOS?
+
+Yes. Capacitor and React Native apps update their bundle on iOS, and Flutter and native iOS apps update the files they read. Dart code updates are for Android apps shipped outside Google Play only. Flutter on iOS comes with 1.4.0, which isn't on pub.dev yet.
+
+### Can I run the server myself?
+
+Yes. The package talks to any server that follows the API contract in these docs. The dashboard and rollouts belong to the hosted service.
+
+### What does it cost to try?
+
+Nothing. The Free plan covers 30 apps and 5,000 monthly active users. Paid plans raise those limits, and Team adds seats.
+
+Page last updated December 22, 2026
+
+Built and maintained by the Native Update team — About Native Update · Contact · npm
 
 ---
 
@@ -259,12 +600,96 @@ Last updated on Oct 26, 2026
 
 Source: https://nativeupdate-docs.aoneahsan.com/about-developer/
 
-### Rent Party
+aoneahsan · Founder and developer, Zaions
+Ahsan built Native Update so one plan covers live updates, store-update prompts and in-app reviews, whichever mobile stack your app is written in.
+Visit Ahsan’s portfolio (opens in a new tab) zaions.com (opens in a new tab)
 
-Web app
+## One platform, whichever stack you ship
 
-Waiting for a build? Rent Party pauses in the middle of a game, and the deeds are where you left them when you come back.
-Visit Rent Party (opens in a new tab) Details
+Ahsan’s plan for Native Update is one service for over-the-air updates, in-app updates and in-app reviews across mobile stacks, under one plan.
+If your app moves from Capacitor to React Native or Flutter, you change the package. Your plan, your dashboard and the way you release stay where they are.
+Capacitor came first. The Flutter and React Native SDKs followed in November 2026.
+
+## The journey so far
+
+- Jul 8, 2025 The first commit: the plugin’s starting point.
+
+- Aug 14, 2025 native-update 1.0.0 goes up on npm.
+
+- Apr 18, 2026 Version 2.0.0: each cold start re-checks the active bundle (its checksum, and its signature when signed) and rolls back on a mismatch.
+
+- May 10, 2026 Work starts on the documentation site.
+
+- Aug 5, 2026 Version 4.0.0 adds delta delivery: a device can download only the difference, and any failure falls back to the signed full bundle.
+
+- Nov 19, 2026 The Flutter SDK (native_update on pub.dev) and the React Native SDK are published, and the plugin gains a second npm name, native-update-capacitor.
+
+- Dec 1, 2026 Version 5.0.0 moves the plugin to Capacitor 9.
+
+Dates come from the repository history and the npm and pub.dev registries.
+
+## How Native Update is built
+
+-
+
+### Signed, then checked twice
+
+A bundle is signed with your own key or the app’s key on our server. The plugin checks its SHA-256 and signature on download, and again on every cold start.
+
+-
+
+### One service for every stack
+
+The Capacitor plugin and the Flutter and React Native SDKs all talk to the same service and the same dashboard.
+
+-
+
+### No ad networks
+
+There are no ad networks and no advertising cookies.
+
+-
+
+### Ten languages, every control by keyboard
+
+The site and dashboard come in ten languages, and every control is built on React Aria, so it works by keyboard and with a screen reader.
+
+## More from Ahsan and Zaions
+
+-
+
+### Products from Zaions
+
+Everything else the team makes.
+
+-
+
+### Ahsan’s projects (opens in a new tab)
+
+His portfolio, project by project.
+
+-
+
+### Zaions (opens in a new tab)
+
+The company behind Native Update.
+
+-
+
+### GitHub (opens in a new tab)
+
+Where his public code lives.
+
+-
+
+### LinkedIn (opens in a new tab)
+
+His work history.
+
+## Questions about Native Update?
+
+Write to the team from the contact page. We answer from the address you give.
+Contact the team (opens in a new tab)
 
 ---
 
@@ -1676,12 +2101,17 @@ Read more
 
 Source: https://nativeupdate-docs.aoneahsan.com/blog/archive/
 
-### Rent Party
+### 2026
 
-Web app
-
-Waiting for a build? Rent Party pauses in the middle of a game, and the deeds are where you left them when you come back.
-Visit Rent Party (opens in a new tab) Details
+- July 23 - Native Update 3.4.0
+- August 5 - Native Update 4.0.0
+- September 5 - Native Update 4.1.0
+- October 21 - Native Update 4.1.1
+- October 26 - Native Update 4.2.0
+- November 19 - Native Update 4.3.0
+- November 20 - Native Update 4.4.0
+- December 1 - Native Update 5.0.0
+- December 14 - Native Update 5.1.0
 
 ---
 
@@ -2196,6 +2626,42 @@ The format is based on Keep a Changelog ,
 and this project adheres to Semantic Versioning .
 
 Entries labelled “development draft” were never published to npm. Published release dates below follow the npm registry, including the corrected 1.0.6, 1.0.7 and 1.4.0 dates.
+
+## [5.2.3] - 2026-12-22
+
+### Added
+
+- Sample projects you can run. A Capacitor app and the Express server that serves its updates are public at
+native-update-examples . npm's repository link now opens them.
+
+- The README's license section says what the Free plan covers: every feature, 30 apps and 5,000 monthly active users.
+
+### Changed
+
+- Built with Rollup 5. The package's entry points and API are the same as in 5.2.2.
+
+## [5.2.2] - 2026-12-22
+
+### Fixed
+
+- Web: checkForUpdate() no longer throws on a first visit. A browser with nothing installed yet gets an answer instead
+of an error.
+
+- A download URL the plugin refuses is reported as refused, with its own error code, not as a network failure.
+
+- Swift Package Manager installs again. Package.swift in 5.2.0 and 5.2.1 pointed at our example app's folder; it
+points at the plugin again.
+
+### Added
+
+- native-update deploy --platform android|ios|all . One Native Update app can now hold a separate bundle for each
+platform, which React Native's Hermes bundles need. The default stays all .
+
+### Security
+
+- The service behind the plugin had a round of fixes on 2026-12-20: tunnelled IPv6 webhook addresses are refused, account
+deletion and keystore downloads ask for a recent sign-in, and another account can no longer tell which app ids exist.
+Nothing to change in your app.
 
 ## [5.2.1] - 2026-12-19
 
@@ -3667,7 +4133,7 @@ Last updated on Dec 21, 2026
 
 Source: https://nativeupdate-docs.aoneahsan.com/compare/
 
-Native Update has an SDK for Capacitor, React Native, Flutter and native Android and iOS apps. Capacitor and React Native apps replace their bundle on both platforms. Flutter and native apps replace the files they read, and Dart code updates are for Android only. So whether you can move depends on your stack and on what you need to change, and each page below says which.
+Native Update has an SDK for Capacitor, React Native, Flutter and native Android and iOS apps. Capacitor and React Native apps replace their bundle on both platforms. Flutter and native apps replace the files they read, and Dart code updates are for Android only. So whether you can move depends on your stack and on what you need to change, and each page below says which. Flutter on iOS comes with 1.4.0, which isn't on pub.dev yet.
 
 Each page carries prices and feature rows read on that service's own pages, with the date. A row reading "Not stated on the pages we checked" isn't a no. For the side-by-side view, see the comparison on our site .
 
@@ -3710,7 +4176,7 @@ These are moves too, through the React Native SDK or the Flutter SDK . An Expo a
 - Hot Updater
 
 Edit this page
-Last updated on Dec 20, 2026
+Last updated on Dec 22, 2026
 
 ---
 
@@ -3747,6 +4213,7 @@ Free | $0 | 30 apps, 5,000 monthly active users |
 Pro | $9.99 a month | Unlimited apps, 50,000 monthly active users |
 Team | $8.99 per seat a month, 3 seats minimum | Unlimited apps, 100,000 monthly active users per member |
 
+See what the Free plan includes
 Feature by feature
 Feature | Appcircle CodePush | Native Update |
 Over-the-air web bundle updates | Yes · Source | Yes |
@@ -3774,7 +4241,7 @@ AppsOnAir is one toolkit for native, Flutter and React Native apps. Alongside Co
 
 ## If you're on AppsOnAir today
 
-Each of your stacks has a package here: the React Native SDK , the Flutter SDK and the native SDKs for Android and iOS . They do live updates and the review prompt on both platforms, and the Play in-app update flow (AppsOnAir's forced update) on Android. We don't distribute test builds or send push, so an app that needs those stays put.
+Each of your stacks has a package here: the React Native SDK , the Flutter SDK and the native SDKs for Android and iOS . They do live updates and the review prompt on both platforms, and the Play in-app update flow (AppsOnAir's forced update) on Android. We don't distribute test builds or send push, so an app that needs those stays put. Flutter on iOS comes with 1.4.0, which isn't on pub.dev yet.
 
 For a Capacitor app, your first update is a single walk-through from install to a signed bundle on a device.
 
@@ -3802,6 +4269,7 @@ Free | $0 | 30 apps, 5,000 monthly active users |
 Pro | $9.99 a month | Unlimited apps, 50,000 monthly active users |
 Team | $8.99 per seat a month, 3 seats minimum | Unlimited apps, 100,000 monthly active users per member |
 
+See what the Free plan includes
 Feature by feature
 Feature | AppsOnAir | Native Update |
 Over-the-air web bundle updates | Yes · Source | Yes |
@@ -3815,7 +4283,7 @@ Free plan | Yes · Source | Yes |
 Last checked Dec 20, 2026
 
 Edit this page
-Last updated on Dec 20, 2026
+Last updated on Dec 22, 2026
 
 ---
 
@@ -3882,6 +4350,7 @@ Free | $0 | 30 apps, 5,000 monthly active users |
 Pro | $9.99 a month | Unlimited apps, 50,000 monthly active users |
 Team | $8.99 per seat a month, 3 seats minimum | Unlimited apps, 100,000 monthly active users per member |
 
+See what the Free plan includes
 Feature by feature
 Feature | Capawesome App Update and App Review plugins | Native Update |
 Over-the-air web bundle updates | No · Source | Yes |
@@ -3977,6 +4446,7 @@ Free | $0 | 30 apps, 5,000 monthly active users |
 Pro | $9.99 a month | Unlimited apps, 50,000 monthly active users |
 Team | $8.99 per seat a month, 3 seats minimum | Unlimited apps, 100,000 monthly active users per member |
 
+See what the Free plan includes
 Feature by feature
 Feature | Capawesome Cloud Live Updates | Native Update |
 Over-the-air web bundle updates | Yes · Source | Yes |
@@ -4100,6 +4570,7 @@ Free | $0 | 30 apps, 5,000 monthly active users |
 Pro | $9.99 a month | Unlimited apps, 50,000 monthly active users |
 Team | $8.99 per seat a month, 3 seats minimum | Unlimited apps, 100,000 monthly active users per member |
 
+See what the Free plan includes
 Feature by feature
 Feature | Capgo | Native Update |
 Over-the-air web bundle updates | Yes · Source | Yes |
@@ -4161,6 +4632,7 @@ Free | $0 | 30 apps, 5,000 monthly active users |
 Pro | $9.99 a month | Unlimited apps, 50,000 monthly active users |
 Team | $8.99 per seat a month, 3 seats minimum | Unlimited apps, 100,000 monthly active users per member |
 
+See what the Free plan includes
 Feature by feature
 Feature | Microsoft code-push-server | Native Update |
 Over-the-air web bundle updates | Yes · Source | Yes |
@@ -4208,6 +4680,7 @@ Free | $0 | 30 apps, 5,000 monthly active users |
 Pro | $9.99 a month | Unlimited apps, 50,000 monthly active users |
 Team | $8.99 per seat a month, 3 seats minimum | Unlimited apps, 100,000 monthly active users per member |
 
+See what the Free plan includes
 Feature by feature
 Feature | Codemagic Patch | Native Update |
 Over-the-air web bundle updates | Yes · Source | Yes |
@@ -4266,6 +4739,7 @@ Free | $0 | 30 apps, 5,000 monthly active users |
 Pro | $9.99 a month | Unlimited apps, 50,000 monthly active users |
 Team | $8.99 per seat a month, 3 seats minimum | Unlimited apps, 100,000 monthly active users per member |
 
+See what the Free plan includes
 Feature by feature
 Feature | CodePushGo | Native Update |
 Over-the-air web bundle updates | Yes · Source | Yes |
@@ -4322,6 +4796,7 @@ Free | $0 | 30 apps, 5,000 monthly active users |
 Pro | $9.99 a month | Unlimited apps, 50,000 monthly active users |
 Team | $8.99 per seat a month, 3 seats minimum | Unlimited apps, 100,000 monthly active users per member |
 
+See what the Free plan includes
 Feature by feature
 Feature | Cresc | Native Update |
 Over-the-air web bundle updates | Yes · Source | Yes |
@@ -4373,6 +4848,7 @@ Free | $0 | 30 apps, 5,000 monthly active users |
 Pro | $9.99 a month | Unlimited apps, 50,000 monthly active users |
 Team | $8.99 per seat a month, 3 seats minimum | Unlimited apps, 100,000 monthly active users per member |
 
+See what the Free plan includes
 Feature by feature
 Feature | Expo EAS Update | Native Update |
 Over-the-air web bundle updates | Yes · Source | Yes |
@@ -4423,6 +4899,7 @@ Free | $0 | 30 apps, 5,000 monthly active users |
 Pro | $9.99 a month | Unlimited apps, 50,000 monthly active users |
 Team | $8.99 per seat a month, 3 seats minimum | Unlimited apps, 100,000 monthly active users per member |
 
+See what the Free plan includes
 Feature by feature
 Feature | Hot Updater | Native Update |
 Over-the-air web bundle updates | Yes · Source | Yes |
@@ -4510,6 +4987,7 @@ Free | $0 | 30 apps, 5,000 monthly active users |
 Pro | $9.99 a month | Unlimited apps, 50,000 monthly active users |
 Team | $8.99 per seat a month, 3 seats minimum | Unlimited apps, 100,000 monthly active users per member |
 
+See what the Free plan includes
 Feature by feature
 Feature | Ionic Appflow | Native Update |
 Over-the-air web bundle updates | Yes · Source | Yes |
@@ -4566,6 +5044,7 @@ Free | $0 | 30 apps, 5,000 monthly active users |
 Pro | $9.99 a month | Unlimited apps, 50,000 monthly active users |
 Team | $8.99 per seat a month, 3 seats minimum | Unlimited apps, 100,000 monthly active users per member |
 
+See what the Free plan includes
 Feature by feature
 Feature | Revopush | Native Update |
 Over-the-air web bundle updates | Yes · Source | Yes |
@@ -4593,7 +5072,7 @@ Shorebird patches compiled Dart in Flutter apps, and its free Hobby plan covers 
 
 ## Two different Flutter jobs
 
-Shorebird patches the Dart code of apps installed from the App Store and Google Play. We don't load downloaded code in an app that came from Google Play, and on iOS our Flutter package updates files but not Dart code, so for those installs Shorebird is the tool.
+Shorebird patches the Dart code of apps installed from the App Store and Google Play. We don't load downloaded code in an app that came from Google Play, and on iOS our Flutter package updates files but not Dart code, so for those installs Shorebird is the tool. Flutter on iOS comes with 1.4.0, which isn't on pub.dev yet.
 
 The Flutter SDK does two other things. It replaces the files a Flutter app reads (images, config, copy) on every Android install, signed and checked on each cold start. And for an app you hand out yourself (a direct APK, an enterprise rollout, a test group) it can replace the Dart code too: bundle flutter-patch turns a release APK into a patch that only runs on the exact Flutter engine it was built for.
 
@@ -4622,6 +5101,7 @@ Free | $0 | 30 apps, 5,000 monthly active users |
 Pro | $9.99 a month | Unlimited apps, 50,000 monthly active users |
 Team | $8.99 per seat a month, 3 seats minimum | Unlimited apps, 100,000 monthly active users per member |
 
+See what the Free plan includes
 Feature by feature
 Feature | Shorebird | Native Update |
 Over-the-air web bundle updates | Yes · Source | Yes |
@@ -4645,7 +5125,7 @@ Free plan | Yes · Source | Yes |
 Last checked Dec 20, 2026
 
 Edit this page
-Last updated on Dec 20, 2026
+Last updated on Dec 22, 2026
 
 ---
 
@@ -4687,6 +5167,7 @@ Free | $0 | 30 apps, 5,000 monthly active users |
 Pro | $9.99 a month | Unlimited apps, 50,000 monthly active users |
 Team | $8.99 per seat a month, 3 seats minimum | Unlimited apps, 100,000 monthly active users per member |
 
+See what the Free plan includes
 Feature by feature
 Feature | Stallion | Native Update |
 Over-the-air web bundle updates | Yes · Source | Yes |
@@ -6457,16 +6938,16 @@ install. From 1.1.0, an app you distribute outside Google Play can also take upd
 ( below ). A build installed from Google Play never asks for one.
 
 Package | native_update |
-Version | 1.4.0 |
+Version | 1.2.0 |
 Android | minSdk 26; fully supported |
-iOS | 16.0: asset updates, rollback, delta downloads, the update floor and in-app review. Dart code updates stay on Android |
+iOS | 16.0: asset updates, rollback, delta downloads, the update floor and in-app review. Dart code updates stay on Android. Flutter on iOS comes with 1.4.0, which isn't on pub.dev yet. |
 
 ## Install
 
 ```
 dependencies:
 
-native_update: ^1.4.0
+native_update: ^1.2.0
 ```
 
 Set the Android app's minSdk to 26 or higher. The plugin declares the INTERNET permission itself.
@@ -6594,6 +7075,8 @@ notifyAppReady() , and a rolled-back version is not offered to that device again
 
 ## Update floor
 
+The floor comes with 1.4.0, which isn't on pub.dev yet. The code below is for that version.
+
 Set a minimum version for the app in Native Update. A device running anything older tries to update itself, then
 tells its user, and in block mode it stops at a full-screen block. It works the same on Android and iOS.
 
@@ -6679,7 +7162,7 @@ A build installed from outside Google Play gets PlayUpdateOutcome.notPlayInstall
 download page instead.
 
 Edit this page
-Last updated on Dec 20, 2026
+Last updated on Dec 22, 2026
 
 ---
 
@@ -7266,7 +7749,7 @@ npx native-update deploy ./out --app 550e8400-e29b-41d4-a716-446655440000 --vers
 Set --min-native to the app version the bundle was built against. A JavaScript bundle can only call the native
 modules its binary has, so a release that adds or changes native code goes through the store.
 
-For iOS, build with --platform ios --bundle-output out/main.jsbundle and compile it with node_modules/hermes-compiler/hermesc/osx-bin/hermesc . A Hermes bundle runs only on the platform it was built for, so give each platform its own Native Update app (its own nu_app_ key) and deploy each platform's bundle to its own app.
+For iOS, build with --platform ios --bundle-output out/main.jsbundle and compile it with node_modules/hermes-compiler/hermesc/osx-bin/hermesc . A Hermes bundle runs only on the platform it was built for, so deploy each one with its platform: --platform android and --platform ios . Devices are offered only the bundle for their platform, or one deployed for all. Apps that already use one Native Update app per platform keep working as they are.
 
 ## Update floor
 
@@ -7742,6 +8225,8 @@ What this Quick Start did not cover (but the full docs do):
 - In-app review prompts — showing the native rating sheet at the right moment ( reference )
 
 - Production backend — the hosted service or your own server ( Backend overview )
+
+To see it all working, run the sample projects : a Capacitor app and the Express server that serves its updates.
 
 Built and maintained by the Native Update team. Questions? Contact us .
 
@@ -10240,6 +10725,7 @@ Status | Code | Meaning |
 401 | INVALID_ACCESS_TOKEN_CHECKSUM | Truncated or mistyped |
 401 | ACCESS_TOKEN_NOT_FOUND | Unknown or revoked |
 401 | ACCESS_TOKEN_INVALID | Expired |
+403 | ACCOUNT_SUSPENDED | The account the token belongs to is suspended |
 403 | TOKEN_PERMISSION_DENIED | Missing an opt-in permission ( builds.delete · apps.delete · keys.delete ) — see details.required_permission |
 404 | APP_NOT_FOUND · BUILD_NOT_FOUND · KEY_NOT_FOUND · KEYSTORE_NOT_FOUND · JOB_NOT_FOUND | Absent or outside this token's apps |
 409 | VERSION_ALREADY_EXISTS · BUNDLE_ID_TAKEN · SIGNING_KEY_EXISTS · NO_ACTIVE_SIGNING_KEY · PLAINTEXT_UNAVAILABLE | A conflicting or missing precondition |

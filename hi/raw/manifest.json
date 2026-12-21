@@ -9,7 +9,7 @@
     "name": "public-api-endpoints",
     "path": "/raw/public-api-endpoints.md",
     "title": "Public API — Endpoints",
-    "bytes": 18571
+    "bytes": 18649
   },
   {
     "name": "public-api-async-jobs",
@@ -27,7 +27,7 @@
     "name": "developers-index",
     "path": "/raw/developers-index.md",
     "title": "Native Update for developers",
-    "bytes": 2584
+    "bytes": 2583
   },
   {
     "name": "developers-access-tokens",
@@ -50,7 +50,7 @@
   {
     "name": "developers-webhooks",
     "path": "/raw/developers-webhooks.md",
-    "title": "Webhooks",
+    "title": "\"Webhooks: signed events sent to your own server\"",
     "bytes": 14969
   },
   {
@@ -69,6 +69,6 @@
     "name": "changelog",
     "path": "/raw/changelog.md",
     "title": "Changelog",
-    "bytes": 66566
+    "bytes": 67991
   }
 ]
