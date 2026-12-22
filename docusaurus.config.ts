@@ -12,6 +12,7 @@ import { withAlternates } from './plugins/locale-alternates.ts';
 import { entityGraph } from './plugins/entity-graph.ts';
 import { rehypeLinkLaw } from './plugins/link-law.ts';
 import relatedPages from './plugins/related-pages.ts';
+import { homeFigures } from './plugins/home-figures.ts';
 import highlighterWithCode from './plugins/highlighter-with-code.ts';
 import { wordsVcs } from './plugins/words-vcs.ts';
 import { siteRedirects } from './plugins/redirects.ts';
@@ -156,6 +157,7 @@ const config: Config = {
   trailingSlash: true,
   // The site's baseUrl is fixed; the banner only added a hidden followed docusaurus.io link to every page.
   baseUrlIssueBanner: false,
+  customFields: { home: homeFigures(BUILD_LOCALE) },
   // Page dates come from git, minus commits marked `[no-lastmod]` (link, URL and front-matter passes): plugins/words-vcs.ts.
   future: { experimental_vcs: wordsVcs },
 

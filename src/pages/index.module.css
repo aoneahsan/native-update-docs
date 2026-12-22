@@ -163,3 +163,10 @@
     grid-template-columns: 1fr 1fr;
   }
 }
+
+/* From the third section down, the browser lays a section out when it comes near the screen, not on load. Find in page,
+   anchors and screen readers still reach them; the height is a guess until a section has been drawn once. */
+.home > * ~ * ~ section {
+  content-visibility: auto;
+  contain-intrinsic-block-size: auto 40rem;
+}

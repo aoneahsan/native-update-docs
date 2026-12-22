@@ -333,6 +333,351 @@
      "count": 0
     }
    ]
+  },
+  "docs-live": {
+   "verdict": "GATE SEO: FAIL (2 open, 0 waived, 0 not run, 10 waiting on consoles)",
+   "pages": 500,
+   "of": 1200,
+   "results": [
+    {
+     "id": "SEO-01",
+     "severity": "blocker",
+     "status": "fail",
+     "count": 1,
+     "evidence": [
+      {
+       "url": "https://nativeupdate-docs.aoneahsan.com/ja/compare/revopush/",
+       "measured": "503 ",
+       "expected": "200"
+      }
+     ]
+    },
+    {
+     "id": "SEO-02",
+     "severity": "blocker",
+     "status": "pass",
+     "count": 0
+    },
+    {
+     "id": "SEO-03",
+     "severity": "major",
+     "status": "pass",
+     "count": 0
+    },
+    {
+     "id": "SEO-04",
+     "severity": "blocker",
+     "status": "pass",
+     "count": 0
+    },
+    {
+     "id": "SEO-05",
+     "severity": "blocker",
+     "status": "pass",
+     "count": 0
+    },
+    {
+     "id": "SEO-06",
+     "severity": "major",
+     "status": "pass",
+     "count": 0
+    },
+    {
+     "id": "SEO-07",
+     "severity": "blocker",
+     "status": "pass",
+     "count": 0
+    },
+    {
+     "id": "SEO-08",
+     "severity": "major",
+     "status": "pass",
+     "count": 0
+    },
+    {
+     "id": "SEO-09",
+     "severity": "major",
+     "status": "pass",
+     "count": 0
+    },
+    {
+     "id": "SEO-10",
+     "severity": "blocker",
+     "status": "pass",
+     "count": 0
+    },
+    {
+     "id": "SEO-11",
+     "severity": "blocker",
+     "status": "pass",
+     "count": 0
+    },
+    {
+     "id": "SEO-12",
+     "severity": "blocker",
+     "status": "pass",
+     "count": 0
+    },
+    {
+     "id": "SEO-13",
+     "severity": "major",
+     "status": "pass",
+     "count": 0
+    },
+    {
+     "id": "SEO-14",
+     "severity": "major",
+     "status": "pass",
+     "count": 0
+    },
+    {
+     "id": "SEO-15",
+     "severity": "major",
+     "status": "pass",
+     "count": 0
+    },
+    {
+     "id": "SEO-16",
+     "severity": "major",
+     "status": "pass",
+     "count": 0
+    },
+    {
+     "id": "SEO-17",
+     "severity": "major",
+     "status": "pass",
+     "count": 0
+    },
+    {
+     "id": "SEO-18",
+     "severity": "major",
+     "status": "pass",
+     "count": 0
+    },
+    {
+     "id": "SEO-19",
+     "severity": "minor",
+     "status": "pass",
+     "count": 0
+    },
+    {
+     "id": "SEO-20",
+     "severity": "minor",
+     "status": "pass",
+     "count": 0
+    },
+    {
+     "id": "SEO-21",
+     "severity": "major",
+     "status": "pass",
+     "count": 0
+    },
+    {
+     "id": "SEO-22",
+     "severity": "major",
+     "status": "pass",
+     "count": 0
+    },
+    {
+     "id": "SEO-23",
+     "severity": "blocker",
+     "status": "na",
+     "why": "product only"
+    },
+    {
+     "id": "SEO-24",
+     "severity": "blocker",
+     "status": "pass",
+     "count": 0
+    },
+    {
+     "id": "SEO-25",
+     "severity": "major",
+     "status": "pass",
+     "count": 0
+    },
+    {
+     "id": "SEO-26",
+     "severity": "blocker",
+     "status": "pass",
+     "count": 0
+    },
+    {
+     "id": "SEO-27",
+     "severity": "major",
+     "status": "pass",
+     "count": 0
+    },
+    {
+     "id": "SEO-28",
+     "severity": "major",
+     "status": "na",
+     "why": "product only"
+    },
+    {
+     "id": "SEO-29",
+     "severity": "major",
+     "status": "pass",
+     "count": 0
+    },
+    {
+     "id": "SEO-30",
+     "severity": "major",
+     "status": "pass",
+     "count": 0
+    },
+    {
+     "id": "SEO-31",
+     "severity": "minor",
+     "status": "pass",
+     "count": 0
+    },
+    {
+     "id": "SEO-32",
+     "severity": "minor",
+     "status": "pass",
+     "count": 0
+    },
+    {
+     "id": "SEO-33",
+     "severity": "major",
+     "status": "pass",
+     "count": 0
+    },
+    {
+     "id": "SEO-34",
+     "severity": "major",
+     "status": "fail",
+     "count": 1,
+     "evidence": [
+      {
+       "url": "https://nativeupdate-docs.aoneahsan.com/",
+       "measured": "TBT 294",
+       "expected": "LCP 2.5 s, TBT 200 ms"
+      }
+     ]
+    },
+    {
+     "id": "SEO-35",
+     "severity": "major",
+     "status": "pass",
+     "count": 0
+    },
+    {
+     "id": "SEO-36",
+     "severity": "external",
+     "status": "unmeasured",
+     "why": "needs a console, store or account"
+    },
+    {
+     "id": "SEO-37",
+     "severity": "major",
+     "status": "pass",
+     "count": 0
+    },
+    {
+     "id": "SEO-38",
+     "severity": "external",
+     "status": "unmeasured",
+     "why": "needs a console, store or account"
+    },
+    {
+     "id": "BL-01",
+     "severity": "major",
+     "status": "pass",
+     "count": 0
+    },
+    {
+     "id": "BL-02",
+     "severity": "major",
+     "status": "pass",
+     "count": 0
+    },
+    {
+     "id": "BL-03",
+     "severity": "blocker",
+     "status": "pass",
+     "count": 0
+    },
+    {
+     "id": "BL-04",
+     "severity": "major",
+     "status": "na",
+     "why": "portfolio only"
+    },
+    {
+     "id": "BL-05",
+     "severity": "major",
+     "status": "na",
+     "why": "portfolio only"
+    },
+    {
+     "id": "BL-06",
+     "severity": "minor",
+     "status": "na",
+     "why": "product only"
+    },
+    {
+     "id": "BL-07",
+     "severity": "minor",
+     "status": "pass",
+     "count": 0
+    },
+    {
+     "id": "BL-08",
+     "severity": "external",
+     "status": "unmeasured",
+     "why": "needs a console, store or account"
+    },
+    {
+     "id": "BL-09",
+     "severity": "external",
+     "status": "unmeasured",
+     "why": "needs a console, store or account"
+    },
+    {
+     "id": "BL-10",
+     "severity": "external",
+     "status": "unmeasured",
+     "why": "needs a console, store or account"
+    },
+    {
+     "id": "BL-11",
+     "severity": "external",
+     "status": "unmeasured",
+     "why": "needs a console, store or account"
+    },
+    {
+     "id": "BL-12",
+     "severity": "external",
+     "status": "unmeasured",
+     "why": "needs a console, store or account"
+    },
+    {
+     "id": "BL-13",
+     "severity": "external",
+     "status": "unmeasured",
+     "why": "needs a console, store or account"
+    },
+    {
+     "id": "BL-14",
+     "severity": "external",
+     "status": "unmeasured",
+     "why": "needs a console, store or account"
+    },
+    {
+     "id": "BL-15",
+     "severity": "external",
+     "status": "unmeasured",
+     "why": "needs a console, store or account"
+    },
+    {
+     "id": "BL-16",
+     "severity": "minor",
+     "status": "pass",
+     "count": 0
+    }
+   ]
   }
  }
 }
