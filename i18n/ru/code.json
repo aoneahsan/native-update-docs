@@ -3,7 +3,7 @@
     "message": "Получить Native Update"
   },
   "apps.description": {
-    "message": "Все места, где выходит Native Update: плагин Capacitor и SDK для React Native в npm, SDK для Flutter на pub.dev, SDK для Swift на GitHub, панель управления и эта документация."
+    "message": "Где взять Native Update: плагин Capacitor и SDK для React Native в npm, Flutter на pub.dev, Swift на GitHub, панель управления и эта документация."
   },
   "apps.lead": {
     "message": "Добавьте SDK для своего стека привычным менеджером пакетов, выпускайте релизы из панели управления, а о том и другом читайте в этой документации."

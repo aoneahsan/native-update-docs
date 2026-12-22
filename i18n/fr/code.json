@@ -3,7 +3,7 @@
     "message": "Obtenir Native Update"
   },
   "apps.description": {
-    "message": "Tous les endroits où Native Update est publié : le plugin Capacitor et le SDK React Native sur npm, le SDK Flutter sur pub.dev, le SDK Swift sur GitHub, le tableau de bord et cette documentation."
+    "message": "Où obtenir Native Update : le plugin Capacitor et le SDK React Native sur npm, Flutter sur pub.dev, Swift sur GitHub, le tableau de bord et cette doc."
   },
   "apps.lead": {
     "message": "Ajoutez le SDK adapté à votre technologie avec le gestionnaire de paquets que vous utilisez déjà, publiez vos versions depuis le tableau de bord, et consultez cette documentation pour les deux."

@@ -3,7 +3,7 @@
     "message": "Native Update حاصل کریں"
   },
   "apps.description": {
-    "message": "ہر وہ جگہ جہاں Native Update شائع ہوتا ہے: npm پر Capacitor پلگ اِن اور React Native SDK، pub.dev پر Flutter SDK، GitHub پر Swift SDK، ڈیش بورڈ، اور یہ دستاویزات۔"
+    "message": "Native Update کہاں سے ملے گا: npm پر Capacitor پلگ اِن اور React Native SDK، pub.dev پر Flutter، GitHub پر Swift، ڈیش بورڈ، اور یہ دستاویزات۔"
   },
   "apps.lead": {
     "message": "اپنے فریم ورک کا SDK اسی پیکیج مینیجر سے شامل کریں جو آپ پہلے سے استعمال کرتے ہیں، ریلیزز ڈیش بورڈ سے بھیجیں، اور دونوں کے بارے میں ان دستاویزات میں پڑھیں۔"
