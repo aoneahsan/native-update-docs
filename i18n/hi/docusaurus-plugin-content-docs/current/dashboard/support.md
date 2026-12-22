@@ -10,7 +10,7 @@ last_update:
 
 # Native Update समर्थक लाइसेंस
 
-Native Update से आपकी एक-दो स्टोर समीक्षाओं की प्रतीक्षा बची हो तो [nativeupdate.aoneahsan.com/support](https://nativeupdate.aoneahsan.com/support) पर समर्थक लाइसेंस खरीद सकते हैं।
+Native Update से आपकी एक-दो स्टोर समीक्षाओं की प्रतीक्षा बची हो तो [nativeupdate.aoneahsan.com/support](https://nativeupdate.aoneahsan.com/support) पर समर्थक लाइसेंस खरीदा जा सकता है।
 
 - **एक बार या हर महीने।** दोनों में से चुनें।
 - **आपकी चुनी रकम।** सुझाई गई रकम लें या $1 से शुरू करके अपनी रकम लिखें।

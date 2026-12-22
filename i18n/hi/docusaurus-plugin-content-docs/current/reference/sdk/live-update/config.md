@@ -73,7 +73,7 @@ apiKey: 'nu_app_…'
 
 ### `channel`
 
-वैकल्पिक `string`; सर्वर का प्रचलित डिफ़ॉल्ट `'production'` है; SDK नामों की सूची लागू नहीं करता। आम नाम `production`, `staging`, `beta`, `dev`। चलते ऐप में [`setChannel()`](./methods.md#setchannel) से बदल सकते हैं।
+वैकल्पिक `string`; सर्वर का प्रचलित डिफ़ॉल्ट `'production'` है; SDK नामों की सूची लागू नहीं करता। आम नाम `production`, `staging`, `beta`, `dev`। चलते ऐप में [`setChannel()`](./methods.md#setchannel) से बदला जा सकता है।
 
 ### `autoUpdate`
 

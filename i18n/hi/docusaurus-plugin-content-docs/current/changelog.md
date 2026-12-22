@@ -180,7 +180,7 @@ mdx:
 
 ## [4.4.1] - 2026-11-20
 
-OTA संस्करण टैग से वेब सुधार `<version>-nu<N>` जैसे `1.16.1-nu2` पर भेज सकते हैं। ऐप दिखा सकता है कि अभी OTA बंडल चल रहा है और उसका स्टोर बिल्ड बाद में आना है।
+OTA संस्करण टैग से वेब सुधार `<version>-nu<N>` जैसे `1.16.1-nu2` पर भेजे जा सकते हैं। ऐप दिखा सकता है कि अभी OTA बंडल चल रहा है और उसका स्टोर बिल्ड बाद में आना है।
 
 ### जोड़ा
 
@@ -360,7 +360,7 @@ ESM उपभोक्ताओं का runtime व्यवहार नह�
 
 ### जोड़ा
 
-- **Public Management API पर पूरा app lifecycle।** `/api/public/v1` अब builds के साथ **apps** बनाता, बदलता और मिटाता है; app की **API keys** सूचीबद्ध, बनाता, rotate, reveal, restrict, revoke, deprecate और delete करता है। Secret केवल create/rotate/reveal पर दिखता है। **Signing key** की सार्वजनिक कुंजी और fingerprint देख सकते हैं, create और rotate कर सकते हैं; private key सर्वर से बाहर नहीं जाती। अधिकतम 10 MB का निजी **keystore backup** `.zip` अपलोड और डाउनलोड होता है; वह private visibility में रहता है और केवल API से stream होता है, public URL से नहीं। CI या agent अब dashboard के बिना app शुरू से चला सकता है। Machine-readable spec <https://nativeupdate-docs.aoneahsan.com/openapi/public-api.json> v1.1.0 है; `/raw/manifest.json` में indexed `/raw/*.md` Markdown mirror से frontmatter हटा है।
+- **Public Management API पर पूरा app lifecycle।** `/api/public/v1` अब builds के साथ **apps** बनाता, बदलता और मिटाता है; app की **API keys** सूचीबद्ध, बनाता, rotate, reveal, restrict, revoke, deprecate और delete करता है। Secret केवल create/rotate/reveal पर दिखता है। **Signing key** की सार्वजनिक कुंजी और fingerprint दिखती है, और कुंजी create तथा rotate की जा सकती है; private key सर्वर से बाहर नहीं जाती। अधिकतम 10 MB का निजी **keystore backup** `.zip` अपलोड और डाउनलोड होता है; वह private visibility में रहता है और केवल API से stream होता है, public URL से नहीं। CI या agent अब dashboard के बिना app शुरू से चला सकता है। Machine-readable spec <https://nativeupdate-docs.aoneahsan.com/openapi/public-api.json> v1.1.0 है; `/raw/manifest.json` में indexed `/raw/*.md` Markdown mirror से frontmatter हटा है।
 - **`all_apps` token scope।** Access token अब आपकी मौजूदा और भविष्य की **सभी apps** कवर कर सकता है, केवल चुनी हुई सूची नहीं। विशिष्ट apps के token से नई app बनाने पर वह अपने आप उसमें जुड़ती है। `GET /token` में `all_apps` आता है।
 - **दो नई opt-in delete permissions।** `builds.delete` के साथ `apps.delete` और `keys.delete`, दोनों आरंभ में बंद। अनुमति बिना app/key मिटाने पर `403 TOKEN_PERMISSION_DENIED` आता है। Access tokens स्वयं केवल dashboard में बनते/बदलते/मिटते हैं।
 - **Build controls:** अपलोड और edit में `mandatory`; upload job पूरा होने से पहले build को `active` करने से रोकने वाला `BUILD_NOT_READY`; `enabled` से rollout pause/resume, साथ में प्रतिशत (`0` रोकता है)।

@@ -83,7 +83,7 @@ Production में ये तीन बातें अनिवार्य �
 
 ## इस्तेमाल की लागत {#what-it-costs-to-use}
 
-SDK के लिए कोई शुल्क नहीं: [Native Update License](/about) के तहत आपके बनाए ऐप में npm पैकेज मुफ़्त इस्तेमाल कर सकते हैं। सर्वर के लिए दो विकल्प हैं:
+SDK के लिए कोई शुल्क नहीं: [Native Update License](/about) के तहत आपके बनाए ऐप में npm पैकेज मुफ़्त इस्तेमाल किया जा सकता है। सर्वर के लिए दो विकल्प हैं:
 
 - **होस्ट की गई [Native Update सेवा](https://nativeupdate.aoneahsan.com)** — Free योजना छोटे ऐप के लिए है; paid योजनाएँ pricing पृष्ठ पर हैं।
 - **अपना सर्वर चलाएँ**, जो [API अनुबंध](/backend/api-contract) लागू करे।

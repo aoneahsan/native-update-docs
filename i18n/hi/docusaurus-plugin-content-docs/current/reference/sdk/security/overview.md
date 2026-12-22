@@ -198,7 +198,7 @@ liveUpdate: {
 
 ### `logSecurityEvents` की telemetry कहाँ जाती है? {#where-does-telemetry-from-logsecurityevents-go}
 
-कॉन्फ़िगर logger (`enableLogging`) तक। SDK स्वयं किसी तीसरे पक्ष को नहीं भेजता। आप logger को अपनी monitoring, जैसे Sentry या अपने बैकएंड, से जोड़ते हैं।
+कॉन्फ़िगर logger (`enableLogging`) तक। SDK स्वयं किसी तीसरे पक्ष को नहीं भेजता। logger को अपनी monitoring, जैसे Sentry या अपने बैकएंड, से जोड़ना आपके हाथ में है।
 
 ---
 

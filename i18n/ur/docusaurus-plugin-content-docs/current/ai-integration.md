@@ -252,7 +252,7 @@ const stateListener = await NativeUpdate.addListener('updateStateChanged', (even
 
 ## بیک اینڈ کی شرائط
 
-آسان راستہ [nativeupdate.aoneahsan.com](https://nativeupdate.aoneahsan.com) پر ہوسٹڈ بیک اینڈ ہے؛ مفت dashboard میں ایپ درج کریں، بنڈل اپ لوڈ کریں، اور `serverUrl` و API key حاصل کریں۔ اپنا سرور چلا رہے ہیں تو اسے یہی معاہدہ نافذ کرنا ہوگا؛ مکمل تفصیل [سرور کی شرائط](https://nativeupdate-docs.aoneahsan.com/backend/overview/) میں ہے۔
+آسان راستہ [nativeupdate.aoneahsan.com](https://nativeupdate.aoneahsan.com) پر ہوسٹڈ بیک اینڈ ہے؛ مفت dashboard میں ایپ درج کریں، بنڈل اپ لوڈ کریں، اور `serverUrl` و API key حاصل کریں۔ اپنا سرور ہو تو اسے یہی معاہدہ نافذ کرنا ہوگا؛ مکمل تفصیل [سرور کی شرائط](https://nativeupdate-docs.aoneahsan.com/backend/overview/) میں ہے۔
 
 ### GET {serverUrl}/v1/updates/check?channel={channel}
 
@@ -346,7 +346,7 @@ dashboard کے تمام کام HTTP API سے بھی ہو سکتے ہیں: ایپ
 
 access token صارف کی سطح کی خفیہ قدر ہے جس پر origin پابندی نہیں۔ جس کے پاس ہو، وہ اس کے دائرے کی ایپس سنبھال سکتا ہے۔ اسے password کی طرح رکھیں۔
 
-**بنانے کا طریقہ:** dashboard → **Access Tokens** → *New token*۔ مخصوص ایپس منتخب کریں، یا موجودہ اور آئندہ تمام اپنی ایپس کے لیے **All apps** فعال کریں۔ حذف کرنے کی permissions (builds، apps، keys) صرف ضرورت پر دیں۔ اسی صفحے سے ٹوکن بعد میں بھی نقل کر سکتے ہیں۔
+**بنانے کا طریقہ:** dashboard → **Access Tokens** → *New token*۔ مخصوص ایپس منتخب کریں، یا موجودہ اور آئندہ تمام اپنی ایپس کے لیے **All apps** فعال کریں۔ حذف کرنے کی permissions (builds، apps، keys) صرف ضرورت پر دیں۔ اسی صفحے سے ٹوکن بعد میں بھی نقل کیا جا سکتا ہے۔
 
 **Access tokens صرف dashboard سے سنبھالے جاتے ہیں۔** ٹوکن بنانے، بدلنے یا حذف کرنے کا endpoint نہیں؛ افشا شدہ ٹوکن دوسرا ٹوکن نہیں بنا سکتا یا اپنا دائرہ نہیں بڑھا سکتا۔ `GET /token`، `all_apps` اور ٹوکن کی ایپ فہرست دکھاتا ہے۔
 

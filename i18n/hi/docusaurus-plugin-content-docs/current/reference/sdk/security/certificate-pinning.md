@@ -67,7 +67,7 @@ openssl s_client -servername "$HOST" -connect "$HOST:$PORT" </dev/null 2>/dev/nu
   | openssl enc -base64
 ```
 
-कॉन्फ़िगरेशन में देने से पहले परिणाम के आगे `sha256/` जोड़ें। बैकअप public key के लिए भी ऐसा करें, जैसे मौजूदा intermediate CA या दूसरी leaf key जिसे आप तैनात कर सकते हैं।
+कॉन्फ़िगरेशन में देने से पहले परिणाम के आगे `sha256/` जोड़ें। बैकअप public key के लिए भी ऐसा करें, जैसे मौजूदा intermediate CA या दूसरी leaf key जिसे आप तैनात कर सकें।
 
 कई प्रमाणपत्रों वाली शृंखला के लिए `openssl s_client -showcerts` से हर प्रमाणपत्र देखें और pin के लिए चुनें। **Leaf public key** का pin सबसे सख़्त है; नवीकरण पर key बदलने से ही pin बदलता है। **Intermediate public key** का pin अधिक उदार है और leaf key बदलने पर भी काम कर सकता है।
 
@@ -137,7 +137,7 @@ Pinning के बाद प्रमाणपत्र बदलना ऐप �
 
 ### क्या pinning बंडल की अखंडता बचाती है? {#does-pinning-protect-bundle-integrity}
 
-Pinning सीमित करती है कि अपडेट कनेक्शन के लिए ऐप कौन सी TLS public key स्वीकार करेगा। इससे यह सिद्ध नहीं होता कि सर्वर या storage प्रदाता ने वही बंडल दिया जो आप चाहते थे। Checksum, अपडेट metadata के सापेक्ष बदलाव पकड़ता है; विश्वसनीय ऐप key से सत्यापित हस्ताक्षर, कॉन्फ़िगर होने पर, बंडल bytes प्रमाणित कर सकता है।
+Pinning सीमित करती है कि अपडेट कनेक्शन के लिए ऐप कौन सी TLS public key स्वीकार करेगा। इससे यह सिद्ध नहीं होता कि सर्वर या storage प्रदाता ने वही बंडल दिया जो आपको चाहिए था। Checksum, अपडेट metadata के सापेक्ष बदलाव पकड़ता है; विश्वसनीय ऐप key से सत्यापित हस्ताक्षर, कॉन्फ़िगर होने पर, बंडल bytes प्रमाणित कर सकता है।
 
 ### क्या captive portal पर pinning टूटेगी? {#will-pinning-break-under-a-network-captive-portal}
 

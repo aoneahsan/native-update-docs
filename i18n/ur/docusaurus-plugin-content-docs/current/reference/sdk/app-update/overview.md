@@ -55,7 +55,7 @@ if (info.immediateUpdateAllowed && Capacitor.getPlatform() === 'android') {
 
 ## Android پر priority
 
-Play In-App Updates، ہر ریلیز کے لیے 0 سے 5 تک priority دیتا ہے۔ بڑی قدر زیادہ فوری ہے۔ پلگ اِن اسے `AppUpdateInfo.updatePriority` میں واپس دیتا ہے؛ UI آپ طے کرتے ہیں:
+Play In-App Updates، ہر ریلیز کے لیے 0 سے 5 تک priority دیتا ہے۔ بڑی قدر زیادہ فوری ہے۔ پلگ اِن اسے `AppUpdateInfo.updatePriority` میں واپس دیتا ہے؛ UI کا فیصلہ آپ کا ہے:
 
 | Priority | عام استعمال | تجویز کردہ UI |
 |---|---|---|

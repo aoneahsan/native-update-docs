@@ -10,7 +10,7 @@ last_update:
 
 # وائٹ لیبل لائسنس میں کیا ملتا ہے
 
-لائسنس میں وہ حصے شامل ہوتے ہیں جو آپ [قیمتوں کے صفحے](https://nativeupdate.aoneahsan.com/white-label/pricing) پر منتخب کرتے ہیں۔ اس وقت دو حصے دستیاب ہیں۔
+لائسنس میں وہ حصے شامل ہوتے ہیں جو آپ [قیمتوں کے صفحے](https://nativeupdate.aoneahsan.com/white-label/pricing) پر منتخب کریں۔ اس وقت دو حصے دستیاب ہیں۔
 
 ## ڈیش بورڈ اور اپ ڈیٹ سرور {#dashboard-and-update-server}
 

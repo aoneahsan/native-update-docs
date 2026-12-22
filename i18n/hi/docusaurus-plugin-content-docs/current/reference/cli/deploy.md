@@ -10,7 +10,7 @@ last_update:
 
 # `deploy` और दूरस्थ कमांड
 
-ये कमांड एक्सेस टोकन से [पब्लिक मैनेजमेंट API](/public-api/overview) पर बात करती हैं। टर्मिनल या CI से रिलीज़ भेज सकते हैं। स्थानीय `bundle create` और `bundle sign` को टोकन नहीं चाहिए।
+ये कमांड एक्सेस टोकन से [पब्लिक मैनेजमेंट API](/public-api/overview) पर बात करती हैं। टर्मिनल या CI से रिलीज़ भेजी जा सकती है। स्थानीय `bundle create` और `bundle sign` को टोकन नहीं चाहिए।
 
 ## प्रमाणीकरण
 
@@ -35,7 +35,7 @@ export NATIVE_UPDATE_TOKEN=nu_pat_…
 npx native-update deploy <webDirOrZip> --app <app> [options]
 ```
 
-फ़ोल्डर दें तो CLI ZIP बना देगा; पहले से बना `.zip` भी दे सकते हैं।
+फ़ोल्डर दें तो CLI ZIP बना देगा; पहले से बना `.zip` भी दिया जा सकता है।
 
 ```bash
 # The common CI case

@@ -63,7 +63,7 @@ flowchart LR
 
 - **پہلی بار؟** → [تنصیب](/getting-started/installation)، پھر [فوری آغاز](/getting-started/quick-start) (5 منٹ)۔
 - **پہلے سے نصب ہے؟** → [Live Update](/reference/sdk/live-update/overview)، [App Update](/reference/sdk/app-update/overview)، [App Review](/reference/sdk/app-review/overview) اور [Background Updates](/reference/sdk/background-update/overview) کے حوالہ صفحات۔
-- **بیک اینڈ چن رہے ہیں؟** → [بیک اینڈ کا تعارف](/backend/overview)۔
+- **بیک اینڈ چننا ہے؟** → [بیک اینڈ کا تعارف](/backend/overview)۔
 
 ---
 
@@ -81,7 +81,7 @@ native-update 4.x (Capacitor 8) کو صرف 14 فروری 2027 تک سیکیور
 
 ### قیمت کیا ہے؟
 
-npm پیکیج Native Update License کے تحت آپ کی بنائی ایپس میں مفت نصب اور استعمال ہوتا ہے۔ [ہوسٹڈ سروس](https://nativeupdate.aoneahsan.com) کا Free پلان اور قیمتوں کے صفحے پر بامعاوضہ پلان ہیں۔ پلگ اِن کو دستاویزی معاہدے والے اپنے سرور کی طرف بھی بھیج سکتے ہیں؛ ایک config تبدیلی کافی ہے۔
+npm پیکیج Native Update License کے تحت آپ کی بنائی ایپس میں مفت نصب اور استعمال ہوتا ہے۔ [ہوسٹڈ سروس](https://nativeupdate.aoneahsan.com) کا Free پلان اور قیمتوں کے صفحے پر بامعاوضہ پلان ہیں۔ پلگ اِن کو دستاویزی معاہدے والے اپنے سرور کی طرف بھی بھیجا جا سکتا ہے؛ ایک config تبدیلی کافی ہے۔
 
 ### کیا Apple اور Google ایسی ایپس منظور کرتے ہیں؟
 

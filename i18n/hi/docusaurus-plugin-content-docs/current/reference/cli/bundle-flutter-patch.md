@@ -1,7 +1,7 @@
 ---
 sidebar_position: 6
 title: "bundle flutter-patch — Flutter APK को Dart कोड अपडेट में बदलें"
-description: "native-update bundle flutter-patch, Flutter रिलीज़ APK से dart_aot पैच ZIP और उसका इंजन हैश लिखता है; इसे native_update पैकेज के साइडलोड किए Android इंस्टॉल पर भेज सकते हैं।"
+description: "native-update bundle flutter-patch, Flutter रिलीज़ APK से dart_aot पैच ZIP और उसका इंजन हैश लिखता है; इसे native_update पैकेज के साइडलोड किए Android इंस्टॉल पर भेजा जा सकता है।"
 keywords: [native-update flutter-patch, flutter code push, dart_aot, flutter ota code update, libapp.so patch]
 last_update:
   date: 2026-11-20

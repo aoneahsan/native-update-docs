@@ -14,7 +14,7 @@ Microsoft نے App Center، 31 مارچ 2025 کو بند کیا۔ production م�
 
 ## یہ رہنما کس کے لیے ہے
 
-آپ کی Capacitor یا Cordova ایپ `cordova-plugin-code-push` یا Capacitor wrapper سے CodePush چلا رہی ہے، اور کم سے کم رکاوٹ کے ساتھ OTA جاری رکھنا چاہتے ہیں۔ `react-native-code-push` استعمال کرنے والے React Native پروجیکٹ کے بنڈل کا فارمیٹ مختلف ہے؛ ان کے لیے الگ منتقلی چاہیے، اگرچہ نیچے کا تصوری موازنہ مدد دیتا ہے۔
+آپ کی Capacitor یا Cordova ایپ `cordova-plugin-code-push` یا Capacitor wrapper سے CodePush چلا رہی ہے، اور کم سے کم رکاوٹ کے ساتھ OTA جاری رکھنا ہے۔ `react-native-code-push` استعمال کرنے والے React Native پروجیکٹ کے بنڈل کا فارمیٹ مختلف ہے؛ ان کے لیے الگ منتقلی چاہیے، اگرچہ نیچے کا تصوری موازنہ مدد دیتا ہے۔
 
 اگر CodePush بنیادی طور پر analytics یا staging-deployment کے لیے تھا، تو اس کے native-update متبادل موجود ہیں مگر backend اور channels کی ہدایات بھی تفصیل سے پڑھیں۔
 

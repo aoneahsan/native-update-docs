@@ -87,7 +87,7 @@ npx native-update deploy ./bundle.signed.zip --app 550e8400-e29b-41d4-a716-44665
 
 ## Dart code updates (sideloaded Android builds) {#dart-code-updates-sideloaded-android-builds}
 
-Play ایپس کو code ڈاؤن لوڈ کرنے کی اجازت نہیں دیتا، اس لیے یہ صرف ان ایپس کے لیے ہے جو آپ خود تقسیم کرتے ہیں: براہِ راست APK، ادارے میں تقسیم یا ٹیسٹ گروپ۔ Google Play سے نصب build، switch فعال ہونے پر بھی، code patch نہ مانگتی ہے نہ چلاتی ہے۔ iOS بھی انہیں نہیں لیتا۔
+Play ایپس کو code ڈاؤن لوڈ کرنے کی اجازت نہیں دیتا، اس لیے یہ صرف ان ایپس کے لیے ہے جن کی تقسیم آپ خود کریں: براہِ راست APK، ادارے میں تقسیم یا ٹیسٹ گروپ۔ Google Play سے نصب build، switch فعال ہونے پر بھی، code patch نہ مانگتی ہے نہ چلاتی ہے۔ iOS بھی انہیں نہیں لیتا۔
 
 1. `MainActivity` کو `NativeUpdateFlutterActivity` سے extend کریں، یا `FlutterFragmentActivity` لازم ہو (مثلاً `local_auth` کے لیے) تو `NativeUpdateFlutterFragmentActivity` استعمال کریں۔ یہ Flutter engine شروع ہونے سے پہلے Dart code چنتی ہے، اس لیے خراب patch ایپ کو شروع ہونے سے نہیں روک سکتا۔
 2. `android/app/src/main/AndroidManifest.xml` میں `<application>` کے اندر ترتیب دیں:
