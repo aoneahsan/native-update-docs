@@ -1,6 +1,6 @@
 {
-  "sourceCommit": "c9741fb",
-  "vendored": "2026-12-20",
+  "sourceCommit": "29c0b37",
+  "vendored": "2026-12-22",
   "currentProductId": "native-update",
   "products": [
     {
@@ -169,6 +169,26 @@
         {
           "id": "labflow-4",
           "text": "Billing, inventory and quality control built in"
+        },
+        {
+          "id": "labflow-5",
+          "text": "It follows a patient's sample from the order to the released result."
+        },
+        {
+          "id": "labflow-6",
+          "text": "A second person approves each result before it is released."
+        },
+        {
+          "id": "labflow-7",
+          "text": "A corrected result becomes a new version, and the earlier one stays released."
+        },
+        {
+          "id": "labflow-8",
+          "text": "A critical result cannot be released without a recorded escalation."
+        },
+        {
+          "id": "labflow-9",
+          "text": "A share opens one frozen report, has an expiry and can be revoked."
         }
       ]
     },
@@ -268,11 +288,16 @@
       "category": "desktop-cli",
       "url": "https://windowsweep.aoneahsan.com",
       "mainOrder": 8,
+      "docs": "https://windowsweep-docs.aoneahsan.com",
       "logo": "/ecosystem/windowsweep.svg",
       "places": [
         {
           "id": "website",
           "href": "https://windowsweep.aoneahsan.com"
+        },
+        {
+          "id": "docs",
+          "href": "https://windowsweep-docs.aoneahsan.com"
         }
       ],
       "facts": [
@@ -648,6 +673,7 @@
       "category": "desktop-cli",
       "url": "https://macleanup.aoneahsan.com",
       "mainOrder": 18,
+      "docs": "https://macleanup-docs.aoneahsan.com",
       "logo": "/ecosystem/macleanup.svg",
       "places": [
         {
@@ -657,6 +683,10 @@
         {
           "id": "npm",
           "href": "https://www.npmjs.com/package/macleanup"
+        },
+        {
+          "id": "docs",
+          "href": "https://macleanup-docs.aoneahsan.com"
         }
       ],
       "facts": [

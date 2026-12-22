@@ -337,7 +337,7 @@
   "docs-live": {
    "verdict": "GATE SEO: PASS (0 open, 0 waived, 0 not run, 10 waiting on consoles)",
    "pages": 500,
-   "of": 1200,
+   "of": 1210,
    "results": [
     {
      "id": "SEO-01",
