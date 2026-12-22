@@ -189,7 +189,7 @@ Side-by-side phase: keep `cordova-plugin-code-push` installed while you wire `na
 | Fact | Value |
 |---|---|
 | npm package | `native-update` |
-| Current version | 5.2.3 |
+| Current version | 5.2.4 |
 | License | Native Update License (proprietary) from 4.1.2 |
 | Capacitor compatibility | 8+ |
 | Android min SDK | 22 (Android 5.1) |
@@ -385,7 +385,7 @@ The JavaScript bundle and its assets, loaded before React starts, on Android and
 
 ### Flutter
 
-The files the app reads, such as images, configuration and text. Dart code can travel only to Android apps installed outside Google Play, through bundle flutter-patch. Version 1.2.0 on pub.dev covers Android; iOS support comes with 1.4.0, which is not on pub.dev yet.
+The files the app reads, such as images, configuration and text. Dart code can travel only to Android apps installed outside Google Play, through bundle flutter-patch.
 
 ### Native Android
 
@@ -403,7 +403,7 @@ How to choose · The API contract · The Express example
 
 ## Versions and the update floor
 
-These docs describe native-update 5.2.3, in version 5, the one major we maintain. New features and fixes land in 5 only. Version 4, for Capacitor 8, takes security fixes until 14 February 2027 and nothing after that, so plan the move to Capacitor 9 before then.
+These docs describe native-update 5.2.4, in version 5, the one major we maintain. New features and fixes land in 5 only. Version 4, for Capacitor 8, takes security fixes until 14 February 2027 and nothing after that, so plan the move to Capacitor 9 before then.
 From 5.1.0 you can set an update floor: the oldest version each platform of your app still accepts. A device below it first tries to update itself, then shows the notice your app draws, and in block mode a full-screen prompt to update. Set it in the dashboard, or with native-update floor set from CI.
 Set an update floor · Changelog
 
@@ -552,7 +552,7 @@ Your app calls notifyAppReady() once it has started. A bundle that never makes t
 
 ### Does it work on iOS?
 
-Yes. Capacitor and React Native apps update their bundle on iOS, and Flutter and native iOS apps update the files they read. Dart code updates are for Android apps shipped outside Google Play only. Flutter on iOS comes with 1.4.0, which isn't on pub.dev yet.
+Yes. Capacitor and React Native apps update their bundle on iOS, and Flutter and native iOS apps update the files they read. Dart code updates are for Android apps shipped outside Google Play only.
 
 ### Can I run the server myself?
 
@@ -2727,6 +2727,16 @@ and this project adheres to Semantic Versioning .
 
 Entries labelled “development draft” were never published to npm. Published release dates below follow the npm registry, including the corrected 1.0.6, 1.0.7 and 1.4.0 dates.
 
+## [5.2.4] - 2026-12-22
+
+### Changed
+
+- Internal only: the largest source files are split into smaller ones. The public API, events, error codes and native
+behaviour are unchanged.
+
+- Android: AndroidX Core 1.20.0, WorkManager 2.12.0, OkHttp 5.5.1 and Gson 2.15.0. Your app needs no new SDK or Gradle
+version for them.
+
 ## [5.2.3] - 2026-12-22
 
 ### Added
@@ -4233,7 +4243,7 @@ Last updated on Dec 22, 2026
 
 Source: https://nativeupdate-docs.aoneahsan.com/compare/
 
-Native Update has an SDK for Capacitor, React Native, Flutter and native Android and iOS apps. Capacitor and React Native apps replace their bundle on both platforms. Flutter and native apps replace the files they read, and Dart code updates are for Android only. So whether you can move depends on your stack and on what you need to change, and each page below says which. Flutter on iOS comes with 1.4.0, which isn't on pub.dev yet.
+Native Update has an SDK for Capacitor, React Native, Flutter and native Android and iOS apps. Capacitor and React Native apps replace their bundle on both platforms. Flutter and native apps replace the files they read, and Dart code updates are for Android only. So whether you can move depends on your stack and on what you need to change, and each page below says which.
 
 Each page carries prices and feature rows read on that service's own pages, with the date. A row reading "Not stated on the pages we checked" isn't a no. For the side-by-side view, see the comparison on our site .
 
@@ -4341,7 +4351,7 @@ AppsOnAir is one toolkit for native, Flutter and React Native apps. Alongside Co
 
 ## If you're on AppsOnAir today
 
-Each of your stacks has a package here: the React Native SDK , the Flutter SDK and the native SDKs for Android and iOS . They do live updates and the review prompt on both platforms, and the Play in-app update flow (AppsOnAir's forced update) on Android. We don't distribute test builds or send push, so an app that needs those stays put. Flutter on iOS comes with 1.4.0, which isn't on pub.dev yet.
+Each of your stacks has a package here: the React Native SDK , the Flutter SDK and the native SDKs for Android and iOS . They do live updates and the review prompt on both platforms, and the Play in-app update flow (AppsOnAir's forced update) on Android. We don't distribute test builds or send push, so an app that needs those stays put.
 
 For a Capacitor app, your first update is a single walk-through from install to a signed bundle on a device.
 
@@ -5172,7 +5182,7 @@ Shorebird patches compiled Dart in Flutter apps, and its free Hobby plan covers 
 
 ## Two different Flutter jobs
 
-Shorebird patches the Dart code of apps installed from the App Store and Google Play. We don't load downloaded code in an app that came from Google Play, and on iOS our Flutter package updates files but not Dart code, so for those installs Shorebird is the tool. Flutter on iOS comes with 1.4.0, which isn't on pub.dev yet.
+Shorebird patches the Dart code of apps installed from the App Store and Google Play. We don't load downloaded code in an app that came from Google Play, and on iOS our Flutter package updates files but not Dart code, so for those installs Shorebird is the tool.
 
 The Flutter SDK does two other things. It replaces the files a Flutter app reads (images, config, copy) on every Android install, signed and checked on each cold start. And for an app you hand out yourself (a direct APK, an enterprise rollout, a test group) it can replace the Dart code too: bundle flutter-patch turns a release APK into a patch that only runs on the exact Flutter engine it was built for.
 
@@ -7038,16 +7048,16 @@ install. From 1.1.0, an app you distribute outside Google Play can also take upd
 ( below ). A build installed from Google Play never asks for one.
 
 Package | native_update |
-Version | 1.2.0 |
+Version | 1.4.0 |
 Android | minSdk 26; fully supported |
-iOS | 16.0: asset updates, rollback, delta downloads, the update floor and in-app review. Dart code updates stay on Android. Flutter on iOS comes with 1.4.0, which isn't on pub.dev yet. |
+iOS | 16.0: asset updates, rollback, delta downloads, the update floor and in-app review. Dart code updates stay on Android. |
 
 ## Install
 
 ```
 dependencies:
 
-native_update: ^1.2.0
+native_update: ^1.4.0
 ```
 
 Set the Android app's minSdk to 26 or higher. The plugin declares the INTERNET permission itself.
@@ -7174,8 +7184,6 @@ notifyAppReady() , and a rolled-back version is not offered to that device again
 - NativeUpdate.codeUpdatesActive() says whether the running Dart code came from a patch.
 
 ## Update floor
-
-The floor comes with 1.4.0, which isn't on pub.dev yet. The code below is for that version.
 
 Set a minimum version for the app in Native Update. A device running anything older tries to update itself, then
 tells its user, and in block mode it stops at a full-screen block. It works the same on Android and iOS.
@@ -8789,6 +8797,21 @@ fe80::/10 .
 A public IP ( 203.0.113.5 , [2606:4700::1111] ) is treated like any other
 public host: https only.
 
+### Browser extensions
+
+An extension calls the API from its own origin. Add it to the same list:
+
+- chrome-extension://abcdefghijklmnopabcdefghijklmnop — one Chrome or Edge
+extension, by its 32-letter id. Each store gives your extension its own id, so
+add one entry per store.
+
+- moz-extension://* — every Firefox extension. Firefox gives each install a
+random address, so the key can’t be limited to yours alone.
+
+Leave the API’s address out of host_permissions . With that permission Chrome
+sends no Origin on GET requests, and a restricted key answers 403 . The
+API’s CORS headers already let extensions call it.
+
 ## Android: allowed apps
 
 Add your app's package name plus its signing-certificate fingerprints .
@@ -8879,7 +8902,7 @@ build (≥ 3.2.0) and confirm update checks still succeed from your real app whi
 a curl from an unlisted origin/app gets 403 .
 
 Edit this page
-Last updated on Jul 14, 2026
+Last updated on Dec 22, 2026
 
 ---
 

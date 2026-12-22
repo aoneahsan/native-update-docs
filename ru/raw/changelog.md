@@ -5,6 +5,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 Entries labelled “development draft” were never published to npm. Published release dates below follow the npm registry, including the corrected 1.0.6, 1.0.7 and 1.4.0 dates.
 
+## [5.2.4] - 2026-12-22
+
+### Changed
+
+- Internal only: the largest source files are split into smaller ones. The public API, events, error codes and native
+  behaviour are unchanged.
+- Android: AndroidX Core 1.20.0, WorkManager 2.12.0, OkHttp 5.5.1 and Gson 2.15.0. Your app needs no new SDK or Gradle
+  version for them.
+
 ## [5.2.3] - 2026-12-22
 
 ### Added
@@ -63,8 +72,8 @@ Entries labelled “development draft” were never published to npm. Published 
   App Store Connect requires.
 - **Native iOS SDK.** `NativeUpdateSDK` 1.4.0, a Swift package published from its own public repository
   ([aoneahsan/native-update-ios](https://github.com/aoneahsan/native-update-ios)), brings signed asset updates, delta
-  patches and the update floor to native Swift apps (`sdk/ios/README.md`). Flutter (`native_update` 1.4.0) and React
-  Native (`native-update-react-native` 1.4.0) now work on iOS on the same Swift core.
+  patches and the update floor to native Swift apps (`sdk/ios/README.md`). React Native
+  (`native-update-react-native` 1.4.0) now works on iOS on the same Swift core.
 
 ### Changed
 
