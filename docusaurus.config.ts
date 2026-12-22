@@ -1,6 +1,6 @@
 import { existsSync, readdirSync } from 'node:fs';
 import path from 'node:path';
-import { themes as prismThemes } from 'prism-react-renderer';
+import { codeDark, codeLight } from './src/data/code-theme.ts';
 import type { Config, PluginConfig } from '@docusaurus/types';
 import type * as Preset from '@docusaurus/preset-classic';
 import type { Options as BlogPluginOptions } from '@docusaurus/plugin-content-blog';
@@ -89,7 +89,7 @@ const POSTS_BLOG: PluginConfig = [
 
 const config: Config = {
   title: 'Native Update Docs',
-  tagline: 'Signed live updates for Capacitor, React Native, Flutter and native Android apps.',
+  tagline: 'Signed live updates for Capacitor, React Native, Flutter, native Android and native iOS apps.',
   favicon: 'img/favicon.svg',
 
   // Production URL — served from GitHub Pages (custom domain).
@@ -440,8 +440,8 @@ const config: Config = {
       copyright: '© {year} Native Update',
     },
     prism: {
-      theme: prismThemes.github,
-      darkTheme: prismThemes.dracula,
+      theme: codeLight,
+      darkTheme: codeDark,
       // Each one registers on every page load, so only what the pages use and the highlighter doesn't already carry: it
       // has TypeScript, JSON, Kotlin, Swift, YAML and XML.
       additionalLanguages: ['bash', 'php', 'dart'],

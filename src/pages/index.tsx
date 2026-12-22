@@ -59,7 +59,7 @@ function HomepageHeader(): ReactNode {
     <header className={clsx('hero', styles.heroBanner)}>
       <div className="container">
         <h1 className={styles.heroTitle}>{translate({id: 'home.brand', message: 'Native Update Docs'})}</h1>
-        <p className={styles.heroTagline}>{translate({id: 'home.tagline', message: 'Signed live updates for Capacitor, React Native, Flutter and native Android apps.'})}</p>
+        <p className={styles.heroTagline}>{translate({id: 'home.tagline', message: 'Signed live updates for Capacitor, React Native, Flutter, native Android and native iOS apps.'})}</p>
         <div className={styles.buttons}>
           <Link
             className="button button--primary button--lg"

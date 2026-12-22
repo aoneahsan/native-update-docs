@@ -108,7 +108,7 @@
     "message": "Native Update 文档"
   },
   "home.tagline": {
-    "message": "为 Capacitor、React Native、Flutter 和原生 Android 应用提供经过签名的实时更新。"
+    "message": "为 Capacitor、React Native、Flutter、原生 Android 和原生 iOS 应用提供经过签名的实时更新。"
   },
   "home.quickStart": {
     "message": "快速开始：5 分钟"

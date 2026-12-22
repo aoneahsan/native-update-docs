@@ -39,7 +39,7 @@
     "message": "Use the hosted Native Update service, with its dashboard, rollouts and analytics, or point the plugin at your own server that implements the documented HTTP contract."
   },
   "home.tagline": {
-    "message": "Signed live updates for Capacitor, React Native, Flutter and native Android apps."
+    "message": "Signed live updates for Capacitor, React Native, Flutter, native Android and native iOS apps."
   },
   "home.quickStart": {
     "message": "Quick Start — 5 min"

@@ -108,7 +108,7 @@
     "message": "Native Updateドキュメント"
   },
   "home.tagline": {
-    "message": "Capacitor、React Native、Flutter、Androidネイティブのアプリ向け署名付きライブ更新です。"
+    "message": "Capacitor、React Native、Flutter、Androidネイティブ、iOSネイティブのアプリ向け署名付きライブ更新です。"
   },
   "home.quickStart": {
     "message": "クイックスタート — 5分"
