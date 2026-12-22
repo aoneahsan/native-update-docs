@@ -201,6 +201,7 @@ html:is([lang='ar'], [lang='ur']) {
 
 /* A link inside running text is underlined, not told apart by colour alone (WCAG 1.4.1). */
 main p a:not(.button),
+main .nu-cell a:not(.button),
 main li > a:not(.button):not([class*='card']) {
   text-decoration: underline;
   text-underline-offset: 0.15em;
