@@ -262,7 +262,7 @@ export default function Home(): ReactNode {
       description={translate({id: 'home.meta.description', message: 'Install Native Update, sign a release, send it to phones and roll it back. Guides for Capacitor, React Native, Flutter and Android, plus SDK and CLI reference.'})}
     >
       <HomepageHeader />
-      <main className={styles.home}>
+      <main>
         <Introduction />
         <StartAndGuides />
         <SetupSections />

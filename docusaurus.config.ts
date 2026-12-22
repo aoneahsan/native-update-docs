@@ -13,6 +13,7 @@ import { entityGraph } from './plugins/entity-graph.ts';
 import { rehypeLinkLaw } from './plugins/link-law.ts';
 import relatedPages from './plugins/related-pages.ts';
 import { homeFigures } from './plugins/home-figures.ts';
+import startInParts from './plugins/start-in-parts.ts';
 import highlighterWithCode from './plugins/highlighter-with-code.ts';
 import { wordsVcs } from './plugins/words-vcs.ts';
 import { siteRedirects } from './plugins/redirects.ts';
@@ -299,6 +300,7 @@ const config: Config = {
     // Related pages at the foot of every doc, and the list on /reference.
     relatedPages,
     // The code highlighter loads with the first code block, not with every page.
+    startInParts,
     highlighterWithCode,
     ...(HAS_POSTS ? [POSTS_BLOG] : []),
     [
