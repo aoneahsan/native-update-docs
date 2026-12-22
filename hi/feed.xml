@@ -16,7 +16,7 @@
             <guid>https://nativeupdate-docs.aoneahsan.com/hi/blog/native-update-5-2-3/</guid>
             <pubDate>Tue, 22 Dec 2026 00:00:00 GMT</pubDate>
             <description><![CDATA[Native Update 5.2.3 की रिलीज़ जानकारी, 5.2.0 से 5.2.2 सहित: iOS के लाइव अपडेट नए सिरे से, Swift Package Manager, हर प्लेटफ़ॉर्म का अलग बंडल और नमूना प्रोजेक्ट।]]></description>
-            <content:encoded><![CDATA[<p>Native Update 5.2.0 को 2026-12-18 को npm पर प्रकाशित किया गया, और 5.2.3 उसके बाद 2026-12-22 को आया। अगर आप 5.2 का कोई पुराना वर्शन इस्तेमाल कर रहे हैं, तो 5.2.3 इंस्टॉल करें: नीचे दिए सभी सुधार उसी में हैं। पूरी रिलीज़ जानकारी <a class="" href="https://nativeupdate-docs.aoneahsan.com/hi/changelog/">चेंजलॉग</a> में है।</p>
+            <content:encoded><![CDATA[<p>Native Update 5.2.0 को 2026-12-18 को npm पर प्रकाशित किया गया, और 5.2.3 उसके बाद 2026-12-22 को आया। अगर आपके ऐप में 5.2 का कोई पुराना वर्शन है, तो 5.2.3 इंस्टॉल करें: नीचे दिए सभी सुधार उसी में हैं। पूरी रिलीज़ जानकारी <a class="" href="https://nativeupdate-docs.aoneahsan.com/hi/changelog/">चेंजलॉग</a> में है।</p>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="523---2026-12-22">[5.2.3] - 2026-12-22<a href="https://nativeupdate-docs.aoneahsan.com/hi/blog/native-update-5-2-3/#523---2026-12-22" class="hash-link" aria-label="[5.2.3] - 2026-12-22 का सीधा लिंक" title="[5.2.3] - 2026-12-22 का सीधा लिंक" translate="no">​</a></h2>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="नया">नया<a href="https://nativeupdate-docs.aoneahsan.com/hi/blog/native-update-5-2-3/#%E0%A4%A8%E0%A4%AF%E0%A4%BE" class="hash-link" aria-label="नया का सीधा लिंक" title="नया का सीधा लिंक" translate="no">​</a></h3>
 <ul>
@@ -190,7 +190,7 @@
 <li class="">अपलोड अब अधिकतम 50 अक्षर वाला <code>1.16.1-nu2</code> जैसा टैग स्वीकार करते हैं; इससे पहले 4.4.1 के टैग अपलोड पर 422 आता था। चैनल का शीर्ष <code>version_compare</code> से चुनता है, इसलिए स्टोर संस्करण अपने टैग से ऊपर रहता है। डैशबोर्ड अपलोड फ़ॉर्म भी टैग स्वीकार करता है।</li>
 </ul>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="441---2026-11-20">[4.4.1] - 2026-11-20<a href="https://nativeupdate-docs.aoneahsan.com/hi/blog/native-update-4-4-0/#441---2026-11-20" class="hash-link" aria-label="[4.4.1] - 2026-11-20 का सीधा लिंक" title="[4.4.1] - 2026-11-20 का सीधा लिंक" translate="no">​</a></h2>
-<p>OTA संस्करण टैग से वेब सुधार <code>&lt;version&gt;-nu&lt;N&gt;</code> जैसे <code>1.16.1-nu2</code> पर भेज सकते हैं। ऐप दिखा सकता है कि अभी OTA बंडल चल रहा है और उसका स्टोर बिल्ड बाद में आना है।</p>
+<p>OTA संस्करण टैग से वेब सुधार <code>&lt;version&gt;-nu&lt;N&gt;</code> जैसे <code>1.16.1-nu2</code> पर भेजे जा सकते हैं। ऐप दिखा सकता है कि अभी OTA बंडल चल रहा है और उसका स्टोर बिल्ड बाद में आना है।</p>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="जोड़ा-1">जोड़ा<a href="https://nativeupdate-docs.aoneahsan.com/hi/blog/native-update-4-4-0/#%E0%A4%9C%E0%A5%8B%E0%A4%A1%E0%A4%BC%E0%A4%BE-1" class="hash-link" aria-label="जोड़ा का सीधा लिंक" title="जोड़ा का सीधा लिंक" translate="no">​</a></h3>
 <ul>
 <li class="">CLI <code>deploy --ota-tag nu</code> <code>&lt;package.json version&gt;-nu&lt;N&gt;</code> प्रकाशित करता है। N उसी संस्करण के चैनल में मौजूदा OTA बिल्ड गिनकर बढ़ता है और नया संस्करण आने पर 1 होता है। <code>--min-native</code> डिफ़ॉल्ट Android <code>versionName</code> है, ताकि पुराने बाइनरी को अनुपलब्ध प्लगइन माँगने वाला कोड न मिले। टैग नेटिव संस्करण से ऊपर न हो तो patch बढ़ाने का संदेश देकर मना होता है: <code>1.16.0</code> डिवाइस को <code>1.16.0-nu1</code> नहीं मिलेगा, क्योंकि टैग अपने मूल संस्करण से नीचे क्रम में है।</li>

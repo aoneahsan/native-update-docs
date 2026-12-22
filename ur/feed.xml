@@ -16,7 +16,7 @@
             <guid>https://nativeupdate-docs.aoneahsan.com/ur/blog/native-update-5-2-3/</guid>
             <pubDate>Tue, 22 Dec 2026 00:00:00 GMT</pubDate>
             <description><![CDATA[Native Update 5.2.3 کے ریلیز نوٹس، 5.2.0 سے 5.2.2 سمیت: iOS پر لائیو اپ ڈیٹس نئے سرے سے، Swift Package Manager، ہر پلیٹ فارم کا الگ بنڈل، اور نمونہ پروجیکٹس۔]]></description>
-            <content:encoded><![CDATA[<p>Native Update 5.2.0، 18 دسمبر 2026 کو npm پر شائع ہوا اور 5.2.3 اس کے بعد 22 دسمبر کو آیا۔ اگر آپ 5.2 کا کوئی پہلا ورژن استعمال کر رہے ہیں تو 5.2.3 انسٹال کریں، نیچے کی تمام اصلاحات اسی میں ہیں۔ تمام ریلیز کی تاریخ <a class="" href="https://nativeupdate-docs.aoneahsan.com/ur/changelog/">تبدیلیوں کی فہرست</a> میں ہے۔</p>
+            <content:encoded><![CDATA[<p>Native Update 5.2.0، 18 دسمبر 2026 کو npm پر شائع ہوا اور 5.2.3 اس کے بعد 22 دسمبر کو آیا۔ اگر آپ کی ایپ میں 5.2 کا کوئی پہلا ورژن ہے تو 5.2.3 انسٹال کریں، نیچے کی تمام اصلاحات اسی میں ہیں۔ تمام ریلیز کی تاریخ <a class="" href="https://nativeupdate-docs.aoneahsan.com/ur/changelog/">تبدیلیوں کی فہرست</a> میں ہے۔</p>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="523---2026-12-22">[5.2.3] - 2026-12-22<a href="https://nativeupdate-docs.aoneahsan.com/ur/blog/native-update-5-2-3/#523---2026-12-22" class="hash-link" aria-label="[5.2.3] - 2026-12-22 کا براہ راست لنک" title="[5.2.3] - 2026-12-22 کا براہ راست لنک" translate="no">​</a></h2>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="اضافے">اضافے<a href="https://nativeupdate-docs.aoneahsan.com/ur/blog/native-update-5-2-3/#%D8%A7%D8%B6%D8%A7%D9%81%DB%92" class="hash-link" aria-label="اضافے کا براہ راست لنک" title="اضافے کا براہ راست لنک" translate="no">​</a></h3>
 <ul>
