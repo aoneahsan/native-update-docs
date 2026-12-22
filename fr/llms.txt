@@ -9,6 +9,7 @@
 - [Capacitor plugin](https://www.npmjs.com/package/native-update): `npm install native-update`.
 - [Flutter SDK](https://pub.dev/packages/native_update): `flutter pub add native_update`. Assets such as images and config update over the air on Android and iOS; Dart code in a Google Play app still ships through the store.
 - [React Native SDK](https://www.npmjs.com/package/native-update-react-native): `npm install native-update-react-native`. The JavaScript bundle updates over the air on Android and iOS, signed and checked like every release.
+- [Swift SDK](https://github.com/aoneahsan/native-update-ios): add it in Xcode with Swift Package Manager. Images, config and other files update over the air in Swift apps on iOS 16 or later, never code.
 - [Dashboard](https://nativeupdate.aoneahsan.com): apps, channels, bundles, releases and keys.
 
 ## About
