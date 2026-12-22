@@ -143,9 +143,11 @@ afterEach(async () => {
 
 ```mermaid
 stateDiagram-v2
+    state "未初期化" as Uninitialised
+    state "初期化済み" as Initialised
     [*] --> Uninitialised
     Uninitialised --> Initialised: initialize(config)
-    Initialised --> Initialised: any other plugin call
+    Initialised --> Initialised: プラグインのほかの呼び出し
     Uninitialised --> Initialised: configure(config)
     Initialised --> Initialised: cleanup()
     Initialised --> Uninitialised: reset()

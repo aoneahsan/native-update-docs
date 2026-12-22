@@ -53,18 +53,18 @@ last_update:
 
 ```mermaid
 sequenceDiagram
-    participant App as Your Capacitor app
+    participant App as आपका Capacitor ऐप
     participant SDK as native-update SDK
     participant Plat as Play / iOS
-    Note over App: User completes a neutral milestone
+    Note over App: व्यक्ति एक सामान्य पड़ाव पूरा करता है
     App->>SDK: canRequestReview()
-    alt All gates passed
+    alt सभी शर्तें पूरी
         SDK-->>App: { allowed: true, canRequest: true }
         App->>SDK: requestReview()
-        SDK->>Plat: launch native prompt
-        Plat-->>SDK: opaque "OK" (no display signal)
+        SDK->>Plat: नेटिव समीक्षा संदेश खोलता है
+        Plat-->>SDK: केवल "OK" (दिखा या नहीं, पता नहीं)
         SDK-->>App: { shown: true, displayed: true }
-    else Throttled
+    else अभी सीमा लागू है
         SDK-->>App: { allowed: false, canRequest: false, reason: 'minimumDaysSinceInstall' }
     end
 ```

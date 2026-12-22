@@ -12,6 +12,7 @@ Docusaurus still carries are tracked in `../native-update/docs/PACKAGES.md`.
 | `@docusaurus/theme-common` | ^3.10.2 | dependencies |
 | `@docusaurus/theme-mermaid` | ^3.10.2 | dependencies |
 | `@easyops-cn/docusaurus-search-local` | ^0.55.3 | dependencies |
+| `mermaid` | ^13.0.0 | dependencies |
 | `@fontsource/noto-nastaliq-urdu` | ^5.3.1 | dependencies |
 | `@fontsource/noto-sans-arabic` | ^5.3.1 | dependencies |
 | `@fontsource/noto-sans-devanagari` | ^5.3.2 | dependencies |

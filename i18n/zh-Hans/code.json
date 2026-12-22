@@ -3,10 +3,10 @@
     "message": "获取 Native Update"
   },
   "apps.description": {
-    "message": "Native Update 的所有发布渠道：npm 上的 Capacitor 插件和 React Native SDK、pub.dev 上的 Flutter SDK、用于发布更新的控制台，以及本文档。"
+    "message": "Native Update 的所有发布渠道：npm 上的 Capacitor 插件和 React Native SDK、pub.dev 上的 Flutter SDK、GitHub 上的 Swift SDK、控制台，以及本文档。"
   },
   "apps.lead": {
-    "message": "从 npm 或 pub.dev 将适合您技术栈的 SDK 安装到应用中，在控制台发布更新，并在本文档中了解两者。"
+    "message": "用您惯用的包管理器添加适合您技术栈的 SDK，在控制台发布更新，并在本文档中了解两者。"
   },
   "apps.npm.text": {
     "message": "Capacitor 插件：在应用内提供已签名 OTA 更新、Play 应用内更新和评价提示。"
@@ -34,6 +34,15 @@
   },
   "apps.react-native.cta": {
     "message": "在 npm 查看"
+  },
+  "apps.swift.name": {
+    "message": "Swift SDK"
+  },
+  "apps.swift.text": {
+    "message": "适用于 iOS 16 及以上的 Swift 和 SwiftUI 应用：图片、配置等应用读取的文件可通过 OTA 更新，不包括代码。在 Xcode 中通过 Swift Package Manager 添加。"
+  },
+  "apps.swift.cta": {
+    "message": "在 GitHub 查看"
   },
   "apps.web.name": {
     "message": "控制台"

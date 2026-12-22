@@ -35,6 +35,10 @@
     "message": "SDK de React Native",
     "description": "Navbar item with label React Native SDK"
   },
+  "item.label.Swift SDK": {
+    "message": "SDK de Swift",
+    "description": "Navbar item with label Swift SDK"
+  },
   "item.label.Dashboard": {
     "message": "Panel",
     "description": "Navbar item with label Dashboard"

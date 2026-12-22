@@ -69,7 +69,7 @@ sequenceDiagram
     OS-->>BE: URL e ID do armazenamento
     BE->>DB: INSERT de compilação<br/>(version, channel, storage_path,<br/>checksum, signature, is_active)
     DB-->>BE: build_id
-    BE-->>CI: Upload aceito; CLI aguarda resultado
+    BE-->>CI: Upload aceito, CLI aguarda resultado
     Note over DASH: Operador abre o painel
     DASH->>BE: GET /api/dashboard/apps/{id}/builds
     BE->>DB: SELECT builds WHERE app_id = ?
@@ -108,14 +108,14 @@ sequenceDiagram
     BE->>OS: Lê o pacote armazenado
     OS-->>BE: Bytes do ZIP
     BE-->>SDK: Bytes do ZIP em fluxo
-    SDK->>SDK: Verifica SHA-256; rejeita divergência
+    SDK->>SDK: Verifica SHA-256, rejeita divergência
     SDK->>SDK: Verifica RSA-SHA256 se exigido<br/>com a chave pública confiável
     SDK->>FS: Verifica e grava como READY
     SDK->>BE: POST /api/v1/analytics/download<br/>{status: complete}
     SDK-->>APP: Pacote verificado
     APP->>SDK: NativeUpdate.set({...bundle, applyOn: 'next-start'})
     SDK->>FS: Agenda para a próxima abertura
-    Note over APP,FS: Processo encerra; pessoa abre novamente
+    Note over APP,FS: Processo encerra, pessoa abre novamente
     APP->>SDK: NativeUpdate.initialize({...})
     SDK->>FS: Lê o caminho pendente
     FS-->>SDK: /bundles/1.4.0/

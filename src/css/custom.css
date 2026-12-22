@@ -124,6 +124,7 @@ html:is([lang='zh-Hans'], [lang='ja']) { line-break: strict; }
   .navbar__items [class*='colorModeToggle'] button,
   .breadcrumbs__link,
   .markdown li > a:first-child,
+  .markdown li > strong:first-child > a:first-child,
   .markdown table a {
     min-inline-size: 2.75rem;
     min-block-size: 2.75rem;
@@ -138,6 +139,7 @@ html:is([lang='zh-Hans'], [lang='ja']) { line-break: strict; }
   .breadcrumbs__link,
   .footer__link-item,
   .markdown li > a:first-child,
+  .markdown li > strong:first-child > a:first-child,
   .markdown table a,
   article header h2 a,
   article footer a {

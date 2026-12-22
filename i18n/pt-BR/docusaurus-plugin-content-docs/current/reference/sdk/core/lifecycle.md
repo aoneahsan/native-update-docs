@@ -143,9 +143,11 @@ Use `reset()` para limpar os bundles armazenados e inicializar com outras opçõ
 
 ```mermaid
 stateDiagram-v2
+    state "Não inicializado" as Uninitialised
+    state "Inicializado" as Initialised
     [*] --> Uninitialised
     Uninitialised --> Initialised: initialize(config)
-    Initialised --> Initialised: any other plugin call
+    Initialised --> Initialised: qualquer outra chamada do plugin
     Uninitialised --> Initialised: configure(config)
     Initialised --> Initialised: cleanup()
     Initialised --> Uninitialised: reset()

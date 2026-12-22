@@ -47,15 +47,15 @@ last_update:
 
 ```mermaid
 flowchart TD
-    A[OS fires scheduled task] --> B{Network OK?}
-    B -- No --> Z[Skip — re-schedule]
-    B -- Yes --> C{Battery OK?}
-    C -- No --> Z
-    C -- Yes --> D[Check available updates<br/>per updateTypes]
-    D --> E{Update found?}
-    E -- No --> F[Update lastCheckTime, exit]
-    E -- Yes --> G[Emit background update result<br/>and notification if configured]
-    G --> H[App decides when to download<br/>and apply in the foreground]
+    A[سسٹم طے شدہ کام چلاتا ہے] --> B{نیٹ ورک ٹھیک ہے؟}
+    B -- نہیں --> Z[چھوڑ کر دوبارہ شیڈول]
+    B -- ہاں --> C{بیٹری ٹھیک ہے؟}
+    C -- نہیں --> Z
+    C -- ہاں --> D[دستیاب اپ ڈیٹس کی جانچ<br/>updateTypes کے مطابق]
+    D --> E{اپ ڈیٹ ملی؟}
+    E -- نہیں --> F[lastCheckTime درج کر کے ختم]
+    E -- ہاں --> G[پس منظر کی جانچ کا نتیجہ<br/>اور فعال ہو تو اطلاع]
+    G --> H[ایپ طے کرتی ہے کہ کھلی حالت میں<br/>کب ڈاؤن لوڈ اور لاگو کرنا ہے]
 ```
 
 - **`requireWifi`** Android پر `NetworkType.UNMETERED` بنتا ہے۔ موجودہ iOS scheduler اسے نافذ نہیں کرتا۔

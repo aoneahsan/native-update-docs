@@ -125,9 +125,11 @@ Si necesita borrar los bundles almacenados o cambiar los ajustes de confianza o 
 
 ```mermaid
 stateDiagram-v2
+    state "Sin inicializar" as Uninitialised
+    state "Inicializado" as Initialised
     [*] --> Uninitialised
     Uninitialised --> Initialised: initialize(config)
-    Initialised --> Initialised: any other plugin call
+    Initialised --> Initialised: cualquier otra llamada al plugin
     Uninitialised --> Initialised: configure(config)
     Initialised --> Initialised: cleanup()
     Initialised --> Uninitialised: reset()

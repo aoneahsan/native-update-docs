@@ -61,7 +61,7 @@ sequenceDiagram
     OS-->>BE: URL e ID
     BE->>DB: Crea registro de versión, canal, suma y firma
     DB-->>BE: build_id
-    BE-->>CI: Trabajo aceptado; la CLI espera el resultado
+    BE-->>CI: Trabajo aceptado, la CLI espera el resultado
     DASH->>BE: GET /api/dashboard/apps/{id}/builds
     BE->>DB: Consulta versiones de la aplicación
     DB-->>BE: Registros

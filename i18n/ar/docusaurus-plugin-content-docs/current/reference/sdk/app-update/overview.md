@@ -73,28 +73,28 @@ if (info.immediateUpdateAllowed && Capacitor.getPlatform() === 'android') {
 
 ```mermaid
 sequenceDiagram
-    participant App as Your Capacitor app
+    participant App as تطبيق Capacitor الخاص بك
     participant SDK as native-update SDK
     participant Store as Play Store / App Store
 
     App->>SDK: getAppUpdateInfo()
-    SDK->>Store: Play Core / iTunes lookup
+    SDK->>Store: بحث في Play Core / iTunes
     Store-->>SDK: AppUpdateInfo
     SDK-->>App: AppUpdateInfo
 
-    alt Android, immediate allowed
+    alt Android، التحديث الفوري متاح
         App->>SDK: performImmediateUpdate()
-        SDK->>Store: launch blocking update
-        Store-->>App: Play manages installation
-    else Non-critical (Android, flexible)
+        SDK->>Store: يفتح تحديثًا يغطي الشاشة
+        Store-->>App: يتولى Play التثبيت
+    else غير عاجل (Android، مرن)
         App->>SDK: startFlexibleUpdate()
-        SDK->>Store: download in background
-        SDK-->>App: appUpdateProgress events
-        Store-->>SDK: appUpdateReady event
+        SDK->>Store: تنزيل في الخلفية
+        SDK-->>App: أحداث appUpdateProgress
+        Store-->>SDK: حدث appUpdateReady
         App->>SDK: completeFlexibleUpdate()
-    else iOS or fallback
+    else iOS أو المسار البديل
         App->>SDK: openAppStore()
-        SDK->>Store: deep link
+        SDK->>Store: رابط مباشر إلى المتجر
     end
 ```
 

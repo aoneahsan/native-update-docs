@@ -36,13 +36,13 @@ last_update:
 
 ```mermaid
 stateDiagram-v2
-    [*] --> Active: bundle shipped with the binary
-    Active --> Downloading: downloadUpdate() after an update check
-    Downloading --> Ready: checksum + signature verify
-    Downloading --> Failed: verification or network error
-    Ready --> Active: applyUpdate() or a staged next cold start
-    Active --> Active: notifyAppReady() locks in the new bundle
-    Active --> [*]: reset() rolls back to the original
+    [*] --> Active: ایپ کے ساتھ آنے والا بنڈل
+    Active --> Downloading: اپ ڈیٹ کی جانچ کے بعد downloadUpdate()
+    Downloading --> Ready: چیک سم اور دستخط درست
+    Downloading --> Failed: جانچ یا نیٹ ورک کی خرابی
+    Ready --> Active: applyUpdate() یا اگلا آغاز
+    Active --> Active: notifyAppReady() نئے بنڈل کی تصدیق کرتا ہے
+    Active --> [*]: reset() اصل بنڈل پر واپس لاتا ہے
 ```
 
 ڈیوائس پر ہر بنڈل پانچ حالتوں میں سے ایک میں ہوتا ہے؛ باقاعدہ تعریف [Enums](./enums.md#bundlestatus) میں ہے۔ Methods موجودہ حالت دیکھتے، اسے آگے بڑھاتے یا پچھلی حالت بحال کرتے ہیں۔

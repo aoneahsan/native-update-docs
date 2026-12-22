@@ -188,4 +188,4 @@
     grid-column: 1 / -1;
   }
 }
-@media (pointer: coarse) { .steps a, .guides a { display: inline-flex; align-items: center; min-height: 2.75rem; } }
+@media (pointer: coarse) { .steps a, .guides a, .more a, .pairs h3 a { display: inline-flex; align-items: center; min-height: 2.75rem; } }

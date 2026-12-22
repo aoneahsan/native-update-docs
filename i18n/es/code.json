@@ -3,10 +3,10 @@
     "message": "Obtener Native Update"
   },
   "apps.description": {
-    "message": "Todos los lugares donde se publica Native Update: el plugin de Capacitor y el SDK de React Native en npm, el SDK de Flutter en pub.dev, el panel para las versiones y esta documentación."
+    "message": "Todos los lugares donde se publica Native Update: el plugin de Capacitor y el SDK de React Native en npm, el SDK de Flutter en pub.dev, el SDK de Swift en GitHub, el panel y esta documentación."
   },
   "apps.lead": {
-    "message": "El SDK para su tecnología llega a su aplicación desde npm o pub.dev, las versiones salen desde el panel y esta documentación explica ambos procesos."
+    "message": "Añada el SDK para su tecnología con el gestor de paquetes que ya usa, publique las versiones desde el panel y consulte esta documentación para ambos procesos."
   },
   "apps.npm.text": {
     "message": "El plugin de Capacitor: actualizaciones OTA firmadas, actualizaciones dentro de Play y reseñas desde su aplicación."
@@ -34,6 +34,15 @@
   },
   "apps.react-native.cta": {
     "message": "Ver en npm"
+  },
+  "apps.swift.name": {
+    "message": "SDK de Swift"
+  },
+  "apps.swift.text": {
+    "message": "Para aplicaciones Swift y SwiftUI con iOS 16 o posterior: las imágenes, la configuración y los demás archivos que lee su aplicación se actualizan por OTA, nunca el código. Se añade en Xcode con Swift Package Manager."
+  },
+  "apps.swift.cta": {
+    "message": "Ver en GitHub"
   },
   "apps.web.name": {
     "message": "Panel"

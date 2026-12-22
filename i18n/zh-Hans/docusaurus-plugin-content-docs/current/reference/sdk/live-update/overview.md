@@ -36,13 +36,13 @@ last_update:
 
 ```mermaid
 stateDiagram-v2
-    [*] --> Active: bundle shipped with the binary
-    Active --> Downloading: downloadUpdate() after an update check
-    Downloading --> Ready: checksum + signature verify
-    Downloading --> Failed: verification or network error
-    Ready --> Active: applyUpdate() or a staged next cold start
-    Active --> Active: notifyAppReady() locks in the new bundle
-    Active --> [*]: reset() rolls back to the original
+    [*] --> Active: 随应用安装的更新包
+    Active --> Downloading: 检查更新后调用 downloadUpdate()
+    Downloading --> Ready: 校验和与签名验证通过
+    Downloading --> Failed: 验证失败或网络错误
+    Ready --> Active: applyUpdate() 或下次启动
+    Active --> Active: notifyAppReady() 确认新更新包
+    Active --> [*]: reset() 恢复原始更新包
 ```
 
 设备上的每个更新包都处于五种状态之一（定义见[枚举](./enums.md#bundlestatus)）。方法可以查看当前状态、推进更新流程或执行回滚。

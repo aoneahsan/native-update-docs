@@ -69,28 +69,28 @@ Android की प्राथमिकता Play रिलीज़ में 
 
 ```mermaid
 sequenceDiagram
-    participant App as Your Capacitor app
+    participant App as आपका Capacitor ऐप
     participant SDK as native-update SDK
     participant Store as Play Store / App Store
 
     App->>SDK: getAppUpdateInfo()
-    SDK->>Store: Play Core / iTunes lookup
+    SDK->>Store: Play Core / iTunes में खोज
     Store-->>SDK: AppUpdateInfo
     SDK-->>App: AppUpdateInfo
 
-    alt Android, immediate allowed
+    alt Android, तुरंत अपडेट की अनुमति
         App->>SDK: performImmediateUpdate()
-        SDK->>Store: launch blocking update
-        Store-->>App: Play manages installation
-    else Non-critical (Android, flexible)
+        SDK->>Store: पूरी स्क्रीन वाला अपडेट खोलता है
+        Store-->>App: इंस्टॉल Play सँभालता है
+    else कम ज़रूरी (Android, लचीला)
         App->>SDK: startFlexibleUpdate()
-        SDK->>Store: download in background
-        SDK-->>App: appUpdateProgress events
-        Store-->>SDK: appUpdateReady event
+        SDK->>Store: बैकग्राउंड में डाउनलोड
+        SDK-->>App: appUpdateProgress इवेंट
+        Store-->>SDK: appUpdateReady इवेंट
         App->>SDK: completeFlexibleUpdate()
-    else iOS or fallback
+    else iOS या दूसरा रास्ता
         App->>SDK: openAppStore()
-        SDK->>Store: deep link
+        SDK->>Store: स्टोर का सीधा लिंक
     end
 ```
 

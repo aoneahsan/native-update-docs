@@ -16,6 +16,7 @@ import { homeFigures } from './plugins/home-figures.ts';
 import startInParts from './plugins/start-in-parts.ts';
 import highlighterWithCode from './plugins/highlighter-with-code.ts';
 import { wordsVcs } from './plugins/words-vcs.ts';
+import diagramGate from './plugins/diagram-gate.ts';
 import { siteRedirects } from './plugins/redirects.ts';
 import { completeLocales } from './plugins/translation-gate.ts';
 import ownerProfile from './src/data/owner-profile.json';
@@ -297,6 +298,8 @@ const config: Config = {
     sitemapLocales,
     // More from Zaions: the band above the footer, /ecosystem, its product pages and /about-developer.
     ecosystemPages,
+    // Every Mermaid diagram parses, and none is left in English on a translated page.
+    diagramGate,
     // Related pages at the foot of every doc, and the list on /reference.
     relatedPages,
     // The code highlighter loads with the first code block, not with every page.
@@ -315,7 +318,7 @@ const config: Config = {
   themeConfig: {
     image: 'img/social-card.png',
     metadata: [
-      { name: 'description', content: 'Documentation for Native Update — the Capacitor plugin and the React Native, Flutter and native Android SDKs for over-the-air updates, in-app store update checks, and review prompts. Maintained by the Native Update team.' },
+      { name: 'description', content: 'Documentation for Native Update — the Capacitor plugin and the React Native, Flutter and native Android and iOS SDKs for over-the-air updates, in-app store update checks, and review prompts. Maintained by the Native Update team.' },
       { name: 'keywords', content: `capacitor ota updates, capacitor live updates, native-update, in-app update prompts, app review prompts, code-push alternative, ${ownerProfile.keywords}` },
       // The form the owner-entity standard fixes: name, then handle.
       { name: 'author', content: `${person.name} (aoneahsan)` },

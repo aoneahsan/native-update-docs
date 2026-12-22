@@ -3,10 +3,10 @@
     "message": "Native Updateを入手"
   },
   "apps.description": {
-    "message": "Native Update の公開先をすべてまとめました。npm の Capacitor プラグインと React Native SDK、pub.dev の Flutter SDK、リリース用のダッシュボード、そしてこのドキュメントです。"
+    "message": "Native Update の公開先をすべてまとめました。npm の Capacitor プラグインと React Native SDK、pub.dev の Flutter SDK、GitHub の Swift SDK、ダッシュボード、そしてこのドキュメントです。"
   },
   "apps.lead": {
-    "message": "お使いのフレームワーク向けの SDK を npm か pub.dev からアプリに追加し、リリースはダッシュボードから配信します。使い方はどちらもこのドキュメントで確認できます。"
+    "message": "お使いのフレームワーク向けの SDK をいつものパッケージマネージャーで追加し、リリースはダッシュボードから配信します。使い方はどちらもこのドキュメントで確認できます。"
   },
   "apps.npm.text": {
     "message": "Capacitorプラグインです。アプリ内で署名付きOTA更新、Playのアプリ内更新、アプリ内レビューを利用できます。"
@@ -34,6 +34,15 @@
   },
   "apps.react-native.cta": {
     "message": "npm で見る"
+  },
+  "apps.swift.name": {
+    "message": "Swift SDK"
+  },
+  "apps.swift.text": {
+    "message": "iOS 16 以降の Swift / SwiftUI アプリ向けです。画像や設定など、アプリが読み込むファイルを OTA で更新できます。コードは対象外です。Xcode で Swift Package Manager から追加します。"
+  },
+  "apps.swift.cta": {
+    "message": "GitHub で見る"
   },
   "apps.web.name": {
     "message": "ダッシュボード"

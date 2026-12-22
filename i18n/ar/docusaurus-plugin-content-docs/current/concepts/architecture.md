@@ -28,20 +28,20 @@ last_update:
 
 ```mermaid
 flowchart LR
-    DEV[Developer code]
-    CI[CI runner]
+    DEV[شيفرة المطوّر]
+    CI[مشغّل CI]
     PKG[CLI: bundle create]
     SIGN[CLI: bundle sign]
     VERIFY[CLI: bundle verify]
-    SECRETS[(CI secrets:<br/>private key)]
-    OUT[Signed bundle<br/>+ .sig sidecar<br/>+ metadata.json]
+    SECRETS[(أسرار CI:<br/>المفتاح الخاص)]
+    OUT[حزمة موقّعة<br/>+ ملف .sig<br/>+ metadata.json]
 
     DEV -->|git push| CI
     CI -->|yarn build| PKG
     PKG -->|bundle.zip| SIGN
     SECRETS -->|private.pem| SIGN
     SIGN -->|bundle.signed.zip<br/>+ bundle.signed.sig| VERIFY
-    VERIFY -->|exit 0 on valid| OUT
+    VERIFY -->|exit 0 إذا كانت سليمة| OUT
 ```
 
 تبني CI ملفات الويب الثابتة باستخدام `yarn build`، ثم تشغّل ثلاث خطوات من CLI. تُنشئ `bundle create` ملف ZIP وبياناته الوصفية وبصمة SHA-256. تقرأ `bundle sign` المفتاح الخاص من مدير أسرار CI، فلا يدخل المستودع، وتنتج ملف `.sig` المنفصل. أما `bundle verify` فهو حاجز إصدار: يفشل إذا لم يطابق المفتاح العام المعتمد المفتاح الخاص في الأسرار، ويمنع نشر حزمة غير قابلة للتحقق.
@@ -53,24 +53,24 @@ flowchart LR
 ```mermaid
 sequenceDiagram
     autonumber
-    participant CI as Release CLI
-    participant BE as Backend API
-    participant DB as Database<br/>(builds table)
-    participant OS as Object store<br/>(FilesHub/S3/Drive)
-    participant DASH as Dashboard
+    participant CI as أداة CLI للإصدار
+    participant BE as واجهة API للخادم
+    participant DB as قاعدة البيانات<br/>(جدول builds)
+    participant OS as مخزن الملفات<br/>(FilesHub/S3/Drive)
+    participant DASH as لوحة التحكم
 
-    CI->>BE: Management API upload<br/>{signed bundle, metadata, nu_pat token}
-    BE->>BE: Hash uploaded bytes and validate metadata
-    BE->>OS: Stream bundle bytes,<br/>visibility=public
-    OS-->>BE: Storage URL + ID
-    BE->>DB: INSERT build row<br/>(version, channel, storage_path,<br/>checksum, signature, is_active)
+    CI->>BE: رفع عبر Management API<br/>{حزمة موقّعة، بيانات وصفية، رمز nu_pat}
+    BE->>BE: حساب بصمة الملف والتحقق من البيانات الوصفية
+    BE->>OS: إرسال الحزمة،<br/>visibility=public
+    OS-->>BE: رابط التخزين + المعرّف
+    BE->>DB: INSERT صف الإصدار<br/>(version, channel, storage_path,<br/>checksum, signature, is_active)
     DB-->>BE: build_id
-    BE-->>CI: Upload job accepted; CLI waits for result
-    Note over DASH: Operator opens dashboard
+    BE-->>CI: قُبلت مهمة الرفع، وتنتظر CLI النتيجة
+    Note over DASH: يفتح المشغّل لوحة التحكم
     DASH->>BE: GET /api/dashboard/apps/{id}/builds
     BE->>DB: SELECT builds WHERE app_id = ?
-    DB-->>BE: Build rows
-    BE-->>DASH: Render build list
+    DB-->>BE: صفوف الإصدارات
+    BE-->>DASH: قائمة الإصدارات
 ```
 
 تحسب واجهة الرفع الإدارية بصمة الملف، وتتحقق من بياناته الوصفية، وتحفظ بايتاته، وتنشئ سجل بناء. تستخدم CLI رمز وصول إداريًا؛ ولا يستطيع مفتاح API الخاص بجهاز نشر بناء. إذا قدّم المرسل توقيعًا، يحفظه الخادم المستضاف من دون فحصه بمفتاح التطبيق العام؛ ويتحقق منه التطبيق المثبت قبل التفعيل.
@@ -84,40 +84,40 @@ sequenceDiagram
 ```mermaid
 sequenceDiagram
     autonumber
-    participant APP as Your app code
+    participant APP as شيفرة تطبيقك
     participant SDK as native-update SDK
-    participant BE as Backend API
-    participant OS as Object store
-    participant FS as Local filesystem
+    participant BE as واجهة API للخادم
+    participant OS as مخزن الملفات
+    participant FS as ملفات الجهاز
 
-    Note over APP,FS: First launch on installed binary
+    Note over APP,FS: أول تشغيل بعد التثبيت
     APP->>SDK: NativeUpdate.initialize({...})
-    SDK->>FS: Read previously-staged bundle?
-    FS-->>SDK: None (first run)
+    SDK->>FS: هل توجد حزمة مجهّزة سابقًا؟
+    FS-->>SDK: لا (أول مرة)
     APP->>SDK: NativeUpdate.notifyAppReady()
     APP->>SDK: NativeUpdate.checkForUpdate()
     SDK->>BE: GET {serverUrl}/v1/updates/check<br/>{X-API-Key, X-Device-ID, X-Current-Version}
     BE-->>SDK: {available, version, bundleId,<br/>downloadUrl, checksum, signature, ...}
-    SDK-->>APP: Update metadata
+    SDK-->>APP: بيانات التحديث
     APP->>SDK: NativeUpdate.downloadUpdate()
     SDK->>BE: GET <signed downloadUrl>
-    BE->>OS: Read stored bundle
-    OS-->>BE: Bundle ZIP bytes
-    BE-->>SDK: Bundle ZIP bytes (streamed)
-    SDK->>SDK: SHA-256 check (rejects on mismatch)
-    SDK->>SDK: RSA-SHA256 verify when required<br/>against the app's trusted public key
-    SDK->>FS: Verify and store bundle as READY
+    BE->>OS: قراءة الحزمة المخزّنة
+    OS-->>BE: ملف ZIP للحزمة
+    BE-->>SDK: ملف ZIP للحزمة (بثًّا)
+    SDK->>SDK: فحص SHA-256 (يُرفض عند الاختلاف)
+    SDK->>SDK: تحقق RSA-SHA256 عند اشتراطه<br/>بالمفتاح العام الموثوق في التطبيق
+    SDK->>FS: تحقق وحفظ الحزمة بحالة READY
     SDK->>BE: POST /api/v1/analytics/download<br/>{status: complete}
-    SDK-->>APP: Verified bundle
+    SDK-->>APP: حزمة تم التحقق منها
     APP->>SDK: NativeUpdate.set({...bundle, applyOn: 'next-start'})
-    SDK->>FS: Mark bundle for next cold start
-    Note over APP,FS: App process ends; user starts it again
+    SDK->>FS: تحديد الحزمة للتشغيل التالي
+    Note over APP,FS: يُغلق التطبيق ثم يُفتح من جديد
     APP->>SDK: NativeUpdate.initialize({...})
-    SDK->>FS: Read pending bundle path
+    SDK->>FS: قراءة مسار الحزمة المنتظرة
     FS-->>SDK: /bundles/1.4.0/
-    SDK->>FS: Load staged WebView root<br/>from /bundles/1.4.0/
+    SDK->>FS: تحميل WebView من<br/>/bundles/1.4.0/
     APP->>SDK: NativeUpdate.notifyAppReady()
-    SDK->>FS: Flip 1.4.0 from `pending` to `verified`
+    SDK->>FS: نقل 1.4.0 من `pending` إلى `verified`
     SDK->>BE: POST /api/v1/analytics/install<br/>{status: complete}
 ```
 
@@ -129,34 +129,34 @@ sequenceDiagram
 
 ```mermaid
 flowchart TB
-    subgraph TRUSTED[Your control]
-        DEV[Developer machine]
-        CI[CI runner<br/>+ secret manager]
-        BE[Backend server]
-        DB[Database]
+    subgraph TRUSTED[تحت سيطرتك]
+        DEV[جهاز المطوّر]
+        CI[مشغّل CI<br/>+ مدير الأسرار]
+        BE[الخادم]
+        DB[قاعدة البيانات]
     end
 
-    subgraph SEMI[Operated by you, exposed to attackers]
-        OS[Object store]
+    subgraph SEMI[تديره أنت، ومعرّض للمهاجمين]
+        OS[مخزن الملفات]
     end
 
-    subgraph DEVICE[End-user device]
-        APP[Your app's WebView]
-        NATIVE[Capacitor native layer]
+    subgraph DEVICE[جهاز المستخدم]
+        APP[WebView في تطبيقك]
+        NATIVE[طبقة Capacitor الأصلية]
     end
 
-    subgraph HOSTILE[Hostile environment]
-        NET[Network<br/>ISP, WiFi, captive portals]
+    subgraph HOSTILE[بيئة غير موثوقة]
+        NET[الشبكة<br/>المزوّد وWi-Fi وبوابات الدخول]
     end
 
-    DEV -->|push code| CI
-    CI -->|signed bundle + .sig| BE
-    BE -->|metadata write| DB
-    BE -->|store bytes| OS
-    BE -->|API contract| NET
-    OS -->|bundle bytes via signed URL| NET
-    NET -->|HTTPS-secured payloads| APP
-    APP -->|bridge calls| NATIVE
+    DEV -->|رفع الشيفرة| CI
+    CI -->|حزمة موقّعة + .sig| BE
+    BE -->|كتابة البيانات الوصفية| DB
+    BE -->|حفظ الملف| OS
+    BE -->|عقد API| NET
+    OS -->|الحزمة عبر رابط موقّع| NET
+    NET -->|بيانات محمية عبر HTTPS| APP
+    APP -->|استدعاءات الجسر| NATIVE
 ```
 
 ملفات FilesHub العامة قابلة للقراءة مباشرةً عند كشف روابطها. يحمي مسار الخادم الموقّع التنزيل المعتاد، بينما يتيح توقيع الحزمة للجهاز رفض البايتات المعدلة. لا يجعل أي منهما رابط الملف العام خاصًا.

@@ -9063,7 +9063,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"mermaid@npm:>=11.6.0":
+"mermaid@npm:>=11.6.0, mermaid@npm:^13.0.0":
   version: 13.0.0
   resolution: "mermaid@npm:13.0.0"
   dependencies:
@@ -9860,6 +9860,7 @@ __metadata:
     "@types/node": "npm:^26.6.12"
     "@types/react": "npm:^19.3.4"
     clsx: "npm:^2.1.1"
+    mermaid: "npm:^13.0.0"
     prism-react-renderer: "npm:^2.4.1"
     react: "npm:^19.3.1"
     react-dom: "npm:^19.3.1"

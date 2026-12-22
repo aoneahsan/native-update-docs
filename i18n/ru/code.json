@@ -3,10 +3,10 @@
     "message": "Получить Native Update"
   },
   "apps.description": {
-    "message": "Все места, где выходит Native Update: плагин Capacitor и SDK для React Native в npm, SDK для Flutter на pub.dev, панель управления для релизов и эта документация."
+    "message": "Все места, где выходит Native Update: плагин Capacitor и SDK для React Native в npm, SDK для Flutter на pub.dev, SDK для Swift на GitHub, панель управления и эта документация."
   },
   "apps.lead": {
-    "message": "SDK для вашего стека попадает в приложение из npm или pub.dev, релизы выпускаются из панели управления, а эта документация объясняет и то и другое."
+    "message": "Добавьте SDK для своего стека привычным менеджером пакетов, выпускайте релизы из панели управления, а о том и другом читайте в этой документации."
   },
   "apps.npm.text": {
     "message": "Плагин Capacitor: подписанные OTA-обновления, обновления через Google Play и запросы оценки в вашем приложении."
@@ -34,6 +34,15 @@
   },
   "apps.react-native.cta": {
     "message": "Открыть в npm"
+  },
+  "apps.swift.name": {
+    "message": "SDK для Swift"
+  },
+  "apps.swift.text": {
+    "message": "Для приложений на Swift и SwiftUI с iOS 16 и новее: изображения, конфигурация и другие файлы, которые читает приложение, обновляются через OTA, но не код. Добавляется в Xcode через Swift Package Manager."
+  },
+  "apps.swift.cta": {
+    "message": "Открыть на GitHub"
   },
   "apps.web.name": {
     "message": "Панель управления"

@@ -61,18 +61,18 @@ native شرط پوری نہ ہو تو [`canRequestReview()`](./methods.md#canreq
 
 ```mermaid
 sequenceDiagram
-    participant App as Your Capacitor app
+    participant App as آپ کی Capacitor ایپ
     participant SDK as native-update SDK
     participant Plat as Play / iOS
-    Note over App: User completes a positive flow
+    Note over App: صارف ایک عام مرحلہ مکمل کرتا ہے
     App->>SDK: canRequestReview()
-    alt All gates passed
+    alt تمام شرطیں پوری
         SDK-->>App: { allowed: true, canRequest: true }
         App->>SDK: requestReview()
-        SDK->>Plat: launch native prompt
-        Plat-->>SDK: opaque "OK" (no display signal)
+        SDK->>Plat: نیٹو ریویو ونڈو کھولتا ہے
+        Plat-->>SDK: صرف "OK" (دکھائی دی یا نہیں، معلوم نہیں)
         SDK-->>App: { shown: true, displayed: true }
-    else Throttled
+    else ابھی حد لاگو ہے
         SDK-->>App: { allowed: false, canRequest: false, reason: 'minimumDaysSinceInstall' }
     end
 ```

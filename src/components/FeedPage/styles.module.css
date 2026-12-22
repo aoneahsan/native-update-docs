@@ -112,6 +112,7 @@
 }
 
 @media (pointer: coarse) {
+  .url,
   .postTitle a {
     display: inline-flex;
     align-items: center;

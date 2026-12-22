@@ -47,12 +47,12 @@ Capacitor استعمال نہیں کرتے؟ یہی اکاؤنٹ، پلان او
 
 ```mermaid
 flowchart LR
-    A[Your Capacitor app] -- check --> B[Update server]
-    B -- bundle URL --> A
-    A -- download + verify signature --> A
-    A -- reload web view --> A
-    C[CLI: bundle / sign / publish] --> B
-    D[Dashboard] --> B
+    A[آپ کی Capacitor ایپ] -- جانچ --> B[اپ ڈیٹ سرور]
+    B -- بنڈل کا URL --> A
+    A -- ڈاؤن لوڈ + دستخط کی جانچ --> A
+    A -- web view دوبارہ لوڈ --> A
+    C[CLI: بنڈل / دستخط / اشاعت] --> B
+    D[ڈیش بورڈ] --> B
 ```
 
 1. CLI تیار ویب ایپ (`dist/`، `build/` وغیرہ) سے بنڈل بناتا، development کی غیر ضروری فائلیں ہٹاتا، آپ کی نجی کلید سے دستخط کرکے اپ لوڈ کرتا ہے۔

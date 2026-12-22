@@ -3,7 +3,6 @@
 .list { display: grid; gap: 0.25rem 2rem; margin: 0; padding: 0; list-style: none; }
 .list a { display: inline-flex; align-items: center; min-height: 2.75rem; }
 
-@media (min-width: 48rem) {
-  .list { grid-template-columns: 1fr 1fr; }
-  .list a { min-height: 2rem; }
-}
+@media (min-width: 48rem) { .list { grid-template-columns: 1fr 1fr; } }
+/* Tighter rows for a mouse only: a tablet is this wide and still needs 44 px. */
+@media (min-width: 48rem) and (pointer: fine) { .list a { min-height: 2rem; } }

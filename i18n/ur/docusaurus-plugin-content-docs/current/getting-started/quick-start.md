@@ -20,19 +20,19 @@ last_update:
 
 ```mermaid
 sequenceDiagram
-    participant App as Your Capacitor app
+    participant App as آپ کی Capacitor ایپ
     participant SDK as native-update SDK
-    participant Server as Update server
-    Note over App,SDK: App boot
+    participant Server as اپ ڈیٹ سرور
+    Note over App,SDK: ایپ شروع ہوتی ہے
     App->>SDK: initialize(config)
     SDK->>Server: GET /v1/updates/check
     Server-->>SDK: { version, url, checksum, signature }
     SDK->>Server: GET <bundle url>
     Server-->>SDK: bundle.zip
-    SDK->>SDK: verify checksum + signature
-    SDK->>App: emit 'updateStateChanged'
+    SDK->>SDK: چیک سم اور دستخط کی جانچ
+    SDK->>App: 'updateStateChanged' بھیجتا ہے
     App->>SDK: applyUpdate(bundleId)
-    App->>SDK: notifyAppReady() after the new bundle boots
+    App->>SDK: نیا بنڈل شروع ہونے پر notifyAppReady()
 ```
 
 ## مرحلہ 1 — پلگ اِن کی ترتیب (تقریباً 30 سیکنڈ)

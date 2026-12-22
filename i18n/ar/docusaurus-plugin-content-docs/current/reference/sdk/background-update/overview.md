@@ -47,15 +47,15 @@ last_update:
 
 ```mermaid
 flowchart TD
-    A[OS fires scheduled task] --> B{Network OK?}
-    B -- No --> Z[Skip — re-schedule]
-    B -- Yes --> C{Battery OK?}
-    C -- No --> Z
-    C -- Yes --> D[Check available updates<br/>per updateTypes]
-    D --> E{Update found?}
-    E -- No --> F[Update lastCheckTime, exit]
-    E -- Yes --> G[Emit background update result<br/>and notification if configured]
-    G --> H[App decides when to download<br/>and apply in the foreground]
+    A[النظام يشغّل المهمة المجدولة] --> B{هل الشبكة مناسبة؟}
+    B -- لا --> Z[تخطٍّ، ثم جدولة جديدة]
+    B -- نعم --> C{هل البطارية كافية؟}
+    C -- لا --> Z
+    C -- نعم --> D[البحث عن التحديثات<br/>حسب updateTypes]
+    D --> E{هل وُجد تحديث؟}
+    E -- لا --> F[تحديث lastCheckTime ثم الخروج]
+    E -- نعم --> G[إرسال نتيجة الفحص<br/>وإشعار إن كان مفعّلًا]
+    G --> H[يقرر التطبيق متى ينزّل<br/>ويطبّق وهو مفتوح]
 ```
 
 معنى قيود النظام:

@@ -47,15 +47,15 @@ Quando o sistema executa a tarefa agendada, o SDK segue esta sequência:
 
 ```mermaid
 flowchart TD
-    A[OS fires scheduled task] --> B{Network OK?}
-    B -- No --> Z[Skip — re-schedule]
-    B -- Yes --> C{Battery OK?}
-    C -- No --> Z
-    C -- Yes --> D[Check available updates<br/>per updateTypes]
-    D --> E{Update found?}
-    E -- No --> F[Update lastCheckTime, exit]
-    E -- Yes --> G[Emit background update result<br/>and notification if configured]
-    G --> H[App decides when to download<br/>and apply in the foreground]
+    A[O sistema dispara a tarefa agendada] --> B{Rede disponível?}
+    B -- Não --> Z[Pula e agenda de novo]
+    B -- Sim --> C{Bateria suficiente?}
+    C -- Não --> Z
+    C -- Sim --> D[Procura atualizações<br/>conforme updateTypes]
+    D --> E{Há atualização?}
+    E -- Não --> F[Atualiza lastCheckTime e sai]
+    E -- Sim --> G[Emite o resultado<br/>e a notificação, se configurada]
+    G --> H[O aplicativo decide quando baixar<br/>e aplicar em primeiro plano]
 ```
 
 Efeitos das restrições do sistema:

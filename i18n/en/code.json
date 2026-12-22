@@ -727,10 +727,10 @@
     "message": "Get Native Update"
   },
   "apps.description": {
-    "message": "Every place Native Update is released: the Capacitor plugin and React Native SDK on npm, the Flutter SDK on pub.dev, the dashboard and these docs."
+    "message": "Every place Native Update is released: the Capacitor plugin and React Native SDK on npm, the Flutter SDK on pub.dev, the Swift SDK on GitHub, the dashboard and these docs."
   },
   "apps.lead": {
-    "message": "The SDK for your stack goes into your app from npm or pub.dev, releases go out from the dashboard, and these docs cover both."
+    "message": "Add the SDK for your stack with the package manager you already use, send releases from the dashboard, and read these docs for both."
   },
   "apps.npm.text": {
     "message": "The Capacitor plugin: signed over-the-air updates, Play in-app updates and in-app review in your app."
@@ -758,6 +758,15 @@
   },
   "apps.react-native.cta": {
     "message": "View on npm"
+  },
+  "apps.swift.name": {
+    "message": "Swift SDK"
+  },
+  "apps.swift.text": {
+    "message": "For Swift and SwiftUI apps on iOS 16 or later: images, config and the other files your app reads update over the air, never code. Add it in Xcode with Swift Package Manager."
+  },
+  "apps.swift.cta": {
+    "message": "View on GitHub"
   },
   "apps.web.name": {
     "message": "Dashboard"

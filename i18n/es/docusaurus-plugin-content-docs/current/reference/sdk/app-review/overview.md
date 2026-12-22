@@ -58,18 +58,18 @@ Puede cambiar estos valores en la [configuración](./config.md):
 
 ```mermaid
 sequenceDiagram
-    participant App as Your Capacitor app
-    participant SDK as native-update SDK
+    participant App as Su aplicación Capacitor
+    participant SDK as SDK native-update
     participant Plat as Play / iOS
-    Note over App: La persona completa un hito neutral
+    Note over App: La persona completa un paso neutro
     App->>SDK: canRequestReview()
-    alt All gates passed
+    alt Se cumplen todas las condiciones
         SDK-->>App: { allowed: true, canRequest: true }
         App->>SDK: requestReview()
-        SDK->>Plat: launch native prompt
-        Plat-->>SDK: opaque "OK" (no display signal)
+        SDK->>Plat: abre la ventana nativa
+        Plat-->>SDK: solo "OK" (sin indicar si se mostró)
         SDK-->>App: { shown: true, displayed: true }
-    else Throttled
+    else Límite de frecuencia activo
         SDK-->>App: { allowed: false, canRequest: false, reason: 'minimumDaysSinceInstall' }
     end
 ```

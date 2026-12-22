@@ -36,13 +36,13 @@ Use esta página para entender o funcionamento. Consulte as páginas relacionada
 
 ```mermaid
 stateDiagram-v2
-    [*] --> Active: bundle shipped with the binary
-    Active --> Downloading: downloadUpdate() after an update check
-    Downloading --> Ready: checksum + signature verify
-    Downloading --> Failed: verification or network error
-    Ready --> Active: applyUpdate() or a staged next cold start
-    Active --> Active: notifyAppReady() locks in the new bundle
-    Active --> [*]: reset() rolls back to the original
+    [*] --> Active: bundle que veio com o aplicativo
+    Active --> Downloading: downloadUpdate() após a verificação
+    Downloading --> Ready: checksum e assinatura conferidos
+    Downloading --> Failed: erro de verificação ou de rede
+    Ready --> Active: applyUpdate() ou a próxima inicialização
+    Active --> Active: notifyAppReady() confirma o novo bundle
+    Active --> [*]: reset() volta ao bundle original
 ```
 
 Cada pacote no dispositivo está em um de cinco estados (definições na página de [Enums](./enums.md#bundlestatus)). Os métodos consultam o estado atual, avançam o processo ou revertem uma atualização.

@@ -61,18 +61,18 @@ last_update:
 
 ```mermaid
 sequenceDiagram
-    participant App as Your Capacitor app
-    participant SDK as native-update SDK
+    participant App as Ваше приложение на Capacitor
+    participant SDK as SDK native-update
     participant Plat as Play / iOS
-    Note over App: User completes a positive flow
+    Note over App: Пользователь прошёл обычный этап
     App->>SDK: canRequestReview()
-    alt All gates passed
+    alt Все условия выполнены
         SDK-->>App: { allowed: true, canRequest: true }
         App->>SDK: requestReview()
-        SDK->>Plat: launch native prompt
-        Plat-->>SDK: opaque "OK" (no display signal)
+        SDK->>Plat: открывает системное окно оценки
+        Plat-->>SDK: только «OK» (показано ли окно, неизвестно)
         SDK-->>App: { shown: true, displayed: true }
-    else Throttled
+    else Действует ограничение частоты
         SDK-->>App: { allowed: false, canRequest: false, reason: 'minimumDaysSinceInstall' }
     end
 ```

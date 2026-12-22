@@ -20,19 +20,19 @@ Você concluiu a [Instalação](./installation.md) e tem um projeto Capacitor 9 
 
 ```mermaid
 sequenceDiagram
-    participant App as Your Capacitor app
-    participant SDK as native-update SDK
-    participant Server as Update server
-    Note over App,SDK: App boot
+    participant App as Seu aplicativo Capacitor
+    participant SDK as SDK native-update
+    participant Server as Servidor de atualizações
+    Note over App,SDK: O aplicativo inicia
     App->>SDK: initialize(config)
     SDK->>Server: GET /v1/updates/check
     Server-->>SDK: { version, url, checksum, signature }
     SDK->>Server: GET <bundle url>
     Server-->>SDK: bundle.zip
-    SDK->>SDK: verify checksum + signature
-    SDK->>App: emit 'updateStateChanged'
+    SDK->>SDK: verifica o checksum e a assinatura
+    SDK->>App: emite 'updateStateChanged'
     App->>SDK: applyUpdate(bundleId)
-    App->>SDK: notifyAppReady() after the new bundle boots
+    App->>SDK: notifyAppReady() depois que o novo bundle inicia
 ```
 
 ## Etapa 1 — Configure o plugin (`~30 s`)

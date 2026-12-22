@@ -69,7 +69,7 @@ sequenceDiagram
     OS-->>BE: Storage URL + ID
     BE->>DB: INSERT build row<br/>(version, channel, storage_path,<br/>checksum, signature, is_active)
     DB-->>BE: build_id
-    BE-->>CI: Upload job accepted; CLI waits for result
+    BE-->>CI: Upload job accepted, CLI waits for result
     Note over DASH: Operator opens dashboard
     DASH->>BE: GET /api/dashboard/apps/{id}/builds
     BE->>DB: SELECT builds WHERE app_id = ?
@@ -115,7 +115,7 @@ sequenceDiagram
     SDK-->>APP: Verified bundle
     APP->>SDK: NativeUpdate.set({...bundle, applyOn: 'next-start'})
     SDK->>FS: Mark bundle for next cold start
-    Note over APP,FS: App process ends; user starts it again
+    Note over APP,FS: App process ends, user starts it again
     APP->>SDK: NativeUpdate.initialize({...})
     SDK->>FS: Read pending bundle path
     FS-->>SDK: /bundles/1.4.0/

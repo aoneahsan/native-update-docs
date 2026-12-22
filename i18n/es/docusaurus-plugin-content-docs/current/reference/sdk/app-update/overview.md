@@ -65,26 +65,28 @@ Configure la prioridad durante la publicación en Play Console o mediante la [AP
 
 ```mermaid
 sequenceDiagram
-    participant App as Your Capacitor app
-    participant SDK as native-update SDK
+    participant App as Su aplicación Capacitor
+    participant SDK as SDK native-update
     participant Store as Play Store / App Store
+
     App->>SDK: getAppUpdateInfo()
-    SDK->>Store: Play Core / iTunes lookup
+    SDK->>Store: consulta a Play Core / iTunes
     Store-->>SDK: AppUpdateInfo
     SDK-->>App: AppUpdateInfo
-    alt Critical (Android, immediate allowed)
+
+    alt Android, actualización inmediata permitida
         App->>SDK: performImmediateUpdate()
-        SDK->>Store: launch blocking update
-        Store-->>App: app reinstalled, relaunched
-    else Non-critical (Android, flexible)
+        SDK->>Store: abre la actualización a pantalla completa
+        Store-->>App: Play gestiona la instalación
+    else No crítica (Android, flexible)
         App->>SDK: startFlexibleUpdate()
-        SDK->>Store: download in background
-        SDK-->>App: appUpdateProgress events
-        Store-->>SDK: appUpdateReady event
+        SDK->>Store: descarga en segundo plano
+        SDK-->>App: eventos appUpdateProgress
+        Store-->>SDK: evento appUpdateReady
         App->>SDK: completeFlexibleUpdate()
-    else iOS or fallback
+    else iOS o alternativa
         App->>SDK: openAppStore()
-        SDK->>Store: deep link
+        SDK->>Store: enlace directo a la tienda
     end
 ```
 

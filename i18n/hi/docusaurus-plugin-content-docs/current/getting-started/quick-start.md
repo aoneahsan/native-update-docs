@@ -20,19 +20,19 @@ last_update:
 
 ```mermaid
 sequenceDiagram
-    participant App as Your Capacitor app
+    participant App as आपका Capacitor ऐप
     participant SDK as native-update SDK
-    participant Server as Update server
-    Note over App,SDK: App boot
+    participant Server as अपडेट सर्वर
+    Note over App,SDK: ऐप शुरू होता है
     App->>SDK: initialize(config)
     SDK->>Server: GET /v1/updates/check
     Server-->>SDK: { version, url, checksum, signature }
     SDK->>Server: GET <bundle url>
     Server-->>SDK: bundle.zip
-    SDK->>SDK: verify checksum + signature
-    SDK->>App: emit 'updateStateChanged'
+    SDK->>SDK: चेकसम और हस्ताक्षर की जाँच
+    SDK->>App: 'updateStateChanged' भेजता है
     App->>SDK: applyUpdate(bundleId)
-    App->>SDK: notifyAppReady() after the new bundle boots
+    App->>SDK: नया बंडल शुरू होने पर notifyAppReady()
 ```
 
 ## चरण 1 — प्लगइन कॉन्फ़िगर करें (`~30 sec`)

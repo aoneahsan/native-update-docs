@@ -17,18 +17,18 @@ const FREE = {'@type': 'Offer', price: '0', priceCurrency: 'USD'} as const;
 const APP_IMAGE = 'https://nativeupdate.aoneahsan.com/og-image.png';
 
 /**
- * One released surface as the schema type it is. A new platform id fails the typecheck here until it has one. Both SDKs
- * run on Android and iOS; the framework pages say what each can update on which.
+ * One released surface as the schema type it is. A new platform id fails the typecheck here until it has one. The
+ * Flutter and React Native SDKs run on Android and iOS, the Swift SDK on iOS; the framework pages say what each can update on which.
  */
 function surfaceSchema(platform: Platform, description: string): Record<string, unknown> {
   const credit = {image: APP_IMAGE, author: {'@id': PERSON_ID}, publisher: {'@id': ZAIONS_ID}};
-  const sdk = (name: string): Record<string, unknown> => ({
+  const sdk = (name: string, operatingSystem = 'Android, iOS'): Record<string, unknown> => ({
     '@type': 'SoftwareApplication',
     name,
     url: platform.href,
     description,
     applicationCategory: 'DeveloperApplication',
-    operatingSystem: 'Android, iOS',
+    operatingSystem,
     offers: FREE,
     ...credit,
   });
@@ -49,6 +49,8 @@ function surfaceSchema(platform: Platform, description: string): Record<string, 
       return sdk('native_update');
     case 'react-native':
       return sdk('native-update-react-native');
+    case 'swift':
+      return sdk('NativeUpdateSDK', 'iOS');
     case 'web':
       return {'@type': 'WebApplication', name: 'Native Update', url: `${platform.href}/`, description, applicationCategory: 'DeveloperApplication', ...credit};
     case 'docs':
@@ -63,8 +65,8 @@ function surfaceSchema(platform: Platform, description: string): Record<string, 
 /** `/apps` — "Get {Product}": every released surface, from `src/data/platforms.ts`, with one schema entry each. */
 export default function Apps(): ReactNode {
   const title = translate({id: 'apps.title', message: 'Get Native Update'});
-  const description = translate({id: 'apps.description', message: 'Every place Native Update is released: the Capacitor plugin and React Native SDK on npm, the Flutter SDK on pub.dev, the dashboard and these docs.'});
-  const lead = translate({id: 'apps.lead', message: 'The SDK for your stack goes into your app from npm or pub.dev, releases go out from the dashboard, and these docs cover both.'});
+  const description = translate({id: 'apps.description', message: 'Every place Native Update is released: the Capacitor plugin and React Native SDK on npm, the Flutter SDK on pub.dev, the Swift SDK on GitHub, the dashboard and these docs.'});
+  const lead = translate({id: 'apps.lead', message: 'Add the SDK for your stack with the package manager you already use, send releases from the dashboard, and read these docs for both.'});
   const copy = platformCopy();
   const pageUrl = useBaseUrl('/apps/', {absolute: true});
   const schema = {

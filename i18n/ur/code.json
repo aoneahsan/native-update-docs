@@ -3,10 +3,10 @@
     "message": "Native Update حاصل کریں"
   },
   "apps.description": {
-    "message": "ہر وہ جگہ جہاں Native Update شائع ہوتا ہے: npm پر Capacitor پلگ اِن اور React Native SDK، pub.dev پر Flutter SDK، ریلیزز کے لیے ڈیش بورڈ، اور یہ دستاویزات۔"
+    "message": "ہر وہ جگہ جہاں Native Update شائع ہوتا ہے: npm پر Capacitor پلگ اِن اور React Native SDK، pub.dev پر Flutter SDK، GitHub پر Swift SDK، ڈیش بورڈ، اور یہ دستاویزات۔"
   },
   "apps.lead": {
-    "message": "آپ کے فریم ورک کا SDK npm یا pub.dev سے آپ کی ایپ میں آتا ہے، ریلیزز ڈیش بورڈ سے جاتی ہیں، اور یہ دستاویزات دونوں کی رہنمائی کرتی ہیں۔"
+    "message": "اپنے فریم ورک کا SDK اسی پیکیج مینیجر سے شامل کریں جو آپ پہلے سے استعمال کرتے ہیں، ریلیزز ڈیش بورڈ سے بھیجیں، اور دونوں کے بارے میں ان دستاویزات میں پڑھیں۔"
   },
   "apps.npm.text": {
     "message": "Capacitor پلگ اِن: آپ کی ایپ میں دستخط شدہ OTA اپ ڈیٹس، Play کے اندر اپ ڈیٹس اور جائزے کی سہولت۔"
@@ -34,6 +34,15 @@
   },
   "apps.react-native.cta": {
     "message": "npm پر دیکھیں"
+  },
+  "apps.swift.name": {
+    "message": "Swift SDK"
+  },
+  "apps.swift.text": {
+    "message": "iOS 16 یا اس کے بعد کی Swift اور SwiftUI ایپس کے لیے: تصاویر، کنفیگریشن اور وہ دوسری فائلیں جو آپ کی ایپ پڑھتی ہے OTA سے اپ ڈیٹ ہوتی ہیں، کوڈ کبھی نہیں۔ اسے Xcode میں Swift Package Manager سے شامل کریں۔"
+  },
+  "apps.swift.cta": {
+    "message": "GitHub پر دیکھیں"
   },
   "apps.web.name": {
     "message": "ڈیش بورڈ"
