@@ -37,7 +37,7 @@ Public Docusaurus documentation for the `native-update` Capacitor plugin. This i
 - Do not put secrets in this public repository.
 - `plugins/diagram-gate.ts` fails the build on a Mermaid block that does not parse or still holds English words in a translation (`;` ends a Mermaid statement: never write one inside a label).
 
-**Last updated:** 2026-12-22: 5.2.3 docs live, every diagram drawn in ten languages, the Swift SDK on `/apps`.
+**Last updated:** 2026-12-22: 5.2.4 docs live, every diagram drawn in ten languages, the Swift SDK on `/apps`.
 
 ## Stop-work Git gate
 
