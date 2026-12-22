@@ -95,26 +95,24 @@ function HomepageHeader(): ReactNode {
 /** What the product does and what each stack can update, with the links a first-time reader wants. */
 function Introduction(): ReactNode {
   return (
-    <section className={styles.section}>
-      <div className={clsx('container', styles.prose)}>
-        <Heading as="h2" id="what-native-update-does">{translate({id: 'home.intro.title', message: 'What Native Update does'})}</Heading>
-        <p>{translate({id: 'home.intro.what', message: 'Native Update changes an app that is already on people’s phones. You publish a signed release. The app downloads it, checks the signature with a key you built in, and runs it the next time it opens. No store review sits in between, as long as the change is one the store rules let you deliver this way.'})}</p>
-        <p>{translate({id: 'home.intro.stacks', message: 'What can travel depends on your stack. A Capacitor app replaces its whole web bundle, and a React Native app its JavaScript. Flutter and native Android or iOS apps replace the files they read, such as images, configuration and text. New native code always ships through the store, and each guide here says where that line is.'})}</p>
-        <p>{translate({id: 'home.intro.service', message: 'The same package can ask for a store update or a review, and look for a release while the app is closed. Run it against our hosted service, with its dashboard, channels and rollouts, or against your own server that follows the documented API.'})}</p>
-        <p>
-          <Translate
-            id="home.intro.links"
-            values={{
-              home: <Link href={SITE}><Translate id="home.intro.links.home">product site</Translate></Link>,
-              plans: <Link href={`${SITE}/pricing`}><Translate id="home.intro.links.plans">plans page</Translate></Link>,
-              apps: <Link href={`${SITE}/apps`}><Translate id="home.intro.links.apps">download page</Translate></Link>,
-            }}
-          >
-            {'The {home} shows the dashboard at work, the {plans} lists limits and prices, and the {apps} has every SDK in one place. These docs cover version 5.'}
-          </Translate>
-        </p>
-      </div>
-    </section>
+    <div className={styles.prose}>
+      <Heading as="h2" id="what-native-update-does">{translate({id: 'home.intro.title', message: 'What Native Update does'})}</Heading>
+      <p>{translate({id: 'home.intro.what', message: 'Native Update changes an app that is already on people’s phones. You publish a signed release. The app downloads it, checks the signature with a key you built in, and runs it the next time it opens. No store review sits in between, as long as the change is one the store rules let you deliver this way.'})}</p>
+      <p>{translate({id: 'home.intro.stacks', message: 'What can travel depends on your stack. A Capacitor app replaces its whole web bundle, and a React Native app its JavaScript. Flutter and native Android or iOS apps replace the files they read, such as images, configuration and text. New native code always ships through the store, and each guide here says where that line is.'})}</p>
+      <p>{translate({id: 'home.intro.service', message: 'The same package can ask for a store update or a review, and look for a release while the app is closed. Run it against our hosted service, with its dashboard, channels and rollouts, or against your own server that follows the documented API.'})}</p>
+      <p>
+        <Translate
+          id="home.intro.links"
+          values={{
+            home: <Link href={SITE}><Translate id="home.intro.links.home">product site</Translate></Link>,
+            plans: <Link href={`${SITE}/pricing`}><Translate id="home.intro.links.plans">plans page</Translate></Link>,
+            apps: <Link href={`${SITE}/apps`}><Translate id="home.intro.links.apps">download page</Translate></Link>,
+          }}
+        >
+          {'The {home} shows the dashboard at work, the {plans} lists limits and prices, and the {apps} has every SDK in one place. These docs cover version 5.'}
+        </Translate>
+      </p>
+    </div>
   );
 }
 
@@ -145,19 +143,25 @@ function guides(): Entry[] {
   ];
 }
 
-function StartAndGuides(): ReactNode {
+/** What the product does, with the first five steps beside it from 997 px and under it on a phone. */
+function IntroductionAndGuides(): ReactNode {
   return (
     <section className={styles.section}>
       <div className="container">
-        <Heading as="h2" id="start-here">{translate({id: 'home.start.title', message: 'Start here'})}</Heading>
-        <ol className={styles.steps}>
-          {startSteps().map((step) => (
-            <li key={step.to}>
-              <Link to={step.to}>{step.title}</Link>
-              <p>{step.body}</p>
-            </li>
-          ))}
-        </ol>
+        <div className={styles.lead}>
+          <Introduction />
+          <div>
+            <Heading as="h2" id="start-here">{translate({id: 'home.start.title', message: 'Start here'})}</Heading>
+            <ol className={styles.steps}>
+              {startSteps().map((step) => (
+                <li key={step.to}>
+                  <Link to={step.to}>{step.title}</Link>
+                  <p>{step.body}</p>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </div>
         <Heading as="h2" id="popular-guides" className={styles.gap}>{translate({id: 'home.guides.title', message: 'Popular guides'})}</Heading>
         <ul className={styles.guides}>
           {guides().map((guide) => (
@@ -198,7 +202,7 @@ function Questions(): ReactNode {
       <Head>
         <script type="application/ld+json">{JSON.stringify(schema).replace(/</g, '\\u003c')}</script>
       </Head>
-      <div className={clsx('container', styles.prose)}>
+      <div className={clsx('container', styles.prose, styles.faq)}>
         <Heading as="h2" id="questions-people-ask">{translate({id: 'home.faq.title', message: 'Questions people ask first'})}</Heading>
         {faq.map(({ q, a }, index) => (
           <div key={q}>
@@ -263,8 +267,7 @@ export default function Home(): ReactNode {
     >
       <HomepageHeader />
       <main>
-        <Introduction />
-        <StartAndGuides />
+        <IntroductionAndGuides />
         <SetupSections />
         <FreeLimits />
         <HomepageFeatures />

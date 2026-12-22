@@ -73,12 +73,6 @@
   font-weight: 600;
 }
 
-@media (min-width: 997px) {
-  .heroBanner {
-    padding: 5rem 1rem 4rem;
-  }
-}
-
 /* Hero "get it" row: the install command and every other surface, small, above the fold (2026-11-20). */
 .also { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: .4rem 1rem; margin: 1.25rem 0 0; position: relative; }
 .also a { color: inherit; text-decoration: underline; min-height: 2.75rem; display: inline-flex; align-items: center; }
@@ -87,12 +81,19 @@
   padding: 2rem 0;
 }
 
-.prose {
-  max-width: 50rem;
+/* The column keeps the page's width and left edge; only the words keep the reading measure. A max-width here never
+   applied: Infima's .container sets its own. */
+.prose p {
+  max-inline-size: var(--nu-measure);
 }
 
 .gap {
   margin-top: 2.5rem;
+}
+
+.pairs {
+  display: grid;
+  row-gap: 2.5rem;
 }
 
 .steps {
@@ -118,6 +119,7 @@
 
 .steps p,
 .guides p {
+  max-inline-size: var(--nu-measure);
   margin: 0.125rem 0 0;
   color: var(--ifm-color-emphasis-800);
 }
@@ -149,6 +151,7 @@
 }
 
 .terms dd {
+  max-inline-size: var(--nu-measure);
   margin: 0.125rem 0 0;
   color: var(--ifm-color-emphasis-800);
 }
@@ -161,6 +164,28 @@
 @media (min-width: 768px) {
   .guides {
     grid-template-columns: 1fr 1fr;
+  }
+}
+@media (min-width: 997px) {
+  .heroBanner {
+    padding: 5rem 1rem 4rem;
+  }
+
+  /* Two reading columns on a wide screen: related parts sit side by side, in reading order. */
+  .lead,
+  .faq,
+  .pairs,
+  .fixes {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 4rem;
+    align-items: start;
+  }
+
+  .faq > h2,
+  .faq > .updated,
+  .pairs > .whole {
+    grid-column: 1 / -1;
   }
 }
 @media (pointer: coarse) { .steps a, .guides a { display: inline-flex; align-items: center; min-height: 2.75rem; } }
