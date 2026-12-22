@@ -30,6 +30,9 @@ SDK 在 React 加载前由原生代码启动，因此即使更新包导致应用
 
 ```kotlin
 // android/app/src/main/java/.../MainApplication.kt
+import com.aoneahsan.nativeupdate.android.NativeUpdateConfig
+import com.aoneahsan.nativeupdate.reactnative.NativeUpdateReactNative
+
 class MainApplication : Application(), ReactApplication {
   override val reactHost: ReactHost by lazy {
     getDefaultReactHost(

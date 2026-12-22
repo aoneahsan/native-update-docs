@@ -208,8 +208,8 @@
      "evidence": [
       {
        "url": "https://nativeupdate-docs.aoneahsan.com/",
-       "measured": "accessibility 93",
-       "expected": "accessibility 95"
+       "measured": "performance 87",
+       "expected": "performance 90"
       }
      ]
     },
@@ -221,7 +221,7 @@
      "evidence": [
       {
        "url": "https://nativeupdate-docs.aoneahsan.com/",
-       "measured": "TBT 312",
+       "measured": "TBT 537",
        "expected": "LCP 2.5 s, TBT 200 ms"
       }
      ]

@@ -1,0 +1,104 @@
+{
+ "project": "native-update",
+ "date": "2026-12-22",
+ "checklist": "1.0.0",
+ "runs": {
+  "docs-build": {
+   "verdict": "GATE AEO: PASS (0 open, 0 waived, 0 not run, 3 waiting on consoles)",
+   "pages": 500,
+   "of": 1200,
+   "results": [
+    {
+     "id": "AEO-01",
+     "severity": "blocker",
+     "status": "pass",
+     "count": 0
+    },
+    {
+     "id": "AEO-02",
+     "severity": "blocker",
+     "status": "pass",
+     "count": 0
+    },
+    {
+     "id": "AEO-03",
+     "severity": "major",
+     "status": "pass",
+     "count": 0
+    },
+    {
+     "id": "AEO-04",
+     "severity": "major",
+     "status": "na",
+     "why": "product only"
+    },
+    {
+     "id": "AEO-05",
+     "severity": "major",
+     "status": "pass",
+     "count": 0
+    },
+    {
+     "id": "AEO-06",
+     "severity": "major",
+     "status": "na",
+     "why": "product only"
+    },
+    {
+     "id": "AEO-07",
+     "severity": "major",
+     "status": "pass",
+     "count": 0
+    },
+    {
+     "id": "AEO-08",
+     "severity": "major",
+     "status": "pass",
+     "count": 0
+    },
+    {
+     "id": "AEO-09",
+     "severity": "major",
+     "status": "na",
+     "why": "product only"
+    },
+    {
+     "id": "AEO-10",
+     "severity": "minor",
+     "status": "pass",
+     "count": 0
+    },
+    {
+     "id": "AEO-11",
+     "severity": "minor",
+     "status": "pass",
+     "count": 0
+    },
+    {
+     "id": "AEO-12",
+     "severity": "external",
+     "status": "unmeasured",
+     "why": "needs a console, store or account"
+    },
+    {
+     "id": "AEO-13",
+     "severity": "external",
+     "status": "unmeasured",
+     "why": "needs a console, store or account"
+    },
+    {
+     "id": "AEO-14",
+     "severity": "external",
+     "status": "unmeasured",
+     "why": "needs a console, store or account"
+    },
+    {
+     "id": "AEO-15",
+     "severity": "blocker",
+     "status": "pass",
+     "count": 0
+    }
+   ]
+  }
+ }
+}

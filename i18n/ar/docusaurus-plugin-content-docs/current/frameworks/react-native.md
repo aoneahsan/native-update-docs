@@ -29,6 +29,9 @@ yarn add native-update-react-native
 
 ```kotlin
 // android/app/src/main/java/.../MainApplication.kt
+import com.aoneahsan.nativeupdate.android.NativeUpdateConfig
+import com.aoneahsan.nativeupdate.reactnative.NativeUpdateReactNative
+
 class MainApplication : Application(), ReactApplication {
   override val reactHost: ReactHost by lazy {
     getDefaultReactHost(
