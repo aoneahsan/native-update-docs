@@ -1,6 +1,6 @@
 # Packages — native-update-docs
 
-**Last Updated:** 2026-12-22 (TypeScript 7.1.2); 2026-12-20 (type packages, lockfile refresh, advisories listed below); 2026-12-11 (the five Noto script faces, finding F40); 2026-12-01 (plugin 5.0.0 docs sync and latest compatible type packages; Node 26.13.1). Internal record: excluded from the site by `exclude` in `docusaurus.config.ts`. Vulnerable transitive pins that
+**Last Updated:** 2026-12-23 (patch on `@docusaurus/theme-common`); 2026-12-22 (TypeScript 7.1.2); 2026-12-20 (type packages, lockfile refresh, advisories listed below); 2026-12-11 (the five Noto script faces, finding F40); 2026-12-01 (plugin 5.0.0 docs sync and latest compatible type packages; Node 26.13.1). Internal record: excluded from the site by `exclude` in `docusaurus.config.ts`. Vulnerable transitive pins that
 Docusaurus still carries are tracked in `../native-update/docs/PACKAGES.md`.
 
 | Package | Range | Kind |
@@ -29,6 +29,11 @@ Docusaurus still carries are tracked in `../native-update/docs/PACKAGES.md`.
 | `@types/node` | ^26.6.12 | devDependencies |
 | `@types/react` | ^19.3.4 | devDependencies |
 | `typescript` | ~7.1.2 | devDependencies |
+
+`@docusaurus/theme-common` 3.10.2 carries one patch (`.yarn/patches/`, 2026-12-23): `useCodeWordWrap` returns early when its code
+block is gone. Without it, resizing or turning a phone while the page is still starting throws `Cannot destructure property
+'scrollWidth'`. 3.10.2 is the latest version and has no fix. **Recheck** on every Docusaurus update; **remove** the patch, the
+`resolutions` line and the `patch:` range once the released hook checks for the missing block.
 
 TypeScript is on `~7.1.2`: this site uses no typescript-eslint or Capacitor CLI, the two tools the fleet TypeScript 7 pin
 protects. `yarn typecheck` passes on it.

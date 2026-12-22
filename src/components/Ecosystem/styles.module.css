@@ -82,6 +82,8 @@
 
 .page { max-width: 72rem; }
 .crumbs { display: flex; flex-wrap: wrap; gap: .4rem; margin: 0 0 1.5rem; padding: 0; list-style: none; font-size: 1rem; color: var(--ifm-color-emphasis-700); }
+/* A plain last crumb sits level with the taller links before it. */
+.crumbs li { display: inline-flex; align-items: center; }
 .crumbs li + li::before { content: '/'; margin-inline-end: .4rem; color: var(--ifm-color-emphasis-500); }
 .lede { max-width: var(--nu-measure); font-size: 1.15rem; color: var(--ifm-color-emphasis-800); }
 .actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.25rem; }

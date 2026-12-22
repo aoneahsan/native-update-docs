@@ -14,7 +14,7 @@
 
 .heroTagline {
   font-size: clamp(1rem, 2vw, 1.25rem);
-  max-width: 720px;
+  max-inline-size: var(--nu-measure);
   margin: 0 auto 2rem;
   color: var(--ifm-color-emphasis-700);
 }
@@ -91,13 +91,16 @@
   margin-top: 2.5rem;
 }
 
+/* minmax(0, 1fr): a long command or word must wrap, never widen a 320 px page. */
 .pairs {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   row-gap: 2.5rem;
 }
 
 .steps {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 1rem;
   max-width: 50rem;
   margin: 0;
@@ -188,4 +191,4 @@
     grid-column: 1 / -1;
   }
 }
-@media (pointer: coarse) { .steps a, .guides a, .more a, .pairs h3 a { display: inline-flex; align-items: center; min-height: 2.75rem; } }
+@media (pointer: coarse) { .steps a, .guides a, .more a, .pairs h3 a { display: inline-flex; align-items: center; min-height: 2.75rem; min-width: 2.75rem; } }

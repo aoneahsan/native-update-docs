@@ -1,0 +1,15 @@
+diff --git a/lib/hooks/useCodeWordWrap.js b/lib/hooks/useCodeWordWrap.js
+index 1813bffd584cc2bdf1b33e8f58d6206b76c9d191..3823bd960c87cef2210d5f1249e0509360a43a49 100644
+--- a/lib/hooks/useCodeWordWrap.js
++++ b/lib/hooks/useCodeWordWrap.js
+@@ -45,6 +45,10 @@ export function useCodeWordWrap() {
+         setIsEnabled((value) => !value);
+     }, [codeBlockRef, isEnabled]);
+     const updateCodeIsScrollable = useCallback(() => {
++        // A resize during hydration can reach a code block that has just been replaced.
++        if (!codeBlockRef.current) {
++            return;
++        }
+         const { scrollWidth, clientWidth } = codeBlockRef.current;
+         const isScrollable = scrollWidth > clientWidth ||
+             codeBlockRef.current.querySelector('code').hasAttribute('style');

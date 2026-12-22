@@ -144,11 +144,14 @@ html:is([lang='zh-Hans'], [lang='ja']) { line-break: strict; }
   .markdown dt > a,
   .markdown table a,
   article header h2 a,
-  article footer a {
+  article footer a,
+  .button {
     display: inline-flex;
     align-items: center;
+    min-inline-size: 2.75rem;
     min-block-size: 2.75rem;
   }
+  .button { justify-content: center; }
   .navbar__brand,
   .navbar__link,
   .navbar__search-input,

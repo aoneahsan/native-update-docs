@@ -38,7 +38,7 @@
     "@docusaurus/plugin-client-redirects": "^3.10.2",
     "@docusaurus/plugin-content-docs": "^3.10.2",
     "@docusaurus/preset-classic": "^3.10.2",
-    "@docusaurus/theme-common": "^3.10.2",
+    "@docusaurus/theme-common": "patch:@docusaurus/theme-common@npm%3A3.10.2#~/.yarn/patches/@docusaurus-theme-common-npm-3.10.2-85e78ac998.patch",
     "@docusaurus/theme-mermaid": "^3.10.2",
     "@easyops-cn/docusaurus-search-local": "^0.55.3",
     "@fontsource/noto-nastaliq-urdu": "^5.3.1",
@@ -73,5 +73,8 @@
       "last 5 safari version"
     ]
   },
-  "packageManager": "yarn@4.18.1"
+  "packageManager": "yarn@4.18.1",
+  "resolutions": {
+    "@docusaurus/theme-common@npm:3.10.2": "patch:@docusaurus/theme-common@npm%3A3.10.2#~/.yarn/patches/@docusaurus-theme-common-npm-3.10.2-85e78ac998.patch"
+  }
 }
