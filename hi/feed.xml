@@ -5,11 +5,71 @@
         <title>Native Update releases</title>
         <link>https://nativeupdate-docs.aoneahsan.com/hi/blog/</link>
         <description>Release notes for each published version of native-update, newest first: what each one added, changed, fixed or deprecated, and when it reached npm.</description>
-        <lastBuildDate>Mon, 14 Dec 2026 00:00:00 GMT</lastBuildDate>
+        <lastBuildDate>Tue, 22 Dec 2026 00:00:00 GMT</lastBuildDate>
         <docs>https://validator.w3.org/feed/docs/rss2.html</docs>
         <generator>https://github.com/jpmonette/feed</generator>
         <language>en-US</language>
         <copyright>Copyright © 2026 Native Update.</copyright>
+        <item>
+            <title><![CDATA[Native Update 5.2.3]]></title>
+            <link>https://nativeupdate-docs.aoneahsan.com/hi/blog/native-update-5-2-3/</link>
+            <guid>https://nativeupdate-docs.aoneahsan.com/hi/blog/native-update-5-2-3/</guid>
+            <pubDate>Tue, 22 Dec 2026 00:00:00 GMT</pubDate>
+            <description><![CDATA[Native Update 5.2.3 की रिलीज़ जानकारी, 5.2.0 से 5.2.2 सहित: iOS के लाइव अपडेट नए सिरे से, Swift Package Manager, हर प्लेटफ़ॉर्म का अलग बंडल और नमूना प्रोजेक्ट।]]></description>
+            <content:encoded><![CDATA[<p>Native Update 5.2.0 को 2026-12-18 को npm पर प्रकाशित किया गया, और 5.2.3 उसके बाद 2026-12-22 को आया। अगर आप 5.2 का कोई पुराना वर्शन इस्तेमाल कर रहे हैं, तो 5.2.3 इंस्टॉल करें: नीचे दिए सभी सुधार उसी में हैं। पूरी रिलीज़ जानकारी <a class="" href="https://nativeupdate-docs.aoneahsan.com/hi/changelog/">चेंजलॉग</a> में है।</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="523---2026-12-22">[5.2.3] - 2026-12-22<a href="https://nativeupdate-docs.aoneahsan.com/hi/blog/native-update-5-2-3/#523---2026-12-22" class="hash-link" aria-label="[5.2.3] - 2026-12-22 का सीधा लिंक" title="[5.2.3] - 2026-12-22 का सीधा लिंक" translate="no">​</a></h2>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="नया">नया<a href="https://nativeupdate-docs.aoneahsan.com/hi/blog/native-update-5-2-3/#%E0%A4%A8%E0%A4%AF%E0%A4%BE" class="hash-link" aria-label="नया का सीधा लिंक" title="नया का सीधा लिंक" translate="no">​</a></h3>
+<ul>
+<li class=""><strong>चलाकर देखने लायक सैंपल प्रोजेक्ट।</strong> एक Capacitor ऐप और उसे अपडेट देने वाला Express सर्वर अब <a href="https://github.com/aoneahsan/native-update-examples" target="_blank" rel="noopener noreferrer" class="">native-update-examples</a> पर सार्वजनिक हैं। npm का रिपॉज़िटरी लिंक अब यहीं खुलता है।</li>
+<li class="">README का लाइसेंस वाला हिस्सा बताता है कि मुफ़्त प्लान में क्या मिलता है: हर सुविधा, 30 ऐप और 5,000 मासिक सक्रिय उपयोगकर्ता।</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="बदलाव">बदलाव<a href="https://nativeupdate-docs.aoneahsan.com/hi/blog/native-update-5-2-3/#%E0%A4%AC%E0%A4%A6%E0%A4%B2%E0%A4%BE%E0%A4%B5" class="hash-link" aria-label="बदलाव का सीधा लिंक" title="बदलाव का सीधा लिंक" translate="no">​</a></h3>
+<ul>
+<li class="">बिल्ड अब Rollup 5 से होती है। पैकेज के एंट्री पॉइंट और API वही हैं जो 5.2.2 में थे।</li>
+</ul>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="522---2026-12-22">[5.2.2] - 2026-12-22<a href="https://nativeupdate-docs.aoneahsan.com/hi/blog/native-update-5-2-3/#522---2026-12-22" class="hash-link" aria-label="[5.2.2] - 2026-12-22 का सीधा लिंक" title="[5.2.2] - 2026-12-22 का सीधा लिंक" translate="no">​</a></h2>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="सुधार">सुधार<a href="https://nativeupdate-docs.aoneahsan.com/hi/blog/native-update-5-2-3/#%E0%A4%B8%E0%A5%81%E0%A4%A7%E0%A4%BE%E0%A4%B0" class="hash-link" aria-label="सुधार का सीधा लिंक" title="सुधार का सीधा लिंक" translate="no">​</a></h3>
+<ul>
+<li class=""><strong>वेब: पहली विज़िट पर <code>checkForUpdate()</code> अब एरर नहीं देता।</strong> जिस ब्राउज़र में अभी कुछ इंस्टॉल नहीं है, उसे एरर की जगह जवाब मिलता है।</li>
+<li class=""><strong>प्लगइन जिस डाउनलोड URL को अस्वीकार करता है, उसे अस्वीकृत ही बताया जाता है,</strong> उसके अपने एरर कोड के साथ, नेटवर्क की खराबी के रूप में नहीं।</li>
+<li class=""><strong>Swift Package Manager से इंस्टॉल फिर से होता है।</strong> 5.2.0 और 5.2.1 में <code>Package.swift</code> हमारे उदाहरण ऐप के फ़ोल्डर की ओर इशारा करता था; अब वह फिर से प्लगइन की ओर इशारा करता है।</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="नया-1">नया<a href="https://nativeupdate-docs.aoneahsan.com/hi/blog/native-update-5-2-3/#%E0%A4%A8%E0%A4%AF%E0%A4%BE-1" class="hash-link" aria-label="नया का सीधा लिंक" title="नया का सीधा लिंक" translate="no">​</a></h3>
+<ul>
+<li class=""><strong><a class="" href="https://nativeupdate-docs.aoneahsan.com/hi/reference/cli/deploy/"><code>native-update deploy --platform android|ios|all</code></a>।</strong> अब एक ही Native Update ऐप में हर प्लेटफ़ॉर्म के लिए अलग बंडल रखा जा सकता है, जिसकी ज़रूरत React Native के Hermes बंडल को होती है। डिफ़ॉल्ट <code>all</code> ही रहता है।</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="सुरक्षा">सुरक्षा<a href="https://nativeupdate-docs.aoneahsan.com/hi/blog/native-update-5-2-3/#%E0%A4%B8%E0%A5%81%E0%A4%B0%E0%A4%95%E0%A5%8D%E0%A4%B7%E0%A4%BE" class="hash-link" aria-label="सुरक्षा का सीधा लिंक" title="सुरक्षा का सीधा लिंक" translate="no">​</a></h3>
+<ul>
+<li class="">प्लगइन के पीछे की सेवा में 2026-12-20 को कई सुधार हुए: टनल किए गए IPv6 वेबहुक पते अस्वीकार होते हैं, खाता हटाने और कीस्टोर डाउनलोड करने के लिए हाल का साइन इन चाहिए, और कोई दूसरा खाता अब यह पता नहीं लगा सकता कि कौन-से ऐप ID मौजूद हैं। आपके ऐप में कुछ बदलने की ज़रूरत नहीं है।</li>
+</ul>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="521---2026-12-19">[5.2.1] - 2026-12-19<a href="https://nativeupdate-docs.aoneahsan.com/hi/blog/native-update-5-2-3/#521---2026-12-19" class="hash-link" aria-label="[5.2.1] - 2026-12-19 का सीधा लिंक" title="[5.2.1] - 2026-12-19 का सीधा लिंक" translate="no">​</a></h2>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="सुधार-1">सुधार<a href="https://nativeupdate-docs.aoneahsan.com/hi/blog/native-update-5-2-3/#%E0%A4%B8%E0%A5%81%E0%A4%A7%E0%A4%BE%E0%A4%B0-1" class="hash-link" aria-label="सुधार का सीधा लिंक" title="सुधार का सीधा लिंक" translate="no">​</a></h3>
+<ul>
+<li class=""><strong>iOS: सिस्टम ऐप को दोबारा शुरू करे, तब भी बैकग्राउंड जाँच चलती है।</strong> सेटिंग्स, सर्वर URL और कुंजी डिवाइस पर रखी जाती हैं, इसलिए जाँच के लिए पहले वेब कोड का चलना ज़रूरी नहीं रहा। अपने AppDelegate में <code>NativeUpdateBackgroundTask.register()</code> जोड़ें।</li>
+<li class=""><strong>iOS और Android: जो रिलीज़ रोलबैक हो चुकी है, वह उस डिवाइस को दोबारा नहीं दी जाती।</strong> सुधारी गई बिल्ड पहले की तरह दी जाती है।</li>
+<li class=""><strong>iOS: बैकग्राउंड मोड <code>fetch</code> है।</strong> पुरानी गाइड में ऐसा मोड लिखा था जो Apple में है ही नहीं। अपनी <code>Info.plist</code> जाँच लें।</li>
+</ul>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="520---2026-12-18">[5.2.0] - 2026-12-18<a href="https://nativeupdate-docs.aoneahsan.com/hi/blog/native-update-5-2-3/#520---2026-12-18" class="hash-link" aria-label="[5.2.0] - 2026-12-18 का सीधा लिंक" title="[5.2.0] - 2026-12-18 का सीधा लिंक" translate="no">​</a></h2>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="जोड़ा">जोड़ा<a href="https://nativeupdate-docs.aoneahsan.com/hi/blog/native-update-5-2-3/#%E0%A4%9C%E0%A5%8B%E0%A4%A1%E0%A4%BC%E0%A4%BE" class="hash-link" aria-label="जोड़ा का सीधा लिंक" title="जोड़ा का सीधा लिंक" translate="no">​</a></h3>
+<ul>
+<li class=""><strong>iOS लाइव अपडेट दोबारा बनाए गए और परखे गए</strong>, iPhone 17 Simulator (iOS 26) पर। ये Android जैसे ही नियमों पर चलते हैं। हस्ताक्षरित बंडल लागू होता है और कोल्ड स्टार्ट के बाद भी बना रहता है; सक्रिय बंडल पहला पेज लोड होने से पहले ही परोसा जाता है, इसलिए बिल्ट-इन फ़ाइलें कभी नहीं झलकतीं। दो अपुष्ट कोल्ड स्टार्ट पर रोलबैक होता है, अखंडता जाँच विफल होने पर तुरंत रोलबैक होता है, App Store की नई बिल्ड पुराने बंडल हटा देती है, और <code>notifyAppReady()</code> सक्रिय बंडल और उसके रोलबैक लक्ष्य को छोड़कर सब कुछ साफ़ कर देता है। बंडल अब Application Support में रहते हैं और बैकअप में शामिल नहीं होते; 5.1.0 और उससे पहले के बंडल पहली शुरुआत पर वहाँ ले जाए जाते हैं।</li>
+<li class=""><strong><a class="" href="https://nativeupdate-docs.aoneahsan.com/hi/platforms/ios/">Swift Package Manager</a>।</strong> पैकेज में <code>Package.swift</code> है, जिसे Capacitor 9 पर <code>npx cap add ios</code> इस्तेमाल करता है। CocoaPods (<code>NativeUpdate.podspec</code>) अब भी काम करता है।</li>
+<li class=""><strong>प्राइवेसी मैनिफ़ेस्ट।</strong> iOS प्लगइन UserDefaults और फ़ाइल टाइमस्टैम्प का अपना उपयोग घोषित करता है (<code>PrivacyInfo.xcprivacy</code>), जैसा App Store Connect माँगता है।</li>
+<li class=""><strong>नेटिव iOS SDK।</strong> <code>NativeUpdateSDK</code> 1.4.0 एक Swift पैकेज है, जो अपने सार्वजनिक रिपॉज़िटरी (<a href="https://github.com/aoneahsan/native-update-ios" target="_blank" rel="noopener noreferrer" class="">aoneahsan/native-update-ios</a>) से प्रकाशित होता है। यह नेटिव Swift ऐप में हस्ताक्षरित एसेट अपडेट, डेल्टा पैच और न्यूनतम वर्शन लाता है (<code>sdk/ios/README.md</code>)। React Native (<code>native-update-react-native</code> 1.4.0) अब उसी Swift कोर पर iOS में काम करता है।</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="बदलाव-1">बदलाव<a href="https://nativeupdate-docs.aoneahsan.com/hi/blog/native-update-5-2-3/#%E0%A4%AC%E0%A4%A6%E0%A4%B2%E0%A4%BE%E0%A4%B5-1" class="hash-link" aria-label="बदलाव का सीधा लिंक" title="बदलाव का सीधा लिंक" translate="no">​</a></h3>
+<ul>
+<li class="">iOS पर अपडेट लागू होने के बाद उन्हीं सेटिंग्स के साथ <code>configure()</code> अब अस्वीकार होने के बजाय सफल होता है, जैसा Android पर है, इसलिए नए बंडल का स्टार्ट-अप कोड चलता है। अलग कॉन्फ़िगरेशन <code>reset()</code> होने तक अब भी अस्वीकार होता है।</li>
+<li class="">iOS का <code>requestReview()</code> अब <code>AppStore.requestReview(in:)</code> इस्तेमाल करता है और <code>shown</code>/<code>displayed</code> तथा <code>allowed</code>/<code>canRequest</code> लौटाता है, यानी Android वाली ही कुंजियाँ।</li>
+<li class="">ऐप डिवाइस के क्षेत्र के स्टोर में सूचीबद्ध न हो, तो iOS का <code>getAppUpdateInfo()</code> विफल होने के बजाय <code>updateAvailable: false</code> लौटाता है। <code>openAppStore()</code> केवल संख्या वाली App Store ID लेता है और सीधे <code>apps.apple.com</code> खोलता है।</li>
+<li class="">iOS बैकग्राउंड जाँच तभी पंजीकृत होती है जब ऐप की <code>Info.plist</code> उस task ID की अनुमति दे, इसलिए प्रविष्टि छूट जाने पर ऐप शुरू होते ही क्रैश नहीं होता।</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="सुधार-2">सुधार<a href="https://nativeupdate-docs.aoneahsan.com/hi/blog/native-update-5-2-3/#%E0%A4%B8%E0%A5%81%E0%A4%A7%E0%A4%BE%E0%A4%B0-2" class="hash-link" aria-label="सुधार का सीधा लिंक" title="सुधार का सीधा लिंक" translate="no">​</a></h3>
+<ul>
+<li class="">iOS की त्रुटियाँ अब सही <code>code</code> और <code>message</code> के साथ JavaScript तक पहुँचती हैं। पहले App Store अपडेट कॉल में ये दोनों आपस में बदले हुए थे।</li>
+<li class="">सर्वर तक पहुँच न होने पर iOS का <code>getLatest()</code> अब <code>NETWORK_ERROR</code> के साथ अस्वीकार होता है, जैसा Android पर है (ISSUE-14)।</li>
+</ul>]]></content:encoded>
+        </item>
         <item>
             <title><![CDATA[Native Update 5.1.0]]></title>
             <link>https://nativeupdate-docs.aoneahsan.com/hi/blog/native-update-5-1-0/</link>

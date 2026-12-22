@@ -2,12 +2,72 @@
 <feed xmlns="http://www.w3.org/2005/Atom">
     <id>https://nativeupdate-docs.aoneahsan.com/ru/blog/</id>
     <title>Native Update releases</title>
-    <updated>2026-12-14T00:00:00.000Z</updated>
+    <updated>2026-12-22T00:00:00.000Z</updated>
     <generator>https://github.com/jpmonette/feed</generator>
     <link rel="alternate" href="https://nativeupdate-docs.aoneahsan.com/ru/blog/"/>
     <subtitle>Release notes for each published version of native-update, newest first: what each one added, changed, fixed or deprecated, and when it reached npm.</subtitle>
     <icon>https://nativeupdate-docs.aoneahsan.com/ru/img/favicon.svg</icon>
     <rights>Copyright © 2026 Native Update.</rights>
+    <entry>
+        <title type="html"><![CDATA[Native Update 5.2.3]]></title>
+        <id>https://nativeupdate-docs.aoneahsan.com/ru/blog/native-update-5-2-3/</id>
+        <link href="https://nativeupdate-docs.aoneahsan.com/ru/blog/native-update-5-2-3/"/>
+        <updated>2026-12-22T00:00:00.000Z</updated>
+        <summary type="html"><![CDATA[Заметки о релизе Native Update 5.2.3 вместе с 5.2.0–5.2.2: переработанные обновления на iOS, Swift Package Manager, отдельный бандл для каждой платформы и примеры проектов.]]></summary>
+        <content type="html"><![CDATA[<p>Native Update 5.2.0 опубликован в npm 18 декабря 2026 года, а 5.2.3 вышел следом, 22 декабря. Если у вас более ранняя версия 5.2, установите 5.2.3: в ней есть все исправления, перечисленные ниже. Полная история релизов находится в <a class="" href="https://nativeupdate-docs.aoneahsan.com/ru/changelog/">журнале изменений</a>.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="523--2026-12-22">[5.2.3] — 2026-12-22<a href="https://nativeupdate-docs.aoneahsan.com/ru/blog/native-update-5-2-3/#523--2026-12-22" class="hash-link" aria-label="Прямая ссылка на [5.2.3] — 2026-12-22" title="Прямая ссылка на [5.2.3] — 2026-12-22" translate="no">​</a></h2>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="добавлено">Добавлено<a href="https://nativeupdate-docs.aoneahsan.com/ru/blog/native-update-5-2-3/#%D0%B4%D0%BE%D0%B1%D0%B0%D0%B2%D0%BB%D0%B5%D0%BD%D0%BE" class="hash-link" aria-label="Прямая ссылка на Добавлено" title="Прямая ссылка на Добавлено" translate="no">​</a></h3>
+<ul>
+<li class=""><strong>Примеры проектов, которые можно запустить.</strong> Приложение на Capacitor и сервер на Express, который раздаёт ему обновления, открыты в <a href="https://github.com/aoneahsan/native-update-examples" target="_blank" rel="noopener noreferrer" class="">native-update-examples</a>. Ссылка на репозиторий в npm теперь ведёт туда.</li>
+<li class="">В разделе о лицензии в README указано, что входит в бесплатный тариф: все функции, 30 приложений и 5&nbsp;000 активных пользователей в месяц.</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="изменено">Изменено<a href="https://nativeupdate-docs.aoneahsan.com/ru/blog/native-update-5-2-3/#%D0%B8%D0%B7%D0%BC%D0%B5%D0%BD%D0%B5%D0%BD%D0%BE" class="hash-link" aria-label="Прямая ссылка на Изменено" title="Прямая ссылка на Изменено" translate="no">​</a></h3>
+<ul>
+<li class="">Сборка переведена на Rollup 5. Точки входа и API пакета те же, что в 5.2.2.</li>
+</ul>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="522--2026-12-22">[5.2.2] — 2026-12-22<a href="https://nativeupdate-docs.aoneahsan.com/ru/blog/native-update-5-2-3/#522--2026-12-22" class="hash-link" aria-label="Прямая ссылка на [5.2.2] — 2026-12-22" title="Прямая ссылка на [5.2.2] — 2026-12-22" translate="no">​</a></h2>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="исправлено">Исправлено<a href="https://nativeupdate-docs.aoneahsan.com/ru/blog/native-update-5-2-3/#%D0%B8%D1%81%D0%BF%D1%80%D0%B0%D0%B2%D0%BB%D0%B5%D0%BD%D0%BE" class="hash-link" aria-label="Прямая ссылка на Исправлено" title="Прямая ссылка на Исправлено" translate="no">​</a></h3>
+<ul>
+<li class=""><strong>Веб: <code>checkForUpdate()</code> больше не выдаёт ошибку при первом посещении.</strong> Браузер, в котором ещё ничего не установлено, получает ответ, а не ошибку.</li>
+<li class=""><strong>URL загрузки, который плагин отклоняет, так и отмечается как отклонённый,</strong> с собственным кодом ошибки, а не как сбой сети.</li>
+<li class=""><strong>Установка через Swift Package Manager снова работает.</strong> В 5.2.0 и 5.2.1 файл <code>Package.swift</code> указывал на папку нашего примера приложения; теперь он снова указывает на плагин.</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="добавлено-1">Добавлено<a href="https://nativeupdate-docs.aoneahsan.com/ru/blog/native-update-5-2-3/#%D0%B4%D0%BE%D0%B1%D0%B0%D0%B2%D0%BB%D0%B5%D0%BD%D0%BE-1" class="hash-link" aria-label="Прямая ссылка на Добавлено" title="Прямая ссылка на Добавлено" translate="no">​</a></h3>
+<ul>
+<li class=""><strong><a class="" href="https://nativeupdate-docs.aoneahsan.com/ru/reference/cli/deploy/"><code>native-update deploy --platform android|ios|all</code></a>.</strong> Одно приложение Native Update теперь может хранить отдельную сборку для каждой платформы, что необходимо для сборок Hermes в React Native. По умолчанию остаётся <code>all</code>.</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="безопасность">Безопасность<a href="https://nativeupdate-docs.aoneahsan.com/ru/blog/native-update-5-2-3/#%D0%B1%D0%B5%D0%B7%D0%BE%D0%BF%D0%B0%D1%81%D0%BD%D0%BE%D1%81%D1%82%D1%8C" class="hash-link" aria-label="Прямая ссылка на Безопасность" title="Прямая ссылка на Безопасность" translate="no">​</a></h3>
+<ul>
+<li class="">20 декабря 2026 года сервис, на котором работает плагин, получил ряд исправлений: туннелированные IPv6-адреса вебхуков отклоняются, удаление аккаунта и скачивание хранилищ ключей требуют недавнего входа, а другой аккаунт больше не может узнать, какие идентификаторы приложений существуют. В вашем приложении ничего менять не нужно.</li>
+</ul>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="521--2026-12-19">[5.2.1] — 2026-12-19<a href="https://nativeupdate-docs.aoneahsan.com/ru/blog/native-update-5-2-3/#521--2026-12-19" class="hash-link" aria-label="Прямая ссылка на [5.2.1] — 2026-12-19" title="Прямая ссылка на [5.2.1] — 2026-12-19" translate="no">​</a></h2>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="исправлено-1">Исправлено<a href="https://nativeupdate-docs.aoneahsan.com/ru/blog/native-update-5-2-3/#%D0%B8%D1%81%D0%BF%D1%80%D0%B0%D0%B2%D0%BB%D0%B5%D0%BD%D0%BE-1" class="hash-link" aria-label="Прямая ссылка на Исправлено" title="Прямая ссылка на Исправлено" translate="no">​</a></h3>
+<ul>
+<li class=""><strong>iOS: фоновые проверки работают после того, как iOS перезапускает приложение.</strong> Настройки, URL сервера и ключ хранятся на устройстве, поэтому для проверки больше не нужно, чтобы сначала выполнился веб-код. Добавьте <code>NativeUpdateBackgroundTask.register()</code> в AppDelegate.</li>
+<li class=""><strong>iOS и Android: выпуск, который был откачен, больше не предлагается этому устройству.</strong> Исправленная сборка предлагается как обычно.</li>
+<li class=""><strong>iOS: фоновый режим — <code>fetch</code>.</strong> В прежних руководствах был указан режим, которого у Apple нет. Проверьте свой <code>Info.plist</code>.</li>
+</ul>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="520--2026-12-18">[5.2.0] — 2026-12-18<a href="https://nativeupdate-docs.aoneahsan.com/ru/blog/native-update-5-2-3/#520--2026-12-18" class="hash-link" aria-label="Прямая ссылка на [5.2.0] — 2026-12-18" title="Прямая ссылка на [5.2.0] — 2026-12-18" translate="no">​</a></h2>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="добавлено-2">Добавлено<a href="https://nativeupdate-docs.aoneahsan.com/ru/blog/native-update-5-2-3/#%D0%B4%D0%BE%D0%B1%D0%B0%D0%B2%D0%BB%D0%B5%D0%BD%D0%BE-2" class="hash-link" aria-label="Прямая ссылка на Добавлено" title="Прямая ссылка на Добавлено" translate="no">​</a></h3>
+<ul>
+<li class=""><strong>Live-обновления на iOS переписаны и проверены</strong> на симуляторе iPhone 17 (iOS 26). Они следуют тем же правилам, что и на Android. Подписанный бандл применяется и сохраняется после холодного запуска, а активный бандл отдаётся до загрузки первой страницы, поэтому встроенные файлы не мелькают на экране. Два неподтверждённых холодных запуска вызывают откат, ошибка целостности вызывает откат сразу, новая сборка из App Store выводит из использования старые бандлы, а <code>notifyAppReady()</code> удаляет всё, кроме активного бандла и того, к которому возможен откат. Бандлы перенесены в Application Support и исключены из резервных копий; бандлы версии 5.1.0 и более ранних переносятся при первом запуске.</li>
+<li class=""><strong><a class="" href="https://nativeupdate-docs.aoneahsan.com/ru/platforms/ios/">Swift Package Manager</a>.</strong> В пакет входит <code>Package.swift</code>, который <code>npx cap add ios</code> использует в Capacitor 9. CocoaPods (<code>NativeUpdate.podspec</code>) по-прежнему работает.</li>
+<li class=""><strong>Манифест конфиденциальности.</strong> Плагин для iOS объявляет использование UserDefaults и временных меток файлов (<code>PrivacyInfo.xcprivacy</code>), как того требует App Store Connect.</li>
+<li class=""><strong>Нативный SDK для iOS.</strong> <code>NativeUpdateSDK</code> 1.4.0 — Swift-пакет из собственного открытого репозитория (<a href="https://github.com/aoneahsan/native-update-ios" target="_blank" rel="noopener noreferrer" class="">aoneahsan/native-update-ios</a>). Он даёт нативным приложениям на Swift подписанные обновления ресурсов, дельта-патчи и минимальную версию (<code>sdk/ios/README.md</code>). React Native (<code>native-update-react-native</code> 1.4.0) теперь работает на iOS на том же ядре Swift.</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="изменено-1">Изменено<a href="https://nativeupdate-docs.aoneahsan.com/ru/blog/native-update-5-2-3/#%D0%B8%D0%B7%D0%BC%D0%B5%D0%BD%D0%B5%D0%BD%D0%BE-1" class="hash-link" aria-label="Прямая ссылка на Изменено" title="Прямая ссылка на Изменено" translate="no">​</a></h3>
+<ul>
+<li class="">На iOS вызов <code>configure()</code> с теми же настройками после применения обновления завершается успешно, а не отклоняется, как и на Android, поэтому код запуска нового бандла выполняется. Другая конфигурация по-прежнему отклоняется до вызова <code>reset()</code>.</li>
+<li class="">На iOS <code>requestReview()</code> использует <code>AppStore.requestReview(in:)</code> и возвращает <code>shown</code>/<code>displayed</code> и <code>allowed</code>/<code>canRequest</code> — те же ключи, что и на Android.</li>
+<li class="">На iOS <code>getAppUpdateInfo()</code> возвращает <code>updateAvailable: false</code>, если приложения нет в магазине страны устройства, а не завершается ошибкой. <code>openAppStore()</code> принимает только числовой идентификатор App Store и сразу открывает <code>apps.apple.com</code>.</li>
+<li class="">Фоновые проверки на iOS регистрируются, только если <code>Info.plist</code> приложения разрешает идентификатор задачи, поэтому отсутствие записи больше не приводит к сбою при запуске.</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="исправлено-2">Исправлено<a href="https://nativeupdate-docs.aoneahsan.com/ru/blog/native-update-5-2-3/#%D0%B8%D1%81%D0%BF%D1%80%D0%B0%D0%B2%D0%BB%D0%B5%D0%BD%D0%BE-2" class="hash-link" aria-label="Прямая ссылка на Исправлено" title="Прямая ссылка на Исправлено" translate="no">​</a></h3>
+<ul>
+<li class="">Ошибки iOS теперь приходят в JavaScript с правильными <code>code</code> и <code>message</code>. Раньше в вызовах обновления через App Store они были перепутаны местами.</li>
+<li class="">На iOS <code>getLatest()</code> отклоняется с <code>NETWORK_ERROR</code>, если сервер недоступен, как и на Android (ISSUE-14).</li>
+</ul>]]></content>
+    </entry>
     <entry>
         <title type="html"><![CDATA[Native Update 5.1.0]]></title>
         <id>https://nativeupdate-docs.aoneahsan.com/ru/blog/native-update-5-1-0/</id>

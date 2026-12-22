@@ -5,11 +5,71 @@
         <title>Native Update releases</title>
         <link>https://nativeupdate-docs.aoneahsan.com/ar/blog/</link>
         <description>Release notes for each published version of native-update, newest first: what each one added, changed, fixed or deprecated, and when it reached npm.</description>
-        <lastBuildDate>Mon, 14 Dec 2026 00:00:00 GMT</lastBuildDate>
+        <lastBuildDate>Tue, 22 Dec 2026 00:00:00 GMT</lastBuildDate>
         <docs>https://validator.w3.org/feed/docs/rss2.html</docs>
         <generator>https://github.com/jpmonette/feed</generator>
         <language>en-US</language>
         <copyright>Copyright © 2026 Native Update.</copyright>
+        <item>
+            <title><![CDATA[Native Update 5.2.3]]></title>
+            <link>https://nativeupdate-docs.aoneahsan.com/ar/blog/native-update-5-2-3/</link>
+            <guid>https://nativeupdate-docs.aoneahsan.com/ar/blog/native-update-5-2-3/</guid>
+            <pubDate>Tue, 22 Dec 2026 00:00:00 GMT</pubDate>
+            <description><![CDATA[ملاحظات إصدار Native Update 5.2.3، ومعها 5.2.0 إلى 5.2.2: إعادة بناء التحديثات المباشرة على iOS، وSwift Package Manager، وحزمة لكل منصة، ومشاريع نموذجية.]]></description>
+            <content:encoded><![CDATA[<p>نُشر Native Update 5.2.0 على npm في 2026-12-18، وتبعه 5.2.3 في 2026-12-22. إذا كنت تستخدم أحد إصدارات 5.2 السابقة فثبّت 5.2.3، ففيه كل الإصلاحات المذكورة أدناه. تجد سجل الإصدارات الكامل في <a class="" href="https://nativeupdate-docs.aoneahsan.com/ar/changelog/">قائمة التغييرات</a>.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="523---2026-12-22">[5.2.3] - 2026-12-22<a href="https://nativeupdate-docs.aoneahsan.com/ar/blog/native-update-5-2-3/#523---2026-12-22" class="hash-link" aria-label="إرتباط مُبـاشر بالعنوان [5.2.3] - 2026-12-22" title="إرتباط مُبـاشر بالعنوان [5.2.3] - 2026-12-22" translate="no">​</a></h2>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="إضافات">إضافات<a href="https://nativeupdate-docs.aoneahsan.com/ar/blog/native-update-5-2-3/#%D8%A5%D8%B6%D8%A7%D9%81%D8%A7%D8%AA" class="hash-link" aria-label="إرتباط مُبـاشر بالعنوان إضافات" title="إرتباط مُبـاشر بالعنوان إضافات" translate="no">​</a></h3>
+<ul>
+<li class=""><strong>مشاريع تجريبية جاهزة للتشغيل.</strong> تطبيق Capacitor وخادم Express الذي يقدّم تحديثاته متاحان للجميع في <a href="https://github.com/aoneahsan/native-update-examples" target="_blank" rel="noopener noreferrer" class="">native-update-examples</a>. ويفتح رابط المستودع في npm هذه المشاريع الآن.</li>
+<li class="">يوضّح قسم الترخيص في README ما تشمله الخطة المجانية: كل الميزات، و30 تطبيقًا، و5,000 مستخدم نشط شهريًا.</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="تغييرات">تغييرات<a href="https://nativeupdate-docs.aoneahsan.com/ar/blog/native-update-5-2-3/#%D8%AA%D8%BA%D9%8A%D9%8A%D8%B1%D8%A7%D8%AA" class="hash-link" aria-label="إرتباط مُبـاشر بالعنوان تغييرات" title="إرتباط مُبـاشر بالعنوان تغييرات" translate="no">​</a></h3>
+<ul>
+<li class="">البناء الآن باستخدام Rollup 5. نقاط الدخول إلى الحزمة وواجهتها البرمجية هي نفسها كما في 5.2.2.</li>
+</ul>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="522---2026-12-22">[5.2.2] - 2026-12-22<a href="https://nativeupdate-docs.aoneahsan.com/ar/blog/native-update-5-2-3/#522---2026-12-22" class="hash-link" aria-label="إرتباط مُبـاشر بالعنوان [5.2.2] - 2026-12-22" title="إرتباط مُبـاشر بالعنوان [5.2.2] - 2026-12-22" translate="no">​</a></h2>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="إصلاحات">إصلاحات<a href="https://nativeupdate-docs.aoneahsan.com/ar/blog/native-update-5-2-3/#%D8%A5%D8%B5%D9%84%D8%A7%D8%AD%D8%A7%D8%AA" class="hash-link" aria-label="إرتباط مُبـاشر بالعنوان إصلاحات" title="إرتباط مُبـاشر بالعنوان إصلاحات" translate="no">​</a></h3>
+<ul>
+<li class=""><strong>الويب: لم يعد <code>checkForUpdate()</code> يُطلق خطأ عند أول زيارة.</strong> المتصفح الذي لم يُثبَّت فيه شيء بعد يتلقى إجابة بدل الخطأ.</li>
+<li class=""><strong>عنوان URL للتنزيل الذي ترفضه الإضافة يُبلَّغ عنه بأنه مرفوض،</strong> برمز خطأ خاص به، لا على أنه عطل في الشبكة.</li>
+<li class=""><strong>عاد التثبيت عبر Swift Package Manager إلى العمل.</strong> كان <code>Package.swift</code> في 5.2.0 و5.2.1 يشير إلى مجلد تطبيقنا التجريبي، وهو الآن يشير إلى الإضافة من جديد.</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="إضافات-1">إضافات<a href="https://nativeupdate-docs.aoneahsan.com/ar/blog/native-update-5-2-3/#%D8%A5%D8%B6%D8%A7%D9%81%D8%A7%D8%AA-1" class="hash-link" aria-label="إرتباط مُبـاشر بالعنوان إضافات" title="إرتباط مُبـاشر بالعنوان إضافات" translate="no">​</a></h3>
+<ul>
+<li class=""><strong><a class="" href="https://nativeupdate-docs.aoneahsan.com/ar/reference/cli/deploy/"><code>native-update deploy --platform android|ios|all</code></a>.</strong> يمكن لتطبيق واحد في Native Update أن يحتفظ الآن بحزمة منفصلة لكل منصة، وهو ما تحتاج إليه حزم Hermes في React Native. تبقى القيمة الافتراضية <code>all</code>.</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="الأمان">الأمان<a href="https://nativeupdate-docs.aoneahsan.com/ar/blog/native-update-5-2-3/#%D8%A7%D9%84%D8%A3%D9%85%D8%A7%D9%86" class="hash-link" aria-label="إرتباط مُبـاشر بالعنوان الأمان" title="إرتباط مُبـاشر بالعنوان الأمان" translate="no">​</a></h3>
+<ul>
+<li class="">حصلت الخدمة التي تعمل خلف الإضافة على مجموعة إصلاحات في 2026-12-20: تُرفض عناوين الويب هوك من نوع IPv6 المُمرَّرة عبر نفق، ويتطلب حذف الحساب وتنزيل مخازن المفاتيح تسجيل دخول حديثًا، ولم يعد بإمكان حساب آخر معرفة معرّفات التطبيقات الموجودة. لا يلزم أي تغيير في تطبيقك.</li>
+</ul>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="521---2026-12-19">[5.2.1] - 2026-12-19<a href="https://nativeupdate-docs.aoneahsan.com/ar/blog/native-update-5-2-3/#521---2026-12-19" class="hash-link" aria-label="إرتباط مُبـاشر بالعنوان [5.2.1] - 2026-12-19" title="إرتباط مُبـاشر بالعنوان [5.2.1] - 2026-12-19" translate="no">​</a></h2>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="إصلاحات-1">إصلاحات<a href="https://nativeupdate-docs.aoneahsan.com/ar/blog/native-update-5-2-3/#%D8%A5%D8%B5%D9%84%D8%A7%D8%AD%D8%A7%D8%AA-1" class="hash-link" aria-label="إرتباط مُبـاشر بالعنوان إصلاحات" title="إرتباط مُبـاشر بالعنوان إصلاحات" translate="no">​</a></h3>
+<ul>
+<li class=""><strong>iOS: تعمل فحوص الخلفية بعد أن يعيد iOS تشغيل التطبيق.</strong> تُحفظ الإعدادات وعنوان URL للخادم والمفتاح على الجهاز، فلم يعد الفحص يحتاج إلى تشغيل شيفرة الويب أولًا. تلزم إضافة <code>NativeUpdateBackgroundTask.register()</code> إلى AppDelegate.</li>
+<li class=""><strong>iOS وAndroid: الإصدار الذي جرى التراجع عنه لا يُعرض على ذلك الجهاز مرة أخرى.</strong> أما البناء المصحَّح فيُعرض كالمعتاد.</li>
+<li class=""><strong>iOS: وضع الخلفية هو <code>fetch</code>.</strong> ذكرت الأدلة السابقة وضعًا لا وجود له لدى Apple. تنبغي مراجعة ملف <code>Info.plist</code>.</li>
+</ul>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="520---2026-12-18">[5.2.0] - 2026-12-18<a href="https://nativeupdate-docs.aoneahsan.com/ar/blog/native-update-5-2-3/#520---2026-12-18" class="hash-link" aria-label="إرتباط مُبـاشر بالعنوان [5.2.0] - 2026-12-18" title="إرتباط مُبـاشر بالعنوان [5.2.0] - 2026-12-18" translate="no">​</a></h2>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="إضافات-2">إضافات<a href="https://nativeupdate-docs.aoneahsan.com/ar/blog/native-update-5-2-3/#%D8%A5%D8%B6%D8%A7%D9%81%D8%A7%D8%AA-2" class="hash-link" aria-label="إرتباط مُبـاشر بالعنوان إضافات" title="إرتباط مُبـاشر بالعنوان إضافات" translate="no">​</a></h3>
+<ul>
+<li class=""><strong>أُعيد بناء التحديثات المباشرة على iOS وجرى إثباتها</strong> على محاكي iPhone 17 (iOS 26)، وهي تتبع القواعد نفسها المتبعة على Android. تُطبَّق الحزمة الموقّعة وتبقى بعد التشغيل البارد، وتُقدَّم الحزمة النشطة قبل تحميل الصفحة الأولى، فلا تومض الملفات المدمجة أبدًا. يؤدي تشغيلان باردان غير مؤكدين إلى التراجع، ويؤدي فشل فحص السلامة إلى التراجع فورًا، ويُحيل بناء App Store الجديد الحزم الأقدم إلى التقاعد، ويحذف <code>notifyAppReady()</code> كل شيء عدا الحزمة النشطة والحزمة التي يُتراجع إليها. وتنتقل الحزم إلى Application Support خارج النسخ الاحتياطي؛ أما حزم 5.1.0 وما قبله فتُنقل عند أول تشغيل.</li>
+<li class=""><strong><a class="" href="https://nativeupdate-docs.aoneahsan.com/ar/platforms/ios/">Swift Package Manager</a>.</strong> تتضمن الحزمة ملف <code>Package.swift</code> الذي يستخدمه <code>npx cap add ios</code> على Capacitor 9. ولا يزال CocoaPods (<code>NativeUpdate.podspec</code>) يعمل.</li>
+<li class=""><strong>بيان الخصوصية.</strong> تصرّح إضافة iOS باستخدامها UserDefaults والطوابع الزمنية للملفات (<code>PrivacyInfo.xcprivacy</code>)، كما يشترط App Store Connect.</li>
+<li class=""><strong>SDK أصلية لنظام iOS.</strong> تجلب <code>NativeUpdateSDK</code> 1.4.0، وهي حزمة Swift تُنشر من مستودعها العام (<a href="https://github.com/aoneahsan/native-update-ios" target="_blank" rel="noopener noreferrer" class="">aoneahsan/native-update-ios</a>)، تحديثات الأصول الموقّعة والترقيعات التفاضلية والحد الأدنى للإصدار إلى تطبيقات Swift الأصلية (<code>sdk/ios/README.md</code>). ويعمل React Native (<code>native-update-react-native</code> 1.4.0) الآن على iOS بنواة Swift نفسها.</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="تغييرات-1">تغييرات<a href="https://nativeupdate-docs.aoneahsan.com/ar/blog/native-update-5-2-3/#%D8%AA%D8%BA%D9%8A%D9%8A%D8%B1%D8%A7%D8%AA-1" class="hash-link" aria-label="إرتباط مُبـاشر بالعنوان تغييرات" title="إرتباط مُبـاشر بالعنوان تغييرات" translate="no">​</a></h3>
+<ul>
+<li class="">على iOS، ينجح استدعاء <code>configure()</code> بالإعدادات نفسها بعد تطبيق التحديث بدلًا من رفضه، كما على Android، فتعمل شيفرة بدء التشغيل في الحزمة الجديدة. ويظل الإعداد المختلف مرفوضًا حتى استدعاء <code>reset()</code>.</li>
+<li class="">يستخدم <code>requestReview()</code> على iOS الدالة <code>AppStore.requestReview(in:)</code> ويعيد <code>shown</code>/<code>displayed</code> و<code>allowed</code>/<code>canRequest</code>، وهي المفاتيح نفسها على Android.</li>
+<li class="">يعيد <code>getAppUpdateInfo()</code> على iOS القيمة <code>updateAvailable: false</code> عندما لا يكون التطبيق مدرجًا في متجر بلد الجهاز، بدلًا من الفشل. ولا يقبل <code>openAppStore()</code> إلا معرّف App Store رقميًا، ويفتح <code>apps.apple.com</code> مباشرة.</li>
+<li class="">لا تُسجَّل فحوص الخلفية على iOS إلا إذا سمح ملف <code>Info.plist</code> في التطبيق بمعرّف المهمة، فلم يعد غياب الإدخال يُعطّل التطبيق عند بدء التشغيل.</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="إصلاحات-2">إصلاحات<a href="https://nativeupdate-docs.aoneahsan.com/ar/blog/native-update-5-2-3/#%D8%A5%D8%B5%D9%84%D8%A7%D8%AD%D8%A7%D8%AA-2" class="hash-link" aria-label="إرتباط مُبـاشر بالعنوان إصلاحات" title="إرتباط مُبـاشر بالعنوان إصلاحات" translate="no">​</a></h3>
+<ul>
+<li class="">تصل أخطاء iOS الآن إلى JavaScript بقيمتي <code>code</code> و<code>message</code> الصحيحتين. وكانتا من قبل متبادلتين في استدعاءات التحديث من App Store.</li>
+<li class="">يُرفض <code>getLatest()</code> على iOS بالخطأ <code>NETWORK_ERROR</code> عند تعذّر الوصول إلى الخادم، كما على Android (ISSUE-14).</li>
+</ul>]]></content:encoded>
+        </item>
         <item>
             <title><![CDATA[Native Update 5.1.0]]></title>
             <link>https://nativeupdate-docs.aoneahsan.com/ar/blog/native-update-5-1-0/</link>

@@ -5,11 +5,71 @@
         <title>Native Update releases</title>
         <link>https://nativeupdate-docs.aoneahsan.com/ja/blog/</link>
         <description>Release notes for each published version of native-update, newest first: what each one added, changed, fixed or deprecated, and when it reached npm.</description>
-        <lastBuildDate>Mon, 14 Dec 2026 00:00:00 GMT</lastBuildDate>
+        <lastBuildDate>Tue, 22 Dec 2026 00:00:00 GMT</lastBuildDate>
         <docs>https://validator.w3.org/feed/docs/rss2.html</docs>
         <generator>https://github.com/jpmonette/feed</generator>
         <language>en-US</language>
         <copyright>Copyright © 2026 Native Update.</copyright>
+        <item>
+            <title><![CDATA[Native Update 5.2.3]]></title>
+            <link>https://nativeupdate-docs.aoneahsan.com/ja/blog/native-update-5-2-3/</link>
+            <guid>https://nativeupdate-docs.aoneahsan.com/ja/blog/native-update-5-2-3/</guid>
+            <pubDate>Tue, 22 Dec 2026 00:00:00 GMT</pubDate>
+            <description><![CDATA[Native Update 5.2.3のリリースノート。5.2.0から5.2.2の内容も含みます。作り直したiOSのライブアップデート、Swift Package Manager、プラットフォーム別のバンドル、サンプルプロジェクト。]]></description>
+            <content:encoded><![CDATA[<p>Native Update 5.2.0を2026年12月18日に、続いて5.2.3を12月22日にnpmで公開しました。以前の5.2をお使いの場合は、5.2.3をインストールしてください。以下の修正がすべて含まれています。全リリースの履歴は<a class="" href="https://nativeupdate-docs.aoneahsan.com/ja/changelog/">変更履歴</a>をご覧ください。</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="523---2026-12-22">[5.2.3] - 2026-12-22<a href="https://nativeupdate-docs.aoneahsan.com/ja/blog/native-update-5-2-3/#523---2026-12-22" class="hash-link" aria-label="[5.2.3] - 2026-12-22 への直接リンク" title="[5.2.3] - 2026-12-22 への直接リンク" translate="no">​</a></h2>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="追加">追加<a href="https://nativeupdate-docs.aoneahsan.com/ja/blog/native-update-5-2-3/#%E8%BF%BD%E5%8A%A0" class="hash-link" aria-label="追加 への直接リンク" title="追加 への直接リンク" translate="no">​</a></h3>
+<ul>
+<li class=""><strong>すぐに動かせるサンプルプロジェクト。</strong> Capacitor アプリと、そのアップデートを配信する Express サーバーを <a href="https://github.com/aoneahsan/native-update-examples" target="_blank" rel="noopener noreferrer" class="">native-update-examples</a> で公開しました。npm のリポジトリリンクもここを開きます。</li>
+<li class="">README のライセンスの項に、無料プランの内容を記載しました。すべての機能、30 個のアプリ、月間アクティブユーザー 5,000 人です。</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="変更">変更<a href="https://nativeupdate-docs.aoneahsan.com/ja/blog/native-update-5-2-3/#%E5%A4%89%E6%9B%B4" class="hash-link" aria-label="変更 への直接リンク" title="変更 への直接リンク" translate="no">​</a></h3>
+<ul>
+<li class="">ビルドを Rollup 5 に移行しました。パッケージのエントリーポイントと API は 5.2.2 と同じです。</li>
+</ul>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="522---2026-12-22">[5.2.2] - 2026-12-22<a href="https://nativeupdate-docs.aoneahsan.com/ja/blog/native-update-5-2-3/#522---2026-12-22" class="hash-link" aria-label="[5.2.2] - 2026-12-22 への直接リンク" title="[5.2.2] - 2026-12-22 への直接リンク" translate="no">​</a></h2>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="修正">修正<a href="https://nativeupdate-docs.aoneahsan.com/ja/blog/native-update-5-2-3/#%E4%BF%AE%E6%AD%A3" class="hash-link" aria-label="修正 への直接リンク" title="修正 への直接リンク" translate="no">​</a></h3>
+<ul>
+<li class=""><strong>Web：初回アクセス時に <code>checkForUpdate()</code> が例外を投げなくなりました。</strong> まだ何もインストールされていないブラウザーにも、エラーではなく結果が返ります。</li>
+<li class=""><strong>プラグインが拒否したダウンロード URL は、拒否として報告されます。</strong> ネットワーク障害ではなく、専用のエラーコードが付きます。</li>
+<li class=""><strong>Swift Package Manager で再びインストールできます。</strong> 5.2.0 と 5.2.1 の <code>Package.swift</code> はサンプルアプリのフォルダーを指していましたが、プラグインを指すように戻しました。</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="追加-1">追加<a href="https://nativeupdate-docs.aoneahsan.com/ja/blog/native-update-5-2-3/#%E8%BF%BD%E5%8A%A0-1" class="hash-link" aria-label="追加 への直接リンク" title="追加 への直接リンク" translate="no">​</a></h3>
+<ul>
+<li class=""><strong><a class="" href="https://nativeupdate-docs.aoneahsan.com/ja/reference/cli/deploy/"><code>native-update deploy --platform android|ios|all</code></a>。</strong> 1 つの Native Update アプリに、プラットフォームごとのバンドルを置けるようになりました。React Native の Hermes バンドルに必要な機能です。既定値は <code>all</code> のままです。</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="セキュリティ">セキュリティ<a href="https://nativeupdate-docs.aoneahsan.com/ja/blog/native-update-5-2-3/#%E3%82%BB%E3%82%AD%E3%83%A5%E3%83%AA%E3%83%86%E3%82%A3" class="hash-link" aria-label="セキュリティ への直接リンク" title="セキュリティ への直接リンク" translate="no">​</a></h3>
+<ul>
+<li class="">プラグインを支えるサービスに、2026-12-20 に一連の修正を入れました。トンネル化された IPv6 の Webhook アドレスは拒否され、アカウントの削除とキーストアのダウンロードには直近のログインが必要になり、ほかのアカウントからどのアプリ ID が存在するかを知ることはできなくなりました。アプリ側の変更は不要です。</li>
+</ul>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="521---2026-12-19">[5.2.1] - 2026-12-19<a href="https://nativeupdate-docs.aoneahsan.com/ja/blog/native-update-5-2-3/#521---2026-12-19" class="hash-link" aria-label="[5.2.1] - 2026-12-19 への直接リンク" title="[5.2.1] - 2026-12-19 への直接リンク" translate="no">​</a></h2>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="修正-1">修正<a href="https://nativeupdate-docs.aoneahsan.com/ja/blog/native-update-5-2-3/#%E4%BF%AE%E6%AD%A3-1" class="hash-link" aria-label="修正 への直接リンク" title="修正 への直接リンク" translate="no">​</a></h3>
+<ul>
+<li class=""><strong>iOS：システムがアプリを再起動した後も、バックグラウンド確認が動作します。</strong> 設定、サーバー URL、キーを端末に保存するため、先に Web コードを実行しなくても確認できます。AppDelegate に <code>NativeUpdateBackgroundTask.register()</code> を追加してください。</li>
+<li class=""><strong>iOS と Android：ロールバックしたリリースは、その端末に再び提供されません。</strong> 修正したビルドは通常どおり提供されます。</li>
+<li class=""><strong>iOS：バックグラウンドモードは <code>fetch</code> です。</strong> 以前のガイドには、Apple に存在しないモードが記載されていました。<code>Info.plist</code> を確認してください。</li>
+</ul>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="520---2026-12-18">[5.2.0] - 2026-12-18<a href="https://nativeupdate-docs.aoneahsan.com/ja/blog/native-update-5-2-3/#520---2026-12-18" class="hash-link" aria-label="[5.2.0] - 2026-12-18 への直接リンク" title="[5.2.0] - 2026-12-18 への直接リンク" translate="no">​</a></h2>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="追加-2">追加<a href="https://nativeupdate-docs.aoneahsan.com/ja/blog/native-update-5-2-3/#%E8%BF%BD%E5%8A%A0-2" class="hash-link" aria-label="追加 への直接リンク" title="追加 への直接リンク" translate="no">​</a></h3>
+<ul>
+<li class=""><strong>iOS のライブアップデートを作り直し、動作を確認しました。</strong> 確認には iPhone 17 シミュレーター（iOS 26）を使用しました。Android と同じルールに従います。署名付きバンドルは適用後、コールドスタートをまたいで維持されます。有効なバンドルは最初のページの読み込み前に配信されるため、内蔵ファイルが一瞬表示されることはありません。確認されないコールドスタートが 2 回続くとロールバックし、整合性の検証に失敗した場合はただちにロールバックします。App Store の新しいビルドは古いバンドルを無効にし、<code>notifyAppReady()</code> は有効なバンドルとそのロールバック先以外をすべて削除します。バンドルの保存先は Application Support に移り、バックアップの対象外になりました。5.1.0 以前のバンドルは初回起動時に移行されます。</li>
+<li class=""><strong><a class="" href="https://nativeupdate-docs.aoneahsan.com/ja/platforms/ios/">Swift Package Manager</a>。</strong> パッケージに <code>Package.swift</code> が含まれ、Capacitor 9 の <code>npx cap add ios</code> はこれを使用します。CocoaPods（<code>NativeUpdate.podspec</code>）も引き続き利用できます。</li>
+<li class=""><strong>プライバシーマニフェスト。</strong> iOS プラグインは、App Store Connect の要件に従い、UserDefaults とファイルのタイムスタンプの使用を宣言します（<code>PrivacyInfo.xcprivacy</code>）。</li>
+<li class=""><strong>ネイティブ iOS SDK。</strong> <code>NativeUpdateSDK</code> 1.4.0 は、専用の公開リポジトリ（<a href="https://github.com/aoneahsan/native-update-ios" target="_blank" rel="noopener noreferrer" class="">aoneahsan/native-update-ios</a>）から公開される Swift パッケージです。署名付きのアセット更新、差分パッチ、最低バージョンをネイティブの Swift アプリで利用できます（<code>sdk/ios/README.md</code>）。React Native（<code>native-update-react-native</code> 1.4.0）も、同じ Swift コアで iOS に対応しました。</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="変更-1">変更<a href="https://nativeupdate-docs.aoneahsan.com/ja/blog/native-update-5-2-3/#%E5%A4%89%E6%9B%B4-1" class="hash-link" aria-label="変更 への直接リンク" title="変更 への直接リンク" translate="no">​</a></h3>
+<ul>
+<li class="">iOS で更新の適用後に同じ設定で <code>configure()</code> を呼び出すと、Android と同様に、拒否されずに成功します。そのため、新しいバンドルの起動コードが実行されます。異なる設定は、<code>reset()</code> を呼び出すまで引き続き拒否されます。</li>
+<li class="">iOS の <code>requestReview()</code> は <code>AppStore.requestReview(in:)</code> を使用し、Android と同じキーの <code>shown</code>/<code>displayed</code> と <code>allowed</code>/<code>canRequest</code> を返します。</li>
+<li class="">iOS の <code>getAppUpdateInfo()</code> は、端末の地域のストアにアプリが掲載されていない場合、失敗せずに <code>updateAvailable: false</code> を返します。<code>openAppStore()</code> は数字の App Store ID だけを受け付け、<code>apps.apple.com</code> を直接開きます。</li>
+<li class="">iOS のバックグラウンド確認は、アプリの <code>Info.plist</code> でタスク ID が許可されている場合にだけ登録されます。項目がなくても、起動時にアプリがクラッシュすることはなくなりました。</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="修正-2">修正<a href="https://nativeupdate-docs.aoneahsan.com/ja/blog/native-update-5-2-3/#%E4%BF%AE%E6%AD%A3-2" class="hash-link" aria-label="修正 への直接リンク" title="修正 への直接リンク" translate="no">​</a></h3>
+<ul>
+<li class="">iOS のエラーが、正しい <code>code</code> と <code>message</code> で JavaScript に届くようになりました。以前は、App Store の更新に関する呼び出しで両者が入れ替わっていました。</li>
+<li class="">iOS の <code>getLatest()</code> は、サーバーに接続できない場合、Android と同様に <code>NETWORK_ERROR</code> で拒否されます（ISSUE-14）。</li>
+</ul>]]></content:encoded>
+        </item>
         <item>
             <title><![CDATA[Native Update 5.1.0]]></title>
             <link>https://nativeupdate-docs.aoneahsan.com/ja/blog/native-update-5-1-0/</link>

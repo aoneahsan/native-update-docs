@@ -5,11 +5,71 @@
         <title>Native Update releases</title>
         <link>https://nativeupdate-docs.aoneahsan.com/fr/blog/</link>
         <description>Release notes for each published version of native-update, newest first: what each one added, changed, fixed or deprecated, and when it reached npm.</description>
-        <lastBuildDate>Mon, 14 Dec 2026 00:00:00 GMT</lastBuildDate>
+        <lastBuildDate>Tue, 22 Dec 2026 00:00:00 GMT</lastBuildDate>
         <docs>https://validator.w3.org/feed/docs/rss2.html</docs>
         <generator>https://github.com/jpmonette/feed</generator>
         <language>en-US</language>
         <copyright>Copyright © 2026 Native Update.</copyright>
+        <item>
+            <title><![CDATA[Native Update 5.2.3]]></title>
+            <link>https://nativeupdate-docs.aoneahsan.com/fr/blog/native-update-5-2-3/</link>
+            <guid>https://nativeupdate-docs.aoneahsan.com/fr/blog/native-update-5-2-3/</guid>
+            <pubDate>Tue, 22 Dec 2026 00:00:00 GMT</pubDate>
+            <description><![CDATA[Notes de version 5.2.3, avec 5.2.0 à 5.2.2 : mises à jour iOS refaites, Swift Package Manager, un bundle par plateforme et des projets d’exemple.]]></description>
+            <content:encoded><![CDATA[<p>Native Update 5.2.0 a été publié sur npm le 18 décembre 2026, et la version 5.2.3 a suivi le 22 décembre. Si vous utilisez une version 5.2 antérieure, installez la 5.2.3 : elle contient tous les correctifs ci-dessous. L’historique complet se trouve dans le <a class="" href="https://nativeupdate-docs.aoneahsan.com/fr/changelog/">journal des versions</a>.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="523---2026-12-22">[5.2.3] - 2026-12-22<a href="https://nativeupdate-docs.aoneahsan.com/fr/blog/native-update-5-2-3/#523---2026-12-22" class="hash-link" aria-label="Lien direct vers [5.2.3] - 2026-12-22" title="Lien direct vers [5.2.3] - 2026-12-22" translate="no">​</a></h2>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="ajouté">Ajouté<a href="https://nativeupdate-docs.aoneahsan.com/fr/blog/native-update-5-2-3/#ajout%C3%A9" class="hash-link" aria-label="Lien direct vers Ajouté" title="Lien direct vers Ajouté" translate="no">​</a></h3>
+<ul>
+<li class=""><strong>Des projets d’exemple prêts à lancer.</strong> Une application Capacitor et le serveur Express qui lui fournit ses mises à jour sont publics sur <a href="https://github.com/aoneahsan/native-update-examples" target="_blank" rel="noopener noreferrer" class="">native-update-examples</a>. Le lien du dépôt sur npm y mène désormais.</li>
+<li class="">La section Licence du README précise ce que couvre l’offre gratuite : toutes les fonctionnalités, 30 applications et 5 000 utilisateurs actifs par mois.</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="modifié">Modifié<a href="https://nativeupdate-docs.aoneahsan.com/fr/blog/native-update-5-2-3/#modifi%C3%A9" class="hash-link" aria-label="Lien direct vers Modifié" title="Lien direct vers Modifié" translate="no">​</a></h3>
+<ul>
+<li class="">Compilé avec Rollup 5. Les points d’entrée et l’API du paquet sont les mêmes qu’en 5.2.2.</li>
+</ul>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="522---2026-12-22">[5.2.2] - 2026-12-22<a href="https://nativeupdate-docs.aoneahsan.com/fr/blog/native-update-5-2-3/#522---2026-12-22" class="hash-link" aria-label="Lien direct vers [5.2.2] - 2026-12-22" title="Lien direct vers [5.2.2] - 2026-12-22" translate="no">​</a></h2>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="corrigé">Corrigé<a href="https://nativeupdate-docs.aoneahsan.com/fr/blog/native-update-5-2-3/#corrig%C3%A9" class="hash-link" aria-label="Lien direct vers Corrigé" title="Lien direct vers Corrigé" translate="no">​</a></h3>
+<ul>
+<li class=""><strong>Web : <code>checkForUpdate()</code> ne lève plus d’erreur lors d’une première visite.</strong> Un navigateur où rien n’est encore installé reçoit une réponse au lieu d’une erreur.</li>
+<li class=""><strong>Une URL de téléchargement refusée par le plugin est signalée comme refusée,</strong> avec son propre code d’erreur, et non comme une panne réseau.</li>
+<li class=""><strong>L’installation par Swift Package Manager fonctionne de nouveau.</strong> Dans 5.2.0 et 5.2.1, <code>Package.swift</code> pointait vers le dossier de notre application d’exemple ; il pointe de nouveau vers le plugin.</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="ajouté-1">Ajouté<a href="https://nativeupdate-docs.aoneahsan.com/fr/blog/native-update-5-2-3/#ajout%C3%A9-1" class="hash-link" aria-label="Lien direct vers Ajouté" title="Lien direct vers Ajouté" translate="no">​</a></h3>
+<ul>
+<li class=""><strong><a class="" href="https://nativeupdate-docs.aoneahsan.com/fr/reference/cli/deploy/"><code>native-update deploy --platform android|ios|all</code></a>.</strong> Une même application Native Update peut désormais contenir un bundle distinct pour chaque plateforme, ce qu’exigent les bundles Hermes de React Native. La valeur par défaut reste <code>all</code>.</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="sécurité">Sécurité<a href="https://nativeupdate-docs.aoneahsan.com/fr/blog/native-update-5-2-3/#s%C3%A9curit%C3%A9" class="hash-link" aria-label="Lien direct vers Sécurité" title="Lien direct vers Sécurité" translate="no">​</a></h3>
+<ul>
+<li class="">Le service derrière le plugin a reçu une série de correctifs le 2026-12-20 : les adresses de webhook IPv6 tunnelisées sont refusées, la suppression du compte et le téléchargement des keystores exigent une connexion récente, et un autre compte ne peut plus savoir quels identifiants d’application existent. Rien à changer dans votre application.</li>
+</ul>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="521---2026-12-19">[5.2.1] - 2026-12-19<a href="https://nativeupdate-docs.aoneahsan.com/fr/blog/native-update-5-2-3/#521---2026-12-19" class="hash-link" aria-label="Lien direct vers [5.2.1] - 2026-12-19" title="Lien direct vers [5.2.1] - 2026-12-19" translate="no">​</a></h2>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="corrigé-1">Corrigé<a href="https://nativeupdate-docs.aoneahsan.com/fr/blog/native-update-5-2-3/#corrig%C3%A9-1" class="hash-link" aria-label="Lien direct vers Corrigé" title="Lien direct vers Corrigé" translate="no">​</a></h3>
+<ul>
+<li class=""><strong>iOS : les vérifications en arrière-plan fonctionnent après un redémarrage de l’application par iOS.</strong> Les réglages, l’URL du serveur et la clé sont conservés sur l’appareil : une vérification n’a plus besoin que le code web s’exécute d’abord. Ajoutez <code>NativeUpdateBackgroundTask.register()</code> à votre AppDelegate.</li>
+<li class=""><strong>iOS et Android : une version annulée par un retour arrière n’est plus proposée à cet appareil.</strong> Un build corrigé est proposé comme d’habitude.</li>
+<li class=""><strong>iOS : le mode d’arrière-plan est <code>fetch</code>.</strong> Les guides précédents citaient un mode qui n’existe pas chez Apple. Vérifiez votre <code>Info.plist</code>.</li>
+</ul>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="520---2026-12-18">[5.2.0] - 2026-12-18<a href="https://nativeupdate-docs.aoneahsan.com/fr/blog/native-update-5-2-3/#520---2026-12-18" class="hash-link" aria-label="Lien direct vers [5.2.0] - 2026-12-18" title="Lien direct vers [5.2.0] - 2026-12-18" translate="no">​</a></h2>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="ajouté-2">Ajouté<a href="https://nativeupdate-docs.aoneahsan.com/fr/blog/native-update-5-2-3/#ajout%C3%A9-2" class="hash-link" aria-label="Lien direct vers Ajouté" title="Lien direct vers Ajouté" translate="no">​</a></h3>
+<ul>
+<li class=""><strong>Les mises à jour en direct sur iOS ont été refaites et éprouvées</strong> sur le simulateur iPhone 17 (iOS 26). Elles suivent les mêmes règles que sur Android. Un bundle signé s’applique et survit à un démarrage à froid, et le bundle actif est servi avant le chargement de la première page : les fichiers intégrés n’apparaissent donc jamais furtivement. Deux démarrages à froid non confirmés provoquent un retour arrière, un échec d’intégrité le provoque immédiatement, un nouveau build de l’App Store retire les anciens bundles, et <code>notifyAppReady()</code> supprime tout sauf le bundle actif et sa cible de retour arrière. Les bundles passent dans Application Support, hors sauvegarde ; ceux de la version 5.1.0 et des précédentes sont migrés au premier démarrage.</li>
+<li class=""><strong><a class="" href="https://nativeupdate-docs.aoneahsan.com/fr/platforms/ios/">Swift Package Manager</a>.</strong> Le package contient un <code>Package.swift</code>, que <code>npx cap add ios</code> utilise avec Capacitor 9. CocoaPods (<code>NativeUpdate.podspec</code>) fonctionne toujours.</li>
+<li class=""><strong>Manifeste de confidentialité.</strong> Le plugin iOS déclare son utilisation d’UserDefaults et des horodatages de fichiers (<code>PrivacyInfo.xcprivacy</code>), comme l’exige App Store Connect.</li>
+<li class=""><strong>SDK iOS natif.</strong> <code>NativeUpdateSDK</code> 1.4.0, un package Swift publié depuis son propre dépôt public (<a href="https://github.com/aoneahsan/native-update-ios" target="_blank" rel="noopener noreferrer" class="">aoneahsan/native-update-ios</a>), apporte aux applications Swift natives les mises à jour signées des ressources, les correctifs delta et la version minimale (<code>sdk/ios/README.md</code>). React Native (<code>native-update-react-native</code> 1.4.0) fonctionne désormais sur iOS avec le même noyau Swift.</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="modifié-1">Modifié<a href="https://nativeupdate-docs.aoneahsan.com/fr/blog/native-update-5-2-3/#modifi%C3%A9-1" class="hash-link" aria-label="Lien direct vers Modifié" title="Lien direct vers Modifié" translate="no">​</a></h3>
+<ul>
+<li class="">Sur iOS, <code>configure()</code> avec les mêmes réglages après une application aboutit au lieu d’être refusé, comme sur Android, si bien que le code de démarrage du nouveau bundle s’exécute. Une configuration différente reste refusée jusqu’à <code>reset()</code>.</li>
+<li class="">Sur iOS, <code>requestReview()</code> utilise <code>AppStore.requestReview(in:)</code> et répond <code>shown</code>/<code>displayed</code> et <code>allowed</code>/<code>canRequest</code>, les mêmes clés que sur Android.</li>
+<li class="">Sur iOS, <code>getAppUpdateInfo()</code> répond <code>updateAvailable: false</code> quand l’application ne figure pas dans la boutique du pays de l’appareil, au lieu d’échouer. <code>openAppStore()</code> n’accepte qu’un identifiant App Store numérique et ouvre directement <code>apps.apple.com</code>.</li>
+<li class="">Les vérifications en arrière-plan sur iOS ne sont enregistrées que si l’<code>Info.plist</code> de l’application autorise l’identifiant de la tâche : une entrée manquante ne fait plus planter l’application au lancement.</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="corrigé-2">Corrigé<a href="https://nativeupdate-docs.aoneahsan.com/fr/blog/native-update-5-2-3/#corrig%C3%A9-2" class="hash-link" aria-label="Lien direct vers Corrigé" title="Lien direct vers Corrigé" translate="no">​</a></h3>
+<ul>
+<li class="">Les erreurs iOS parviennent désormais à JavaScript avec les bons <code>code</code> et <code>message</code>. Auparavant, les deux étaient intervertis dans les appels de mise à jour de l’App Store.</li>
+<li class="">Sur iOS, <code>getLatest()</code> est rejeté avec <code>NETWORK_ERROR</code> quand le serveur est injoignable, comme sur Android (ISSUE-14).</li>
+</ul>]]></content:encoded>
+        </item>
         <item>
             <title><![CDATA[Native Update 5.1.0]]></title>
             <link>https://nativeupdate-docs.aoneahsan.com/fr/blog/native-update-5-1-0/</link>
