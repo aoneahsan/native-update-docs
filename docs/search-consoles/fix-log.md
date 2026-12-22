@@ -50,3 +50,10 @@ Comparison facts were last checked on 2026-12-04 and are unchanged.
 - Google sitemap: sc-domain:nativeupdate-docs.aoneahsan.com, 204
 - Bing API: not sent, no key (IndexNow covers Bing)
 - Yandex API: not sent, no token (IndexNow covers Yandex)
+
+### 2026-12-22 · seo-submit · docs
+
+- IndexNow: 1200 addresses, 200
+- Google sitemap: not sent, no service account
+- Bing API: not sent, no key (IndexNow covers Bing)
+- Yandex API: not sent, no token (IndexNow covers Yandex)

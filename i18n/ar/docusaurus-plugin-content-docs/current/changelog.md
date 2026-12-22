@@ -55,7 +55,7 @@ mdx:
 - **أُعيد بناء التحديثات المباشرة على iOS وجرى إثباتها** على محاكي iPhone 17 (iOS 26)، وهي تتبع القواعد نفسها المتبعة على Android. تُطبَّق الحزمة الموقّعة وتبقى بعد التشغيل البارد، وتُقدَّم الحزمة النشطة قبل تحميل الصفحة الأولى، فلا تومض الملفات المدمجة أبدًا. يؤدي تشغيلان باردان غير مؤكدين إلى التراجع، ويؤدي فشل فحص السلامة إلى التراجع فورًا، ويُحيل بناء App Store الجديد الحزم الأقدم إلى التقاعد، ويحذف `notifyAppReady()` كل شيء عدا الحزمة النشطة والحزمة التي يُتراجع إليها. وتنتقل الحزم إلى Application Support خارج النسخ الاحتياطي؛ أما حزم 5.1.0 وما قبله فتُنقل عند أول تشغيل.
 - **Swift Package Manager.** تتضمن الحزمة ملف `Package.swift` الذي يستخدمه `npx cap add ios` على Capacitor 9. ولا يزال CocoaPods (`NativeUpdate.podspec`) يعمل.
 - **بيان الخصوصية.** تصرّح إضافة iOS باستخدامها UserDefaults والطوابع الزمنية للملفات (`PrivacyInfo.xcprivacy`)، كما يشترط App Store Connect.
-- **SDK أصلية لنظام iOS.** تجلب `NativeUpdateSDK` 1.4.0، وهي حزمة Swift تُنشر من مستودعها العام ([aoneahsan/native-update-ios](https://github.com/aoneahsan/native-update-ios))، تحديثات الأصول الموقّعة والترقيعات التفاضلية والحد الأدنى للإصدار إلى تطبيقات Swift الأصلية (`sdk/ios/README.md`). ويعمل Flutter (`native_update` 1.4.0) وReact Native (`native-update-react-native` 1.4.0) الآن على iOS بنواة Swift نفسها.
+- **SDK أصلية لنظام iOS.** تجلب `NativeUpdateSDK` 1.4.0، وهي حزمة Swift تُنشر من مستودعها العام ([aoneahsan/native-update-ios](https://github.com/aoneahsan/native-update-ios))، تحديثات الأصول الموقّعة والترقيعات التفاضلية والحد الأدنى للإصدار إلى تطبيقات Swift الأصلية (`sdk/ios/README.md`). ويعمل React Native (`native-update-react-native` 1.4.0) الآن على iOS بنواة Swift نفسها.
 
 ### تغييرات
 

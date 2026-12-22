@@ -233,7 +233,7 @@ export function CompareFacts({ slug, hideNotStated = false }: { slug: string; hi
         </table>
       </Scroller>
       <p>
-        <Link href={pricingUrl(currentLocale)}>{w.freePlan}</Link>
+        <Link href={pricingUrl(currentLocale)} className={styles.alone}>{w.freePlan}</Link>
       </p>
       <p className={styles.label} id={`${id}-features`}>{w.featuresTitle}</p>
       <Scroller labelId={`${id}-features`}>

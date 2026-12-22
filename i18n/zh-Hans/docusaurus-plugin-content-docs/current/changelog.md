@@ -52,7 +52,7 @@ mdx:
 - **iOS 实时更新已重建并通过验证**，测试环境为 iPhone 17 模拟器（iOS 26），遵循与 Android 相同的规则。已签名的更新包可以应用并在冷启动后继续生效；活动更新包在首个页面加载之前就已提供，因此不会闪现内置文件。两次未确认的冷启动会触发回滚，完整性校验失败会立即回滚，新的 App Store 构建会停用较旧的更新包，`notifyAppReady()` 会清理活动更新包及其回滚目标以外的所有内容。更新包移至 Application Support，并排除在备份之外；5.1.0 及更早版本的更新包会在首次启动时迁移。
 - **Swift Package Manager。** 软件包附带 `Package.swift`，`npx cap add ios` 在 Capacitor 9 上会使用它。CocoaPods（`NativeUpdate.podspec`）仍然可用。
 - **隐私清单。** iOS 插件按 App Store Connect 的要求声明其对 UserDefaults 和文件时间戳的使用（`PrivacyInfo.xcprivacy`）。
-- **原生 iOS SDK。** `NativeUpdateSDK` 1.4.0 是一个 Swift 软件包，从独立的公开仓库（[aoneahsan/native-update-ios](https://github.com/aoneahsan/native-update-ios)）发布，为原生 Swift 应用带来已签名的资源更新、增量补丁和最低版本（`sdk/ios/README.md`）。Flutter（`native_update` 1.4.0）和 React Native（`native-update-react-native` 1.4.0）现在基于同一个 Swift 核心支持 iOS。
+- **原生 iOS SDK。** `NativeUpdateSDK` 1.4.0 是一个 Swift 软件包，从独立的公开仓库（[aoneahsan/native-update-ios](https://github.com/aoneahsan/native-update-ios)）发布，为原生 Swift 应用带来已签名的资源更新、增量补丁和最低版本（`sdk/ios/README.md`）。React Native（`native-update-react-native` 1.4.0）现在基于同一个 Swift 核心支持 iOS。
 
 ### 变更
 

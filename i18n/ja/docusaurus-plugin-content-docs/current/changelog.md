@@ -55,7 +55,7 @@ mdx:
 - **iOS のライブアップデートを作り直し、動作を確認しました。** 確認には iPhone 17 シミュレーター（iOS 26）を使用しました。Android と同じルールに従います。署名付きバンドルは適用後、コールドスタートをまたいで維持されます。有効なバンドルは最初のページの読み込み前に配信されるため、内蔵ファイルが一瞬表示されることはありません。確認されないコールドスタートが 2 回続くとロールバックし、整合性の検証に失敗した場合はただちにロールバックします。App Store の新しいビルドは古いバンドルを無効にし、`notifyAppReady()` は有効なバンドルとそのロールバック先以外をすべて削除します。バンドルの保存先は Application Support に移り、バックアップの対象外になりました。5.1.0 以前のバンドルは初回起動時に移行されます。
 - **Swift Package Manager。** パッケージに `Package.swift` が含まれ、Capacitor 9 の `npx cap add ios` はこれを使用します。CocoaPods（`NativeUpdate.podspec`）も引き続き利用できます。
 - **プライバシーマニフェスト。** iOS プラグインは、App Store Connect の要件に従い、UserDefaults とファイルのタイムスタンプの使用を宣言します（`PrivacyInfo.xcprivacy`）。
-- **ネイティブ iOS SDK。** `NativeUpdateSDK` 1.4.0 は、専用の公開リポジトリ（[aoneahsan/native-update-ios](https://github.com/aoneahsan/native-update-ios)）から公開される Swift パッケージです。署名付きのアセット更新、差分パッチ、最低バージョンをネイティブの Swift アプリで利用できます（`sdk/ios/README.md`）。Flutter（`native_update` 1.4.0）と React Native（`native-update-react-native` 1.4.0）も、同じ Swift コアで iOS に対応しました。
+- **ネイティブ iOS SDK。** `NativeUpdateSDK` 1.4.0 は、専用の公開リポジトリ（[aoneahsan/native-update-ios](https://github.com/aoneahsan/native-update-ios)）から公開される Swift パッケージです。署名付きのアセット更新、差分パッチ、最低バージョンをネイティブの Swift アプリで利用できます（`sdk/ios/README.md`）。React Native（`native-update-react-native` 1.4.0）も、同じ Swift コアで iOS に対応しました。
 
 ### 変更
 

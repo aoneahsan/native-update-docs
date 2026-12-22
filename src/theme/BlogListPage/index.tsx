@@ -43,7 +43,7 @@ function BlogListPageContent(props: Props): ReactNode {
     <BlogLayout sidebar={sidebar}>
       <header className="margin-bottom--xl">
         <Heading as="h1">{metadata.blogTitle}</Heading>
-        <p>{metadata.blogDescription}</p>
+        <p className="nu-measure">{metadata.blogDescription}</p>
       </header>
       <BlogPostItems items={items} />
       <BlogListPaginator metadata={metadata} />

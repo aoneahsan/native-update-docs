@@ -134,6 +134,7 @@ html:is([lang='zh-Hans'], [lang='ja']) { line-break: strict; }
     align-items: center;
     justify-content: center;
   }
+  .footer__link-item { min-inline-size: 2.75rem; }
   .breadcrumbs__link,
   .footer__link-item,
   .markdown li > a:first-child,
@@ -182,6 +183,7 @@ html:is([lang='ar'], [lang='ur']) {
 
 /* A markdown table cell wraps its text inside the same measure (src/theme/MDXComponents.tsx), so a description column
    stays readable however wide the docs column grows. */
+.nu-measure { max-inline-size: var(--nu-measure); }
 .nu-cell {
   display: block;
   max-inline-size: var(--nu-measure);

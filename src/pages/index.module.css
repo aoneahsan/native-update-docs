@@ -163,3 +163,4 @@
     grid-template-columns: 1fr 1fr;
   }
 }
+@media (pointer: coarse) { .steps a, .guides a { display: inline-flex; align-items: center; min-height: 2.75rem; } }

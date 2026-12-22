@@ -72,8 +72,8 @@ Entries labelled “development draft” were never published to npm. Published 
   App Store Connect requires.
 - **Native iOS SDK.** `NativeUpdateSDK` 1.4.0, a Swift package published from its own public repository
   ([aoneahsan/native-update-ios](https://github.com/aoneahsan/native-update-ios)), brings signed asset updates, delta
-  patches and the update floor to native Swift apps (`sdk/ios/README.md`). Flutter (`native_update` 1.4.0) and React
-  Native (`native-update-react-native` 1.4.0) now work on iOS on the same Swift core.
+  patches and the update floor to native Swift apps (`sdk/ios/README.md`). React Native
+  (`native-update-react-native` 1.4.0) now works on iOS on the same Swift core.
 
 ### Changed
 
