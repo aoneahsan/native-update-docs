@@ -130,7 +130,6 @@ html:is([lang='zh-Hans'], [lang='ja']) { line-break: strict; }
     min-inline-size: 2.75rem;
     min-block-size: 2.75rem;
   }
-  .navbar__toggle,
   .navbar__items [class*='colorModeToggle'] button {
     display: inline-flex;
     align-items: center;
@@ -198,6 +197,21 @@ html:is([lang='ar'], [lang='ur']) {
 
 /* From 1920 px the page column grows with the screen, so a 2560 screen is not left half empty; the reading measure
    keeps every line short (every-device: width use). */
+/* The menu button centres its icon only where Infima shows it; above 996 px the full bar is there instead. */
+@media (pointer: coarse) and (max-width: 996px) {
+  .navbar__toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+}
+/* The longer languages fill the bar between 997 and 1279 px and squeezed the name out. Quick Start and About stay on
+   the home page and in the footer, so the bar gives their room to the name. */
+.navbar__brand { flex-shrink: 0; }
+@media (min-width: 997px) and (max-width: 1279px) {
+  .navbar__items > .nav-when-roomy { display: none; }
+  .navbar__search-input { inline-size: 10rem; }
+}
 @media (min-width: 1920px) {
   :root { --ifm-container-width-xl: clamp(1320px, 60vw, 1600px); }
 }

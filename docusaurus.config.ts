@@ -363,12 +363,14 @@ const config: Config = {
           to: '/getting-started/quick-start',
           label: 'Quick Start',
           position: 'left',
+          className: 'nav-when-roomy',
         },
         ...(HAS_POSTS ? [{ to: POSTS_PATH, label: 'Posts', position: 'left' as const }] : []),
         {
           to: '/about',
           label: 'About',
           position: 'right',
+          className: 'nav-when-roomy',
         },
         {
           type: 'dropdown',
