@@ -4,7 +4,7 @@ title: "API key کو اپنی ایپ تک محدود کریں"
 description: "native-update کی API key کو ویب origins، Android package اور signing certificate، اور iOS bundle ID تک محدود کریں تاکہ اسے ایپ میں محفوظ طریقے سے شامل کیا جا سکے۔"
 keywords: [native-update api key restrictions, restrict api key origin, android signing cert sha256 api key, ios bundle id api key, ship api key in app, capacitor ota api key security]
 last_update:
-  date: 2026-07-14
+  date: 2026-12-22
   author: Native Update team
 ---
 
@@ -39,6 +39,15 @@ last_update:
 - loopback، private اور link-local IPs: `127.0.0.1`، `10.x.x.x`، `172.16–31.x.x`، `192.168.x.x`، `169.254.x.x`، `[::1]`، `fc00::/7`، `fe80::/10`۔
 
 **عوامی** IP، مثلاً `203.0.113.5` یا `[2606:4700::1111]`، کو بھی HTTPS چاہیے۔
+
+### براؤزر ایکسٹینشنز {#browser-extensions}
+
+ایکسٹینشن اپنے ہی اوریجن سے API کو کال کرتی ہے۔ اسے اسی فہرست میں شامل کریں:
+
+- `chrome-extension://abcdefghijklmnopabcdefghijklmnop` — Chrome یا Edge کی ایک ایکسٹینشن، اس کی 32 حروف کی id سے۔ ہر اسٹور آپ کی ایکسٹینشن کو الگ id دیتا ہے، اس لیے ہر اسٹور کے لیے ایک اندراج شامل کریں۔
+- `moz-extension://*` — Firefox کی تمام ایکسٹینشنز۔ Firefox ہر انسٹال کو بے ترتیب پتا دیتا ہے، اس لیے کلید صرف آپ کی ایکسٹینشن تک محدود نہیں کی جا سکتی۔
+
+API کا پتا `host_permissions` میں نہ رکھیں۔ اس اجازت کے ساتھ Chrome `GET` درخواستوں میں `Origin` نہیں بھیجتا، اور محدود کلید `403` لوٹاتی ہے۔ API کے CORS ہیڈرز پہلے ہی ایکسٹینشنز کو کال کرنے دیتے ہیں۔
 
 ## Android: مجاز ایپس
 

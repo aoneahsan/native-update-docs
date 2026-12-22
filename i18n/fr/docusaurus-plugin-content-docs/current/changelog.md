@@ -10,6 +10,13 @@ Ce fichier retrace les changements notables du projet. Il suit le format [Keep a
 
 Les entrées marquées « brouillon de développement » n’ont jamais été publiées sur npm. Les dates des versions publiées suivent le registre npm ; celles de 1.0.6, 1.0.7 et 1.4.0 ont été corrigées.
 
+## [5.2.4] - 2026-12-22
+
+### Modifié
+
+- Changement interne uniquement : les plus gros fichiers source sont découpés en fichiers plus petits. L’API publique, les événements, les codes d’erreur et le comportement natif sont inchangés.
+- Android : AndroidX Core 1.20.0, WorkManager 2.12.0, OkHttp 5.5.1 et Gson 2.15.0. Votre application n’a pas besoin d’une nouvelle version du SDK ou de Gradle.
+
 ## [5.2.3] - 2026-12-22
 
 ### Ajouté

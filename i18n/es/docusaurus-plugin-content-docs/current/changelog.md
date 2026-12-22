@@ -10,6 +10,13 @@ Los cambios importantes de este proyecto se documentan aquí. El formato sigue [
 
 Las entradas marcadas como «borrador de desarrollo» nunca se publicaron en npm. Las fechas de las versiones publicadas siguen el registro de npm; se corrigieron las de 1.0.6, 1.0.7 y 1.4.0.
 
+## [5.2.4] - 2026-12-22
+
+### Cambiado
+
+- Solo interno: los archivos de código más grandes se han dividido en otros más pequeños. La API pública, los eventos, los códigos de error y el comportamiento nativo no cambian.
+- Android: AndroidX Core 1.20.0, WorkManager 2.12.0, OkHttp 5.5.1 y Gson 2.15.0. Su aplicación no necesita una versión nueva del SDK ni de Gradle.
+
 ## [5.2.3] - 2026-12-22
 
 ### Añadido

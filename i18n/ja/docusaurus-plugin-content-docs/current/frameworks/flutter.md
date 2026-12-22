@@ -16,15 +16,15 @@ last_update:
 
 | パッケージ | `native_update` |
 |---|---|
-| バージョン | 1.2.0 |
+| バージョン | 1.4.0 |
 | Android | minSdk 26。全面的に対応 |
-| iOS | 16.0。アセット更新、ロールバック、差分ダウンロード、最低バージョン、アプリ内レビューに対応。Dartコードの更新はAndroidのみです。Flutter の iOS 対応は 1.4.0 に入っていますが、まだ pub.dev には公開されていません。 |
+| iOS | 16.0。アセット更新、ロールバック、差分ダウンロード、最低バージョン、アプリ内レビューに対応。Dartコードの更新はAndroidのみです。 |
 
 ## インストール
 
 ```yaml
 dependencies:
-  native_update: ^1.2.0
+  native_update: ^1.4.0
 ```
 
 Androidアプリの`minSdk`を26以上に設定してください。INTERNET権限はプラグイン自身が宣言します。
@@ -116,8 +116,6 @@ npx native-update deploy patch.zip --app 550e8400-e29b-41d4-a716-446655440000 --
 - `NativeUpdate.codeUpdatesActive()`で、現在実行中のDartコードがパッチ由来かどうかを確認できます。
 
 ## 最低バージョン {#update-floor}
-
-最低バージョンの機能は 1.4.0 に入っていますが、まだ pub.dev には公開されていません。以下のコードはそのバージョン用です。
 
 Native Update でアプリの最低バージョンを設定します。それより古いバージョンの端末は、まず自身の更新を試し、次に利用者へ知らせ、ブロックモードでは全画面のブロック表示で停止します。Android でも iOS でも同じように動作します。
 

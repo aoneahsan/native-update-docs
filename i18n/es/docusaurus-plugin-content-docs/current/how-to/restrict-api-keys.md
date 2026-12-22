@@ -4,7 +4,7 @@ title: Restringir una clave API a su aplicación
 description: Limite una clave nu_app_ por origen web, paquete y certificado Android, o identificador iOS, antes de incluirla en el binario.
 keywords: [native-update api key restrictions, restrict api key origin, android signing cert sha256 api key, ios bundle id api key, ship api key in app, capacitor ota api key security]
 last_update:
-  date: 2026-07-14
+  date: 2026-12-22
   author: Native Update team
 ---
 
@@ -32,6 +32,15 @@ Se compara el encabezado `Origin` del navegador, que JavaScript de una página n
 ### HTTPS salvo en redes locales
 
 Los hosts públicos requieren **HTTPS**. Puede escribir `app.example.com` y el panel guardará `https://app.example.com`; `http://app.example.com` se rechaza. HTTP solo se permite para `localhost` y sus subdominios, direcciones de loopback, privadas o de enlace local: `127.0.0.1`, `10.x.x.x`, `172.16–31.x.x`, `192.168.x.x`, `169.254.x.x`, `[::1]`, `fc00::/7` y `fe80::/10`. Una IP **pública**, como `203.0.113.5` o `[2606:4700::1111]`, también exige HTTPS.
+
+### Extensiones de navegador {#browser-extensions}
+
+Una extensión llama a la API desde su propio origen. Añádalo a la misma lista:
+
+- `chrome-extension://abcdefghijklmnopabcdefghijklmnop` — una extensión de Chrome o Edge, por su id de 32 letras. Cada tienda da a su extensión un id propio, así que añada una entrada por tienda.
+- `moz-extension://*` — todas las extensiones de Firefox. Firefox da a cada instalación una dirección aleatoria, así que la clave no se puede limitar solo a la suya.
+
+No incluya la dirección de la API en `host_permissions`. Con ese permiso, Chrome no envía `Origin` en las solicitudes `GET` y una clave restringida responde `403`. Las cabeceras CORS de la API ya permiten las llamadas de extensiones.
 
 ## Android: aplicaciones admitidas
 

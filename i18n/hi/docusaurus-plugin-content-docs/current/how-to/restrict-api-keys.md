@@ -4,7 +4,7 @@ title: API कुंजी अपने ऐप तक सीमित करे�
 description: native-update API कुंजी को वेब मूल पते, Android पैकेज और हस्ताक्षर प्रमाणपत्र, तथा iOS बंडल ID तक सीमित करें ताकि अपने प्रॉक्सी सर्वर के बिना ऐप में भेज सकें। डैशबोर्ड, keytool और सुरक्षा की सीमाएँ समझें।
 keywords: [native-update api key restrictions, restrict api key origin, android signing cert sha256 api key, ios bundle id api key, ship api key in app, capacitor ota api key security]
 last_update:
-  date: 2026-07-14
+  date: 2026-12-22
   author: Native Update team
 ---
 
@@ -39,6 +39,15 @@ last_update:
 - loopback, निजी और link-local IP—`127.0.0.1`, `10.x.x.x`, `172.16–31.x.x`, `192.168.x.x`, `169.254.x.x`, `[::1]`, `fc00::/7`, `fe80::/10`।
 
 **सार्वजनिक** IP (`203.0.113.5`, `[2606:4700::1111]`) अन्य सार्वजनिक होस्ट जैसे हैं: केवल HTTPS।
+
+### ब्राउज़र एक्सटेंशन {#browser-extensions}
+
+एक्सटेंशन अपने ही ओरिजिन से API को कॉल करता है। उसे इसी सूची में जोड़ें:
+
+- `chrome-extension://abcdefghijklmnopabcdefghijklmnop` — Chrome या Edge का एक एक्सटेंशन, उसकी 32 अक्षरों की id से। हर स्टोर आपके एक्सटेंशन को अलग id देता है, इसलिए हर स्टोर के लिए एक प्रविष्टि जोड़ें।
+- `moz-extension://*` — Firefox के सभी एक्सटेंशन। Firefox हर इंस्टॉल को एक रैंडम पता देता है, इसलिए कुंजी को केवल आपके एक्सटेंशन तक सीमित नहीं किया जा सकता।
+
+API का पता `host_permissions` में न रखें। इस अनुमति के साथ Chrome `GET` अनुरोधों में `Origin` नहीं भेजता, और सीमित कुंजी `403` लौटाती है। API के CORS हेडर एक्सटेंशन को पहले से कॉल करने देते हैं।
 
 ## Android: अनुमत ऐप
 

@@ -792,6 +792,534 @@
     "message": "标签",
     "description": "The title of the tag list page"
   },
+  "home.intro.title": {
+    "message": "Native Update 做什么"
+  },
+  "home.intro.what": {
+    "message": "Native Update 用来修改已经装在用户手机上的应用。您发布一个签名的版本，应用下载它，用您内置的公钥检查签名，并在下次打开时运行。只要改动属于商店规则允许这样发布的范围，中间就不需要商店审核。"
+  },
+  "home.intro.stacks": {
+    "message": "能更新什么取决于您的技术栈。Capacitor 应用替换整个网页包，React Native 应用替换 JavaScript。Flutter 和原生 Android、iOS 应用替换它们读取的文件，例如图片、配置和文案。新的原生代码始终通过商店发布，这里的每篇指南都会说明界线在哪里。"
+  },
+  "home.intro.service": {
+    "message": "同一个软件包还能请求商店更新或评价，并在应用关闭时检查新版本。您可以使用我们的托管服务，它带有控制台、渠道和分批发布，也可以使用遵循公开 API 的自建服务器。"
+  },
+  "home.intro.links": {
+    "message": "{home}展示控制台的实际使用，{plans}列出上限和价格，{apps}汇集了所有 SDK。这些文档针对版本 5。"
+  },
+  "home.intro.links.home": {
+    "message": "产品网站"
+  },
+  "home.intro.links.plans": {
+    "message": "方案页面"
+  },
+  "home.intro.links.apps": {
+    "message": "下载页面"
+  },
+  "home.start.title": {
+    "message": "从这里开始"
+  },
+  "home.start.install.title": {
+    "message": "安装软件包"
+  },
+  "home.start.install.body": {
+    "message": "把它加入 Capacitor 应用，同步原生项目，并在启动时调用一次 initialize()。"
+  },
+  "home.start.keys.title": {
+    "message": "生成签名密钥"
+  },
+  "home.start.keys.body": {
+    "message": "一条命令生成一对密钥。公钥放进应用，私钥由您保管。"
+  },
+  "home.start.first.title": {
+    "message": "发送第一次更新"
+  },
+  "home.start.first.body": {
+    "message": "改一行文字，构建、签名、上传，然后看着它出现在手机上。"
+  },
+  "home.start.rollback.title": {
+    "message": "练习一次还原"
+  },
+  "home.start.rollback.body": {
+    "message": "趁没有风险的时候把那次发布撤回一次，这样您就熟悉步骤了。"
+  },
+  "home.start.ci.title": {
+    "message": "接入 CI"
+  },
+  "home.start.ci.body": {
+    "message": "让构建流程签名并发布每个版本，密钥保存为机密变量。"
+  },
+  "home.guides.title": {
+    "message": "常用指南"
+  },
+  "home.guide.reactNative": {
+    "message": "在 React 启动之前加载签名的 JavaScript 包，支持 Android 和 iOS。"
+  },
+  "home.guide.flutter": {
+    "message": "更新应用读取的文件，以及 Dart 代码在什么情况下也能更新。"
+  },
+  "home.guide.android.title": {
+    "message": "原生 Android"
+  },
+  "home.guide.android": {
+    "message": "给不使用跨平台框架的应用准备的 Kotlin 库。"
+  },
+  "home.guide.ios.title": {
+    "message": "原生 iOS"
+  },
+  "home.guide.ios": {
+    "message": "适用于 UIKit 和 SwiftUI 应用的 Swift 软件包。"
+  },
+  "home.guide.reference.title": {
+    "message": "SDK 和 CLI 参考"
+  },
+  "home.guide.reference": {
+    "message": "所有方法、类型、事件、设置和命令，都在一个列表里。"
+  },
+  "home.guide.channels.title": {
+    "message": "渠道"
+  },
+  "home.guide.channels": {
+    "message": "先把版本发给测试人员，再发给所有人。"
+  },
+  "home.guide.rotate.title": {
+    "message": "更换签名密钥"
+  },
+  "home.guide.rotate": {
+    "message": "替换密钥，同时不影响已经安装的应用。"
+  },
+  "home.guide.codepush.title": {
+    "message": "离开 CodePush"
+  },
+  "home.guide.codepush": {
+    "message": "哪个调用对应哪个，切换后有什么变化。"
+  },
+  "home.guide.server.title": {
+    "message": "自建服务器"
+  },
+  "home.guide.server": {
+    "message": "一个小型 Express 服务器，能响应软件包发出的请求。"
+  },
+  "home.guide.trouble.title": {
+    "message": "故障排查"
+  },
+  "home.guide.trouble": {
+    "message": "更新一直不到、签名验证失败时，该检查什么。"
+  },
+  "home.features.title": {
+    "message": "这些文档包含什么"
+  },
+  "home.faq.title": {
+    "message": "大家最先问的问题"
+  },
+  "home.faq.store.q": {
+    "message": "我还需要发布商店版本吗？"
+  },
+  "home.faq.store.a": {
+    "message": "需要，用于原生代码：新插件、新权限，或者 Kotlin、Swift 的改动。网页包、JavaScript 包和应用读取的文件可以不经商店发布。"
+  },
+  "home.faq.broken.q": {
+    "message": "如果更新让应用无法使用怎么办？"
+  },
+  "home.faq.broken.a": {
+    "message": "应用启动完成后会调用 notifyAppReady()。从未调用它的包会在两次冷启动后被弃用，应用回到上一个正常的版本。"
+  },
+  "home.faq.ios.q": {
+    "message": "支持 iOS 吗？"
+  },
+  "home.faq.ios.a": {
+    "message": "支持。Capacitor 和 React Native 应用在 iOS 上更新自己的包，Flutter 和原生 iOS 应用更新它们读取的文件。Dart 代码更新仅限在 Google Play 之外分发的 Android 应用。"
+  },
+  "home.faq.server.q": {
+    "message": "我可以自己运行服务器吗？"
+  },
+  "home.faq.server.a": {
+    "message": "可以。软件包能与任何遵循本文档 API 约定的服务器通信。控制台和分批发布属于托管服务。"
+  },
+  "home.faq.cost.q": {
+    "message": "试用要花多少钱？"
+  },
+  "home.faq.cost.a": {
+    "message": "不用花钱。免费方案包含 {apps} 个应用和 {mau} 名月活跃用户。付费方案提高这些上限，Team 方案还增加席位。"
+  },
+  "home.updated": {
+    "message": "页面更新于 {date}"
+  },
+  "docs.related.title": {
+    "message": "相关页面"
+  },
+  "docs.compare.sum.title": {
+    "message": "简要对比"
+  },
+  "docs.compare.sum.both": {
+    "message": "双方都有"
+  },
+  "docs.compare.sum.ours": {
+    "message": "Native Update 有，{name} 写明没有"
+  },
+  "docs.compare.sum.theirs": {
+    "message": "{name} 有，Native Update 部分支持"
+  },
+  "docs.compare.sum.price": {
+    "message": "列出的最低付费月费"
+  },
+  "home.setup.needs": {
+    "message": "Native Update v5 要求构建应用的电脑装有 Node.js 24.16 或更高版本，应用使用 Capacitor 9，手机运行 iOS 16 或更高版本，或 Android 8.0（API 26）或更高版本。Android 构建使用 JDK 21 和 Android Studio Hedgehog 或更新版本。安装指南逐项列出这些要求和原因。"
+  },
+  "home.setup.source": {
+    "message": "您还需要一个发布版本的来源。托管服务需要 Native Update 账户，在产品网站上用 Google 登录即可开通。它会给您一个应用 ID、每个应用一个 API 密钥，以及控制台。如果改用自己的服务器，它必须响应 API 约定中的调用，而且没有控制台可用。"
+  },
+  "home.setup.otherStacks": {
+    "message": "React Native、Flutter 以及原生 Android 或 iOS 应用使用各自的 SDK，而不是这个 npm 包。它们的设置方式不同，下面每种都有指南。渠道、分阶段发布和控制台对所有技术栈的用法都一样。"
+  },
+  "home.release.install.title": {
+    "message": "安装软件包"
+  },
+  "home.release.install.body": {
+    "message": "添加软件包并同步原生项目。在 iOS 上，如果装有 Xcode，同步时还会运行 pod install。"
+  },
+  "home.release.app.title": {
+    "message": "在控制台中添加应用"
+  },
+  "home.release.app.body": {
+    "message": "在产品网站登录并添加一个应用，复制它的应用 ID 和 API 密钥。这个密钥可以限制为您的网页来源、您的 Android 包名及其签名证书，或您的 iOS bundle ID。"
+  },
+  "home.release.keys.title": {
+    "message": "生成签名密钥对"
+  },
+  "home.release.keys.body": {
+    "message": "每个应用做一次即可。公钥放进应用里。私钥不要进入 git，放在您自己的密钥库或 CI 机密中。"
+  },
+  "home.release.init.title": {
+    "message": "启动时调用 initialize()"
+  },
+  "home.release.init.body": {
+    "message": "在应用启动时调用一次，传入下一节中的设置。调用之后这些设置会被锁定。如果需要用其他值重新开始，reset() 会清除它们。"
+  },
+  "home.release.ready.title": {
+    "message": "确认每次正常启动"
+  },
+  "home.release.ready.body": {
+    "message": "在第一个界面渲染完成后调用 notifyAppReady()。从不调用它的新包会在两次冷启动后被视为失败，应用回到之前的包。"
+  },
+  "home.release.publish.title": {
+    "message": "构建、签名并发布"
+  },
+  "home.release.publish.body": {
+    "message": "构建您的网页应用，把输出打成一个包，签名后发布到某个渠道。发布到托管服务需要在 NATIVE_UPDATE_TOKEN 中提供管理访问令牌。这个令牌不是应用的 API 密钥，也绝不放进应用。"
+  },
+  "home.release.watch.title": {
+    "message": "看它到达手机，再撤回一次"
+  },
+  "home.release.watch.body": {
+    "message": "在测试手机上打开应用。它会检查自己的渠道，下载包，核对校验和与签名，然后应用它。接着趁没有风险，在控制台中停止这个版本的分发，让您在真正需要的那天之前就熟悉这些步骤。"
+  },
+  "home.config.appId": {
+    "message": "控制台为这个应用分配的应用 ID。它必须和 API 密钥属于同一个应用，否则检查不会返回任何内容。"
+  },
+  "home.config.serverUrl": {
+    "message": "您的更新服务器地址。托管服务的地址是 https://nativeupdatebe.aoneahsan.com/api，软件包会自己加上 /v1/updates/check。请在这里设置：setUpdateUrl() 已弃用，调用它不会有任何效果。"
+  },
+  "home.config.apiKey": {
+    "message": "控制台中这个应用的 API 密钥。设备每次检查都会发送它。它和 CLI 发布时使用的访问令牌是两回事。"
+  },
+  "home.config.channel": {
+    "message": "这台设备检查的唯一渠道，例如 production 或 staging。把测试人员的构建指向 staging，他们就会先收到版本。"
+  },
+  "home.config.autoUpdate": {
+    "message": "为兼容而保留的旧选项，默认为 false。在 Android 和 iOS 上，sync() 只做检查，所以请先用 downloadUpdate()，再在您的代码选定的时机调用 applyUpdate() 来安装。"
+  },
+  "home.config.publicKey": {
+    "message": "PEM 格式的公钥，来自您生成的密钥对。设备用它校验每个包的 RSA-SHA256 签名。"
+  },
+  "home.config.requireSignature": {
+    "message": "设为 true 后，未签名的包会被拒绝。只要有真实用户在用，就保持开启。"
+  },
+  "home.config.checksum": {
+    "message": "SHA-256 或 SHA-512。校验和不匹配的包永远不会被安装。"
+  },
+  "home.flow.upload": {
+    "message": "您把一个已签名的包上传到某个渠道，版本号要高于已经发布的版本。托管服务会在一个任务中核对它的校验和与签名，能生成差量时就生成差量。"
+  },
+  "home.flow.check": {
+    "message": "应用检查更新时，会发送它的渠道、当前版本、平台和设备 ID。服务器返回该渠道上最新的版本，但前提是这台设备在分阶段发布的范围内，并且原生版本足够新，能运行这个包。"
+  },
+  "home.flow.download": {
+    "message": "应用通过 HTTPS 下载：能用差量时下载差量，不能用时下载完整的包。然后用应用自带的公钥核对校验和与签名。"
+  },
+  "home.flow.apply": {
+    "message": "校验通过的包会立即应用，或留到下一次冷启动时加载，取决于您的代码怎么选。"
+  },
+  "home.flow.confirm": {
+    "message": "新包开始运行。如果它调用了 notifyAppReady()，就会保留下来。如果两次冷启动都没有这个调用，软件包会恢复上一个校验通过的包，或应用内自带的包。这里没有计时器，所以启动慢不算失败。"
+  },
+  "home.stacks.capacitor": {
+    "message": "整个网页包：HTML、CSS、JavaScript 以及与之放在一起的资源。新插件和原生代码的改动要通过应用商店发布。"
+  },
+  "home.stacks.reactNative": {
+    "message": "JavaScript 包及其资源，在 React 启动之前加载，Android 和 iOS 都支持。每次上传都会注明它是为哪个应用版本构建的，所以手机不会收到调用其中不存在的原生代码的 JavaScript。"
+  },
+  "home.stacks.flutter": {
+    "message": "应用读取的文件，例如图片、配置和文本。Dart 代码只能通过 bundle flutter-patch 发送给在 Google Play 之外安装的 Android 应用。"
+  },
+  "home.stacks.android.title": {
+    "message": "原生 Android"
+  },
+  "home.stacks.android": {
+    "message": "Kotlin 应用读取的文件，在有帮助时使用差量下载；当某个版本需要新的原生代码时，启动 Play 的立即更新。"
+  },
+  "home.stacks.ios.title": {
+    "message": "原生 iOS"
+  },
+  "home.stacks.ios": {
+    "message": "UIKit 或 SwiftUI 应用读取的已签名文件，支持差量下载。绝不包含 Swift 代码：Apple 不允许运行审核后下载的代码。"
+  },
+  "home.server.hosted": {
+    "message": "托管服务为您提供控制台、渠道、分阶段发布、数据分析、任务日志、API 密钥限制和更新下限。免费方案包含 {apps} 个应用和 {mau} 名月活跃用户，付费方案会提高这些上限。"
+  },
+  "home.server.own": {
+    "message": "您自己的服务器可以是任何能响应 API 约定中调用的 HTTPS 后端。软件包对两者的用法完全一样，设备上的检查也不变：校验和、签名和回滚。您放弃的是控制台，所以发布资格、分阶段发布和上限都要由您自己的代码决定。那个小型 Express 示例展示了这些调用；它只是一个起点，不是生产服务器。"
+  },
+  "home.versions.line": {
+    "message": "这些文档介绍的是 native-update {version}，属于第 5 版，也是我们唯一维护的主版本。新功能和修复只进入第 5 版。面向 Capacitor 8 的第 4 版只接受安全修复，直到 2027 年 2 月 14 日，之后不再发布任何版本，所以请在此之前迁移到 Capacitor 9。"
+  },
+  "home.versions.floor": {
+    "message": "从 5.1.0 起，您可以设置更新下限：应用在每个平台上仍然接受的最旧版本。低于下限的设备会先尝试自行更新，然后显示您的应用绘制的提示；在阻止模式下，会显示一个全屏的更新提示。可以在控制台中设置，也可以在 CI 中用 native-update floor set 设置。"
+  },
+  "home.terms.bundle.term": {
+    "message": "包"
+  },
+  "home.terms.bundle": {
+    "message": "由应用构建产物打成的 ZIP，带有版本号、校验和与签名。压缩后最大 100 MB，解压后最大 500 MB。"
+  },
+  "home.terms.channel.term": {
+    "message": "渠道"
+  },
+  "home.terms.channel": {
+    "message": "一条有名字的版本线。每台设备只检查其中一条。"
+  },
+  "home.terms.rollout.term": {
+    "message": "分阶段发布"
+  },
+  "home.terms.rollout": {
+    "message": "在下次检查时会收到某个版本的设备比例。不在范围内的设备会如实报告自己已是最新。"
+  },
+  "home.terms.stop.term": {
+    "message": "停止分发"
+  },
+  "home.terms.stop": {
+    "message": "把某个版本的发布比例设为 0%。新的设备不会再收到它；已经装上它的设备会一直保留，直到修复后的版本到来。"
+  },
+  "home.terms.rollback.term": {
+    "message": "回滚"
+  },
+  "home.terms.rollback": {
+    "message": "回到最后一个正常工作的包。如果两次冷启动都没有确认启动成功，软件包会自动回滚。它无法撤销原生代码，也无法撤销出问题的包已经写入的数据。"
+  },
+  "home.terms.ready": {
+    "message": "把正在运行的包标记为正常的调用。在第一个界面渲染完成后调用。"
+  },
+  "home.terms.delta.term": {
+    "message": "差量"
+  },
+  "home.terms.delta": {
+    "message": "只下载有变化的文件，格式为 NUDELTA/1。完整的包作为后备。"
+  },
+  "home.terms.key.term": {
+    "message": "应用 API 密钥"
+  },
+  "home.terms.key": {
+    "message": "设备每次检查时发送的密钥。可以把它限制为您的来源、您的 Android 包名或您的 iOS bundle ID。"
+  },
+  "home.terms.token.term": {
+    "message": "访问令牌"
+  },
+  "home.terms.token": {
+    "message": "用于 CLI、CI 和公开 API 的 nu_pat_ 令牌。它只能访问您选定的应用，一步即可撤销。"
+  },
+  "home.fix.none.title": {
+    "message": "没有收到任何更新"
+  },
+  "home.fix.none": {
+    "message": "检查设备的渠道是否与上传一致，应用 ID 和密钥是否属于同一个应用，新版本号是否更高，以及设备是否在分阶段发布的范围内。直接请求 /v1/updates/check，就能看出服务器有没有可提供的版本。"
+  },
+  "home.fix.download.title": {
+    "message": "下载中断"
+  },
+  "home.fix.download": {
+    "message": "观察 downloadProgress 和 updateStateChanged 事件。普通 http 下载地址会被拒绝；请通过 HTTPS 提供包，重试时在两次尝试之间稍作等待。"
+  },
+  "home.fix.checksum.title": {
+    "message": "校验和不匹配"
+  },
+  "home.fix.checksum": {
+    "message": "包在签名之后被改动过。请重新构建并签名，不要反复重试同一个文件。"
+  },
+  "home.fix.signature.title": {
+    "message": "签名校验失败"
+  },
+  "home.fix.signature": {
+    "message": "应用里的公钥和给包签名的私钥不是一对。如果您换过密钥，请按照密钥轮换指南操作。"
+  },
+  "home.fix.rolledBack.title": {
+    "message": "应用回到了旧版本"
+  },
+  "home.fix.rolledBack": {
+    "message": "新包从未调用 notifyAppReady()，所以软件包在两次冷启动后把它回滚了。请在第一个界面渲染完成后调用它。"
+  },
+  "home.fix.native.title": {
+    "message": "包需要更新的原生版本"
+  },
+  "home.fix.native": {
+    "message": "如果某个包要求的最低原生版本高于设备当前的版本，服务器就不会提供它。请先发布应用商店更新。"
+  },
+  "home.fix.plugin.title": {
+    "message": "插件在 Android 或 iOS 上未实现"
+  },
+  "home.fix.plugin": {
+    "message": "原生源码没有被识别。请再次运行 npx cap sync，并清理原生构建。"
+  },
+  "home.fix.stuck.title": {
+    "message": "有些手机一直不更新"
+  },
+  "home.fix.stuck": {
+    "message": "设置一个更新下限。低于下限的设备会尝试自行更新，仍然卡住的设备会发送一份报告，附上它们最近的更新尝试。"
+  },
+  "home.setup.title": {
+    "message": "安装之前"
+  },
+  "home.release.title": {
+    "message": "您的第一个版本：从安装到手机"
+  },
+  "home.release.lede": {
+    "message": "这七个步骤带一个 Capacitor 应用从没有任何更新，走到第一个已签名版本出现在手机上。每一步都链接到详细说明的页面。在真正需要之前，先在测试手机上完整做一遍。"
+  },
+  "home.config.title": {
+    "message": "传给 initialize() 的设置"
+  },
+  "home.config.lede": {
+    "message": "大多数应用都设置同样的八个值。其余设置及每一项的默认值，见配置参考。"
+  },
+  "home.flow.title": {
+    "message": "一次更新如何从您的构建到达手机"
+  },
+  "home.stacks.title": {
+    "message": "每种技术栈能更新什么"
+  },
+  "home.stacks.lede": {
+    "message": "发布步骤是共通的，但一个版本能携带什么并不相同。界线由应用商店规则划定，每份指南都写明了界线在哪里。"
+  },
+  "home.server.title": {
+    "message": "托管服务还是自己的服务器"
+  },
+  "home.versions.title": {
+    "message": "版本与更新下限"
+  },
+  "home.terms.title": {
+    "message": "这些文档使用的术语"
+  },
+  "home.fix.title": {
+    "message": "出现问题时"
+  },
+  "home.fix.lede": {
+    "message": "从您看到的现象入手。每一行都指向指南中对应的部分。"
+  },
+  "home.setup.more": {
+    "message": "安装指南中的全部要求"
+  },
+  "home.config.more": {
+    "message": "完整的配置参考"
+  },
+  "home.flow.more": {
+    "message": "同一个生命周期，附示意图"
+  },
+  "home.server.overview": {
+    "message": "如何选择"
+  },
+  "home.server.contract": {
+    "message": "API 约定"
+  },
+  "home.server.example": {
+    "message": "Express 示例"
+  },
+  "home.versions.floorLink": {
+    "message": "设置更新下限"
+  },
+  "home.versions.changelog": {
+    "message": "更新日志"
+  },
+  "home.fix.more": {
+    "message": "完整的故障排查指南"
+  },
+  "home.prod.test.title": {
+    "message": "在真实手机上测试包"
+  },
+  "home.prod.test": {
+    "message": "bundle verify 只用您的公钥核对签名，仅此而已。它不能证明 JavaScript 能运行，也不能证明手机能安装这个包。要验证这些，请发布到测试渠道，安装一个指向该渠道的测试构建，然后在设备上依次执行 checkForUpdate()、downloadUpdate()、applyUpdate() 和 notifyAppReady()。再发送一个签名错误的包，确认它会被拒绝。"
+  },
+  "home.prod.restrict.title": {
+    "message": "了解密钥限制能保护什么"
+  },
+  "home.prod.restrict": {
+    "message": "把应用密钥限制为您的来源、包名或 bundle ID，可以防止随意复用和配额滥用。但这不是设备认证：浏览器之外的客户端可以发送任意来源或应用标头。请把随应用发布的密钥当作有使用限制的客户端凭据，绝不要当作服务器机密。"
+  },
+  "home.prod.rotate.title": {
+    "message": "更换签名密钥而不让手机掉队"
+  },
+  "home.prod.rotate": {
+    "message": "已安装的应用信任它们自带的公钥。密钥轮换指南带您换到新密钥，同时让已经装在手机上的应用继续接受您的版本。"
+  },
+  "home.prod.ci.title": {
+    "message": "从 CI 发布"
+  },
+  "home.prod.ci": {
+    "message": "把私钥和访问令牌存为 CI 机密。每次改动都构建并校验，先发布到测试渠道，测试渠道没问题后再推广到 production。"
+  },
+  "home.prod.automate.title": {
+    "message": "用脚本或 AI 应用来操作"
+  },
+  "home.prod.automate": {
+    "message": "您在控制台中对版本做的任何操作，都可以用 nu_pat_ 访问令牌和公开 API 完成，也可以通过 MCP 让 AI 应用在您勾选的权限范围内完成。签名的 Webhooks 会在有变化时通知您自己的服务器。除非您给了删除权限，否则令牌不会删除任何东西。"
+  },
+  "home.prod.title": {
+    "message": "在真实用户收到版本之前"
+  },
+  "home.setup.codepush": {
+    "message": "正在 Capacitor 或 Cordova 应用中使用 CodePush？部署对应渠道，部署密钥对应应用 API 密钥。迁移指南会把 Native Update 装在 CodePush 旁边，两者同时运行，直到您移除旧的那个。使用 react-native-code-push 的 React Native 应用需要另一条迁移路径，因为包的格式不同。"
+  },
+  "home.terms.cold.term": {
+    "message": "冷启动"
+  },
+  "home.terms.cold": {
+    "message": "应用从关闭状态启动，而不是从后台返回。回滚计算的就是这种启动。"
+  },
+  "home.terms.next.term": {
+    "message": "下次启动"
+  },
+  "home.terms.next": {
+    "message": "把校验通过的包留到下一次冷启动时加载，而不是立即加载，适合必须在不重新加载的情况下完成的操作。"
+  },
+  "home.fix.network.title": {
+    "message": "无法连接服务器"
+  },
+  "home.fix.network": {
+    "message": "设备无法访问 serverUrl。请在手机上直接打开这个地址试试；在 iOS 上，App Transport Security 会阻止普通 http。"
+  },
+  "home.fix.quota.title": {
+    "message": "手机没有空间存放这个包"
+  },
+  "home.fix.quota": {
+    "message": "本地缓存已满。在下一次下载之前，用 delete() 删除旧的包。"
+  },
+  "home.prod.limits.title": {
+    "message": "了解回滚做不到什么"
+  },
+  "home.prod.limits": {
+    "message": "回滚只替换包。它不能撤回通过应用商店发布的原生改动，不能触达离线的手机，也不能撤销出问题的包已经写入的数据。请同时规划好这次事故需要的清理工作。"
+  },
+  "home.setup.codepushLink": {
+    "message": "从 CodePush 迁移"
+  },
   "docs.compare.plan.capgo.solo": {
     "message": "Solo"
   },
@@ -1079,533 +1607,5 @@
   },
   "docs.compare.note.capawesome-app-update-review.plugins": {
     "message": "npm 上的 MIT 软件包；这两款软件包不提供实时更新服务"
-  },
-  "home.intro.title": {
-    "message": "Native Update 做什么"
-  },
-  "home.intro.what": {
-    "message": "Native Update 用来修改已经装在用户手机上的应用。您发布一个签名的版本，应用下载它，用您内置的公钥检查签名，并在下次打开时运行。只要改动属于商店规则允许这样发布的范围，中间就不需要商店审核。"
-  },
-  "home.intro.stacks": {
-    "message": "能更新什么取决于您的技术栈。Capacitor 应用替换整个网页包，React Native 应用替换 JavaScript。Flutter 和原生 Android、iOS 应用替换它们读取的文件，例如图片、配置和文案。新的原生代码始终通过商店发布，这里的每篇指南都会说明界线在哪里。"
-  },
-  "home.intro.service": {
-    "message": "同一个软件包还能请求商店更新或评价，并在应用关闭时检查新版本。您可以使用我们的托管服务，它带有控制台、渠道和分批发布，也可以使用遵循公开 API 的自建服务器。"
-  },
-  "home.intro.links": {
-    "message": "{home}展示控制台的实际使用，{plans}列出上限和价格，{apps}汇集了所有 SDK。这些文档针对版本 5。"
-  },
-  "home.intro.links.home": {
-    "message": "产品网站"
-  },
-  "home.intro.links.plans": {
-    "message": "方案页面"
-  },
-  "home.intro.links.apps": {
-    "message": "下载页面"
-  },
-  "home.start.title": {
-    "message": "从这里开始"
-  },
-  "home.start.install.title": {
-    "message": "安装软件包"
-  },
-  "home.start.install.body": {
-    "message": "把它加入 Capacitor 应用，同步原生项目，并在启动时调用一次 initialize()。"
-  },
-  "home.start.keys.title": {
-    "message": "生成签名密钥"
-  },
-  "home.start.keys.body": {
-    "message": "一条命令生成一对密钥。公钥放进应用，私钥由您保管。"
-  },
-  "home.start.first.title": {
-    "message": "发送第一次更新"
-  },
-  "home.start.first.body": {
-    "message": "改一行文字，构建、签名、上传，然后看着它出现在手机上。"
-  },
-  "home.start.rollback.title": {
-    "message": "练习一次还原"
-  },
-  "home.start.rollback.body": {
-    "message": "趁没有风险的时候把那次发布撤回一次，这样您就熟悉步骤了。"
-  },
-  "home.start.ci.title": {
-    "message": "接入 CI"
-  },
-  "home.start.ci.body": {
-    "message": "让构建流程签名并发布每个版本，密钥保存为机密变量。"
-  },
-  "home.guides.title": {
-    "message": "常用指南"
-  },
-  "home.guide.reactNative": {
-    "message": "在 React 启动之前加载签名的 JavaScript 包，支持 Android 和 iOS。"
-  },
-  "home.guide.flutter": {
-    "message": "更新应用读取的文件，以及 Dart 代码在什么情况下也能更新。"
-  },
-  "home.guide.android.title": {
-    "message": "原生 Android"
-  },
-  "home.guide.android": {
-    "message": "给不使用跨平台框架的应用准备的 Kotlin 库。"
-  },
-  "home.guide.ios.title": {
-    "message": "原生 iOS"
-  },
-  "home.guide.ios": {
-    "message": "适用于 UIKit 和 SwiftUI 应用的 Swift 软件包。"
-  },
-  "home.guide.reference.title": {
-    "message": "SDK 和 CLI 参考"
-  },
-  "home.guide.reference": {
-    "message": "所有方法、类型、事件、设置和命令，都在一个列表里。"
-  },
-  "home.guide.channels.title": {
-    "message": "渠道"
-  },
-  "home.guide.channels": {
-    "message": "先把版本发给测试人员，再发给所有人。"
-  },
-  "home.guide.rotate.title": {
-    "message": "更换签名密钥"
-  },
-  "home.guide.rotate": {
-    "message": "替换密钥，同时不影响已经安装的应用。"
-  },
-  "home.guide.codepush.title": {
-    "message": "离开 CodePush"
-  },
-  "home.guide.codepush": {
-    "message": "哪个调用对应哪个，切换后有什么变化。"
-  },
-  "home.guide.server.title": {
-    "message": "自建服务器"
-  },
-  "home.guide.server": {
-    "message": "一个小型 Express 服务器，能响应软件包发出的请求。"
-  },
-  "home.guide.trouble.title": {
-    "message": "故障排查"
-  },
-  "home.guide.trouble": {
-    "message": "更新一直不到、签名验证失败时，该检查什么。"
-  },
-  "home.features.title": {
-    "message": "这些文档包含什么"
-  },
-  "home.faq.title": {
-    "message": "大家最先问的问题"
-  },
-  "home.faq.store.q": {
-    "message": "我还需要发布商店版本吗？"
-  },
-  "home.faq.store.a": {
-    "message": "需要，用于原生代码：新插件、新权限，或者 Kotlin、Swift 的改动。网页包、JavaScript 包和应用读取的文件可以不经商店发布。"
-  },
-  "home.faq.broken.q": {
-    "message": "如果更新让应用无法使用怎么办？"
-  },
-  "home.faq.broken.a": {
-    "message": "应用启动完成后会调用 notifyAppReady()。从未调用它的包会在两次冷启动后被弃用，应用回到上一个正常的版本。"
-  },
-  "home.faq.ios.q": {
-    "message": "支持 iOS 吗？"
-  },
-  "home.faq.ios.a": {
-    "message": "支持。Capacitor 和 React Native 应用在 iOS 上更新自己的包，Flutter 和原生 iOS 应用更新它们读取的文件。Dart 代码更新仅限在 Google Play 之外分发的 Android 应用。Flutter 的 iOS 支持在 1.4.0 中，这个版本还没有发布到 pub.dev。"
-  },
-  "home.faq.server.q": {
-    "message": "我可以自己运行服务器吗？"
-  },
-  "home.faq.server.a": {
-    "message": "可以。软件包能与任何遵循本文档 API 约定的服务器通信。控制台和分批发布属于托管服务。"
-  },
-  "home.faq.cost.q": {
-    "message": "试用要花多少钱？"
-  },
-  "home.faq.cost.a": {
-    "message": "不用花钱。免费方案包含 {apps} 个应用和 {mau} 名月活跃用户。付费方案提高这些上限，Team 方案还增加席位。"
-  },
-  "home.updated": {
-    "message": "页面更新于 {date}"
-  },
-  "docs.related.title": {
-    "message": "相关页面"
-  },
-  "docs.compare.sum.title": {
-    "message": "简要对比"
-  },
-  "docs.compare.sum.both": {
-    "message": "双方都有"
-  },
-  "docs.compare.sum.ours": {
-    "message": "Native Update 有，{name} 写明没有"
-  },
-  "docs.compare.sum.theirs": {
-    "message": "{name} 有，Native Update 部分支持"
-  },
-  "docs.compare.sum.price": {
-    "message": "列出的最低付费月费"
-  },
-  "home.setup.needs": {
-    "message": "Native Update v5 要求构建应用的电脑装有 Node.js 24.16 或更高版本，应用使用 Capacitor 9，手机运行 iOS 16 或更高版本，或 Android 8.0（API 26）或更高版本。Android 构建使用 JDK 21 和 Android Studio Hedgehog 或更新版本。安装指南逐项列出这些要求和原因。"
-  },
-  "home.setup.source": {
-    "message": "您还需要一个发布版本的来源。托管服务需要 Native Update 账户，在产品网站上用 Google 登录即可开通。它会给您一个应用 ID、每个应用一个 API 密钥，以及控制台。如果改用自己的服务器，它必须响应 API 约定中的调用，而且没有控制台可用。"
-  },
-  "home.setup.otherStacks": {
-    "message": "React Native、Flutter 以及原生 Android 或 iOS 应用使用各自的 SDK，而不是这个 npm 包。它们的设置方式不同，下面每种都有指南。渠道、分阶段发布和控制台对所有技术栈的用法都一样。"
-  },
-  "home.release.install.title": {
-    "message": "安装软件包"
-  },
-  "home.release.install.body": {
-    "message": "添加软件包并同步原生项目。在 iOS 上，如果装有 Xcode，同步时还会运行 pod install。"
-  },
-  "home.release.app.title": {
-    "message": "在控制台中添加应用"
-  },
-  "home.release.app.body": {
-    "message": "在产品网站登录并添加一个应用，复制它的应用 ID 和 API 密钥。这个密钥可以限制为您的网页来源、您的 Android 包名及其签名证书，或您的 iOS bundle ID。"
-  },
-  "home.release.keys.title": {
-    "message": "生成签名密钥对"
-  },
-  "home.release.keys.body": {
-    "message": "每个应用做一次即可。公钥放进应用里。私钥不要进入 git，放在您自己的密钥库或 CI 机密中。"
-  },
-  "home.release.init.title": {
-    "message": "启动时调用 initialize()"
-  },
-  "home.release.init.body": {
-    "message": "在应用启动时调用一次，传入下一节中的设置。调用之后这些设置会被锁定。如果需要用其他值重新开始，reset() 会清除它们。"
-  },
-  "home.release.ready.title": {
-    "message": "确认每次正常启动"
-  },
-  "home.release.ready.body": {
-    "message": "在第一个界面渲染完成后调用 notifyAppReady()。从不调用它的新包会在两次冷启动后被视为失败，应用回到之前的包。"
-  },
-  "home.release.publish.title": {
-    "message": "构建、签名并发布"
-  },
-  "home.release.publish.body": {
-    "message": "构建您的网页应用，把输出打成一个包，签名后发布到某个渠道。发布到托管服务需要在 NATIVE_UPDATE_TOKEN 中提供管理访问令牌。这个令牌不是应用的 API 密钥，也绝不放进应用。"
-  },
-  "home.release.watch.title": {
-    "message": "看它到达手机，再撤回一次"
-  },
-  "home.release.watch.body": {
-    "message": "在测试手机上打开应用。它会检查自己的渠道，下载包，核对校验和与签名，然后应用它。接着趁没有风险，在控制台中停止这个版本的分发，让您在真正需要的那天之前就熟悉这些步骤。"
-  },
-  "home.config.appId": {
-    "message": "控制台为这个应用分配的应用 ID。它必须和 API 密钥属于同一个应用，否则检查不会返回任何内容。"
-  },
-  "home.config.serverUrl": {
-    "message": "您的更新服务器地址。托管服务的地址是 https://nativeupdatebe.aoneahsan.com/api，软件包会自己加上 /v1/updates/check。请在这里设置：setUpdateUrl() 已弃用，调用它不会有任何效果。"
-  },
-  "home.config.apiKey": {
-    "message": "控制台中这个应用的 API 密钥。设备每次检查都会发送它。它和 CLI 发布时使用的访问令牌是两回事。"
-  },
-  "home.config.channel": {
-    "message": "这台设备检查的唯一渠道，例如 production 或 staging。把测试人员的构建指向 staging，他们就会先收到版本。"
-  },
-  "home.config.autoUpdate": {
-    "message": "为兼容而保留的旧选项，默认为 false。在 Android 和 iOS 上，sync() 只做检查，所以请先用 downloadUpdate()，再在您的代码选定的时机调用 applyUpdate() 来安装。"
-  },
-  "home.config.publicKey": {
-    "message": "PEM 格式的公钥，来自您生成的密钥对。设备用它校验每个包的 RSA-SHA256 签名。"
-  },
-  "home.config.requireSignature": {
-    "message": "设为 true 后，未签名的包会被拒绝。只要有真实用户在用，就保持开启。"
-  },
-  "home.config.checksum": {
-    "message": "SHA-256 或 SHA-512。校验和不匹配的包永远不会被安装。"
-  },
-  "home.flow.upload": {
-    "message": "您把一个已签名的包上传到某个渠道，版本号要高于已经发布的版本。托管服务会在一个任务中核对它的校验和与签名，能生成差量时就生成差量。"
-  },
-  "home.flow.check": {
-    "message": "应用检查更新时，会发送它的渠道、当前版本、平台和设备 ID。服务器返回该渠道上最新的版本，但前提是这台设备在分阶段发布的范围内，并且原生版本足够新，能运行这个包。"
-  },
-  "home.flow.download": {
-    "message": "应用通过 HTTPS 下载：能用差量时下载差量，不能用时下载完整的包。然后用应用自带的公钥核对校验和与签名。"
-  },
-  "home.flow.apply": {
-    "message": "校验通过的包会立即应用，或留到下一次冷启动时加载，取决于您的代码怎么选。"
-  },
-  "home.flow.confirm": {
-    "message": "新包开始运行。如果它调用了 notifyAppReady()，就会保留下来。如果两次冷启动都没有这个调用，软件包会恢复上一个校验通过的包，或应用内自带的包。这里没有计时器，所以启动慢不算失败。"
-  },
-  "home.stacks.capacitor": {
-    "message": "整个网页包：HTML、CSS、JavaScript 以及与之放在一起的资源。新插件和原生代码的改动要通过应用商店发布。"
-  },
-  "home.stacks.reactNative": {
-    "message": "JavaScript 包及其资源，在 React 启动之前加载，Android 和 iOS 都支持。每次上传都会注明它是为哪个应用版本构建的，所以手机不会收到调用其中不存在的原生代码的 JavaScript。"
-  },
-  "home.stacks.flutter": {
-    "message": "应用读取的文件，例如图片、配置和文本。Dart 代码只能通过 bundle flutter-patch 发送给在 Google Play 之外安装的 Android 应用。pub.dev 上的 1.2.0 版本支持 Android；iOS 支持在 1.4.0 中提供，而 1.4.0 还没有发布到 pub.dev。"
-  },
-  "home.stacks.android.title": {
-    "message": "原生 Android"
-  },
-  "home.stacks.android": {
-    "message": "Kotlin 应用读取的文件，在有帮助时使用差量下载；当某个版本需要新的原生代码时，启动 Play 的立即更新。"
-  },
-  "home.stacks.ios.title": {
-    "message": "原生 iOS"
-  },
-  "home.stacks.ios": {
-    "message": "UIKit 或 SwiftUI 应用读取的已签名文件，支持差量下载。绝不包含 Swift 代码：Apple 不允许运行审核后下载的代码。"
-  },
-  "home.server.hosted": {
-    "message": "托管服务为您提供控制台、渠道、分阶段发布、数据分析、任务日志、API 密钥限制和更新下限。免费方案包含 {apps} 个应用和 {mau} 名月活跃用户，付费方案会提高这些上限。"
-  },
-  "home.server.own": {
-    "message": "您自己的服务器可以是任何能响应 API 约定中调用的 HTTPS 后端。软件包对两者的用法完全一样，设备上的检查也不变：校验和、签名和回滚。您放弃的是控制台，所以发布资格、分阶段发布和上限都要由您自己的代码决定。那个小型 Express 示例展示了这些调用；它只是一个起点，不是生产服务器。"
-  },
-  "home.versions.line": {
-    "message": "这些文档介绍的是 native-update {version}，属于第 5 版，也是我们唯一维护的主版本。新功能和修复只进入第 5 版。面向 Capacitor 8 的第 4 版只接受安全修复，直到 2027 年 2 月 14 日，之后不再发布任何版本，所以请在此之前迁移到 Capacitor 9。"
-  },
-  "home.versions.floor": {
-    "message": "从 5.1.0 起，您可以设置更新下限：应用在每个平台上仍然接受的最旧版本。低于下限的设备会先尝试自行更新，然后显示您的应用绘制的提示；在阻止模式下，会显示一个全屏的更新提示。可以在控制台中设置，也可以在 CI 中用 native-update floor set 设置。"
-  },
-  "home.terms.bundle.term": {
-    "message": "包"
-  },
-  "home.terms.bundle": {
-    "message": "由应用构建产物打成的 ZIP，带有版本号、校验和与签名。压缩后最大 100 MB，解压后最大 500 MB。"
-  },
-  "home.terms.channel.term": {
-    "message": "渠道"
-  },
-  "home.terms.channel": {
-    "message": "一条有名字的版本线。每台设备只检查其中一条。"
-  },
-  "home.terms.rollout.term": {
-    "message": "分阶段发布"
-  },
-  "home.terms.rollout": {
-    "message": "在下次检查时会收到某个版本的设备比例。不在范围内的设备会如实报告自己已是最新。"
-  },
-  "home.terms.stop.term": {
-    "message": "停止分发"
-  },
-  "home.terms.stop": {
-    "message": "把某个版本的发布比例设为 0%。新的设备不会再收到它；已经装上它的设备会一直保留，直到修复后的版本到来。"
-  },
-  "home.terms.rollback.term": {
-    "message": "回滚"
-  },
-  "home.terms.rollback": {
-    "message": "回到最后一个正常工作的包。如果两次冷启动都没有确认启动成功，软件包会自动回滚。它无法撤销原生代码，也无法撤销出问题的包已经写入的数据。"
-  },
-  "home.terms.ready": {
-    "message": "把正在运行的包标记为正常的调用。在第一个界面渲染完成后调用。"
-  },
-  "home.terms.delta.term": {
-    "message": "差量"
-  },
-  "home.terms.delta": {
-    "message": "只下载有变化的文件，格式为 NUDELTA/1。完整的包作为后备。"
-  },
-  "home.terms.key.term": {
-    "message": "应用 API 密钥"
-  },
-  "home.terms.key": {
-    "message": "设备每次检查时发送的密钥。可以把它限制为您的来源、您的 Android 包名或您的 iOS bundle ID。"
-  },
-  "home.terms.token.term": {
-    "message": "访问令牌"
-  },
-  "home.terms.token": {
-    "message": "用于 CLI、CI 和公开 API 的 nu_pat_ 令牌。它只能访问您选定的应用，一步即可撤销。"
-  },
-  "home.fix.none.title": {
-    "message": "没有收到任何更新"
-  },
-  "home.fix.none": {
-    "message": "检查设备的渠道是否与上传一致，应用 ID 和密钥是否属于同一个应用，新版本号是否更高，以及设备是否在分阶段发布的范围内。直接请求 /v1/updates/check，就能看出服务器有没有可提供的版本。"
-  },
-  "home.fix.download.title": {
-    "message": "下载中断"
-  },
-  "home.fix.download": {
-    "message": "观察 downloadProgress 和 updateStateChanged 事件。普通 http 下载地址会被拒绝；请通过 HTTPS 提供包，重试时在两次尝试之间稍作等待。"
-  },
-  "home.fix.checksum.title": {
-    "message": "校验和不匹配"
-  },
-  "home.fix.checksum": {
-    "message": "包在签名之后被改动过。请重新构建并签名，不要反复重试同一个文件。"
-  },
-  "home.fix.signature.title": {
-    "message": "签名校验失败"
-  },
-  "home.fix.signature": {
-    "message": "应用里的公钥和给包签名的私钥不是一对。如果您换过密钥，请按照密钥轮换指南操作。"
-  },
-  "home.fix.rolledBack.title": {
-    "message": "应用回到了旧版本"
-  },
-  "home.fix.rolledBack": {
-    "message": "新包从未调用 notifyAppReady()，所以软件包在两次冷启动后把它回滚了。请在第一个界面渲染完成后调用它。"
-  },
-  "home.fix.native.title": {
-    "message": "包需要更新的原生版本"
-  },
-  "home.fix.native": {
-    "message": "如果某个包要求的最低原生版本高于设备当前的版本，服务器就不会提供它。请先发布应用商店更新。"
-  },
-  "home.fix.plugin.title": {
-    "message": "插件在 Android 或 iOS 上未实现"
-  },
-  "home.fix.plugin": {
-    "message": "原生源码没有被识别。请再次运行 npx cap sync，并清理原生构建。"
-  },
-  "home.fix.stuck.title": {
-    "message": "有些手机一直不更新"
-  },
-  "home.fix.stuck": {
-    "message": "设置一个更新下限。低于下限的设备会尝试自行更新，仍然卡住的设备会发送一份报告，附上它们最近的更新尝试。"
-  },
-  "home.setup.title": {
-    "message": "安装之前"
-  },
-  "home.release.title": {
-    "message": "您的第一个版本：从安装到手机"
-  },
-  "home.release.lede": {
-    "message": "这七个步骤带一个 Capacitor 应用从没有任何更新，走到第一个已签名版本出现在手机上。每一步都链接到详细说明的页面。在真正需要之前，先在测试手机上完整做一遍。"
-  },
-  "home.config.title": {
-    "message": "传给 initialize() 的设置"
-  },
-  "home.config.lede": {
-    "message": "大多数应用都设置同样的八个值。其余设置及每一项的默认值，见配置参考。"
-  },
-  "home.flow.title": {
-    "message": "一次更新如何从您的构建到达手机"
-  },
-  "home.stacks.title": {
-    "message": "每种技术栈能更新什么"
-  },
-  "home.stacks.lede": {
-    "message": "发布步骤是共通的，但一个版本能携带什么并不相同。界线由应用商店规则划定，每份指南都写明了界线在哪里。"
-  },
-  "home.server.title": {
-    "message": "托管服务还是自己的服务器"
-  },
-  "home.versions.title": {
-    "message": "版本与更新下限"
-  },
-  "home.terms.title": {
-    "message": "这些文档使用的术语"
-  },
-  "home.fix.title": {
-    "message": "出现问题时"
-  },
-  "home.fix.lede": {
-    "message": "从您看到的现象入手。每一行都指向指南中对应的部分。"
-  },
-  "home.setup.more": {
-    "message": "安装指南中的全部要求"
-  },
-  "home.config.more": {
-    "message": "完整的配置参考"
-  },
-  "home.flow.more": {
-    "message": "同一个生命周期，附示意图"
-  },
-  "home.server.overview": {
-    "message": "如何选择"
-  },
-  "home.server.contract": {
-    "message": "API 约定"
-  },
-  "home.server.example": {
-    "message": "Express 示例"
-  },
-  "home.versions.floorLink": {
-    "message": "设置更新下限"
-  },
-  "home.versions.changelog": {
-    "message": "更新日志"
-  },
-  "home.fix.more": {
-    "message": "完整的故障排查指南"
-  },
-  "home.prod.test.title": {
-    "message": "在真实手机上测试包"
-  },
-  "home.prod.test": {
-    "message": "bundle verify 只用您的公钥核对签名，仅此而已。它不能证明 JavaScript 能运行，也不能证明手机能安装这个包。要验证这些，请发布到测试渠道，安装一个指向该渠道的测试构建，然后在设备上依次执行 checkForUpdate()、downloadUpdate()、applyUpdate() 和 notifyAppReady()。再发送一个签名错误的包，确认它会被拒绝。"
-  },
-  "home.prod.restrict.title": {
-    "message": "了解密钥限制能保护什么"
-  },
-  "home.prod.restrict": {
-    "message": "把应用密钥限制为您的来源、包名或 bundle ID，可以防止随意复用和配额滥用。但这不是设备认证：浏览器之外的客户端可以发送任意来源或应用标头。请把随应用发布的密钥当作有使用限制的客户端凭据，绝不要当作服务器机密。"
-  },
-  "home.prod.rotate.title": {
-    "message": "更换签名密钥而不让手机掉队"
-  },
-  "home.prod.rotate": {
-    "message": "已安装的应用信任它们自带的公钥。密钥轮换指南带您换到新密钥，同时让已经装在手机上的应用继续接受您的版本。"
-  },
-  "home.prod.ci.title": {
-    "message": "从 CI 发布"
-  },
-  "home.prod.ci": {
-    "message": "把私钥和访问令牌存为 CI 机密。每次改动都构建并校验，先发布到测试渠道，测试渠道没问题后再推广到 production。"
-  },
-  "home.prod.automate.title": {
-    "message": "用脚本或 AI 应用来操作"
-  },
-  "home.prod.automate": {
-    "message": "您在控制台中对版本做的任何操作，都可以用 nu_pat_ 访问令牌和公开 API 完成，也可以通过 MCP 让 AI 应用在您勾选的权限范围内完成。签名的 Webhooks 会在有变化时通知您自己的服务器。除非您给了删除权限，否则令牌不会删除任何东西。"
-  },
-  "home.prod.title": {
-    "message": "在真实用户收到版本之前"
-  },
-  "home.setup.codepush": {
-    "message": "正在 Capacitor 或 Cordova 应用中使用 CodePush？部署对应渠道，部署密钥对应应用 API 密钥。迁移指南会把 Native Update 装在 CodePush 旁边，两者同时运行，直到您移除旧的那个。使用 react-native-code-push 的 React Native 应用需要另一条迁移路径，因为包的格式不同。"
-  },
-  "home.terms.cold.term": {
-    "message": "冷启动"
-  },
-  "home.terms.cold": {
-    "message": "应用从关闭状态启动，而不是从后台返回。回滚计算的就是这种启动。"
-  },
-  "home.terms.next.term": {
-    "message": "下次启动"
-  },
-  "home.terms.next": {
-    "message": "把校验通过的包留到下一次冷启动时加载，而不是立即加载，适合必须在不重新加载的情况下完成的操作。"
-  },
-  "home.fix.network.title": {
-    "message": "无法连接服务器"
-  },
-  "home.fix.network": {
-    "message": "设备无法访问 serverUrl。请在手机上直接打开这个地址试试；在 iOS 上，App Transport Security 会阻止普通 http。"
-  },
-  "home.fix.quota.title": {
-    "message": "手机没有空间存放这个包"
-  },
-  "home.fix.quota": {
-    "message": "本地缓存已满。在下一次下载之前，用 delete() 删除旧的包。"
-  },
-  "home.prod.limits.title": {
-    "message": "了解回滚做不到什么"
-  },
-  "home.prod.limits": {
-    "message": "回滚只替换包。它不能撤回通过应用商店发布的原生改动，不能触达离线的手机，也不能撤销出问题的包已经写入的数据。请同时规划好这次事故需要的清理工作。"
-  },
-  "home.setup.codepushLink": {
-    "message": "从 CodePush 迁移"
   }
 }

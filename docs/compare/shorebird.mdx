@@ -18,7 +18,7 @@ Shorebird patches compiled Dart in Flutter apps, and its free Hobby plan covers 
 
 ## Two different Flutter jobs
 
-Shorebird patches the Dart code of apps installed from the App Store and Google Play. We don't load downloaded code in an app that came from Google Play, and on iOS our Flutter package updates files but not Dart code, so for those installs Shorebird is the tool. Flutter on iOS comes with 1.4.0, which isn't on pub.dev yet.
+Shorebird patches the Dart code of apps installed from the App Store and Google Play. We don't load downloaded code in an app that came from Google Play, and on iOS our Flutter package updates files but not Dart code, so for those installs Shorebird is the tool.
 
 The [Flutter SDK](/frameworks/flutter) does two other things. It replaces the files a Flutter app reads (images, config, copy) on every Android install, signed and checked on each cold start. And for an app you hand out yourself (a direct APK, an enterprise rollout, a test group) it can replace the Dart code too: [`bundle flutter-patch`](/reference/cli/bundle-flutter-patch) turns a release APK into a patch that only runs on the exact Flutter engine it was built for.
 

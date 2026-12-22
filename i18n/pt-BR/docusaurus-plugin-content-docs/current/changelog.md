@@ -13,6 +13,13 @@ O formato segue o [Keep a Changelog](https://keepachangelog.com/en/1.0.0/), e o 
 
 As entradas marcadas como “rascunho de desenvolvimento” nunca foram publicadas no npm. As datas dos lançamentos publicados seguem o registro do npm, inclusive as datas corrigidas das versões 1.0.6, 1.0.7 e 1.4.0.
 
+## [5.2.4] - 2026-12-22
+
+### Alterado
+
+- Apenas interno: os maiores arquivos de código foram divididos em arquivos menores. A API pública, os eventos, os códigos de erro e o comportamento nativo não mudam.
+- Android: AndroidX Core 1.20.0, WorkManager 2.12.0, OkHttp 5.5.1 e Gson 2.15.0. Seu app não precisa de uma versão nova do SDK nem do Gradle.
+
 ## [5.2.3] - 2026-12-22
 
 ### Adicionado

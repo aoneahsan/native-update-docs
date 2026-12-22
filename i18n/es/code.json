@@ -792,6 +792,534 @@
   "docs.compare.feature.free_plan": {
     "message": "Plan gratuito"
   },
+  "home.intro.title": {
+    "message": "Qué hace Native Update"
+  },
+  "home.intro.what": {
+    "message": "Native Update cambia una aplicación que ya está en los teléfonos de la gente. Usted publica una versión firmada. La aplicación la descarga, comprueba la firma con la clave que usted incluyó y la ejecuta la próxima vez que se abre. No hay revisión de la tienda de por medio, siempre que el cambio sea de los que sus normas permiten entregar así."
+  },
+  "home.intro.stacks": {
+    "message": "Lo que puede viajar depende de su tecnología. Una aplicación Capacitor reemplaza todo su paquete web, y una de React Native, su JavaScript. Las de Flutter y las nativas de Android o iOS reemplazan los archivos que leen, como imágenes, configuración y textos. El código nativo nuevo siempre pasa por la tienda, y cada guía dice dónde está ese límite."
+  },
+  "home.intro.service": {
+    "message": "El mismo paquete puede pedir una actualización de la tienda o una reseña, y buscar una versión con la aplicación cerrada. Úselo con nuestro servicio alojado, que trae panel, canales y despliegue gradual, o con su propio servidor, si sigue la API documentada."
+  },
+  "home.intro.links": {
+    "message": "El {home} muestra el panel en uso, la {plans} indica límites y precios, y la {apps} reúne todos los SDK. Esta documentación es de la versión 5."
+  },
+  "home.intro.links.home": {
+    "message": "sitio del producto"
+  },
+  "home.intro.links.plans": {
+    "message": "página de planes"
+  },
+  "home.intro.links.apps": {
+    "message": "página de descargas"
+  },
+  "home.start.title": {
+    "message": "Empiece aquí"
+  },
+  "home.start.install.title": {
+    "message": "Instale el paquete"
+  },
+  "home.start.install.body": {
+    "message": "Añádalo a una aplicación Capacitor, sincronice los proyectos nativos y llame a initialize() una vez al arrancar."
+  },
+  "home.start.keys.title": {
+    "message": "Cree una clave de firma"
+  },
+  "home.start.keys.body": {
+    "message": "Un comando genera el par. La clave pública va en la aplicación; la privada se queda con usted."
+  },
+  "home.start.first.title": {
+    "message": "Envíe su primera actualización"
+  },
+  "home.start.first.body": {
+    "message": "Cambie una línea de texto, compile, firme, suba y vea cómo llega a un teléfono."
+  },
+  "home.start.rollback.title": {
+    "message": "Practique una reversión"
+  },
+  "home.start.rollback.body": {
+    "message": "Retire esa versión una vez, mientras no hay nada en juego, para conocer los pasos."
+  },
+  "home.start.ci.title": {
+    "message": "Pásela a CI"
+  },
+  "home.start.ci.body": {
+    "message": "Deje que su compilación firme y publique cada versión, con las claves guardadas como secretos."
+  },
+  "home.guides.title": {
+    "message": "Guías más consultadas"
+  },
+  "home.guide.reactNative": {
+    "message": "Cargue un paquete de JavaScript firmado antes de que arranque React, en Android e iOS."
+  },
+  "home.guide.flutter": {
+    "message": "Actualice los archivos que lee su aplicación, y cuándo puede viajar también el código Dart."
+  },
+  "home.guide.android.title": {
+    "message": "Android nativo"
+  },
+  "home.guide.android": {
+    "message": "La biblioteca de Kotlin para aplicaciones sin framework multiplataforma."
+  },
+  "home.guide.ios.title": {
+    "message": "iOS nativo"
+  },
+  "home.guide.ios": {
+    "message": "El paquete Swift para aplicaciones UIKit y SwiftUI."
+  },
+  "home.guide.reference.title": {
+    "message": "Referencia del SDK y la CLI"
+  },
+  "home.guide.reference": {
+    "message": "Cada método, tipo, evento, ajuste y comando, en una sola lista."
+  },
+  "home.guide.channels.title": {
+    "message": "Canales"
+  },
+  "home.guide.channels": {
+    "message": "Dé una versión a los testers antes que a los demás."
+  },
+  "home.guide.rotate.title": {
+    "message": "Cambiar una clave de firma"
+  },
+  "home.guide.rotate": {
+    "message": "Reemplace una clave sin dejar fuera las aplicaciones ya instaladas."
+  },
+  "home.guide.codepush.title": {
+    "message": "Dejar CodePush"
+  },
+  "home.guide.codepush": {
+    "message": "Qué llamada sustituye a cuál, y qué cambia al pasarse."
+  },
+  "home.guide.server.title": {
+    "message": "Su propio servidor"
+  },
+  "home.guide.server": {
+    "message": "Un servidor Express pequeño que responde a las llamadas del paquete."
+  },
+  "home.guide.trouble.title": {
+    "message": "Solución de problemas"
+  },
+  "home.guide.trouble": {
+    "message": "Una actualización que no llega, una firma que falla, y qué mirar."
+  },
+  "home.features.title": {
+    "message": "Qué cubre esta documentación"
+  },
+  "home.faq.title": {
+    "message": "Lo primero que se suele preguntar"
+  },
+  "home.faq.store.q": {
+    "message": "¿Sigo necesitando versiones en la tienda?"
+  },
+  "home.faq.store.a": {
+    "message": "Sí, para el código nativo: un plugin nuevo, un permiso nuevo o un cambio en Kotlin o Swift. Los paquetes web, los de JavaScript y los archivos que lee la aplicación pueden salir sin una."
+  },
+  "home.faq.broken.q": {
+    "message": "¿Y si una actualización rompe mi aplicación?"
+  },
+  "home.faq.broken.a": {
+    "message": "Su aplicación llama a notifyAppReady() cuando ha arrancado. Un paquete que nunca hace esa llamada se descarta tras dos arranques en frío, y la aplicación vuelve al último que funcionó."
+  },
+  "home.faq.ios.q": {
+    "message": "¿Funciona en iOS?"
+  },
+  "home.faq.ios.a": {
+    "message": "Sí. Las aplicaciones Capacitor y React Native actualizan su paquete en iOS, y las de Flutter y iOS nativo, los archivos que leen. Las actualizaciones de código Dart son solo para aplicaciones Android distribuidas fuera de Google Play."
+  },
+  "home.faq.server.q": {
+    "message": "¿Puedo tener mi propio servidor?"
+  },
+  "home.faq.server.a": {
+    "message": "Sí. El paquete habla con cualquier servidor que siga el contrato de la API de esta documentación. El panel y el despliegue gradual pertenecen al servicio alojado."
+  },
+  "home.faq.cost.q": {
+    "message": "¿Cuánto cuesta probarlo?"
+  },
+  "home.faq.cost.a": {
+    "message": "Nada. El plan gratuito cubre {apps} aplicaciones y {mau} usuarios activos al mes. Los planes de pago amplían esos límites, y Team añade puestos."
+  },
+  "home.updated": {
+    "message": "Página actualizada el {date}"
+  },
+  "docs.related.title": {
+    "message": "Páginas relacionadas"
+  },
+  "docs.compare.sum.title": {
+    "message": "En resumen"
+  },
+  "docs.compare.sum.both": {
+    "message": "Ambos tienen"
+  },
+  "docs.compare.sum.ours": {
+    "message": "Native Update lo tiene, {name} dice que no"
+  },
+  "docs.compare.sum.theirs": {
+    "message": "{name} lo tiene, Native Update en parte"
+  },
+  "docs.compare.sum.price": {
+    "message": "Precio mensual de pago más bajo publicado"
+  },
+  "home.setup.needs": {
+    "message": "Native Update v5 necesita Node.js 24.16 o posterior en la máquina que compila su aplicación, Capacitor 9 en la aplicación, e iOS 16 o posterior o Android 8.0 (API 26) o posterior en los teléfonos. Las compilaciones de Android usan JDK 21 y Android Studio Hedgehog o posterior. La guía de instalación recoge cada requisito con su motivo."
+  },
+  "home.setup.source": {
+    "message": "También necesita un lugar del que salgan las versiones. El servicio alojado requiere una cuenta de Native Update, que se abre iniciando sesión con Google en el sitio del producto. Le da un id de aplicación, una clave de API por aplicación y el panel. Si usa su propio servidor, este tiene que responder a las llamadas del contrato de la API, y trabaja sin el panel."
+  },
+  "home.setup.otherStacks": {
+    "message": "Las aplicaciones React Native, Flutter y nativas de Android o iOS usan sus propios SDK en lugar de este paquete de npm. Su configuración es distinta, y cada una tiene su guía más abajo. Los canales, los despliegues y el panel funcionan igual para todas."
+  },
+  "home.release.install.title": {
+    "message": "Instale el paquete"
+  },
+  "home.release.install.body": {
+    "message": "Añada el paquete y sincronice los proyectos nativos. En iOS, la sincronización también ejecuta pod install si Xcode está instalado."
+  },
+  "home.release.app.title": {
+    "message": "Añada la aplicación en el panel"
+  },
+  "home.release.app.body": {
+    "message": "Inicie sesión en el sitio del producto y añada una aplicación. Copie su id de aplicación y su clave de API. La clave puede limitarse a sus orígenes web, a su paquete de Android y su certificado de firma, o a su bundle id de iOS."
+  },
+  "home.release.keys.title": {
+    "message": "Cree un par de claves de firma"
+  },
+  "home.release.keys.body": {
+    "message": "Hágalo una vez por aplicación. La clave pública va dentro de la aplicación. La privada se queda fuera de git, en su propio almacén de secretos o en los secretos de su CI."
+  },
+  "home.release.init.title": {
+    "message": "Llame a initialize() al arrancar"
+  },
+  "home.release.init.body": {
+    "message": "Llámelo una vez cuando la aplicación arranque, con los ajustes de la sección siguiente. Después de esa llamada los ajustes quedan bloqueados. reset() los borra si necesita empezar de nuevo con otros valores."
+  },
+  "home.release.ready.title": {
+    "message": "Confirme cada arranque correcto"
+  },
+  "home.release.ready.body": {
+    "message": "Llame a notifyAppReady() cuando la primera pantalla se haya mostrado. Un paquete nuevo que nunca hace esa llamada se considera fallido tras dos arranques en frío, y la aplicación vuelve al paquete anterior."
+  },
+  "home.release.publish.title": {
+    "message": "Compile, firme y publique"
+  },
+  "home.release.publish.body": {
+    "message": "Compile su aplicación web, empaquete el resultado en un paquete, fírmelo y publíquelo en un canal. Para publicar en el servicio alojado hace falta un token de acceso de gestión en NATIVE_UPDATE_TOKEN. Ese token no es la clave de API de la aplicación y nunca va dentro de ella."
+  },
+  "home.release.watch.title": {
+    "message": "Véala llegar y retírela una vez"
+  },
+  "home.release.watch.body": {
+    "message": "Abra la aplicación en un teléfono de pruebas. Consulta su canal, descarga el paquete, comprueba la suma de verificación y la firma, y lo aplica. Después detenga la entrega de esa versión desde el panel mientras no hay nada en juego, para que los pasos le resulten conocidos antes del día en que importen."
+  },
+  "home.config.appId": {
+    "message": "El id que el panel asignó a esta aplicación. Tiene que pertenecer a la misma aplicación que la clave de API; si no, la consulta no devuelve nada."
+  },
+  "home.config.serverUrl": {
+    "message": "La dirección de su servidor de actualizaciones. Para el servicio alojado es https://nativeupdatebe.aoneahsan.com/api, y el paquete añade /v1/updates/check por su cuenta. Elíjala aquí: setUpdateUrl() está obsoleto y no hace nada."
+  },
+  "home.config.apiKey": {
+    "message": "La clave de API de la aplicación, del panel. Los dispositivos la envían en cada consulta. No es lo mismo que el token de acceso que usa la CLI para publicar."
+  },
+  "home.config.channel": {
+    "message": "El único canal que consulta este dispositivo, como production o staging. Apunte la compilación de un tester a staging y recibirá las versiones primero."
+  },
+  "home.config.autoUpdate": {
+    "message": "Una opción heredada que se conserva en la forma de los ajustes, false por defecto. En Android e iOS, sync() solo consulta, así que instale con downloadUpdate() y luego applyUpdate() en el momento que elija su código."
+  },
+  "home.config.publicKey": {
+    "message": "La clave pública en formato PEM, del par de claves que creó. El dispositivo la usa para comprobar la firma RSA-SHA256 de cada paquete."
+  },
+  "home.config.requireSignature": {
+    "message": "Póngalo en true y se rechazará cualquier paquete sin firma. Déjelo activado en todo lo que usen personas reales."
+  },
+  "home.config.checksum": {
+    "message": "SHA-256 o SHA-512. Un paquete cuya suma de verificación no coincide nunca se instala."
+  },
+  "home.flow.upload": {
+    "message": "Usted sube un paquete firmado a un canal, con un número de versión mayor que el que ya está publicado. El servicio alojado comprueba su suma de verificación y su firma en una tarea, y genera un delta cuando puede."
+  },
+  "home.flow.check": {
+    "message": "Cuando la aplicación consulta, envía su canal, su versión actual, su plataforma y un id de dispositivo. El servidor responde con la versión más reciente de ese canal, pero solo si el dispositivo entra en el despliegue y ejecuta una compilación nativa lo bastante nueva para el paquete."
+  },
+  "home.flow.download": {
+    "message": "La aplicación descarga por HTTPS: un delta cuando se puede aplicar, el paquete completo cuando no. Comprueba la suma de verificación y la firma con la clave pública que trae incluida."
+  },
+  "home.flow.apply": {
+    "message": "El paquete verificado se aplica ahora o se deja preparado para el siguiente arranque en frío, según lo que haya elegido su código."
+  },
+  "home.flow.confirm": {
+    "message": "El paquete nuevo arranca. Si llama a notifyAppReady(), se queda. Si dos arranques en frío terminan sin esa llamada, el paquete restaura el paquete verificado anterior, o el que venía dentro de la aplicación. No hay temporizador, así que un arranque lento no cuenta como fallo."
+  },
+  "home.stacks.capacitor": {
+    "message": "Todo el paquete web: HTML, CSS, JavaScript y los recursos que lo acompañan. Los plugins nuevos y los cambios en el código nativo pasan por la tienda."
+  },
+  "home.stacks.reactNative": {
+    "message": "El paquete de JavaScript y sus recursos, cargados antes de que arranque React, en Android y en iOS. Cada subida indica la versión de la aplicación para la que se compiló, así que ningún teléfono recibe JavaScript que llame a código nativo que no tiene."
+  },
+  "home.stacks.flutter": {
+    "message": "Los archivos que lee la aplicación, como imágenes, configuración y textos. El código Dart solo puede llegar a aplicaciones Android instaladas fuera de Google Play, mediante bundle flutter-patch."
+  },
+  "home.stacks.android.title": {
+    "message": "Android nativo"
+  },
+  "home.stacks.android": {
+    "message": "Los archivos que lee una aplicación Kotlin, con descargas diferenciales cuando ayudan, y la actualización inmediata de Play cuando una versión necesita código nativo nuevo."
+  },
+  "home.stacks.ios.title": {
+    "message": "iOS nativo"
+  },
+  "home.stacks.ios": {
+    "message": "Los archivos firmados que lee una aplicación UIKit o SwiftUI, con descargas diferenciales. Nunca código Swift: Apple no permite código descargado después de la revisión."
+  },
+  "home.server.hosted": {
+    "message": "El servicio alojado le da el panel, los canales, los despliegues graduales, las analíticas, el registro de tareas, los límites de las claves de API y la versión mínima. Su plan gratuito cubre {apps} aplicaciones y {mau} usuarios activos al mes, y los planes de pago amplían esos límites."
+  },
+  "home.server.own": {
+    "message": "Su propio servidor es cualquier backend HTTPS que responda a las llamadas del contrato de la API. El paquete funciona igual con uno u otro, y las comprobaciones en el dispositivo no cambian: suma de verificación, firma y reversión. Lo que pierde es el panel, así que la elegibilidad, los despliegues y los límites pasan a ser código suyo. El pequeño ejemplo de Express muestra las llamadas; es un punto de partida, no un servidor de producción."
+  },
+  "home.versions.line": {
+    "message": "Esta documentación describe native-update {version}, de la versión 5, la única versión mayor que mantenemos. Las funciones nuevas y las correcciones llegan solo a la 5. La versión 4, para Capacitor 8, recibe correcciones de seguridad hasta el 14 de febrero de 2027 y nada después, así que planifique el paso a Capacitor 9 antes de esa fecha."
+  },
+  "home.versions.floor": {
+    "message": "Desde la 5.1.0 puede fijar una versión mínima: la versión más antigua que cada plataforma de su aplicación sigue aceptando. Un dispositivo por debajo primero intenta actualizarse solo, luego muestra el aviso que dibuja su aplicación y, en modo de bloqueo, una pantalla completa que pide actualizar. Fíjela en el panel o con native-update floor set desde su CI."
+  },
+  "home.terms.bundle.term": {
+    "message": "Paquete"
+  },
+  "home.terms.bundle": {
+    "message": "Un ZIP hecho con el resultado de la compilación de su aplicación, con una versión, una suma de verificación y una firma. Hasta 100 MB comprimido y 500 MB descomprimido."
+  },
+  "home.terms.channel.term": {
+    "message": "Canal"
+  },
+  "home.terms.channel": {
+    "message": "Una línea de versiones con nombre. Cada dispositivo consulta exactamente una."
+  },
+  "home.terms.rollout.term": {
+    "message": "Despliegue"
+  },
+  "home.terms.rollout": {
+    "message": "La proporción de dispositivos a los que se ofrece una versión en su próxima consulta. Un dispositivo que queda fuera informa, con razón, de que está al día."
+  },
+  "home.terms.stop.term": {
+    "message": "Detener la entrega"
+  },
+  "home.terms.stop": {
+    "message": "Pone el despliegue de una versión al 0 %. Ningún dispositivo nuevo la recibe; los que ya la tienen la conservan hasta que llega una versión corregida."
+  },
+  "home.terms.rollback.term": {
+    "message": "Reversión"
+  },
+  "home.terms.rollback": {
+    "message": "Volver al último paquete que funcionó. El paquete lo hace por su cuenta tras dos arranques en frío sin un arranque confirmado. No puede deshacer código nativo ni los datos que el paquete defectuoso ya escribió."
+  },
+  "home.terms.ready": {
+    "message": "La llamada que marca como bueno el paquete en ejecución. Hágala cuando se muestre la primera pantalla."
+  },
+  "home.terms.delta.term": {
+    "message": "Delta"
+  },
+  "home.terms.delta": {
+    "message": "Una descarga solo de los archivos que cambiaron, en formato NUDELTA/1. El paquete completo es la alternativa."
+  },
+  "home.terms.key.term": {
+    "message": "Clave de API de la aplicación"
+  },
+  "home.terms.key": {
+    "message": "La clave que envía un dispositivo en cada consulta. Limítela a sus orígenes, a su paquete de Android o a su bundle id de iOS."
+  },
+  "home.terms.token.term": {
+    "message": "Token de acceso"
+  },
+  "home.terms.token": {
+    "message": "Un token nu_pat_ para la CLI, la CI y la API pública. Solo llega a las aplicaciones que usted elige, y se revoca en un paso."
+  },
+  "home.fix.none.title": {
+    "message": "No se ofrece ninguna actualización"
+  },
+  "home.fix.none": {
+    "message": "Compruebe que el canal del dispositivo coincide con el de la subida, que el id de aplicación y la clave son de la misma aplicación, que la versión nueva es mayor y que el dispositivo entra en el despliegue. Una petición directa a /v1/updates/check muestra si el servidor tiene algo que ofrecer."
+  },
+  "home.fix.download.title": {
+    "message": "La descarga se detiene"
+  },
+  "home.fix.download": {
+    "message": "Observe los eventos downloadProgress y updateStateChanged. Las direcciones de descarga http sin cifrar se rechazan; sirva los paquetes por HTTPS y reintente dejando una pausa entre intentos."
+  },
+  "home.fix.checksum.title": {
+    "message": "Falla la suma de verificación"
+  },
+  "home.fix.checksum": {
+    "message": "El paquete cambió después de firmarse. Vuelva a compilarlo y firmarlo en lugar de reintentar el mismo archivo."
+  },
+  "home.fix.signature.title": {
+    "message": "Falla la firma"
+  },
+  "home.fix.signature": {
+    "message": "La clave pública de la aplicación no forma pareja con la clave privada que firmó el paquete. Si cambió de claves, siga la guía de rotación de claves."
+  },
+  "home.fix.rolledBack.title": {
+    "message": "La aplicación volvió a la versión anterior"
+  },
+  "home.fix.rolledBack": {
+    "message": "El paquete nuevo nunca llamó a notifyAppReady(), así que el paquete lo revirtió tras dos arranques en frío. Haga la llamada cuando se muestre la primera pantalla."
+  },
+  "home.fix.native.title": {
+    "message": "Un paquete necesita una compilación nativa más nueva"
+  },
+  "home.fix.native": {
+    "message": "El servidor no ofrece un paquete cuya versión nativa mínima sea superior a la del dispositivo. Publique primero la actualización en la tienda."
+  },
+  "home.fix.plugin.title": {
+    "message": "El plugin no está implementado en Android o iOS"
+  },
+  "home.fix.plugin": {
+    "message": "No se recogieron las fuentes nativas. Vuelva a ejecutar npx cap sync y limpie la compilación nativa."
+  },
+  "home.fix.stuck.title": {
+    "message": "Algunos teléfonos nunca se actualizan"
+  },
+  "home.fix.stuck": {
+    "message": "Fije una versión mínima. Los dispositivos por debajo intentan actualizarse solos, y los que siguen atascados envían un informe con sus últimos intentos de actualización."
+  },
+  "home.setup.title": {
+    "message": "Antes de instalar"
+  },
+  "home.release.title": {
+    "message": "Su primera versión, de la instalación al teléfono"
+  },
+  "home.release.lede": {
+    "message": "Estos siete pasos llevan una aplicación Capacitor de no tener actualizaciones a su primera versión firmada en un teléfono. Cada paso enlaza con la página que lo explica en detalle. Hágalo una vez en un teléfono de pruebas antes de necesitarlo de verdad."
+  },
+  "home.config.title": {
+    "message": "Los ajustes que pasa a initialize()"
+  },
+  "home.config.lede": {
+    "message": "La mayoría de las aplicaciones fijan los mismos ocho valores. El resto, con cada valor por defecto, está en la referencia de configuración."
+  },
+  "home.flow.title": {
+    "message": "Cómo viaja una actualización de su compilación a un teléfono"
+  },
+  "home.stacks.title": {
+    "message": "Qué puede actualizar cada tecnología"
+  },
+  "home.stacks.lede": {
+    "message": "Los pasos de publicación son comunes; lo que puede llevar una versión, no. Las reglas de las tiendas marcan esa línea, y cada guía dice dónde cae."
+  },
+  "home.server.title": {
+    "message": "Servicio alojado o su propio servidor"
+  },
+  "home.versions.title": {
+    "message": "Versiones y la versión mínima"
+  },
+  "home.terms.title": {
+    "message": "Palabras que usa esta documentación"
+  },
+  "home.fix.title": {
+    "message": "Cuando algo sale mal"
+  },
+  "home.fix.lede": {
+    "message": "Empiece por lo que ve. Cada línea lleva a la parte de las guías que lo trata."
+  },
+  "home.setup.more": {
+    "message": "Todos los requisitos, en la guía de instalación"
+  },
+  "home.config.more": {
+    "message": "La referencia de configuración completa"
+  },
+  "home.flow.more": {
+    "message": "El mismo ciclo de vida, con un diagrama"
+  },
+  "home.server.overview": {
+    "message": "Cómo elegir"
+  },
+  "home.server.contract": {
+    "message": "El contrato de la API"
+  },
+  "home.server.example": {
+    "message": "El ejemplo de Express"
+  },
+  "home.versions.floorLink": {
+    "message": "Fijar una versión mínima"
+  },
+  "home.versions.changelog": {
+    "message": "Registro de cambios"
+  },
+  "home.fix.more": {
+    "message": "La guía completa de solución de problemas"
+  },
+  "home.prod.test.title": {
+    "message": "Pruebe un paquete en un teléfono real"
+  },
+  "home.prod.test": {
+    "message": "bundle verify comprueba la firma con su clave pública, y nada más. No demuestra que el JavaScript funcione ni que un teléfono pueda instalar el paquete. Para eso, publique en un canal de pruebas, instale una compilación de pruebas que apunte a él y recorra checkForUpdate(), downloadUpdate(), applyUpdate() y notifyAppReady() en el dispositivo. Envíe también un paquete con la firma equivocada y confirme que se rechaza."
+  },
+  "home.prod.restrict.title": {
+    "message": "Sepa qué protege una restricción de clave"
+  },
+  "home.prod.restrict": {
+    "message": "Limitar una clave de aplicación a sus orígenes, su paquete o su bundle id frena la reutilización casual y el abuso de cuota. No es una atestación: un cliente fuera del navegador puede enviar el origen o la cabecera de aplicación que quiera. Trate una clave que viaja dentro de una aplicación como una credencial de cliente con límites, nunca como un secreto de servidor."
+  },
+  "home.prod.rotate.title": {
+    "message": "Cambie una clave de firma sin dejar teléfonos atrás"
+  },
+  "home.prod.rotate": {
+    "message": "Las aplicaciones instaladas confían en la clave pública con la que se publicaron. La guía de rotación le lleva a una clave nueva mientras las aplicaciones que ya están en los teléfonos siguen aceptando sus versiones."
+  },
+  "home.prod.ci.title": {
+    "message": "Publique desde la CI"
+  },
+  "home.prod.ci": {
+    "message": "Guarde la clave privada y el token de acceso como secretos de la CI. Compile y verifique en cada cambio, publique primero en un canal de pruebas y promueva a production cuando el canal de pruebas esté bien."
+  },
+  "home.prod.automate.title": {
+    "message": "Manéjelo desde un script o una aplicación de IA"
+  },
+  "home.prod.automate": {
+    "message": "Todo lo que hace con una versión en el panel también puede hacerlo con un token de acceso nu_pat_ y la API pública, o desde una aplicación de IA por MCP con los permisos que usted marque. Los Webhooks firmados avisan a su propio servidor cuando algo cambia. Un token no borra nada salvo que le haya dado un permiso de borrado."
+  },
+  "home.prod.title": {
+    "message": "Antes de que una versión llegue a usuarios reales"
+  },
+  "home.setup.codepush": {
+    "message": "¿Viene de CodePush en una aplicación Capacitor o Cordova? Un deployment pasa a ser un canal, y una clave de deployment pasa a ser una clave de API de la aplicación. La guía de migración instala Native Update junto a CodePush, para que ambos funcionen hasta que quite el antiguo. Las aplicaciones React Native con react-native-code-push necesitan otro camino, porque el formato del paquete es distinto."
+  },
+  "home.terms.cold.term": {
+    "message": "Arranque en frío"
+  },
+  "home.terms.cold": {
+    "message": "La aplicación arrancando desde cerrada, no volviendo del segundo plano. La reversión cuenta estos arranques."
+  },
+  "home.terms.next.term": {
+    "message": "Siguiente arranque"
+  },
+  "home.terms.next": {
+    "message": "Dejar preparado un paquete verificado para que se cargue en el siguiente arranque en frío en lugar de ahora, para tareas que deben terminar sin recargar."
+  },
+  "home.fix.network.title": {
+    "message": "No se puede llegar al servidor"
+  },
+  "home.fix.network": {
+    "message": "El dispositivo no alcanza serverUrl. Ábrala desde el propio teléfono; en iOS, App Transport Security bloquea el http sin cifrar."
+  },
+  "home.fix.quota.title": {
+    "message": "El teléfono no tiene espacio para el paquete"
+  },
+  "home.fix.quota": {
+    "message": "La caché local está llena. Elimine los paquetes antiguos con delete() antes de la próxima descarga."
+  },
+  "home.prod.limits.title": {
+    "message": "Sepa lo que una reversión no puede hacer"
+  },
+  "home.prod.limits": {
+    "message": "Una reversión solo cambia el paquete. No retira un cambio nativo que salió por la tienda, no llega a un teléfono sin conexión y no deshace los datos que el paquete defectuoso ya escribió. Planifique a la vez la limpieza que necesite el incidente."
+  },
+  "home.setup.codepushLink": {
+    "message": "Dejar CodePush"
+  },
   "docs.compare.plan.capgo.solo": {
     "message": "Solo"
   },
@@ -1079,533 +1607,5 @@
   },
   "docs.compare.note.capawesome-app-update-review.plugins": {
     "message": "MIT en npm; estos dos paquetes no incluyen un servicio de actualizaciones en vivo"
-  },
-  "home.intro.title": {
-    "message": "Qué hace Native Update"
-  },
-  "home.intro.what": {
-    "message": "Native Update cambia una aplicación que ya está en los teléfonos de la gente. Usted publica una versión firmada. La aplicación la descarga, comprueba la firma con la clave que usted incluyó y la ejecuta la próxima vez que se abre. No hay revisión de la tienda de por medio, siempre que el cambio sea de los que sus normas permiten entregar así."
-  },
-  "home.intro.stacks": {
-    "message": "Lo que puede viajar depende de su tecnología. Una aplicación Capacitor reemplaza todo su paquete web, y una de React Native, su JavaScript. Las de Flutter y las nativas de Android o iOS reemplazan los archivos que leen, como imágenes, configuración y textos. El código nativo nuevo siempre pasa por la tienda, y cada guía dice dónde está ese límite."
-  },
-  "home.intro.service": {
-    "message": "El mismo paquete puede pedir una actualización de la tienda o una reseña, y buscar una versión con la aplicación cerrada. Úselo con nuestro servicio alojado, que trae panel, canales y despliegue gradual, o con su propio servidor, si sigue la API documentada."
-  },
-  "home.intro.links": {
-    "message": "El {home} muestra el panel en uso, la {plans} indica límites y precios, y la {apps} reúne todos los SDK. Esta documentación es de la versión 5."
-  },
-  "home.intro.links.home": {
-    "message": "sitio del producto"
-  },
-  "home.intro.links.plans": {
-    "message": "página de planes"
-  },
-  "home.intro.links.apps": {
-    "message": "página de descargas"
-  },
-  "home.start.title": {
-    "message": "Empiece aquí"
-  },
-  "home.start.install.title": {
-    "message": "Instale el paquete"
-  },
-  "home.start.install.body": {
-    "message": "Añádalo a una aplicación Capacitor, sincronice los proyectos nativos y llame a initialize() una vez al arrancar."
-  },
-  "home.start.keys.title": {
-    "message": "Cree una clave de firma"
-  },
-  "home.start.keys.body": {
-    "message": "Un comando genera el par. La clave pública va en la aplicación; la privada se queda con usted."
-  },
-  "home.start.first.title": {
-    "message": "Envíe su primera actualización"
-  },
-  "home.start.first.body": {
-    "message": "Cambie una línea de texto, compile, firme, suba y vea cómo llega a un teléfono."
-  },
-  "home.start.rollback.title": {
-    "message": "Practique una reversión"
-  },
-  "home.start.rollback.body": {
-    "message": "Retire esa versión una vez, mientras no hay nada en juego, para conocer los pasos."
-  },
-  "home.start.ci.title": {
-    "message": "Pásela a CI"
-  },
-  "home.start.ci.body": {
-    "message": "Deje que su compilación firme y publique cada versión, con las claves guardadas como secretos."
-  },
-  "home.guides.title": {
-    "message": "Guías más consultadas"
-  },
-  "home.guide.reactNative": {
-    "message": "Cargue un paquete de JavaScript firmado antes de que arranque React, en Android e iOS."
-  },
-  "home.guide.flutter": {
-    "message": "Actualice los archivos que lee su aplicación, y cuándo puede viajar también el código Dart."
-  },
-  "home.guide.android.title": {
-    "message": "Android nativo"
-  },
-  "home.guide.android": {
-    "message": "La biblioteca de Kotlin para aplicaciones sin framework multiplataforma."
-  },
-  "home.guide.ios.title": {
-    "message": "iOS nativo"
-  },
-  "home.guide.ios": {
-    "message": "El paquete Swift para aplicaciones UIKit y SwiftUI."
-  },
-  "home.guide.reference.title": {
-    "message": "Referencia del SDK y la CLI"
-  },
-  "home.guide.reference": {
-    "message": "Cada método, tipo, evento, ajuste y comando, en una sola lista."
-  },
-  "home.guide.channels.title": {
-    "message": "Canales"
-  },
-  "home.guide.channels": {
-    "message": "Dé una versión a los testers antes que a los demás."
-  },
-  "home.guide.rotate.title": {
-    "message": "Cambiar una clave de firma"
-  },
-  "home.guide.rotate": {
-    "message": "Reemplace una clave sin dejar fuera las aplicaciones ya instaladas."
-  },
-  "home.guide.codepush.title": {
-    "message": "Dejar CodePush"
-  },
-  "home.guide.codepush": {
-    "message": "Qué llamada sustituye a cuál, y qué cambia al pasarse."
-  },
-  "home.guide.server.title": {
-    "message": "Su propio servidor"
-  },
-  "home.guide.server": {
-    "message": "Un servidor Express pequeño que responde a las llamadas del paquete."
-  },
-  "home.guide.trouble.title": {
-    "message": "Solución de problemas"
-  },
-  "home.guide.trouble": {
-    "message": "Una actualización que no llega, una firma que falla, y qué mirar."
-  },
-  "home.features.title": {
-    "message": "Qué cubre esta documentación"
-  },
-  "home.faq.title": {
-    "message": "Lo primero que se suele preguntar"
-  },
-  "home.faq.store.q": {
-    "message": "¿Sigo necesitando versiones en la tienda?"
-  },
-  "home.faq.store.a": {
-    "message": "Sí, para el código nativo: un plugin nuevo, un permiso nuevo o un cambio en Kotlin o Swift. Los paquetes web, los de JavaScript y los archivos que lee la aplicación pueden salir sin una."
-  },
-  "home.faq.broken.q": {
-    "message": "¿Y si una actualización rompe mi aplicación?"
-  },
-  "home.faq.broken.a": {
-    "message": "Su aplicación llama a notifyAppReady() cuando ha arrancado. Un paquete que nunca hace esa llamada se descarta tras dos arranques en frío, y la aplicación vuelve al último que funcionó."
-  },
-  "home.faq.ios.q": {
-    "message": "¿Funciona en iOS?"
-  },
-  "home.faq.ios.a": {
-    "message": "Sí. Las aplicaciones Capacitor y React Native actualizan su paquete en iOS, y las de Flutter y iOS nativo, los archivos que leen. Las actualizaciones de código Dart son solo para aplicaciones Android distribuidas fuera de Google Play. Flutter en iOS llega con la 1.4.0, que todavía no está en pub.dev."
-  },
-  "home.faq.server.q": {
-    "message": "¿Puedo tener mi propio servidor?"
-  },
-  "home.faq.server.a": {
-    "message": "Sí. El paquete habla con cualquier servidor que siga el contrato de la API de esta documentación. El panel y el despliegue gradual pertenecen al servicio alojado."
-  },
-  "home.faq.cost.q": {
-    "message": "¿Cuánto cuesta probarlo?"
-  },
-  "home.faq.cost.a": {
-    "message": "Nada. El plan gratuito cubre {apps} aplicaciones y {mau} usuarios activos al mes. Los planes de pago amplían esos límites, y Team añade puestos."
-  },
-  "home.updated": {
-    "message": "Página actualizada el {date}"
-  },
-  "docs.related.title": {
-    "message": "Páginas relacionadas"
-  },
-  "docs.compare.sum.title": {
-    "message": "En resumen"
-  },
-  "docs.compare.sum.both": {
-    "message": "Ambos tienen"
-  },
-  "docs.compare.sum.ours": {
-    "message": "Native Update lo tiene, {name} dice que no"
-  },
-  "docs.compare.sum.theirs": {
-    "message": "{name} lo tiene, Native Update en parte"
-  },
-  "docs.compare.sum.price": {
-    "message": "Precio mensual de pago más bajo publicado"
-  },
-  "home.setup.needs": {
-    "message": "Native Update v5 necesita Node.js 24.16 o posterior en la máquina que compila su aplicación, Capacitor 9 en la aplicación, e iOS 16 o posterior o Android 8.0 (API 26) o posterior en los teléfonos. Las compilaciones de Android usan JDK 21 y Android Studio Hedgehog o posterior. La guía de instalación recoge cada requisito con su motivo."
-  },
-  "home.setup.source": {
-    "message": "También necesita un lugar del que salgan las versiones. El servicio alojado requiere una cuenta de Native Update, que se abre iniciando sesión con Google en el sitio del producto. Le da un id de aplicación, una clave de API por aplicación y el panel. Si usa su propio servidor, este tiene que responder a las llamadas del contrato de la API, y trabaja sin el panel."
-  },
-  "home.setup.otherStacks": {
-    "message": "Las aplicaciones React Native, Flutter y nativas de Android o iOS usan sus propios SDK en lugar de este paquete de npm. Su configuración es distinta, y cada una tiene su guía más abajo. Los canales, los despliegues y el panel funcionan igual para todas."
-  },
-  "home.release.install.title": {
-    "message": "Instale el paquete"
-  },
-  "home.release.install.body": {
-    "message": "Añada el paquete y sincronice los proyectos nativos. En iOS, la sincronización también ejecuta pod install si Xcode está instalado."
-  },
-  "home.release.app.title": {
-    "message": "Añada la aplicación en el panel"
-  },
-  "home.release.app.body": {
-    "message": "Inicie sesión en el sitio del producto y añada una aplicación. Copie su id de aplicación y su clave de API. La clave puede limitarse a sus orígenes web, a su paquete de Android y su certificado de firma, o a su bundle id de iOS."
-  },
-  "home.release.keys.title": {
-    "message": "Cree un par de claves de firma"
-  },
-  "home.release.keys.body": {
-    "message": "Hágalo una vez por aplicación. La clave pública va dentro de la aplicación. La privada se queda fuera de git, en su propio almacén de secretos o en los secretos de su CI."
-  },
-  "home.release.init.title": {
-    "message": "Llame a initialize() al arrancar"
-  },
-  "home.release.init.body": {
-    "message": "Llámelo una vez cuando la aplicación arranque, con los ajustes de la sección siguiente. Después de esa llamada los ajustes quedan bloqueados. reset() los borra si necesita empezar de nuevo con otros valores."
-  },
-  "home.release.ready.title": {
-    "message": "Confirme cada arranque correcto"
-  },
-  "home.release.ready.body": {
-    "message": "Llame a notifyAppReady() cuando la primera pantalla se haya mostrado. Un paquete nuevo que nunca hace esa llamada se considera fallido tras dos arranques en frío, y la aplicación vuelve al paquete anterior."
-  },
-  "home.release.publish.title": {
-    "message": "Compile, firme y publique"
-  },
-  "home.release.publish.body": {
-    "message": "Compile su aplicación web, empaquete el resultado en un paquete, fírmelo y publíquelo en un canal. Para publicar en el servicio alojado hace falta un token de acceso de gestión en NATIVE_UPDATE_TOKEN. Ese token no es la clave de API de la aplicación y nunca va dentro de ella."
-  },
-  "home.release.watch.title": {
-    "message": "Véala llegar y retírela una vez"
-  },
-  "home.release.watch.body": {
-    "message": "Abra la aplicación en un teléfono de pruebas. Consulta su canal, descarga el paquete, comprueba la suma de verificación y la firma, y lo aplica. Después detenga la entrega de esa versión desde el panel mientras no hay nada en juego, para que los pasos le resulten conocidos antes del día en que importen."
-  },
-  "home.config.appId": {
-    "message": "El id que el panel asignó a esta aplicación. Tiene que pertenecer a la misma aplicación que la clave de API; si no, la consulta no devuelve nada."
-  },
-  "home.config.serverUrl": {
-    "message": "La dirección de su servidor de actualizaciones. Para el servicio alojado es https://nativeupdatebe.aoneahsan.com/api, y el paquete añade /v1/updates/check por su cuenta. Elíjala aquí: setUpdateUrl() está obsoleto y no hace nada."
-  },
-  "home.config.apiKey": {
-    "message": "La clave de API de la aplicación, del panel. Los dispositivos la envían en cada consulta. No es lo mismo que el token de acceso que usa la CLI para publicar."
-  },
-  "home.config.channel": {
-    "message": "El único canal que consulta este dispositivo, como production o staging. Apunte la compilación de un tester a staging y recibirá las versiones primero."
-  },
-  "home.config.autoUpdate": {
-    "message": "Una opción heredada que se conserva en la forma de los ajustes, false por defecto. En Android e iOS, sync() solo consulta, así que instale con downloadUpdate() y luego applyUpdate() en el momento que elija su código."
-  },
-  "home.config.publicKey": {
-    "message": "La clave pública en formato PEM, del par de claves que creó. El dispositivo la usa para comprobar la firma RSA-SHA256 de cada paquete."
-  },
-  "home.config.requireSignature": {
-    "message": "Póngalo en true y se rechazará cualquier paquete sin firma. Déjelo activado en todo lo que usen personas reales."
-  },
-  "home.config.checksum": {
-    "message": "SHA-256 o SHA-512. Un paquete cuya suma de verificación no coincide nunca se instala."
-  },
-  "home.flow.upload": {
-    "message": "Usted sube un paquete firmado a un canal, con un número de versión mayor que el que ya está publicado. El servicio alojado comprueba su suma de verificación y su firma en una tarea, y genera un delta cuando puede."
-  },
-  "home.flow.check": {
-    "message": "Cuando la aplicación consulta, envía su canal, su versión actual, su plataforma y un id de dispositivo. El servidor responde con la versión más reciente de ese canal, pero solo si el dispositivo entra en el despliegue y ejecuta una compilación nativa lo bastante nueva para el paquete."
-  },
-  "home.flow.download": {
-    "message": "La aplicación descarga por HTTPS: un delta cuando se puede aplicar, el paquete completo cuando no. Comprueba la suma de verificación y la firma con la clave pública que trae incluida."
-  },
-  "home.flow.apply": {
-    "message": "El paquete verificado se aplica ahora o se deja preparado para el siguiente arranque en frío, según lo que haya elegido su código."
-  },
-  "home.flow.confirm": {
-    "message": "El paquete nuevo arranca. Si llama a notifyAppReady(), se queda. Si dos arranques en frío terminan sin esa llamada, el paquete restaura el paquete verificado anterior, o el que venía dentro de la aplicación. No hay temporizador, así que un arranque lento no cuenta como fallo."
-  },
-  "home.stacks.capacitor": {
-    "message": "Todo el paquete web: HTML, CSS, JavaScript y los recursos que lo acompañan. Los plugins nuevos y los cambios en el código nativo pasan por la tienda."
-  },
-  "home.stacks.reactNative": {
-    "message": "El paquete de JavaScript y sus recursos, cargados antes de que arranque React, en Android y en iOS. Cada subida indica la versión de la aplicación para la que se compiló, así que ningún teléfono recibe JavaScript que llame a código nativo que no tiene."
-  },
-  "home.stacks.flutter": {
-    "message": "Los archivos que lee la aplicación, como imágenes, configuración y textos. El código Dart solo puede llegar a aplicaciones Android instaladas fuera de Google Play, mediante bundle flutter-patch. La versión 1.2.0 de pub.dev cubre Android; el soporte de iOS llega con la 1.4.0, que aún no está en pub.dev."
-  },
-  "home.stacks.android.title": {
-    "message": "Android nativo"
-  },
-  "home.stacks.android": {
-    "message": "Los archivos que lee una aplicación Kotlin, con descargas diferenciales cuando ayudan, y la actualización inmediata de Play cuando una versión necesita código nativo nuevo."
-  },
-  "home.stacks.ios.title": {
-    "message": "iOS nativo"
-  },
-  "home.stacks.ios": {
-    "message": "Los archivos firmados que lee una aplicación UIKit o SwiftUI, con descargas diferenciales. Nunca código Swift: Apple no permite código descargado después de la revisión."
-  },
-  "home.server.hosted": {
-    "message": "El servicio alojado le da el panel, los canales, los despliegues graduales, las analíticas, el registro de tareas, los límites de las claves de API y la versión mínima. Su plan gratuito cubre {apps} aplicaciones y {mau} usuarios activos al mes, y los planes de pago amplían esos límites."
-  },
-  "home.server.own": {
-    "message": "Su propio servidor es cualquier backend HTTPS que responda a las llamadas del contrato de la API. El paquete funciona igual con uno u otro, y las comprobaciones en el dispositivo no cambian: suma de verificación, firma y reversión. Lo que pierde es el panel, así que la elegibilidad, los despliegues y los límites pasan a ser código suyo. El pequeño ejemplo de Express muestra las llamadas; es un punto de partida, no un servidor de producción."
-  },
-  "home.versions.line": {
-    "message": "Esta documentación describe native-update {version}, de la versión 5, la única versión mayor que mantenemos. Las funciones nuevas y las correcciones llegan solo a la 5. La versión 4, para Capacitor 8, recibe correcciones de seguridad hasta el 14 de febrero de 2027 y nada después, así que planifique el paso a Capacitor 9 antes de esa fecha."
-  },
-  "home.versions.floor": {
-    "message": "Desde la 5.1.0 puede fijar una versión mínima: la versión más antigua que cada plataforma de su aplicación sigue aceptando. Un dispositivo por debajo primero intenta actualizarse solo, luego muestra el aviso que dibuja su aplicación y, en modo de bloqueo, una pantalla completa que pide actualizar. Fíjela en el panel o con native-update floor set desde su CI."
-  },
-  "home.terms.bundle.term": {
-    "message": "Paquete"
-  },
-  "home.terms.bundle": {
-    "message": "Un ZIP hecho con el resultado de la compilación de su aplicación, con una versión, una suma de verificación y una firma. Hasta 100 MB comprimido y 500 MB descomprimido."
-  },
-  "home.terms.channel.term": {
-    "message": "Canal"
-  },
-  "home.terms.channel": {
-    "message": "Una línea de versiones con nombre. Cada dispositivo consulta exactamente una."
-  },
-  "home.terms.rollout.term": {
-    "message": "Despliegue"
-  },
-  "home.terms.rollout": {
-    "message": "La proporción de dispositivos a los que se ofrece una versión en su próxima consulta. Un dispositivo que queda fuera informa, con razón, de que está al día."
-  },
-  "home.terms.stop.term": {
-    "message": "Detener la entrega"
-  },
-  "home.terms.stop": {
-    "message": "Pone el despliegue de una versión al 0 %. Ningún dispositivo nuevo la recibe; los que ya la tienen la conservan hasta que llega una versión corregida."
-  },
-  "home.terms.rollback.term": {
-    "message": "Reversión"
-  },
-  "home.terms.rollback": {
-    "message": "Volver al último paquete que funcionó. El paquete lo hace por su cuenta tras dos arranques en frío sin un arranque confirmado. No puede deshacer código nativo ni los datos que el paquete defectuoso ya escribió."
-  },
-  "home.terms.ready": {
-    "message": "La llamada que marca como bueno el paquete en ejecución. Hágala cuando se muestre la primera pantalla."
-  },
-  "home.terms.delta.term": {
-    "message": "Delta"
-  },
-  "home.terms.delta": {
-    "message": "Una descarga solo de los archivos que cambiaron, en formato NUDELTA/1. El paquete completo es la alternativa."
-  },
-  "home.terms.key.term": {
-    "message": "Clave de API de la aplicación"
-  },
-  "home.terms.key": {
-    "message": "La clave que envía un dispositivo en cada consulta. Limítela a sus orígenes, a su paquete de Android o a su bundle id de iOS."
-  },
-  "home.terms.token.term": {
-    "message": "Token de acceso"
-  },
-  "home.terms.token": {
-    "message": "Un token nu_pat_ para la CLI, la CI y la API pública. Solo llega a las aplicaciones que usted elige, y se revoca en un paso."
-  },
-  "home.fix.none.title": {
-    "message": "No se ofrece ninguna actualización"
-  },
-  "home.fix.none": {
-    "message": "Compruebe que el canal del dispositivo coincide con el de la subida, que el id de aplicación y la clave son de la misma aplicación, que la versión nueva es mayor y que el dispositivo entra en el despliegue. Una petición directa a /v1/updates/check muestra si el servidor tiene algo que ofrecer."
-  },
-  "home.fix.download.title": {
-    "message": "La descarga se detiene"
-  },
-  "home.fix.download": {
-    "message": "Observe los eventos downloadProgress y updateStateChanged. Las direcciones de descarga http sin cifrar se rechazan; sirva los paquetes por HTTPS y reintente dejando una pausa entre intentos."
-  },
-  "home.fix.checksum.title": {
-    "message": "Falla la suma de verificación"
-  },
-  "home.fix.checksum": {
-    "message": "El paquete cambió después de firmarse. Vuelva a compilarlo y firmarlo en lugar de reintentar el mismo archivo."
-  },
-  "home.fix.signature.title": {
-    "message": "Falla la firma"
-  },
-  "home.fix.signature": {
-    "message": "La clave pública de la aplicación no forma pareja con la clave privada que firmó el paquete. Si cambió de claves, siga la guía de rotación de claves."
-  },
-  "home.fix.rolledBack.title": {
-    "message": "La aplicación volvió a la versión anterior"
-  },
-  "home.fix.rolledBack": {
-    "message": "El paquete nuevo nunca llamó a notifyAppReady(), así que el paquete lo revirtió tras dos arranques en frío. Haga la llamada cuando se muestre la primera pantalla."
-  },
-  "home.fix.native.title": {
-    "message": "Un paquete necesita una compilación nativa más nueva"
-  },
-  "home.fix.native": {
-    "message": "El servidor no ofrece un paquete cuya versión nativa mínima sea superior a la del dispositivo. Publique primero la actualización en la tienda."
-  },
-  "home.fix.plugin.title": {
-    "message": "El plugin no está implementado en Android o iOS"
-  },
-  "home.fix.plugin": {
-    "message": "No se recogieron las fuentes nativas. Vuelva a ejecutar npx cap sync y limpie la compilación nativa."
-  },
-  "home.fix.stuck.title": {
-    "message": "Algunos teléfonos nunca se actualizan"
-  },
-  "home.fix.stuck": {
-    "message": "Fije una versión mínima. Los dispositivos por debajo intentan actualizarse solos, y los que siguen atascados envían un informe con sus últimos intentos de actualización."
-  },
-  "home.setup.title": {
-    "message": "Antes de instalar"
-  },
-  "home.release.title": {
-    "message": "Su primera versión, de la instalación al teléfono"
-  },
-  "home.release.lede": {
-    "message": "Estos siete pasos llevan una aplicación Capacitor de no tener actualizaciones a su primera versión firmada en un teléfono. Cada paso enlaza con la página que lo explica en detalle. Hágalo una vez en un teléfono de pruebas antes de necesitarlo de verdad."
-  },
-  "home.config.title": {
-    "message": "Los ajustes que pasa a initialize()"
-  },
-  "home.config.lede": {
-    "message": "La mayoría de las aplicaciones fijan los mismos ocho valores. El resto, con cada valor por defecto, está en la referencia de configuración."
-  },
-  "home.flow.title": {
-    "message": "Cómo viaja una actualización de su compilación a un teléfono"
-  },
-  "home.stacks.title": {
-    "message": "Qué puede actualizar cada tecnología"
-  },
-  "home.stacks.lede": {
-    "message": "Los pasos de publicación son comunes; lo que puede llevar una versión, no. Las reglas de las tiendas marcan esa línea, y cada guía dice dónde cae."
-  },
-  "home.server.title": {
-    "message": "Servicio alojado o su propio servidor"
-  },
-  "home.versions.title": {
-    "message": "Versiones y la versión mínima"
-  },
-  "home.terms.title": {
-    "message": "Palabras que usa esta documentación"
-  },
-  "home.fix.title": {
-    "message": "Cuando algo sale mal"
-  },
-  "home.fix.lede": {
-    "message": "Empiece por lo que ve. Cada línea lleva a la parte de las guías que lo trata."
-  },
-  "home.setup.more": {
-    "message": "Todos los requisitos, en la guía de instalación"
-  },
-  "home.config.more": {
-    "message": "La referencia de configuración completa"
-  },
-  "home.flow.more": {
-    "message": "El mismo ciclo de vida, con un diagrama"
-  },
-  "home.server.overview": {
-    "message": "Cómo elegir"
-  },
-  "home.server.contract": {
-    "message": "El contrato de la API"
-  },
-  "home.server.example": {
-    "message": "El ejemplo de Express"
-  },
-  "home.versions.floorLink": {
-    "message": "Fijar una versión mínima"
-  },
-  "home.versions.changelog": {
-    "message": "Registro de cambios"
-  },
-  "home.fix.more": {
-    "message": "La guía completa de solución de problemas"
-  },
-  "home.prod.test.title": {
-    "message": "Pruebe un paquete en un teléfono real"
-  },
-  "home.prod.test": {
-    "message": "bundle verify comprueba la firma con su clave pública, y nada más. No demuestra que el JavaScript funcione ni que un teléfono pueda instalar el paquete. Para eso, publique en un canal de pruebas, instale una compilación de pruebas que apunte a él y recorra checkForUpdate(), downloadUpdate(), applyUpdate() y notifyAppReady() en el dispositivo. Envíe también un paquete con la firma equivocada y confirme que se rechaza."
-  },
-  "home.prod.restrict.title": {
-    "message": "Sepa qué protege una restricción de clave"
-  },
-  "home.prod.restrict": {
-    "message": "Limitar una clave de aplicación a sus orígenes, su paquete o su bundle id frena la reutilización casual y el abuso de cuota. No es una atestación: un cliente fuera del navegador puede enviar el origen o la cabecera de aplicación que quiera. Trate una clave que viaja dentro de una aplicación como una credencial de cliente con límites, nunca como un secreto de servidor."
-  },
-  "home.prod.rotate.title": {
-    "message": "Cambie una clave de firma sin dejar teléfonos atrás"
-  },
-  "home.prod.rotate": {
-    "message": "Las aplicaciones instaladas confían en la clave pública con la que se publicaron. La guía de rotación le lleva a una clave nueva mientras las aplicaciones que ya están en los teléfonos siguen aceptando sus versiones."
-  },
-  "home.prod.ci.title": {
-    "message": "Publique desde la CI"
-  },
-  "home.prod.ci": {
-    "message": "Guarde la clave privada y el token de acceso como secretos de la CI. Compile y verifique en cada cambio, publique primero en un canal de pruebas y promueva a production cuando el canal de pruebas esté bien."
-  },
-  "home.prod.automate.title": {
-    "message": "Manéjelo desde un script o una aplicación de IA"
-  },
-  "home.prod.automate": {
-    "message": "Todo lo que hace con una versión en el panel también puede hacerlo con un token de acceso nu_pat_ y la API pública, o desde una aplicación de IA por MCP con los permisos que usted marque. Los Webhooks firmados avisan a su propio servidor cuando algo cambia. Un token no borra nada salvo que le haya dado un permiso de borrado."
-  },
-  "home.prod.title": {
-    "message": "Antes de que una versión llegue a usuarios reales"
-  },
-  "home.setup.codepush": {
-    "message": "¿Viene de CodePush en una aplicación Capacitor o Cordova? Un deployment pasa a ser un canal, y una clave de deployment pasa a ser una clave de API de la aplicación. La guía de migración instala Native Update junto a CodePush, para que ambos funcionen hasta que quite el antiguo. Las aplicaciones React Native con react-native-code-push necesitan otro camino, porque el formato del paquete es distinto."
-  },
-  "home.terms.cold.term": {
-    "message": "Arranque en frío"
-  },
-  "home.terms.cold": {
-    "message": "La aplicación arrancando desde cerrada, no volviendo del segundo plano. La reversión cuenta estos arranques."
-  },
-  "home.terms.next.term": {
-    "message": "Siguiente arranque"
-  },
-  "home.terms.next": {
-    "message": "Dejar preparado un paquete verificado para que se cargue en el siguiente arranque en frío en lugar de ahora, para tareas que deben terminar sin recargar."
-  },
-  "home.fix.network.title": {
-    "message": "No se puede llegar al servidor"
-  },
-  "home.fix.network": {
-    "message": "El dispositivo no alcanza serverUrl. Ábrala desde el propio teléfono; en iOS, App Transport Security bloquea el http sin cifrar."
-  },
-  "home.fix.quota.title": {
-    "message": "El teléfono no tiene espacio para el paquete"
-  },
-  "home.fix.quota": {
-    "message": "La caché local está llena. Elimine los paquetes antiguos con delete() antes de la próxima descarga."
-  },
-  "home.prod.limits.title": {
-    "message": "Sepa lo que una reversión no puede hacer"
-  },
-  "home.prod.limits": {
-    "message": "Una reversión solo cambia el paquete. No retira un cambio nativo que salió por la tienda, no llega a un teléfono sin conexión y no deshace los datos que el paquete defectuoso ya escribió. Planifique a la vez la limpieza que necesite el incidente."
-  },
-  "home.setup.codepushLink": {
-    "message": "Dejar CodePush"
   }
 }

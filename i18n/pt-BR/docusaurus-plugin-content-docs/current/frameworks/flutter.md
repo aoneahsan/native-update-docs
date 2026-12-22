@@ -16,15 +16,15 @@ O pacote [`native_update`](https://pub.dev/packages/native_update) leva o Native
 
 | Pacote | `native_update` |
 |---|---|
-| Versão | 1.2.0 |
+| Versão | 1.4.0 |
 | Android | minSdk 26; suporte completo |
-| iOS | 16.0: atualizações de arquivos, reversão, downloads delta, versão mínima e avaliação no aplicativo. As atualizações de código Dart continuam só no Android. Flutter no iOS chega com a 1.4.0, que ainda não está no pub.dev. |
+| iOS | 16.0: atualizações de arquivos, reversão, downloads delta, versão mínima e avaliação no aplicativo. As atualizações de código Dart continuam só no Android. |
 
 ## Instalação {#install}
 
 ```yaml
 dependencies:
-  native_update: ^1.2.0
+  native_update: ^1.4.0
 ```
 
 Configure `minSdk` do aplicativo Android como 26 ou superior. O plugin declara a permissão `INTERNET`.
@@ -116,8 +116,6 @@ Comportamento:
 - `NativeUpdate.codeUpdatesActive()` informa se o código Dart em execução veio de um patch.
 
 ## Versão mínima {#update-floor}
-
-A versão mínima chega com a 1.4.0, que ainda não está no pub.dev. O código abaixo é para essa versão.
 
 Defina no Native Update uma versão mínima para o aplicativo. Um dispositivo com uma versão mais antiga tenta se atualizar sozinho, depois avisa quem o usa e, no modo bloqueio, para em uma tela cheia de bloqueio. Funciona da mesma forma no Android e no iOS.
 

@@ -1,8 +1,8 @@
 /**
  * Every place Native Update is released — the ONLY place a store or surface URL lives in this docs site
  * (standard aoneahsan-cccs-platform-links). Each surface passed its release proof on `verified`:
- * npm answers `npm view native-update version` (4.4.x), the dashboard and this site answered 200; on 2026-12-11 the pub.dev
- * API answered native_update 1.2.0 and the npm registry native-update-react-native 1.2.0; on 2026-12-22 the public Swift
+ * npm answers `npm view native-update version` (4.4.x), the dashboard and this site answered 200; on 2026-12-22 the pub.dev
+ * API answered native_update 1.4.0; on 2026-12-11 the npm registry native-update-react-native 1.2.0; on 2026-12-22 the public Swift
  * repository answered with its tag 1.4.0.
  */
 export type PlatformId = 'npm' | 'flutter' | 'react-native' | 'swift' | 'web' | 'docs';

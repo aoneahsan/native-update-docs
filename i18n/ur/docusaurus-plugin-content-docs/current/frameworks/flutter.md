@@ -16,15 +16,15 @@ last_update:
 
 | پیکیج | `native_update` |
 |---|---|
-| ورژن | 1.2.0 |
+| ورژن | 1.4.0 |
 | Android | minSdk 26؛ مکمل معاونت |
-| iOS | 16.0: asset updates، rollback، delta ڈاؤن لوڈ، کم از کم ورژن اور in-app review۔ Dart کوڈ اپڈیٹس صرف Android پر رہتی ہیں۔ iOS پر Flutter کی سپورٹ 1.4.0 میں ہے، جو ابھی pub.dev پر نہیں آیا۔ |
+| iOS | 16.0: asset updates، rollback، delta ڈاؤن لوڈ، کم از کم ورژن اور in-app review۔ Dart کوڈ اپڈیٹس صرف Android پر رہتی ہیں۔ |
 
 ## تنصیب
 
 ```yaml
 dependencies:
-  native_update: ^1.2.0
+  native_update: ^1.4.0
 ```
 
 Android ایپ کا `minSdk` کم از کم 26 رکھیں۔ پلگ اِن خود INTERNET permission درج کرتا ہے۔
@@ -116,8 +116,6 @@ npx native-update deploy patch.zip --app 550e8400-e29b-41d4-a716-446655440000 --
 - `NativeUpdate.codeUpdatesActive()` بتاتا ہے کہ چلتا Dart code patch سے آیا ہے یا نہیں۔
 
 ## کم از کم ورژن {#update-floor}
-
-کم از کم ورژن کی سہولت 1.4.0 میں ہے، جو ابھی pub.dev پر نہیں آیا۔ نیچے کا کوڈ اسی ورژن کے لیے ہے۔
 
 Native Update میں ایپ کا کم از کم ورژن مقرر کریں۔ اس سے پرانا ورژن چلانے والی ڈیوائس پہلے خود کو اپ ڈیٹ کرنے کی کوشش کرتی ہے، پھر صارف کو بتاتی ہے، اور بلاک موڈ میں پوری اسکرین کے بلاک پر رک جاتی ہے۔ یہ Android اور iOS پر ایک جیسا کام کرتا ہے۔
 

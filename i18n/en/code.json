@@ -792,6 +792,534 @@
   "home.brand": {
     "message": "Native Update Docs"
   },
+  "home.intro.title": {
+    "message": "What Native Update does"
+  },
+  "home.intro.what": {
+    "message": "Native Update changes an app that is already on people’s phones. You publish a signed release. The app downloads it, checks the signature with a key you built in, and runs it the next time it opens. No store review sits in between, as long as the change is one the store rules let you deliver this way."
+  },
+  "home.intro.stacks": {
+    "message": "What can travel depends on your stack. A Capacitor app replaces its whole web bundle, and a React Native app its JavaScript. Flutter and native Android or iOS apps replace the files they read, such as images, configuration and text. New native code always ships through the store, and each guide here says where that line is."
+  },
+  "home.intro.service": {
+    "message": "The same package can ask for a store update or a review, and look for a release while the app is closed. Run it against our hosted service, with its dashboard, channels and rollouts, or against your own server that follows the documented API."
+  },
+  "home.intro.links": {
+    "message": "The {home} shows the dashboard at work, the {plans} lists limits and prices, and the {apps} has every SDK in one place. These docs cover version 5."
+  },
+  "home.intro.links.home": {
+    "message": "product site"
+  },
+  "home.intro.links.plans": {
+    "message": "plans page"
+  },
+  "home.intro.links.apps": {
+    "message": "download page"
+  },
+  "home.start.title": {
+    "message": "Start here"
+  },
+  "home.start.install.title": {
+    "message": "Install the package"
+  },
+  "home.start.install.body": {
+    "message": "Add it to a Capacitor app, sync the native projects and call initialize() once at start."
+  },
+  "home.start.keys.title": {
+    "message": "Make a signing key"
+  },
+  "home.start.keys.body": {
+    "message": "One command writes the pair. The public key goes in the app; the private one stays with you."
+  },
+  "home.start.first.title": {
+    "message": "Send your first update"
+  },
+  "home.start.first.body": {
+    "message": "Change a line of text, build, sign, upload, and watch it arrive on a phone."
+  },
+  "home.start.rollback.title": {
+    "message": "Practise a rollback"
+  },
+  "home.start.rollback.body": {
+    "message": "Take that release back once while nothing is at stake, so you know the steps."
+  },
+  "home.start.ci.title": {
+    "message": "Move it into CI"
+  },
+  "home.start.ci.body": {
+    "message": "Let your build sign and publish each release, with the keys kept as secrets."
+  },
+  "home.guides.title": {
+    "message": "Popular guides"
+  },
+  "home.guide.reactNative": {
+    "message": "Load a signed JavaScript bundle before React starts, on Android and iOS."
+  },
+  "home.guide.flutter": {
+    "message": "Update the files your app reads, and when Dart code can travel too."
+  },
+  "home.guide.android.title": {
+    "message": "Native Android"
+  },
+  "home.guide.android": {
+    "message": "The Kotlin library for apps without a cross-platform framework."
+  },
+  "home.guide.ios.title": {
+    "message": "Native iOS"
+  },
+  "home.guide.ios": {
+    "message": "The Swift package for UIKit and SwiftUI apps."
+  },
+  "home.guide.reference.title": {
+    "message": "SDK and CLI reference"
+  },
+  "home.guide.reference": {
+    "message": "Every method, type, event, setting and command, on one list."
+  },
+  "home.guide.channels.title": {
+    "message": "Channels"
+  },
+  "home.guide.channels": {
+    "message": "Give testers a release before everyone else gets it."
+  },
+  "home.guide.rotate.title": {
+    "message": "Change a signing key"
+  },
+  "home.guide.rotate": {
+    "message": "Replace a key without locking out the apps already installed."
+  },
+  "home.guide.codepush.title": {
+    "message": "Leaving CodePush"
+  },
+  "home.guide.codepush": {
+    "message": "Which call replaces which, and what changes when you switch."
+  },
+  "home.guide.server.title": {
+    "message": "Your own server"
+  },
+  "home.guide.server": {
+    "message": "A small Express server that answers the calls the package makes."
+  },
+  "home.guide.trouble.title": {
+    "message": "Troubleshooting"
+  },
+  "home.guide.trouble": {
+    "message": "An update that never arrives, a signature that fails, and what to look at."
+  },
+  "home.features.title": {
+    "message": "What these docs cover"
+  },
+  "home.faq.title": {
+    "message": "Questions people ask first"
+  },
+  "home.faq.store.q": {
+    "message": "Do I still need store releases?"
+  },
+  "home.faq.store.a": {
+    "message": "Yes, for native code: a new plugin, a new permission, or a change in Kotlin or Swift. Web bundles, JavaScript bundles and the files an app reads can go out without one."
+  },
+  "home.faq.broken.q": {
+    "message": "What if an update breaks my app?"
+  },
+  "home.faq.broken.a": {
+    "message": "Your app calls notifyAppReady() once it has started. A bundle that never makes that call is dropped after two cold starts, and the app goes back to the last one that worked."
+  },
+  "home.faq.ios.q": {
+    "message": "Does it work on iOS?"
+  },
+  "home.faq.ios.a": {
+    "message": "Yes. Capacitor and React Native apps update their bundle on iOS, and Flutter and native iOS apps update the files they read. Dart code updates are for Android apps shipped outside Google Play only."
+  },
+  "home.faq.server.q": {
+    "message": "Can I run the server myself?"
+  },
+  "home.faq.server.a": {
+    "message": "Yes. The package talks to any server that follows the API contract in these docs. The dashboard and rollouts belong to the hosted service."
+  },
+  "home.faq.cost.q": {
+    "message": "What does it cost to try?"
+  },
+  "home.faq.cost.a": {
+    "message": "Nothing. The Free plan covers {apps} apps and {mau} monthly active users. Paid plans raise those limits, and Team adds seats."
+  },
+  "home.updated": {
+    "message": "Page last updated {date}"
+  },
+  "docs.related.title": {
+    "message": "Related pages"
+  },
+  "docs.compare.sum.title": {
+    "message": "In short"
+  },
+  "docs.compare.sum.both": {
+    "message": "Both have"
+  },
+  "docs.compare.sum.ours": {
+    "message": "Native Update has it, {name} says no"
+  },
+  "docs.compare.sum.theirs": {
+    "message": "{name} has it, Native Update in part"
+  },
+  "docs.compare.sum.price": {
+    "message": "Lowest paid monthly price listed"
+  },
+  "home.setup.needs": {
+    "message": "Native Update v5 expects Node.js 24.16 or newer on the machine that builds your app, Capacitor 9 in the app, and iOS 16 or newer or Android 8.0 (API 26) or newer on the phones. Android builds use JDK 21 and Android Studio Hedgehog or newer. The installation guide lists each one with the reason for it."
+  },
+  "home.setup.source": {
+    "message": "You also need a place for releases to come from. The hosted service needs a Native Update account, which you open by signing in with Google on the product site. It gives you an app id, an API key for each app and the dashboard. If you run your own server instead, it has to answer the calls in the API contract, and you work without the dashboard."
+  },
+  "home.setup.otherStacks": {
+    "message": "React Native, Flutter and native Android or iOS apps use their own SDKs instead of this npm package. Their setup differs, and each has a guide below. Channels, rollouts and the dashboard work the same way for all of them."
+  },
+  "home.release.install.title": {
+    "message": "Install the package"
+  },
+  "home.release.install.body": {
+    "message": "Add the package and sync the native projects. On iOS the sync also runs pod install when Xcode is present."
+  },
+  "home.release.app.title": {
+    "message": "Add the app in the dashboard"
+  },
+  "home.release.app.body": {
+    "message": "Sign in on the product site and add an app. Copy its app id and API key. The key can be limited to your web origins, your Android package and its signing certificate, or your iOS bundle id."
+  },
+  "home.release.keys.title": {
+    "message": "Make a signing key pair"
+  },
+  "home.release.keys.body": {
+    "message": "Do this once per app. The public key goes into the app. The private key stays out of git, in your own secret store or your CI secrets."
+  },
+  "home.release.init.title": {
+    "message": "Call initialize() at start"
+  },
+  "home.release.init.body": {
+    "message": "Call it once when the app starts, with the settings in the next section. The settings are locked after that call. reset() clears them if you need to start again with other values."
+  },
+  "home.release.ready.title": {
+    "message": "Confirm each good start"
+  },
+  "home.release.ready.body": {
+    "message": "Call notifyAppReady() after the first screen has rendered. A new bundle that never makes this call is treated as failed after two cold starts, and the app goes back to the bundle before it."
+  },
+  "home.release.publish.title": {
+    "message": "Build, sign and publish"
+  },
+  "home.release.publish.body": {
+    "message": "Build your web app, pack the output into a bundle, sign it and publish it to a channel. Publishing to the hosted service needs a management access token in NATIVE_UPDATE_TOKEN. That token is not the app’s API key, and it never goes into the app."
+  },
+  "home.release.watch.title": {
+    "message": "Watch it arrive, then take it back once"
+  },
+  "home.release.watch.body": {
+    "message": "Open the app on a test phone. It checks its channel, downloads the bundle, checks the checksum and the signature, and applies it. Then stop delivery of that release from the dashboard while nothing is at stake, so the steps are familiar before a day when they matter."
+  },
+  "home.config.appId": {
+    "message": "The app id the dashboard issued for this app. It must belong to the same app as the API key, or the check returns nothing."
+  },
+  "home.config.serverUrl": {
+    "message": "The address of your update server. For the hosted service it is https://nativeupdatebe.aoneahsan.com/api, and the package adds /v1/updates/check itself. Choose it here: setUpdateUrl() is deprecated and does nothing."
+  },
+  "home.config.apiKey": {
+    "message": "The app’s API key from the dashboard. Devices send it with every check. It is a different thing from the access token the CLI uses to publish."
+  },
+  "home.config.channel": {
+    "message": "The one channel this device checks, such as production or staging. Point a tester’s build at staging and it gets releases first."
+  },
+  "home.config.autoUpdate": {
+    "message": "A legacy option kept in the settings shape, false by default. On Android and iOS, sync() only checks, so install with downloadUpdate() and then applyUpdate() at a moment your code chooses."
+  },
+  "home.config.publicKey": {
+    "message": "The public key in PEM form, from the key pair you made. The device uses it to check each bundle’s RSA-SHA256 signature."
+  },
+  "home.config.requireSignature": {
+    "message": "Set it to true and an unsigned bundle is refused. Keep it on for anything real users run."
+  },
+  "home.config.checksum": {
+    "message": "SHA-256 or SHA-512. A bundle whose checksum does not match is never installed."
+  },
+  "home.flow.upload": {
+    "message": "You upload a signed bundle to one channel, with a version number higher than the one already out. The hosted service checks its checksum and signature in a job, and builds a delta when it can."
+  },
+  "home.flow.check": {
+    "message": "When the app checks, it sends its channel, its current version, its platform and a device id. The server answers with the newest release on that channel, but only if this device falls inside the rollout and runs a native build new enough for the bundle."
+  },
+  "home.flow.download": {
+    "message": "The app downloads over HTTPS: a delta when one applies, the full bundle when it does not. It checks the checksum and the signature against the public key it shipped with."
+  },
+  "home.flow.apply": {
+    "message": "The verified bundle is applied now, or staged for the next cold start, whichever your code chose."
+  },
+  "home.flow.confirm": {
+    "message": "The new bundle starts. If it calls notifyAppReady(), it stays. If two cold starts end without that call, the package restores the previous verified bundle, or the one shipped inside the app. There is no timer, so a slow start is not a failure."
+  },
+  "home.stacks.capacitor": {
+    "message": "The whole web bundle: HTML, CSS, JavaScript and the assets beside them. New plugins and changes to native code go through the store."
+  },
+  "home.stacks.reactNative": {
+    "message": "The JavaScript bundle and its assets, loaded before React starts, on Android and iOS. Each upload names the app version it was built for, so no phone receives JavaScript that calls native code it lacks."
+  },
+  "home.stacks.flutter": {
+    "message": "The files the app reads, such as images, configuration and text. Dart code can travel only to Android apps installed outside Google Play, through bundle flutter-patch."
+  },
+  "home.stacks.android.title": {
+    "message": "Native Android"
+  },
+  "home.stacks.android": {
+    "message": "The files a Kotlin app reads, with delta downloads when they help, and Play’s immediate update when a release needs new native code."
+  },
+  "home.stacks.ios.title": {
+    "message": "Native iOS"
+  },
+  "home.stacks.ios": {
+    "message": "The signed files a UIKit or SwiftUI app reads, with delta downloads. Never Swift code: Apple does not allow code downloaded after review."
+  },
+  "home.server.hosted": {
+    "message": "The hosted service gives you the dashboard, channels, staged rollouts, analytics, the job log, API key limits and the update floor. Its Free plan covers {apps} apps and {mau} monthly active users, and the paid plans raise those limits."
+  },
+  "home.server.own": {
+    "message": "Your own server is any HTTPS backend that answers the calls in the API contract. The package works the same against either, and the checks on the device do not change: checksum, signature and rollback. What you give up is the dashboard, so eligibility, rollouts and limits become your own code. The small Express example shows the calls; it is a starting point, not a production server."
+  },
+  "home.versions.line": {
+    "message": "These docs describe native-update {version}, in version 5, the one major we maintain. New features and fixes land in 5 only. Version 4, for Capacitor 8, takes security fixes until 14 February 2027 and nothing after that, so plan the move to Capacitor 9 before then."
+  },
+  "home.versions.floor": {
+    "message": "From 5.1.0 you can set an update floor: the oldest version each platform of your app still accepts. A device below it first tries to update itself, then shows the notice your app draws, and in block mode a full-screen prompt to update. Set it in the dashboard, or with native-update floor set from CI."
+  },
+  "home.terms.bundle.term": {
+    "message": "Bundle"
+  },
+  "home.terms.bundle": {
+    "message": "A ZIP made from your app’s build output, with a version, a checksum and a signature. Up to 100 MB compressed and 500 MB uncompressed."
+  },
+  "home.terms.channel.term": {
+    "message": "Channel"
+  },
+  "home.terms.channel": {
+    "message": "A named line of releases. Each device checks exactly one."
+  },
+  "home.terms.rollout.term": {
+    "message": "Rollout"
+  },
+  "home.terms.rollout": {
+    "message": "The share of devices offered a release at their next check. A device outside it correctly reports that it is up to date."
+  },
+  "home.terms.stop.term": {
+    "message": "Stop delivery"
+  },
+  "home.terms.stop": {
+    "message": "Sets a release’s rollout to 0%. No new device picks it up; devices already on it keep it until a fixed release arrives."
+  },
+  "home.terms.rollback.term": {
+    "message": "Rollback"
+  },
+  "home.terms.rollback": {
+    "message": "Going back to the last bundle that worked. The package does it on its own after two cold starts without a confirmed start. It cannot undo native code or data the bad bundle already wrote."
+  },
+  "home.terms.ready": {
+    "message": "The call that marks the running bundle as good. Make it after the first screen renders."
+  },
+  "home.terms.delta.term": {
+    "message": "Delta"
+  },
+  "home.terms.delta": {
+    "message": "A download of only the files that changed, in the NUDELTA/1 format. The full bundle is the fallback."
+  },
+  "home.terms.key.term": {
+    "message": "App API key"
+  },
+  "home.terms.key": {
+    "message": "The key a device sends with each check. Limit it to your origins, your Android package or your iOS bundle id."
+  },
+  "home.terms.token.term": {
+    "message": "Access token"
+  },
+  "home.terms.token": {
+    "message": "A nu_pat_ token for the CLI, CI and the public API. It reaches only the apps you pick, and you can revoke it in one step."
+  },
+  "home.fix.none.title": {
+    "message": "No update is offered"
+  },
+  "home.fix.none": {
+    "message": "Check that the device’s channel matches the upload, that the app id and key belong to the same app, that the new version is higher, and that the device falls inside the rollout. A direct request to /v1/updates/check shows whether the server has anything to offer."
+  },
+  "home.fix.download.title": {
+    "message": "The download stops"
+  },
+  "home.fix.download": {
+    "message": "Watch the downloadProgress and updateStateChanged events. Plain http download addresses are refused; serve bundles over HTTPS, and retry with a pause between attempts."
+  },
+  "home.fix.checksum.title": {
+    "message": "The checksum fails"
+  },
+  "home.fix.checksum": {
+    "message": "The bundle changed after it was signed. Build and sign it again instead of retrying the same file."
+  },
+  "home.fix.signature.title": {
+    "message": "The signature fails"
+  },
+  "home.fix.signature": {
+    "message": "The public key in the app does not pair with the private key that signed the bundle. If you changed keys, follow the key rotation guide."
+  },
+  "home.fix.rolledBack.title": {
+    "message": "The app went back to the old version"
+  },
+  "home.fix.rolledBack": {
+    "message": "The new bundle never called notifyAppReady(), so the package rolled it back after two cold starts. Make the call after the first screen renders."
+  },
+  "home.fix.native.title": {
+    "message": "A bundle needs a newer native build"
+  },
+  "home.fix.native": {
+    "message": "The server does not offer a bundle whose minimum native version is above the device’s. Ship the store update first."
+  },
+  "home.fix.plugin.title": {
+    "message": "The plugin is not implemented on Android or iOS"
+  },
+  "home.fix.plugin": {
+    "message": "The native sources were not picked up. Run npx cap sync again and clean the native build."
+  },
+  "home.fix.stuck.title": {
+    "message": "Some phones never update"
+  },
+  "home.fix.stuck": {
+    "message": "Set an update floor. Devices below it try to update themselves, and the ones that stay stuck send a report with their last update attempts."
+  },
+  "home.setup.title": {
+    "message": "Before you install"
+  },
+  "home.release.title": {
+    "message": "Your first release, from install to phone"
+  },
+  "home.release.lede": {
+    "message": "These seven steps take a Capacitor app from no updates to its first signed release on a phone. Each step links to the page with the detail. Do it once on a test phone before you need it for real."
+  },
+  "home.config.title": {
+    "message": "The settings you pass to initialize()"
+  },
+  "home.config.lede": {
+    "message": "Most apps set the same eight values. The configuration reference has the rest, with every default."
+  },
+  "home.flow.title": {
+    "message": "How an update moves from your build to a phone"
+  },
+  "home.stacks.title": {
+    "message": "What each stack can update"
+  },
+  "home.stacks.lede": {
+    "message": "The release steps are shared; what a release may carry is not. Store rules draw that line, and each guide says where it falls."
+  },
+  "home.server.title": {
+    "message": "Hosted service or your own server"
+  },
+  "home.versions.title": {
+    "message": "Versions and the update floor"
+  },
+  "home.terms.title": {
+    "message": "Words these docs use"
+  },
+  "home.fix.title": {
+    "message": "When something goes wrong"
+  },
+  "home.fix.lede": {
+    "message": "Start from what you see. Each line points to the part of the guides that covers it."
+  },
+  "home.setup.more": {
+    "message": "Every requirement, in the installation guide"
+  },
+  "home.config.more": {
+    "message": "The full configuration reference"
+  },
+  "home.flow.more": {
+    "message": "The same lifecycle, with a diagram"
+  },
+  "home.server.overview": {
+    "message": "How to choose"
+  },
+  "home.server.contract": {
+    "message": "The API contract"
+  },
+  "home.server.example": {
+    "message": "The Express example"
+  },
+  "home.versions.floorLink": {
+    "message": "Set an update floor"
+  },
+  "home.versions.changelog": {
+    "message": "Changelog"
+  },
+  "home.fix.more": {
+    "message": "The full troubleshooting guide"
+  },
+  "home.prod.test.title": {
+    "message": "Test a bundle on a real phone"
+  },
+  "home.prod.test": {
+    "message": "bundle verify checks the signature against your public key, and nothing more. It does not prove the JavaScript runs or that a phone can install the bundle. For that, publish to a test channel, install a test build pointed at it, and step through checkForUpdate(), downloadUpdate(), applyUpdate() and notifyAppReady() on the device. Send a bundle with the wrong signature too, and confirm it is refused."
+  },
+  "home.prod.restrict.title": {
+    "message": "Know what a key restriction protects"
+  },
+  "home.prod.restrict": {
+    "message": "Limiting an app key to your origins, package or bundle id stops casual reuse and quota abuse. It is not attestation: a client outside a browser can send any origin or app header it likes. Treat a key that ships inside an app as a client credential with limits, never as a server secret."
+  },
+  "home.prod.rotate.title": {
+    "message": "Change a signing key without stranding phones"
+  },
+  "home.prod.rotate": {
+    "message": "Installed apps trust the public key they shipped with. The rotation guide moves you to a new key while the apps already on phones keep accepting your releases."
+  },
+  "home.prod.ci.title": {
+    "message": "Release from CI"
+  },
+  "home.prod.ci": {
+    "message": "Keep the private key and the access token as CI secrets. Build and verify on every change, publish to a test channel first, and promote to production once the test channel looks right."
+  },
+  "home.prod.automate.title": {
+    "message": "Drive it from a script or an AI app"
+  },
+  "home.prod.automate": {
+    "message": "Whatever you do to a release in the dashboard, you can also do with a nu_pat_ access token and the public API, or from an AI app over MCP with the permissions you tick. Signed webhooks tell your own server when something changes. A token deletes nothing unless you gave it a delete permission."
+  },
+  "home.prod.title": {
+    "message": "Before real users get a release"
+  },
+  "home.setup.codepush": {
+    "message": "Coming from CodePush in a Capacitor or Cordova app? A deployment becomes a channel, and a deployment key becomes an app API key. The migration guide installs Native Update beside CodePush, so both run until you remove the old one. React Native apps on react-native-code-push need a different path, because the bundle format differs."
+  },
+  "home.terms.cold.term": {
+    "message": "Cold start"
+  },
+  "home.terms.cold": {
+    "message": "The app starting from closed, not returning from the background. Rollback counts these."
+  },
+  "home.terms.next.term": {
+    "message": "Next start"
+  },
+  "home.terms.next": {
+    "message": "Staging a verified bundle so it loads at the next cold start instead of now, for work that must finish without a reload."
+  },
+  "home.fix.network.title": {
+    "message": "The server cannot be reached"
+  },
+  "home.fix.network": {
+    "message": "The device cannot reach serverUrl. Open it from the phone itself; on iOS, App Transport Security blocks plain http."
+  },
+  "home.fix.quota.title": {
+    "message": "The phone has no room for the bundle"
+  },
+  "home.fix.quota": {
+    "message": "The local cache is full. Remove old bundles with delete() before the next download."
+  },
+  "home.prod.limits.title": {
+    "message": "Know what a rollback cannot do"
+  },
+  "home.prod.limits": {
+    "message": "A rollback swaps the bundle only. It does not take back a native change that shipped through the store, reach a phone that is offline, or undo data the bad bundle already wrote. Plan the clean-up an incident needs alongside it."
+  },
+  "home.setup.codepushLink": {
+    "message": "Moving from CodePush"
+  },
   "docs.compare.plan.capgo.solo": {
     "message": "Solo"
   },
@@ -1079,533 +1607,5 @@
   },
   "docs.compare.note.capawesome-app-update-review.plugins": {
     "message": "MIT on npm; no live update service in these two packages"
-  },
-  "home.intro.title": {
-    "message": "What Native Update does"
-  },
-  "home.intro.what": {
-    "message": "Native Update changes an app that is already on people’s phones. You publish a signed release. The app downloads it, checks the signature with a key you built in, and runs it the next time it opens. No store review sits in between, as long as the change is one the store rules let you deliver this way."
-  },
-  "home.intro.stacks": {
-    "message": "What can travel depends on your stack. A Capacitor app replaces its whole web bundle, and a React Native app its JavaScript. Flutter and native Android or iOS apps replace the files they read, such as images, configuration and text. New native code always ships through the store, and each guide here says where that line is."
-  },
-  "home.intro.service": {
-    "message": "The same package can ask for a store update or a review, and look for a release while the app is closed. Run it against our hosted service, with its dashboard, channels and rollouts, or against your own server that follows the documented API."
-  },
-  "home.intro.links": {
-    "message": "The {home} shows the dashboard at work, the {plans} lists limits and prices, and the {apps} has every SDK in one place. These docs cover version 5."
-  },
-  "home.intro.links.home": {
-    "message": "product site"
-  },
-  "home.intro.links.plans": {
-    "message": "plans page"
-  },
-  "home.intro.links.apps": {
-    "message": "download page"
-  },
-  "home.start.title": {
-    "message": "Start here"
-  },
-  "home.start.install.title": {
-    "message": "Install the package"
-  },
-  "home.start.install.body": {
-    "message": "Add it to a Capacitor app, sync the native projects and call initialize() once at start."
-  },
-  "home.start.keys.title": {
-    "message": "Make a signing key"
-  },
-  "home.start.keys.body": {
-    "message": "One command writes the pair. The public key goes in the app; the private one stays with you."
-  },
-  "home.start.first.title": {
-    "message": "Send your first update"
-  },
-  "home.start.first.body": {
-    "message": "Change a line of text, build, sign, upload, and watch it arrive on a phone."
-  },
-  "home.start.rollback.title": {
-    "message": "Practise a rollback"
-  },
-  "home.start.rollback.body": {
-    "message": "Take that release back once while nothing is at stake, so you know the steps."
-  },
-  "home.start.ci.title": {
-    "message": "Move it into CI"
-  },
-  "home.start.ci.body": {
-    "message": "Let your build sign and publish each release, with the keys kept as secrets."
-  },
-  "home.guides.title": {
-    "message": "Popular guides"
-  },
-  "home.guide.reactNative": {
-    "message": "Load a signed JavaScript bundle before React starts, on Android and iOS."
-  },
-  "home.guide.flutter": {
-    "message": "Update the files your app reads, and when Dart code can travel too."
-  },
-  "home.guide.android.title": {
-    "message": "Native Android"
-  },
-  "home.guide.android": {
-    "message": "The Kotlin library for apps without a cross-platform framework."
-  },
-  "home.guide.ios.title": {
-    "message": "Native iOS"
-  },
-  "home.guide.ios": {
-    "message": "The Swift package for UIKit and SwiftUI apps."
-  },
-  "home.guide.reference.title": {
-    "message": "SDK and CLI reference"
-  },
-  "home.guide.reference": {
-    "message": "Every method, type, event, setting and command, on one list."
-  },
-  "home.guide.channels.title": {
-    "message": "Channels"
-  },
-  "home.guide.channels": {
-    "message": "Give testers a release before everyone else gets it."
-  },
-  "home.guide.rotate.title": {
-    "message": "Change a signing key"
-  },
-  "home.guide.rotate": {
-    "message": "Replace a key without locking out the apps already installed."
-  },
-  "home.guide.codepush.title": {
-    "message": "Leaving CodePush"
-  },
-  "home.guide.codepush": {
-    "message": "Which call replaces which, and what changes when you switch."
-  },
-  "home.guide.server.title": {
-    "message": "Your own server"
-  },
-  "home.guide.server": {
-    "message": "A small Express server that answers the calls the package makes."
-  },
-  "home.guide.trouble.title": {
-    "message": "Troubleshooting"
-  },
-  "home.guide.trouble": {
-    "message": "An update that never arrives, a signature that fails, and what to look at."
-  },
-  "home.features.title": {
-    "message": "What these docs cover"
-  },
-  "home.faq.title": {
-    "message": "Questions people ask first"
-  },
-  "home.faq.store.q": {
-    "message": "Do I still need store releases?"
-  },
-  "home.faq.store.a": {
-    "message": "Yes, for native code: a new plugin, a new permission, or a change in Kotlin or Swift. Web bundles, JavaScript bundles and the files an app reads can go out without one."
-  },
-  "home.faq.broken.q": {
-    "message": "What if an update breaks my app?"
-  },
-  "home.faq.broken.a": {
-    "message": "Your app calls notifyAppReady() once it has started. A bundle that never makes that call is dropped after two cold starts, and the app goes back to the last one that worked."
-  },
-  "home.faq.ios.q": {
-    "message": "Does it work on iOS?"
-  },
-  "home.faq.ios.a": {
-    "message": "Yes. Capacitor and React Native apps update their bundle on iOS, and Flutter and native iOS apps update the files they read. Dart code updates are for Android apps shipped outside Google Play only. Flutter on iOS comes with 1.4.0, which isn't on pub.dev yet."
-  },
-  "home.faq.server.q": {
-    "message": "Can I run the server myself?"
-  },
-  "home.faq.server.a": {
-    "message": "Yes. The package talks to any server that follows the API contract in these docs. The dashboard and rollouts belong to the hosted service."
-  },
-  "home.faq.cost.q": {
-    "message": "What does it cost to try?"
-  },
-  "home.faq.cost.a": {
-    "message": "Nothing. The Free plan covers {apps} apps and {mau} monthly active users. Paid plans raise those limits, and Team adds seats."
-  },
-  "home.updated": {
-    "message": "Page last updated {date}"
-  },
-  "docs.related.title": {
-    "message": "Related pages"
-  },
-  "docs.compare.sum.title": {
-    "message": "In short"
-  },
-  "docs.compare.sum.both": {
-    "message": "Both have"
-  },
-  "docs.compare.sum.ours": {
-    "message": "Native Update has it, {name} says no"
-  },
-  "docs.compare.sum.theirs": {
-    "message": "{name} has it, Native Update in part"
-  },
-  "docs.compare.sum.price": {
-    "message": "Lowest paid monthly price listed"
-  },
-  "home.setup.needs": {
-    "message": "Native Update v5 expects Node.js 24.16 or newer on the machine that builds your app, Capacitor 9 in the app, and iOS 16 or newer or Android 8.0 (API 26) or newer on the phones. Android builds use JDK 21 and Android Studio Hedgehog or newer. The installation guide lists each one with the reason for it."
-  },
-  "home.setup.source": {
-    "message": "You also need a place for releases to come from. The hosted service needs a Native Update account, which you open by signing in with Google on the product site. It gives you an app id, an API key for each app and the dashboard. If you run your own server instead, it has to answer the calls in the API contract, and you work without the dashboard."
-  },
-  "home.setup.otherStacks": {
-    "message": "React Native, Flutter and native Android or iOS apps use their own SDKs instead of this npm package. Their setup differs, and each has a guide below. Channels, rollouts and the dashboard work the same way for all of them."
-  },
-  "home.release.install.title": {
-    "message": "Install the package"
-  },
-  "home.release.install.body": {
-    "message": "Add the package and sync the native projects. On iOS the sync also runs pod install when Xcode is present."
-  },
-  "home.release.app.title": {
-    "message": "Add the app in the dashboard"
-  },
-  "home.release.app.body": {
-    "message": "Sign in on the product site and add an app. Copy its app id and API key. The key can be limited to your web origins, your Android package and its signing certificate, or your iOS bundle id."
-  },
-  "home.release.keys.title": {
-    "message": "Make a signing key pair"
-  },
-  "home.release.keys.body": {
-    "message": "Do this once per app. The public key goes into the app. The private key stays out of git, in your own secret store or your CI secrets."
-  },
-  "home.release.init.title": {
-    "message": "Call initialize() at start"
-  },
-  "home.release.init.body": {
-    "message": "Call it once when the app starts, with the settings in the next section. The settings are locked after that call. reset() clears them if you need to start again with other values."
-  },
-  "home.release.ready.title": {
-    "message": "Confirm each good start"
-  },
-  "home.release.ready.body": {
-    "message": "Call notifyAppReady() after the first screen has rendered. A new bundle that never makes this call is treated as failed after two cold starts, and the app goes back to the bundle before it."
-  },
-  "home.release.publish.title": {
-    "message": "Build, sign and publish"
-  },
-  "home.release.publish.body": {
-    "message": "Build your web app, pack the output into a bundle, sign it and publish it to a channel. Publishing to the hosted service needs a management access token in NATIVE_UPDATE_TOKEN. That token is not the app’s API key, and it never goes into the app."
-  },
-  "home.release.watch.title": {
-    "message": "Watch it arrive, then take it back once"
-  },
-  "home.release.watch.body": {
-    "message": "Open the app on a test phone. It checks its channel, downloads the bundle, checks the checksum and the signature, and applies it. Then stop delivery of that release from the dashboard while nothing is at stake, so the steps are familiar before a day when they matter."
-  },
-  "home.config.appId": {
-    "message": "The app id the dashboard issued for this app. It must belong to the same app as the API key, or the check returns nothing."
-  },
-  "home.config.serverUrl": {
-    "message": "The address of your update server. For the hosted service it is https://nativeupdatebe.aoneahsan.com/api, and the package adds /v1/updates/check itself. Choose it here: setUpdateUrl() is deprecated and does nothing."
-  },
-  "home.config.apiKey": {
-    "message": "The app’s API key from the dashboard. Devices send it with every check. It is a different thing from the access token the CLI uses to publish."
-  },
-  "home.config.channel": {
-    "message": "The one channel this device checks, such as production or staging. Point a tester’s build at staging and it gets releases first."
-  },
-  "home.config.autoUpdate": {
-    "message": "A legacy option kept in the settings shape, false by default. On Android and iOS, sync() only checks, so install with downloadUpdate() and then applyUpdate() at a moment your code chooses."
-  },
-  "home.config.publicKey": {
-    "message": "The public key in PEM form, from the key pair you made. The device uses it to check each bundle’s RSA-SHA256 signature."
-  },
-  "home.config.requireSignature": {
-    "message": "Set it to true and an unsigned bundle is refused. Keep it on for anything real users run."
-  },
-  "home.config.checksum": {
-    "message": "SHA-256 or SHA-512. A bundle whose checksum does not match is never installed."
-  },
-  "home.flow.upload": {
-    "message": "You upload a signed bundle to one channel, with a version number higher than the one already out. The hosted service checks its checksum and signature in a job, and builds a delta when it can."
-  },
-  "home.flow.check": {
-    "message": "When the app checks, it sends its channel, its current version, its platform and a device id. The server answers with the newest release on that channel, but only if this device falls inside the rollout and runs a native build new enough for the bundle."
-  },
-  "home.flow.download": {
-    "message": "The app downloads over HTTPS: a delta when one applies, the full bundle when it does not. It checks the checksum and the signature against the public key it shipped with."
-  },
-  "home.flow.apply": {
-    "message": "The verified bundle is applied now, or staged for the next cold start, whichever your code chose."
-  },
-  "home.flow.confirm": {
-    "message": "The new bundle starts. If it calls notifyAppReady(), it stays. If two cold starts end without that call, the package restores the previous verified bundle, or the one shipped inside the app. There is no timer, so a slow start is not a failure."
-  },
-  "home.stacks.capacitor": {
-    "message": "The whole web bundle: HTML, CSS, JavaScript and the assets beside them. New plugins and changes to native code go through the store."
-  },
-  "home.stacks.reactNative": {
-    "message": "The JavaScript bundle and its assets, loaded before React starts, on Android and iOS. Each upload names the app version it was built for, so no phone receives JavaScript that calls native code it lacks."
-  },
-  "home.stacks.flutter": {
-    "message": "The files the app reads, such as images, configuration and text. Dart code can travel only to Android apps installed outside Google Play, through bundle flutter-patch. Version 1.2.0 on pub.dev covers Android; iOS support comes with 1.4.0, which is not on pub.dev yet."
-  },
-  "home.stacks.android.title": {
-    "message": "Native Android"
-  },
-  "home.stacks.android": {
-    "message": "The files a Kotlin app reads, with delta downloads when they help, and Play’s immediate update when a release needs new native code."
-  },
-  "home.stacks.ios.title": {
-    "message": "Native iOS"
-  },
-  "home.stacks.ios": {
-    "message": "The signed files a UIKit or SwiftUI app reads, with delta downloads. Never Swift code: Apple does not allow code downloaded after review."
-  },
-  "home.server.hosted": {
-    "message": "The hosted service gives you the dashboard, channels, staged rollouts, analytics, the job log, API key limits and the update floor. Its Free plan covers {apps} apps and {mau} monthly active users, and the paid plans raise those limits."
-  },
-  "home.server.own": {
-    "message": "Your own server is any HTTPS backend that answers the calls in the API contract. The package works the same against either, and the checks on the device do not change: checksum, signature and rollback. What you give up is the dashboard, so eligibility, rollouts and limits become your own code. The small Express example shows the calls; it is a starting point, not a production server."
-  },
-  "home.versions.line": {
-    "message": "These docs describe native-update {version}, in version 5, the one major we maintain. New features and fixes land in 5 only. Version 4, for Capacitor 8, takes security fixes until 14 February 2027 and nothing after that, so plan the move to Capacitor 9 before then."
-  },
-  "home.versions.floor": {
-    "message": "From 5.1.0 you can set an update floor: the oldest version each platform of your app still accepts. A device below it first tries to update itself, then shows the notice your app draws, and in block mode a full-screen prompt to update. Set it in the dashboard, or with native-update floor set from CI."
-  },
-  "home.terms.bundle.term": {
-    "message": "Bundle"
-  },
-  "home.terms.bundle": {
-    "message": "A ZIP made from your app’s build output, with a version, a checksum and a signature. Up to 100 MB compressed and 500 MB uncompressed."
-  },
-  "home.terms.channel.term": {
-    "message": "Channel"
-  },
-  "home.terms.channel": {
-    "message": "A named line of releases. Each device checks exactly one."
-  },
-  "home.terms.rollout.term": {
-    "message": "Rollout"
-  },
-  "home.terms.rollout": {
-    "message": "The share of devices offered a release at their next check. A device outside it correctly reports that it is up to date."
-  },
-  "home.terms.stop.term": {
-    "message": "Stop delivery"
-  },
-  "home.terms.stop": {
-    "message": "Sets a release’s rollout to 0%. No new device picks it up; devices already on it keep it until a fixed release arrives."
-  },
-  "home.terms.rollback.term": {
-    "message": "Rollback"
-  },
-  "home.terms.rollback": {
-    "message": "Going back to the last bundle that worked. The package does it on its own after two cold starts without a confirmed start. It cannot undo native code or data the bad bundle already wrote."
-  },
-  "home.terms.ready": {
-    "message": "The call that marks the running bundle as good. Make it after the first screen renders."
-  },
-  "home.terms.delta.term": {
-    "message": "Delta"
-  },
-  "home.terms.delta": {
-    "message": "A download of only the files that changed, in the NUDELTA/1 format. The full bundle is the fallback."
-  },
-  "home.terms.key.term": {
-    "message": "App API key"
-  },
-  "home.terms.key": {
-    "message": "The key a device sends with each check. Limit it to your origins, your Android package or your iOS bundle id."
-  },
-  "home.terms.token.term": {
-    "message": "Access token"
-  },
-  "home.terms.token": {
-    "message": "A nu_pat_ token for the CLI, CI and the public API. It reaches only the apps you pick, and you can revoke it in one step."
-  },
-  "home.fix.none.title": {
-    "message": "No update is offered"
-  },
-  "home.fix.none": {
-    "message": "Check that the device’s channel matches the upload, that the app id and key belong to the same app, that the new version is higher, and that the device falls inside the rollout. A direct request to /v1/updates/check shows whether the server has anything to offer."
-  },
-  "home.fix.download.title": {
-    "message": "The download stops"
-  },
-  "home.fix.download": {
-    "message": "Watch the downloadProgress and updateStateChanged events. Plain http download addresses are refused; serve bundles over HTTPS, and retry with a pause between attempts."
-  },
-  "home.fix.checksum.title": {
-    "message": "The checksum fails"
-  },
-  "home.fix.checksum": {
-    "message": "The bundle changed after it was signed. Build and sign it again instead of retrying the same file."
-  },
-  "home.fix.signature.title": {
-    "message": "The signature fails"
-  },
-  "home.fix.signature": {
-    "message": "The public key in the app does not pair with the private key that signed the bundle. If you changed keys, follow the key rotation guide."
-  },
-  "home.fix.rolledBack.title": {
-    "message": "The app went back to the old version"
-  },
-  "home.fix.rolledBack": {
-    "message": "The new bundle never called notifyAppReady(), so the package rolled it back after two cold starts. Make the call after the first screen renders."
-  },
-  "home.fix.native.title": {
-    "message": "A bundle needs a newer native build"
-  },
-  "home.fix.native": {
-    "message": "The server does not offer a bundle whose minimum native version is above the device’s. Ship the store update first."
-  },
-  "home.fix.plugin.title": {
-    "message": "The plugin is not implemented on Android or iOS"
-  },
-  "home.fix.plugin": {
-    "message": "The native sources were not picked up. Run npx cap sync again and clean the native build."
-  },
-  "home.fix.stuck.title": {
-    "message": "Some phones never update"
-  },
-  "home.fix.stuck": {
-    "message": "Set an update floor. Devices below it try to update themselves, and the ones that stay stuck send a report with their last update attempts."
-  },
-  "home.setup.title": {
-    "message": "Before you install"
-  },
-  "home.release.title": {
-    "message": "Your first release, from install to phone"
-  },
-  "home.release.lede": {
-    "message": "These seven steps take a Capacitor app from no updates to its first signed release on a phone. Each step links to the page with the detail. Do it once on a test phone before you need it for real."
-  },
-  "home.config.title": {
-    "message": "The settings you pass to initialize()"
-  },
-  "home.config.lede": {
-    "message": "Most apps set the same eight values. The configuration reference has the rest, with every default."
-  },
-  "home.flow.title": {
-    "message": "How an update moves from your build to a phone"
-  },
-  "home.stacks.title": {
-    "message": "What each stack can update"
-  },
-  "home.stacks.lede": {
-    "message": "The release steps are shared; what a release may carry is not. Store rules draw that line, and each guide says where it falls."
-  },
-  "home.server.title": {
-    "message": "Hosted service or your own server"
-  },
-  "home.versions.title": {
-    "message": "Versions and the update floor"
-  },
-  "home.terms.title": {
-    "message": "Words these docs use"
-  },
-  "home.fix.title": {
-    "message": "When something goes wrong"
-  },
-  "home.fix.lede": {
-    "message": "Start from what you see. Each line points to the part of the guides that covers it."
-  },
-  "home.setup.more": {
-    "message": "Every requirement, in the installation guide"
-  },
-  "home.config.more": {
-    "message": "The full configuration reference"
-  },
-  "home.flow.more": {
-    "message": "The same lifecycle, with a diagram"
-  },
-  "home.server.overview": {
-    "message": "How to choose"
-  },
-  "home.server.contract": {
-    "message": "The API contract"
-  },
-  "home.server.example": {
-    "message": "The Express example"
-  },
-  "home.versions.floorLink": {
-    "message": "Set an update floor"
-  },
-  "home.versions.changelog": {
-    "message": "Changelog"
-  },
-  "home.fix.more": {
-    "message": "The full troubleshooting guide"
-  },
-  "home.prod.test.title": {
-    "message": "Test a bundle on a real phone"
-  },
-  "home.prod.test": {
-    "message": "bundle verify checks the signature against your public key, and nothing more. It does not prove the JavaScript runs or that a phone can install the bundle. For that, publish to a test channel, install a test build pointed at it, and step through checkForUpdate(), downloadUpdate(), applyUpdate() and notifyAppReady() on the device. Send a bundle with the wrong signature too, and confirm it is refused."
-  },
-  "home.prod.restrict.title": {
-    "message": "Know what a key restriction protects"
-  },
-  "home.prod.restrict": {
-    "message": "Limiting an app key to your origins, package or bundle id stops casual reuse and quota abuse. It is not attestation: a client outside a browser can send any origin or app header it likes. Treat a key that ships inside an app as a client credential with limits, never as a server secret."
-  },
-  "home.prod.rotate.title": {
-    "message": "Change a signing key without stranding phones"
-  },
-  "home.prod.rotate": {
-    "message": "Installed apps trust the public key they shipped with. The rotation guide moves you to a new key while the apps already on phones keep accepting your releases."
-  },
-  "home.prod.ci.title": {
-    "message": "Release from CI"
-  },
-  "home.prod.ci": {
-    "message": "Keep the private key and the access token as CI secrets. Build and verify on every change, publish to a test channel first, and promote to production once the test channel looks right."
-  },
-  "home.prod.automate.title": {
-    "message": "Drive it from a script or an AI app"
-  },
-  "home.prod.automate": {
-    "message": "Whatever you do to a release in the dashboard, you can also do with a nu_pat_ access token and the public API, or from an AI app over MCP with the permissions you tick. Signed webhooks tell your own server when something changes. A token deletes nothing unless you gave it a delete permission."
-  },
-  "home.prod.title": {
-    "message": "Before real users get a release"
-  },
-  "home.setup.codepush": {
-    "message": "Coming from CodePush in a Capacitor or Cordova app? A deployment becomes a channel, and a deployment key becomes an app API key. The migration guide installs Native Update beside CodePush, so both run until you remove the old one. React Native apps on react-native-code-push need a different path, because the bundle format differs."
-  },
-  "home.terms.cold.term": {
-    "message": "Cold start"
-  },
-  "home.terms.cold": {
-    "message": "The app starting from closed, not returning from the background. Rollback counts these."
-  },
-  "home.terms.next.term": {
-    "message": "Next start"
-  },
-  "home.terms.next": {
-    "message": "Staging a verified bundle so it loads at the next cold start instead of now, for work that must finish without a reload."
-  },
-  "home.fix.network.title": {
-    "message": "The server cannot be reached"
-  },
-  "home.fix.network": {
-    "message": "The device cannot reach serverUrl. Open it from the phone itself; on iOS, App Transport Security blocks plain http."
-  },
-  "home.fix.quota.title": {
-    "message": "The phone has no room for the bundle"
-  },
-  "home.fix.quota": {
-    "message": "The local cache is full. Remove old bundles with delete() before the next download."
-  },
-  "home.prod.limits.title": {
-    "message": "Know what a rollback cannot do"
-  },
-  "home.prod.limits": {
-    "message": "A rollback swaps the bundle only. It does not take back a native change that shipped through the store, reach a phone that is offline, or undo data the bad bundle already wrote. Plan the clean-up an incident needs alongside it."
-  },
-  "home.setup.codepushLink": {
-    "message": "Moving from CodePush"
   }
 }

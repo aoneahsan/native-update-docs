@@ -4,7 +4,7 @@ title: Restrinja uma chave de API ao seu app
 description: Restrinja uma chave native-update a origens web, apps Android com pacote e certificado de assinatura, e IDs de bundle iOS. Inclui o fluxo no painel, impressões digitais via keytool, versões compatíveis e limites da proteção.
 keywords: [restrições de chave de api native-update, restringir chave por origem, sha256 certificado android chave api, id bundle ios chave api, incluir chave no app, segurança de chave api ota capacitor]
 last_update:
-  date: 2026-07-14
+  date: 2026-12-22
   author: Native Update team
 ---
 
@@ -39,6 +39,15 @@ HTTP simples é aceito somente onde não há rede pública a proteger:
 - IPs de loopback, privados e link-local: `127.0.0.1`, `10.x.x.x`, `172.16–31.x.x`, `192.168.x.x`, `169.254.x.x`, `[::1]`, `fc00::/7`, `fe80::/10`.
 
 Um IP **público** (`203.0.113.5`, `[2606:4700::1111]`) é tratado como domínio público e exige HTTPS.
+
+### Extensões de navegador {#browser-extensions}
+
+Uma extensão chama a API a partir da própria origem. Adicione-a à mesma lista:
+
+- `chrome-extension://abcdefghijklmnopabcdefghijklmnop` — uma extensão do Chrome ou do Edge, pelo id de 32 letras. Cada loja dá um id próprio à sua extensão, então adicione uma entrada por loja.
+- `moz-extension://*` — todas as extensões do Firefox. O Firefox dá um endereço aleatório a cada instalação, então a chave não pode ser limitada só à sua.
+
+Deixe o endereço da API fora de `host_permissions`. Com essa permissão, o Chrome não envia `Origin` em requisições `GET`, e uma chave restrita responde `403`. Os cabeçalhos CORS da API já permitem chamadas de extensões.
 
 ## Android: apps permitidos
 

@@ -18,7 +18,7 @@ Shorebird، Flutter ایپس کے compiled Dart میں patch لگاتا ہے، �
 
 ## Flutter کے دو مختلف کام
 
-Shorebird، App Store اور Google Play سے نصب ایپس کے Dart کوڈ میں patch لگاتا ہے۔ ہم Google Play سے آئی ایپ میں ڈاؤن لوڈ کیا ہوا کوڈ نہیں چلاتے، اور iOS پر ہمارا Flutter پیکیج فائلیں اپ ڈیٹ کرتا ہے، Dart کوڈ نہیں۔ ایسی تنصیبات کے لیے Shorebird موزوں ہے۔ iOS پر Flutter کی سپورٹ 1.4.0 میں ہے، جو ابھی pub.dev پر نہیں آیا۔
+Shorebird، App Store اور Google Play سے نصب ایپس کے Dart کوڈ میں patch لگاتا ہے۔ ہم Google Play سے آئی ایپ میں ڈاؤن لوڈ کیا ہوا کوڈ نہیں چلاتے، اور iOS پر ہمارا Flutter پیکیج فائلیں اپ ڈیٹ کرتا ہے، Dart کوڈ نہیں۔ ایسی تنصیبات کے لیے Shorebird موزوں ہے۔
 
 [Flutter SDK](/frameworks/flutter) دو دوسرے کام کرتا ہے۔ ہر Android تنصیب میں Flutter ایپ کی پڑھی جانے والی فائلیں، مثلاً تصاویر، config اور عبارت، تبدیل کرتا ہے؛ ہر cold start پر دستخط اور سالمیت چیک کرتا ہے۔ آپ خود تقسیم کردہ ایپ (براہِ راست APK، ادارے میں ترسیل، ٹیسٹ گروپ) کے لیے Dart کوڈ بھی تبدیل کر سکتے ہیں: [`bundle flutter-patch`](/reference/cli/bundle-flutter-patch) ریلیز APK کو ایسا patch بناتا ہے جو صرف اسی Flutter engine پر چلتا ہے جس کے لیے اسے بنایا گیا تھا۔
 

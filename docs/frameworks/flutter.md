@@ -20,15 +20,15 @@ install. From 1.1.0, an app you distribute outside Google Play can also take upd
 
 | Package | `native_update` |
 |---|---|
-| Version | 1.2.0 |
+| Version | 1.4.0 |
 | Android | minSdk 26; fully supported |
-| iOS | 16.0: asset updates, rollback, delta downloads, the update floor and in-app review. Dart code updates stay on Android. Flutter on iOS comes with 1.4.0, which isn't on pub.dev yet. |
+| iOS | 16.0: asset updates, rollback, delta downloads, the update floor and in-app review. Dart code updates stay on Android. |
 
 ## Install
 
 ```yaml
 dependencies:
-  native_update: ^1.2.0
+  native_update: ^1.4.0
 ```
 
 Set the Android app's `minSdk` to 26 or higher. The plugin declares the INTERNET permission itself.
@@ -130,8 +130,6 @@ How it behaves:
 - `NativeUpdate.codeUpdatesActive()` says whether the running Dart code came from a patch.
 
 ## Update floor
-
-The floor comes with 1.4.0, which isn't on pub.dev yet. The code below is for that version.
 
 Set a minimum version for the app in Native Update. A device running anything older tries to update itself, then
 tells its user, and in block mode it stops at a full-screen block. It works the same on Android and iOS.

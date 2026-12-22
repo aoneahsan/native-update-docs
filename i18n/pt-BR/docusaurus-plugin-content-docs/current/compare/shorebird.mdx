@@ -18,7 +18,7 @@ O Shorebird aplica patches ao Dart compilado em apps Flutter. Seu plano Hobby gr
 
 ## Dois trabalhos diferentes no Flutter
 
-O Shorebird atualiza o código Dart de apps instalados pela App Store ou pelo Google Play. Não carregamos código baixado em um app vindo do Google Play, e no iOS nosso pacote Flutter atualiza arquivos, não código Dart. Para essas instalações, o Shorebird atende à necessidade. Flutter no iOS chega com a 1.4.0, que ainda não está no pub.dev.
+O Shorebird atualiza o código Dart de apps instalados pela App Store ou pelo Google Play. Não carregamos código baixado em um app vindo do Google Play, e no iOS nosso pacote Flutter atualiza arquivos, não código Dart. Para essas instalações, o Shorebird atende à necessidade.
 
 O [SDK Flutter](/frameworks/flutter) atende a dois outros casos. Em qualquer instalação Android, ele substitui arquivos que o app lê, como imagens, configurações e textos, com assinatura e verificação a cada inicialização fria. Em um app distribuído por você — APK direto, distribuição corporativa ou grupo de testes — ele também pode substituir código Dart. O comando [`bundle flutter-patch`](/reference/cli/bundle-flutter-patch) transforma um APK de lançamento em um patch compatível apenas com o motor Flutter para o qual foi criado.
 
