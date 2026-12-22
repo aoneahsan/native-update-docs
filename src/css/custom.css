@@ -125,6 +125,7 @@ html:is([lang='zh-Hans'], [lang='ja']) { line-break: strict; }
   .breadcrumbs__link,
   .markdown li > a:first-child,
   .markdown li > strong:first-child > a:first-child,
+  .markdown dt > a,
   .markdown table a {
     min-inline-size: 2.75rem;
     min-block-size: 2.75rem;
@@ -140,6 +141,7 @@ html:is([lang='zh-Hans'], [lang='ja']) { line-break: strict; }
   .footer__link-item,
   .markdown li > a:first-child,
   .markdown li > strong:first-child > a:first-child,
+  .markdown dt > a,
   .markdown table a,
   article header h2 a,
   article footer a {
