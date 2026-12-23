@@ -24,8 +24,8 @@
 <meta name="apple-mobile-web-app-title" content="Native Update Docs">
 <meta name="theme-color" content="#0ea5e9">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://nativeupdate-docs.aoneahsan.com/#website","name":"Native Update Documentation","url":"https://nativeupdate-docs.aoneahsan.com/","description":"Documentation for Native Update: the Capacitor plugin, the React Native, Flutter and native SDKs, and the hosted service for over-the-air updates, in-app store update checks and review prompts.","inLanguage":["en","zh-Hans","hi","es","ar","fr","pt-BR","ru","ja","ur"],"about":{"@id":"https://nativeupdate.aoneahsan.com/#software"},"author":{"@id":"https://aoneahsan.com/#person"},"publisher":{"@id":"https://zaions.com/#organization"}},{"@type":"SoftwareApplication","@id":"https://nativeupdate.aoneahsan.com/#software","name":"Native Update","alternateName":"native-update","applicationCategory":"DeveloperApplication","operatingSystem":"Android, iOS, Web","offers":[{"@type":"Offer","name":"Free","price":"0.00","priceCurrency":"USD","url":"https://nativeupdate.aoneahsan.com/pricing"},{"@type":"Offer","name":"Pro","price":"9.99","priceCurrency":"USD","url":"https://nativeupdate.aoneahsan.com/pricing"},{"@type":"Offer","name":"Team","price":"8.99","priceCurrency":"USD","url":"https://nativeupdate.aoneahsan.com/pricing","description":"Per seat per month, 3 seats minimum"}],"url":"https://nativeupdate.aoneahsan.com","image":"https://nativeupdate.aoneahsan.com/og-image.png","downloadUrl":"https://www.npmjs.com/package/native-update","softwareHelp":"https://nativeupdate-docs.aoneahsan.com/","sameAs":"https://www.npmjs.com/package/native-update","creator":{"@id":"https://aoneahsan.com/#person"},"author":{"@id":"https://aoneahsan.com/#person"},"publisher":{"@id":"https://zaions.com/#organization"},"description":"Over-the-air updates, in-app store update checks and review prompts for Capacitor, React Native, Flutter and native apps.","softwareVersion":"5.2.4","license":"https://nativeupdate.aoneahsan.com/terms"},{"@type":"Organization","@id":"https://zaions.com/#organization","name":"Zaions","alternateName":["Zaions products","Zaions projects"],"url":"https://zaions.com","logo":"https://zaions.com/assets/logos/zaions-mark.png","sameAs":["https://zaions.com","https://github.com/aoneahsan"],"founder":{"@id":"https://aoneahsan.com/#person"}},{"@type":"Person","@id":"https://aoneahsan.com/#person","name":"Ahsan Mahmood","alternateName":["Ahsan","aoneahsan","a1ahsan","A1 Ahsan","AOne Ahsan"],"url":"https://aoneahsan.com","jobTitle":"Founder and developer, Zaions","sameAs":["https://aoneahsan.com","https://zaions.com","https://github.com/aoneahsan","https://www.linkedin.com/in/aoneahsan","https://www.npmjs.com/~aoneahsan","https://www.upwork.com/freelancers/aoneahsan","https://orcid.org/0009-0006-2311-8687"],"worksFor":{"@id":"https://zaions.com/#organization"}}]}</script><link rel="stylesheet" href="/zh-Hans/assets/css/styles.0733bb2c.css">
-<script src="/zh-Hans/assets/js/runtime~main.35e70db1.js" defer="defer"></script>
-<script src="/zh-Hans/assets/js/main.28b00111.js" defer="defer"></script>
+<script src="/zh-Hans/assets/js/runtime~main.16fb9c8e.js" defer="defer"></script>
+<script src="/zh-Hans/assets/js/main.98884ffb.js" defer="defer"></script>
 <link rel="apple-touch-icon" href="/img/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest"><link rel="alternate" type="text/plain" title="Summary for AI assistants" href="/llms.txt"><script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"架构","url":"https://nativeupdate-docs.aoneahsan.com/zh-Hans/concepts/architecture/","inLanguage":"zh-Hans","image":"https://nativeupdate.aoneahsan.com/og-image.png","datePublished":"2026-12-03","dateModified":"2026-05-11","author":{"@type":"Person","@id":"https://aoneahsan.com/#person","name":"Ahsan Mahmood","url":"https://aoneahsan.com","sameAs":["https://github.com/aoneahsan","https://www.linkedin.com/in/aoneahsan","https://zaions.com"]},"publisher":{"@type":"Organization","@id":"https://zaions.com/#org","name":"Zaions","url":"https://zaions.com","logo":"https://zaions.com/assets/logos/zaions-mark.png"}}</script></head>
 <body>
 <svg style="display: none;"><defs>
@@ -42,20 +42,20 @@
 <p><strong>设备 SDK</strong> 是运行在 Capacitor 应用中的 JavaScript 和原生代码。它调用后端、下载、验证、暂存并应用更新包。TypeScript 层位于 WebView 中的 <code>src/web.ts</code>；Android Kotlin 层位于 <code>android/src/main/java/com/aoneahsan/nativeupdate/*.kt</code>；iOS Swift 层位于 <code>ios/Plugin/*.swift</code>。</p>
 <p><strong>控制台</strong> 是 <code>website/</code> 中的 Web 前端，供操作人员上传更新包、管理灰度和查看分析数据。它通过带 Sanctum 认证的 <code>/api/dashboard/*</code> 访问同一后端；设备使用带应用 API 密钥的 <code>/api/v1/*</code>。</p>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="构建流程--更新包到达设备之前">构建流程 — 更新包到达设备之前<a href="#构建流程--更新包到达设备之前" class="hash-link" aria-label="构建流程 — 更新包到达设备之前的直接链接" title="构建流程 — 更新包到达设备之前的直接链接" translate="no">​</a></h2>
-<!-- -->
+<div></div>
 <p>CI 根据开发者源码构建静态 Web 包（<code>yarn build</code>），再执行三项 CLI 操作。<code>bundle create</code> 生成 ZIP、元数据和 SHA-256 校验和。<code>bundle sign</code> 从 CI 密钥管理器读取私钥并生成 <code>.sig</code>；私钥不会进入仓库。<code>bundle verify</code> 是额外的发布检查：若仓库中的公钥与密钥存储中的私钥不匹配，它会在发布有问题的包之前使 CI 失败。</p>
 <p>此流程产生三个供部署使用的文件：签名 ZIP、<code>.sig</code> 附属文件和元数据 JSON。</p>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="部署流程--获授权的发布如何上线更新包">部署流程 — 获授权的发布如何上线更新包<a href="#部署流程--获授权的发布如何上线更新包" class="hash-link" aria-label="部署流程 — 获授权的发布如何上线更新包的直接链接" title="部署流程 — 获授权的发布如何上线更新包的直接链接" translate="no">​</a></h2>
-<!-- -->
+<div></div>
 <p>管理上传会计算产物哈希、验证元数据、保存字节并创建构建记录。CLI 使用管理访问令牌，设备的应用 API 密钥不能发布构建。调用方提供签名时，托管后端会记录它，但不会用调用方公钥验证；已安装应用会在启用更新包前验证签名。</p>
 <p>这里有两个关键设计。其一，更新产物目前存放为公开 FilesHub 对象。正常设备下载经过短期有效的签名后端路由，路由会认证并记录下载；若 FilesHub 对象直达 URL 泄露，就能绕过该路由。更新包签名保护完整性，不限制谁能读取这些字节。其二，已安装应用在启用前验证签名。调用方未提供签名时，后端可以使用自身配置的密钥签署；但它没有应用编译时使用的公钥，因此无法用该公钥验证调用方签名。</p>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="运行流程--设备启动时发生什么">运行流程 — 设备启动时发生什么<a href="#运行流程--设备启动时发生什么" class="hash-link" aria-label="运行流程 — 设备启动时发生什么的直接链接" title="运行流程 — 设备启动时发生什么的直接链接" translate="no">​</a></h2>
 <p>从启动到用户看到新包，SDK 会执行一系列操作：</p>
-<!-- -->
+<div></div>
 <p>这个例子有意把更新包暂存到下次冷启动。首次启动时检测、下载并验证；第二次启动时启用。<code>notifyAppReady()</code> 确认新包成功呈现，连续两次冷启动未确认会触发回滚。如需立即应用，可在下载后调用 <code>applyUpdate(bundle.bundleId)</code>，当前会话中的应用会重新加载。</p>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="信任边界">信任边界<a href="#信任边界" class="hash-link" aria-label="信任边界的直接链接" title="信任边界的直接链接" translate="no">​</a></h2>
 <p>了解不同参与方之间的边界，有助于判断谁能攻破哪些环节。</p>
-<!-- -->
+<div></div>
 <p>「您的控制范围」与「对外暴露」之间的边界是存储层。公开 FilesHub 对象的 URL 一旦披露，就可直接读取。短期签名后端路由保护正常下载路径；更新包签名使设备能拒绝被修改的字节。这两项控制都不会让已泄露的公开对象 URL 变为私有。</p>
 <p>网络与设备之间的边界是 HTTPS，以及可选的证书固定。没有固定时，持有您域名有效 TLS 证书的网络运营者可能执行中间人攻击。启用固定后（见 <a class="" href="/zh-Hans/reference/sdk/security/certificate-pinning/">SDK 参考 → 安全 → 证书固定</a>），即使证书由其他受信任 CA 签发，只要不匹配固定哈希，SDK 就拒绝连接。</p>
 <p>设备内部 WebView 与 Capacitor 原生层之间以 Capacitor 桥接为界。原生层调用操作系统的存储和网络 API。Android 使用 WorkManager 定时检测可用性，iOS 注册 Background App Refresh。JavaScript 通过插件方法与原生代码通信，因此桥接方法属于应用可信代码的一部分。</p>
