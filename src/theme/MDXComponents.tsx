@@ -21,7 +21,8 @@ function MDXTable(props: ComponentProps<'table'>): ReactNode {
     const table = ref.current;
     if (!table) return undefined;
     const sizes = new ResizeObserver(() => setScrolls(table.scrollWidth > table.clientWidth + 1));
-    sizes.observe(table);
+    // The rows too: a late font widens what is inside and leaves the table's own box as it was.
+    [table, ...table.children].forEach((part) => sizes.observe(part));
     return () => sizes.disconnect();
   }, []);
   return <table {...props} ref={ref} tabIndex={scrolls ? 0 : undefined} />;
