@@ -32,20 +32,20 @@ last_update:
 
 ```mermaid
 flowchart LR
-    DEV[Developer code]
-    CI[CI runner]
+    DEV[डेवलपर का कोड]
+    CI[CI रनर]
     PKG[CLI: bundle create]
     SIGN[CLI: bundle sign]
     VERIFY[CLI: bundle verify]
-    SECRETS[(CI secrets:<br/>private key)]
-    OUT[Signed bundle<br/>+ .sig sidecar<br/>+ metadata.json]
+    SECRETS[(CI सीक्रेट:<br/>निजी कुंजी)]
+    OUT[हस्ताक्षरित बंडल<br/>+ .sig फ़ाइल<br/>+ metadata.json]
 
     DEV -->|git push| CI
     CI -->|yarn build| PKG
     PKG -->|bundle.zip| SIGN
     SECRETS -->|private.pem| SIGN
     SIGN -->|bundle.signed.zip<br/>+ bundle.signed.sig| VERIFY
-    VERIFY -->|exit 0 on valid| OUT
+    VERIFY -->|सही हो तो exit 0| OUT
 ```
 
 CI डेवलपर के स्रोत से `yarn build` चलाकर स्थिर वेब बंडल बनाता है, फिर CLI के तीन चरण चलाता है। `bundle create` ZIP, मेटाडेटा और SHA-256 चेकसम बनाता है। `bundle sign` CI के गुप्त भंडार से निजी कुंजी पढ़कर `.sig` फ़ाइल बनाता है; कुंजी रिपॉज़िटरी में नहीं जाती। `bundle verify` रिलीज़ रोकने की सुरक्षा जाँच है: रिपॉज़िटरी की सार्वजनिक कुंजी गुप्त भंडार की निजी कुंजी से न मिले तो प्रकाशन से पहले CI रुकता है।
@@ -57,24 +57,24 @@ CI डेवलपर के स्रोत से `yarn build` चलाकर
 ```mermaid
 sequenceDiagram
     autonumber
-    participant CI as Release CLI
-    participant BE as Backend API
-    participant DB as Database<br/>(builds table)
-    participant OS as Object store<br/>(FilesHub/S3/Drive)
-    participant DASH as Dashboard
+    participant CI as रिलीज़ CLI
+    participant BE as बैकएंड API
+    participant DB as डेटाबेस<br/>(builds टेबल)
+    participant OS as ऑब्जेक्ट स्टोर<br/>(FilesHub/S3/Drive)
+    participant DASH as डैशबोर्ड
 
-    CI->>BE: Management API upload<br/>{signed bundle, metadata, nu_pat token}
-    BE->>BE: Hash uploaded bytes and validate metadata
-    BE->>OS: Stream bundle bytes,<br/>visibility=public
-    OS-->>BE: Storage URL + ID
-    BE->>DB: INSERT build row<br/>(version, channel, storage_path,<br/>checksum, signature, is_active)
+    CI->>BE: Management API से अपलोड<br/>{हस्ताक्षरित बंडल, मेटाडेटा, nu_pat टोकन}
+    BE->>BE: अपलोड का हैश और मेटाडेटा की जाँच
+    BE->>OS: बंडल भेजता है,<br/>visibility=public
+    OS-->>BE: स्टोरेज URL + ID
+    BE->>DB: INSERT बिल्ड की पंक्ति<br/>(version, channel, storage_path,<br/>checksum, signature, is_active)
     DB-->>BE: build_id
-    BE-->>CI: Upload job accepted; CLI waits for result
-    Note over DASH: Operator opens dashboard
+    BE-->>CI: अपलोड स्वीकार, CLI नतीजे का इंतज़ार करता है
+    Note over DASH: ऑपरेटर डैशबोर्ड खोलता है
     DASH->>BE: GET /api/dashboard/apps/{id}/builds
     BE->>DB: SELECT builds WHERE app_id = ?
-    DB-->>BE: Build rows
-    BE-->>DASH: Render build list
+    DB-->>BE: बिल्ड की पंक्तियाँ
+    BE-->>DASH: बिल्ड की सूची
 ```
 
 मैनेजमेंट अपलोड फ़ाइल का हैश निकालता है, मेटाडेटा जाँचता है, डेटा रखता है और बिल्ड रिकॉर्ड बनाता है। CLI मैनेजमेंट एक्सेस टोकन लेता है; डिवाइस ऐप API कुंजी से बिल्ड प्रकाशित नहीं हो सकता। कॉलर हस्ताक्षर दे तो होस्टेड बैकएंड उसे कॉलर की सार्वजनिक कुंजी से सत्यापित किए बिना दर्ज करता है। इंस्टॉल ऐप सक्रिय करने से पहले उसकी जाँच करता है।
@@ -88,40 +88,40 @@ sequenceDiagram
 ```mermaid
 sequenceDiagram
     autonumber
-    participant APP as Your app code
+    participant APP as आपके ऐप का कोड
     participant SDK as native-update SDK
-    participant BE as Backend API
-    participant OS as Object store
-    participant FS as Local filesystem
+    participant BE as बैकएंड API
+    participant OS as ऑब्जेक्ट स्टोर
+    participant FS as डिवाइस की फ़ाइलें
 
-    Note over APP,FS: First launch on installed binary
+    Note over APP,FS: इंस्टॉल के बाद पहली शुरुआत
     APP->>SDK: NativeUpdate.initialize({...})
-    SDK->>FS: Read previously-staged bundle?
-    FS-->>SDK: None (first run)
+    SDK->>FS: पहले से तैयार बंडल है?
+    FS-->>SDK: नहीं (पहली बार)
     APP->>SDK: NativeUpdate.notifyAppReady()
     APP->>SDK: NativeUpdate.checkForUpdate()
     SDK->>BE: GET {serverUrl}/v1/updates/check<br/>{X-API-Key, X-Device-ID, X-Current-Version}
     BE-->>SDK: {available, version, bundleId,<br/>downloadUrl, checksum, signature, ...}
-    SDK-->>APP: Update metadata
+    SDK-->>APP: अपडेट का मेटाडेटा
     APP->>SDK: NativeUpdate.downloadUpdate()
     SDK->>BE: GET <signed downloadUrl>
-    BE->>OS: Read stored bundle
-    OS-->>BE: Bundle ZIP bytes
-    BE-->>SDK: Bundle ZIP bytes (streamed)
-    SDK->>SDK: SHA-256 check (rejects on mismatch)
-    SDK->>SDK: RSA-SHA256 verify when required<br/>against the app's trusted public key
-    SDK->>FS: Verify and store bundle as READY
+    BE->>OS: रखा हुआ बंडल पढ़ता है
+    OS-->>BE: बंडल की ZIP
+    BE-->>SDK: बंडल की ZIP (स्ट्रीम)
+    SDK->>SDK: SHA-256 की जाँच (मेल न खाए तो अस्वीकार)
+    SDK->>SDK: ज़रूरी हो तो RSA-SHA256 की जाँच<br/>ऐप की भरोसेमंद सार्वजनिक कुंजी से
+    SDK->>FS: जाँचकर बंडल को READY रखता है
     SDK->>BE: POST /api/v1/analytics/download<br/>{status: complete}
-    SDK-->>APP: Verified bundle
+    SDK-->>APP: जाँचा हुआ बंडल
     APP->>SDK: NativeUpdate.set({...bundle, applyOn: 'next-start'})
-    SDK->>FS: Mark bundle for next cold start
-    Note over APP,FS: App process ends; user starts it again
+    SDK->>FS: अगली शुरुआत के लिए बंडल चुनता है
+    Note over APP,FS: ऐप बंद होता है, फिर दोबारा खुलता है
     APP->>SDK: NativeUpdate.initialize({...})
-    SDK->>FS: Read pending bundle path
+    SDK->>FS: लंबित बंडल का पथ पढ़ता है
     FS-->>SDK: /bundles/1.4.0/
-    SDK->>FS: Load staged WebView root<br/>from /bundles/1.4.0/
+    SDK->>FS: WebView को यहाँ से लोड करता है<br/>/bundles/1.4.0/
     APP->>SDK: NativeUpdate.notifyAppReady()
-    SDK->>FS: Flip 1.4.0 from `pending` to `verified`
+    SDK->>FS: 1.4.0 को `pending` से `verified` करता है
     SDK->>BE: POST /api/v1/analytics/install<br/>{status: complete}
 ```
 
@@ -133,34 +133,34 @@ sequenceDiagram
 
 ```mermaid
 flowchart TB
-    subgraph TRUSTED[Your control]
-        DEV[Developer machine]
-        CI[CI runner<br/>+ secret manager]
-        BE[Backend server]
-        DB[Database]
+    subgraph TRUSTED[आपके नियंत्रण में]
+        DEV[डेवलपर की मशीन]
+        CI[CI रनर<br/>+ सीक्रेट मैनेजर]
+        BE[बैकएंड सर्वर]
+        DB[डेटाबेस]
     end
 
-    subgraph SEMI[Operated by you, exposed to attackers]
-        OS[Object store]
+    subgraph SEMI[आपके नियंत्रण में, हमलावरों की पहुँच में]
+        OS[ऑब्जेक्ट स्टोर]
     end
 
-    subgraph DEVICE[End-user device]
-        APP[Your app's WebView]
-        NATIVE[Capacitor native layer]
+    subgraph DEVICE[उपयोगकर्ता का डिवाइस]
+        APP[आपके ऐप का WebView]
+        NATIVE[Capacitor की नेटिव परत]
     end
 
-    subgraph HOSTILE[Hostile environment]
-        NET[Network<br/>ISP, WiFi, captive portals]
+    subgraph HOSTILE[असुरक्षित माहौल]
+        NET[नेटवर्क<br/>ISP, Wi-Fi, लॉगिन पोर्टल]
     end
 
-    DEV -->|push code| CI
-    CI -->|signed bundle + .sig| BE
-    BE -->|metadata write| DB
-    BE -->|store bytes| OS
-    BE -->|API contract| NET
-    OS -->|bundle bytes via signed URL| NET
-    NET -->|HTTPS-secured payloads| APP
-    APP -->|bridge calls| NATIVE
+    DEV -->|कोड भेजना| CI
+    CI -->|हस्ताक्षरित बंडल + .sig| BE
+    BE -->|मेटाडेटा लिखना| DB
+    BE -->|फ़ाइल रखना| OS
+    BE -->|API अनुबंध| NET
+    OS -->|हस्ताक्षरित URL से बंडल| NET
+    NET -->|HTTPS से सुरक्षित डेटा| APP
+    APP -->|ब्रिज कॉल| NATIVE
 ```
 
 “आपका नियंत्रण” और “बाहर से प्रभावित हो सकने वाला” भाग स्टोरेज पर अलग होते हैं। सार्वजनिक FilesHub ऑब्जेक्ट URL सामने आए तो सीधे पढ़े जा सकते हैं। कम अवधि वाला हस्ताक्षरित बैकएंड रूट सामान्य डाउनलोड बचाता है और बंडल हस्ताक्षर डिवाइस को बदला डेटा अस्वीकार करने देता है। इनसे लीक सार्वजनिक URL निजी नहीं हो जाता।

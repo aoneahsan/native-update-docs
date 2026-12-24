@@ -47,12 +47,12 @@ Capacitor استعمال نہیں کرتے؟ یہی اکاؤنٹ، پلان او
 
 ```mermaid
 flowchart LR
-    A[Your Capacitor app] -- check --> B[Update server]
-    B -- bundle URL --> A
-    A -- download + verify signature --> A
-    A -- reload web view --> A
-    C[CLI: bundle / sign / publish] --> B
-    D[Dashboard] --> B
+    A[آپ کی Capacitor ایپ] -- جانچ --> B[اپ ڈیٹ سرور]
+    B -- بنڈل کا URL --> A
+    A -- ڈاؤن لوڈ + دستخط کی جانچ --> A
+    A -- web view دوبارہ لوڈ --> A
+    C[CLI: بنڈل / دستخط / اشاعت] --> B
+    D[ڈیش بورڈ] --> B
 ```
 
 1. CLI تیار ویب ایپ (`dist/`، `build/` وغیرہ) سے بنڈل بناتا، development کی غیر ضروری فائلیں ہٹاتا، آپ کی نجی کلید سے دستخط کرکے اپ لوڈ کرتا ہے۔
@@ -63,7 +63,7 @@ flowchart LR
 
 - **پہلی بار؟** → [تنصیب](/getting-started/installation)، پھر [فوری آغاز](/getting-started/quick-start) (5 منٹ)۔
 - **پہلے سے نصب ہے؟** → [Live Update](/reference/sdk/live-update/overview)، [App Update](/reference/sdk/app-update/overview)، [App Review](/reference/sdk/app-review/overview) اور [Background Updates](/reference/sdk/background-update/overview) کے حوالہ صفحات۔
-- **بیک اینڈ چن رہے ہیں؟** → [بیک اینڈ کا تعارف](/backend/overview)۔
+- **بیک اینڈ چننا ہے؟** → [بیک اینڈ کا تعارف](/backend/overview)۔
 
 ---
 
@@ -81,7 +81,7 @@ native-update 4.x (Capacitor 8) کو صرف 14 فروری 2027 تک سیکیور
 
 ### قیمت کیا ہے؟
 
-npm پیکیج Native Update License کے تحت آپ کی بنائی ایپس میں مفت نصب اور استعمال ہوتا ہے۔ [ہوسٹڈ سروس](https://nativeupdate.aoneahsan.com) کا Free پلان اور قیمتوں کے صفحے پر بامعاوضہ پلان ہیں۔ پلگ اِن کو دستاویزی معاہدے والے اپنے سرور کی طرف بھی بھیج سکتے ہیں؛ ایک config تبدیلی کافی ہے۔
+npm پیکیج Native Update License کے تحت آپ کی بنائی ایپس میں مفت نصب اور استعمال ہوتا ہے۔ [ہوسٹڈ سروس](https://nativeupdate.aoneahsan.com) کا Free پلان اور قیمتوں کے صفحے پر بامعاوضہ پلان ہیں۔ پلگ اِن کو دستاویزی معاہدے والے اپنے سرور کی طرف بھی بھیجا جا سکتا ہے؛ ایک config تبدیلی کافی ہے۔
 
 ### کیا Apple اور Google ایسی ایپس منظور کرتے ہیں؟
 

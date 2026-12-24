@@ -192,6 +192,8 @@ What this Quick Start did not cover (but the full docs do):
 - **In-app review prompts** — showing the native rating sheet at the right moment ([reference](/reference/sdk/app-review/overview))
 - **Production backend** — the hosted service or your own server ([Backend overview](/backend/overview))
 
+To see it all working, run the [sample projects](https://github.com/aoneahsan/native-update-examples): a Capacitor app and the Express server that serves its updates.
+
 ---
 
 <div className="nu-author-card">

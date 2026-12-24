@@ -36,13 +36,13 @@ last_update:
 
 ```mermaid
 stateDiagram-v2
-    [*] --> Active: bundle shipped with the binary
-    Active --> Downloading: downloadUpdate() after an update check
-    Downloading --> Ready: checksum + signature verify
-    Downloading --> Failed: verification or network error
-    Ready --> Active: applyUpdate() or a staged next cold start
-    Active --> Active: notifyAppReady() locks in the new bundle
-    Active --> [*]: reset() rolls back to the original
+    [*] --> Active: бандл из установленного приложения
+    Active --> Downloading: downloadUpdate() после проверки обновлений
+    Downloading --> Ready: контрольная сумма и подпись верны
+    Downloading --> Failed: ошибка проверки или сети
+    Ready --> Active: applyUpdate() или следующий запуск
+    Active --> Active: notifyAppReady() закрепляет новый бандл
+    Active --> [*]: reset() возвращает исходный бандл
 ```
 
 На устройстве каждый пакет находится в одном из пяти состояний; точные определения приведены в [перечислениях](./enums.md#bundlestatus). Методы читают состояние, переводят пакет вперёд или откатывают его.

@@ -536,6 +536,7 @@ curl -H "Authorization: Bearer $NATIVE_UPDATE_TOKEN" $NU/jobs/01hq2xk8…
 | 401 | `INVALID_ACCESS_TOKEN_CHECKSUM` | अधूरा या गलत लिखा |
 | 401 | `ACCESS_TOKEN_NOT_FOUND` | अज्ञात या रद्द |
 | 401 | `ACCESS_TOKEN_INVALID` | समाप्त |
+| 403 | `ACCOUNT_SUSPENDED` | जिस खाते का यह टोकन है, वह निलंबित है |
 | 403 | `TOKEN_PERMISSION_DENIED` | वैकल्पिक अनुमति नहीं (`builds.delete` · `apps.delete` · `keys.delete`); `details.required_permission` देखें |
 | 404 | `APP_NOT_FOUND` · `BUILD_NOT_FOUND` · `KEY_NOT_FOUND` · `KEYSTORE_NOT_FOUND` · `JOB_NOT_FOUND` | मौजूद नहीं **या** टोकन के ऐप दायरे से बाहर |
 | 409 | `VERSION_ALREADY_EXISTS` · `BUNDLE_ID_TAKEN` · `SIGNING_KEY_EXISTS` · `NO_ACTIVE_SIGNING_KEY` · `PLAINTEXT_UNAVAILABLE` | टकराव या पूर्व शर्त पूरी नहीं |

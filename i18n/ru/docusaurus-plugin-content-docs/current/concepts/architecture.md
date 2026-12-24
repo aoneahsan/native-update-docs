@@ -69,7 +69,7 @@ sequenceDiagram
     OS-->>BE: URL и ID объекта
     BE->>DB: INSERT сборки<br/>(version, channel, storage_path,<br/>checksum, signature, is_active)
     DB-->>BE: build_id
-    BE-->>CI: Задание загрузки принято; CLI ждёт результат
+    BE-->>CI: Задание загрузки принято, CLI ждёт результат
     Note over DASH: Оператор открывает панель
     DASH->>BE: GET /api/dashboard/apps/{id}/builds
     BE->>DB: SELECT builds WHERE app_id = ?

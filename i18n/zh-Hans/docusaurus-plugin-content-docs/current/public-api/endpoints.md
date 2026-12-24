@@ -536,6 +536,7 @@ curl -H "Authorization: Bearer $NATIVE_UPDATE_TOKEN" $NU/jobs/01hq2xk8…
 | 401 | `INVALID_ACCESS_TOKEN_CHECKSUM` | 令牌被截断或输入错误 |
 | 401 | `ACCESS_TOKEN_NOT_FOUND` | 令牌未知或已撤销 |
 | 401 | `ACCESS_TOKEN_INVALID` | 令牌已过期 |
+| 403 | `ACCOUNT_SUSPENDED` | 令牌所属的账户已被停用 |
 | 403 | `TOKEN_PERMISSION_DENIED` | 缺少可选权限（`builds.delete`、`apps.delete`、`keys.delete`）；见 `details.required_permission` |
 | 404 | `APP_NOT_FOUND`、`BUILD_NOT_FOUND`、`KEY_NOT_FOUND`、`KEYSTORE_NOT_FOUND`、`JOB_NOT_FOUND` | 资源不存在，或不属于此令牌可访问的应用 |
 | 409 | `VERSION_ALREADY_EXISTS`、`BUNDLE_ID_TAKEN`、`SIGNING_KEY_EXISTS`、`NO_ACTIVE_SIGNING_KEY`、`PLAINTEXT_UNAVAILABLE` | 前置条件冲突或缺失 |

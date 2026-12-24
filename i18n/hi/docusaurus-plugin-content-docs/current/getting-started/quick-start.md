@@ -20,19 +20,19 @@ last_update:
 
 ```mermaid
 sequenceDiagram
-    participant App as Your Capacitor app
+    participant App as आपका Capacitor ऐप
     participant SDK as native-update SDK
-    participant Server as Update server
-    Note over App,SDK: App boot
+    participant Server as अपडेट सर्वर
+    Note over App,SDK: ऐप शुरू होता है
     App->>SDK: initialize(config)
     SDK->>Server: GET /v1/updates/check
     Server-->>SDK: { version, url, checksum, signature }
     SDK->>Server: GET <bundle url>
     Server-->>SDK: bundle.zip
-    SDK->>SDK: verify checksum + signature
-    SDK->>App: emit 'updateStateChanged'
+    SDK->>SDK: चेकसम और हस्ताक्षर की जाँच
+    SDK->>App: 'updateStateChanged' भेजता है
     App->>SDK: applyUpdate(bundleId)
-    App->>SDK: notifyAppReady() after the new bundle boots
+    App->>SDK: नया बंडल शुरू होने पर notifyAppReady()
 ```
 
 ## चरण 1 — प्लगइन कॉन्फ़िगर करें (`~30 sec`)
@@ -191,6 +191,8 @@ npx native-update deploy ./update-bundles/bundle-1.0.1-*.signed.zip \
 - **ऐप-भीतर स्टोर अपडेट** — उपयोगकर्ता को App Store या Play Store तक ले जाना ([संदर्भ](/reference/sdk/app-update/overview))।
 - **ऐप-भीतर समीक्षा अनुरोध** — उचित समय पर नेटिव रेटिंग शीट माँगना ([संदर्भ](/reference/sdk/app-review/overview))।
 - **प्रोडक्शन बैकएंड** — होस्टेड सेवा या अपना सर्वर ([बैकएंड परिचय](/backend/overview))।
+
+सब कुछ साथ चलता देखना हो तो [सैंपल प्रोजेक्ट](https://github.com/aoneahsan/native-update-examples) चलाएँ: एक Capacitor ऐप और उसे अपडेट देने वाला Express सर्वर।
 
 ---
 

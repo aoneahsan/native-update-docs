@@ -4,7 +4,7 @@ title: 将 API 密钥限制于您的应用
 description: 限定 native-update API 密钥可用的 Web 源站、Android 包及签名证书、iOS 包标识符，以便安全地随应用发布。
 keywords: [native-update api 密钥限制, 限制 api 密钥源站, android 签名证书 sha256 api 密钥, ios 包标识符 api 密钥, capacitor ota api 密钥安全]
 last_update:
-  date: 2026-07-14
+  date: 2026-12-22
   author: Native Update team
 ---
 
@@ -39,6 +39,15 @@ last_update:
 - 回环、私有和链路本地 IP，包括 `127.0.0.1`、`10.x.x.x`、`172.16–31.x.x`、`192.168.x.x`、`169.254.x.x`、`[::1]`、`fc00::/7` 和 `fe80::/10`。
 
 **公开** IP（如 `203.0.113.5` 或 `[2606:4700::1111]`）与其他公开主机一样，只允许 HTTPS。
+
+### 浏览器扩展 {#browser-extensions}
+
+扩展从自己的来源调用 API。把它加入同一个列表：
+
+- `chrome-extension://abcdefghijklmnopabcdefghijklmnop` — 一个 Chrome 或 Edge 扩展，用它的 32 位字母 ID 指定。每个商店给扩展的 ID 都不同，所以每个商店添加一条。
+- `moz-extension://*` — 所有 Firefox 扩展。Firefox 给每次安装分配随机地址，因此无法把密钥只限制给您的扩展。
+
+不要把 API 地址写进 `host_permissions`。有了这项权限，Chrome 在 `GET` 请求中不会发送 `Origin`，受限的密钥会返回 `403`。API 的 CORS 标头已经允许扩展调用。
 
 ## Android：允许的应用
 

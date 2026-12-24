@@ -67,7 +67,7 @@ sequenceDiagram
     OS-->>BE: URL et ID de stockage
     BE->>DB: INSERT build<br/>(version, canal, chemin,<br/>somme, signature, état actif)
     DB-->>BE: build_id
-    BE-->>CI: Tâche acceptée; CLI attend le résultat
+    BE-->>CI: Tâche acceptée, CLI attend le résultat
     Note over DASH: Un opérateur ouvre le tableau de bord
     DASH->>BE: GET /api/dashboard/apps/{id}/builds
     BE->>DB: SELECT builds WHERE app_id = ?

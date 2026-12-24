@@ -4,7 +4,7 @@ title: Flutter
 description: pub.devのnative_updateパッケージを使うFlutterアプリ向け。署名付きアセットのOTA更新とロールバック、サイドロードしたAndroidビルドのDartコード更新、Google Playのアプリ内更新とレビューに対応します。
 keywords: [Flutter OTA, Flutterアセット更新, Flutterコードプッシュ, Flutter Dartコード更新, Flutterアプリ内更新, native_update pub.dev]
 last_update:
-  date: 2026-12-20
+  date: 2026-12-22
   author: Native Update team
 ---
 
@@ -18,7 +18,7 @@ last_update:
 |---|---|
 | バージョン | 1.4.0 |
 | Android | minSdk 26。全面的に対応 |
-| iOS | 16.0。アセット更新、ロールバック、差分ダウンロード、最低バージョン、アプリ内レビューに対応。Dartコードの更新はAndroidのみです |
+| iOS | 16.0。アセット更新、ロールバック、差分ダウンロード、最低バージョン、アプリ内レビューに対応。Dartコードの更新はAndroidのみです。 |
 
 ## インストール
 

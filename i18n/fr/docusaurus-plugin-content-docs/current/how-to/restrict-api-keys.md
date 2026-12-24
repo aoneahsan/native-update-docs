@@ -4,7 +4,7 @@ title: Restreindre une clé API à votre application
 description: "Limitez une clé native-update aux origines web, aux applications Android et aux identifiants iOS autorisés, puis vérifiez ce que ces restrictions protègent réellement."
 keywords: [restriction clé API Native Update, origine web, certificat Android SHA-256, identifiant iOS, sécurité clé OTA]
 last_update:
-  date: 2026-07-14
+  date: 2026-12-22
   author: Native Update team
 ---
 
@@ -34,6 +34,15 @@ Le backend compare l’en-tête `Origin` de la requête à cette liste. Le JavaS
 Un hôte public doit utiliser HTTPS. Si vous saisissez `app.example.com`, la valeur enregistrée devient `https://app.example.com`. `http://app.example.com` est refusé.
 
 HTTP sans chiffrement est accepté uniquement pour `localhost`, ses sous-domaines et les adresses de bouclage, privées ou locales : `127.0.0.1`, `10.x.x.x`, `172.16–31.x.x`, `192.168.x.x`, `169.254.x.x`, `[::1]`, `fc00::/7`, `fe80::/10`. Une IP publique comme `203.0.113.5` ou `[2606:4700::1111]` exige HTTPS.
+
+### Extensions de navigateur {#browser-extensions}
+
+Une extension appelle l’API depuis sa propre origine. Ajoutez-la à la même liste :
+
+- `chrome-extension://abcdefghijklmnopabcdefghijklmnop` — une extension Chrome ou Edge, par son id de 32 lettres. Chaque boutique attribue son propre id à votre extension : ajoutez une entrée par boutique.
+- `moz-extension://*` — toutes les extensions Firefox. Firefox donne une adresse aléatoire à chaque installation, la clé ne peut donc pas être limitée à la vôtre.
+
+Ne mettez pas l’adresse de l’API dans `host_permissions`. Avec cette autorisation, Chrome n’envoie pas d’`Origin` sur les requêtes `GET`, et une clé restreinte répond `403`. Les en-têtes CORS de l’API autorisent déjà les appels des extensions.
 
 ## Android : applications autorisées
 

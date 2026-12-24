@@ -105,7 +105,7 @@ npx native-update deploy ./bundle.signed.zip --app 550e8400-e29b-41d4-a716-44665
 
 ## न्यूनतम वर्शन {#update-floor}
 
-लॉन्च पर `UpdateFloor.check(.coldStart)` और ऐप पर लौटने पर `UpdateFloor.check(.resume)` वह सबसे निचला वर्शन पढ़ते हैं जिसे आप iOS पर अनुमति देते हैं। उससे नीचे ऐप पहले अपना एसेट अपडेट आज़माता है, फिर कुछ स्टार्ट तक आपकी सूचना दिखाता है, फिर डिवाइस की रिपोर्ट करता है; ब्लॉक मोड में वह रोक देता है। सूचना और ब्लॉक स्क्रीन आपका ऐप बनाता है; `UpdateFloor.updateNow()` App Store पेज खोलता है।
+लॉन्च पर `UpdateFloor.check(.coldStart)` और ऐप पर लौटने पर `UpdateFloor.check(.resume)` वह सबसे निचला वर्शन पढ़ते हैं जिसकी आपने iOS पर अनुमति दी है। उससे नीचे ऐप पहले अपना एसेट अपडेट आज़माता है, फिर कुछ स्टार्ट तक आपकी सूचना दिखाता है, फिर डिवाइस की रिपोर्ट करता है; ब्लॉक मोड में वह रोक देता है। सूचना और ब्लॉक स्क्रीन आपका ऐप बनाता है; `UpdateFloor.updateNow()` App Store पेज खोलता है।
 
 ```swift
 let status = await UpdateFloor.check(.coldStart)

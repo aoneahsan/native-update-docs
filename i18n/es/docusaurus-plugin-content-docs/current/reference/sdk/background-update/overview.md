@@ -43,15 +43,15 @@ Cuando el sistema inicia la tarea, el SDK comprueba las condiciones de red y bat
 
 ```mermaid
 flowchart TD
-    A[OS fires scheduled task] --> B{Network OK?}
-    B -- No --> Z[Skip — re-schedule]
-    B -- Yes --> C{Battery OK?}
+    A[El sistema inicia la tarea programada] --> B{¿Hay red?}
+    B -- No --> Z[Se omite y se vuelve a programar]
+    B -- Sí --> C{¿Batería suficiente?}
     C -- No --> Z
-    C -- Yes --> D[Check available updates<br/>per updateTypes]
-    D --> E{Update found?}
-    E -- No --> F[Update lastCheckTime, exit]
-    E -- Yes --> G[Emit background update result<br/>and notification if configured]
-    G --> H[App decides when to download<br/>and apply in the foreground]
+    C -- Sí --> D[Busca actualizaciones<br/>según updateTypes]
+    D --> E{¿Hay actualización?}
+    E -- No --> F[Actualiza lastCheckTime y termina]
+    E -- Sí --> G[Emite el resultado<br/>y la notificación, si está configurada]
+    G --> H[La aplicación decide cuándo descargar<br/>y aplicar en primer plano]
 ```
 
 - En Android, `requireWifi` usa `NetworkType.UNMETERED`. El programador actual de iOS no impone esta opción.

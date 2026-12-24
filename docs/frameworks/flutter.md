@@ -5,7 +5,7 @@ sidebar_label: Flutter
 description: "Signed over-the-air asset updates with rollback for Flutter apps, Dart code updates for sideloaded Android builds, plus Play in-app update and review."
 keywords: [flutter ota, flutter asset updates, flutter code push, flutter dart code update, flutter in-app update, native_update pub.dev]
 last_update:
-  date: 2026-12-20
+  date: 2026-12-22
   author: Native Update team
 ---
 
@@ -22,7 +22,7 @@ install. From 1.1.0, an app you distribute outside Google Play can also take upd
 |---|---|
 | Version | 1.4.0 |
 | Android | minSdk 26; fully supported |
-| iOS | 16.0: asset updates, rollback, delta downloads, the update floor and in-app review. Dart code updates stay on Android |
+| iOS | 16.0: asset updates, rollback, delta downloads, the update floor and in-app review. Dart code updates stay on Android. |
 
 ## Install
 

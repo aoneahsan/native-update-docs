@@ -55,7 +55,7 @@ if (info.immediateUpdateAllowed && Capacitor.getPlatform() === 'android') {
 
 ## Android پر priority
 
-Play In-App Updates، ہر ریلیز کے لیے 0 سے 5 تک priority دیتا ہے۔ بڑی قدر زیادہ فوری ہے۔ پلگ اِن اسے `AppUpdateInfo.updatePriority` میں واپس دیتا ہے؛ UI آپ طے کرتے ہیں:
+Play In-App Updates، ہر ریلیز کے لیے 0 سے 5 تک priority دیتا ہے۔ بڑی قدر زیادہ فوری ہے۔ پلگ اِن اسے `AppUpdateInfo.updatePriority` میں واپس دیتا ہے؛ UI کا فیصلہ آپ کا ہے:
 
 | Priority | عام استعمال | تجویز کردہ UI |
 |---|---|---|
@@ -71,28 +71,28 @@ Priority کو Play Console کی ریلیز میں یا [Play Developer API](http
 
 ```mermaid
 sequenceDiagram
-    participant App as Your Capacitor app
+    participant App as آپ کی Capacitor ایپ
     participant SDK as native-update SDK
     participant Store as Play Store / App Store
 
     App->>SDK: getAppUpdateInfo()
-    SDK->>Store: Play Core / iTunes lookup
+    SDK->>Store: Play Core / iTunes میں تلاش
     Store-->>SDK: AppUpdateInfo
     SDK-->>App: AppUpdateInfo
 
-    alt Critical (Android, immediate allowed)
+    alt Android، فوری اپ ڈیٹ کی اجازت
         App->>SDK: performImmediateUpdate()
-        SDK->>Store: launch blocking update
-        Store-->>App: app reinstalled, relaunched
-    else Non-critical (Android, flexible)
+        SDK->>Store: پوری اسکرین والی اپ ڈیٹ کھولتا ہے
+        Store-->>App: انسٹالیشن Play سنبھالتا ہے
+    else کم اہم (Android، لچکدار)
         App->>SDK: startFlexibleUpdate()
-        SDK->>Store: download in background
-        SDK-->>App: appUpdateProgress events
-        Store-->>SDK: appUpdateReady event
+        SDK->>Store: پس منظر میں ڈاؤن لوڈ
+        SDK-->>App: appUpdateProgress ایونٹس
+        Store-->>SDK: appUpdateReady ایونٹ
         App->>SDK: completeFlexibleUpdate()
-    else iOS or fallback
+    else iOS یا متبادل راستہ
         App->>SDK: openAppStore()
-        SDK->>Store: deep link
+        SDK->>Store: اسٹور کا براہِ راست لنک
     end
 ```
 

@@ -10,7 +10,7 @@ last_update:
 
 # Native Update سپورٹر لائسنس
 
-اگر Native Update نے آپ کو ایک یا دو بار اسٹور کے جائزے کا انتظار بچایا ہے تو آپ [nativeupdate.aoneahsan.com/support](https://nativeupdate.aoneahsan.com/support) سے سپورٹر لائسنس خرید سکتے ہیں۔
+اگر Native Update نے آپ کو ایک یا دو بار اسٹور کے جائزے کا انتظار بچایا ہے تو [nativeupdate.aoneahsan.com/support](https://nativeupdate.aoneahsan.com/support) سے سپورٹر لائسنس خریدا جا سکتا ہے۔
 
 - **ایک بار یا ماہانہ۔** جو طریقہ مناسب ہو منتخب کریں۔
 - **آپ کی منتخب کردہ رقم۔** تجویز کردہ رقم چنیں یا $1 سے شروع کرکے خود رقم بتائیں۔

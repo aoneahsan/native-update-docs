@@ -4,7 +4,7 @@ title: Flutter
 description: Actualizaciones firmadas de activos, parches de código Dart para Android instalado fuera de Play, y actualización y reseña dentro de Google Play.
 keywords: [flutter ota, flutter asset updates, flutter code push, flutter dart code update, flutter in-app update, native_update pub.dev]
 last_update:
-  date: 2026-12-20
+  date: 2026-12-22
   author: Native Update team
 ---
 
@@ -19,7 +19,7 @@ last_update:
 | Paquete | `native_update` |
 | Versión | 1.4.0 |
 | Android | minSdk 26; admitido completamente |
-| iOS | 16.0: actualizaciones de activos, reversión, descargas diferenciales, la versión mínima y reseñas en la app. Las actualizaciones de código Dart siguen solo en Android |
+| iOS | 16.0: actualizaciones de activos, reversión, descargas diferenciales, la versión mínima y reseñas en la app. Las actualizaciones de código Dart siguen solo en Android. |
 
 ## Instalación
 

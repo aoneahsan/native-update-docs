@@ -77,7 +77,7 @@ Pinning اختیاری ہے، کیونکہ overlap کے بغیر ہر pin بدل
 - `native-update.config.js` کی public key، CI private key سے متعلق ہو۔ فرق معلوم کرنے کے لیے CI میں [bundle verify](/reference/cli/bundle-verify) چلائیں۔
 - ایپ کے ہر کامیاب آغاز پر `notifyAppReady()` boot path میں کال کریں، اس سے پہلے کہ کوئی غیر متعلق code crash کر سکے۔ ورنہ نئے بنڈل بار بار واپس ہو سکتے ہیں۔
 - Development اور production API keys الگ رکھیں۔ Development key کو production App Store binary میں نہ بھیجیں۔
-- OTA ریلیز کے بنڈلز کا بھی اسٹور ریلیز جیسا code review کریں۔ Signing key وہی sign کرتی ہے جو آپ اسے دیتے ہیں۔
+- OTA ریلیز کے بنڈلز کا بھی اسٹور ریلیز جیسا code review کریں۔ Signing key وہی sign کرتی ہے جو اسے دیا جائے۔
 - نئی اسٹور binary میں `publicKey` تبدیلی خاص احتیاط سے چیک کریں؛ غلط key اس binary کی OTA روک دے گی۔
 
 ان شرطوں میں خرابی سے ماڈل کی حفاظت بھی کم ہوتی ہے۔

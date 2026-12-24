@@ -469,6 +469,7 @@ curl -H "Authorization: Bearer $NATIVE_UPDATE_TOKEN" $NU/jobs/01hq2xk8…
 | 401 | `INVALID_ACCESS_TOKEN_CHECKSUM` | Token truncado ou digitado incorretamente. |
 | 401 | `ACCESS_TOKEN_NOT_FOUND` | Desconhecido ou revogado. |
 | 401 | `ACCESS_TOKEN_INVALID` | Expirado. |
+| 403 | `ACCOUNT_SUSPENDED` | A conta à qual o token pertence está suspensa. |
 | 403 | `TOKEN_PERMISSION_DENIED` | Falta permissão opcional (`builds.delete`, `apps.delete`, `keys.delete`); veja `details.required_permission`. |
 | 404 | `APP_NOT_FOUND`, `BUILD_NOT_FOUND`, `KEY_NOT_FOUND`, `KEYSTORE_NOT_FOUND`, `JOB_NOT_FOUND` | Recurso inexistente ou fora do escopo do token. |
 | 409 | `VERSION_ALREADY_EXISTS`, `BUNDLE_ID_TAKEN`, `SIGNING_KEY_EXISTS`, `NO_ACTIVE_SIGNING_KEY`, `PLAINTEXT_UNAVAILABLE` | Conflito ou pré-condição não cumprida. |

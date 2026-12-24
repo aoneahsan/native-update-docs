@@ -8,15 +8,18 @@ import Heading from '@theme/Heading';
 import Translate, {translate} from '@docusaurus/Translate';
 
 import { platformCopy } from '@site/src/components/platformCopy';
-import comparison from '@site/src/data/competitors.json';
+import type { HomeFigures } from '@site/plugins/home-figures';
 import { OTHER_PLATFORMS } from '@site/src/data/platforms';
 import pluginVersion from '@site/plugin-version.json';
 import { ChoiceSections, HelpSections, SetupSections } from '@site/src/components/HomeGuide';
 import styles from './index.module.css';
 
 const SITE = 'https://nativeupdate.aoneahsan.com';
-/** The day this page's words last changed. Change it with the words, never alone. */
-const UPDATED = '2026-12-22';
+
+/** This page's numbers and its date, written for this language at build (plugins/home-figures.ts). */
+function useFigures(): HomeFigures {
+  return useDocusaurusContext().siteConfig.customFields?.home as HomeFigures;
+}
 
 type Feature = {
   title: string;
@@ -56,7 +59,7 @@ function HomepageHeader(): ReactNode {
     <header className={clsx('hero', styles.heroBanner)}>
       <div className="container">
         <h1 className={styles.heroTitle}>{translate({id: 'home.brand', message: 'Native Update Docs'})}</h1>
-        <p className={styles.heroTagline}>{translate({id: 'home.tagline', message: 'Signed live updates for Capacitor, React Native, Flutter and native Android apps.'})}</p>
+        <p className={styles.heroTagline}>{translate({id: 'home.tagline', message: 'Signed live updates for Capacitor, React Native, Flutter, native Android and native iOS apps.'})}</p>
         <div className={styles.buttons}>
           <Link
             className="button button--primary button--lg"
@@ -92,26 +95,24 @@ function HomepageHeader(): ReactNode {
 /** What the product does and what each stack can update, with the links a first-time reader wants. */
 function Introduction(): ReactNode {
   return (
-    <section className={styles.section}>
-      <div className={clsx('container', styles.prose)}>
-        <Heading as="h2" id="what-native-update-does">{translate({id: 'home.intro.title', message: 'What Native Update does'})}</Heading>
-        <p>{translate({id: 'home.intro.what', message: 'Native Update changes an app that is already on people’s phones. You publish a signed release. The app downloads it, checks the signature with a key you built in, and runs it the next time it opens. No store review sits in between, as long as the change is one the store rules let you deliver this way.'})}</p>
-        <p>{translate({id: 'home.intro.stacks', message: 'What can travel depends on your stack. A Capacitor app replaces its whole web bundle, and a React Native app its JavaScript. Flutter and native Android or iOS apps replace the files they read, such as images, configuration and text. New native code always ships through the store, and each guide here says where that line is.'})}</p>
-        <p>{translate({id: 'home.intro.service', message: 'The same package can ask for a store update or a review, and look for a release while the app is closed. Run it against our hosted service, with its dashboard, channels and rollouts, or against your own server that follows the documented API.'})}</p>
-        <p>
-          <Translate
-            id="home.intro.links"
-            values={{
-              home: <Link href={SITE}><Translate id="home.intro.links.home">product site</Translate></Link>,
-              plans: <Link href={`${SITE}/pricing`}><Translate id="home.intro.links.plans">plans page</Translate></Link>,
-              apps: <Link href={`${SITE}/apps`}><Translate id="home.intro.links.apps">download page</Translate></Link>,
-            }}
-          >
-            {'The {home} shows the dashboard at work, the {plans} lists limits and prices, and the {apps} has every SDK in one place. These docs cover version 5.'}
-          </Translate>
-        </p>
-      </div>
-    </section>
+    <div className={styles.prose}>
+      <Heading as="h2" id="what-native-update-does">{translate({id: 'home.intro.title', message: 'What Native Update does'})}</Heading>
+      <p>{translate({id: 'home.intro.what', message: 'Native Update changes an app that is already on people’s phones. You publish a signed release. The app downloads it, checks the signature with a key you built in, and runs it the next time it opens. No store review sits in between, as long as the change is one the store rules let you deliver this way.'})}</p>
+      <p>{translate({id: 'home.intro.stacks', message: 'What can travel depends on your stack. A Capacitor app replaces its whole web bundle, and a React Native app its JavaScript. Flutter and native Android or iOS apps replace the files they read, such as images, configuration and text. New native code always ships through the store, and each guide here says where that line is.'})}</p>
+      <p>{translate({id: 'home.intro.service', message: 'The same package can ask for a store update or a review, and look for a release while the app is closed. Run it against our hosted service, with its dashboard, channels and rollouts, or against your own server that follows the documented API.'})}</p>
+      <p>
+        <Translate
+          id="home.intro.links"
+          values={{
+            home: <Link href={SITE}><Translate id="home.intro.links.home">product site</Translate></Link>,
+            plans: <Link href={`${SITE}/pricing`}><Translate id="home.intro.links.plans">plans page</Translate></Link>,
+            apps: <Link href={`${SITE}/apps`}><Translate id="home.intro.links.apps">download page</Translate></Link>,
+          }}
+        >
+          {'The {home} shows the dashboard at work, the {plans} lists limits and prices, and the {apps} has every SDK in one place. These docs cover version 5.'}
+        </Translate>
+      </p>
+    </div>
   );
 }
 
@@ -142,19 +143,25 @@ function guides(): Entry[] {
   ];
 }
 
-function StartAndGuides(): ReactNode {
+/** What the product does, with the first five steps beside it from 997 px and under it on a phone. */
+function IntroductionAndGuides(): ReactNode {
   return (
     <section className={styles.section}>
       <div className="container">
-        <Heading as="h2" id="start-here">{translate({id: 'home.start.title', message: 'Start here'})}</Heading>
-        <ol className={styles.steps}>
-          {startSteps().map((step) => (
-            <li key={step.to}>
-              <Link to={step.to}>{step.title}</Link>
-              <p>{step.body}</p>
-            </li>
-          ))}
-        </ol>
+        <div className={styles.lead}>
+          <Introduction />
+          <div>
+            <Heading as="h2" id="start-here">{translate({id: 'home.start.title', message: 'Start here'})}</Heading>
+            <ol className={styles.steps}>
+              {startSteps().map((step) => (
+                <li key={step.to}>
+                  <Link to={step.to}>{step.title}</Link>
+                  <p>{step.body}</p>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </div>
         <Heading as="h2" id="popular-guides" className={styles.gap}>{translate({id: 'home.guides.title', message: 'Popular guides'})}</Heading>
         <ul className={styles.guides}>
           {guides().map((guide) => (
@@ -170,34 +177,32 @@ function StartAndGuides(): ReactNode {
 }
 
 /** The questions, as the page shows them and as the FAQPage schema states them: one list for both. */
-function questions(locale: string): { q: string; a: string }[] {
-  const free = comparison.ours.plans.find((plan) => plan.key === 'free');
-  const count = (value: number | null | undefined): string => new Intl.NumberFormat(locale).format(value ?? 0);
+function questions({ freeApps, freeMau }: HomeFigures): { q: string; a: string }[] {
   return [
     { q: translate({id: 'home.faq.store.q', message: 'Do I still need store releases?'}), a: translate({id: 'home.faq.store.a', message: 'Yes, for native code: a new plugin, a new permission, or a change in Kotlin or Swift. Web bundles, JavaScript bundles and the files an app reads can go out without one.'}) },
     { q: translate({id: 'home.faq.broken.q', message: 'What if an update breaks my app?'}), a: translate({id: 'home.faq.broken.a', message: 'Your app calls notifyAppReady() once it has started. A bundle that never makes that call is dropped after two cold starts, and the app goes back to the last one that worked.'}) },
     { q: translate({id: 'home.faq.ios.q', message: 'Does it work on iOS?'}), a: translate({id: 'home.faq.ios.a', message: 'Yes. Capacitor and React Native apps update their bundle on iOS, and Flutter and native iOS apps update the files they read. Dart code updates are for Android apps shipped outside Google Play only.'}) },
     { q: translate({id: 'home.faq.server.q', message: 'Can I run the server myself?'}), a: translate({id: 'home.faq.server.a', message: 'Yes. The package talks to any server that follows the API contract in these docs. The dashboard and rollouts belong to the hosted service.'}) },
-    { q: translate({id: 'home.faq.cost.q', message: 'What does it cost to try?'}), a: translate({id: 'home.faq.cost.a', message: 'Nothing. The Free plan covers {apps} apps and {mau} monthly active users. Paid plans raise those limits, and Team adds seats.'}, {apps: count(free?.limits.apps), mau: count(free?.limits.mau)}) },
+    { q: translate({id: 'home.faq.cost.q', message: 'What does it cost to try?'}), a: translate({id: 'home.faq.cost.a', message: 'Nothing. The Free plan covers {apps} apps and {mau} monthly active users. Paid plans raise those limits, and Team adds seats.'}, {apps: freeApps, mau: freeMau}) },
   ];
 }
 
 function Questions(): ReactNode {
   const { i18n: { currentLocale } } = useDocusaurusContext();
-  const faq = questions(currentLocale);
+  const figures = useFigures();
+  const faq = questions(figures);
   const schema = {
     '@context': 'https://schema.org',
     '@type': 'FAQPage',
     inLanguage: currentLocale,
     mainEntity: faq.map(({ q, a }) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })),
   };
-  const day = new Intl.DateTimeFormat(currentLocale === 'ar' ? 'ar-u-nu-latn' : currentLocale === 'ur' ? 'ur-PK-u-nu-latn' : currentLocale, { dateStyle: 'long', timeZone: 'UTC' }).format(new Date(`${UPDATED}T00:00:00Z`));
   return (
     <section className={styles.section}>
       <Head>
         <script type="application/ld+json">{JSON.stringify(schema).replace(/</g, '\\u003c')}</script>
       </Head>
-      <div className={clsx('container', styles.prose)}>
+      <div className={clsx('container', styles.prose, styles.faq)}>
         <Heading as="h2" id="questions-people-ask">{translate({id: 'home.faq.title', message: 'Questions people ask first'})}</Heading>
         {faq.map(({ q, a }, index) => (
           <div key={q}>
@@ -206,7 +211,7 @@ function Questions(): ReactNode {
           </div>
         ))}
         <p className={styles.updated}>
-          <time dateTime={UPDATED}>{translate({id: 'home.updated', message: 'Page last updated {date}'}, {date: day})}</time>
+          <time dateTime={figures.updated}>{translate({id: 'home.updated', message: 'Page last updated {date}'}, {date: figures.updatedDay})}</time>
         </p>
       </div>
     </section>
@@ -250,10 +255,8 @@ function AuthorStrip(): ReactNode {
 
 /** The Free plan's limits as this locale writes numbers, for the hosted-or-own-server section. */
 function FreeLimits(): ReactNode {
-  const { i18n: { currentLocale } } = useDocusaurusContext();
-  const free = comparison.ours.plans.find((plan) => plan.key === 'free');
-  const count = (value: number | null | undefined): string => new Intl.NumberFormat(currentLocale).format(value ?? 0);
-  return <ChoiceSections freeApps={count(free?.limits.apps)} freeMau={count(free?.limits.mau)} version={pluginVersion.version} />;
+  const { freeApps, freeMau } = useFigures();
+  return <ChoiceSections freeApps={freeApps} freeMau={freeMau} version={pluginVersion.version} />;
 }
 
 export default function Home(): ReactNode {
@@ -264,8 +267,7 @@ export default function Home(): ReactNode {
     >
       <HomepageHeader />
       <main>
-        <Introduction />
-        <StartAndGuides />
+        <IntroductionAndGuides />
         <SetupSections />
         <FreeLimits />
         <HomepageFeatures />

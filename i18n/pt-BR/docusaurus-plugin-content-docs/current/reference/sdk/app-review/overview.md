@@ -61,18 +61,18 @@ Além dos limites da plataforma, o plugin aplica seus próprios intervalos para 
 
 ```mermaid
 sequenceDiagram
-    participant App as Your Capacitor app
-    participant SDK as native-update SDK
+    participant App as Seu aplicativo Capacitor
+    participant SDK as SDK native-update
     participant Plat as Play / iOS
-    Note over App: User completes a neutral milestone
+    Note over App: A pessoa conclui uma etapa neutra
     App->>SDK: canRequestReview()
-    alt All gates passed
+    alt Todas as condições atendidas
         SDK-->>App: { allowed: true, canRequest: true }
         App->>SDK: requestReview()
-        SDK->>Plat: launch native prompt
-        Plat-->>SDK: opaque "OK" (no display signal)
+        SDK->>Plat: abre a janela nativa
+        Plat-->>SDK: apenas "OK" (sem dizer se apareceu)
         SDK-->>App: { shown: true, displayed: true }
-    else Throttled
+    else Dentro do limite de frequência
         SDK-->>App: { allowed: false, canRequest: false, reason: 'minimumDaysSinceInstall' }
     end
 ```

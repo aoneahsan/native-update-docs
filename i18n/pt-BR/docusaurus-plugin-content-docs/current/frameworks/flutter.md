@@ -4,7 +4,7 @@ title: Flutter
 description: Atualizações OTA assinadas de arquivos, com reversão e atualização do código Dart em instalações Android fora da Play Store, além de atualização e avaliação no aplicativo, com o pacote native_update do pub.dev.
 keywords: [flutter ota, flutter asset updates, flutter code push, flutter dart code update, flutter in-app update, native_update pub.dev]
 last_update:
-  date: 2026-12-20
+  date: 2026-12-22
   author: Native Update team
 ---
 
@@ -18,7 +18,7 @@ O pacote [`native_update`](https://pub.dev/packages/native_update) leva o Native
 |---|---|
 | Versão | 1.4.0 |
 | Android | minSdk 26; suporte completo |
-| iOS | 16.0: atualizações de arquivos, reversão, downloads delta, versão mínima e avaliação no aplicativo. As atualizações de código Dart continuam só no Android |
+| iOS | 16.0: atualizações de arquivos, reversão, downloads delta, versão mínima e avaliação no aplicativo. As atualizações de código Dart continuam só no Android. |
 
 ## Instalação {#install}
 

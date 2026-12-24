@@ -534,6 +534,7 @@ Tout jeton autorisé sur l’application peut lire ses tâches ; renouveler un
 | 401 | `INVALID_ACCESS_TOKEN_CHECKSUM` | Jeton tronqué ou mal saisi. |
 | 401 | `ACCESS_TOKEN_NOT_FOUND` | Inconnu ou révoqué. |
 | 401 | `ACCESS_TOKEN_INVALID` | Expiré. |
+| 403 | `ACCOUNT_SUSPENDED` | Le compte auquel appartient le jeton est suspendu. |
 | 403 | `TOKEN_PERMISSION_DENIED` | Permission facultative manquante (`builds.delete`, `apps.delete`, `keys.delete`) ; voir `details.required_permission`. |
 | 404 | `APP_NOT_FOUND`, `BUILD_NOT_FOUND`, `KEY_NOT_FOUND`, `KEYSTORE_NOT_FOUND`, `JOB_NOT_FOUND` | Élément absent **ou** hors des applications autorisées au jeton. |
 | 409 | `VERSION_ALREADY_EXISTS`, `BUNDLE_ID_TAKEN`, `SIGNING_KEY_EXISTS`, `NO_ACTIVE_SIGNING_KEY`, `PLAINTEXT_UNAVAILABLE` | Conflit ou condition préalable manquante. |

@@ -7,7 +7,7 @@
   ],
   "kind": "product",
   "tagline": "Ship the fix today. The store build can follow.",
-  "definition": "Signed live updates for Capacitor, React Native, Flutter and native Android apps.",
+  "definition": "Signed live updates for Capacitor, React Native, Flutter, native Android and native iOS apps.",
   "description": "Capacitor live updates with signed bundles, staged rollouts and rollback, plus store update and review prompts. SDKs for React Native, Flutter and Android.",
   "primaryKeyword": "capacitor live updates",
   "secondaryKeywords": [
@@ -17,7 +17,7 @@
     "signed bundles",
     "automatic rollback"
   ],
-  "audience": "Developers who ship Capacitor, React Native, Flutter or native Android apps and need to fix a release without waiting for store review.",
+  "audience": "Developers who ship Capacitor, React Native, Flutter, native Android or native iOS apps and need to fix a release without waiting for store review.",
   "category": "DeveloperApplication",
   "platforms": [
     "Android",
@@ -59,7 +59,7 @@
     }
   ],
   "releaseDate": "2025-08-14",
-  "version": "5.2.1",
+  "version": "5.2.4",
   "themeColor": "#f7f8f4",
   "author": {
     "name": "Ahsan Mahmood",

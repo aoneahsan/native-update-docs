@@ -36,13 +36,13 @@ last_update:
 
 ```mermaid
 stateDiagram-v2
-    [*] --> Active: bundle shipped with the binary
-    Active --> Downloading: downloadUpdate() after an update check
-    Downloading --> Ready: checksum + signature verify
-    Downloading --> Failed: verification or network error
-    Ready --> Active: applyUpdate() or a staged next cold start
-    Active --> Active: notifyAppReady() locks in the new bundle
-    Active --> [*]: reset() rolls back to the original
+    [*] --> Active: الحزمة المرفقة مع التطبيق
+    Active --> Downloading: downloadUpdate() بعد البحث عن تحديث
+    Downloading --> Ready: التحقق من المجموع والتوقيع
+    Downloading --> Failed: خطأ في التحقق أو الشبكة
+    Ready --> Active: applyUpdate() أو التشغيل التالي
+    Active --> Active: notifyAppReady() يثبّت الحزمة الجديدة
+    Active --> [*]: reset() يعيد الحزمة الأصلية
 ```
 
 تأخذ كل حزمة على الجهاز إحدى خمس حالات موضحة في [مرجع التعدادات](./enums.md#bundlestatus). تفحص الدوال الحالة أو تنقلها إلى الأمام أو ترجع عنها.

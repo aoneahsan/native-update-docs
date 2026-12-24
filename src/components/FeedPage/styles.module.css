@@ -40,6 +40,10 @@
   margin-bottom: 0.5rem;
 }
 
+.follow > p {
+  max-inline-size: var(--nu-measure);
+}
+
 .copy {
   margin-bottom: 1rem;
 }
@@ -107,7 +111,17 @@
   color: var(--ifm-color-content-secondary);
 }
 
+@media (pointer: coarse) {
+  .url,
+  .postTitle a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+  }
+}
+
 .postText {
+  max-inline-size: var(--nu-measure);
   margin-bottom: 1rem;
 }
 

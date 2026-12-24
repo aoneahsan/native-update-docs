@@ -4,7 +4,7 @@ title: APIキーをアプリに限定して安全に組み込む
 description: native-updateのAPIキーをWebのオリジン、Androidのパッケージと署名証明書、iOSのバンドルIDに限定する方法。独自のプロキシサーバーなしでアプリへ組み込めます。
 keywords: [native-update APIキー制限, APIキーのオリジン制限, Android署名証明書SHA256 APIキー, iOSバンドルID APIキー, アプリにAPIキーを組み込む, Capacitor OTA APIキーセキュリティ]
 last_update:
-  date: 2026-07-14
+  date: 2026-12-22
   author: Native Update team
 ---
 
@@ -39,6 +39,15 @@ Webアプリが動く正確なオリジンを追加します。
 - ループバック、プライベート、リンクローカルのIPアドレス：`127.0.0.1`、`10.x.x.x`、`172.16–31.x.x`、`192.168.x.x`、`169.254.x.x`、`[::1]`、`fc00::/7`、`fe80::/10`。
 
 **公開**IP（`203.0.113.5`や`[2606:4700::1111]`）は公開ホストと同じ扱いで、HTTPSだけが使えます。
+
+### ブラウザ拡張機能 {#browser-extensions}
+
+拡張機能は自身のオリジンからAPIを呼び出します。同じリストに追加してください。
+
+- `chrome-extension://abcdefghijklmnopabcdefghijklmnop` — ChromeまたはEdgeの拡張機能を1つ、32文字のIDで指定します。IDはストアごとに異なるため、ストアごとに1件追加してください。
+- `moz-extension://*` — すべてのFirefox拡張機能。Firefoxはインストールごとにランダムなアドレスを割り当てるため、キーを自分の拡張機能だけに限定することはできません。
+
+APIのアドレスは`host_permissions`に入れないでください。この権限があると、Chromeは`GET`リクエストで`Origin`を送信せず、制限付きのキーは`403`を返します。APIのCORSヘッダーは拡張機能からの呼び出しをすでに許可しています。
 
 ## Android：許可するアプリ
 

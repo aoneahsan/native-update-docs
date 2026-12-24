@@ -1,6 +1,6 @@
 {
-  "sourceCommit": "c9741fb",
-  "vendored": "2026-12-20",
+  "sourceCommit": "17a8bf4",
+  "vendored": "2026-12-22",
   "currentProductId": "native-update",
   "products": [
     {
@@ -37,6 +37,26 @@
         {
           "id": "rentparty-3",
           "text": "The game handles the bank and keeps deeds in place when play resumes."
+        },
+        {
+          "id": "rentparty-4",
+          "text": "It is a property-trading game you can pause and finish days later."
+        },
+        {
+          "id": "rentparty-5",
+          "text": "Pass one phone around the table, or play against CPU characters."
+        },
+        {
+          "id": "rentparty-6",
+          "text": "Friends elsewhere join an online room with its code."
+        },
+        {
+          "id": "rentparty-7",
+          "text": "Auctions, rent, building and mortgages are worked out for you."
+        },
+        {
+          "id": "rentparty-8",
+          "text": "You can start a game in your browser without an account."
         }
       ]
     },
@@ -78,6 +98,26 @@
         {
           "id": "lifewell-4",
           "text": "The everyday, health, mind and life stages are there if you want them, on the web and Android"
+        },
+        {
+          "id": "lifewell-5",
+          "text": "Each person who matters gets a page of their own."
+        },
+        {
+          "id": "lifewell-6",
+          "text": "The family tree grows across generations."
+        },
+        {
+          "id": "lifewell-7",
+          "text": "Photos and notes stay with the people and days they belong to."
+        },
+        {
+          "id": "lifewell-8",
+          "text": "Health, mind and life stages are there only if you want them."
+        },
+        {
+          "id": "lifewell-9",
+          "text": "It runs on the web and on Android, and you can export what you keep."
         }
       ]
     },
@@ -128,6 +168,26 @@
         {
           "id": "aoneahsan-portfolio-6",
           "text": "25 packages on npm and more than eight years of shipping production software, since January 2018"
+        },
+        {
+          "id": "aoneahsan-portfolio-7",
+          "text": "He is a full-stack developer in Lahore who works with clients worldwide."
+        },
+        {
+          "id": "aoneahsan-portfolio-8",
+          "text": "He builds web apps, Android apps and browser extensions."
+        },
+        {
+          "id": "aoneahsan-portfolio-9",
+          "text": "He has more than eight years of shipped work behind him."
+        },
+        {
+          "id": "aoneahsan-portfolio-10",
+          "text": "He hands over the repository with its full history."
+        },
+        {
+          "id": "aoneahsan-portfolio-11",
+          "text": "Bugs found in the first thirty days are fixed at no charge."
         }
       ]
     },
@@ -169,6 +229,26 @@
         {
           "id": "labflow-4",
           "text": "Billing, inventory and quality control built in"
+        },
+        {
+          "id": "labflow-5",
+          "text": "It follows a patient's sample from the order to the released result."
+        },
+        {
+          "id": "labflow-6",
+          "text": "A second person approves each result before it is released."
+        },
+        {
+          "id": "labflow-7",
+          "text": "A corrected result becomes a new version, and the earlier one stays released."
+        },
+        {
+          "id": "labflow-8",
+          "text": "A critical result cannot be released without a recorded escalation."
+        },
+        {
+          "id": "labflow-9",
+          "text": "A share opens one frozen report, has an expiry and can be revoked."
         }
       ]
     },
@@ -210,6 +290,26 @@
         {
           "id": "video-controls-plus-4",
           "text": "Screenshots, timestamped notes and 40+ shortcuts"
+        },
+        {
+          "id": "video-controls-plus-5",
+          "text": "It changes the speed of a web video from 0.1 to 16 times."
+        },
+        {
+          "id": "video-controls-plus-6",
+          "text": "It loops one passage between two points you choose."
+        },
+        {
+          "id": "video-controls-plus-7",
+          "text": "It raises quiet audio up to 400 per cent."
+        },
+        {
+          "id": "video-controls-plus-8",
+          "text": "Notes carry the moment in the video they were written at."
+        },
+        {
+          "id": "video-controls-plus-9",
+          "text": "It is made for Chrome, Firefox and Edge."
         }
       ]
     },
@@ -259,6 +359,26 @@
         {
           "id": "ztools-5",
           "text": "A random picker that fairly picks one or more items from your list, in the browser"
+        },
+        {
+          "id": "ztools-6",
+          "text": "More than 500 small tools sit in one place."
+        },
+        {
+          "id": "ztools-7",
+          "text": "Many of them do their work in your browser."
+        },
+        {
+          "id": "ztools-8",
+          "text": "Each tool says when a file or text goes to a server."
+        },
+        {
+          "id": "ztools-9",
+          "text": "Formatters, converters, encoders and generators are all here."
+        },
+        {
+          "id": "ztools-10",
+          "text": "It is on the web, Google Play and the Chrome Web Store."
         }
       ]
     },
@@ -268,11 +388,16 @@
       "category": "desktop-cli",
       "url": "https://windowsweep.aoneahsan.com",
       "mainOrder": 8,
+      "docs": "https://windowsweep-docs.aoneahsan.com",
       "logo": "/ecosystem/windowsweep.svg",
       "places": [
         {
           "id": "website",
           "href": "https://windowsweep.aoneahsan.com"
+        },
+        {
+          "id": "docs",
+          "href": "https://windowsweep-docs.aoneahsan.com"
         }
       ],
       "facts": [
@@ -295,6 +420,26 @@
         {
           "id": "windowsweep-5",
           "text": "Reclaims the disk space that quietly disappears on a Windows machine: package, build, browser and app caches, and Windows temp and update leftovers"
+        },
+        {
+          "id": "windowsweep-6",
+          "text": "It names every path before it touches one."
+        },
+        {
+          "id": "windowsweep-7",
+          "text": "The dry run removes nothing."
+        },
+        {
+          "id": "windowsweep-8",
+          "text": "Documents, credentials and browser profiles are refused outright."
+        },
+        {
+          "id": "windowsweep-9",
+          "text": "It never picks one of your own large or old files for you."
+        },
+        {
+          "id": "windowsweep-10",
+          "text": "It runs from npx or as a Windows desktop app."
         }
       ]
     },
@@ -332,6 +477,26 @@
         {
           "id": "achat-3",
           "text": "Anonymous rooms can be opened without an account."
+        },
+        {
+          "id": "achat-4",
+          "text": "People find you by username, invite link or QR code."
+        },
+        {
+          "id": "achat-5",
+          "text": "Nobody needs your phone number."
+        },
+        {
+          "id": "achat-6",
+          "text": "An anonymous room opens without an account."
+        },
+        {
+          "id": "achat-7",
+          "text": "Personal chats, groups and communities share one app."
+        },
+        {
+          "id": "achat-8",
+          "text": "Messages wait while you are offline."
         }
       ]
     },
@@ -389,6 +554,26 @@
         {
           "id": "clearhire-8",
           "text": "Nothing about your employment history appears anywhere until you publish a profile or a resume link"
+        },
+        {
+          "id": "clearhire-9",
+          "text": "A past employer can confirm the company, the title and the dates."
+        },
+        {
+          "id": "clearhire-10",
+          "text": "The answer shows beside that line of your history."
+        },
+        {
+          "id": "clearhire-11",
+          "text": "The resume builder exports real PDF and DOCX files."
+        },
+        {
+          "id": "clearhire-12",
+          "text": "The career tools are free, the salary calculator among them."
+        },
+        {
+          "id": "clearhire-13",
+          "text": "Nothing is public until you publish it."
         }
       ]
     },
@@ -422,6 +607,26 @@
         {
           "id": "netcage-3",
           "text": "Profiles can group apps and apply rules on chosen days and times."
+        },
+        {
+          "id": "netcage-4",
+          "text": "It refuses one Android app the internet and leaves the rest online."
+        },
+        {
+          "id": "netcage-5",
+          "text": "A rule can cover Wi-Fi, mobile data or both."
+        },
+        {
+          "id": "netcage-6",
+          "text": "A profile applies its rules on the days and times you set."
+        },
+        {
+          "id": "netcage-7",
+          "text": "It reads an address and a port, never the contents."
+        },
+        {
+          "id": "netcage-8",
+          "text": "It does no ad blocking and no traffic inspection."
         }
       ]
     },
@@ -463,6 +668,26 @@
         {
           "id": "habitforge-4",
           "text": "Web and Android, from one account"
+        },
+        {
+          "id": "habitforge-5",
+          "text": "Every check-in thickens a rope you can see."
+        },
+        {
+          "id": "habitforge-6",
+          "text": "The rope frays where you stopped and holds the rest."
+        },
+        {
+          "id": "habitforge-7",
+          "text": "One missed day does not put you back to zero."
+        },
+        {
+          "id": "habitforge-8",
+          "text": "Friends can join you in a challenge."
+        },
+        {
+          "id": "habitforge-9",
+          "text": "You can leave the leaderboard whenever you like."
         }
       ]
     },
@@ -496,6 +721,26 @@
         {
           "id": "empora-3",
           "text": "Its web dashboard handles licences and optional store connections."
+        },
+        {
+          "id": "empora-4",
+          "text": "It is one WordPress plugin with many shop modules inside."
+        },
+        {
+          "id": "empora-5",
+          "text": "A shop switches on only the modules it uses."
+        },
+        {
+          "id": "empora-6",
+          "text": "The free modules keep working without a licence."
+        },
+        {
+          "id": "empora-7",
+          "text": "Filters, wishlists and product comparison are among the free ones."
+        },
+        {
+          "id": "empora-8",
+          "text": "Licences and connected stores are managed from a web dashboard."
         }
       ]
     },
@@ -537,6 +782,26 @@
         {
           "id": "trizlink-4",
           "text": "A QR code on every link, and its own best-effort click count"
+        },
+        {
+          "id": "trizlink-5",
+          "text": "You choose the words at the end of a short link."
+        },
+        {
+          "id": "trizlink-6",
+          "text": "Change where a link goes and its address stays the same."
+        },
+        {
+          "id": "trizlink-7",
+          "text": "Every link has a QR code."
+        },
+        {
+          "id": "trizlink-8",
+          "text": "A bio page keeps your links together."
+        },
+        {
+          "id": "trizlink-9",
+          "text": "It is free to use on the web and Android."
         }
       ]
     },
@@ -570,6 +835,26 @@
         {
           "id": "callvault-3",
           "text": "Recordings stay on the phone unless the user enables private cloud backup."
+        },
+        {
+          "id": "callvault-4",
+          "text": "It records your own calls on an Android phone."
+        },
+        {
+          "id": "callvault-5",
+          "text": "Recordings stay on the phone by default."
+        },
+        {
+          "id": "callvault-6",
+          "text": "Private cloud backup is off until you turn it on."
+        },
+        {
+          "id": "callvault-7",
+          "text": "You can search a recording, add notes and export it."
+        },
+        {
+          "id": "callvault-8",
+          "text": "Every release comes with a checksum file."
         }
       ]
     },
@@ -611,6 +896,26 @@
         {
           "id": "pregnancypal-4",
           "text": "A one-page doctor-visit report and PDF record on the Plus and Family plans"
+        },
+        {
+          "id": "pregnancypal-5",
+          "text": "One record covers the time before, during and after a pregnancy."
+        },
+        {
+          "id": "pregnancypal-6",
+          "text": "Visits, medication, kicks and feeds are kept together."
+        },
+        {
+          "id": "pregnancypal-7",
+          "text": "You choose what your partner can see."
+        },
+        {
+          "id": "pregnancypal-8",
+          "text": "It has a place for the questions you want to ask your doctor."
+        },
+        {
+          "id": "pregnancypal-9",
+          "text": "It suggests, and your doctor advises."
         }
       ]
     },
@@ -639,6 +944,26 @@
         {
           "id": "tilawah-3",
           "text": "It offers live one-on-one recitation sessions booked in the learner’s timezone."
+        },
+        {
+          "id": "tilawah-4",
+          "text": "Recorded lessons cover Tajweed and Tafseer."
+        },
+        {
+          "id": "tilawah-5",
+          "text": "Your progress through each course is kept."
+        },
+        {
+          "id": "tilawah-6",
+          "text": "A teacher can hear you recite, one to one."
+        },
+        {
+          "id": "tilawah-7",
+          "text": "Session times are shown in your own timezone."
+        },
+        {
+          "id": "tilawah-8",
+          "text": "A parent manages the profile of a younger learner."
         }
       ]
     },
@@ -648,6 +973,7 @@
       "category": "desktop-cli",
       "url": "https://macleanup.aoneahsan.com",
       "mainOrder": 18,
+      "docs": "https://macleanup-docs.aoneahsan.com",
       "logo": "/ecosystem/macleanup.svg",
       "places": [
         {
@@ -657,6 +983,10 @@
         {
           "id": "npm",
           "href": "https://www.npmjs.com/package/macleanup"
+        },
+        {
+          "id": "docs",
+          "href": "https://macleanup-docs.aoneahsan.com"
         }
       ],
       "facts": [
@@ -675,6 +1005,26 @@
         {
           "id": "macleanup-4",
           "text": "A dry run shows what would go and deletes nothing"
+        },
+        {
+          "id": "macleanup-5",
+          "text": "It cleans a Mac in 28 numbered sections."
+        },
+        {
+          "id": "macleanup-6",
+          "text": "You can read what a section removes before you run it."
+        },
+        {
+          "id": "macleanup-7",
+          "text": "The dry run deletes no files."
+        },
+        {
+          "id": "macleanup-8",
+          "text": "Sections that delete ask you first by default."
+        },
+        {
+          "id": "macleanup-9",
+          "text": "The command line has an MIT licence and no limits."
         }
       ]
     },
@@ -724,6 +1074,26 @@
         {
           "id": "linux-cleanup-4",
           "text": "The MIT-licensed command line runs with npx; scan and dry run never delete."
+        },
+        {
+          "id": "linux-cleanup-5",
+          "text": "It shows which cache paths it can remove."
+        },
+        {
+          "id": "linux-cleanup-6",
+          "text": "Scan and dry run never delete."
+        },
+        {
+          "id": "linux-cleanup-7",
+          "text": "The desktop app gives you a receipt after a real run."
+        },
+        {
+          "id": "linux-cleanup-8",
+          "text": "Your file paths never leave the machine."
+        },
+        {
+          "id": "linux-cleanup-9",
+          "text": "It comes as an AppImage, a .deb and an npx command."
         }
       ]
     },
@@ -757,6 +1127,26 @@
         {
           "id": "waylock-3",
           "text": "After a wrong turn, the plan is for the chosen route to stay on the map beside the option to return to it or take a new one."
+        },
+        {
+          "id": "waylock-4",
+          "text": "It puts the stops of a day in order."
+        },
+        {
+          "id": "waylock-5",
+          "text": "It opens the finished route in Google Maps."
+        },
+        {
+          "id": "waylock-6",
+          "text": "Holding one stop in place is a planned control."
+        },
+        {
+          "id": "waylock-7",
+          "text": "Its guides are open to read today."
+        },
+        {
+          "id": "waylock-8",
+          "text": "The Android app is still in internal testing."
         }
       ]
     },

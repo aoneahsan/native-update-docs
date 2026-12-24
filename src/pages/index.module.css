@@ -14,7 +14,7 @@
 
 .heroTagline {
   font-size: clamp(1rem, 2vw, 1.25rem);
-  max-width: 720px;
+  max-inline-size: var(--nu-measure);
   margin: 0 auto 2rem;
   color: var(--ifm-color-emphasis-700);
 }
@@ -73,30 +73,34 @@
   font-weight: 600;
 }
 
-@media (min-width: 997px) {
-  .heroBanner {
-    padding: 5rem 1rem 4rem;
-  }
-}
-
 /* Hero "get it" row: the install command and every other surface, small, above the fold (2026-11-20). */
 .also { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: .4rem 1rem; margin: 1.25rem 0 0; position: relative; }
-.also a { color: inherit; text-decoration: underline; min-height: 2.75rem; display: inline-flex; align-items: center; }
+.also a { color: inherit; text-decoration: underline; min-width: 2.75rem; min-height: 2.75rem; display: inline-flex; align-items: center; }
 
 .section {
   padding: 2rem 0;
 }
 
-.prose {
-  max-width: 50rem;
+/* The column keeps the page's width and left edge; only the words keep the reading measure. A max-width here never
+   applied: Infima's .container sets its own. */
+.prose p {
+  max-inline-size: var(--nu-measure);
 }
 
 .gap {
   margin-top: 2.5rem;
 }
 
+/* minmax(0, 1fr): a long command or word must wrap, never widen a 320 px page. */
+.pairs {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  row-gap: 2.5rem;
+}
+
 .steps {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 1rem;
   max-width: 50rem;
   margin: 0;
@@ -105,6 +109,7 @@
 
 .guides {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 1rem 2rem;
   margin: 0;
   padding: 0;
@@ -118,6 +123,7 @@
 
 .steps p,
 .guides p {
+  max-inline-size: var(--nu-measure);
   margin: 0.125rem 0 0;
   color: var(--ifm-color-emphasis-800);
 }
@@ -140,6 +146,7 @@
 
 .terms {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 0.875rem;
   margin: 0;
 }
@@ -149,6 +156,9 @@
 }
 
 .terms dd {
+  /* A server address or a path is one long word; it wraps instead of widening the page. */
+  overflow-wrap: anywhere;
+  max-inline-size: var(--nu-measure);
   margin: 0.125rem 0 0;
   color: var(--ifm-color-emphasis-800);
 }
@@ -160,6 +170,29 @@
 
 @media (min-width: 768px) {
   .guides {
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
+@media (min-width: 997px) {
+  .heroBanner {
+    padding: 5rem 1rem 4rem;
+  }
+
+  /* Two reading columns on a wide screen: related parts sit side by side, in reading order. */
+  .lead,
+  .faq,
+  .pairs,
+  .fixes {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 4rem;
+    align-items: start;
+  }
+
+  .faq > h2,
+  .faq > .updated,
+  .pairs > .whole {
+    grid-column: 1 / -1;
+  }
+}
+@media (pointer: coarse) { .steps a, .guides a, .more a, .pairs h3 a { display: inline-flex; align-items: center; min-height: 2.75rem; min-width: 2.75rem; } }

@@ -73,28 +73,28 @@ Play In-App Updates назначает каждому релизу приори�
 
 ```mermaid
 sequenceDiagram
-    participant App as Your Capacitor app
-    participant SDK as native-update SDK
+    participant App as Ваше приложение на Capacitor
+    participant SDK as SDK native-update
     participant Store as Play Store / App Store
 
     App->>SDK: getAppUpdateInfo()
-    SDK->>Store: Play Core / iTunes lookup
+    SDK->>Store: запрос к Play Core / iTunes
     Store-->>SDK: AppUpdateInfo
     SDK-->>App: AppUpdateInfo
 
-    alt Critical (Android, immediate allowed)
+    alt Android, доступно немедленное обновление
         App->>SDK: performImmediateUpdate()
-        SDK->>Store: launch blocking update
-        Store-->>App: app reinstalled, relaunched
-    else Non-critical (Android, flexible)
+        SDK->>Store: открывает обновление на весь экран
+        Store-->>App: установкой управляет Play
+    else Некритическое (Android, гибкое)
         App->>SDK: startFlexibleUpdate()
-        SDK->>Store: download in background
-        SDK-->>App: appUpdateProgress events
-        Store-->>SDK: appUpdateReady event
+        SDK->>Store: загрузка в фоне
+        SDK-->>App: события appUpdateProgress
+        Store-->>SDK: событие appUpdateReady
         App->>SDK: completeFlexibleUpdate()
-    else iOS or fallback
+    else iOS или запасной путь
         App->>SDK: openAppStore()
-        SDK->>Store: deep link
+        SDK->>Store: прямая ссылка на магазин
     end
 ```
 

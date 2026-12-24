@@ -1,6 +1,6 @@
 import { existsSync, readdirSync } from 'node:fs';
 import path from 'node:path';
-import { themes as prismThemes } from 'prism-react-renderer';
+import { codeDark, codeLight } from './src/data/code-theme.ts';
 import type { Config, PluginConfig } from '@docusaurus/types';
 import type * as Preset from '@docusaurus/preset-classic';
 import type { Options as BlogPluginOptions } from '@docusaurus/plugin-content-blog';
@@ -12,7 +12,11 @@ import { withAlternates } from './plugins/locale-alternates.ts';
 import { entityGraph } from './plugins/entity-graph.ts';
 import { rehypeLinkLaw } from './plugins/link-law.ts';
 import relatedPages from './plugins/related-pages.ts';
+import { homeFigures } from './plugins/home-figures.ts';
+import startInParts from './plugins/start-in-parts.ts';
+import highlighterWithCode from './plugins/highlighter-with-code.ts';
 import { wordsVcs } from './plugins/words-vcs.ts';
+import diagramGate from './plugins/diagram-gate.ts';
 import { siteRedirects } from './plugins/redirects.ts';
 import { completeLocales } from './plugins/translation-gate.ts';
 import ownerProfile from './src/data/owner-profile.json';
@@ -85,7 +89,7 @@ const POSTS_BLOG: PluginConfig = [
 
 const config: Config = {
   title: 'Native Update Docs',
-  tagline: 'Signed live updates for Capacitor, React Native, Flutter and native Android apps.',
+  tagline: 'Signed live updates for Capacitor, React Native, Flutter, native Android and native iOS apps.',
   favicon: 'img/favicon.svg',
 
   // Production URL — served from GitHub Pages (custom domain).
@@ -155,6 +159,7 @@ const config: Config = {
   trailingSlash: true,
   // The site's baseUrl is fixed; the banner only added a hidden followed docusaurus.io link to every page.
   baseUrlIssueBanner: false,
+  customFields: { home: homeFigures(BUILD_LOCALE) },
   // Page dates come from git, minus commits marked `[no-lastmod]` (link, URL and front-matter passes): plugins/words-vcs.ts.
   future: { experimental_vcs: wordsVcs },
 
@@ -293,8 +298,13 @@ const config: Config = {
     sitemapLocales,
     // More from Zaions: the band above the footer, /ecosystem, its product pages and /about-developer.
     ecosystemPages,
+    // Every Mermaid diagram parses, and none is left in English on a translated page.
+    diagramGate,
     // Related pages at the foot of every doc, and the list on /reference.
     relatedPages,
+    // The code highlighter loads with the first code block, not with every page.
+    startInParts,
+    highlighterWithCode,
     ...(HAS_POSTS ? [POSTS_BLOG] : []),
     [
       '@docusaurus/plugin-client-redirects',
@@ -308,7 +318,7 @@ const config: Config = {
   themeConfig: {
     image: 'img/social-card.png',
     metadata: [
-      { name: 'description', content: 'Documentation for Native Update — the Capacitor plugin and the React Native, Flutter and native Android SDKs for over-the-air updates, in-app store update checks, and review prompts. Maintained by the Native Update team.' },
+      { name: 'description', content: 'Documentation for Native Update — the Capacitor plugin and the React Native, Flutter and native Android and iOS SDKs for over-the-air updates, in-app store update checks, and review prompts. Maintained by the Native Update team.' },
       { name: 'keywords', content: `capacitor ota updates, capacitor live updates, native-update, in-app update prompts, app review prompts, code-push alternative, ${ownerProfile.keywords}` },
       // The form the owner-entity standard fixes: name, then handle.
       { name: 'author', content: `${person.name} (aoneahsan)` },
@@ -353,12 +363,14 @@ const config: Config = {
           to: '/getting-started/quick-start',
           label: 'Quick Start',
           position: 'left',
+          className: 'nav-when-roomy',
         },
         ...(HAS_POSTS ? [{ to: POSTS_PATH, label: 'Posts', position: 'left' as const }] : []),
         {
           to: '/about',
           label: 'About',
           position: 'right',
+          className: 'nav-when-roomy',
         },
         {
           type: 'dropdown',
@@ -430,9 +442,11 @@ const config: Config = {
       copyright: '© {year} Native Update',
     },
     prism: {
-      theme: prismThemes.github,
-      darkTheme: prismThemes.dracula,
-      additionalLanguages: ['bash', 'json', 'typescript', 'kotlin', 'swift', 'php', 'yaml', 'diff'],
+      theme: codeLight,
+      darkTheme: codeDark,
+      // Each one registers on every page load, so only what the pages use and the highlighter doesn't already carry: it
+      // has TypeScript, JSON, Kotlin, Swift, YAML and XML.
+      additionalLanguages: ['bash', 'php', 'dart'],
     },
   } satisfies Preset.ThemeConfig,
 };

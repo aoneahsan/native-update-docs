@@ -4,7 +4,7 @@ title: Flutter
 description: تحديثات OTA موقّعة للملفات مع التراجع، وتحديثات شيفرة Dart لملفات Android المثبّتة خارج المتجر، مع تحديث Google Play والتقييم داخله، باستخدام native_update من pub.dev.
 keywords: [flutter ota, تحديث ملفات flutter, flutter code push, تحديث شيفرة dart, native_update pub.dev]
 last_update:
-  date: 2026-12-20
+  date: 2026-12-22
   author: Native Update team
 ---
 
@@ -18,7 +18,7 @@ last_update:
 |---|---|
 | الإصدار | 1.4.0 |
 | Android | minSdk 26؛ مدعوم بالكامل |
-| iOS | 16.0: تحديثات الملفات، والتراجع، والتنزيلات الجزئية، والحد الأدنى للإصدار، وطلب التقييم. تبقى تحديثات شيفرة Dart على Android فقط |
+| iOS | 16.0: تحديثات الملفات، والتراجع، والتنزيلات الجزئية، والحد الأدنى للإصدار، وطلب التقييم. تبقى تحديثات شيفرة Dart على Android فقط. |
 
 ## التثبيت
 

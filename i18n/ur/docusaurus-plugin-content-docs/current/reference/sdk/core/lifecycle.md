@@ -143,9 +143,11 @@ afterEach(async () => {
 
 ```mermaid
 stateDiagram-v2
+    state "شروع نہیں ہوا" as Uninitialised
+    state "شروع ہو گیا" as Initialised
     [*] --> Uninitialised
     Uninitialised --> Initialised: initialize(config)
-    Initialised --> Initialised: any other plugin call
+    Initialised --> Initialised: پلگ اِن کی کوئی اور کال
     Uninitialised --> Initialised: configure(config)
     Initialised --> Initialised: cleanup()
     Initialised --> Uninitialised: reset()

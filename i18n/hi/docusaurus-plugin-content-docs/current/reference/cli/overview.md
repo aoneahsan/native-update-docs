@@ -90,7 +90,7 @@ npx native-update bundle verify ./update-bundles/bundle-1.4.0-*.signed.zip --key
 | साइन किया ZIP और `.sig` | मूल बंडल के पास | `bundle sign --output <path>` |
 | अपना अपडेट सर्वर | `./native-update-backend/` | `backend create express --output <dir>` |
 
-इन फ़ाइलों को बाद में कहीं भी रख सकते हैं। डिवाइस के SDK को बिल्ड मशीन का पथ नहीं, बंडल देने वाला URL चाहिए।
+इन फ़ाइलों को बाद में कहीं भी रखा जा सकता है। डिवाइस के SDK को बिल्ड मशीन का पथ नहीं, बंडल देने वाला URL चाहिए।
 
 ## CLI की सीमाएँ
 

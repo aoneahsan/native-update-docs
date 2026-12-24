@@ -192,6 +192,8 @@ Ce guide n’aborde pas encore :
 - **Les demandes d’avis dans l’application** — affichage de la fenêtre d’évaluation native au moment approprié ([référence](/reference/sdk/app-review/overview)).
 - **Le backend de production** — service hébergé ou serveur que vous exploitez ([présentation du backend](/backend/overview)).
 
+Pour voir l’ensemble fonctionner, lancez les [projets d’exemple](https://github.com/aoneahsan/native-update-examples) : une application Capacitor et le serveur Express qui lui fournit ses mises à jour.
+
 ---
 
 <div className="nu-author-card">

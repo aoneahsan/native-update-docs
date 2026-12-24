@@ -30,6 +30,9 @@ Le SDK démarre dans la couche native, avant React. Il peut ainsi revenir au bun
 
 ```kotlin
 // android/app/src/main/java/.../MainApplication.kt
+import com.aoneahsan.nativeupdate.android.NativeUpdateConfig
+import com.aoneahsan.nativeupdate.reactnative.NativeUpdateReactNative
+
 class MainApplication : Application(), ReactApplication {
   override val reactHost: ReactHost by lazy {
     getDefaultReactHost(
@@ -112,7 +115,7 @@ npx native-update deploy ./out --app 550e8400-e29b-41d4-a716-446655440000 --vers
 
 Réglez `--min-native` sur la version de l’application avec laquelle le bundle a été construit. Un bundle JavaScript ne peut appeler que les modules natifs présents dans son binaire : toute version ajoutant ou modifiant du code natif doit passer par la boutique.
 
-Pour iOS, générez le bundle avec `--platform ios --bundle-output out/main.jsbundle` et compilez-le avec `node_modules/hermes-compiler/hermesc/osx-bin/hermesc`. Un bundle Hermes ne fonctionne que sur la plateforme pour laquelle il a été compilé : donnez à chaque plateforme sa propre app Native Update (avec sa propre clé `nu_app_`) et déployez-y le bundle de cette plateforme.
+Pour iOS, générez le bundle avec `--platform ios --bundle-output out/main.jsbundle` et compilez-le avec `node_modules/hermes-compiler/hermesc/osx-bin/hermesc`. Un bundle Hermes ne fonctionne que sur la plateforme pour laquelle il a été compilé : déployez donc chacun avec sa plateforme, `--platform android` et `--platform ios`. Un appareil ne se voit proposer que le bundle de sa plateforme, ou un bundle déployé pour toutes. Les apps qui utilisent déjà une app Native Update par plateforme continuent de fonctionner telles quelles.
 
 ## Version minimale {#update-floor}
 

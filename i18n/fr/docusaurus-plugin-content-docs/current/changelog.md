@@ -10,6 +10,40 @@ Ce fichier retrace les changements notables du projet. Il suit le format [Keep a
 
 Les entrées marquées « brouillon de développement » n’ont jamais été publiées sur npm. Les dates des versions publiées suivent le registre npm ; celles de 1.0.6, 1.0.7 et 1.4.0 ont été corrigées.
 
+## [5.2.4] - 2026-12-22
+
+### Modifié
+
+- Changement interne uniquement : les plus gros fichiers source sont découpés en fichiers plus petits. L’API publique, les événements, les codes d’erreur et le comportement natif sont inchangés.
+- Android : AndroidX Core 1.20.0, WorkManager 2.12.0, OkHttp 5.5.1 et Gson 2.15.0. Votre application n’a pas besoin d’une nouvelle version du SDK ou de Gradle.
+
+## [5.2.3] - 2026-12-22
+
+### Ajouté
+
+- **Des projets d’exemple prêts à lancer.** Une application Capacitor et le serveur Express qui lui fournit ses mises à jour sont publics sur [native-update-examples](https://github.com/aoneahsan/native-update-examples). Le lien du dépôt sur npm y mène désormais.
+- La section Licence du README précise ce que couvre l’offre gratuite : toutes les fonctionnalités, 30 applications et 5 000 utilisateurs actifs par mois.
+
+### Modifié
+
+- Compilé avec Rollup 5. Les points d’entrée et l’API du paquet sont les mêmes qu’en 5.2.2.
+
+## [5.2.2] - 2026-12-22
+
+### Corrigé
+
+- **Web : `checkForUpdate()` ne lève plus d’erreur lors d’une première visite.** Un navigateur où rien n’est encore installé reçoit une réponse au lieu d’une erreur.
+- **Une URL de téléchargement refusée par le plugin est signalée comme refusée,** avec son propre code d’erreur, et non comme une panne réseau.
+- **L’installation par Swift Package Manager fonctionne de nouveau.** Dans 5.2.0 et 5.2.1, `Package.swift` pointait vers le dossier de notre application d’exemple ; il pointe de nouveau vers le plugin.
+
+### Ajouté
+
+- **`native-update deploy --platform android|ios|all`.** Une même application Native Update peut désormais contenir un bundle distinct pour chaque plateforme, ce qu’exigent les bundles Hermes de React Native. La valeur par défaut reste `all`.
+
+### Sécurité
+
+- Le service derrière le plugin a reçu une série de correctifs le 2026-12-20 : les adresses de webhook IPv6 tunnelisées sont refusées, la suppression du compte et le téléchargement des keystores exigent une connexion récente, et un autre compte ne peut plus savoir quels identifiants d’application existent. Rien à changer dans votre application.
+
 ## [5.2.1] - 2026-12-19
 
 ### Corrigé
@@ -25,7 +59,7 @@ Les entrées marquées « brouillon de développement » n’ont jamais été pu
 - **Les mises à jour en direct sur iOS ont été refaites et éprouvées** sur le simulateur iPhone 17 (iOS 26). Elles suivent les mêmes règles que sur Android. Un bundle signé s’applique et survit à un démarrage à froid, et le bundle actif est servi avant le chargement de la première page : les fichiers intégrés n’apparaissent donc jamais furtivement. Deux démarrages à froid non confirmés provoquent un retour arrière, un échec d’intégrité le provoque immédiatement, un nouveau build de l’App Store retire les anciens bundles, et `notifyAppReady()` supprime tout sauf le bundle actif et sa cible de retour arrière. Les bundles passent dans Application Support, hors sauvegarde ; ceux de la version 5.1.0 et des précédentes sont migrés au premier démarrage.
 - **Swift Package Manager.** Le package contient un `Package.swift`, que `npx cap add ios` utilise avec Capacitor 9. CocoaPods (`NativeUpdate.podspec`) fonctionne toujours.
 - **Manifeste de confidentialité.** Le plugin iOS déclare son utilisation d’UserDefaults et des horodatages de fichiers (`PrivacyInfo.xcprivacy`), comme l’exige App Store Connect.
-- **SDK iOS natif.** `NativeUpdateSDK` 1.4.0, un package Swift publié depuis son propre dépôt public ([aoneahsan/native-update-ios](https://github.com/aoneahsan/native-update-ios)), apporte aux applications Swift natives les mises à jour signées des ressources, les correctifs delta et la version minimale (`sdk/ios/README.md`). Flutter (`native_update` 1.4.0) et React Native (`native-update-react-native` 1.4.0) fonctionnent désormais sur iOS avec le même noyau Swift.
+- **SDK iOS natif.** `NativeUpdateSDK` 1.4.0, un package Swift publié depuis son propre dépôt public ([aoneahsan/native-update-ios](https://github.com/aoneahsan/native-update-ios)), apporte aux applications Swift natives les mises à jour signées des ressources, les correctifs delta et la version minimale (`sdk/ios/README.md`). React Native (`native-update-react-native` 1.4.0) fonctionne désormais sur iOS avec le même noyau Swift.
 
 ### Modifié
 

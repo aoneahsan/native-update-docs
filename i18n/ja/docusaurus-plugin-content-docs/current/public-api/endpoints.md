@@ -536,6 +536,7 @@ curl -H "Authorization: Bearer $NATIVE_UPDATE_TOKEN" $NU/jobs/01hq2xk8…
 | 401 | `INVALID_ACCESS_TOKEN_CHECKSUM` | 値が途中で切れているか、入力ミスがあります |
 | 401 | `ACCESS_TOKEN_NOT_FOUND` | 不明または失効済みのトークンです |
 | 401 | `ACCESS_TOKEN_INVALID` | 有効期限が切れています |
+| 403 | `ACCOUNT_SUSPENDED` | トークンが属するアカウントは停止されています |
 | 403 | `TOKEN_PERMISSION_DENIED` | オプトイン権限（`builds.delete` · `apps.delete` · `keys.delete`）がありません。`details.required_permission` を参照してください |
 | 404 | `APP_NOT_FOUND` · `BUILD_NOT_FOUND` · `KEY_NOT_FOUND` · `KEYSTORE_NOT_FOUND` · `JOB_NOT_FOUND` | 対象が存在しないか、トークンの管理対象外です |
 | 409 | `VERSION_ALREADY_EXISTS` · `BUNDLE_ID_TAKEN` · `SIGNING_KEY_EXISTS` · `NO_ACTIVE_SIGNING_KEY` · `PLAINTEXT_UNAVAILABLE` | 前提条件が競合するか満たされていません |

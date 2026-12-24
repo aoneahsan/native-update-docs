@@ -31,6 +31,11 @@ export function platformCopy(): Readonly<Record<PlatformId, PlatformCopy>> {
       text: translate({ id: 'apps.react-native.text', message: 'For React Native apps: the JavaScript bundle updates over the air, signed and checked like every release.' }),
       cta: translate({ id: 'apps.react-native.cta', message: 'View on npm' }),
     },
+    swift: {
+      name: translate({ id: 'apps.swift.name', message: 'Swift SDK' }),
+      text: translate({ id: 'apps.swift.text', message: 'For Swift and SwiftUI apps on iOS 16 or later: images, config and the other files your app reads update over the air, never code. Add it in Xcode with Swift Package Manager.' }),
+      cta: translate({ id: 'apps.swift.cta', message: 'View on GitHub' }),
+    },
     web: {
       name: translate({ id: 'apps.web.name', message: 'Dashboard' }),
       title: translate({ id: 'apps.web.title', message: 'The dashboard' }),

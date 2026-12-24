@@ -29,6 +29,9 @@ SDKはReactの読み込み前にネイティブ側で起動します。そのた
 
 ```kotlin
 // android/app/src/main/java/.../MainApplication.kt
+import com.aoneahsan.nativeupdate.android.NativeUpdateConfig
+import com.aoneahsan.nativeupdate.reactnative.NativeUpdateReactNative
+
 class MainApplication : Application(), ReactApplication {
   override val reactHost: ReactHost by lazy {
     getDefaultReactHost(
@@ -111,7 +114,7 @@ npx native-update deploy ./out --app 550e8400-e29b-41d4-a716-446655440000 --vers
 
 `--min-native`には、そのバンドルを作成したアプリのバージョンを指定します。JavaScriptバンドルが呼び出せるのは、そのバイナリに含まれるネイティブモジュールだけです。ネイティブコードを追加・変更するリリースはストアから公開してください。
 
-iOSでは`--platform ios --bundle-output out/main.jsbundle`でバンドルを作り、`node_modules/hermes-compiler/hermesc/osx-bin/hermesc`でコンパイルします。Hermesバンドルはビルドしたプラットフォームでしか動かないため、プラットフォームごとに別のNative Updateアプリ（別の`nu_app_`キー）を用意し、それぞれのバンドルをそのアプリにデプロイしてください。
+iOSでは`--platform ios --bundle-output out/main.jsbundle`でバンドルを作り、`node_modules/hermes-compiler/hermesc/osx-bin/hermesc`でコンパイルします。Hermesバンドルはビルドしたプラットフォームでしか動かないため、`--platform android`と`--platform ios`のように、それぞれのプラットフォームを指定してデプロイしてください。端末に提供されるのは、そのプラットフォーム用のバンドルか、すべてを対象にデプロイしたバンドルだけです。すでにプラットフォームごとに別のNative Updateアプリを使っている場合も、そのまま動作します。
 
 ## 最低バージョン {#update-floor}
 

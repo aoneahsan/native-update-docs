@@ -4,7 +4,7 @@ title: "Flutter"
 description: "pub.dev کے native_update پیکیج سے Flutter ایپس میں دستخط شدہ asset OTA اپ ڈیٹس اور خرابی پر واپسی، sideloaded Android builds کے لیے Dart code updates، اور Google Play in-app update و review۔"
 keywords: [flutter ota, flutter asset updates, flutter code push, flutter dart code update, flutter in-app update, native_update pub.dev]
 last_update:
-  date: 2026-12-20
+  date: 2026-12-22
   author: Native Update team
 ---
 
@@ -18,7 +18,7 @@ last_update:
 |---|---|
 | ورژن | 1.4.0 |
 | Android | minSdk 26؛ مکمل معاونت |
-| iOS | 16.0: asset updates، rollback، delta ڈاؤن لوڈ، کم از کم ورژن اور in-app review۔ Dart کوڈ اپڈیٹس صرف Android پر رہتی ہیں |
+| iOS | 16.0: asset updates، rollback، delta ڈاؤن لوڈ، کم از کم ورژن اور in-app review۔ Dart کوڈ اپڈیٹس صرف Android پر رہتی ہیں۔ |
 
 ## تنصیب
 
@@ -87,7 +87,7 @@ npx native-update deploy ./bundle.signed.zip --app 550e8400-e29b-41d4-a716-44665
 
 ## Dart code updates (sideloaded Android builds) {#dart-code-updates-sideloaded-android-builds}
 
-Play ایپس کو code ڈاؤن لوڈ کرنے کی اجازت نہیں دیتا، اس لیے یہ صرف ان ایپس کے لیے ہے جو آپ خود تقسیم کرتے ہیں: براہِ راست APK، ادارے میں تقسیم یا ٹیسٹ گروپ۔ Google Play سے نصب build، switch فعال ہونے پر بھی، code patch نہ مانگتی ہے نہ چلاتی ہے۔ iOS بھی انہیں نہیں لیتا۔
+Play ایپس کو code ڈاؤن لوڈ کرنے کی اجازت نہیں دیتا، اس لیے یہ صرف ان ایپس کے لیے ہے جن کی تقسیم آپ خود کریں: براہِ راست APK، ادارے میں تقسیم یا ٹیسٹ گروپ۔ Google Play سے نصب build، switch فعال ہونے پر بھی، code patch نہ مانگتی ہے نہ چلاتی ہے۔ iOS بھی انہیں نہیں لیتا۔
 
 1. `MainActivity` کو `NativeUpdateFlutterActivity` سے extend کریں، یا `FlutterFragmentActivity` لازم ہو (مثلاً `local_auth` کے لیے) تو `NativeUpdateFlutterFragmentActivity` استعمال کریں۔ یہ Flutter engine شروع ہونے سے پہلے Dart code چنتی ہے، اس لیے خراب patch ایپ کو شروع ہونے سے نہیں روک سکتا۔
 2. `android/app/src/main/AndroidManifest.xml` میں `<application>` کے اندر ترتیب دیں:

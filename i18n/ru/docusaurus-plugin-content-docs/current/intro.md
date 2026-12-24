@@ -45,12 +45,12 @@ last_update:
 
 ```mermaid
 flowchart LR
-    A[Your Capacitor app] -- check --> B[Update server]
-    B -- bundle URL --> A
-    A -- download + verify signature --> A
-    A -- reload web view --> A
-    C[CLI: bundle / sign / publish] --> B
-    D[Dashboard] --> B
+    A[Ваше приложение на Capacitor] -- проверка --> B[Сервер обновлений]
+    B -- URL бандла --> A
+    A -- загрузка + проверка подписи --> A
+    A -- перезагрузка web view --> A
+    C[CLI: сборка / подпись / публикация] --> B
+    D[Панель управления] --> B
 ```
 
 1. CLI создаёт пакет из собранного веб-приложения (`dist/`, `build/` и т. п.), удаляет файлы разработки, подписывает пакет закрытым ключом и загружает его.

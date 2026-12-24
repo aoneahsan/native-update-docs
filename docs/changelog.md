@@ -14,6 +14,48 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 Entries labelled “development draft” were never published to npm. Published release dates below follow the npm registry, including the corrected 1.0.6, 1.0.7 and 1.4.0 dates.
 
+## [5.2.4] - 2026-12-22
+
+### Changed
+
+- Internal only: the largest source files are split into smaller ones. The public API, events, error codes and native
+  behaviour are unchanged.
+- Android: AndroidX Core 1.20.0, WorkManager 2.12.0, OkHttp 5.5.1 and Gson 2.15.0. Your app needs no new SDK or Gradle
+  version for them.
+
+## [5.2.3] - 2026-12-22
+
+### Added
+
+- **Sample projects you can run.** A Capacitor app and the Express server that serves its updates are public at
+  [native-update-examples](https://github.com/aoneahsan/native-update-examples). npm's repository link now opens them.
+- The README's license section says what the Free plan covers: every feature, 30 apps and 5,000 monthly active users.
+
+### Changed
+
+- Built with Rollup 5. The package's entry points and API are the same as in 5.2.2.
+
+## [5.2.2] - 2026-12-22
+
+### Fixed
+
+- **Web: `checkForUpdate()` no longer throws on a first visit.** A browser with nothing installed yet gets an answer instead
+  of an error.
+- **A download URL the plugin refuses is reported as refused,** with its own error code, not as a network failure.
+- **Swift Package Manager installs again.** `Package.swift` in 5.2.0 and 5.2.1 pointed at our example app's folder; it
+  points at the plugin again.
+
+### Added
+
+- **`native-update deploy --platform android|ios|all`.** One Native Update app can now hold a separate bundle for each
+  platform, which React Native's Hermes bundles need. The default stays `all`.
+
+### Security
+
+- The service behind the plugin had a round of fixes on 2026-12-20: tunnelled IPv6 webhook addresses are refused, account
+  deletion and keystore downloads ask for a recent sign-in, and another account can no longer tell which app ids exist.
+  Nothing to change in your app.
+
 ## [5.2.1] - 2026-12-19
 
 ### Fixed
@@ -39,8 +81,8 @@ Entries labelled “development draft” were never published to npm. Published 
   App Store Connect requires.
 - **Native iOS SDK.** `NativeUpdateSDK` 1.4.0, a Swift package published from its own public repository
   ([aoneahsan/native-update-ios](https://github.com/aoneahsan/native-update-ios)), brings signed asset updates, delta
-  patches and the update floor to native Swift apps (`sdk/ios/README.md`). Flutter (`native_update` 1.4.0) and React
-  Native (`native-update-react-native` 1.4.0) now work on iOS on the same Swift core.
+  patches and the update floor to native Swift apps (`sdk/ios/README.md`). React Native
+  (`native-update-react-native` 1.4.0) now works on iOS on the same Swift core.
 
 ### Changed
 

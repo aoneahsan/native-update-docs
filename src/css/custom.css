@@ -124,26 +124,33 @@ html:is([lang='zh-Hans'], [lang='ja']) { line-break: strict; }
   .navbar__items [class*='colorModeToggle'] button,
   .breadcrumbs__link,
   .markdown li > a:first-child,
+  .markdown li > strong:first-child > a:first-child,
+  .markdown dt > a,
   .markdown table a {
     min-inline-size: 2.75rem;
     min-block-size: 2.75rem;
   }
-  .navbar__toggle,
   .navbar__items [class*='colorModeToggle'] button {
     display: inline-flex;
     align-items: center;
     justify-content: center;
   }
+  .footer__link-item { min-inline-size: 2.75rem; }
   .breadcrumbs__link,
   .footer__link-item,
   .markdown li > a:first-child,
+  .markdown li > strong:first-child > a:first-child,
+  .markdown dt > a,
   .markdown table a,
   article header h2 a,
-  article footer a {
+  article footer a,
+  .button {
     display: inline-flex;
     align-items: center;
+    min-inline-size: 2.75rem;
     min-block-size: 2.75rem;
   }
+  .button { justify-content: center; }
   .navbar__brand,
   .navbar__link,
   .navbar__search-input,
@@ -182,6 +189,7 @@ html:is([lang='ar'], [lang='ur']) {
 
 /* A markdown table cell wraps its text inside the same measure (src/theme/MDXComponents.tsx), so a description column
    stays readable however wide the docs column grows. */
+.nu-measure { max-inline-size: var(--nu-measure); }
 .nu-cell {
   display: block;
   max-inline-size: var(--nu-measure);
@@ -189,12 +197,28 @@ html:is([lang='ar'], [lang='ur']) {
 
 /* From 1920 px the page column grows with the screen, so a 2560 screen is not left half empty; the reading measure
    keeps every line short (every-device: width use). */
+/* The menu button centres its icon only where Infima shows it; above 996 px the full bar is there instead. */
+@media (pointer: coarse) and (max-width: 996px) {
+  .navbar__toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+}
+/* The longer languages fill the bar between 997 and 1279 px and squeezed the name out. Quick Start and About stay on
+   the home page and in the footer, so the bar gives their room to the name. */
+.navbar__brand { flex-shrink: 0; }
+@media (min-width: 997px) and (max-width: 1279px) {
+  .navbar__items > .nav-when-roomy { display: none; }
+  .navbar__search-input { inline-size: 10rem; }
+}
 @media (min-width: 1920px) {
   :root { --ifm-container-width-xl: clamp(1320px, 60vw, 1600px); }
 }
 
 /* A link inside running text is underlined, not told apart by colour alone (WCAG 1.4.1). */
 main p a:not(.button),
+main .nu-cell a:not(.button),
 main li > a:not(.button):not([class*='card']) {
   text-decoration: underline;
   text-underline-offset: 0.15em;

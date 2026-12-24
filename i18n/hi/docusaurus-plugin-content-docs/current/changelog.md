@@ -10,6 +10,40 @@ mdx:
 
 “विकास मसौदा” चिह्नित प्रविष्टियाँ npm पर कभी प्रकाशित नहीं हुईं। प्रकाशित रिलीज़ की तारीखें npm रजिस्ट्री के अनुसार हैं; 1.0.6, 1.0.7 और 1.4.0 की तारीखें सुधारी गई हैं।
 
+## [5.2.4] - 2026-12-22
+
+### बदलाव
+
+- सिर्फ़ अंदरूनी बदलाव: सबसे बड़ी सोर्स फ़ाइलें छोटी फ़ाइलों में बाँट दी गई हैं। सार्वजनिक API, इवेंट, एरर कोड और नेटिव व्यवहार पहले जैसे ही हैं।
+- Android: AndroidX Core 1.20.0, WorkManager 2.12.0, OkHttp 5.5.1 और Gson 2.15.0। इनके लिए आपके ऐप को SDK या Gradle का नया वर्शन नहीं चाहिए।
+
+## [5.2.3] - 2026-12-22
+
+### नया
+
+- **चलाकर देखने लायक सैंपल प्रोजेक्ट।** एक Capacitor ऐप और उसे अपडेट देने वाला Express सर्वर अब [native-update-examples](https://github.com/aoneahsan/native-update-examples) पर सार्वजनिक हैं। npm का रिपॉज़िटरी लिंक अब यहीं खुलता है।
+- README का लाइसेंस वाला हिस्सा बताता है कि मुफ़्त प्लान में क्या मिलता है: हर सुविधा, 30 ऐप और 5,000 मासिक सक्रिय उपयोगकर्ता।
+
+### बदलाव
+
+- बिल्ड अब Rollup 5 से होती है। पैकेज के एंट्री पॉइंट और API वही हैं जो 5.2.2 में थे।
+
+## [5.2.2] - 2026-12-22
+
+### सुधार
+
+- **वेब: पहली विज़िट पर `checkForUpdate()` अब एरर नहीं देता।** जिस ब्राउज़र में अभी कुछ इंस्टॉल नहीं है, उसे एरर की जगह जवाब मिलता है।
+- **प्लगइन जिस डाउनलोड URL को अस्वीकार करता है, उसे अस्वीकृत ही बताया जाता है,** उसके अपने एरर कोड के साथ, नेटवर्क की खराबी के रूप में नहीं।
+- **Swift Package Manager से इंस्टॉल फिर से होता है।** 5.2.0 और 5.2.1 में `Package.swift` हमारे उदाहरण ऐप के फ़ोल्डर की ओर इशारा करता था; अब वह फिर से प्लगइन की ओर इशारा करता है।
+
+### नया
+
+- **`native-update deploy --platform android|ios|all`।** अब एक ही Native Update ऐप में हर प्लेटफ़ॉर्म के लिए अलग बंडल रखा जा सकता है, जिसकी ज़रूरत React Native के Hermes बंडल को होती है। डिफ़ॉल्ट `all` ही रहता है।
+
+### सुरक्षा
+
+- प्लगइन के पीछे की सेवा में 2026-12-20 को कई सुधार हुए: टनल किए गए IPv6 वेबहुक पते अस्वीकार होते हैं, खाता हटाने और कीस्टोर डाउनलोड करने के लिए हाल का साइन इन चाहिए, और कोई दूसरा खाता अब यह पता नहीं लगा सकता कि कौन-से ऐप ID मौजूद हैं। आपके ऐप में कुछ बदलने की ज़रूरत नहीं है।
+
 ## [5.2.1] - 2026-12-19
 
 ### सुधार
@@ -25,7 +59,7 @@ mdx:
 - **iOS लाइव अपडेट दोबारा बनाए गए और परखे गए**, iPhone 17 Simulator (iOS 26) पर। ये Android जैसे ही नियमों पर चलते हैं। हस्ताक्षरित बंडल लागू होता है और कोल्ड स्टार्ट के बाद भी बना रहता है; सक्रिय बंडल पहला पेज लोड होने से पहले ही परोसा जाता है, इसलिए बिल्ट-इन फ़ाइलें कभी नहीं झलकतीं। दो अपुष्ट कोल्ड स्टार्ट पर रोलबैक होता है, अखंडता जाँच विफल होने पर तुरंत रोलबैक होता है, App Store की नई बिल्ड पुराने बंडल हटा देती है, और `notifyAppReady()` सक्रिय बंडल और उसके रोलबैक लक्ष्य को छोड़कर सब कुछ साफ़ कर देता है। बंडल अब Application Support में रहते हैं और बैकअप में शामिल नहीं होते; 5.1.0 और उससे पहले के बंडल पहली शुरुआत पर वहाँ ले जाए जाते हैं।
 - **Swift Package Manager।** पैकेज में `Package.swift` है, जिसे Capacitor 9 पर `npx cap add ios` इस्तेमाल करता है। CocoaPods (`NativeUpdate.podspec`) अब भी काम करता है।
 - **प्राइवेसी मैनिफ़ेस्ट।** iOS प्लगइन UserDefaults और फ़ाइल टाइमस्टैम्प का अपना उपयोग घोषित करता है (`PrivacyInfo.xcprivacy`), जैसा App Store Connect माँगता है।
-- **नेटिव iOS SDK।** `NativeUpdateSDK` 1.4.0 एक Swift पैकेज है, जो अपने सार्वजनिक रिपॉज़िटरी ([aoneahsan/native-update-ios](https://github.com/aoneahsan/native-update-ios)) से प्रकाशित होता है। यह नेटिव Swift ऐप में हस्ताक्षरित एसेट अपडेट, डेल्टा पैच और न्यूनतम वर्शन लाता है (`sdk/ios/README.md`)। Flutter (`native_update` 1.4.0) और React Native (`native-update-react-native` 1.4.0) अब उसी Swift कोर पर iOS में काम करते हैं।
+- **नेटिव iOS SDK।** `NativeUpdateSDK` 1.4.0 एक Swift पैकेज है, जो अपने सार्वजनिक रिपॉज़िटरी ([aoneahsan/native-update-ios](https://github.com/aoneahsan/native-update-ios)) से प्रकाशित होता है। यह नेटिव Swift ऐप में हस्ताक्षरित एसेट अपडेट, डेल्टा पैच और न्यूनतम वर्शन लाता है (`sdk/ios/README.md`)। React Native (`native-update-react-native` 1.4.0) अब उसी Swift कोर पर iOS में काम करता है।
 
 ### बदलाव
 
@@ -146,7 +180,7 @@ mdx:
 
 ## [4.4.1] - 2026-11-20
 
-OTA संस्करण टैग से वेब सुधार `<version>-nu<N>` जैसे `1.16.1-nu2` पर भेज सकते हैं। ऐप दिखा सकता है कि अभी OTA बंडल चल रहा है और उसका स्टोर बिल्ड बाद में आना है।
+OTA संस्करण टैग से वेब सुधार `<version>-nu<N>` जैसे `1.16.1-nu2` पर भेजे जा सकते हैं। ऐप दिखा सकता है कि अभी OTA बंडल चल रहा है और उसका स्टोर बिल्ड बाद में आना है।
 
 ### जोड़ा
 
@@ -326,7 +360,7 @@ ESM उपभोक्ताओं का runtime व्यवहार नह�
 
 ### जोड़ा
 
-- **Public Management API पर पूरा app lifecycle।** `/api/public/v1` अब builds के साथ **apps** बनाता, बदलता और मिटाता है; app की **API keys** सूचीबद्ध, बनाता, rotate, reveal, restrict, revoke, deprecate और delete करता है। Secret केवल create/rotate/reveal पर दिखता है। **Signing key** की सार्वजनिक कुंजी और fingerprint देख सकते हैं, create और rotate कर सकते हैं; private key सर्वर से बाहर नहीं जाती। अधिकतम 10 MB का निजी **keystore backup** `.zip` अपलोड और डाउनलोड होता है; वह private visibility में रहता है और केवल API से stream होता है, public URL से नहीं। CI या agent अब dashboard के बिना app शुरू से चला सकता है। Machine-readable spec <https://nativeupdate-docs.aoneahsan.com/openapi/public-api.json> v1.1.0 है; `/raw/manifest.json` में indexed `/raw/*.md` Markdown mirror से frontmatter हटा है।
+- **Public Management API पर पूरा app lifecycle।** `/api/public/v1` अब builds के साथ **apps** बनाता, बदलता और मिटाता है; app की **API keys** सूचीबद्ध, बनाता, rotate, reveal, restrict, revoke, deprecate और delete करता है। Secret केवल create/rotate/reveal पर दिखता है। **Signing key** की सार्वजनिक कुंजी और fingerprint दिखती है, और कुंजी create तथा rotate की जा सकती है; private key सर्वर से बाहर नहीं जाती। अधिकतम 10 MB का निजी **keystore backup** `.zip` अपलोड और डाउनलोड होता है; वह private visibility में रहता है और केवल API से stream होता है, public URL से नहीं। CI या agent अब dashboard के बिना app शुरू से चला सकता है। Machine-readable spec <https://nativeupdate-docs.aoneahsan.com/openapi/public-api.json> v1.1.0 है; `/raw/manifest.json` में indexed `/raw/*.md` Markdown mirror से frontmatter हटा है।
 - **`all_apps` token scope।** Access token अब आपकी मौजूदा और भविष्य की **सभी apps** कवर कर सकता है, केवल चुनी हुई सूची नहीं। विशिष्ट apps के token से नई app बनाने पर वह अपने आप उसमें जुड़ती है। `GET /token` में `all_apps` आता है।
 - **दो नई opt-in delete permissions।** `builds.delete` के साथ `apps.delete` और `keys.delete`, दोनों आरंभ में बंद। अनुमति बिना app/key मिटाने पर `403 TOKEN_PERMISSION_DENIED` आता है। Access tokens स्वयं केवल dashboard में बनते/बदलते/मिटते हैं।
 - **Build controls:** अपलोड और edit में `mandatory`; upload job पूरा होने से पहले build को `active` करने से रोकने वाला `BUILD_NOT_READY`; `enabled` से rollout pause/resume, साथ में प्रतिशत (`0` रोकता है)।

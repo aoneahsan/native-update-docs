@@ -20,6 +20,7 @@
 .card { padding: 1.5rem; border: 1px solid var(--ifm-color-emphasis-300); border-radius: var(--ifm-card-border-radius); background: var(--ifm-card-background-color); }
 .card h3 { margin: 0 0 .5rem; font-size: 1.1rem; }
 .card h3 a { display: inline-flex; align-items: center; gap: .35rem; }
+@media (pointer: coarse) { .card h3 a { min-height: 2.75rem; } }
 .card p { margin: 0; color: var(--ifm-color-emphasis-800); }
 
 .contact { padding: 2rem; border-radius: var(--ifm-card-border-radius); background: var(--ifm-color-emphasis-100); }

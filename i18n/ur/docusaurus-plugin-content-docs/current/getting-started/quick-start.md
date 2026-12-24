@@ -13,26 +13,26 @@ last_update:
 اس رہنما میں SDK کو ہوسٹڈ سروس یا HTTPS پر دستیاب اپنے سرور سے جوڑیں گے۔ آخر میں Capacitor ایپ اپ ڈیٹ چیک، بنڈل ڈاؤن لوڈ، دستخط کی تصدیق اور نفاذ کر سکے گی۔ تقریباً پانچ منٹ رکھیں؛ زیادہ وقت `pod install` اور Gradle میں لگ سکتا ہے۔
 
 :::info پہلے سے ضروری
-آپ [تنصیب](./installation.md) مکمل کر چکے ہیں، اور Capacitor 9 پروجیکٹ کم از کم ایک ڈیوائس یا simulator پر چلتا ہے۔
+[تنصیب](./installation.md) مکمل ہو چکی ہے، اور Capacitor 9 پروجیکٹ کم از کم ایک ڈیوائس یا simulator پر چلتا ہے۔
 :::
 
 ## ہم کیا بنائیں گے
 
 ```mermaid
 sequenceDiagram
-    participant App as Your Capacitor app
+    participant App as آپ کی Capacitor ایپ
     participant SDK as native-update SDK
-    participant Server as Update server
-    Note over App,SDK: App boot
+    participant Server as اپ ڈیٹ سرور
+    Note over App,SDK: ایپ شروع ہوتی ہے
     App->>SDK: initialize(config)
     SDK->>Server: GET /v1/updates/check
     Server-->>SDK: { version, url, checksum, signature }
     SDK->>Server: GET <bundle url>
     Server-->>SDK: bundle.zip
-    SDK->>SDK: verify checksum + signature
-    SDK->>App: emit 'updateStateChanged'
+    SDK->>SDK: چیک سم اور دستخط کی جانچ
+    SDK->>App: 'updateStateChanged' بھیجتا ہے
     App->>SDK: applyUpdate(bundleId)
-    App->>SDK: notifyAppReady() after the new bundle boots
+    App->>SDK: نیا بنڈل شروع ہونے پر notifyAppReady()
 ```
 
 ## مرحلہ 1 — پلگ اِن کی ترتیب (تقریباً 30 سیکنڈ)
@@ -191,6 +191,8 @@ npx native-update deploy ./update-bundles/bundle-1.0.1-*.signed.zip \
 - **اسٹور updates** — App Store یا Play Store سے نئی binary ([حوالہ](/reference/sdk/app-update/overview))
 - **App Review** — مناسب وقت پر native rating sheet ([حوالہ](/reference/sdk/app-review/overview))
 - **Production backend** — ہوسٹڈ یا اپنا سرور ([تعارف](/backend/overview))
+
+سب کچھ چلتا ہوا دیکھنے کے لیے [نمونہ پروجیکٹس](https://github.com/aoneahsan/native-update-examples) چلائیں: ایک Capacitor ایپ اور اسے اپ ڈیٹس دینے والا Express سرور۔
 
 ---
 

@@ -61,7 +61,7 @@ flowchart LR
 
 - **पहली बार?** [इंस्टॉलेशन](/getting-started/installation), फिर [त्वरित शुरुआत](/getting-started/quick-start) पढ़ें।
 - **इंस्टॉल कर चुके हैं?** [Live Update](/reference/sdk/live-update/overview), [App Update](/reference/sdk/app-update/overview), [App Review](/reference/sdk/app-review/overview) और [Background Update](/reference/sdk/background-update/overview) का संदर्भ देखें।
-- **सर्वर चुन रहे हैं?** [सर्वर अवलोकन](/backend/overview) पढ़ें।
+- **सर्वर चुनना है?** [सर्वर अवलोकन](/backend/overview) पढ़ें।
 
 ## अक्सर पूछे सवाल
 

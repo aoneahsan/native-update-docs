@@ -4,7 +4,7 @@ title: Restrict an API key to your app (ship the key safely)
 description: "Lock a native-update API key to web origins, Android apps with their signing certificate, and iOS bundle ids, so the key can ship inside your app safely."
 keywords: [native-update api key restrictions, restrict api key origin, android signing cert sha256 api key, ios bundle id api key, ship api key in app, capacitor ota api key security]
 last_update:
-  date: 2026-07-14
+  date: 2026-12-22
   author: Native Update team
 ---
 
@@ -62,6 +62,20 @@ Plain `http` is accepted only where there is no public network to protect:
 
 A **public** IP (`203.0.113.5`, `[2606:4700::1111]`) is treated like any other
 public host: https only.
+
+### Browser extensions {#browser-extensions}
+
+An extension calls the API from its own origin. Add it to the same list:
+
+- `chrome-extension://abcdefghijklmnopabcdefghijklmnop` — one Chrome or Edge
+  extension, by its 32-letter id. Each store gives your extension its own id, so
+  add one entry per store.
+- `moz-extension://*` — every Firefox extension. Firefox gives each install a
+  random address, so the key can’t be limited to yours alone.
+
+Leave the API’s address out of `host_permissions`. With that permission Chrome
+sends no `Origin` on `GET` requests, and a restricted key answers `403`. The
+API’s CORS headers already let extensions call it.
 
 ## Android: allowed apps
 

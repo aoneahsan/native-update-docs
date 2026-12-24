@@ -191,6 +191,8 @@ En esta guía no tratamos:
 - **Solicitudes de reseña:** el formulario nativo de valoración ([referencia](../reference/sdk/app-review/overview.md)).
 - **Servidor de producción:** el servicio alojado o uno propio ([visión general](../backend/overview.md)).
 
+Para verlo todo en marcha, ejecute los [proyectos de ejemplo](https://github.com/aoneahsan/native-update-examples): una aplicación Capacitor y el servidor Express que le entrega las actualizaciones.
+
 ---
 
 <div className="nu-author-card">

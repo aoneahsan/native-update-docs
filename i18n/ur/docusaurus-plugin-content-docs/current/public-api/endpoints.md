@@ -194,7 +194,7 @@ curl -X POST \
 | `signature` | نہیں | بنڈل bytes کے الگ base64 RSA-SHA256 دستخط (**4.1.0+**) |
 
 :::tip دستخط کے دو طریقے؛ `signature` آپ کی private key اپنے پاس رکھتا ہے
-ایپ کی **سرور والی دستخطی key** ہو تو سرور ہر بنڈل پر دستخط کرتا ہے اور آپ یہ فیلڈ چھوڑ سکتے ہیں۔ **مقامی طور پر** `native-update bundle sign` سے دستخط کریں، private key اپنے پاس رکھیں اور public حصہ binary میں شامل کریں، تو بنے ہوئے دستخط یہاں بھیجیں۔ آپ کی بھیجی قدر **سرور کے دستخط پر فوقیت** رکھتی ہے اور بدلی نہیں جاتی۔
+ایپ کی **سرور والی دستخطی key** ہو تو سرور ہر بنڈل پر دستخط کرتا ہے اور یہ فیلڈ چھوڑی جا سکتی ہے۔ **مقامی طور پر** `native-update bundle sign` سے دستخط کریں، private key اپنے پاس رکھیں اور public حصہ binary میں شامل کریں، تو بنے ہوئے دستخط یہاں بھیجیں۔ آپ کی بھیجی قدر **سرور کے دستخط پر فوقیت** رکھتی ہے اور بدلی نہیں جاتی۔
 
 CLI یہ کام آسان کرتی ہے: `deploy` بنڈل کے ساتھ موجود `.sig` خود اٹھاتا ہے اور جس کا درج checksum بھیجے جانے والے بنڈل سے نہ ملے، اسے اپ لوڈ کرنے سے **انکار** کرتا ہے۔
 
@@ -535,6 +535,7 @@ curl -H "Authorization: Bearer $NATIVE_UPDATE_TOKEN" $NU/jobs/01hq2xk8…
 | 401 | `INVALID_ACCESS_TOKEN_CHECKSUM` | قدر نامکمل یا غلط لکھی گئی |
 | 401 | `ACCESS_TOKEN_NOT_FOUND` | نامعلوم یا منسوخ |
 | 401 | `ACCESS_TOKEN_INVALID` | مدت ختم |
+| 403 | `ACCOUNT_SUSPENDED` | جس اکاؤنٹ کا یہ ٹوکن ہے وہ معطل ہے |
 | 403 | `TOKEN_PERMISSION_DENIED` | الگ سے دی جانے والی permission نہیں (`builds.delete` · `apps.delete` · `keys.delete`)؛ `details.required_permission` دیکھیں |
 | 404 | `APP_NOT_FOUND` · `BUILD_NOT_FOUND` · `KEY_NOT_FOUND` · `KEYSTORE_NOT_FOUND` · `JOB_NOT_FOUND` | اندراج موجود نہیں **یا** ٹوکن کی ایپس سے باہر |
 | 409 | `VERSION_ALREADY_EXISTS` · `BUNDLE_ID_TAKEN` · `SIGNING_KEY_EXISTS` · `NO_ACTIVE_SIGNING_KEY` · `PLAINTEXT_UNAVAILABLE` | متصادم یا نامکمل پیشگی شرط |

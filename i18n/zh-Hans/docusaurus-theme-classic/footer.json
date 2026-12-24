@@ -27,6 +27,10 @@
     "message": "React Native SDK",
     "description": "The label of footer link with label=React Native SDK linking to https://www.npmjs.com/package/native-update-react-native"
   },
+  "link.item.label.Swift SDK": {
+    "message": "Swift SDK",
+    "description": "The label of footer link with label=Swift SDK linking to https://github.com/aoneahsan/native-update-ios"
+  },
   "link.item.label.Dashboard": {
     "message": "控制台",
     "description": "The label of footer link with label=Dashboard linking to https://nativeupdate.aoneahsan.com"

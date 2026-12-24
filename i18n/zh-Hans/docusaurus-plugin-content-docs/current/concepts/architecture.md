@@ -69,7 +69,7 @@ sequenceDiagram
     OS-->>BE: 存储 URL 与 ID
     BE->>DB: INSERT 构建记录<br/>（版本、渠道、存储路径、<br/>校验和、签名、启用状态）
     DB-->>BE: build_id
-    BE-->>CI: 已接收上传作业；CLI 等待结果
+    BE-->>CI: 已接收上传作业，CLI 等待结果
     Note over DASH: 操作人员打开控制台
     DASH->>BE: GET /api/dashboard/apps/{id}/builds
     BE->>DB: SELECT builds WHERE app_id = ?
@@ -115,7 +115,7 @@ sequenceDiagram
     SDK-->>APP: 已验证的更新包
     APP->>SDK: NativeUpdate.set({...bundle, applyOn: 'next-start'})
     SDK->>FS: 标记为下次冷启动启用
-    Note over APP,FS: 应用进程结束；用户再次启动
+    Note over APP,FS: 应用进程结束，用户再次启动
     APP->>SDK: NativeUpdate.initialize({...})
     SDK->>FS: 读取待启用更新包路径
     FS-->>SDK: /bundles/1.4.0/
