@@ -87,6 +87,14 @@ const POSTS_BLOG: PluginConfig = [
 // Source plugin: https://www.npmjs.com/package/native-update
 // ---------------------------------------------------------------------------
 
+// Page counting. The ID comes from a git-ignored `.env` (see `.env.example`); without one nothing is counted.
+try {
+  process.loadEnvFile('.env');
+} catch {
+  // no .env: the site builds without page counting
+}
+const gaMeasurementId = process.env.GA_MEASUREMENT_ID?.trim() ?? '';
+
 const config: Config = {
   title: 'Native Update Docs',
   tagline: 'Signed live updates for Capacitor, React Native, Flutter, native Android and native iOS apps.',
@@ -159,7 +167,7 @@ const config: Config = {
   trailingSlash: true,
   // The site's baseUrl is fixed; the banner only added a hidden followed docusaurus.io link to every page.
   baseUrlIssueBanner: false,
-  customFields: { home: homeFigures(BUILD_LOCALE) },
+  customFields: { pageCount: { id: gaMeasurementId }, home: homeFigures(BUILD_LOCALE) },
   // Page dates come from git, minus commits marked `[no-lastmod]` (link, URL and front-matter passes): plugins/words-vcs.ts.
   future: { experimental_vcs: wordsVcs },
 
@@ -183,6 +191,8 @@ const config: Config = {
       },
     ],
   ],
+
+  clientModules: ['./src/clientModules/pageCount.ts'],
 
   presets: [
     [
