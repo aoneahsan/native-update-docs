@@ -81,7 +81,7 @@ stateDiagram-v2
 
 SDKのnpmパッケージは[Native Update License](/about)の下で無料で利用できます。サーバー側は次のいずれかを選びます。
 
-- **ホスト型の[Native Updateサービス](https://nativeupdate.aoneahsan.com)。** 小規模なアプリ向けにFreeプランがあり、有料プランは料金ページに掲載されています。
+- **ホスト型の[Native Updateサービス](https://nativeupdate.com)。** 小規模なアプリ向けにFreeプランがあり、有料プランは料金ページに掲載されています。
 - **[API契約](/backend/api-contract)を実装する独自サーバー。**
 
 SDKには第三者へ送るテレメトリー機能はありません。
@@ -115,5 +115,5 @@ SDKはチャネル名の一覧を強制しません。`production`、`staging`�
 ---
 
 <div className="nu-author-card">
-Native Updateチームによるリファレンスです。根拠となる型定義はプラグインリポジトリの<code>src/definitions.ts</code>です。食い違いを見つけたら<a href="https://nativeupdate.aoneahsan.com/contact">お知らせください</a>。
+Native Updateチームによるリファレンスです。根拠となる型定義はプラグインリポジトリの<code>src/definitions.ts</code>です。食い違いを見つけたら<a href="https://nativeupdate.com/contact">お知らせください</a>。
 </div>

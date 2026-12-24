@@ -24,7 +24,7 @@ Gerenciar lançamentos — enviar bundles, publicar, promover e alterar a distri
 
 Use HTTPS no servidor de atualizações e nos downloads de bundles. O SDK recusa URLs sem HTTPS; o servidor de inspeção local da CLI não é um backend de dispositivos v5.
 
-A URL base é `serverUrl`, passada a `NativeUpdate.initialize()`. Os caminhos de dispositivo abaixo são relativos a ela. Para o serviço hospedado, use `https://nativeupdatebe.aoneahsan.com/api`; o SDK acrescenta `/v1/updates/check`. Um servidor próprio pode usar uma origem sem `/api`, como o exemplo Express.
+A URL base é `serverUrl`, passada a `NativeUpdate.initialize()`. Os caminhos de dispositivo abaixo são relativos a ela. Para o serviço hospedado, use `https://api.nativeupdate.com/api`; o SDK acrescenta `/v1/updates/check`. Um servidor próprio pode usar uma origem sem `/api`, como o exemplo Express.
 
 Respostas bem-sucedidas usam `200 OK` mesmo quando não há atualização. O SDK distingue “sem atualização” de “endpoint com falha” pelo campo `available` do corpo, não pelo status HTTP. Reserve `4xx` e `5xx` para falhas reais.
 

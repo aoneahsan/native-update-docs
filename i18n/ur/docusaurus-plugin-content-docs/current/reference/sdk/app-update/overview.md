@@ -131,5 +131,5 @@ Play کے بغیر ڈیوائس (مثلاً GMS کے بغیر Huawei یا F-Droi
 ---
 
 <div className="nu-author-card">
-Native Update ٹیم کے حوالہ صفحات۔ اصل تعریف پلگ اِن ریپوزٹری کی <code>src/definitions.ts</code> میں ہے۔ کوئی فرق نظر آئے؟ <a href="https://nativeupdate.aoneahsan.com/contact">ہمیں بتائیں</a>۔
+Native Update ٹیم کے حوالہ صفحات۔ اصل تعریف پلگ اِن ریپوزٹری کی <code>src/definitions.ts</code> میں ہے۔ کوئی فرق نظر آئے؟ <a href="https://nativeupdate.com/contact">ہمیں بتائیں</a>۔
 </div>

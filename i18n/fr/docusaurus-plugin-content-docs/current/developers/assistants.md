@@ -11,7 +11,7 @@ last_update:
 
 # Connecter Claude, ChatGPT, Claude Code ou Cursor
 
-**Native Update expose un serveur MCP à l’adresse `https://nativeupdatebe.aoneahsan.com/mcp`.** Ajoutez cette adresse à Claude, ChatGPT, Claude Code ou Cursor, connectez-vous à Native Update dans la fenêtre qui s’ouvre, puis choisissez les actions autorisées. Vous pourrez alors demander, par exemple, *« Quelle part du déploiement de Checkout 4.2.1 est terminée ? »* ou *« Mets en pause le déploiement de la version 4.2.2 sur staging »*.
+**Native Update expose un serveur MCP à l’adresse `https://api.nativeupdate.com/mcp`.** Ajoutez cette adresse à Claude, ChatGPT, Claude Code ou Cursor, connectez-vous à Native Update dans la fenêtre qui s’ouvre, puis choisissez les actions autorisées. Vous pourrez alors demander, par exemple, *« Quelle part du déploiement de Checkout 4.2.1 est terminée ? »* ou *« Mets en pause le déploiement de la version 4.2.2 sur staging »*.
 
 Ces applications IA sont celles que vous utilisez de votre côté. L’assistant de rédaction des notes de version et l’assistant de documentation du tableau de bord sont distincts : [Assistants IA et Speak](/dashboard/ai-assistants).
 
@@ -34,7 +34,7 @@ Ces applications IA sont celles que vous utilisez de votre côté. L’assistant
 ### Claude Code {#claude-code}
 
 ```bash
-claude mcp add --transport http native-update https://nativeupdatebe.aoneahsan.com/mcp
+claude mcp add --transport http native-update https://api.nativeupdate.com/mcp
 ```
 
 Saisissez ensuite `/mcp` dans Claude Code, choisissez `native-update`, puis **Authenticate**. Votre navigateur ouvre Native Update.
@@ -46,7 +46,7 @@ Ajoutez ceci dans `~/.cursor/mcp.json`, ou dans `.cursor/mcp.json` pour un seul 
 ```json
 {
   "mcpServers": {
-    "native-update": { "url": "https://nativeupdatebe.aoneahsan.com/mcp" }
+    "native-update": { "url": "https://api.nativeupdate.com/mcp" }
   }
 }
 ```
@@ -55,7 +55,7 @@ Ouvrez **Cursor Settings**, puis **MCP**, et choisissez **Connect** à côté de
 
 ## La page d’autorisation {#consent}
 
-Chaque application arrive sur la même page du tableau de bord, `nativeupdate.aoneahsan.com/oauth/consent`. Celle-ci indique qui demande l’accès, l’adresse de retour et la date d’enregistrement de l’application. Cochez les autorisations souhaitées, donnez à la connexion un nom reconnaissable, puis choisissez **Connect**. Nous vous envoyons un courriel à chaque nouvelle connexion. La demande expire après 10 minutes ; dans ce cas, recommencez depuis l’application IA.
+Chaque application arrive sur la même page du tableau de bord, `nativeupdate.com/oauth/consent`. Celle-ci indique qui demande l’accès, l’adresse de retour et la date d’enregistrement de l’application. Cochez les autorisations souhaitées, donnez à la connexion un nom reconnaissable, puis choisissez **Connect**. Nous vous envoyons un courriel à chaque nouvelle connexion. La demande expire après 10 minutes ; dans ce cas, recommencez depuis l’application IA.
 
 | Autorisation | Ce qu’elle permet |
 |---|---|
@@ -96,7 +96,7 @@ Les notes de version et les noms d’application sont transmis sous forme de tex
 
 ## Les suppressions attendent votre accord {#deletes}
 
-Une application IA ne peut rien supprimer directement. `prepare_delete_app`, `prepare_delete_build` et `prepare_revoke_key` **préparent** seulement une demande : ils renvoient un lien `nativeupdate.aoneahsan.com/developers/confirm/<ref>` et un aperçu de ce qui serait supprimé. Ouvrez ce lien, examinez l’aperçu, puis acceptez ou refusez. Pour supprimer une application, saisissez exactement son nom. Sans accord dans les 10 minutes, rien ne se passe.
+Une application IA ne peut rien supprimer directement. `prepare_delete_app`, `prepare_delete_build` et `prepare_revoke_key` **préparent** seulement une demande : ils renvoient un lien `nativeupdate.com/developers/confirm/<ref>` et un aperçu de ce qui serait supprimé. Ouvrez ce lien, examinez l’aperçu, puis acceptez ou refusez. Pour supprimer une application, saisissez exactement son nom. Sans accord dans les 10 minutes, rien ne se passe.
 
 L’application suit le résultat avec `get_confirmation` : `waiting`, `done`, `declined`, `expired` ou `gone` si l’élément a déjà été supprimé autrement. Les demandes en attente figurent sous **Waiting for your yes** sur la page **AI connections**.
 
@@ -108,7 +108,7 @@ La page **AI connections** répertorie chaque application connectée, ce qu’el
 
 - Transport : Streamable HTTP, `POST /mcp`.
 - Autorisation : OAuth 2.1, code d’autorisation avec PKCE (`S256` uniquement ; `plain` est refusé), clients publics (`token_endpoint_auth_method: none`).
-- Découverte : [`/.well-known/oauth-protected-resource/mcp`](https://nativeupdatebe.aoneahsan.com/.well-known/oauth-protected-resource/mcp) indique la ressource et son serveur d’autorisation ; [`/.well-known/oauth-authorization-server`](https://nativeupdatebe.aoneahsan.com/.well-known/oauth-authorization-server) répertorie les points d’accès. Un appel non authentifié reçoit `401` avec un lien vers les métadonnées de la ressource.
-- Enregistrement dynamique du client : `POST https://nativeupdatebe.aoneahsan.com/oauth/register`. L’enregistrement seul ne donne aucun droit : une personne doit approuver la connexion sur la page d’autorisation.
+- Découverte : [`/.well-known/oauth-protected-resource/mcp`](https://api.nativeupdate.com/.well-known/oauth-protected-resource/mcp) indique la ressource et son serveur d’autorisation ; [`/.well-known/oauth-authorization-server`](https://api.nativeupdate.com/.well-known/oauth-authorization-server) répertorie les points d’accès. Un appel non authentifié reçoit `401` avec un lien vers les métadonnées de la ressource.
+- Enregistrement dynamique du client : `POST https://api.nativeupdate.com/oauth/register`. L’enregistrement seul ne donne aucun droit : une personne doit approuver la connexion sur la page d’autorisation.
 - Permissions : les neuf ci-dessus, plus `offline_access`, qui ne donne accès à aucun outil mais maintient la connexion sans nouvelle demande d’autorisation.
 - Jetons : un jeton d’accès dure 10 minutes et un jeton de renouvellement, 30 jours. La réutilisation d’un jeton de renouvellement déjà remplacé déconnecte toute la connexion.

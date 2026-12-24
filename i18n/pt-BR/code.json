@@ -1018,7 +1018,7 @@
     "message": "O ID que o painel emitiu para este app. Ele precisa ser do mesmo app que a chave de API; caso contrário, a verificação não retorna nada."
   },
   "home.config.serverUrl": {
-    "message": "O endereço do seu servidor de atualizações. Para o serviço hospedado é https://nativeupdatebe.aoneahsan.com/api, e o pacote acrescenta /v1/updates/check sozinho. Escolha aqui: setUpdateUrl() está obsoleto e não faz nada."
+    "message": "O endereço do seu servidor de atualizações. Para o serviço hospedado é https://api.nativeupdate.com/api, e o pacote acrescenta /v1/updates/check sozinho. Escolha aqui: setUpdateUrl() está obsoleto e não faz nada."
   },
   "home.config.apiKey": {
     "message": "A chave de API do app, tirada do painel. Os aparelhos a enviam em toda verificação. Ela é diferente do token de acesso que a CLI usa para publicar."

@@ -27,7 +27,7 @@ export NATIVE_UPDATE_TOKEN=nu_pat_…
 | 設定 | 環境変数 | フラグ | 既定値 |
 |---|---|---|---|
 | トークン | `NATIVE_UPDATE_TOKEN` | `-t, --token` | —（必須） |
-| バックエンド | `NATIVE_UPDATE_SERVER` | `-s, --server` | `https://nativeupdatebe.aoneahsan.com` |
+| バックエンド | `NATIVE_UPDATE_SERVER` | `-s, --server` | `https://api.nativeupdate.com` |
 
 `NATIVE_UPDATE_SERVER` は自前のサーバーを使う場合だけ指定します。
 
@@ -99,7 +99,7 @@ npx native-update token info
 
 ```
 E2E CLI token
-  Server:      https://nativeupdatebe.aoneahsan.com
+  Server:      https://api.nativeupdate.com
   Permissions: manage
   Expires:     never
 

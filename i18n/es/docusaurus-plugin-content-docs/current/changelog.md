@@ -363,7 +363,7 @@ Correcciones nativas Android detectadas y comprobadas en un teléfono físico. E
 
 ### Añadido
 
-- La API pública de gestión cubre el ciclo completo de aplicaciones: crear, editar y eliminar; listar, crear, rotar, revelar, restringir, revocar, marcar como obsoletas y borrar claves API; ver clave pública y huella, crear y rotar la clave de firma sin exponer la privada; y guardar una copia privada ZIP del keystore de hasta 10 MB, descargable solo mediante API. CI puede aprovisionar y administrar una aplicación sin dashboard. OpenAPI 1.1.0 está en <https://nativeupdate-docs.aoneahsan.com/openapi/public-api.json>; Markdown sin front matter en `/raw/*.md`, listado por `/raw/manifest.json`.
+- La API pública de gestión cubre el ciclo completo de aplicaciones: crear, editar y eliminar; listar, crear, rotar, revelar, restringir, revocar, marcar como obsoletas y borrar claves API; ver clave pública y huella, crear y rotar la clave de firma sin exponer la privada; y guardar una copia privada ZIP del keystore de hasta 10 MB, descargable solo mediante API. CI puede aprovisionar y administrar una aplicación sin dashboard. OpenAPI 1.1.0 está en <https://docs.nativeupdate.com/openapi/public-api.json>; Markdown sin front matter en `/raw/*.md`, listado por `/raw/manifest.json`.
 - El alcance `all_apps` permite que un token cubra todas las aplicaciones propias, incluso las futuras. Crear una aplicación con token de alcance específico la incorpora automáticamente. `GET /token` informa `all_apps`.
 - Se añadieron permisos de borrado optativos `apps.delete` y `keys.delete`, además de `builds.delete`, desactivados por defecto. Sin el permiso corresponde `403 TOKEN_PERMISSION_DENIED`. Los propios tokens siguen siendo exclusivos del dashboard.
 - `mandatory` se admite al subir o editar; `BUILD_NOT_READY` impide activar una versión antes de terminar la subida; `enabled` pausa o reanuda el despliegue junto al porcentaje, donde 0 detiene.
@@ -387,7 +387,7 @@ Correcciones nativas Android detectadas y comprobadas en un teléfono físico. E
 
 ### Añadido
 
-- La API pública de gestión en `https://nativeupdatebe.aoneahsan.com/api/public/v1` permite listar aplicaciones, subir y publicar paquetes, promover entre canales, ajustar la distribución y borrar desde CI o clientes autorizados. Especificación: <https://nativeupdate-docs.aoneahsan.com/openapi/public-api.json>.
+- La API pública de gestión en `https://api.nativeupdate.com/api/public/v1` permite listar aplicaciones, subir y publicar paquetes, promover entre canales, ajustar la distribución y borrar desde CI o clientes autorizados. Especificación: <https://docs.nativeupdate.com/openapi/public-api.json>.
 - Tokens de acceso `nu_pat_…` creados en **Access Tokens**: alcance por aplicaciones, recursos fuera de alcance devuelven 404 para no revelar aplicaciones ajenas; permiso `manage` para lectura y publicación, `builds.delete` optativo; secretos recuperables o rotables, con invalidación inmediata del anterior. Se distinguen de las claves `nu_app_…` del dispositivo. La API pública no ofrece CORS: un token sin restricción de origen debe permanecer en CI, nunca en el navegador.
 - La subida `POST /apps/{app}/builds` devuelve `202` y `{job_id, status_url}`. Los dispositivos no reciben la versión hasta `GET /jobs/{jobId}` con estado `completed`; un fallo informa `error`, no publica y envía correo al propietario.
 - CLI: `deploy <webDirOrZip> --app <app> [--wait]` empaqueta si hace falta, sube y opcionalmente espera hasta que esté publicada, saliendo con error si falla. También `token info`, `apps list`, `builds list|promote|rollout|status|delete` y `jobs status`. Se recomienda `NATIVE_UPDATE_TOKEN` frente a `--token`, que puede filtrarse a registros; `NATIVE_UPDATE_SERVER` permite backend propio.
@@ -441,9 +441,9 @@ Correcciones nativas Android detectadas y comprobadas en un teléfono físico. E
 
 ### Cambios
 
-- La regla canónica de `serverUrl` es `https://nativeupdatebe.aoneahsan.com/api`; el plugin añade `/v1/updates/check`. Se corrigieron ejemplos `…/api/updates` y un host antiguo de MIGRATION.md.
+- La regla canónica de `serverUrl` es `https://api.nativeupdate.com/api`; el plugin añade `/v1/updates/check`. Se corrigieron ejemplos `…/api/updates` y un host antiguo de MIGRATION.md.
 - El ejemplo Node/Express implementa autenticación `X-API-Key`, nombres de campos, sumas SHA-256 al subir y comparación SemVer; antes representaba un contrato ficticio.
-- La documentación canónica pasó a [nativeupdate-docs.aoneahsan.com](https://nativeupdate-docs.aoneahsan.com), Docusaurus en GitHub Pages. Los enlaces anteriores `/docs/*` redirigen a las páginas correspondientes.
+- La documentación canónica pasó a [docs.nativeupdate.com](https://docs.nativeupdate.com), Docusaurus en GitHub Pages. Los enlaces anteriores `/docs/*` redirigen a las páginas correspondientes.
 - El paquete npm contiene un conjunto de documentos seleccionados y pasó de 321 a 134 archivos; la planificación interna ya no se publica.
 - Se consolidaron las guías duplicadas y se corrigieron configuración anidada, `SyncResult.status`, `canRequestReview().canRequest`, eventos, ruta `/v1/updates/check` y host del backend.
 - El ejemplo React Capacitor eliminó opciones inoperantes y un bloque obsoleto de Firebase, retirado del SDK en 3.0.0.
@@ -494,13 +494,13 @@ Correcciones nativas Android detectadas y comprobadas en un teléfono físico. E
 
 ### Corregido
 
-- Documentos corregidos: backend Laravel 13, pruebas PHPUnit y host `nativeupdatebe.aoneahsan.com`.
+- Documentos corregidos: backend Laravel 13, pruebas PHPUnit y host `api.nativeupdate.com`.
 
 ## [3.0.1] - 2026-05-11
 
 ### Añadido
 
-- Se publicó un sitio Docusaurus con 58 páginas: referencia SDK (23), CLI (9), backend (5), plataformas (3), tutoriales (2), guías prácticas (6), conceptos (6), primeros pasos (2), presentación y descripción. El repositorio hermano `native-update-docs/` se desplegó entonces en Firebase Hosting como `docs.nativeupdate.aoneahsan.com`. Incluyó `robots.txt` con más de 30 bots permitidos, `llms.txt`, `llms-full.txt`, `humans.txt`, `.well-known/security.txt`, índices y sitemap, y tres bloques JSON-LD por página.
+- Se publicó un sitio Docusaurus con 58 páginas: referencia SDK (23), CLI (9), backend (5), plataformas (3), tutoriales (2), guías prácticas (6), conceptos (6), primeros pasos (2), presentación y descripción. El repositorio hermano `native-update-docs/` se desplegó entonces en Firebase Hosting como `docs.nativeupdate.com`. Incluyó `robots.txt` con más de 30 bots permitidos, `llms.txt`, `llms-full.txt`, `humans.txt`, `.well-known/security.txt`, índices y sitemap, y tres bloques JSON-LD por página.
 - `docs/security/PRE-LAUNCH-PENTEST-CHECKLIST.md` añadió diez apartados de revisión: dependencias, autenticación, autorización, CORS/CSRF, integridad, archivos, datos, operación, móviles, nueve rutas de ataque y revisión final.
 - `docs/PERFORMANCE.md` y `tools/bench/` añadieron micropruebas Vitest de SHA-256 y RSA-SHA256, objetivos de calibración y proceso de investigación.
 - El flujo de ejemplo de GitHub Actions compilaba y firmaba un paquete OTA de `example-apps/react-capacitor`, lo adjuntaba a cada GitHub Release y se ejecutaba semanalmente para detectar desviaciones.

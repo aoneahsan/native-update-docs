@@ -62,7 +62,7 @@ void bootUpdates();
 Call `initialize()` once at boot. Configuration is locked afterward; call `reset()` before initializing again with different values.
 
 :::tip No server yet?
-For the hosted [Native Update service](https://nativeupdate.aoneahsan.com), set `serverUrl` to `https://nativeupdatebe.aoneahsan.com/api`. The SDK appends `/v1/updates/check`. For a self-hosted backend, use its HTTPS API URL. `setUpdateUrl()` is intentionally a deprecated no-op; choose the server during initialization.
+For the hosted [Native Update service](https://nativeupdate.com), set `serverUrl` to `https://api.nativeupdate.com/api`. The SDK appends `/v1/updates/check`. For a self-hosted backend, use its HTTPS API URL. `setUpdateUrl()` is intentionally a deprecated no-op; choose the server during initialization.
 :::
 
 ## Step 2 — Notify the SDK that boot succeeded (`~30 sec`)
@@ -197,5 +197,5 @@ To see it all working, run the [sample projects](https://github.com/aoneahsan/na
 ---
 
 <div className="nu-author-card">
-Built and maintained by the Native Update team. Questions? <a href="https://nativeupdate.aoneahsan.com/contact">Contact us</a>.
+Built and maintained by the Native Update team. Questions? <a href="https://nativeupdate.com/contact">Contact us</a>.
 </div>

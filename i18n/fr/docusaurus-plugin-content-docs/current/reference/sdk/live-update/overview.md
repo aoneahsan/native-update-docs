@@ -69,7 +69,7 @@ Un bundle local passe par des états décrits dans les [énumérations](./enums.
 
 ## Coût
 
-Le package npm peut être utilisé dans vos applications sous la [licence Native Update](/about). Côté serveur, vous pouvez choisir le [service hébergé](https://nativeupdate.aoneahsan.com), dont les offres figurent sur la page des tarifs, ou un [serveur personnel](/backend/api-contract) implémentant le contrat HTTP. Le SDK n’envoie pas de télémétrie à un tiers.
+Le package npm peut être utilisé dans vos applications sous la [licence Native Update](/about). Côté serveur, vous pouvez choisir le [service hébergé](https://nativeupdate.com), dont les offres figurent sur la page des tarifs, ou un [serveur personnel](/backend/api-contract) implémentant le contrat HTTP. Le SDK n’envoie pas de télémétrie à un tiers.
 
 ## Questions fréquentes
 
@@ -98,5 +98,5 @@ Le SDK n’impose aucune liste. `production`, `staging`, `beta` et `dev` sont de
 Pour les essais, réglez `allowEmulator: true` dans la [configuration](./config.md). La valeur initiale est `false`.
 
 <div className="nu-author-card">
-Référence de l’équipe Native Update. Les types sont définis dans <code>src/definitions.ts</code>. Une divergence ? <a href="https://nativeupdate.aoneahsan.com/contact">Écrivez-nous</a>.
+Référence de l’équipe Native Update. Les types sont définis dans <code>src/definitions.ts</code>. Une divergence ? <a href="https://nativeupdate.com/contact">Écrivez-nous</a>.
 </div>

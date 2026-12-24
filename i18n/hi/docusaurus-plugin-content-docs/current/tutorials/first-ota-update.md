@@ -10,7 +10,7 @@ last_update:
 
 # आपका पहला OTA अपडेट
 
-इस गाइड में एक वेब बदलाव OTA से टेस्ट बिल्ड तक पहुँचता है। आपको चलता हुआ Capacitor 9 ऐप, Android या iOS टेस्ट डिवाइस और [होस्टेड Native Update सेवा](https://nativeupdate.aoneahsan.com) का खाता चाहिए। अपडेट सर्वर HTTPS पर हो। पूरी प्रक्रिया उपयोगकर्ताओं तक पहुँचाने से पहले टेस्ट चैनल पर जाँचें।
+इस गाइड में एक वेब बदलाव OTA से टेस्ट बिल्ड तक पहुँचता है। आपको चलता हुआ Capacitor 9 ऐप, Android या iOS टेस्ट डिवाइस और [होस्टेड Native Update सेवा](https://nativeupdate.com) का खाता चाहिए। अपडेट सर्वर HTTPS पर हो। पूरी प्रक्रिया उपयोगकर्ताओं तक पहुँचाने से पहले टेस्ट चैनल पर जाँचें।
 
 ## 1. ऐप और हस्ताक्षर कुंजी तैयार करें
 
@@ -38,7 +38,7 @@ import { NativeUpdate, ChecksumAlgorithm } from 'native-update';
 
 await NativeUpdate.initialize({
   appId: '550e8400-e29b-41d4-a716-446655440000', // hosted dashboard app_id
-  serverUrl: 'https://nativeupdatebe.aoneahsan.com/api',
+  serverUrl: 'https://api.nativeupdate.com/api',
   apiKey: import.meta.env.VITE_NATIVE_UPDATE_API_KEY,
   channel: 'test',
   publicKey: import.meta.env.VITE_NATIVE_UPDATE_PUBLIC_KEY,

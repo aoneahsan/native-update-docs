@@ -12,7 +12,7 @@ last_update:
 
 Dashboard کے کام — ایپ بنانا اور ترتیب دینا، API keys بنانا اور بدلنا، signing key سنبھالنا، بنڈل اپ لوڈ یا شائع کرنا، دوسرے چینل میں منتقل کرنا، rollout بدلنا اور keystore backup — HTTP API سے بھی ہو سکتے ہیں۔ اس سے CI، script یا AI agent کے ذریعے ایپ کا پورا سلسلہ چلائیں۔
 
-**بنیادی URL:** `https://nativeupdatebe.aoneahsan.com/api/public/v1`
+**بنیادی URL:** `https://api.nativeupdate.com/api/public/v1`
 
 ## Access tokens اور app API keys
 
@@ -54,7 +54,7 @@ Token صرف منتخب ایپس تک پہنچتا ہے۔ **All apps** والا 
 
 ```bash
 curl -H "Authorization: Bearer $NATIVE_UPDATE_TOKEN" \
-  https://nativeupdatebe.aoneahsan.com/api/public/v1/token
+  https://api.nativeupdate.com/api/public/v1/token
 ```
 
 محدود token سے نئی ایپ بنائیں تو وہ **خود اس کے دائرے میں شامل** ہوتی ہے؛ dashboard سے الگ اجازت نہیں دینی پڑتی۔
@@ -105,6 +105,6 @@ Scripts میں `code` پڑھیں؛ انسان کو `message` دکھائیں، ک
 
 - [Endpoints](/public-api/endpoints) — ہر route اور curl مثالیں
 - [قطار میں چلنے والے کام](/public-api/async-jobs) — اپ لوڈ پر 202 کیوں آتا ہے اور جاب مکمل ہونے کی خبر کیسے ملتی ہے
-- [OpenAPI spec](https://nativeupdate-docs.aoneahsan.com/openapi/public-api.json) — machine-readable؛ backend اپنے routes سے بنا document [`openapi.json`](https://nativeupdatebe.aoneahsan.com/api/public/v1/openapi.json) پر بھی دیتا ہے
+- [OpenAPI spec](https://docs.nativeupdate.com/openapi/public-api.json) — machine-readable؛ backend اپنے routes سے بنا document [`openapi.json`](https://api.nativeupdate.com/api/public/v1/openapi.json) پر بھی دیتا ہے
 - [Developers](/developers) — access tokens، MCP کے ذریعے AI apps، webhooks اور two-step sign-in
 - [AI integration guide](/ai-integration) — coding agents کے لیے مختصر حوالہ

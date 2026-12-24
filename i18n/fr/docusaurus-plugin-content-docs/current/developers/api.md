@@ -11,11 +11,11 @@ last_update:
 
 # L’API publique de gestion
 
-**L’API à `https://nativeupdatebe.aoneahsan.com/api/public/v1` permet de gérer vos propres applications comme dans le tableau de bord** : création et modification d’applications, téléversement de bundles, publication, promotion et déploiement progressif des versions, création et restriction des clés d’application, gestion de la clé de signature et sauvegarde d’un keystore. Chaque appel fournit un [jeton d’accès](/developers/access-tokens) :
+**L’API à `https://api.nativeupdate.com/api/public/v1` permet de gérer vos propres applications comme dans le tableau de bord** : création et modification d’applications, téléversement de bundles, publication, promotion et déploiement progressif des versions, création et restriction des clés d’application, gestion de la clé de signature et sauvegarde d’un keystore. Chaque appel fournit un [jeton d’accès](/developers/access-tokens) :
 
 ```bash
 curl -H "Authorization: Bearer $NATIVE_UPDATE_TOKEN" \
-  "https://nativeupdatebe.aoneahsan.com/api/public/v1/apps?per_page=50"
+  "https://api.nativeupdate.com/api/public/v1/apps?per_page=50"
 ```
 
 Le guide complet se trouve déjà dans la rubrique API publique :
@@ -28,8 +28,8 @@ Le guide complet se trouve déjà dans la rubrique API publique :
 
 Le serveur produit un document OpenAPI 3.1 à partir de ses routes. Un test de contrat fait échouer la compilation serveur si une route et le document divergent. Le document est public ; aucun jeton n’est nécessaire :
 
-- [`openapi.json`](https://nativeupdatebe.aoneahsan.com/api/public/v1/openapi.json) : à fournir à un générateur de client, Postman ou un agent de programmation IA.
-- [`openapi.md`](https://nativeupdatebe.aoneahsan.com/api/public/v1/openapi.md) : les mêmes opérations en Markdown, pour la lecture ou l’insertion dans une demande.
+- [`openapi.json`](https://api.nativeupdate.com/api/public/v1/openapi.json) : à fournir à un générateur de client, Postman ou un agent de programmation IA.
+- [`openapi.md`](https://api.nativeupdate.com/api/public/v1/openapi.md) : les mêmes opérations en Markdown, pour la lecture ou l’insertion dans une demande.
 
 Chaque opération de suppression nomme l’autorisation facultative nécessaire. Un script peut ainsi savoir à l’avance si l’appel renverra `403 TOKEN_PERMISSION_DENIED`.
 

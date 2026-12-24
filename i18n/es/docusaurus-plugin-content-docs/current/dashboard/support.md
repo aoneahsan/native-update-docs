@@ -10,12 +10,12 @@ last_update:
 
 # Licencia de apoyo a Native Update
 
-Si Native Update le ha evitado una o dos revisiones de tienda, puede comprar una licencia de apoyo en [nativeupdate.aoneahsan.com/support](https://nativeupdate.aoneahsan.com/support).
+Si Native Update le ha evitado una o dos revisiones de tienda, puede comprar una licencia de apoyo en [nativeupdate.com/support](https://nativeupdate.com/support).
 
 - **Una vez o cada mes:** elige la frecuencia que prefiera.
 - **Usted elige el importe:** selecciona una cantidad sugerida o indica otra a partir de 1 USD.
 - **No necesita cuenta:** cualquiera puede comprarla, haya iniciado sesión o no.
-- **Incluye una clave de licencia:** Polar la envía por correo después del pago. La licencia no cambia su plan; los planes están en la [página de precios](https://nativeupdate.aoneahsan.com/pricing).
+- **Incluye una clave de licencia:** Polar la envía por correo después del pago. La licencia no cambia su plan; los planes están en la [página de precios](https://nativeupdate.com/pricing).
 
 Polar gestiona el pago y emite la clave de licencia. El importe elegido abre su página de pago, donde todavía puede modificarlo antes de pagar.
 

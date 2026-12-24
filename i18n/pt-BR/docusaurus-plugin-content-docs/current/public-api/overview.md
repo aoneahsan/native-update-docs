@@ -12,7 +12,7 @@ last_update:
 
 Tudo o que o painel faz — criar e configurar apps, emitir e girar chaves de API, gerenciar chaves de assinatura, enviar e publicar pacotes, promovê-los entre canais, ajustar a distribuição e fazer backup de keystore — também está disponível por HTTP. Use a API para gerenciar todo o ciclo de um app pelo CI, por um script ou por um agente de IA.
 
-**URL base:** `https://nativeupdatebe.aoneahsan.com/api/public/v1`
+**URL base:** `https://api.nativeupdate.com/api/public/v1`
 
 ## Tokens de acesso e chaves de API do app
 
@@ -54,7 +54,7 @@ Qualquer recurso fora do alcance — app de outra pessoa, seu app não marcado o
 
 ```bash
 curl -H "Authorization: Bearer $NATIVE_UPDATE_TOKEN" \
-  https://nativeupdatebe.aoneahsan.com/api/public/v1/token
+  https://api.nativeupdate.com/api/public/v1/token
 ```
 
 Um app criado por um token restrito a apps específicos é **vinculado automaticamente** ao token. Assim, o token usado no provisionamento pode gerenciá-lo imediatamente, sem conceder acesso pelo painel.
@@ -105,6 +105,6 @@ Ultrapassar um limite retorna **429** com o cabeçalho `Retry-After`.
 
 - [Endpoints](/public-api/endpoints) — todas as rotas, com exemplos curl.
 - [Trabalhos em fila](/public-api/async-jobs) — por que envios retornam 202 e como saber quando o trabalho termina.
-- [Especificação OpenAPI](https://nativeupdate-docs.aoneahsan.com/openapi/public-api.json) — legível por máquina; o backend também disponibiliza o documento gerado a partir das próprias rotas em [`openapi.json`](https://nativeupdatebe.aoneahsan.com/api/public/v1/openapi.json).
+- [Especificação OpenAPI](https://docs.nativeupdate.com/openapi/public-api.json) — legível por máquina; o backend também disponibiliza o documento gerado a partir das próprias rotas em [`openapi.json`](https://api.nativeupdate.com/api/public/v1/openapi.json).
 - [Desenvolvedores](/developers) — tokens de acesso, apps de IA via MCP, webhooks e verificação em duas etapas.
 - [Guia de integração com IA](/ai-integration) — referência resumida para agentes de programação.

@@ -38,7 +38,7 @@ Si vous utilisiez surtout les statistiques ou les canaux de déploiement de Code
 
 Choisissez un backend `native-update` ; le [contrat du backend](/backend/overview) décrit les exigences.
 
-Le service hébergé sur [nativeupdate.aoneahsan.com](https://nativeupdate.aoneahsan.com) se rapproche le plus de CodePush en tant que service. Il propose une offre gratuite et des offres payantes, sans serveur à gérer de votre côté.
+Le service hébergé sur [nativeupdate.com](https://nativeupdate.com) se rapproche le plus de CodePush en tant que service. Il propose une offre gratuite et des offres payantes, sans serveur à gérer de votre côté.
 
 Vous pouvez aussi exploiter un serveur qui respecte le [contrat API](/backend/api-contract) si vous voulez contrôler vos données.
 

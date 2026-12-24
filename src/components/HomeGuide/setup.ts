@@ -74,7 +74,7 @@ export function firstRelease(): Step[] {
 export function settings(): Setting[] {
   return [
     { key: 'appId', body: translate({id: 'home.config.appId', message: 'The app id the dashboard issued for this app. It must belong to the same app as the API key, or the check returns nothing.'}) },
-    { key: 'serverUrl', body: translate({id: 'home.config.serverUrl', message: 'The address of your update server. For the hosted service it is https://nativeupdatebe.aoneahsan.com/api, and the package adds /v1/updates/check itself. Choose it here: setUpdateUrl() is deprecated and does nothing.'}) },
+    { key: 'serverUrl', body: translate({id: 'home.config.serverUrl', message: 'The address of your update server. For the hosted service it is https://api.nativeupdate.com/api, and the package adds /v1/updates/check itself. Choose it here: setUpdateUrl() is deprecated and does nothing.'}) },
     { key: 'apiKey', body: translate({id: 'home.config.apiKey', message: 'The app’s API key from the dashboard. Devices send it with every check. It is a different thing from the access token the CLI uses to publish.'}) },
     { key: 'channel', body: translate({id: 'home.config.channel', message: 'The one channel this device checks, such as production or staging. Point a tester’s build at staging and it gets releases first.'}) },
     { key: 'autoUpdate', body: translate({id: 'home.config.autoUpdate', message: 'A legacy option kept in the settings shape, false by default. On Android and iOS, sync() only checks, so install with downloadUpdate() and then applyUpdate() at a moment your code chooses.'}) },

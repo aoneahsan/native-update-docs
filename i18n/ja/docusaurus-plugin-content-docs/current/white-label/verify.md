@@ -10,7 +10,7 @@ last_update:
 
 # ホワイトラベルライセンスを確認する
 
-[確認ページ](https://nativeupdate.aoneahsan.com/verify-license)にライセンスキーまたはドメインを入力してください。当社のライセンスサービスが照合します。
+[確認ページ](https://nativeupdate.com/verify-license)にライセンスキーまたはドメインを入力してください。当社のライセンスサービスが照合します。
 
 ## ライセンスファイル
 
@@ -28,7 +28,7 @@ JSONにはライセンスが記載されているため、ドメインから照�
   "publicKey": "NATIVEUPDATE-WL-…",
   "client": "Your company",
   "domain": "updates.your-company.com",
-  "verifyUrl": "https://nativeupdate.aoneahsan.com/verify-license?key=NATIVEUPDATE-WL-…",
+  "verifyUrl": "https://nativeupdate.com/verify-license?key=NATIVEUPDATE-WL-…",
   "issuedAt": "…"
 }
 ```

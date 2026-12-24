@@ -203,5 +203,5 @@ liveUpdate: {
 ---
 
 <div className="nu-author-card">
-Native Update チームのリファレンスです。プラグインリポジトリの <code>src/definitions.ts</code> が型の根拠です。食い違いを見つけた場合は <a href="https://nativeupdate.aoneahsan.com/contact">お知らせください</a>。
+Native Update チームのリファレンスです。プラグインリポジトリの <code>src/definitions.ts</code> が型の根拠です。食い違いを見つけた場合は <a href="https://nativeupdate.com/contact">お知らせください</a>。
 </div>

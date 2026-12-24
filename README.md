@@ -2,10 +2,10 @@
 
 Public documentation site for the [`native-update`](https://www.npmjs.com/package/native-update) Capacitor plugin.
 
-- **Live site**: https://nativeupdate-docs.aoneahsan.com (canonical docs for the plugin)
+- **Live site**: https://docs.nativeupdate.com (canonical docs for the plugin)
 - **Docs source**: this repo
 - **Plugin source (private)**: separate repo
-- **Marketing site + dashboard**: https://nativeupdate.aoneahsan.com
+- **Marketing site + dashboard**: https://nativeupdate.com
 - **Maintained by**: the Native Update team
 
 Built with [Docusaurus 3](https://docusaurus.io/). Deploys are manual: the locally built site is published to the `gh-pages` branch, which GitHub Pages serves (steps in `DEPLOY.md`).
@@ -76,4 +76,4 @@ All planned content batches are complete; the site is the **canonical documentat
 
 ## License
 
-Native Update is not open source. From 4.1.2 the `native-update` package ships under the proprietary Native Update License (in the package as `LICENSE`); earlier versions keep the license they were published with. Use of the hosted service is governed by its [Terms of Service](https://nativeupdate.aoneahsan.com/terms). Built and maintained by the Native Update team.
+Native Update is not open source. From 4.1.2 the `native-update` package ships under the proprietary Native Update License (in the package as `LICENSE`); earlier versions keep the license they were published with. Use of the hosted service is governed by its [Terms of Service](https://nativeupdate.com/terms). Built and maintained by the Native Update team.

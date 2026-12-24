@@ -149,5 +149,5 @@ Confira o tamanho da versão instalada na compilação de produção do aplicati
 ---
 
 <div className="nu-author-card">
-Mantido pela equipe do Native Update. Encontrou um defeito ou uma etapa pouco clara? <a href="https://nativeupdate.aoneahsan.com/contact">Avise-nos</a>.
+Mantido pela equipe do Native Update. Encontrou um defeito ou uma etapa pouco clara? <a href="https://nativeupdate.com/contact">Avise-nos</a>.
 </div>

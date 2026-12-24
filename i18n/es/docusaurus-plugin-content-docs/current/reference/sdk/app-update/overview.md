@@ -123,5 +123,5 @@ No. App Update y App Review son funciones independientes. Consulte [App Review](
 ---
 
 <div className="nu-author-card">
-Referencia del equipo de Native Update. Fuente: <code>src/definitions.ts</code> del plugin. ¿Encuentra alguna discrepancia? <a href="https://nativeupdate.aoneahsan.com/contact">Escríbanos</a>.
+Referencia del equipo de Native Update. Fuente: <code>src/definitions.ts</code> del plugin. ¿Encuentra alguna discrepancia? <a href="https://nativeupdate.com/contact">Escríbanos</a>.
 </div>

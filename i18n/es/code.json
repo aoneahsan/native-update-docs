@@ -1018,7 +1018,7 @@
     "message": "El id que el panel asignó a esta aplicación. Tiene que pertenecer a la misma aplicación que la clave de API; si no, la consulta no devuelve nada."
   },
   "home.config.serverUrl": {
-    "message": "La dirección de su servidor de actualizaciones. Para el servicio alojado es https://nativeupdatebe.aoneahsan.com/api, y el paquete añade /v1/updates/check por su cuenta. Elíjala aquí: setUpdateUrl() está obsoleto y no hace nada."
+    "message": "La dirección de su servidor de actualizaciones. Para el servicio alojado es https://api.nativeupdate.com/api, y el paquete añade /v1/updates/check por su cuenta. Elíjala aquí: setUpdateUrl() está obsoleto y no hace nada."
   },
   "home.config.apiKey": {
     "message": "La clave de API de la aplicación, del panel. Los dispositivos la envían en cada consulta. No es lo mismo que el token de acceso que usa la CLI para publicar."

@@ -74,7 +74,7 @@ appId: '550e8400-e29b-41d4-a716-446655440000'
 اپ ڈیٹ سرور کا HTTPS origin۔ آغاز پر **سادہ HTTP مسترد** ہوتا ہے؛ development میں بھی HTTPS رکھیں۔ آخر میں slash اختیاری ہے۔ پلگ اِن خود `/v1/updates/check` جوڑتا ہے، اس لیے ہوسٹڈ بیک اینڈ کی قدر یہ ہے:
 
 ```typescript
-serverUrl: 'https://nativeupdatebe.aoneahsan.com/api'
+serverUrl: 'https://api.nativeupdate.com/api'
 ```
 
 ---

@@ -81,7 +81,7 @@ stateDiagram-v2
 
 SDK 端无使用费：按照 [Native Update 许可证](/about)，您可以在自己开发的应用中免费使用 npm 包。服务器端有两种选择：
 
-- **使用托管的 [Native Update 服务](https://nativeupdate.aoneahsan.com)**：Free 套餐适合小型应用；付费套餐见其价格页面。
+- **使用托管的 [Native Update 服务](https://nativeupdate.com)**：Free 套餐适合小型应用；付费套餐见其价格页面。
 - **运行自己的服务器**：实现 [API 契约](/backend/api-contract)即可。
 
 SDK 不包含向第三方发送数据的遥测钩子。
@@ -115,5 +115,5 @@ SDK 不强制限定渠道名称。常见名称有 `production`、`staging`、`be
 ---
 
 <div className="nu-author-card">
-参考文档由 Native Update 团队编写。权威来源为插件仓库的 <code>src/definitions.ts</code>。发现不一致？<a href="https://nativeupdate.aoneahsan.com/contact">请告诉我们</a>。
+参考文档由 Native Update 团队编写。权威来源为插件仓库的 <code>src/definitions.ts</code>。发现不一致？<a href="https://nativeupdate.com/contact">请告诉我们</a>。
 </div>

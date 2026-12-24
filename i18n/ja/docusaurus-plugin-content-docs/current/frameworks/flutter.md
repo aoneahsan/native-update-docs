@@ -37,7 +37,7 @@ Androidアプリの`minSdk`を26以上に設定してください。INTERNET権�
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await NativeUpdate.init(const NativeUpdateConfig(
-    serverUrl: 'https://nativeupdatebe.aoneahsan.com/api',
+    serverUrl: 'https://api.nativeupdate.com/api',
     apiKey: String.fromEnvironment('NU_API_KEY'),       // the app's nu_app_ key
     publicKey: String.fromEnvironment('NU_PUBLIC_KEY'), // verifies every bundle
   ));
@@ -93,7 +93,7 @@ Playではアプリがコードをダウンロードすることを認めてい�
 2. `android/app/src/main/AndroidManifest.xml`の`<application>`内に設定を置きます。
 
    ```xml
-   <meta-data android:name="com.aoneahsan.native_update.SERVER_URL" android:value="https://nativeupdatebe.aoneahsan.com/api" />
+   <meta-data android:name="com.aoneahsan.native_update.SERVER_URL" android:value="https://api.nativeupdate.com/api" />
    <meta-data android:name="com.aoneahsan.native_update.API_KEY" android:value="nu_app_..." />
    <meta-data android:name="com.aoneahsan.native_update.PUBLIC_KEY" android:value="MIIC..." />
    <meta-data android:name="com.aoneahsan.native_update.CODE_UPDATES" android:value="true" />

@@ -10,7 +10,7 @@ last_update:
 
 # Contenu d’une licence en marque blanche
 
-La licence couvre les groupes que vous choisissez sur la [page des tarifs](https://nativeupdate.aoneahsan.com/white-label/pricing). Deux groupes sont proposés actuellement.
+La licence couvre les groupes que vous choisissez sur la [page des tarifs](https://nativeupdate.com/white-label/pricing). Deux groupes sont proposés actuellement.
 
 ## Tableau de bord et serveur de mises à jour
 
@@ -52,6 +52,6 @@ Les mises à jour en direct transportent les changements de la couche web ; le
 
 ## Ce qui n’est pas inclus
 
-- Le code source : il n’est fourni qu’avec le [rachat](https://nativeupdate.aoneahsan.com/white-label/buyout).
-- Les modifications réservées à votre activité : il s’agit d’un [travail sur mesure](https://nativeupdate.aoneahsan.com/white-label/custom-work), facturé sur devis.
+- Le code source : il n’est fourni qu’avec le [rachat](https://nativeupdate.com/white-label/buyout).
+- Les modifications réservées à votre activité : il s’agit d’un [travail sur mesure](https://nativeupdate.com/white-label/custom-work), facturé sur devis.
 - Les coûts que vous choisissez vous-même, comme votre domaine ou des services payants que vous ajoutez.

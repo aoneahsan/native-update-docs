@@ -11,11 +11,11 @@ last_update:
 
 # 公開管理API
 
-**`https://nativeupdatebe.aoneahsan.com/api/public/v1`のAPIでは、自分のアプリに対してダッシュボードと同じ操作ができます。** アプリの作成と編集、バンドルのアップロード、ビルドの公開・昇格・段階的配信、アプリキーの作成と制限、署名キーの管理、キーストアのバックアップに対応します。呼び出しごとに[アクセストークン](/developers/access-tokens)を送ります。
+**`https://api.nativeupdate.com/api/public/v1`のAPIでは、自分のアプリに対してダッシュボードと同じ操作ができます。** アプリの作成と編集、バンドルのアップロード、ビルドの公開・昇格・段階的配信、アプリキーの作成と制限、署名キーの管理、キーストアのバックアップに対応します。呼び出しごとに[アクセストークン](/developers/access-tokens)を送ります。
 
 ```bash
 curl -H "Authorization: Bearer $NATIVE_UPDATE_TOKEN" \
-  "https://nativeupdatebe.aoneahsan.com/api/public/v1/apps?per_page=50"
+  "https://api.nativeupdate.com/api/public/v1/apps?per_page=50"
 ```
 
 詳しい説明は公開APIの節にあるため、ここでは繰り返しません。
@@ -28,8 +28,8 @@ curl -H "Authorization: Bearer $NATIVE_UPDATE_TOKEN" \
 
 バックエンドは自身のルート一覧からOpenAPI 3.1文書を生成します。ルートと文書が一致しない場合、契約テストによってバックエンドのビルドが失敗します。文書は公開されており、トークンは不要です。
 
-- [`openapi.json`](https://nativeupdatebe.aoneahsan.com/api/public/v1/openapi.json)：クライアント生成ツール、Postman、AIコーディングエージェントで利用できます。
-- [`openapi.md`](https://nativeupdatebe.aoneahsan.com/api/public/v1/openapi.md)：同じ操作をMarkdownで読み、プロンプトに貼り付けられます。
+- [`openapi.json`](https://api.nativeupdate.com/api/public/v1/openapi.json)：クライアント生成ツール、Postman、AIコーディングエージェントで利用できます。
+- [`openapi.md`](https://api.nativeupdate.com/api/public/v1/openapi.md)：同じ操作をMarkdownで読み、プロンプトに貼り付けられます。
 
 削除操作ごとに必要な任意付与の権限が記載されています。スクリプトから呼び出す前に、`403 TOKEN_PERMISSION_DENIED`になるかどうか確認できます。
 

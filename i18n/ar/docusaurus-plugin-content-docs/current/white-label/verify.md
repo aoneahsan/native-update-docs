@@ -10,7 +10,7 @@ last_update:
 
 # التحقق من ترخيص العلامة التجارية الخاصة
 
-أدخل مفتاح الترخيص أو النطاق في [صفحة التحقق](https://nativeupdate.aoneahsan.com/verify-license). تتولى خدمة التراخيص لدينا عملية التحقق.
+أدخل مفتاح الترخيص أو النطاق في [صفحة التحقق](https://nativeupdate.com/verify-license). تتولى خدمة التراخيص لدينا عملية التحقق.
 
 ## ملف الترخيص
 
@@ -28,7 +28,7 @@ last_update:
   "publicKey": "NATIVEUPDATE-WL-…",
   "client": "Your company",
   "domain": "updates.your-company.com",
-  "verifyUrl": "https://nativeupdate.aoneahsan.com/verify-license?key=NATIVEUPDATE-WL-…",
+  "verifyUrl": "https://nativeupdate.com/verify-license?key=NATIVEUPDATE-WL-…",
   "issuedAt": "…"
 }
 ```

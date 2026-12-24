@@ -360,7 +360,7 @@ ESM उपभोक्ताओं का runtime व्यवहार नह�
 
 ### जोड़ा
 
-- **Public Management API पर पूरा app lifecycle।** `/api/public/v1` अब builds के साथ **apps** बनाता, बदलता और मिटाता है; app की **API keys** सूचीबद्ध, बनाता, rotate, reveal, restrict, revoke, deprecate और delete करता है। Secret केवल create/rotate/reveal पर दिखता है। **Signing key** की सार्वजनिक कुंजी और fingerprint दिखती है, और कुंजी create तथा rotate की जा सकती है; private key सर्वर से बाहर नहीं जाती। अधिकतम 10 MB का निजी **keystore backup** `.zip` अपलोड और डाउनलोड होता है; वह private visibility में रहता है और केवल API से stream होता है, public URL से नहीं। CI या agent अब dashboard के बिना app शुरू से चला सकता है। Machine-readable spec <https://nativeupdate-docs.aoneahsan.com/openapi/public-api.json> v1.1.0 है; `/raw/manifest.json` में indexed `/raw/*.md` Markdown mirror से frontmatter हटा है।
+- **Public Management API पर पूरा app lifecycle।** `/api/public/v1` अब builds के साथ **apps** बनाता, बदलता और मिटाता है; app की **API keys** सूचीबद्ध, बनाता, rotate, reveal, restrict, revoke, deprecate और delete करता है। Secret केवल create/rotate/reveal पर दिखता है। **Signing key** की सार्वजनिक कुंजी और fingerprint दिखती है, और कुंजी create तथा rotate की जा सकती है; private key सर्वर से बाहर नहीं जाती। अधिकतम 10 MB का निजी **keystore backup** `.zip` अपलोड और डाउनलोड होता है; वह private visibility में रहता है और केवल API से stream होता है, public URL से नहीं। CI या agent अब dashboard के बिना app शुरू से चला सकता है। Machine-readable spec <https://docs.nativeupdate.com/openapi/public-api.json> v1.1.0 है; `/raw/manifest.json` में indexed `/raw/*.md` Markdown mirror से frontmatter हटा है।
 - **`all_apps` token scope।** Access token अब आपकी मौजूदा और भविष्य की **सभी apps** कवर कर सकता है, केवल चुनी हुई सूची नहीं। विशिष्ट apps के token से नई app बनाने पर वह अपने आप उसमें जुड़ती है। `GET /token` में `all_apps` आता है।
 - **दो नई opt-in delete permissions।** `builds.delete` के साथ `apps.delete` और `keys.delete`, दोनों आरंभ में बंद। अनुमति बिना app/key मिटाने पर `403 TOKEN_PERMISSION_DENIED` आता है। Access tokens स्वयं केवल dashboard में बनते/बदलते/मिटते हैं।
 - **Build controls:** अपलोड और edit में `mandatory`; upload job पूरा होने से पहले build को `active` करने से रोकने वाला `BUILD_NOT_READY`; `enabled` से rollout pause/resume, साथ में प्रतिशत (`0` रोकता है)।
@@ -384,7 +384,7 @@ ESM उपभोक्ताओं का runtime व्यवहार नह�
 
 ### जोड़ा
 
-- **Public Management API:** dashboard के काम—apps सूची, bundle अपलोड, publish, channel promotion, rollout adjustment और deletion—अब CI, scripts और agents के लिए `https://nativeupdatebe.aoneahsan.com/api/public/v1` पर HTTP API में हैं। Spec: <https://nativeupdate-docs.aoneahsan.com/openapi/public-api.json>।
+- **Public Management API:** dashboard के काम—apps सूची, bundle अपलोड, publish, channel promotion, rollout adjustment और deletion—अब CI, scripts और agents के लिए `https://api.nativeupdate.com/api/public/v1` पर HTTP API में हैं। Spec: <https://docs.nativeupdate.com/openapi/public-api.json>।
 - **Access tokens:** dashboard के **Access Tokens** में बनने वाला नया user-level credential (`nu_pat_…`):
   - **App-scoped।** Token किन apps को संभाले, चुनें। Scope से बाहर 404 मिलता है, 403 नहीं, ताकि दूसरे लोगों की apps खोजी न जा सकें।
   - **अलग permissions।** हर token में read, upload, publish, promote और rollout का निहित `manage` है। `builds.delete` opt-in है और आरंभ में बंद; लीक हुआ CI token रिलीज़ भेज सकता है, इतिहास नहीं मिटा सकता।
@@ -424,7 +424,7 @@ ESM उपभोक्ताओं का runtime व्यवहार नह�
 
 ### बदलाव
 
-- npm का `repository` link private source repo की जगह सार्वजनिक दस्तावेज़ साइट `https://nativeupdate-docs.aoneahsan.com` पर गया; पहले npm पृष्ठ के सार्वजनिक उपयोगकर्ता को 404 मिलता था। केवल metadata बदला; plugin code, API और runtime नहीं।
+- npm का `repository` link private source repo की जगह सार्वजनिक दस्तावेज़ साइट `https://docs.nativeupdate.com` पर गया; पहले npm पृष्ठ के सार्वजनिक उपयोगकर्ता को 404 मिलता था। केवल metadata बदला; plugin code, API और runtime नहीं।
 
 ## [3.1.4] - 2026-07-14
 
@@ -450,9 +450,9 @@ ESM उपभोक्ताओं का runtime व्यवहार नह�
 
 ### बदलाव
 
-- आधिकारिक `serverUrl` हर जगह `https://nativeupdatebe.aoneahsan.com/api` है; plugin `/v1/updates/check` जोड़ता है। Website AI docs का गलत `…/api/updates` और MIGRATION.md का पुराना `api.nativeupdate.aoneahsan.com` सुधरा।
+- आधिकारिक `serverUrl` हर जगह `https://api.nativeupdate.com/api` है; plugin `/v1/updates/check` जोड़ता है। Website AI docs का गलत `…/api/updates` और MIGRATION.md का पुराना `api.nativeupdate.com` सुधरा।
 - **node-express example वास्तविक contract लागू करता है:** `X-API-Key` auth, सही field names, upload पर SHA-256 checksums और semver comparison। पहले काल्पनिक पुराना आकार था।
-- **आधिकारिक दस्तावेज़ [nativeupdate-docs.aoneahsan.com](https://nativeupdate-docs.aoneahsan.com) पर गए।** GitHub Pages का Docusaurus हर push पर CI से deploy होता है। README और package links वहीं जाते हैं; पुराने `nativeupdate.aoneahsan.com/docs/*` URL संबंधित पृष्ठ पर 301 देते हैं।
+- **आधिकारिक दस्तावेज़ [docs.nativeupdate.com](https://docs.nativeupdate.com) पर गए।** GitHub Pages का Docusaurus हर push पर CI से deploy होता है। README और package links वहीं जाते हैं; पुराने `nativeupdate.com/docs/*` URL संबंधित पृष्ठ पर 301 देते हैं।
 - **npm tarball छोटा हुआ।** `files[]` पूरे `docs/` की जगह चुने हुए `docs/CHANGELOG.md`, `docs/MIGRATION.md`, `docs/server-requirements.md`, `docs/KNOWN_LIMITATIONS.md` भेजता है: 321 की जगह 134 files; आंतरिक योजना npm पर नहीं जाती।
 - **दोहराए docs एक जगह आए और सुधरे।** Repo के quick start, feature, api/, getting-started/, guides/ और examples guides हटे; docs site मुख्य स्रोत है। रखे गए docs में वास्तविक nested `configure` config, `SyncResult.status`, `canRequestReview().canRequest`, event names, `/v1/updates/check` और backend host सुधरे।
 - **react-capacitor example** के `capacitor.config.ts` से निष्क्रिय keys और पुराना `analytics: { provider: 'firebase' }` हटे; Firebase SDK से v3.0.0 में हटा था।
@@ -461,7 +461,7 @@ ESM उपभोक्ताओं का runtime व्यवहार नह�
 
 ### सुधार
 
-- **npm README सही किया।** गलत “yarn workspace / workspace:*” और “Firebase backend समेत 3 examples” हटे (दो example apps, `portal:` protocol)। पुराना “What You Need to Build” हिस्सा वास्तविक “What Ships in This Package” से बदला; `startImmediateUpdate` की जगह `performImmediateUpdate`, live-update example में वास्तविक `SyncResult.status` + `getLatest()`, Capacitor 8.x और `nativeupdatebe.aoneahsan.com` सुधरे।
+- **npm README सही किया।** गलत “yarn workspace / workspace:*” और “Firebase backend समेत 3 examples” हटे (दो example apps, `portal:` protocol)। पुराना “What You Need to Build” हिस्सा वास्तविक “What Ships in This Package” से बदला; `startImmediateUpdate` की जगह `performImmediateUpdate`, live-update example में वास्तविक `SyncResult.status` + `getLatest()`, Capacitor 8.x और `api.nativeupdate.com` सुधरे।
 - **AI-INTEGRATION-GUIDE.md वास्तविक API के अनुरूप है:** `configure()` में nested `UpdateConfig`, `SyncResult.status` enum, `download({url, version, checksum})`, `canRequestReview().canRequest`, सही events और `/v1/updates/check` (काल्पनिक `GET /api/check` नहीं)। अस्तित्वहीन `bundle upload` command और पुराने `play:core` Gradle निर्देश हटे; plugin में Play App Update और Play Review पहले से हैं।
 - **Website docs viewer अब SPA shell को Markdown नहीं दिखाता।** Hosting rewrite missing file पर `200 text/html` देता था। Viewer HTML उत्तर अस्वीकार कर वास्तविक फ़ाइल पर जाता है; `/docs/AI-INTEGRATION-GUIDE` दिखता है और “View Raw Markdown” मौजूदा `.md` पर जाता है।
 
@@ -503,13 +503,13 @@ ESM उपभोक्ताओं का runtime व्यवहार नह�
 
 ### सुधार
 
-- Docs का पुराना दावा सुधरा: backend Laravel 13 है, 11 नहीं; tests PHPUnit हैं, Pest नहीं; आधिकारिक backend host `nativeupdatebe.aoneahsan.com` है।
+- Docs का पुराना दावा सुधरा: backend Laravel 13 है, 11 नहीं; tests PHPUnit हैं, Pest नहीं; आधिकारिक backend host `api.nativeupdate.com` है।
 
 ## [3.0.1] - 2026-05-11
 
 ### जोड़ा
 
-- **सार्वजनिक Docusaurus दस्तावेज़ साइट** marketing site के साथ आई। कुल 58 pages: SDK reference 23, CLI reference 9, Backend setup 5, Platform guides 3, Tutorials 2, How-to 6, Concepts 6, Getting Started 2, About और intro। पूरा Diátaxis ढाँचा। Sibling `native-update-docs/` repo से `docs.nativeupdate.aoneahsan.com` पर Firebase Hosting। खोज के लिए `robots.txt` में 30+ AI-bot allowlist, `llms.txt`, `llms-full.txt`, `humans.txt`, `.well-known/security.txt`, `sitemap-index.json`, `sitemap.xml`; हर पृष्ठ पर WebSite, SoftwareApplication और Organization के 3 JSON-LD blocks।
+- **सार्वजनिक Docusaurus दस्तावेज़ साइट** marketing site के साथ आई। कुल 58 pages: SDK reference 23, CLI reference 9, Backend setup 5, Platform guides 3, Tutorials 2, How-to 6, Concepts 6, Getting Started 2, About और intro। पूरा Diátaxis ढाँचा। Sibling `native-update-docs/` repo से `docs.nativeupdate.com` पर Firebase Hosting। खोज के लिए `robots.txt` में 30+ AI-bot allowlist, `llms.txt`, `llms-full.txt`, `humans.txt`, `.well-known/security.txt`, `sitemap-index.json`, `sitemap.xml`; हर पृष्ठ पर WebSite, SoftwareApplication और Organization के 3 JSON-LD blocks।
 - **`docs/security/PRE-LAUNCH-PENTEST-CHECKLIST.md`:** dependency hygiene, authentication, authorization, CORS/CSRF, bundle integrity, file safety, data handling, operational safety, mobile integration, 9 खास attack paths और अंतिम जाँच वाला 10-section DIY security checklist।
 - **`docs/PERFORMANCE.md` और `tools/bench/`:** SHA-256 checksum तथा RSA-SHA256 signature hot paths के Vitest microbench scaffold, calibration लक्ष्य और regression जाँच क्रम।
 - **CI example-bundle workflow:** `.github/workflows/example-bundle.yml` GitHub Release के साथ `example-apps/react-capacitor` का OTA bundle बनाता, हस्ताक्षरित करता और जोड़ता है; हर सप्ताह drift जाँच भी।

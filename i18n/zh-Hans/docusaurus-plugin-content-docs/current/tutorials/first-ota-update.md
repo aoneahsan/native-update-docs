@@ -10,7 +10,7 @@ last_update:
 
 # 完成首次 OTA 更新
 
-本教程将一项 Web 变更通过 OTA 发布到测试版本。您需要一个可运行的 Capacitor 9 应用、一台 Android 或 iOS 测试设备，以及[托管 Native Update 服务](https://nativeupdate.aoneahsan.com)的账户。更新服务器必须使用 HTTPS。首次操作应使用测试渠道，在向用户发布前验证完整流程。
+本教程将一项 Web 变更通过 OTA 发布到测试版本。您需要一个可运行的 Capacitor 9 应用、一台 Android 或 iOS 测试设备，以及[托管 Native Update 服务](https://nativeupdate.com)的账户。更新服务器必须使用 HTTPS。首次操作应使用测试渠道，在向用户发布前验证完整流程。
 
 ## 1. 准备应用和签名密钥
 
@@ -38,7 +38,7 @@ import { NativeUpdate, ChecksumAlgorithm } from 'native-update';
 
 await NativeUpdate.initialize({
   appId: '550e8400-e29b-41d4-a716-446655440000', // hosted dashboard app_id
-  serverUrl: 'https://nativeupdatebe.aoneahsan.com/api',
+  serverUrl: 'https://api.nativeupdate.com/api',
   apiKey: import.meta.env.VITE_NATIVE_UPDATE_API_KEY,
   channel: 'test',
   publicKey: import.meta.env.VITE_NATIVE_UPDATE_PUBLIC_KEY,

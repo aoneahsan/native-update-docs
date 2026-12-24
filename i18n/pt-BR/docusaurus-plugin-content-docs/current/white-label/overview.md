@@ -23,7 +23,7 @@ Você pode escolher entre dois caminhos:
 | Royalties | Nenhum | 7% da receita bruta, pagos trimestralmente enquanto houver receita |
 | Alterações exclusivas para você | Trabalho personalizado, orçado à parte | Trabalho personalizado, orçado à parte |
 
-Os preços, o desconto por conjunto e os planos de renovação estão na [página de preços white-label](https://nativeupdate.aoneahsan.com/white-label/pricing). Ela consulta nosso serviço de licenciamento e é a referência atual; não repetimos os valores nestas páginas.
+Os preços, o desconto por conjunto e os planos de renovação estão na [página de preços white-label](https://nativeupdate.com/white-label/pricing). Ela consulta nosso serviço de licenciamento e é a referência atual; não repetimos os valores nestas páginas.
 
 ## Nesta seção
 
@@ -33,4 +33,4 @@ Os preços, o desconto por conjunto e os planos de renovação estão na [págin
 - [Verificar uma licença](./verify.md): o arquivo servido por cada implantação e como consultá-lo.
 - [Perguntas frequentes](./faq.md): código-fonte, hospedagem, exclusividade e pagamento.
 
-O acordo completo está nos [Termos de Serviço](https://nativeupdate.aoneahsan.com/terms#white-label); a [página de condições da licença](https://nativeupdate.aoneahsan.com/white-label/license-terms) traz um resumo.
+O acordo completo está nos [Termos de Serviço](https://nativeupdate.com/terms#white-label); a [página de condições da licença](https://nativeupdate.com/white-label/license-terms) traz um resumo.

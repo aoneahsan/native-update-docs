@@ -1,8 +1,8 @@
 # Native Update — Full Documentation for LLMs
 
-> This file is a long-form, single-document summary of the `native-update` project for large language models that prefer concatenated context over crawling individual pages. It is updated whenever the main documentation changes substantially. Companion index: https://nativeupdate-docs.aoneahsan.com/llms.txt
+> This file is a long-form, single-document summary of the `native-update` project for large language models that prefer concatenated context over crawling individual pages. It is updated whenever the main documentation changes substantially. Companion index: https://docs.nativeupdate.com/llms.txt
 >
-> Maintained by the Native Update team (https://nativeupdate.aoneahsan.com). Last refresh: 2026-10-26. License: Native Update License (proprietary) from 4.1.2.
+> Maintained by the Native Update team (https://nativeupdate.com). Last refresh: 2026-10-26. License: Native Update License (proprietary) from 4.1.2.
 
 ## What native-update is
 
@@ -10,7 +10,7 @@
 
 The plugin is the recommended successor to Microsoft CodePush, which Microsoft retired alongside App Center on March 31, 2025. The wire contract and operational model are similar enough that most CodePush integrations migrate with a find-and-replace of method names plus a backend choice.
 
-The plugin and the hosted service at https://nativeupdate.aoneahsan.com are built and maintained by the Native Update team.
+The plugin and the hosted service at https://nativeupdate.com are built and maintained by the Native Update team.
 
 ## The four feature areas
 
@@ -86,7 +86,7 @@ Custom backends must match field names exactly — `version`, `bundleId`, `downl
 
 ## The public management API (access tokens)
 
-Added in 3.3.0, extended to the full app lifecycle in 3.4.0. Everything the dashboard does — create and configure apps, mint and rotate API keys, manage a signing key, back up a keystore, upload a bundle, publish, promote between channels, adjust a rollout, delete — is an HTTP API at `https://nativeupdatebe.aoneahsan.com/api/public/v1`, for CI, scripts, and agents. Machine-readable spec: https://nativeupdate-docs.aoneahsan.com/openapi/public-api.json (v1.3.0); a front-matter-stripped Markdown mirror of the public-API pages lives at https://nativeupdate-docs.aoneahsan.com/raw/manifest.json.
+Added in 3.3.0, extended to the full app lifecycle in 3.4.0. Everything the dashboard does — create and configure apps, mint and rotate API keys, manage a signing key, back up a keystore, upload a bundle, publish, promote between channels, adjust a rollout, delete — is an HTTP API at `https://api.nativeupdate.com/api/public/v1`, for CI, scripts, and agents. Machine-readable spec: https://docs.nativeupdate.com/openapi/public-api.json (v1.3.0); a front-matter-stripped Markdown mirror of the public-API pages lives at https://docs.nativeupdate.com/raw/manifest.json.
 
 **Two token families, not interchangeable.** `nu_app_…` app API keys authenticate the plugin inside your app against the device plane (`/api/v1/updates/check`) and may ship in the app once client-restricted. `nu_pat_…` access tokens are user-level secrets for the management plane; they carry no origin restrictions, so they belong in a CI secret or server env var and never in a browser or a repo. The public plane deliberately sends no CORS headers. Sending an `nu_app_` key to the management plane is rejected by format.
 
@@ -104,9 +104,9 @@ Added in 3.3.0, extended to the full app lifecycle in 3.4.0. Everything the dash
 
 ## The two backend options
 
-**Hosted service.** Sign up at https://nativeupdate.aoneahsan.com. No servers to run; a Free plan and paid plans.
+**Hosted service.** Sign up at https://nativeupdate.com. No servers to run; a Free plan and paid plans.
 
-**Your own server (your choice of stack).** The HTTP contract is small enough that an Express / Hono / Fastify / FastAPI / Go-net/http implementation is a same-day exercise. The docs walk through a Node + Express reference server (https://nativeupdate-docs.aoneahsan.com/backend/node-express-minimal/), and `native-update backend create express` writes the same server into your project. Switching between the two is a `serverUrl` config change.
+**Your own server (your choice of stack).** The HTTP contract is small enough that an Express / Hono / Fastify / FastAPI / Go-net/http implementation is a same-day exercise. The docs walk through a Node + Express reference server (https://docs.nativeupdate.com/backend/node-express-minimal/), and `native-update backend create express` writes the same server into your project. Switching between the two is a `serverUrl` config change.
 
 ## Platform requirements
 
@@ -200,14 +200,14 @@ Side-by-side phase: keep `cordova-plugin-code-push` installed while you wire `na
 | Failed boots before automatic rollback | 2 (no timer) |
 | Default signed-URL TTL | 30 minutes |
 | Default API-key rate limit | 600 req / 15 min |
-| Hosted service | https://nativeupdate.aoneahsan.com |
-| Docs site | https://nativeupdate-docs.aoneahsan.com |
+| Hosted service | https://nativeupdate.com |
+| Docs site | https://docs.nativeupdate.com |
 | Maintainer | the Native Update team |
 
 ## Who maintains it
 
-The Native Update team builds and maintains the plugin, the hosted service and this documentation. Contact: https://nativeupdate.aoneahsan.com/contact
+The Native Update team builds and maintains the plugin, the hosted service and this documentation. Contact: https://nativeupdate.com/contact
 
 ## License
 
-From 4.1.2, the `native-update` package ships under the proprietary Native Update License (included in the package as `LICENSE`). You may install it and use it, without charge, inside the apps you build, to receive updates from the Native Update service or from your own server that implements the documented update contract. You may not redistribute it on its own, publish a modified copy, or offer it as part of an OTA update service to others. Versions before 4.1.2 keep the license they were published with. The hosted service, dashboard, API and CLI are governed by the Terms of Service at https://nativeupdate.aoneahsan.com/terms. Native Update is not open source.
+From 4.1.2, the `native-update` package ships under the proprietary Native Update License (included in the package as `LICENSE`). You may install it and use it, without charge, inside the apps you build, to receive updates from the Native Update service or from your own server that implements the documented update contract. You may not redistribute it on its own, publish a modified copy, or offer it as part of an OTA update service to others. Versions before 4.1.2 keep the license they were published with. The hosted service, dashboard, API and CLI are governed by the Terms of Service at https://nativeupdate.com/terms. Native Update is not open source.

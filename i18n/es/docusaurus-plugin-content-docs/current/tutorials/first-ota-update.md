@@ -10,7 +10,7 @@ last_update:
 
 # Su primera actualización OTA
 
-Este tutorial publica un cambio web mediante OTA en una versión de prueba de la aplicación. Necesita una aplicación Capacitor 9 que funcione, un dispositivo Android o iOS de prueba y una cuenta en el [servicio alojado de Native Update](https://nativeupdate.aoneahsan.com). El servidor de actualizaciones debe usar HTTPS. Mantén esta primera prueba en un canal separado para comprobar todo el recorrido antes de publicarlo para los usuarios.
+Este tutorial publica un cambio web mediante OTA en una versión de prueba de la aplicación. Necesita una aplicación Capacitor 9 que funcione, un dispositivo Android o iOS de prueba y una cuenta en el [servicio alojado de Native Update](https://nativeupdate.com). El servidor de actualizaciones debe usar HTTPS. Mantén esta primera prueba en un canal separado para comprobar todo el recorrido antes de publicarlo para los usuarios.
 
 ## 1. Prepara la aplicación y la clave de firma
 
@@ -38,7 +38,7 @@ import { NativeUpdate, ChecksumAlgorithm } from 'native-update';
 
 await NativeUpdate.initialize({
   appId: '550e8400-e29b-41d4-a716-446655440000',
-  serverUrl: 'https://nativeupdatebe.aoneahsan.com/api',
+  serverUrl: 'https://api.nativeupdate.com/api',
   apiKey: import.meta.env.VITE_NATIVE_UPDATE_API_KEY,
   channel: 'test',
   publicKey: import.meta.env.VITE_NATIVE_UPDATE_PUBLIC_KEY,

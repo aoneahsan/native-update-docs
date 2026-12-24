@@ -33,7 +33,7 @@ The command always prompts for these four values — there is no non-interactive
 | Prompt | Type | Validation / default | Notes |
 |---|---|---|---|
 | **App ID** | text | Required, non-empty | Use the hosted app's `app_id` UUID from the dashboard, such as `550e8400-e29b-41d4-a716-446655440000`. Lands in `config.appId`. The CLI checks only that it is non-empty; an incorrect ID fails when the app checks for updates. |
-| **Update server URL** | text | Defaults to `https://nativeupdatebe.aoneahsan.com/api` | Lands in `config.serverUrl`. Use your own HTTPS backend if self-hosting. |
+| **Update server URL** | text | Defaults to `https://api.nativeupdate.com/api` | Lands in `config.serverUrl`. Use your own HTTPS backend if self-hosting. |
 | **App API key** | text | Required, non-empty | Lands in `config.apiKey`. Copy the app's key from the dashboard and restrict it to your client. |
 | **Default update channel** | select | `production` / `staging` / `development` | Lands in `config.channel`. The channel the device will sync against by default. |
 
@@ -70,7 +70,7 @@ A successful `init` run writes `native-update.config.js` like this (values subst
 ```js
 export default {
   appId: '550e8400-e29b-41d4-a716-446655440000',
-  serverUrl: 'https://nativeupdatebe.aoneahsan.com/api',
+  serverUrl: 'https://api.nativeupdate.com/api',
   apiKey: 'nu_app_example',
   channel: 'production',
 

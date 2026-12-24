@@ -30,7 +30,7 @@ Vérifiez les points dans cet ordre : une différence de canal ou d’identifi
    ```bash
    curl -H "X-API-Key: nu_app_…" -H "X-Device-ID: test" \
         -H "X-Current-Version: 1.0.0" -H "X-Platform: android" \
-        "https://nativeupdatebe.aoneahsan.com/api/v1/updates/check?channel=production"
+        "https://api.nativeupdate.com/api/v1/updates/check?channel=production"
    ```
 
    Une réponse `{"available": false}` signifie que le backend n’a rien de plus récent pour cette requête. Vérifiez d’abord le build publié.
@@ -107,7 +107,7 @@ Activez les journaux détaillés lors de l’initialisation :
 ```typescript
 await NativeUpdate.initialize({
   appId: '550e8400-e29b-41d4-a716-446655440000',
-  serverUrl: 'https://nativeupdatebe.aoneahsan.com/api',
+  serverUrl: 'https://api.nativeupdate.com/api',
   apiKey: 'nu_app_…',
   publicKey: '<votre clé publique PEM>',
   requireSignature: true,
@@ -132,4 +132,4 @@ console.log('security info:', await NativeUpdate.getSecurityInfo());
 
 ## Besoin d’aide ?
 
-Rassemblez la version du plugin, la plateforme et sa version système, l’état renvoyé par `sync()` et les éventuels événements `updateStateChanged`, puis contactez-nous depuis la [page de contact](https://nativeupdate.aoneahsan.com/contact).
+Rassemblez la version du plugin, la plateforme et sa version système, l’état renvoyé par `sync()` et les éventuels événements `updateStateChanged`, puis contactez-nous depuis la [page de contact](https://nativeupdate.com/contact).

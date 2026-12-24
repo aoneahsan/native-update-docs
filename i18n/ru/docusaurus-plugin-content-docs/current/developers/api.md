@@ -11,11 +11,11 @@ last_update:
 
 # Публичный API управления
 
-**API по адресу `https://nativeupdatebe.aoneahsan.com/api/public/v1` позволяет делать с вашими приложениями то же, что и панель управления:** создавать и изменять приложения, загружать пакеты, публиковать и продвигать сборки, задавать процент охвата, создавать и ограничивать ключи приложений, управлять ключом подписи и сохранять резервную копию хранилища ключей. Каждый запрос передаёт [токен доступа](/developers/access-tokens):
+**API по адресу `https://api.nativeupdate.com/api/public/v1` позволяет делать с вашими приложениями то же, что и панель управления:** создавать и изменять приложения, загружать пакеты, публиковать и продвигать сборки, задавать процент охвата, создавать и ограничивать ключи приложений, управлять ключом подписи и сохранять резервную копию хранилища ключей. Каждый запрос передаёт [токен доступа](/developers/access-tokens):
 
 ```bash
 curl -H "Authorization: Bearer $NATIVE_UPDATE_TOKEN" \
-  "https://nativeupdatebe.aoneahsan.com/api/public/v1/apps?per_page=50"
+  "https://api.nativeupdate.com/api/public/v1/apps?per_page=50"
 ```
 
 Подробное руководство находится в разделе «Публичный API»:
@@ -28,8 +28,8 @@ curl -H "Authorization: Bearer $NATIVE_UPDATE_TOKEN" \
 
 Сервер создаёт документ OpenAPI 3.1 из собственного списка маршрутов. Если маршрут и документ расходятся, проверка контракта останавливает сборку сервера. Документ открыт без токена:
 
-- [`openapi.json`](https://nativeupdatebe.aoneahsan.com/api/public/v1/openapi.json): для генератора клиента, Postman или помощника по программированию.
-- [`openapi.md`](https://nativeupdatebe.aoneahsan.com/api/public/v1/openapi.md): те же операции в Markdown для чтения или передачи в запросе к помощнику.
+- [`openapi.json`](https://api.nativeupdate.com/api/public/v1/openapi.json): для генератора клиента, Postman или помощника по программированию.
+- [`openapi.md`](https://api.nativeupdate.com/api/public/v1/openapi.md): те же операции в Markdown для чтения или передачи в запросе к помощнику.
 
 Для каждой операции удаления указано необходимое разрешение. Скрипт может заранее определить, не получит ли он ответ `403 TOKEN_PERMISSION_DENIED`.
 

@@ -10,7 +10,7 @@ last_update:
 
 # Vérifier une licence en marque blanche
 
-Saisissez une clé de licence ou un domaine sur la [page de vérification](https://nativeupdate.aoneahsan.com/verify-license). Le contrôle est effectué par notre service de licences.
+Saisissez une clé de licence ou un domaine sur la [page de vérification](https://nativeupdate.com/verify-license). Le contrôle est effectué par notre service de licences.
 
 ## Le fichier de licence
 
@@ -28,7 +28,7 @@ Le JSON identifie la licence et permet de la retrouver à partir du domaine :
   "publicKey": "NATIVEUPDATE-WL-…",
   "client": "Your company",
   "domain": "updates.your-company.com",
-  "verifyUrl": "https://nativeupdate.aoneahsan.com/verify-license?key=NATIVEUPDATE-WL-…",
+  "verifyUrl": "https://nativeupdate.com/verify-license?key=NATIVEUPDATE-WL-…",
   "issuedAt": "…"
 }
 ```

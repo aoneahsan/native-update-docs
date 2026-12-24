@@ -38,7 +38,7 @@ El token llega a las aplicaciones **de su propiedad**. Las aplicaciones en las q
 
 ```bash
 curl -H "Authorization: Bearer $NATIVE_UPDATE_TOKEN" \
-  https://nativeupdatebe.aoneahsan.com/api/public/v1/token
+  https://api.nativeupdate.com/api/public/v1/token
 ```
 
 Un token puede leer, crear y editar aplicaciones; subir, publicar, promover y desplegar gradualmente compilaciones; crear, rotar y restringir claves de aplicación; administrar claves de firma y guardar copias de un almacén de claves. Los tokens se crean, rotan y eliminan desde el panel. Ningún token puede crear otro.

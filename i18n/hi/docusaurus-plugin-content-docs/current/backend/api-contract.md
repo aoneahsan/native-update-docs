@@ -24,7 +24,7 @@ last_update:
 
 डिवाइस अपडेट सर्वर और बंडल डाउनलोड HTTPS पर रखें। SDK गैर-HTTPS अपडेट URL अस्वीकार करता है; CLI का स्थानीय निरीक्षण सर्वर v5 डिवाइस बैकएंड नहीं है।
 
-मूल URL `NativeUpdate.initialize()` में दिया `serverUrl` है। नीचे डिवाइस पथ उसी के सापेक्ष हैं। होस्टेड सेवा के लिए `https://nativeupdatebe.aoneahsan.com/api` लें; SDK `/v1/updates/check` जोड़ता है। अपना सर्वर Express उदाहरण की तरह `/api` बिना मूल पता ले सकता है।
+मूल URL `NativeUpdate.initialize()` में दिया `serverUrl` है। नीचे डिवाइस पथ उसी के सापेक्ष हैं। होस्टेड सेवा के लिए `https://api.nativeupdate.com/api` लें; SDK `/v1/updates/check` जोड़ता है। अपना सर्वर Express उदाहरण की तरह `/api` बिना मूल पता ले सकता है।
 
 अपडेट न होने पर भी सफल जवाब `200 OK` हो। SDK HTTP स्थिति से नहीं, बॉडी के `available` से “अपडेट नहीं” और “एंडपॉइंट खराब” अलग करता है। वास्तविक विफलताओं के लिए `4xx` और `5xx` रखें।
 

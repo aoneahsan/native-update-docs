@@ -367,7 +367,7 @@ ESM 使用方的运行时行为没有变化。
 
 ### 新增
 
-- **公共管理 API 覆盖完整应用生命周期。**除了构建，`/api/public/v1` 现在还可创建、编辑和删除**应用**；管理应用的 **API 密钥**（列出、创建、轮换、查看、限制、撤销、标记退役、删除；密钥明文仅在创建、轮换和查看时显示）；管理**签名密钥**（查看公钥与指纹、创建、轮换；私钥不离开服务器）；保存私有**密钥库备份**（上传和下载最大 10 MB 的 `.zip`，仅通过 API 流式返回，没有公开 URL）。CI 或代理不经控制台即可从头配置并管理应用。机器可读规范：<https://nativeupdate-docs.aoneahsan.com/openapi/public-api.json>（现为 v1.1.0）；`/raw/manifest.json` 索引去除 frontmatter 的 `/raw/*.md` 镜像。
+- **公共管理 API 覆盖完整应用生命周期。**除了构建，`/api/public/v1` 现在还可创建、编辑和删除**应用**；管理应用的 **API 密钥**（列出、创建、轮换、查看、限制、撤销、标记退役、删除；密钥明文仅在创建、轮换和查看时显示）；管理**签名密钥**（查看公钥与指纹、创建、轮换；私钥不离开服务器）；保存私有**密钥库备份**（上传和下载最大 10 MB 的 `.zip`，仅通过 API 流式返回，没有公开 URL）。CI 或代理不经控制台即可从头配置并管理应用。机器可读规范：<https://docs.nativeupdate.com/openapi/public-api.json>（现为 v1.1.0）；`/raw/manifest.json` 索引去除 frontmatter 的 `/raw/*.md` 镜像。
 - **`all_apps` 令牌范围。**访问令牌可以覆盖您拥有的**全部应用**，包括现有及未来创建的应用，而不再限于固定选择列表。用仅限定部分应用的令牌创建新应用时，新应用会自动附加到该令牌。`GET /token` 报告 `all_apps`。
 - **新增两项可选删除权限。**除 `builds.delete` 外，令牌可获授 `apps.delete` 和 `keys.delete`，默认均关闭。没有对应权限就删除应用或密钥，会返回 `403 TOKEN_PERMISSION_DENIED`。访问令牌仍**只能在控制台管理**，API 不能创建、轮换或删除令牌。
 - **构建控制：**上传和编辑支持 `mandatory` 标志；`BUILD_NOT_READY` 阻止上传任务完成前强制设为 `active`；发布比例之外还可用 `enabled` 暂停或恢复，百分比 `0` 会停止下发。
@@ -391,7 +391,7 @@ ESM 使用方的运行时行为没有变化。
 
 ### 新增
 
-- **公共管理 API 可通过 HTTP 管理应用和发布。**控制台操作（列出应用、上传更新包、发布、跨渠道推广、调整发布比例、删除）现可通过 `https://nativeupdatebe.aoneahsan.com/api/public/v1` 供 CI、脚本和代理使用。机器可读规范：<https://nativeupdate-docs.aoneahsan.com/openapi/public-api.json>。
+- **公共管理 API 可通过 HTTP 管理应用和发布。**控制台操作（列出应用、上传更新包、发布、跨渠道推广、调整发布比例、删除）现可通过 `https://api.nativeupdate.com/api/public/v1` 供 CI、脚本和代理使用。机器可读规范：<https://docs.nativeupdate.com/openapi/public-api.json>。
 - **访问令牌**是用户级凭据（`nu_pat_…`），在控制台**访问令牌**页面创建：
   - **限定应用范围。**选择令牌可管理的应用；其他资源不可访问。范围外返回 404 而非 403，防止探测他人应用。
   - **权限分离。**每个令牌默认拥有 `manage`（读取、上传、发布、推广、调整发布比例）。**`builds.delete` 是默认关闭的可选权限**，因此泄露的 CI 令牌可以发布，但无法抹除历史。
@@ -432,7 +432,7 @@ ESM 使用方的运行时行为没有变化。
 
 ### 变更
 
-- npm 的 `repository` 链接现在指向公开文档站 `https://nativeupdate-docs.aoneahsan.com`，不再指向普通用户访问时返回 404 的私有源码仓库。此版本仅修改元数据，插件代码、API 和运行时行为均不变。
+- npm 的 `repository` 链接现在指向公开文档站 `https://docs.nativeupdate.com`，不再指向普通用户访问时返回 404 的私有源码仓库。此版本仅修改元数据，插件代码、API 和运行时行为均不变。
 
 ## [3.1.4] - 2026-07-14
 
@@ -458,9 +458,9 @@ ESM 使用方的运行时行为没有变化。
 
 ### 变更
 
-- **统一记录 `serverUrl` 规则：**`https://nativeupdatebe.aoneahsan.com/api`，插件自行附加 `/v1/updates/check`。修复网站 AI 文档中错误的 `…/api/updates` 示例，以及 MIGRATION.md 中过期的 `api.nativeupdate.aoneahsan.com` 主机名。
+- **统一记录 `serverUrl` 规则：**`https://api.nativeupdate.com/api`，插件自行附加 `/v1/updates/check`。修复网站 AI 文档中错误的 `…/api/updates` 示例，以及 MIGRATION.md 中过期的 `api.nativeupdate.com` 主机名。
 - **node-express 示例改用真实契约**：`X-API-Key` 认证、实际字段名、上传时 SHA-256 校验和及 SemVer 比较；此前使用虚构的旧结构。
-- **标准文档迁移至 [nativeupdate-docs.aoneahsan.com](https://nativeupdate-docs.aoneahsan.com)**：使用 GitHub Pages 托管的 Docusaurus，每次推送由 CI 部署。README 和包内链接均指向新站；旧 `nativeupdate.aoneahsan.com/docs/*` 会 301 跳转到对应页面，保留已发布链接。
+- **标准文档迁移至 [docs.nativeupdate.com](https://docs.nativeupdate.com)**：使用 GitHub Pages 托管的 Docusaurus，每次推送由 CI 部署。README 和包内链接均指向新站；旧 `nativeupdate.com/docs/*` 会 301 跳转到对应页面，保留已发布链接。
 - **缩小 npm tarball。**`files[]` 现在只发布选定文档（`docs/CHANGELOG.md`、`docs/MIGRATION.md`、`docs/server-requirements.md`、`docs/KNOWN_LIMITATIONS.md`），不再包含整棵 `docs/`；文件数从 321 降至 134，内部计划材料不再随 npm 包发布。
 - **文档整合并纠错。**删除仓库中重复的用户指南（快速开始、功能指南、api/、getting-started/、guides/、examples），以文档站为准。保留的文档已修正为真实 API：嵌套 `configure` 配置、`SyncResult.status`、`canRequestReview().canRequest`、真实事件名、真实 `/v1/updates/check` 契约及正确后端主机。
 - React Capacitor 示例的 `capacitor.config.ts` 删除不起作用的配置键和过期的 `analytics: { provider: 'firebase' }` 块；Firebase 已在 v3.0.0 从 SDK 移除。
@@ -469,7 +469,7 @@ ESM 使用方的运行时行为没有变化。
 
 ### 修复
 
-- **npm README 全面更新并消除矛盾。**删除错误的“yarn workspace / workspace:*”及“含 Firebase 后端的 3 个示例”说法（实际是两个示例应用，示例使用 Yarn `portal:` 协议）；将旧的“What You Need to Build”脚手架章节改为准确的“What Ships in This Package”；将 `startImmediateUpdate` 改为 `performImmediateUpdate`；Live Update 示例改为真实的 `SyncResult.status` 加 `getLatest()` 流程；将要求修正为 Capacitor 8.x、后端主机为 `nativeupdatebe.aoneahsan.com`。
+- **npm README 全面更新并消除矛盾。**删除错误的“yarn workspace / workspace:*”及“含 Firebase 后端的 3 个示例”说法（实际是两个示例应用，示例使用 Yarn `portal:` 协议）；将旧的“What You Need to Build”脚手架章节改为准确的“What Ships in This Package”；将 `startImmediateUpdate` 改为 `performImmediateUpdate`；Live Update 示例改为真实的 `SyncResult.status` 加 `getLatest()` 流程；将要求修正为 Capacitor 8.x、后端主机为 `api.nativeupdate.com`。
 - **AI-INTEGRATION-GUIDE.md 与真实 API 对齐。**`configure()` 使用嵌套 `UpdateConfig`，`SyncResult.status` 是枚举，`download({url, version, checksum})`、`canRequestReview().canRequest`、事件名和 `/v1/updates/check` 契约均已修正；删除虚构的 `GET /api/check`、不存在的 `bundle upload` 命令，以及旧的 `play:core` Gradle 指令（插件已捆绑 Play App Update 和 Play Review）。
 - **网站文档查看器不再把 SPA 外壳渲染成 Markdown。**托管重写会对不存在的文件返回 `200 text/html`；查看器现在拒绝 HTML 响应，继续查找真实文件。因此 `/docs/AI-INTEGRATION-GUIDE` 能正确显示，“查看原始 Markdown”始终指向存在的 `.md` URL。
 
@@ -511,13 +511,13 @@ ESM 使用方的运行时行为没有变化。
 
 ### 修复
 
-- 修正文档漂移：后端使用 Laravel 13 而非 11；测试套件使用 PHPUnit 而非 Pest；标准后端主机为 `nativeupdatebe.aoneahsan.com`。
+- 修正文档漂移：后端使用 Laravel 13 而非 11；测试套件使用 PHPUnit 而非 Pest；标准后端主机为 `api.nativeupdate.com`。
 
 ## [3.0.1] - 2026-05-11
 
 ### 新增
 
-- **文档站。**与营销站同时发布新的 Docusaurus 公开文档站，共 58 页：SDK 参考 23 页、CLI 参考 9 页、后端设置 5 页、平台指南 3 页、教程 2 页、操作指南 6 页、概念 6 页、入门 2 页及关于/简介页，覆盖 Diátaxis 全部类型。位于相邻 `native-update-docs/` 仓库，部署到 `docs.nativeupdate.aoneahsan.com` 的 Firebase Hosting。还提供发现文件：`robots.txt`（允许 30 余种 AI 爬虫）、`llms.txt`、`llms-full.txt`、`humans.txt`、`.well-known/security.txt`、`sitemap-index.json`、`sitemap.xml`，并为每页添加 WebSite、SoftwareApplication、Organization 三个 JSON-LD 区块，便于 AI 搜索引用。
+- **文档站。**与营销站同时发布新的 Docusaurus 公开文档站，共 58 页：SDK 参考 23 页、CLI 参考 9 页、后端设置 5 页、平台指南 3 页、教程 2 页、操作指南 6 页、概念 6 页、入门 2 页及关于/简介页，覆盖 Diátaxis 全部类型。位于相邻 `native-update-docs/` 仓库，部署到 `docs.nativeupdate.com` 的 Firebase Hosting。还提供发现文件：`robots.txt`（允许 30 余种 AI 爬虫）、`llms.txt`、`llms-full.txt`、`humans.txt`、`.well-known/security.txt`、`sitemap-index.json`、`sitemap.xml`，并为每页添加 WebSite、SoftwareApplication、Organization 三个 JSON-LD 区块，便于 AI 搜索引用。
 - **`docs/security/PRE-LAUNCH-PENTEST-CHECKLIST.md`。**十部分自检安全清单，涵盖依赖管理、认证、授权、CORS/CSRF、更新包完整性、文件安全、数据处理、运维安全、移动平台接入、9 条具体攻击路径及最终检查。
 - **`docs/PERFORMANCE.md` 和 `tools/bench/`。**为 SHA-256 校验和及 RSA-SHA256 签名热点路径提供 Vitest 微基准脚手架、校准目标与性能回归调查流程。
 - **CI 示例更新包工作流。**`.github/workflows/example-bundle.yml` 从 `example-apps/react-capacitor` 构建、签名 OTA 更新包，并附加到每个 GitHub Release；每周还运行一次，以发现漂移。

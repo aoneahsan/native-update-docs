@@ -163,5 +163,5 @@ Los archivos se guardan en el directorio de datos aislado de la aplicación: alm
 Al registrador configurado con `enableLogging`. El SDK no envía telemetría por su cuenta a terceros; conecte el registro con su sistema de supervisión.
 
 <div className="nu-author-card">
-Referencia del equipo de Native Update basada en <code>src/definitions.ts</code> del repositorio del plugin. ¿Encontró una discrepancia? <a href="https://nativeupdate.aoneahsan.com/contact">Avísenos</a>.
+Referencia del equipo de Native Update basada en <code>src/definitions.ts</code> del repositorio del plugin. ¿Encontró una discrepancia? <a href="https://nativeupdate.com/contact">Avísenos</a>.
 </div>

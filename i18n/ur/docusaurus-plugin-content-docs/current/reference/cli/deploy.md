@@ -25,7 +25,7 @@ export NATIVE_UPDATE_TOKEN=nu_pat_…
 | ترتیب | Env | Flag | پہلے سے قدر |
 |---|---|---|---|
 | Token | `NATIVE_UPDATE_TOKEN` | `-t, --token` | —، ضروری |
-| بیک اینڈ | `NATIVE_UPDATE_SERVER` | `-s, --server` | `https://nativeupdatebe.aoneahsan.com` |
+| بیک اینڈ | `NATIVE_UPDATE_SERVER` | `-s, --server` | `https://api.nativeupdate.com` |
 
 `NATIVE_UPDATE_SERVER` صرف اپنا سرور چلانے پر دیں۔
 
@@ -97,7 +97,7 @@ npx native-update token info
 
 ```
 E2E CLI token
-  Server:      https://nativeupdatebe.aoneahsan.com
+  Server:      https://api.nativeupdate.com
   Permissions: manage
   Expires:     never
 

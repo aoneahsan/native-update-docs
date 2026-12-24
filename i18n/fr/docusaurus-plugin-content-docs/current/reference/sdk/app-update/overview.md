@@ -131,5 +131,5 @@ Non. Les demandes App Update et App Review sont indépendantes. Consultez [App R
 ---
 
 <div className="nu-author-card">
-Références de l’équipe Native Update, fondées sur <code>src/definitions.ts</code> du dépôt du plugin. Une incohérence ? <a href="https://nativeupdate.aoneahsan.com/contact">Signalez-la</a>.
+Références de l’équipe Native Update, fondées sur <code>src/definitions.ts</code> du dépôt du plugin. Une incohérence ? <a href="https://nativeupdate.com/contact">Signalez-la</a>.
 </div>

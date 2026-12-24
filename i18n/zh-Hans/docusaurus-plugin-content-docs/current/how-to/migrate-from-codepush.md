@@ -38,7 +38,7 @@ Microsoft 已于 2025 年 3 月 31 日停用 App Center。如果您曾在生产�
 
 选择一个 `native-update` 后端（契约见[后端 → 概览](/backend/overview)）：
 
-- 托管服务 [nativeupdate.aoneahsan.com](https://nativeupdate.aoneahsan.com) 最接近托管版 CodePush。提供 Free 和付费套餐，您无须运行服务器。
+- 托管服务 [nativeupdate.com](https://nativeupdate.com) 最接近托管版 CodePush。提供 Free 和付费套餐，您无须运行服务器。
 - 如果希望像自行部署 CodePush 一样掌控数据，可运行实现 [API 契约](/backend/api-contract)的自建服务器。
 
 迁移测试请使用单独的测试渠道，无论后端是托管还是自建。CLI 本地检查服务器没有实现 v5 设备更新契约。

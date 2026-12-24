@@ -11,7 +11,7 @@ last_update:
 
 # 连接 Claude、ChatGPT、Claude Code 或 Cursor
 
-**Native Update 的 MCP 服务器地址是 `https://nativeupdatebe.aoneahsan.com/mcp`。**将它添加到 Claude、ChatGPT、Claude Code 或 Cursor，在打开的页面中登录 Native Update，并勾选该应用可以执行的操作。之后，您可以用自然语言询问「Checkout 应用 4.2.1 的灰度发布进度是多少？」或「暂停 4.2.2 的 staging 渠道灰度发布」。
+**Native Update 的 MCP 服务器地址是 `https://api.nativeupdate.com/mcp`。**将它添加到 Claude、ChatGPT、Claude Code 或 Cursor，在打开的页面中登录 Native Update，并勾选该应用可以执行的操作。之后，您可以用自然语言询问「Checkout 应用 4.2.1 的灰度发布进度是多少？」或「暂停 4.2.2 的 staging 渠道灰度发布」。
 
 这些是您自行选择和使用的 AI 应用。控制台内的发布说明撰写器和文档助手是另一项功能；参见 [AI 助手与语音输入](/dashboard/ai-assistants)。
 
@@ -34,7 +34,7 @@ last_update:
 ### Claude Code {#claude-code}
 
 ```bash
-claude mcp add --transport http native-update https://nativeupdatebe.aoneahsan.com/mcp
+claude mcp add --transport http native-update https://api.nativeupdate.com/mcp
 ```
 
 然后在 Claude Code 中输入 `/mcp`，选择 `native-update`，再选择 **Authenticate**。浏览器会打开 Native Update。
@@ -46,7 +46,7 @@ claude mcp add --transport http native-update https://nativeupdatebe.aoneahsan.c
 ```json
 {
   "mcpServers": {
-    "native-update": { "url": "https://nativeupdatebe.aoneahsan.com/mcp" }
+    "native-update": { "url": "https://api.nativeupdate.com/mcp" }
   }
 }
 ```
@@ -55,7 +55,7 @@ claude mcp add --transport http native-update https://nativeupdatebe.aoneahsan.c
 
 ## 授权页面 {#consent}
 
-所有应用都会进入控制台中的同一个页面：`nativeupdate.aoneahsan.com/oauth/consent`。页面会显示请求方、授权完成后的返回地址以及应用注册时间。勾选它可执行的操作，给连接起一个便于辨认的名称，再选择**连接**。每建立一条新连接，我们都会发送邮件通知您。请求在 10 分钟后失效；届时请从 AI 应用重新开始。
+所有应用都会进入控制台中的同一个页面：`nativeupdate.com/oauth/consent`。页面会显示请求方、授权完成后的返回地址以及应用注册时间。勾选它可执行的操作，给连接起一个便于辨认的名称，再选择**连接**。每建立一条新连接，我们都会发送邮件通知您。请求在 10 分钟后失效；届时请从 AI 应用重新开始。
 
 | 权限 | 允许的操作 |
 |---|---|
@@ -96,7 +96,7 @@ claude mcp add --transport http native-update https://nativeupdatebe.aoneahsan.c
 
 ## 删除操作需要您确认 {#deletes}
 
-AI 应用无法自行删除任何内容。`prepare_delete_app`、`prepare_delete_build` 和 `prepare_revoke_key` 只会**准备**操作：它们返回确认链接 `nativeupdate.aoneahsan.com/developers/confirm/<ref>`，以及即将删除内容的预览。打开链接，核对预览，再选择同意或拒绝。删除应用时，您还需要准确输入应用名称。若 10 分钟内无人确认，就不会执行操作。
+AI 应用无法自行删除任何内容。`prepare_delete_app`、`prepare_delete_build` 和 `prepare_revoke_key` 只会**准备**操作：它们返回确认链接 `nativeupdate.com/developers/confirm/<ref>`，以及即将删除内容的预览。打开链接，核对预览，再选择同意或拒绝。删除应用时，您还需要准确输入应用名称。若 10 分钟内无人确认，就不会执行操作。
 
 应用通过 `get_confirmation` 获取结果：`waiting`、`done`、`declined`、`expired`；若目标已通过其他方式删除，则为 `gone`。尚待处理的请求列在 **AI 连接**页面的**等待您确认**区域。
 
@@ -108,7 +108,7 @@ AI 应用无法自行删除任何内容。`prepare_delete_app`、`prepare_delete
 
 - 传输协议：Streamable HTTP，`POST /mcp`。
 - 授权：OAuth 2.1，带 PKCE 的授权码流程（仅支持 `S256`，拒绝 `plain`）；公共客户端使用 `token_endpoint_auth_method: none`。
-- 服务发现：[ `/.well-known/oauth-protected-resource/mcp`](https://nativeupdatebe.aoneahsan.com/.well-known/oauth-protected-resource/mcp) 指明资源及其授权服务器；[ `/.well-known/oauth-authorization-server`](https://nativeupdatebe.aoneahsan.com/.well-known/oauth-authorization-server) 列出端点。未经认证的请求返回 `401`，并指向资源元数据。
-- 动态客户端注册：`POST https://nativeupdatebe.aoneahsan.com/oauth/register`。注册本身不授予任何权限，须由用户在授权页面批准。
+- 服务发现：[ `/.well-known/oauth-protected-resource/mcp`](https://api.nativeupdate.com/.well-known/oauth-protected-resource/mcp) 指明资源及其授权服务器；[ `/.well-known/oauth-authorization-server`](https://api.nativeupdate.com/.well-known/oauth-authorization-server) 列出端点。未经认证的请求返回 `401`，并指向资源元数据。
+- 动态客户端注册：`POST https://api.nativeupdate.com/oauth/register`。注册本身不授予任何权限，须由用户在授权页面批准。
 - 权限范围：上述九项，以及不授予工具权限的 `offline_access`；后者允许应用保持连接，无需反复请求授权。
 - 令牌：访问令牌有效期 10 分钟，刷新令牌有效期 30 天。重复使用已轮换的刷新令牌会断开整条连接。

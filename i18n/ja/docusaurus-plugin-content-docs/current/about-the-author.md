@@ -21,12 +21,12 @@ Native Updateチームがサービス、SDK、このドキュメントを開発�
 
 | 内容 | 連絡先 |
 |---|---|
-| 質問、不具合、このドキュメントに足りない情報 | [お問い合わせページ](https://nativeupdate.aoneahsan.com/contact) |
-| プランと料金 | [nativeupdate.aoneahsan.com](https://nativeupdate.aoneahsan.com) |
+| 質問、不具合、このドキュメントに足りない情報 | [お問い合わせページ](https://nativeupdate.com/contact) |
+| プランと料金 | [nativeupdate.com](https://nativeupdate.com) |
 | パッケージ | [npmjs.com/package/native-update](https://www.npmjs.com/package/native-update) |
 
 ## ライセンス
 
-バージョン4.1.2以降、`native-update`パッケージには、パッケージ内の`LICENSE`に記載された独自のNative Update Licenseが適用されます。自分で作るアプリに無料でインストールして利用し、Native Updateサービスまたは[公開された更新契約](/backend/api-contract)を実装した独自サーバーから更新を受け取れます。4.1.2より前に公開されたバージョンには、それぞれ公開時のライセンスが引き続き適用されます。ホスト型サービス、ダッシュボード、API、CLIの利用には[利用規約](https://nativeupdate.aoneahsan.com/terms)が適用されます。
+バージョン4.1.2以降、`native-update`パッケージには、パッケージ内の`LICENSE`に記載された独自のNative Update Licenseが適用されます。自分で作るアプリに無料でインストールして利用し、Native Updateサービスまたは[公開された更新契約](/backend/api-contract)を実装した独自サーバーから更新を受け取れます。4.1.2より前に公開されたバージョンには、それぞれ公開時のライセンスが引き続き適用されます。ホスト型サービス、ダッシュボード、API、CLIの利用には[利用規約](https://nativeupdate.com/terms)が適用されます。
 
 Native Updateはオープンソースではありません。製品のソースコードは非公開で、このドキュメントサイトが公開リファレンスです。

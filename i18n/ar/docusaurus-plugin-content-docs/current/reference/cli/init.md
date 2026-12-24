@@ -33,7 +33,7 @@ npx native-update init [options]
 | السؤال | النوع | التحقق أو الافتراضي | ملاحظات |
 |---|---|---|---|
 | **معرّف التطبيق** | نص | مطلوب وغير فارغ | استخدم UUID `app_id` للتطبيق المستضاف من لوحة التحكم، مثل `550e8400-e29b-41d4-a716-446655440000`. يُحفظ في `config.appId`. يتحقق CLI فقط من عدم فراغه؛ ويظهر خطأ المعرّف غير الصحيح عند فحص التطبيق للتحديثات. |
-| **عنوان خادم التحديث** | نص | `https://nativeupdatebe.aoneahsan.com/api` | يُحفظ في `config.serverUrl`. استخدم خادم HTTPS خاصًا بك عند الاستضافة الذاتية. |
+| **عنوان خادم التحديث** | نص | `https://api.nativeupdate.com/api` | يُحفظ في `config.serverUrl`. استخدم خادم HTTPS خاصًا بك عند الاستضافة الذاتية. |
 | **مفتاح API للتطبيق** | نص | مطلوب وغير فارغ | يُحفظ في `config.apiKey`. انسخ المفتاح من لوحة التحكم وقيّد استخدامه لتطبيقك. |
 | **قناة التحديث الافتراضية** | اختيار | `production` أو`staging` أو`development` | تُحفظ في `config.channel`؛ يزامن الجهاز هذه القناة افتراضيًا. |
 
@@ -70,7 +70,7 @@ npx native-update init --backend express --example
 ```js
 export default {
   appId: '550e8400-e29b-41d4-a716-446655440000',
-  serverUrl: 'https://nativeupdatebe.aoneahsan.com/api',
+  serverUrl: 'https://api.nativeupdate.com/api',
   apiKey: 'nu_app_example',
   channel: 'production',
 

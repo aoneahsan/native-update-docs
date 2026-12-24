@@ -3,7 +3,7 @@
 **Deploys are manual (no GitHub Actions in the owner's repos, 2026-10-31).** The local build is published to the
 `gh-pages` branch, which GitHub Pages serves (legacy build type, branch `gh-pages`, path `/`) at:
 
-> **https://nativeupdate-docs.aoneahsan.com**
+> **https://docs.nativeupdate.com**
 
 ## The normal flow
 
@@ -24,15 +24,15 @@ git worktree remove "$T" && git worktree prune
 ```
 
 The site serves the new build within a minute; confirm with
-`curl -s https://nativeupdate-docs.aoneahsan.com/raw/changelog.md | head`. `build/` already carries `CNAME` and
+`curl -s https://docs.nativeupdate.com/raw/changelog.md | head`. `build/` already carries `CNAME` and
 `.nojekyll` from `static/`.
 
 ## GitHub Pages configuration (already done — reference only)
 
 - Pages build type: `legacy`, source branch `gh-pages`, path `/` (checked 2026-11-19 with `gh api repos/aoneahsan/native-update-docs/pages`).
-- Custom domain: `nativeupdate-docs.aoneahsan.com`, carried by the tracked `static/CNAME` file and configured in GitHub Pages.
+- Custom domain: `docs.nativeupdate.com`, carried by the tracked `static/CNAME` file and configured in GitHub Pages.
 - DNS (Hostinger, aoneahsan.com zone): `CNAME nativeupdate-docs → aoneahsan.github.io` (TTL 300).
-- HTTPS enforced once the Let's Encrypt cert issued: `gh api -X PUT repos/aoneahsan/native-update-docs/pages -f cname=nativeupdate-docs.aoneahsan.com -F https_enforced=true`.
+- HTTPS enforced once the Let's Encrypt cert issued: `gh api -X PUT repos/aoneahsan/native-update-docs/pages -f cname=docs.nativeupdate.com -F https_enforced=true`.
 - Inspect state anytime: `gh api repos/aoneahsan/native-update-docs/pages --jq '{status, cname, https_enforced, cert: .https_certificate.state}'`.
 
 ## Prerequisites (local)

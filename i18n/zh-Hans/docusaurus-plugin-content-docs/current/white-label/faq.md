@@ -12,7 +12,7 @@ last_update:
 
 ## 获得许可后会收到源码吗？
 
-不会。许可意味着我们以您的名称为您运行 Native Update。只有[源码买断](https://nativeupdate.aoneahsan.com/white-label/buyout)才会移交源码。
+不会。许可意味着我们以您的名称为您运行 Native Update。只有[源码买断](https://nativeupdate.com/white-label/buyout)才会移交源码。
 
 ## 买断会移交什么？
 
@@ -20,7 +20,7 @@ last_update:
 
 ## 买断后还需要付款吗？
 
-需要。Native Update 所得总收入的 7% 为版税，不包括您代收的销售税或增值税。只要产品有收入，就须每季度随收入报表支付；转售产品后仍须支付。[许可条款](https://nativeupdate.aoneahsan.com/white-label/license-terms)载有相同要求。
+需要。Native Update 所得总收入的 7% 为版税，不包括您代收的销售税或增值税。只要产品有收入，就须每季度随收入报表支付；转售产品后仍须支付。[许可条款](https://nativeupdate.com/white-label/license-terms)载有相同要求。
 
 ## 可以在我们自己的服务器运行吗？
 
@@ -40,8 +40,8 @@ last_update:
 
 ## 如何付款？
 
-通过 Wise 银行转账，按[价格页面](https://nativeupdate.aoneahsan.com/white-label/pricing)显示的准确总额付款。我们确认到账后通过邮件发送许可密钥。
+通过 Wise 银行转账，按[价格页面](https://nativeupdate.com/white-label/pricing)显示的准确总额付款。我们确认到账后通过邮件发送许可密钥。
 
 ## 可以为我们定制吗？
 
-可以。[定制工作](https://nativeupdate.aoneahsan.com/white-label/custom-work)另行报价。
+可以。[定制工作](https://nativeupdate.com/white-label/custom-work)另行报价。

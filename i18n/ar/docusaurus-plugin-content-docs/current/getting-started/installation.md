@@ -149,5 +149,5 @@ native-update --help
 ---
 
 <div className="nu-author-card">
-يصون فريق Native Update هذا الدليل. وجدت عطلًا أو خطوة غير واضحة؟ <a href="https://nativeupdate.aoneahsan.com/contact">أخبرنا</a>.
+يصون فريق Native Update هذا الدليل. وجدت عطلًا أو خطوة غير واضحة؟ <a href="https://nativeupdate.com/contact">أخبرنا</a>.
 </div>

@@ -10,14 +10,14 @@ last_update:
 
 # Points de terminaison
 
-URL de base : `https://nativeupdatebe.aoneahsan.com/api/public/v1`.
+URL de base : `https://api.nativeupdate.com/api/public/v1`.
 Chaque requête porte `Authorization: Bearer nu_pat_…`.
 
 Les exemples utilisent :
 
 ```bash
 export NATIVE_UPDATE_TOKEN=nu_pat_…
-export NU=https://nativeupdatebe.aoneahsan.com/api/public/v1
+export NU=https://api.nativeupdate.com/api/public/v1
 ```
 
 `{app}` accepte l’identifiant numérique ou `app_id`, UUID attribué par Native Update lors de la création de l’application, par exemple `07a6b603-fefc-4d0d-941e-8989a59ca780`. Utilisez l’UUID dans CI : il reste stable pendant la vie de l’application. Une nouvelle application reçoit un nouvel UUID. Une valeur comme `com.example.app` est le `bundle_id`.
@@ -205,7 +205,7 @@ Le serveur ne vérifie **pas** votre signature : il n’a pas votre clé publi
 ```json
 { "data": {
   "job_id": "01hq2xk8vt9r3m4n5p6q7s8t9v",
-  "status_url": "https://nativeupdatebe.aoneahsan.com/api/public/v1/jobs/01hq2xk8…",
+  "status_url": "https://api.nativeupdate.com/api/public/v1/jobs/01hq2xk8…",
   "build": { "id": 42, "version": "1.2.0", "status": "processing" }
 } }
 ```
@@ -517,7 +517,7 @@ curl -H "Authorization: Bearer $NATIVE_UPDATE_TOKEN" $NU/jobs/01hq2xk8…
   "attempts": 1,
   "result": { "build_id": 42, "version": "1.2.0", "channel": "production" },
   "error": null,
-  "status_url": "https://nativeupdatebe.aoneahsan.com/api/public/v1/jobs/01hq2xk8…",
+  "status_url": "https://api.nativeupdate.com/api/public/v1/jobs/01hq2xk8…",
   "queued_at": "2026-07-16T09:00:00+00:00",
   "finished_at": "2026-07-16T09:00:12+00:00"
 } }

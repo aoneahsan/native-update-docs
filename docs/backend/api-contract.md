@@ -24,7 +24,7 @@ Managing releases — uploading a bundle, publishing, promoting, adjusting a rol
 
 Use HTTPS for the device-facing update server and bundle downloads. The SDK rejects non-HTTPS update URLs; the CLI's local inspection server is not a v5 device backend.
 
-The base URL is the `serverUrl` passed to `NativeUpdate.initialize()`. Device paths below are relative to it. For the hosted service, use `https://nativeupdatebe.aoneahsan.com/api`; the SDK appends `/v1/updates/check`. A self-hosted server may use an origin without `/api`, as the Express example does.
+The base URL is the `serverUrl` passed to `NativeUpdate.initialize()`. Device paths below are relative to it. For the hosted service, use `https://api.nativeupdate.com/api`; the SDK appends `/v1/updates/check`. A self-hosted server may use an origin without `/api`, as the Express example does.
 
 Successful responses use `200 OK` even when there is no update — the SDK distinguishes "no update" from "endpoint broken" by the response body's `available` flag, not by HTTP status. Reserve `4xx` and `5xx` for actual failures.
 

@@ -11,11 +11,11 @@ last_update:
 
 # सार्वजनिक प्रबंधन API
 
-**`https://nativeupdatebe.aoneahsan.com/api/public/v1` की API आपके अपने ऐप पर डैशबोर्ड के काम करती है:** ऐप बनाना और बदलना, बंडल भेजना, बिल्ड प्रकाशित और प्रचारित करना, प्रतिशत वितरण, ऐप कुंजियाँ बनाना और सीमित करना, हस्ताक्षर कुंजी संभालना और keystore का बैकअप। हर अनुरोध में [access token](/developers/access-tokens) भेजें:
+**`https://api.nativeupdate.com/api/public/v1` की API आपके अपने ऐप पर डैशबोर्ड के काम करती है:** ऐप बनाना और बदलना, बंडल भेजना, बिल्ड प्रकाशित और प्रचारित करना, प्रतिशत वितरण, ऐप कुंजियाँ बनाना और सीमित करना, हस्ताक्षर कुंजी संभालना और keystore का बैकअप। हर अनुरोध में [access token](/developers/access-tokens) भेजें:
 
 ```bash
 curl -H "Authorization: Bearer $NATIVE_UPDATE_TOKEN" \
-  "https://nativeupdatebe.aoneahsan.com/api/public/v1/apps?per_page=50"
+  "https://api.nativeupdate.com/api/public/v1/apps?per_page=50"
 ```
 
 पूरा मार्गदर्शन सार्वजनिक API भाग में है:
@@ -28,8 +28,8 @@ curl -H "Authorization: Bearer $NATIVE_UPDATE_TOKEN" \
 
 सर्वर अपनी route सूची से OpenAPI 3.1 दस्तावेज़ बनाता है। Route और दस्तावेज़ में अंतर हो तो अनुबंध परीक्षण सर्वर का बिल्ड विफल करता है। यह सार्वजनिक है; token नहीं चाहिए:
 
-- [`openapi.json`](https://nativeupdatebe.aoneahsan.com/api/public/v1/openapi.json): client generator, Postman या AI coding agent को दें।
-- [`openapi.md`](https://nativeupdatebe.aoneahsan.com/api/public/v1/openapi.md): वही operations Markdown में, पढ़ने या prompt में लगाने के लिए।
+- [`openapi.json`](https://api.nativeupdate.com/api/public/v1/openapi.json): client generator, Postman या AI coding agent को दें।
+- [`openapi.md`](https://api.nativeupdate.com/api/public/v1/openapi.md): वही operations Markdown में, पढ़ने या prompt में लगाने के लिए।
 
 हर delete operation अपनी वैकल्पिक अनुमति बताता है। Script पहले से देख सकती है कि बिना अनुमति `403 TOKEN_PERMISSION_DENIED` मिलेगा।
 

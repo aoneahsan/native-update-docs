@@ -39,7 +39,7 @@ const BUILD_LOCALE = process.env.DOCUSAURUS_CURRENT_LOCALE ?? 'en';
 const SCRIPT_FACE_LOCALES: ReadonlySet<string> = new Set(['zh-Hans', 'hi', 'ar', 'ja', 'ur']);
 
 const { person } = ownerProfile;
-const PRODUCT_SITE = 'https://nativeupdate.aoneahsan.com';
+const PRODUCT_SITE = 'https://nativeupdate.com';
 
 const PROVISIONAL_LOCALE_DATES = provisionalLocaleDates(__dirname, LOCALES);
 // Docusaurus otherwise serves English source pages at untranslated locale URLs (plugins/translation-gate.ts).
@@ -83,9 +83,13 @@ const POSTS_BLOG: PluginConfig = [
 
 // ---------------------------------------------------------------------------
 // Native Update — Documentation site config
-// Maintained by the Native Update team (https://nativeupdate.aoneahsan.com)
+// Maintained by the Native Update team (https://nativeupdate.com)
 // Source plugin: https://www.npmjs.com/package/native-update
 // ---------------------------------------------------------------------------
+
+// The site's address until 2026-12-24. Feed readers know the release notes of that time by an id on it, so those ids stay.
+const FIRST_DOCS_ROOT = 'https://nativeupdate-docs.aoneahsan.com';
+const LAST_DAY_ON_FIRST_ROOT = '2026-12-24';
 
 // Page counting. The ID comes from a git-ignored `.env` (see `.env.example`); without one nothing is counted.
 try {
@@ -102,7 +106,7 @@ const config: Config = {
 
   // Production URL — served from GitHub Pages (custom domain).
   // Update if you fork this repo to a different domain.
-  url: 'https://nativeupdate-docs.aoneahsan.com',
+  url: 'https://docs.nativeupdate.com',
   baseUrl: '/',
 
   // GitHub metadata (drives docusaurus deploy + OG tags + edit-this-page links)
@@ -246,6 +250,10 @@ const config: Config = {
             type: ['rss', 'atom'],
             xslt: true,
             title: 'Native Update releases',
+            createFeedItems: async ({ defaultCreateFeedItems, ...rest }) =>
+              (await defaultCreateFeedItems(rest)).map((item) =>
+                item.date.toISOString().slice(0, 10) <= LAST_DAY_ON_FIRST_ROOT ? { ...item, id: item.link.replace(/^https:\/\/[^/]+/, FIRST_DOCS_ROOT) } : item
+              ),
             description: 'Release notes for each published version of native-update, newest first: what each one added, changed, fixed or deprecated, and when it reached npm.',
             copyright: `Copyright © ${new Date().getFullYear()} Native Update.`,
             language: 'en-US',
@@ -443,8 +451,8 @@ const config: Config = {
             { label: 'About Native Update', to: '/about' },
             { label: 'About the developer', to: '/about-developer' },
             { label: 'More from Zaions', to: '/ecosystem' },
-            { label: 'Contact', href: 'https://nativeupdate.aoneahsan.com/contact' },
-            { label: 'Terms of Service', href: 'https://nativeupdate.aoneahsan.com/terms' },
+            { label: 'Contact', href: 'https://nativeupdate.com/contact' },
+            { label: 'Terms of Service', href: 'https://nativeupdate.com/terms' },
           ],
         },
       ],

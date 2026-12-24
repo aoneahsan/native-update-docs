@@ -56,7 +56,7 @@ appId: '550e8400-e29b-41d4-a716-446655440000'
 `string` obligatorio si usa Live Update. Es el origen HTTPS del servidor; **HTTP se rechaza** al iniciar, incluso en desarrollo. La barra final es opcional. El plugin añade `/v1/updates/check` por su cuenta. Para el backend alojado:
 
 ```typescript
-serverUrl: 'https://nativeupdatebe.aoneahsan.com/api'
+serverUrl: 'https://api.nativeupdate.com/api'
 ```
 
 ### `apiKey`

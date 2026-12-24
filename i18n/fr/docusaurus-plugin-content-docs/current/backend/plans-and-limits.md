@@ -10,7 +10,7 @@ last_update:
 
 # Offres, limites et livraison des mises à jour
 
-Le service hébergé Native Update propose trois offres. Free comprend toutes les fonctionnalités avec 30 applications et 5 000 appareils actifs mensuels ; Pro et Team relèvent ces limites. Les prix et limites actuels figurent sur la [page des tarifs](https://nativeupdate.aoneahsan.com/pricing). Un appareil actif mensuel est un appareil distinct ayant vérifié les mises à jour pendant le mois civil.
+Le service hébergé Native Update propose trois offres. Free comprend toutes les fonctionnalités avec 30 applications et 5 000 appareils actifs mensuels ; Pro et Team relèvent ces limites. Les prix et limites actuels figurent sur la [page des tarifs](https://nativeupdate.com/pricing). Un appareil actif mensuel est un appareil distinct ayant vérifié les mises à jour pendant le mois civil.
 
 Cette page concerne uniquement le service hébergé. Un serveur que vous exploitez vous-même n’envoie aucun de ces états.
 

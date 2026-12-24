@@ -10,7 +10,7 @@ last_update:
 
 # Planos, limites e entrega de atualizações
 
-O serviço hospedado Native Update tem três planos. O Free inclui todos os recursos, 30 aplicativos e 5.000 usuários ativos mensais; Pro e Team aumentam os limites. Preços e limites atuais estão na [página de preços](https://nativeupdate.aoneahsan.com/pricing). Um usuário ativo mensal é um dispositivo distinto que consultou atualizações durante o mês do calendário.
+O serviço hospedado Native Update tem três planos. O Free inclui todos os recursos, 30 aplicativos e 5.000 usuários ativos mensais; Pro e Team aumentam os limites. Preços e limites atuais estão na [página de preços](https://nativeupdate.com/pricing). Um usuário ativo mensal é um dispositivo distinto que consultou atualizações durante o mês do calendário.
 
 Esta página trata apenas do serviço hospedado. Um servidor operado por você não envia essas respostas.
 

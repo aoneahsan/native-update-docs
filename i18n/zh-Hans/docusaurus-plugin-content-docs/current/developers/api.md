@@ -11,11 +11,11 @@ last_update:
 
 # 公共管理 API
 
-**`https://nativeupdatebe.aoneahsan.com/api/public/v1` 下的 API 可管理您自己应用在控制台中的操作：**创建和编辑应用、上传更新包、发布和提升版本、调整分批比例、建立及限制应用密钥、管理签名密钥，以及备份密钥库。每次调用都要发送[访问令牌](/developers/access-tokens)：
+**`https://api.nativeupdate.com/api/public/v1` 下的 API 可管理您自己应用在控制台中的操作：**创建和编辑应用、上传更新包、发布和提升版本、调整分批比例、建立及限制应用密钥、管理签名密钥，以及备份密钥库。每次调用都要发送[访问令牌](/developers/access-tokens)：
 
 ```bash
 curl -H "Authorization: Bearer $NATIVE_UPDATE_TOKEN" \
-  "https://nativeupdatebe.aoneahsan.com/api/public/v1/apps?per_page=50"
+  "https://api.nativeupdate.com/api/public/v1/apps?per_page=50"
 ```
 
 完整指南在公共 API 章节，这里不重复：
@@ -28,8 +28,8 @@ curl -H "Authorization: Bearer $NATIVE_UPDATE_TOKEN" \
 
 后端根据自己的路由列表生成 OpenAPI 3.1 文档。契约测试会在路由与文档不一致时使后端构建失败。文档公开，不需要令牌：
 
-- [`openapi.json`](https://nativeupdatebe.aoneahsan.com/api/public/v1/openapi.json)：可交给客户端代码生成器、Postman 或 AI 编码助手。
-- [`openapi.md`](https://nativeupdatebe.aoneahsan.com/api/public/v1/openapi.md)：相同操作的 Markdown 版本，适合阅读或放入提示词。
+- [`openapi.json`](https://api.nativeupdate.com/api/public/v1/openapi.json)：可交给客户端代码生成器、Postman 或 AI 编码助手。
+- [`openapi.md`](https://api.nativeupdate.com/api/public/v1/openapi.md)：相同操作的 Markdown 版本，适合阅读或放入提示词。
 
 每项删除操作都注明所需的主动授权权限。脚本在调用前即可判断是否会收到 `403 TOKEN_PERMISSION_DENIED`。
 

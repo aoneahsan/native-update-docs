@@ -31,7 +31,7 @@ Portanto, nunca trate 202 como uma publicação concluída. Espere o resultado d
 
 ```bash
 curl -H "Authorization: Bearer $NATIVE_UPDATE_TOKEN" \
-  https://nativeupdatebe.aoneahsan.com/api/public/v1/jobs/01hq2xk8…
+  https://api.nativeupdate.com/api/public/v1/jobs/01hq2xk8…
 ```
 
 ```json

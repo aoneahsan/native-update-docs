@@ -27,10 +27,10 @@ last_update:
 
 - **Секреты можно показать повторно только вскоре после входа.** Токен, ключ приложения или секрет подписи вебхука доступен повторно лишь в течение десяти минут после входа через Google. Если включён двухэтапный вход, понадобится код из приложения-аутентификатора. [Двухэтапный вход](/developers/two-step-sign-in) объясняет оба условия.
 - **Удаление включается отдельно.** Токен доступа ничего не удаляет без соответствующего разрешения. Приложение ИИ может лишь запросить удаление; решение принимаете вы в Native Update.
-- **У каждого способа свой лимит тарифа.** В разделе для разработчиков показано использование лимитов: токены доступа, запросы к API за день (сброс в 00:00 UTC), адреса вебхуков и подключения ИИ. Лимиты тарифов находятся на [странице цен](https://nativeupdate.aoneahsan.com/pricing).
+- **У каждого способа свой лимит тарифа.** В разделе для разработчиков показано использование лимитов: токены доступа, запросы к API за день (сброс в 00:00 UTC), адреса вебхуков и подключения ИИ. Лимиты тарифов находятся на [странице цен](https://nativeupdate.com/pricing).
 
 ## Машиночитаемые данные {#machine-readable}
 
-- Документ OpenAPI 3.1, сформированный сервером по собственным маршрутам: [`openapi.json`](https://nativeupdatebe.aoneahsan.com/api/public/v1/openapi.json) и копия в Markdown [`openapi.md`](https://nativeupdatebe.aoneahsan.com/api/public/v1/openapi.md).
-- Обнаружение MCP: [`/.well-known/oauth-protected-resource/mcp`](https://nativeupdatebe.aoneahsan.com/.well-known/oauth-protected-resource/mcp) и [`/.well-known/oauth-authorization-server`](https://nativeupdatebe.aoneahsan.com/.well-known/oauth-authorization-server).
+- Документ OpenAPI 3.1, сформированный сервером по собственным маршрутам: [`openapi.json`](https://api.nativeupdate.com/api/public/v1/openapi.json) и копия в Markdown [`openapi.md`](https://api.nativeupdate.com/api/public/v1/openapi.md).
+- Обнаружение MCP: [`/.well-known/oauth-protected-resource/mcp`](https://api.nativeupdate.com/.well-known/oauth-protected-resource/mcp) и [`/.well-known/oauth-authorization-server`](https://api.nativeupdate.com/.well-known/oauth-authorization-server).
 - История изменений с датами: [журнал изменений для разработчиков](/developers/changelog).

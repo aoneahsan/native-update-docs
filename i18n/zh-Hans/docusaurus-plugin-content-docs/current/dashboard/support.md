@@ -10,12 +10,12 @@ last_update:
 
 # Native Update 支持者许可
 
-如果 Native Update 帮您减少了商店版本发布，可在 [nativeupdate.aoneahsan.com/support](https://nativeupdate.aoneahsan.com/support)购买支持者许可。
+如果 Native Update 帮您减少了商店版本发布，可在 [nativeupdate.com/support](https://nativeupdate.com/support)购买支持者许可。
 
 - **一次性或每月。** 两种付款方式均可选择。
 - **金额由您定。** 可选建议金额，也可自行填写，最低 1 美元。
 - **无需账户。** 登录与否都可以购买。
-- **包含许可密钥。** 付款后 Polar 通过邮件发送密钥。此许可不会更改您现有的方案；方案见[价格页面](https://nativeupdate.aoneahsan.com/pricing)。
+- **包含许可密钥。** 付款后 Polar 通过邮件发送密钥。此许可不会更改您现有的方案；方案见[价格页面](https://nativeupdate.com/pricing)。
 
 您选择的金额会带入 Polar 结账页，付款前仍可更改。付款和许可密钥的签发由 Polar 处理。
 

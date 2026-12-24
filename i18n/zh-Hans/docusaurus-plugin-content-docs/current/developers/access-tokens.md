@@ -38,7 +38,7 @@ last_update:
 
 ```bash
 curl -H "Authorization: Bearer $NATIVE_UPDATE_TOKEN" \
-  https://nativeupdatebe.aoneahsan.com/api/public/v1/token
+  https://api.nativeupdate.com/api/public/v1/token
 ```
 
 所有令牌都可以读取、创建和编辑应用，上传、发布、提升和分批交付构建，创建、轮换和限制应用密钥，管理签名密钥并备份密钥库。创建、轮换或删除访问令牌只能在控制台进行；令牌不能再创建令牌。

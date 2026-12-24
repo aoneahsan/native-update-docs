@@ -35,9 +35,9 @@ last_update:
 
 ### راستہ A — ہوسٹڈ Native Update سروس
 
-[nativeupdate.aoneahsan.com](https://nativeupdate.aoneahsan.com) پر سائن اپ کریں، ایپ بنائیں، ملنے والی API کلید `native-update.config.js` میں رکھیں، اور ڈیش بورڈ یا CLI سے بنڈلز اپ لوڈ کریں۔ سرور چلانے کی ضرورت نہیں۔ پلان اسی سائٹ کے قیمتوں کے صفحے پر ہیں۔ جو ٹیمیں بیک اینڈ کی دیکھ بھال لیے بغیر جلد OTA شروع کرنا چاہتی ہیں، ان کے لیے یہ مختصر راستہ ہے۔
+[nativeupdate.com](https://nativeupdate.com) پر سائن اپ کریں، ایپ بنائیں، ملنے والی API کلید `native-update.config.js` میں رکھیں، اور ڈیش بورڈ یا CLI سے بنڈلز اپ لوڈ کریں۔ سرور چلانے کی ضرورت نہیں۔ پلان اسی سائٹ کے قیمتوں کے صفحے پر ہیں۔ جو ٹیمیں بیک اینڈ کی دیکھ بھال لیے بغیر جلد OTA شروع کرنا چاہتی ہیں، ان کے لیے یہ مختصر راستہ ہے۔
 
-آپ کو ڈیش بورڈ، دستخط شدہ ڈاؤن لوڈ، analytics، دستخطی کلید کی تبدیلی، فیصد کے حساب سے ترسیل، ڈیش بورڈ میں Google sign-in، کردار کے مطابق رسائی اور audit logs ملتے ہیں۔ Native Update ٹیم سروس، database اور بنڈل storage چلاتی ہے۔ ہوسٹڈ API کا پتہ `https://nativeupdatebe.aoneahsan.com` ہے۔
+آپ کو ڈیش بورڈ، دستخط شدہ ڈاؤن لوڈ، analytics، دستخطی کلید کی تبدیلی، فیصد کے حساب سے ترسیل، ڈیش بورڈ میں Google sign-in، کردار کے مطابق رسائی اور audit logs ملتے ہیں۔ Native Update ٹیم سروس، database اور بنڈل storage چلاتی ہے۔ ہوسٹڈ API کا پتہ `https://api.nativeupdate.com` ہے۔
 
 ### راستہ B — معاہدے پر عمل کرنے والا آپ کا سرور
 

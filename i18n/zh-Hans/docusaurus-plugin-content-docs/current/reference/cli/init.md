@@ -33,7 +33,7 @@ npx native-update init [options]
 | 提示 | 类型 | 验证及默认值 | 说明 |
 |---|---|---|---|
 | **应用 ID** | 文本 | 必填、非空 | 使用控制台中托管应用的 `app_id` UUID，例如 `550e8400-e29b-41d4-a716-446655440000`。写入 `config.appId`。CLI 只检查非空；ID 错误会在应用检测更新时暴露。 |
-| **更新服务器 URL** | 文本 | 默认 `https://nativeupdatebe.aoneahsan.com/api` | 写入 `config.serverUrl`。自托管时使用您自己的 HTTPS 后端。 |
+| **更新服务器 URL** | 文本 | 默认 `https://api.nativeupdate.com/api` | 写入 `config.serverUrl`。自托管时使用您自己的 HTTPS 后端。 |
 | **应用 API 密钥** | 文本 | 必填、非空 | 写入 `config.apiKey`。从控制台复制应用密钥，并将其限制于您的客户端。 |
 | **默认更新渠道** | 选择 | `production`、`staging` 或 `development` | 写入 `config.channel`。设备默认检测此渠道。 |
 
@@ -70,7 +70,7 @@ npx native-update init --backend express --example
 ```js
 export default {
   appId: '550e8400-e29b-41d4-a716-446655440000',
-  serverUrl: 'https://nativeupdatebe.aoneahsan.com/api',
+  serverUrl: 'https://api.nativeupdate.com/api',
   apiKey: 'nu_app_example',
   channel: 'production',
 

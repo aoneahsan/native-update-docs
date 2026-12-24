@@ -36,8 +36,8 @@ await NativeUpdate.configure({
   liveUpdate: {
     appId: '550e8400-e29b-41d4-a716-446655440000', // UUID issued by the dashboard; not the native package ID
     // Canonical rule: serverUrl is the backend base; the plugin appends
-    // /v1/updates/check. Hosted backend: https://nativeupdatebe.aoneahsan.com/api
-    serverUrl: 'https://nativeupdatebe.aoneahsan.com/api',
+    // /v1/updates/check. Hosted backend: https://api.nativeupdate.com/api
+    serverUrl: 'https://api.nativeupdate.com/api',
     // Sent as X-API-Key on every check. Mint/copy in the dashboard
     // (Apps → your app → API Keys). Supported here since v3.1.3.
     apiKey: 'nu_app_…',
@@ -209,7 +209,7 @@ interface LiveUpdateConfig {
 ```
 
 Consulte a lista completa de campos de cada seção em `src/definitions.ts` ou no
-[Guia de configuração](https://nativeupdate-docs.aoneahsan.com/reference/sdk/core/config/).
+[Guia de configuração](https://docs.nativeupdate.com/reference/sdk/core/config/).
 
 ## Listeners de eventos
 
@@ -252,10 +252,10 @@ Os nomes dos canais não definem um intervalo automático de verificação nem u
 
 ## Requisitos do backend
 
-O caminho mais simples é usar o backend hospedado em [nativeupdate.aoneahsan.com](https://nativeupdate.aoneahsan.com)
+O caminho mais simples é usar o backend hospedado em [nativeupdate.com](https://nativeupdate.com)
 (painel gratuito para registrar o app, enviar pacotes e obter `serverUrl` e a chave de API).
 Se você operar seu próprio servidor, ele deverá implementar este contrato
-(especificação completa em [requisitos do servidor](https://nativeupdate-docs.aoneahsan.com/backend/overview/)):
+(especificação completa em [requisitos do servidor](https://docs.nativeupdate.com/backend/overview/)):
 
 ### GET {serverUrl}/v1/updates/check?channel={channel}
 
@@ -362,14 +362,14 @@ Um token de acesso é um segredo de usuário sem restrições de origem. Quem o 
 Authorization: Bearer nu_pat_…
 ```
 
-URL base: `https://nativeupdatebe.aoneahsan.com/api/public/v1`
+URL base: `https://api.nativeupdate.com/api/public/v1`
 (`X-Access-Token: nu_pat_…` também funciona se seu transporte controlar `Authorization`.)
 
 **Comece aqui.** `GET /token` informa ao agente sua identidade e o que ele pode acessar, sem precisar adivinhar um ID de app:
 
 ```bash
 curl -H "Authorization: Bearer $NATIVE_UPDATE_TOKEN" \
-  https://nativeupdatebe.aoneahsan.com/api/public/v1/token
+  https://api.nativeupdate.com/api/public/v1/token
 ```
 
 ```json
@@ -409,9 +409,9 @@ curl -H "Authorization: Bearer $NATIVE_UPDATE_TOKEN" \
 | GET | `/jobs/{jobId}` | Consulta o estado de um trabalho na fila |
 
 Especificação legível por máquina (OpenAPI 3.1):
-<https://nativeupdate-docs.aoneahsan.com/openapi/public-api.json>
+<https://docs.nativeupdate.com/openapi/public-api.json>
 
-**Markdown bruto para agentes.** As páginas da API pública, da integração com IA e do histórico de alterações também são disponibilizadas sem frontmatter em `/raw/<name>.md`, com índice em <https://nativeupdate-docs.aoneahsan.com/raw/manifest.json>. Consulte esses arquivos para implementar a API sem extrair conteúdo do HTML renderizado.
+**Markdown bruto para agentes.** As páginas da API pública, da integração com IA e do histórico de alterações também são disponibilizadas sem frontmatter em `/raw/<name>.md`, com índice em <https://docs.nativeupdate.com/raw/manifest.json>. Consulte esses arquivos para implementar a API sem extrair conteúdo do HTML renderizado.
 
 ### Envio: 202 agora, publicação depois
 
@@ -425,13 +425,13 @@ curl -X POST \
   -F "version=1.2.0" \
   -F "channel=production" \
   -F "release_notes=Bug fixes" \
-  https://nativeupdatebe.aoneahsan.com/api/public/v1/apps/550e8400-e29b-41d4-a716-446655440000/builds
+  https://api.nativeupdate.com/api/public/v1/apps/550e8400-e29b-41d4-a716-446655440000/builds
 ```
 
 ```json
 { "data": {
   "job_id": "01hq2xk8...",
-  "status_url": "https://nativeupdatebe.aoneahsan.com/api/public/v1/jobs/01hq2xk8...",
+  "status_url": "https://api.nativeupdate.com/api/public/v1/jobs/01hq2xk8...",
   "build": { "id": 42, "version": "1.2.0", "status": "processing" }
 } }
 ```
@@ -439,7 +439,7 @@ curl -X POST \
 ```bash
 # 2. Read the job: once now, then again after each signal its `live` block announces
 curl -H "Authorization: Bearer $NATIVE_UPDATE_TOKEN" \
-  https://nativeupdatebe.aoneahsan.com/api/public/v1/jobs/01hq2xk8...
+  https://api.nativeupdate.com/api/public/v1/jobs/01hq2xk8...
 ```
 
 ```json
@@ -533,11 +533,11 @@ Todos os erros seguem o mesmo formato:
 
 ### Android
 
-A configuração Gradle do plugin inclui as bibliotecas Google Play App Update e Play Review (não adicione o artefato legado `com.google.android.play:core`). Para verificações em segundo plano, confira as permissões mescladas e a configuração do worker no [guia do Android](https://nativeupdate-docs.aoneahsan.com/platforms/android/).
+A configuração Gradle do plugin inclui as bibliotecas Google Play App Update e Play Review (não adicione o artefato legado `com.google.android.play:core`). Para verificações em segundo plano, confira as permissões mescladas e a configuração do worker no [guia do Android](https://docs.nativeupdate.com/platforms/android/).
 
 ### iOS
 
-Os redirecionamentos à loja e convites de avaliação usam APIs nativas. Verificações em segundo plano exigem a entrada `BGTaskSchedulerPermittedIdentifiers` e a capacidade Background fetch no app; veja o [guia do iOS](https://nativeupdate-docs.aoneahsan.com/platforms/ios/).
+Os redirecionamentos à loja e convites de avaliação usam APIs nativas. Verificações em segundo plano exigem a entrada `BGTaskSchedulerPermittedIdentifiers` e a capacidade Background fetch no app; veja o [guia do iOS](https://docs.nativeupdate.com/platforms/ios/).
 
 ### Web
 
@@ -592,8 +592,8 @@ async function handleTaskComplete() {
 
 ## Links
 
-- [Documentação completa](https://nativeupdate-docs.aoneahsan.com/)
-- [Referência da API](https://nativeupdate-docs.aoneahsan.com/reference/sdk/live-update/methods/)
-- [Exemplos de apps](https://nativeupdate-docs.aoneahsan.com/tutorials/first-ota-update/)
-- [Referência da CLI](https://nativeupdate-docs.aoneahsan.com/reference/cli/overview/)
-- [Guia de segurança](https://nativeupdate-docs.aoneahsan.com/concepts/security-model/)
+- [Documentação completa](https://docs.nativeupdate.com/)
+- [Referência da API](https://docs.nativeupdate.com/reference/sdk/live-update/methods/)
+- [Exemplos de apps](https://docs.nativeupdate.com/tutorials/first-ota-update/)
+- [Referência da CLI](https://docs.nativeupdate.com/reference/cli/overview/)
+- [Guia de segurança](https://docs.nativeupdate.com/concepts/security-model/)

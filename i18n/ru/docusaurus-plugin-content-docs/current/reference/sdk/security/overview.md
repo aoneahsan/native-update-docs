@@ -165,5 +165,5 @@ liveUpdate: {
 ---
 
 <div className="nu-author-card">
-Справочник команды Native Update. Источник типов — <code>src/definitions.ts</code> репозитория плагина. Нашли расхождение? <a href="https://nativeupdate.aoneahsan.com/contact">Сообщите нам</a>.
+Справочник команды Native Update. Источник типов — <code>src/definitions.ts</code> репозитория плагина. Нашли расхождение? <a href="https://nativeupdate.com/contact">Сообщите нам</a>.
 </div>

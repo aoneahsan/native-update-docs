@@ -10,7 +10,7 @@ last_update:
 
 # Planes, límites y entrega de actualizaciones
 
-El servicio alojado de Native Update tiene tres planes. Free incluye todas las funciones con hasta 30 aplicaciones y 5.000 dispositivos activos al mes; Pro y Team amplían los límites. Consulta los precios y límites actuales en la [página de precios](https://nativeupdate.aoneahsan.com/pricing). Un dispositivo activo al mes es un dispositivo distinto que comprobó si había actualizaciones durante ese mes natural.
+El servicio alojado de Native Update tiene tres planes. Free incluye todas las funciones con hasta 30 aplicaciones y 5.000 dispositivos activos al mes; Pro y Team amplían los límites. Consulta los precios y límites actuales en la [página de precios](https://nativeupdate.com/pricing). Un dispositivo activo al mes es un dispositivo distinto que comprobó si había actualizaciones durante ese mes natural.
 
 Esta página solo trata del servicio alojado. Un servidor que opere por su cuenta no envía estas respuestas.
 

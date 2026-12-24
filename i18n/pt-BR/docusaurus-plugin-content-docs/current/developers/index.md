@@ -27,10 +27,10 @@ Cada opção alcança apenas os aplicativos da sua própria conta. Aplicativos a
 
 - **Segredos só podem ser mostrados novamente logo após um login.** Um token, uma chave de aplicativo ou o segredo de assinatura de webhook volta a ser exibido apenas nos dez minutos após entrar com Google e, quando a verificação em duas etapas está ativa, com um código do autenticador. Veja [Verificação em duas etapas](/developers/two-step-sign-in).
 - **Exclusões exigem permissão.** Um token não exclui nada sem a permissão de exclusão selecionada. Um aplicativo de IA pode solicitar a exclusão; você confirma a ação no Native Update.
-- **Cada recurso tem um limite no seu plano.** A área Desenvolvedor mostra o consumo de tokens, requisições diárias à API (reinício às 00:00 UTC), endereços de webhook e conexões de IA. Os limites por plano estão na [página de preços](https://nativeupdate.aoneahsan.com/pricing).
+- **Cada recurso tem um limite no seu plano.** A área Desenvolvedor mostra o consumo de tokens, requisições diárias à API (reinício às 00:00 UTC), endereços de webhook e conexões de IA. Os limites por plano estão na [página de preços](https://nativeupdate.com/pricing).
 
 ## Documentação legível por máquina {#machine-readable}
 
-- Documento OpenAPI 3.1 gerado pelas rotas do backend: [`openapi.json`](https://nativeupdatebe.aoneahsan.com/api/public/v1/openapi.json) e versão Markdown [`openapi.md`](https://nativeupdatebe.aoneahsan.com/api/public/v1/openapi.md).
-- Descoberta MCP: [`/.well-known/oauth-protected-resource/mcp`](https://nativeupdatebe.aoneahsan.com/.well-known/oauth-protected-resource/mcp) e [`/.well-known/oauth-authorization-server`](https://nativeupdatebe.aoneahsan.com/.well-known/oauth-authorization-server).
+- Documento OpenAPI 3.1 gerado pelas rotas do backend: [`openapi.json`](https://api.nativeupdate.com/api/public/v1/openapi.json) e versão Markdown [`openapi.md`](https://api.nativeupdate.com/api/public/v1/openapi.md).
+- Descoberta MCP: [`/.well-known/oauth-protected-resource/mcp`](https://api.nativeupdate.com/.well-known/oauth-protected-resource/mcp) e [`/.well-known/oauth-authorization-server`](https://api.nativeupdate.com/.well-known/oauth-authorization-server).
 - Mudanças e datas: [histórico para desenvolvedores](/developers/changelog).

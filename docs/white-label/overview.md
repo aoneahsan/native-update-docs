@@ -26,7 +26,7 @@ There are two ways to get it:
 | Changes only you need | Custom work, quoted separately | Custom work, quoted separately |
 
 Prices, the bundle discount and the renewal plans are on the
-[white-label pricing page](https://nativeupdate.aoneahsan.com/white-label/pricing). That page reads them from our
+[white-label pricing page](https://nativeupdate.com/white-label/pricing). That page reads them from our
 licensing service, so it is the one place they are current; these docs don't repeat them.
 
 ## In this section
@@ -37,5 +37,5 @@ licensing service, so it is the one place they are current; these docs don't rep
 - [Verify a license](./verify.md): the license file every deployment serves, and how anyone checks it.
 - [Questions](./faq.md): source code, hosting, exclusivity and payment.
 
-The full agreement is in the [Terms of Service](https://nativeupdate.aoneahsan.com/terms#white-label), and the short
-version is on the [license terms page](https://nativeupdate.aoneahsan.com/white-label/license-terms).
+The full agreement is in the [Terms of Service](https://nativeupdate.com/terms#white-label), and the short
+version is on the [license terms page](https://nativeupdate.com/white-label/license-terms).

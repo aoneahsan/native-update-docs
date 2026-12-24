@@ -58,7 +58,7 @@ class App : Application() {
         NativeUpdate.init(
             this,
             NativeUpdateConfig.Builder(
-                serverUrl = "https://nativeupdatebe.aoneahsan.com/api",
+                serverUrl = "https://api.nativeupdate.com/api",
                 apiKey = BuildConfig.NATIVE_UPDATE_KEY,
                 publicKey = BuildConfig.NATIVE_UPDATE_PUBLIC_KEY,
             ).build(),

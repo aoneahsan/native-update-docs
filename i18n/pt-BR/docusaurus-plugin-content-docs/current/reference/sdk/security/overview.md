@@ -203,5 +203,5 @@ Para o logger configurado em `enableLogging`. O SDK não envia dados automaticam
 ---
 
 <div className="nu-author-card">
-Páginas de referência pela equipe do Native Update. Fonte: <code>src/definitions.ts</code> do repositório do plugin. Encontrou uma divergência? <a href="https://nativeupdate.aoneahsan.com/contact">Avise-nos</a>.
+Páginas de referência pela equipe do Native Update. Fonte: <code>src/definitions.ts</code> do repositório do plugin. Encontrou uma divergência? <a href="https://nativeupdate.com/contact">Avise-nos</a>.
 </div>

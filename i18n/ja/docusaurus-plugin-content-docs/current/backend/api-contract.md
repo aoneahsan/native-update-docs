@@ -24,7 +24,7 @@ CI やスクリプトからのアップロード、公開、昇格、配信割�
 
 端末向け更新サーバーとバンドルのダウンロードには HTTPS を使います。SDK は HTTPS 以外の更新 URL を拒否します。CLI のローカル確認サーバーは v5 の端末向けバックエンドではありません。
 
-基準 URL は `NativeUpdate.initialize()` に渡す `serverUrl` です。以下の端末向けパスはその URL からの相対パスです。ホスト型サービスでは `https://nativeupdatebe.aoneahsan.com/api` を使います。SDK が `/v1/updates/check` を追加します。自前のサーバーでは Express の例のように `/api` のないオリジンを使うこともできます。
+基準 URL は `NativeUpdate.initialize()` に渡す `serverUrl` です。以下の端末向けパスはその URL からの相対パスです。ホスト型サービスでは `https://api.nativeupdate.com/api` を使います。SDK が `/v1/updates/check` を追加します。自前のサーバーでは Express の例のように `/api` のないオリジンを使うこともできます。
 
 更新がない場合も成功応答は `200 OK` にします。SDK は HTTP 状態ではなく本文の `available` で区別します。`4xx` と `5xx` は実際の失敗に使ってください。`expiresAt` などの時刻にはタイムゾーン付き ISO 8601 を使います。
 

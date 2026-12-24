@@ -133,5 +133,5 @@ sequenceDiagram
 ---
 
 <div className="nu-author-card">
-صفحات المرجع من فريق Native Update. مصدر التعريفات: <code>src/definitions.ts</code> في مستودع الإضافة. هل وجدت اختلافًا؟ <a href="https://nativeupdate.aoneahsan.com/contact">أخبرنا</a>.
+صفحات المرجع من فريق Native Update. مصدر التعريفات: <code>src/definitions.ts</code> في مستودع الإضافة. هل وجدت اختلافًا؟ <a href="https://nativeupdate.com/contact">أخبرنا</a>.
 </div>

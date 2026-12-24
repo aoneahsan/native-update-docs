@@ -32,7 +32,7 @@ Capacitor उपयोग नहीं करते? वही खाता, य
 - **Capacitor ऐप टीमें** जो Microsoft के बंद App Center पर निर्भर हुए बिना Capacitor 9 पर CodePush जैसे OTA चाहती हैं।
 - **React, Vue, Angular या साधारण JavaScript वाले Capacitor ऐप**; SDK किसी एक framework से नहीं बँधा, लेकिन उदाहरण अलग-अलग हैं।
 - **अपना अपडेट सर्वर चलाने वाली टीमें**; HTTP अनुबंध पूरा दस्तावेज़ित है और CLI एक छोटा Express सर्वर बनाती है जो इस अनुबंध का जवाब देता है।
-- **होस्टेड सेवा चाहने वाली टीमें**; वही SDK एक configuration बदलाव से [Native Update सेवा](https://nativeupdate.aoneahsan.com) से जुड़ता है।
+- **होस्टेड सेवा चाहने वाली टीमें**; वही SDK एक configuration बदलाव से [Native Update सेवा](https://nativeupdate.com) से जुड़ता है।
 
 ## इसकी सीमाएँ
 
@@ -77,7 +77,7 @@ native-update 4.x (Capacitor 8) को केवल 14 फ़रवरी 2027 �
 
 ### मूल्य क्या है?
 
-Native Update License के तहत npm पैकेज अपने बनाए ऐप में बिना शुल्क इंस्टॉल और उपयोग किया जा सकता है। [होस्टेड सेवा](https://nativeupdate.aoneahsan.com) में Free और मूल्य पन्ने पर दिए सशुल्क प्लान हैं। दस्तावेज़ित अनुबंध लागू करने वाला अपना सर्वर भी जोड़ा जा सकता है; बदलने के लिए एक configuration मान बदलें।
+Native Update License के तहत npm पैकेज अपने बनाए ऐप में बिना शुल्क इंस्टॉल और उपयोग किया जा सकता है। [होस्टेड सेवा](https://nativeupdate.com) में Free और मूल्य पन्ने पर दिए सशुल्क प्लान हैं। दस्तावेज़ित अनुबंध लागू करने वाला अपना सर्वर भी जोड़ा जा सकता है; बदलने के लिए एक configuration मान बदलें।
 
 ### क्या Apple या Google ऐसे ऐप को मंज़ूरी देगा?
 
@@ -100,5 +100,5 @@ Native Update SaaS उत्पाद है, खुला स्रोत न�
 <div className="nu-author-card">
 <strong>Native Update के बारे में</strong>
 
-Native Update और ये दस्तावेज़ Native Update टीम बनाती और रखती है। कोई सवाल या दस्तावेज़ में कमी मिली? <a href="https://nativeupdate.aoneahsan.com/contact">संपर्क पन्ने</a> से लिखें।
+Native Update और ये दस्तावेज़ Native Update टीम बनाती और रखती है। कोई सवाल या दस्तावेज़ में कमी मिली? <a href="https://nativeupdate.com/contact">संपर्क पन्ने</a> से लिखें।
 </div>

@@ -38,7 +38,7 @@ Se o uso principal do CodePush era análise de uso ou implantações de homologa
 
 Escolha um backend que siga o [contrato da API](/backend/overview):
 
-- O serviço hospedado em [nativeupdate.aoneahsan.com](https://nativeupdate.aoneahsan.com) é o equivalente mais próximo ao CodePush como serviço. Tem plano gratuito e planos pagos; você não opera o servidor.
+- O serviço hospedado em [nativeupdate.com](https://nativeupdate.com) é o equivalente mais próximo ao CodePush como serviço. Tem plano gratuito e planos pagos; você não opera o servidor.
 - Um servidor próprio que implemente o [Contrato da API](/backend/api-contract), se quiser controlar os dados.
 
 Crie um canal de teste separado no backend escolhido. O servidor local da CLI serve para inspeção e não implementa o contrato v5 do dispositivo.

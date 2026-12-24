@@ -12,7 +12,7 @@ last_update:
 
 ## La licence comprend-elle le code source ?
 
-Non. Avec une licence, nous exploitons Native Update pour vous, sous votre nom. Le code source n’est transféré que dans le cadre d’un [rachat](https://nativeupdate.aoneahsan.com/white-label/buyout).
+Non. Avec une licence, nous exploitons Native Update pour vous, sous votre nom. Le code source n’est transféré que dans le cadre d’un [rachat](https://nativeupdate.com/white-label/buyout).
 
 ## Que comprend le rachat ?
 
@@ -20,7 +20,7 @@ Le code source de tous les dépôts nécessaires à Native Update : le plugin 
 
 ## Y a-t-il d’autres sommes à payer après le rachat ?
 
-Oui. Une redevance de 7 % du chiffre d’affaires brut généré par Native Update, hors taxe de vente ou TVA collectée, reste due. Elle est versée chaque trimestre avec un relevé de revenus, tant que le produit génère des revenus. Elle reste due si vous revendez le produit. Les [conditions de licence](https://nativeupdate.aoneahsan.com/white-label/license-terms) précisent ces obligations.
+Oui. Une redevance de 7 % du chiffre d’affaires brut généré par Native Update, hors taxe de vente ou TVA collectée, reste due. Elle est versée chaque trimestre avec un relevé de revenus, tant que le produit génère des revenus. Elle reste due si vous revendez le produit. Les [conditions de licence](https://nativeupdate.com/white-label/license-terms) précisent ces obligations.
 
 ## Peut-il fonctionner sur nos propres serveurs ?
 
@@ -40,8 +40,8 @@ Pas actuellement. L’application Android du tableau de bord n’est pas encore 
 
 ## Comment payer ?
 
-Par virement bancaire Wise, depuis notre page de paiement, pour le montant exact indiqué sur la [page des tarifs](https://nativeupdate.aoneahsan.com/white-label/pricing). Nous confirmons le virement et vous envoyons la clé de licence par e-mail.
+Par virement bancaire Wise, depuis notre page de paiement, pour le montant exact indiqué sur la [page des tarifs](https://nativeupdate.com/white-label/pricing). Nous confirmons le virement et vous envoyons la clé de licence par e-mail.
 
 ## Pouvez-vous l’adapter à nos besoins ?
 
-Oui, en tant que [travail sur mesure](https://nativeupdate.aoneahsan.com/white-label/custom-work), facturé sur devis.
+Oui, en tant que [travail sur mesure](https://nativeupdate.com/white-label/custom-work), facturé sur devis.

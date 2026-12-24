@@ -21,9 +21,9 @@ last_update:
 
 ## 2026-11-21 {#2026-11-21}
 
-- **MCP 服务器**位于 `https://nativeupdatebe.aoneahsan.com/mcp`，供 Claude、ChatGPT、Claude Code 和 Cursor 使用：OAuth 2.1、PKCE `S256`、动态客户端注册、控制台中的同意页面、九项 Native Update 权限，以及需要您确认的删除操作。参见 [AI 应用](/developers/assistants)。
+- **MCP 服务器**位于 `https://api.nativeupdate.com/mcp`，供 Claude、ChatGPT、Claude Code 和 Cursor 使用：OAuth 2.1、PKCE `S256`、动态客户端注册、控制台中的同意页面、九项 Native Update 权限，以及需要您确认的删除操作。参见 [AI 应用](/developers/assistants)。
 - **Webhook** 使用 Standard Webhooks 签名，涵盖构建、应用和应用密钥的 12 种事件，支持重试、暂停和交付日志，并检查地址是否指向私有网络。参见 [Webhook](/developers/webhooks)。
 - **两步登录**适用于所有账户：验证器应用、10 个恢复代码、可主动选择的 7 天已记住浏览器，同时覆盖控制台和 Nova。参见[两步登录](/developers/two-step-sign-in)。
 - **机密重新显示的 10 分钟规则：**令牌、应用密钥或 Webhook 签名密钥，只能在近期登录后重新显示；启用两步登录时还需验证码。参见[访问令牌](/developers/access-tokens#ten-minute-rule)。
-- **公共管理 API 的 OpenAPI 3.1 文档**由后端路由生成：[ `openapi.json`](https://nativeupdatebe.aoneahsan.com/api/public/v1/openapi.json)。参见 [API](/developers/api)。
+- **公共管理 API 的 OpenAPI 3.1 文档**由后端路由生成：[ `openapi.json`](https://api.nativeupdate.com/api/public/v1/openapi.json)。参见 [API](/developers/api)。
 - **方案限制**涵盖访问令牌、每天 API 请求次数、Webhook 地址和 AI 连接，并在开发者区域显示。

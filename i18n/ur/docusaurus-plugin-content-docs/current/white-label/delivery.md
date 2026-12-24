@@ -10,7 +10,7 @@ last_update:
 
 # وائٹ لیبل لائسنس میں کیا ملتا ہے
 
-لائسنس میں وہ حصے شامل ہوتے ہیں جو آپ [قیمتوں کے صفحے](https://nativeupdate.aoneahsan.com/white-label/pricing) پر منتخب کریں۔ اس وقت دو حصے دستیاب ہیں۔
+لائسنس میں وہ حصے شامل ہوتے ہیں جو آپ [قیمتوں کے صفحے](https://nativeupdate.com/white-label/pricing) پر منتخب کریں۔ اس وقت دو حصے دستیاب ہیں۔
 
 ## ڈیش بورڈ اور اپ ڈیٹ سرور {#dashboard-and-update-server}
 
@@ -52,6 +52,6 @@ Native Update کا وہ حصہ جس کی ہم آپ کے نام سے میزبان
 
 ## کیا شامل نہیں {#not-included}
 
-- سورس کوڈ۔ یہ صرف [مکمل خریداری](https://nativeupdate.aoneahsan.com/white-label/buyout) کے ساتھ ملتا ہے۔
-- صرف آپ کے لیے کی گئی تبدیلیاں۔ یہ [خصوصی کام](https://nativeupdate.aoneahsan.com/white-label/custom-work) ہے، جس کی قیمت الگ طے ہوتی ہے۔
+- سورس کوڈ۔ یہ صرف [مکمل خریداری](https://nativeupdate.com/white-label/buyout) کے ساتھ ملتا ہے۔
+- صرف آپ کے لیے کی گئی تبدیلیاں۔ یہ [خصوصی کام](https://nativeupdate.com/white-label/custom-work) ہے، جس کی قیمت الگ طے ہوتی ہے۔
 - آپ کے اپنے منتخب کردہ اخراجات، جیسے ڈومین یا کوئی اضافی بامعاوضہ سروس۔

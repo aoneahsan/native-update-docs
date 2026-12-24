@@ -74,7 +74,7 @@ appId: '550e8400-e29b-41d4-a716-446655440000'
 HTTPS origin of your update server. **Plain HTTP is rejected** at startup — use HTTPS even in development. Trailing slash is optional. The plugin appends `/v1/updates/check` itself, so for the hosted backend the value is:
 
 ```typescript
-serverUrl: 'https://nativeupdatebe.aoneahsan.com/api'
+serverUrl: 'https://api.nativeupdate.com/api'
 ```
 
 ---

@@ -68,7 +68,7 @@ appId: '550e8400-e29b-41d4-a716-446655440000'
 更新サーバーの HTTPS URL です。**平文 HTTP は起動時に拒否**されるため、開発中も HTTPS を使ってください。末尾の `/` は任意です。プラグインが `/v1/updates/check` を追加するため、ホスト型バックエンドでは次を指定します。
 
 ```typescript
-serverUrl: 'https://nativeupdatebe.aoneahsan.com/api'
+serverUrl: 'https://api.nativeupdate.com/api'
 ```
 
 ### `apiKey`

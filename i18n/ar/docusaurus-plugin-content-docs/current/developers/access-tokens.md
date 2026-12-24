@@ -38,7 +38,7 @@ last_update:
 
 ```bash
 curl -H "Authorization: Bearer $NATIVE_UPDATE_TOKEN" \
-  https://nativeupdatebe.aoneahsan.com/api/public/v1/token
+  https://api.nativeupdate.com/api/public/v1/token
 ```
 
 يستطيع كل رمز قراءة التطبيقات وإنشاءها وتعديلها، ورفع الإصدارات ونشرها وترقيتها بين القنوات وطرحها، وإنشاء مفاتيح التطبيقات وتدويرها وتقييدها، وإدارة مفتاح التوقيع، ونسخ مخزن المفاتيح احتياطيًا. تبقى إدارة رموز الوصول نفسها، إنشاءً وتدويرًا وحذفًا، في لوحة التحكم؛ لا يستطيع رمز إصدار رمز آخر.

@@ -33,7 +33,7 @@
   },
   "link.item.label.Dashboard": {
     "message": "Panel",
-    "description": "The label of footer link with label=Dashboard linking to https://nativeupdate.aoneahsan.com"
+    "description": "The label of footer link with label=Dashboard linking to https://nativeupdate.com"
   },
   "link.item.label.All places": {
     "message": "Todas las opciones",
@@ -97,11 +97,11 @@
   },
   "link.item.label.Contact": {
     "message": "Contacto",
-    "description": "The label of footer link with label=Contact linking to https://nativeupdate.aoneahsan.com/contact"
+    "description": "The label of footer link with label=Contact linking to https://nativeupdate.com/contact"
   },
   "link.item.label.Terms of Service": {
     "message": "Condiciones del servicio",
-    "description": "The label of footer link with label=Terms of Service linking to https://nativeupdate.aoneahsan.com/terms"
+    "description": "The label of footer link with label=Terms of Service linking to https://nativeupdate.com/terms"
   },
   "copyright": {
     "message": "© {year} Native Update",

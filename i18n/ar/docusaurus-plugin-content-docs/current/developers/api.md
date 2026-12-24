@@ -11,11 +11,11 @@ last_update:
 
 # واجهة الإدارة العامة
 
-**تؤدي واجهة API على `https://nativeupdatebe.aoneahsan.com/api/public/v1` وظائف لوحة التحكم على تطبيقاتك:** إنشاء التطبيقات وتعديلها، ورفع الحزم ونشرها وترقيتها بين القنوات وطرحها، وإنشاء مفاتيح التطبيقات وتقييدها، وإدارة مفتاح التوقيع، ونسخ مخزن المفاتيح احتياطيًا. يرسل كل طلب [رمز وصول](/developers/access-tokens):
+**تؤدي واجهة API على `https://api.nativeupdate.com/api/public/v1` وظائف لوحة التحكم على تطبيقاتك:** إنشاء التطبيقات وتعديلها، ورفع الحزم ونشرها وترقيتها بين القنوات وطرحها، وإنشاء مفاتيح التطبيقات وتقييدها، وإدارة مفتاح التوقيع، ونسخ مخزن المفاتيح احتياطيًا. يرسل كل طلب [رمز وصول](/developers/access-tokens):
 
 ```bash
 curl -H "Authorization: Bearer $NATIVE_UPDATE_TOKEN" \
-  "https://nativeupdatebe.aoneahsan.com/api/public/v1/apps?per_page=50"
+  "https://api.nativeupdate.com/api/public/v1/apps?per_page=50"
 ```
 
 يوجد الدليل الكامل في قسم واجهة API العامة، لذا لا نكرره هنا:
@@ -28,8 +28,8 @@ curl -H "Authorization: Bearer $NATIVE_UPDATE_TOKEN" \
 
 يولّد الخادم مستند OpenAPI 3.1 من قائمة مساراته، ويفشل اختبار العقد عند اختلاف مسار عن المستند. المستند عام ولا يحتاج إلى رمز:
 
-- [`openapi.json`](https://nativeupdatebe.aoneahsan.com/api/public/v1/openapi.json): استخدمه مع مولّد عملاء API أو Postman أو وكيل برمجة AI.
-- [`openapi.md`](https://nativeupdatebe.aoneahsan.com/api/public/v1/openapi.md): العمليات نفسها بصيغة Markdown، للقراءة أو الإدراج في طلب.
+- [`openapi.json`](https://api.nativeupdate.com/api/public/v1/openapi.json): استخدمه مع مولّد عملاء API أو Postman أو وكيل برمجة AI.
+- [`openapi.md`](https://api.nativeupdate.com/api/public/v1/openapi.md): العمليات نفسها بصيغة Markdown، للقراءة أو الإدراج في طلب.
 
 تذكر كل عملية حذف الصلاحية الاختيارية اللازمة لها، حتى يعرف البرنامج قبل الطلب ما إذا كان سيعيد `403 TOKEN_PERMISSION_DENIED`.
 

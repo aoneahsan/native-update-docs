@@ -10,7 +10,7 @@ last_update:
 
 # Первое OTA-обновление
 
-В этом руководстве вы доставите одно изменение веб-слоя в тестовую сборку. Понадобятся работающее приложение Capacitor 9, тестовое устройство Android или iOS и аккаунт в [размещённом сервисе Native Update](https://nativeupdate.aoneahsan.com). Сервер обновлений должен использовать HTTPS. Первый выпуск оставьте в тестовом канале, чтобы проверить весь путь до доставки пользователям.
+В этом руководстве вы доставите одно изменение веб-слоя в тестовую сборку. Понадобятся работающее приложение Capacitor 9, тестовое устройство Android или iOS и аккаунт в [размещённом сервисе Native Update](https://nativeupdate.com). Сервер обновлений должен использовать HTTPS. Первый выпуск оставьте в тестовом канале, чтобы проверить весь путь до доставки пользователям.
 
 ## 1. Подготовьте приложение и ключ подписи
 
@@ -38,7 +38,7 @@ import { NativeUpdate, ChecksumAlgorithm } from 'native-update';
 
 await NativeUpdate.initialize({
   appId: '550e8400-e29b-41d4-a716-446655440000',
-  serverUrl: 'https://nativeupdatebe.aoneahsan.com/api',
+  serverUrl: 'https://api.nativeupdate.com/api',
   apiKey: import.meta.env.VITE_NATIVE_UPDATE_API_KEY,
   channel: 'test',
   publicKey: import.meta.env.VITE_NATIVE_UPDATE_PUBLIC_KEY,

@@ -125,5 +125,5 @@ await NativeUpdate.enableBackgroundUpdates({
 ---
 
 <div className="nu-author-card">
-وثّق فريق Native Update هذه الصفحات اعتمادًا على <code>src/definitions.ts</code> في مستودع الإضافة. هل وجدت اختلافًا؟ <a href="https://nativeupdate.aoneahsan.com/contact">أخبرنا</a>.
+وثّق فريق Native Update هذه الصفحات اعتمادًا على <code>src/definitions.ts</code> في مستودع الإضافة. هل وجدت اختلافًا؟ <a href="https://nativeupdate.com/contact">أخبرنا</a>.
 </div>

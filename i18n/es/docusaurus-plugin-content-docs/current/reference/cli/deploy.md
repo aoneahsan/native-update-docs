@@ -25,7 +25,7 @@ Prefiera la variable a `--token`: un argumento puede quedar en el historial del 
 | Ajuste | Variable | Opción | Predeterminado |
 |---|---|---|---|
 | Token | `NATIVE_UPDATE_TOKEN` | `-t, --token` | Obligatorio |
-| Backend | `NATIVE_UPDATE_SERVER` | `-s, --server` | `https://nativeupdatebe.aoneahsan.com` |
+| Backend | `NATIVE_UPDATE_SERVER` | `-s, --server` | `https://api.nativeupdate.com` |
 
 Configure `NATIVE_UPDATE_SERVER` solo si usa su propio servidor.
 

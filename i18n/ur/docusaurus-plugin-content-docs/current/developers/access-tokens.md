@@ -38,7 +38,7 @@ last_update:
 
 ```bash
 curl -H "Authorization: Bearer $NATIVE_UPDATE_TOKEN" \
-  https://nativeupdatebe.aoneahsan.com/api/public/v1/token
+  https://api.nativeupdate.com/api/public/v1/token
 ```
 
 ہر ٹوکن ایپس پڑھ، بنا اور بدل سکتا ہے؛ بنڈلز اپ لوڈ، شائع، promote اور مرحلہ وار جاری کر سکتا ہے؛ ایپ کلیدیں بنا، گھما اور محدود کر سکتا ہے؛ دستخطی کلید سنبھال اور keystore کا بیک اپ لے سکتا ہے۔ ٹوکن خود بنانے، گھمانے اور حذف کرنے کا کام ڈیش بورڈ میں رہتا ہے: کوئی ٹوکن دوسرا ٹوکن نہیں بنا سکتا۔

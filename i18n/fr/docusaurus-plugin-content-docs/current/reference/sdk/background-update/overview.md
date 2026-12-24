@@ -117,5 +117,5 @@ Sur iOS, une fermeture forcée suspend la planification jusqu’à la réouvertu
 Non. Cette API ne sert qu’à vérifier les types de mises à jour choisis dans `updateTypes`. Pour un autre travail en arrière-plan, utilisez un plugin Capacitor adapté.
 
 <div className="nu-author-card">
-Référence entretenue par l’équipe Native Update. Source des types : <code>src/definitions.ts</code>. Une divergence ? <a href="https://nativeupdate.aoneahsan.com/contact">Écrivez-nous</a>.
+Référence entretenue par l’équipe Native Update. Source des types : <code>src/definitions.ts</code>. Une divergence ? <a href="https://nativeupdate.com/contact">Écrivez-nous</a>.
 </div>

@@ -10,7 +10,7 @@ last_update:
 
 # 方案限制与更新交付
 
-Native Update 托管服务有三种方案。Free 包含全部功能，限制为 30 个应用和 5,000 位每月活跃用户；Pro 和 Team 提高了限制。当前价格与额度见[价格页面](https://nativeupdate.aoneahsan.com/pricing)。每月活跃用户指当月检查过更新的不同设备。
+Native Update 托管服务有三种方案。Free 包含全部功能，限制为 30 个应用和 5,000 位每月活跃用户；Pro 和 Team 提高了限制。当前价格与额度见[价格页面](https://nativeupdate.com/pricing)。每月活跃用户指当月检查过更新的不同设备。
 
 本页只说明托管服务。您自建的服务器不会发送这里所述的限制响应。
 

@@ -12,7 +12,7 @@ last_update:
 
 The hosted Native Update service has three plans. Free includes every feature with 30 apps and 5,000 monthly
 active users; Pro and Team raise the limits. Current prices and limits are on the
-[pricing page](https://nativeupdate.aoneahsan.com/pricing). A monthly active user is a distinct device that
+[pricing page](https://nativeupdate.com/pricing). A monthly active user is a distinct device that
 checked for updates in the calendar month.
 
 This page is about the hosted service only. A server you run yourself never sends any of this.

@@ -23,7 +23,7 @@ Puede elegir entre dos opciones:
 | Regalías | Ninguna | El 7 % de sus ingresos brutos, pagado trimestralmente mientras genere ingresos |
 | Cambios exclusivos para usted | Trabajo a medida presupuestado por separado | Trabajo a medida presupuestado por separado |
 
-Los precios, el descuento por contratar varios grupos y las renovaciones están en la [página de precios de marca blanca](https://nativeupdate.aoneahsan.com/white-label/pricing). Los datos proceden del servicio de licencias; por eso no repetimos cifras aquí.
+Los precios, el descuento por contratar varios grupos y las renovaciones están en la [página de precios de marca blanca](https://nativeupdate.com/white-label/pricing). Los datos proceden del servicio de licencias; por eso no repetimos cifras aquí.
 
 ## En esta sección
 
@@ -33,4 +33,4 @@ Los precios, el descuento por contratar varios grupos y las renovaciones están 
 - [Verificar una licencia](./verify.md): el archivo de licencia de cada instalación y cómo consultarlo.
 - [Preguntas frecuentes](./faq.md): código fuente, alojamiento, exclusividad y pago.
 
-El acuerdo completo está en las [Condiciones del servicio](https://nativeupdate.aoneahsan.com/terms#white-label). También tiene un resumen en la [página de condiciones de licencia](https://nativeupdate.aoneahsan.com/white-label/license-terms).
+El acuerdo completo está en las [Condiciones del servicio](https://nativeupdate.com/terms#white-label). También tiene un resumen en la [página de condiciones de licencia](https://nativeupdate.com/white-label/license-terms).

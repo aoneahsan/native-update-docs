@@ -11,12 +11,12 @@ last_update:
 # Native Update supporter licence
 
 If Native Update has saved you a store review or two, you can buy a supporter licence at
-[nativeupdate.aoneahsan.com/support](https://nativeupdate.aoneahsan.com/support).
+[nativeupdate.com/support](https://nativeupdate.com/support).
 
 - **Once or monthly.** Choose either.
 - **Your price.** Pick a suggested amount or name your own, from $1.
 - **No account needed.** Anyone can support the project, signed in or not.
-- **Licence key included.** Polar emails the key after payment. The licence does not change your plan; plans are on the [pricing page](https://nativeupdate.aoneahsan.com/pricing).
+- **Licence key included.** Polar emails the key after payment. The licence does not change your plan; plans are on the [pricing page](https://nativeupdate.com/pricing).
 
 Polar handles the payment and issues the licence key. The amount you choose opens on Polar's checkout, where you
 can still change it before paying.

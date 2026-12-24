@@ -81,7 +81,7 @@ stateDiagram-v2
 
 SDK не требует оплаты: пакет npm можно бесплатно использовать в своих приложениях по [Native Update License](/about). Для серверной стороны выберите:
 
-- **Облачную [службу Native Update](https://nativeupdate.aoneahsan.com)** с бесплатным тарифом для небольших приложений и платными тарифами на странице цен.
+- **Облачную [службу Native Update](https://nativeupdate.com)** с бесплатным тарифом для небольших приложений и платными тарифами на странице цен.
 - **Собственный сервер** по [контракту API](/backend/api-contract).
 
 SDK не отправляет телеметрию сторонним службам.
@@ -115,5 +115,5 @@ SDK не ограничивает список названий. Обычно и
 ---
 
 <div className="nu-author-card">
-Справочные страницы команды Native Update. Источник: <code>src/definitions.ts</code> в репозитории плагина. Нашли расхождение? <a href="https://nativeupdate.aoneahsan.com/contact">Сообщите нам</a>.
+Справочные страницы команды Native Update. Источник: <code>src/definitions.ts</code> в репозитории плагина. Нашли расхождение? <a href="https://nativeupdate.com/contact">Сообщите нам</a>.
 </div>

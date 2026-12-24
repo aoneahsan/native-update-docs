@@ -125,5 +125,5 @@ iOS では、アプリを再び開くまでバックグラウンドの予約が�
 ---
 
 <div className="nu-author-card">
-Native Updateチームによるリファレンスです。根拠となる型定義はプラグインリポジトリの<code>src/definitions.ts</code>です。食い違いを見つけたら<a href="https://nativeupdate.aoneahsan.com/contact">お知らせください</a>。
+Native Updateチームによるリファレンスです。根拠となる型定義はプラグインリポジトリの<code>src/definitions.ts</code>です。食い違いを見つけたら<a href="https://nativeupdate.com/contact">お知らせください</a>。
 </div>

@@ -38,7 +38,7 @@ Microsoft نے App Center، 31 مارچ 2025 کو بند کیا۔ production م�
 
 [Backend تعارف](/backend/overview) میں API معاہدہ اور سرور کے راستے درج ہیں:
 
-- [nativeupdate.aoneahsan.com](https://nativeupdate.aoneahsan.com) کی ہوسٹڈ سروس، CodePush جیسی managed خدمت؛ Free اور paid plans ہیں۔
+- [nativeupdate.com](https://nativeupdate.com) کی ہوسٹڈ سروس، CodePush جیسی managed خدمت؛ Free اور paid plans ہیں۔
 - اپنا سرور جو [API Contract](/backend/api-contract) نافذ کرے، اگر data کا اختیار اپنے پاس رکھنا ہو۔
 - منتقلی کی آزمائش کے لیے ہوسٹڈ یا اپنے بیک اینڈ پر الگ test channel استعمال کریں۔ CLI کا مقامی inspection server، v5 ڈیوائس update contract نافذ نہیں کرتا۔
 

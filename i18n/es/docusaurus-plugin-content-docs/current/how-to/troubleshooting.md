@@ -30,7 +30,7 @@ Siga este orden. Una actualización que no llega suele deberse a un canal o ID d
    ```bash
    curl -H "X-API-Key: nu_app_…" -H "X-Device-ID: test" \
         -H "X-Current-Version: 1.0.0" -H "X-Platform: android" \
-        "https://nativeupdatebe.aoneahsan.com/api/v1/updates/check?channel=production"
+        "https://api.nativeupdate.com/api/v1/updates/check?channel=production"
    ```
 
    `{"available": false}` indica que el backend no tiene una versión posterior para ese canal. Corrija la publicación, no la aplicación.
@@ -107,7 +107,7 @@ Durante el desarrollo, active registros detallados al inicializar:
 ```typescript
 await NativeUpdate.initialize({
   appId: '550e8400-e29b-41d4-a716-446655440000',
-  serverUrl: 'https://nativeupdatebe.aoneahsan.com/api',
+  serverUrl: 'https://api.nativeupdate.com/api',
   apiKey: 'nu_app_…',
   publicKey: '<your public key PEM>',
   requireSignature: true,
@@ -130,4 +130,4 @@ console.log('security info:', await NativeUpdate.getSecurityInfo());
 - Las actualizaciones de Play (`getAppUpdateInfo()`, `performImmediateUpdate()` y otras) requieren instalación desde Play en un dispositivo con sus servicios.
 - Las consultas en segundo plano de iOS requieren Background App Refresh y la capacidad correspondiente en Xcode.
 
-Si persiste el problema, reúna la versión del plugin, plataforma y sistema operativo, `result.status` de `sync()` y eventos `updateStateChanged`, y envíelos desde la [página de contacto](https://nativeupdate.aoneahsan.com/contact).
+Si persiste el problema, reúna la versión del plugin, plataforma y sistema operativo, `result.status` de `sync()` y eventos `updateStateChanged`, y envíelos desde la [página de contacto](https://nativeupdate.com/contact).

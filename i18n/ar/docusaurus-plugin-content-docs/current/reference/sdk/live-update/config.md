@@ -74,7 +74,7 @@ appId: '550e8400-e29b-41d4-a716-446655440000'
 عنوان HTTPS لخادم التحديث. **يُرفض HTTP** عند البدء؛ استخدم HTTPS حتى في التطوير. الشرطة المائلة الأخيرة اختيارية. تضيف الإضافة `/v1/updates/check` بنفسها؛ لذا يكون عنوان الخادم المستضاف:
 
 ```typescript
-serverUrl: 'https://nativeupdatebe.aoneahsan.com/api'
+serverUrl: 'https://api.nativeupdate.com/api'
 ```
 
 ---

@@ -21,9 +21,9 @@ last_update:
 
 ## 2026-11-21 {#2026-11-21}
 
-- Claude، ChatGPT، Claude Code اور Cursor کے لیے **MCP سرور** `https://nativeupdatebe.aoneahsan.com/mcp` پر: PKCE `S256` کے ساتھ OAuth 2.1، Dynamic Client Registration، ڈیش بورڈ میں Native Update کی اپنی نو اجازتوں والا رضامندی کا صفحہ، اور حذف کرنے سے پہلے آپ کی منظوری۔ [AI ایپس](/developers/assistants)۔
+- Claude، ChatGPT، Claude Code اور Cursor کے لیے **MCP سرور** `https://api.nativeupdate.com/mcp` پر: PKCE `S256` کے ساتھ OAuth 2.1، Dynamic Client Registration، ڈیش بورڈ میں Native Update کی اپنی نو اجازتوں والا رضامندی کا صفحہ، اور حذف کرنے سے پہلے آپ کی منظوری۔ [AI ایپس](/developers/assistants)۔
 - **ویب ہکس**: Standard Webhooks دستخط، بنڈلز، ایپس اور ایپ کلیدوں سے متعلق بارہ واقعات، دوبارہ کوشش، وقفہ، ترسیل کا ریکارڈ، اور نجی نیٹ ورکس کے خلاف پتے کی جانچ۔ [ویب ہکس](/developers/webhooks)۔
 - ہر اکاؤنٹ کے لیے **دو مرحلہ سائن اِن**: authenticator ایپ، دس ریکوری کوڈ، اور اختیاری 7 روز کے لیے یاد رکھا گیا براؤزر، ڈیش بورڈ اور Nova دونوں میں۔ [دو مرحلہ سائن اِن](/developers/two-step-sign-in)۔
 - ہر خفیہ قدر کے لیے **10 منٹ کا اصول**: ٹوکن، ایپ کلید یا ویب ہک کی دستخطی کلید حالیہ سائن اِن کے 10 منٹ کے اندر ہی دوبارہ دکھائی جاتی ہے؛ دو مرحلہ سائن اِن فعال ہو تو کوڈ بھی چاہیے۔ [رسائی کے ٹوکن](/developers/access-tokens#ten-minute-rule)۔
-- بیک اینڈ کی روٹس سے تیار کردہ Public Management API کی **OpenAPI 3.1** دستاویز: [`openapi.json`](https://nativeupdatebe.aoneahsan.com/api/public/v1/openapi.json)۔ [API](/developers/api)۔
+- بیک اینڈ کی روٹس سے تیار کردہ Public Management API کی **OpenAPI 3.1** دستاویز: [`openapi.json`](https://api.nativeupdate.com/api/public/v1/openapi.json)۔ [API](/developers/api)۔
 - رسائی کے ٹوکن، روزانہ API درخواستوں، ویب ہک پتوں اور AI کنکشنز کی **پلان کی حدیں** ڈیولپر حصے میں دکھائی جاتی ہیں۔

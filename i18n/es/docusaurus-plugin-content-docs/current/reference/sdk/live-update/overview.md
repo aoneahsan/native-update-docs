@@ -77,7 +77,7 @@ Cada paquete del dispositivo tiene uno de estos estados. Los métodos consultan 
 
 El paquete npm se puede usar sin coste bajo la [licencia de Native Update](/about). Para el servidor puede:
 
-- Usar el [servicio alojado de Native Update](https://nativeupdate.aoneahsan.com), con un plan Free para aplicaciones pequeñas y planes de pago en su página de precios.
+- Usar el [servicio alojado de Native Update](https://nativeupdate.com), con un plan Free para aplicaciones pequeñas y planes de pago en su página de precios.
 - Ejecutar su servidor conforme al [contrato de API](/backend/api-contract).
 
 El SDK no envía telemetría a terceros.
@@ -111,5 +111,5 @@ Configura `allowEmulator: true` en [la configuración](./config.md). Su valor pr
 ---
 
 <div className="nu-author-card">
-Referencia del equipo de Native Update. Fuente técnica: <code>src/definitions.ts</code> del repositorio del plugin. ¿Ve una discrepancia? <a href="https://nativeupdate.aoneahsan.com/contact">Escríbenos</a>.
+Referencia del equipo de Native Update. Fuente técnica: <code>src/definitions.ts</code> del repositorio del plugin. ¿Ve una discrepancia? <a href="https://nativeupdate.com/contact">Escríbenos</a>.
 </div>

@@ -36,8 +36,8 @@ await NativeUpdate.configure({
   liveUpdate: {
     appId: '550e8400-e29b-41d4-a716-446655440000', // UUID issued by the dashboard; not the native package ID
     // Canonical rule: serverUrl is the backend base; the plugin appends
-    // /v1/updates/check. Hosted backend: https://nativeupdatebe.aoneahsan.com/api
-    serverUrl: 'https://nativeupdatebe.aoneahsan.com/api',
+    // /v1/updates/check. Hosted backend: https://api.nativeupdate.com/api
+    serverUrl: 'https://api.nativeupdate.com/api',
     // Sent as X-API-Key on every check. Mint/copy in the dashboard
     // (Apps → your app → API Keys). Supported here since v3.1.3.
     apiKey: 'nu_app_…',
@@ -210,7 +210,7 @@ interface LiveUpdateConfig {
 }
 ```
 
-हर अनुभाग के सभी फ़ील्ड `src/definitions.ts` या [कॉन्फ़िगरेशन मार्गदर्शिका](https://nativeupdate-docs.aoneahsan.com/reference/sdk/core/config/) में देखें।
+हर अनुभाग के सभी फ़ील्ड `src/definitions.ts` या [कॉन्फ़िगरेशन मार्गदर्शिका](https://docs.nativeupdate.com/reference/sdk/core/config/) में देखें।
 
 ## इवेंट लिसनर {#event-listeners}
 
@@ -253,7 +253,7 @@ const stateListener = await NativeUpdate.addListener('updateStateChanged', (even
 
 ## बैकएंड की आवश्यकताएँ {#backend-requirements}
 
-सबसे आसान तरीका: [nativeupdate.aoneahsan.com](https://nativeupdate.aoneahsan.com) पर होस्ट किया गया बैकएंड इस्तेमाल करें। मुफ़्त डैशबोर्ड में ऐप दर्ज करें, बंडल अपलोड करें और `serverUrl` तथा API key लें। अपना सर्वर चलाने पर उसे यह अनुबंध लागू करना होगा ([सर्वर आवश्यकताएँ](https://nativeupdate-docs.aoneahsan.com/backend/overview/)):
+सबसे आसान तरीका: [nativeupdate.com](https://nativeupdate.com) पर होस्ट किया गया बैकएंड इस्तेमाल करें। मुफ़्त डैशबोर्ड में ऐप दर्ज करें, बंडल अपलोड करें और `serverUrl` तथा API key लें। अपना सर्वर चलाने पर उसे यह अनुबंध लागू करना होगा ([सर्वर आवश्यकताएँ](https://docs.nativeupdate.com/backend/overview/)):
 
 ### GET {serverUrl}/v1/updates/check?channel={channel}
 
@@ -357,13 +357,13 @@ Access token उपयोगकर्ता स्तर का secret है �
 Authorization: Bearer nu_pat_…
 ```
 
-Base URL: `https://nativeupdatebe.aoneahsan.com/api/public/v1`। यदि आपका transport `Authorization` हेडर पहले से इस्तेमाल करता है, तो `X-Access-Token: nu_pat_…` भी चलेगा।
+Base URL: `https://api.nativeupdate.com/api/public/v1`। यदि आपका transport `Authorization` हेडर पहले से इस्तेमाल करता है, तो `X-Access-Token: nu_pat_…` भी चलेगा।
 
 **यहाँ से शुरू करें।** `GET /token` एजेंट को बताता है कि वह कौन है और किन ऐप पर काम कर सकता है; ऐप ID अनुमान से लेने की ज़रूरत नहीं।
 
 ```bash
 curl -H "Authorization: Bearer $NATIVE_UPDATE_TOKEN" \
-  https://nativeupdatebe.aoneahsan.com/api/public/v1/token
+  https://api.nativeupdate.com/api/public/v1/token
 ```
 
 ```json
@@ -402,9 +402,9 @@ curl -H "Authorization: Bearer $NATIVE_UPDATE_TOKEN" \
 | GET · PUT | `/apps/{app}/update-floor` | हर प्लेटफ़ॉर्म का न्यूनतम वर्शन और उसके अटके डिवाइस · एक प्लेटफ़ॉर्म तय करें (`platform` और इनमें से कोई भी: `min_version`, `min_version_code`, `mode`, `first_run_wait_minutes`, `grace_starts`, `extension_grace_days`, `store_url`; जो न दिया जाए वह वैसा ही रहता है, `null` उसे हटा देता है) |
 | GET | `/jobs/{jobId}` | कतार के काम की स्थिति |
 
-मशीन से पढ़ने योग्य विवरण (OpenAPI 3.1): <https://nativeupdate-docs.aoneahsan.com/openapi/public-api.json>
+मशीन से पढ़ने योग्य विवरण (OpenAPI 3.1): <https://docs.nativeupdate.com/openapi/public-api.json>
 
-**एजेंटों के लिए Raw Markdown।** सार्वजनिक API, AI एकीकरण और changelog पृष्ठ `/raw/<name>.md` पर frontmatter के बिना भी मिलते हैं। सूची <https://nativeupdate-docs.aoneahsan.com/raw/manifest.json> में है। Rendered HTML से डेटा निकालने के बजाय इन्हीं फ़ाइलों से API लागू करें।
+**एजेंटों के लिए Raw Markdown।** सार्वजनिक API, AI एकीकरण और changelog पृष्ठ `/raw/<name>.md` पर frontmatter के बिना भी मिलते हैं। सूची <https://docs.nativeupdate.com/raw/manifest.json> में है। Rendered HTML से डेटा निकालने के बजाय इन्हीं फ़ाइलों से API लागू करें।
 
 ### अपलोड: अभी 202, थोड़ी देर में लाइव {#upload-202-now-live-in-a-moment}
 
@@ -418,13 +418,13 @@ curl -X POST \
   -F "version=1.2.0" \
   -F "channel=production" \
   -F "release_notes=Bug fixes" \
-  https://nativeupdatebe.aoneahsan.com/api/public/v1/apps/550e8400-e29b-41d4-a716-446655440000/builds
+  https://api.nativeupdate.com/api/public/v1/apps/550e8400-e29b-41d4-a716-446655440000/builds
 ```
 
 ```json
 { "data": {
   "job_id": "01hq2xk8...",
-  "status_url": "https://nativeupdatebe.aoneahsan.com/api/public/v1/jobs/01hq2xk8...",
+  "status_url": "https://api.nativeupdate.com/api/public/v1/jobs/01hq2xk8...",
   "build": { "id": 42, "version": "1.2.0", "status": "processing" }
 } }
 ```
@@ -432,7 +432,7 @@ curl -X POST \
 ```bash
 # 2. Read the job: once now, then again after each signal its `live` block announces
 curl -H "Authorization: Bearer $NATIVE_UPDATE_TOKEN" \
-  https://nativeupdatebe.aoneahsan.com/api/public/v1/jobs/01hq2xk8...
+  https://api.nativeupdate.com/api/public/v1/jobs/01hq2xk8...
 ```
 
 ```json
@@ -526,11 +526,11 @@ npx native-update floor set 550e8400-e29b-41d4-a716-446655440000 --platform andr
 
 ### Android
 
-प्लगइन के Gradle कॉन्फ़िगरेशन में Google Play App Update और Play Review लाइब्रेरी शामिल हैं। पुराना `com.google.android.play:core` artifact न जोड़ें। पृष्ठभूमि जाँच के लिए मर्ज की हुई permissions और worker सेटअप [Android मार्गदर्शिका](https://nativeupdate-docs.aoneahsan.com/platforms/android/) में देखें।
+प्लगइन के Gradle कॉन्फ़िगरेशन में Google Play App Update और Play Review लाइब्रेरी शामिल हैं। पुराना `com.google.android.play:core` artifact न जोड़ें। पृष्ठभूमि जाँच के लिए मर्ज की हुई permissions और worker सेटअप [Android मार्गदर्शिका](https://docs.nativeupdate.com/platforms/android/) में देखें।
 
 ### iOS
 
-Store पर भेजना और समीक्षा अनुरोध नेटिव API इस्तेमाल करते हैं। पृष्ठभूमि जाँच के लिए host ऐप में `BGTaskSchedulerPermittedIdentifiers` और Background fetch capability चाहिए; [iOS मार्गदर्शिका](https://nativeupdate-docs.aoneahsan.com/platforms/ios/) देखें।
+Store पर भेजना और समीक्षा अनुरोध नेटिव API इस्तेमाल करते हैं। पृष्ठभूमि जाँच के लिए host ऐप में `BGTaskSchedulerPermittedIdentifiers` और Background fetch capability चाहिए; [iOS मार्गदर्शिका](https://docs.nativeupdate.com/platforms/ios/) देखें।
 
 ### Web
 
@@ -585,8 +585,8 @@ async function handleTaskComplete() {
 
 ## लिंक {#links}
 
-- [पूरे दस्तावेज़](https://nativeupdate-docs.aoneahsan.com/)
-- [API संदर्भ](https://nativeupdate-docs.aoneahsan.com/reference/sdk/live-update/methods/)
-- [उदाहरण ऐप](https://nativeupdate-docs.aoneahsan.com/tutorials/first-ota-update/)
-- [CLI संदर्भ](https://nativeupdate-docs.aoneahsan.com/reference/cli/overview/)
-- [सुरक्षा मार्गदर्शिका](https://nativeupdate-docs.aoneahsan.com/concepts/security-model/)
+- [पूरे दस्तावेज़](https://docs.nativeupdate.com/)
+- [API संदर्भ](https://docs.nativeupdate.com/reference/sdk/live-update/methods/)
+- [उदाहरण ऐप](https://docs.nativeupdate.com/tutorials/first-ota-update/)
+- [CLI संदर्भ](https://docs.nativeupdate.com/reference/cli/overview/)
+- [सुरक्षा मार्गदर्शिका](https://docs.nativeupdate.com/concepts/security-model/)

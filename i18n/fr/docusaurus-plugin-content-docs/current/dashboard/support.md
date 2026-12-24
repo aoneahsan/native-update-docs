@@ -10,12 +10,12 @@ last_update:
 
 # Licence de soutien Native Update
 
-Si Native Update vous a évité une ou deux attentes de validation en boutique, vous pouvez acheter une licence de soutien sur [nativeupdate.aoneahsan.com/support](https://nativeupdate.aoneahsan.com/support).
+Si Native Update vous a évité une ou deux attentes de validation en boutique, vous pouvez acheter une licence de soutien sur [nativeupdate.com/support](https://nativeupdate.com/support).
 
 - **Une fois ou chaque mois.** Vous choisissez la fréquence.
 - **Votre montant.** Sélectionnez une somme suggérée ou indiquez la vôtre, à partir de 1 $.
 - **Aucun compte nécessaire.** Toute personne peut soutenir le projet, avec ou sans connexion.
-- **Clé de licence incluse.** Polar vous envoie la clé par e-mail après le paiement. Cette licence ne modifie pas votre offre ; les abonnements figurent sur la [page des tarifs](https://nativeupdate.aoneahsan.com/pricing).
+- **Clé de licence incluse.** Polar vous envoie la clé par e-mail après le paiement. Cette licence ne modifie pas votre offre ; les abonnements figurent sur la [page des tarifs](https://nativeupdate.com/pricing).
 
 Polar traite le paiement et délivre la clé de licence. Le montant choisi s’ouvre sur sa page de paiement, où vous pouvez encore le modifier avant de régler.
 

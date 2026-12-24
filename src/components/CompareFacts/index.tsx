@@ -21,7 +21,7 @@ const ourFeatures = data.ours.features as Readonly<Record<string, { readonly sta
 const ourPlans = (data.ours.plans as readonly OurPlan[]).filter((plan) => plan.key !== 'enterprise');
 
 /** Our plans page in the reader's language: English has no prefix on the product site either. */
-const pricingUrl = (locale: string) => `https://nativeupdate.aoneahsan.com${locale === 'en' ? '' : `/${locale}`}/pricing`;
+const pricingUrl = (locale: string) => `https://nativeupdate.com${locale === 'en' ? '' : `/${locale}`}/pricing`;
 
 function words() {
   return {

@@ -21,9 +21,9 @@ last_update:
 
 ## 2026-11-21 {#2026-11-21}
 
-- Claude、ChatGPT、Claude Code、Cursor向けの**MCPサーバー**を`https://nativeupdatebe.aoneahsan.com/mcp`で公開しました。PKCE `S256`を使うOAuth 2.1、Dynamic Client Registration、Native Update独自の9つの権限を選べるダッシュボードの同意画面、削除時の確認があります。[AIアプリ](/developers/assistants)をご覧ください。
+- Claude、ChatGPT、Claude Code、Cursor向けの**MCPサーバー**を`https://api.nativeupdate.com/mcp`で公開しました。PKCE `S256`を使うOAuth 2.1、Dynamic Client Registration、Native Update独自の9つの権限を選べるダッシュボードの同意画面、削除時の確認があります。[AIアプリ](/developers/assistants)をご覧ください。
 - **Webhook**にはStandard Webhooksの署名、ビルド・アプリ・アプリキーに関する12種類のイベント、再試行、一時停止、配信ログ、プライベートネットワークの宛先を防ぐ確認があります。[Webhook](/developers/webhooks)をご覧ください。
 - **2段階ログイン**をすべてのアカウントに追加しました。認証アプリ、10個のリカバリーコード、任意で有効にできる7日間の信頼済みブラウザーを、ダッシュボードとNovaで利用できます。[2段階ログイン](/developers/two-step-sign-in)をご覧ください。
 - **10分間の規則：** トークン、アプリキー、Webhook署名シークレットを再表示できるのはログインから10分以内だけです。2段階ログインが有効ならコードも必要です。[アクセストークン](/developers/access-tokens#ten-minute-rule)をご覧ください。
-- バックエンドのルートから生成する公開管理APIの**OpenAPI 3.1**文書を追加しました。[`openapi.json`](https://nativeupdatebe.aoneahsan.com/api/public/v1/openapi.json)と[APIの説明](/developers/api)をご覧ください。
+- バックエンドのルートから生成する公開管理APIの**OpenAPI 3.1**文書を追加しました。[`openapi.json`](https://api.nativeupdate.com/api/public/v1/openapi.json)と[APIの説明](/developers/api)をご覧ください。
 - アクセストークン、1日あたりのAPIリクエスト、Webhookの宛先、AI接続の**プラン上限**を開発者エリアで確認できます。

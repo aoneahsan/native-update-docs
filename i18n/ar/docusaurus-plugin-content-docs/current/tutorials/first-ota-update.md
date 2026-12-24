@@ -10,7 +10,7 @@ last_update:
 
 # أول تحديث OTA
 
-ينشر هذا الدرس تغييرًا واحدًا في الويب عبر الهواء إلى بناء اختبار. تحتاج إلى تطبيق Capacitor 9 يعمل، وجهاز اختبار Android أو iOS، وحساب في [خدمة Native Update المستضافة](https://nativeupdate.aoneahsan.com). يجب أن يعمل خادم التحديثات عبر HTTPS. أبقِ التجربة الأولى على قناة اختبار حتى تتحقق من المسار كاملًا قبل نشره للمستخدمين.
+ينشر هذا الدرس تغييرًا واحدًا في الويب عبر الهواء إلى بناء اختبار. تحتاج إلى تطبيق Capacitor 9 يعمل، وجهاز اختبار Android أو iOS، وحساب في [خدمة Native Update المستضافة](https://nativeupdate.com). يجب أن يعمل خادم التحديثات عبر HTTPS. أبقِ التجربة الأولى على قناة اختبار حتى تتحقق من المسار كاملًا قبل نشره للمستخدمين.
 
 ## 1. تجهيز التطبيق ومفتاح التوقيع
 
@@ -38,7 +38,7 @@ import { NativeUpdate, ChecksumAlgorithm } from 'native-update';
 
 await NativeUpdate.initialize({
   appId: '550e8400-e29b-41d4-a716-446655440000', // hosted dashboard app_id
-  serverUrl: 'https://nativeupdatebe.aoneahsan.com/api',
+  serverUrl: 'https://api.nativeupdate.com/api',
   apiKey: import.meta.env.VITE_NATIVE_UPDATE_API_KEY,
   channel: 'test',
   publicKey: import.meta.env.VITE_NATIVE_UPDATE_PUBLIC_KEY,

@@ -62,7 +62,7 @@ void bootUpdates();
 शुरुआत पर `initialize()` एक बार बुलाएँ। उसके बाद कॉन्फ़िगरेशन लॉक हो जाता है; अलग मान से फिर शुरू करने से पहले `reset()` बुलाएँ। यहाँ `appId` बैकएंड की दी UUID है, नेटिव पैकेज पहचानकर्ता नहीं।
 
 :::tip अभी अपना सर्वर नहीं है?
-होस्टेड [Native Update सेवा](https://nativeupdate.aoneahsan.com) लें और `serverUrl` को `https://nativeupdatebe.aoneahsan.com/api` करें। या विश्वसनीय HTTPS पते पर पूरा अनुबंध लागू करने वाला अपना सर्वर रखें। `setUpdateUrl()` जानबूझकर पुराना, निष्क्रिय मेथड है; HTTPS सर्वर initialization के समय चुनें।
+होस्टेड [Native Update सेवा](https://nativeupdate.com) लें और `serverUrl` को `https://api.nativeupdate.com/api` करें। या विश्वसनीय HTTPS पते पर पूरा अनुबंध लागू करने वाला अपना सर्वर रखें। `setUpdateUrl()` जानबूझकर पुराना, निष्क्रिय मेथड है; HTTPS सर्वर initialization के समय चुनें।
 :::
 
 ## चरण 2 — SDK को सफल शुरुआत बताएँ (`~30 sec`)
@@ -197,5 +197,5 @@ npx native-update deploy ./update-bundles/bundle-1.0.1-*.signed.zip \
 ---
 
 <div className="nu-author-card">
-यह गाइड Native Update टीम ने बनाई और संभालती है। सवाल है? <a href="https://nativeupdate.aoneahsan.com/contact">हमसे संपर्क करें</a>।
+यह गाइड Native Update टीम ने बनाई और संभालती है। सवाल है? <a href="https://nativeupdate.com/contact">हमसे संपर्क करें</a>।
 </div>

@@ -13,7 +13,7 @@ last_update:
 ## Do I get the source code with a license?
 
 No. A license means we run Native Update for you, under your name. The code changes hands only with a
-[buyout](https://nativeupdate.aoneahsan.com/white-label/buyout).
+[buyout](https://nativeupdate.com/white-label/buyout).
 
 ## What does the buyout hand over?
 
@@ -25,7 +25,7 @@ Native Update to anyone else; licenses sold before keep their terms.
 
 Yes, a royalty of 7% of the gross revenue Native Update earns, not counting sales tax or VAT you collect. You pay it
 every quarter with a revenue statement, for as long as it earns revenue, and it's still owed if you sell it on. The
-[license terms](https://nativeupdate.aoneahsan.com/white-label/license-terms) say the same.
+[license terms](https://nativeupdate.com/white-label/license-terms) say the same.
 
 ## Can it run on our own servers?
 
@@ -47,9 +47,9 @@ apps use the plugin as usual.
 ## How do I pay?
 
 By Wise bank transfer, from our payment page, for the exact total from the
-[pricing page](https://nativeupdate.aoneahsan.com/white-label/pricing). We confirm the transfer and email your license
+[pricing page](https://nativeupdate.com/white-label/pricing). We confirm the transfer and email your license
 key.
 
 ## Can you change it for us?
 
-Yes, as [custom work](https://nativeupdate.aoneahsan.com/white-label/custom-work), quoted separately.
+Yes, as [custom work](https://nativeupdate.com/white-label/custom-work), quoted separately.

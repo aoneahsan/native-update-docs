@@ -62,7 +62,7 @@ void bootUpdates();
 Appelez `initialize()` une seule fois au démarrage. La configuration est ensuite verrouillée ; appelez `reset()` avant une nouvelle initialisation avec d’autres valeurs.
 
 :::tip Vous n’avez pas encore de serveur ?
-Pour le [service hébergé Native Update](https://nativeupdate.aoneahsan.com), réglez `serverUrl` sur `https://nativeupdatebe.aoneahsan.com/api`. Le SDK ajoute `/v1/updates/check`. Pour un backend auto-hébergé, utilisez son URL d’API HTTPS. `setUpdateUrl()` est obsolète et n’a volontairement aucun effet : choisissez le serveur lors de l’initialisation.
+Pour le [service hébergé Native Update](https://nativeupdate.com), réglez `serverUrl` sur `https://api.nativeupdate.com/api`. Le SDK ajoute `/v1/updates/check`. Pour un backend auto-hébergé, utilisez son URL d’API HTTPS. `setUpdateUrl()` est obsolète et n’a volontairement aucun effet : choisissez le serveur lors de l’initialisation.
 :::
 
 ## Étape 2 — Confirmer que le démarrage a réussi (`~30 s`)
@@ -197,5 +197,5 @@ Pour voir l’ensemble fonctionner, lancez les [projets d’exemple](https://git
 ---
 
 <div className="nu-author-card">
-Développé et entretenu par l’équipe Native Update. Une question ? <a href="https://nativeupdate.aoneahsan.com/contact">Contactez-nous</a>.
+Développé et entretenu par l’équipe Native Update. Une question ? <a href="https://nativeupdate.com/contact">Contactez-nous</a>.
 </div>

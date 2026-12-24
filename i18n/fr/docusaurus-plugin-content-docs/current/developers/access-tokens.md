@@ -38,7 +38,7 @@ Un jeton donne accès aux applications **dont vous êtes propriétaire**. Les ap
 
 ```bash
 curl -H "Authorization: Bearer $NATIVE_UPDATE_TOKEN" \
-  https://nativeupdatebe.aoneahsan.com/api/public/v1/token
+  https://api.nativeupdate.com/api/public/v1/token
 ```
 
 Chaque jeton peut lire, créer et modifier des applications, téléverser, publier, promouvoir et déployer progressivement des versions, créer, renouveler et restreindre des clés d’application, gérer la clé de signature et sauvegarder un keystore. La création, le renouvellement et la suppression des jetons restent réservés au tableau de bord : aucun jeton ne peut en créer un autre.

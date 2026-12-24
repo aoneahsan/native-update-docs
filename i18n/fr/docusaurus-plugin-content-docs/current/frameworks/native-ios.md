@@ -46,7 +46,7 @@ import NativeUpdateSDK
 struct MyApp: App {
     init() {
         let config = try! NativeUpdateConfig.Builder(
-            serverUrl: "https://nativeupdatebe.aoneahsan.com/api",
+            serverUrl: "https://api.nativeupdate.com/api",
             apiKey: Secrets.nativeUpdateKey,         // the app's nu_app_ key
             publicKey: Secrets.nativeUpdatePublicKey // verifies every bundle
         ).build()

@@ -10,7 +10,7 @@ last_update:
 
 # Your first OTA update
 
-This tutorial publishes one web change over the air to a test build. You need a working Capacitor 9 app, an Android or iOS test device, and an account on the [hosted Native Update service](https://nativeupdate.aoneahsan.com). The update server must use HTTPS. Keep this first run on a test channel so you can verify the entire path before releasing to users.
+This tutorial publishes one web change over the air to a test build. You need a working Capacitor 9 app, an Android or iOS test device, and an account on the [hosted Native Update service](https://nativeupdate.com). The update server must use HTTPS. Keep this first run on a test channel so you can verify the entire path before releasing to users.
 
 ## 1. Prepare the app and signing key
 
@@ -38,7 +38,7 @@ import { NativeUpdate, ChecksumAlgorithm } from 'native-update';
 
 await NativeUpdate.initialize({
   appId: '550e8400-e29b-41d4-a716-446655440000', // hosted dashboard app_id
-  serverUrl: 'https://nativeupdatebe.aoneahsan.com/api',
+  serverUrl: 'https://api.nativeupdate.com/api',
   apiKey: import.meta.env.VITE_NATIVE_UPDATE_API_KEY,
   channel: 'test',
   publicKey: import.meta.env.VITE_NATIVE_UPDATE_PUBLIC_KEY,

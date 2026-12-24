@@ -11,7 +11,7 @@ last_update:
 
 # Conectar Claude, ChatGPT, Claude Code o Cursor
 
-**Native Update ofrece un servidor MCP en `https://nativeupdatebe.aoneahsan.com/mcp`.** Añade esa dirección a Claude, ChatGPT, Claude Code o Cursor. Cuando se abra Native Update, inicia sesión y elige lo que la aplicación puede hacer. Después podrá pedirle, por ejemplo, *«¿qué porcentaje de dispositivos ha recibido la versión 4.2.1 de Checkout?»* o *«pausa la distribución gradual de 4.2.2 en staging»*.
+**Native Update ofrece un servidor MCP en `https://api.nativeupdate.com/mcp`.** Añade esa dirección a Claude, ChatGPT, Claude Code o Cursor. Cuando se abra Native Update, inicia sesión y elige lo que la aplicación puede hacer. Después podrá pedirle, por ejemplo, *«¿qué porcentaje de dispositivos ha recibido la versión 4.2.1 de Checkout?»* o *«pausa la distribución gradual de 4.2.2 en staging»*.
 
 Estas son aplicaciones de IA que conecta usted. El asistente de documentación y la función para redactar notas de versión dentro del panel son distintos: consulta [Asistentes de IA y Speak](/dashboard/ai-assistants).
 
@@ -34,7 +34,7 @@ Estas son aplicaciones de IA que conecta usted. El asistente de documentación y
 ### Claude Code {#claude-code}
 
 ```bash
-claude mcp add --transport http native-update https://nativeupdatebe.aoneahsan.com/mcp
+claude mcp add --transport http native-update https://api.nativeupdate.com/mcp
 ```
 
 Después escribe `/mcp` en Claude Code, selecciona `native-update` y elige **Authenticate**. Native Update se abrirá en el navegador.
@@ -46,7 +46,7 @@ Añade esto a `~/.cursor/mcp.json` o a `.cursor/mcp.json` en un proyecto:
 ```json
 {
   "mcpServers": {
-    "native-update": { "url": "https://nativeupdatebe.aoneahsan.com/mcp" }
+    "native-update": { "url": "https://api.nativeupdate.com/mcp" }
   }
 }
 ```
@@ -55,7 +55,7 @@ Abre **Cursor Settings**, luego **MCP**, y elige **Connect** junto a `native-upd
 
 ## Página de autorización {#consent}
 
-Todas las aplicaciones llegan a la misma página del panel, `nativeupdate.aoneahsan.com/oauth/consent`. Muestra quién solicita acceso, adónde le devolverá y cuándo se registró la aplicación. Elija sus permisos, dé a la conexión un nombre que reconozca y pulse **Connect**. Le enviamos un correo por cada conexión nueva. Si no completa la solicitud en 10 minutos, vuelva a iniciarla desde la aplicación de IA.
+Todas las aplicaciones llegan a la misma página del panel, `nativeupdate.com/oauth/consent`. Muestra quién solicita acceso, adónde le devolverá y cuándo se registró la aplicación. Elija sus permisos, dé a la conexión un nombre que reconozca y pulse **Connect**. Le enviamos un correo por cada conexión nueva. Si no completa la solicitud en 10 minutos, vuelva a iniciarla desde la aplicación de IA.
 
 | Permiso | Qué permite |
 |---|---|
@@ -96,7 +96,7 @@ Las notas de versión y los nombres de las aplicaciones se entregan a la aplicac
 
 ## Las eliminaciones esperan su aprobación {#deletes}
 
-Una aplicación de IA no puede eliminar nada por sí sola. `prepare_delete_app`, `prepare_delete_build` y `prepare_revoke_key` solo **preparan** la solicitud: devuelven un enlace, `nativeupdate.aoneahsan.com/developers/confirm/<ref>`, y una vista previa de lo que se quitaría. Abre el enlace, comprueba los detalles y elige sí o no. Para eliminar una aplicación debe escribir su nombre exacto. Si nadie aprueba la solicitud en 10 minutos, no sucede nada.
+Una aplicación de IA no puede eliminar nada por sí sola. `prepare_delete_app`, `prepare_delete_build` y `prepare_revoke_key` solo **preparan** la solicitud: devuelven un enlace, `nativeupdate.com/developers/confirm/<ref>`, y una vista previa de lo que se quitaría. Abre el enlace, comprueba los detalles y elige sí o no. Para eliminar una aplicación debe escribir su nombre exacto. Si nadie aprueba la solicitud en 10 minutos, no sucede nada.
 
 La aplicación conoce el resultado con `get_confirmation`: `waiting`, `done`, `declined`, `expired` o `gone` si el recurso ya se eliminó por otra vía. Las solicitudes pendientes aparecen en **Esperando su aprobación** dentro de **Conexiones de IA**.
 
@@ -108,7 +108,7 @@ La aplicación conoce el resultado con `get_confirmation`: `waiting`, `done`, `d
 
 - Transporte: Streamable HTTP, `POST /mcp`.
 - Autorización: OAuth 2.1, código de autorización con PKCE (solo `S256`; se rechaza `plain`) y clientes públicos (`token_endpoint_auth_method: none`).
-- Descubrimiento: [`/.well-known/oauth-protected-resource/mcp`](https://nativeupdatebe.aoneahsan.com/.well-known/oauth-protected-resource/mcp) indica el recurso y su servidor de autorización; [`/.well-known/oauth-authorization-server`](https://nativeupdatebe.aoneahsan.com/.well-known/oauth-authorization-server) enumera los endpoints. Una solicitud sin autenticar responde `401` y apunta a los metadatos del recurso.
-- Registro dinámico de clientes: `POST https://nativeupdatebe.aoneahsan.com/oauth/register`. Registrarse no concede acceso hasta que una persona aprueba la conexión en la página de autorización.
+- Descubrimiento: [`/.well-known/oauth-protected-resource/mcp`](https://api.nativeupdate.com/.well-known/oauth-protected-resource/mcp) indica el recurso y su servidor de autorización; [`/.well-known/oauth-authorization-server`](https://api.nativeupdate.com/.well-known/oauth-authorization-server) enumera los endpoints. Una solicitud sin autenticar responde `401` y apunta a los metadatos del recurso.
+- Registro dinámico de clientes: `POST https://api.nativeupdate.com/oauth/register`. Registrarse no concede acceso hasta que una persona aprueba la conexión en la página de autorización.
 - Alcance: los nueve anteriores y `offline_access`, que no habilita ninguna herramienta y permite mantener la conexión sin volver a pedir autorización.
 - Tokens: un token de acceso dura 10 minutos y uno de renovación, 30 días. Reutilizar un token de renovación ya rotado desconecta toda la conexión.

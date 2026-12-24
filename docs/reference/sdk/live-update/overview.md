@@ -81,7 +81,7 @@ Three things are non-negotiable in production:
 
 Nothing on the SDK side: the npm package is free to use in the apps you build, under the [Native Update License](/about). For the server side you either:
 
-- **Use the hosted [Native Update service](https://nativeupdate.aoneahsan.com)** — a Free plan covers small apps; paid plans are on its pricing page.
+- **Use the hosted [Native Update service](https://nativeupdate.com)** — a Free plan covers small apps; paid plans are on its pricing page.
 - **Run your own server** that implements the [API Contract](/backend/api-contract).
 
 The SDK has no telemetry hooks that ship to a third party.
@@ -118,5 +118,5 @@ Set `allowEmulator: true` in the [config](./config.md) when testing in an emulat
 ---
 
 <div className="nu-author-card">
-Reference pages by the Native Update team. Source of truth: <code>src/definitions.ts</code> in the plugin repo. Spot a discrepancy? <a href="https://nativeupdate.aoneahsan.com/contact">Tell us</a>.
+Reference pages by the Native Update team. Source of truth: <code>src/definitions.ts</code> in the plugin repo. Spot a discrepancy? <a href="https://nativeupdate.com/contact">Tell us</a>.
 </div>

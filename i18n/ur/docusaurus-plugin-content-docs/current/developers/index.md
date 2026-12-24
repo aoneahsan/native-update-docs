@@ -27,10 +27,10 @@ last_update:
 
 - **خفیہ قدریں صرف تازہ سائن اِن کے بعد دوبارہ دکھتی ہیں۔** ٹوکن، ایپ کلید یا ویب ہک کی دستخطی کلید Google سے سائن اِن کے 10 منٹ کے اندر دوبارہ دکھائی جاتی ہے۔ دو مرحلہ سائن اِن فعال ہو تو authenticator ایپ کا کوڈ بھی چاہیے۔ [دو مرحلہ سائن اِن](/developers/two-step-sign-in) میں دونوں کی وضاحت ہے۔
 - **حذف کرنے کی اجازت الگ سے دی جاتی ہے۔** رسائی کا ٹوکن اس وقت تک کچھ حذف نہیں کرتا جب تک آپ اس کے لیے حذف کرنے کی اجازت منتخب نہ کریں۔ AI ایپ صرف حذف کرنے کی درخواست کر سکتی ہے؛ منظوری Native Update میں آپ ہی کو دینی ہوتی ہے۔
-- **ہر سہولت کی اپنے پلان میں الگ جگہ ہے۔** ڈیولپر حصے میں رسائی کے ٹوکن، روزانہ API درخواستیں (00:00 UTC پر دوبارہ شروع)، ویب ہک پتے اور AI کنکشنز کی حد اور استعمال دکھتا ہے۔ ہر پلان کی تعداد [قیمتوں کے صفحے](https://nativeupdate.aoneahsan.com/pricing) پر ہے۔
+- **ہر سہولت کی اپنے پلان میں الگ جگہ ہے۔** ڈیولپر حصے میں رسائی کے ٹوکن، روزانہ API درخواستیں (00:00 UTC پر دوبارہ شروع)، ویب ہک پتے اور AI کنکشنز کی حد اور استعمال دکھتا ہے۔ ہر پلان کی تعداد [قیمتوں کے صفحے](https://nativeupdate.com/pricing) پر ہے۔
 
 ## مشین کے لیے دستاویزات {#machine-readable}
 
-- بیک اینڈ کی اپنی روٹس سے تیار کردہ OpenAPI 3.1 دستاویز: [`openapi.json`](https://nativeupdatebe.aoneahsan.com/api/public/v1/openapi.json)، اور Markdown نقل [`openapi.md`](https://nativeupdatebe.aoneahsan.com/api/public/v1/openapi.md)۔
-- MCP دریافت: [`/.well-known/oauth-protected-resource/mcp`](https://nativeupdatebe.aoneahsan.com/.well-known/oauth-protected-resource/mcp) اور [`/.well-known/oauth-authorization-server`](https://nativeupdatebe.aoneahsan.com/.well-known/oauth-authorization-server)۔
+- بیک اینڈ کی اپنی روٹس سے تیار کردہ OpenAPI 3.1 دستاویز: [`openapi.json`](https://api.nativeupdate.com/api/public/v1/openapi.json)، اور Markdown نقل [`openapi.md`](https://api.nativeupdate.com/api/public/v1/openapi.md)۔
+- MCP دریافت: [`/.well-known/oauth-protected-resource/mcp`](https://api.nativeupdate.com/.well-known/oauth-protected-resource/mcp) اور [`/.well-known/oauth-authorization-server`](https://api.nativeupdate.com/.well-known/oauth-authorization-server)۔
 - کیا اور کب بدلا: [ڈیولپر تبدیلیوں کی تاریخ](/developers/changelog)۔

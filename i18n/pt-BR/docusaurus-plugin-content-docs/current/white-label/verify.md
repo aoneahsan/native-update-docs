@@ -10,7 +10,7 @@ last_update:
 
 # Verificar uma licença white-label
 
-Cole a chave da licença ou um domínio na [página de verificação](https://nativeupdate.aoneahsan.com/verify-license). Nosso serviço de licenciamento faz a consulta.
+Cole a chave da licença ou um domínio na [página de verificação](https://nativeupdate.com/verify-license). Nosso serviço de licenciamento faz a consulta.
 
 ## O arquivo da licença
 
@@ -28,7 +28,7 @@ O JSON identifica a licença para permitir a consulta por domínio:
   "publicKey": "NATIVEUPDATE-WL-…",
   "client": "Your company",
   "domain": "updates.your-company.com",
-  "verifyUrl": "https://nativeupdate.aoneahsan.com/verify-license?key=NATIVEUPDATE-WL-…",
+  "verifyUrl": "https://nativeupdate.com/verify-license?key=NATIVEUPDATE-WL-…",
   "issuedAt": "…"
 }
 ```

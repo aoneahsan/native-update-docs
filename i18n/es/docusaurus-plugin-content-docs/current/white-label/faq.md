@@ -12,7 +12,7 @@ last_update:
 
 ## ¿La licencia incluye el código fuente?
 
-No. Con una licencia, nosotros operamos Native Update con su marca. El código fuente se entrega únicamente con la [compra del código](https://nativeupdate.aoneahsan.com/white-label/buyout).
+No. Con una licencia, nosotros operamos Native Update con su marca. El código fuente se entrega únicamente con la [compra del código](https://nativeupdate.com/white-label/buyout).
 
 ## ¿Qué se entrega al comprar el código?
 
@@ -20,7 +20,7 @@ Todos los repositorios que forman Native Update: el plugin (`src/`, `android/`, 
 
 ## ¿Hay pagos posteriores a la compra?
 
-Sí. Se paga trimestralmente una regalía del 7 % de los ingresos brutos generados por Native Update, sin contar los impuestos sobre ventas o el IVA que cobre. Se acompaña de una declaración de ingresos y continúa mientras el producto genere ingresos, incluso si lo vende. Las [condiciones de licencia](https://nativeupdate.aoneahsan.com/white-label/license-terms) explican este requisito.
+Sí. Se paga trimestralmente una regalía del 7 % de los ingresos brutos generados por Native Update, sin contar los impuestos sobre ventas o el IVA que cobre. Se acompaña de una declaración de ingresos y continúa mientras el producto genere ingresos, incluso si lo vende. Las [condiciones de licencia](https://nativeupdate.com/white-label/license-terms) explican este requisito.
 
 ## ¿Puede funcionar en nuestros servidores?
 
@@ -40,8 +40,8 @@ Hoy no. La aplicación Android del panel aún no está publicada en Google Play,
 
 ## ¿Cómo pago?
 
-Mediante una transferencia bancaria por Wise iniciada desde nuestra página de pago. El importe exacto aparece en la [página de precios](https://nativeupdate.aoneahsan.com/white-label/pricing). Confirmamos la transferencia y enviamos la clave de licencia por correo.
+Mediante una transferencia bancaria por Wise iniciada desde nuestra página de pago. El importe exacto aparece en la [página de precios](https://nativeupdate.com/white-label/pricing). Confirmamos la transferencia y enviamos la clave de licencia por correo.
 
 ## ¿Podéis adaptarlo para nosotros?
 
-Sí. El [trabajo a medida](https://nativeupdate.aoneahsan.com/white-label/custom-work) se presupuesta por separado.
+Sí. El [trabajo a medida](https://nativeupdate.com/white-label/custom-work) se presupuesta por separado.

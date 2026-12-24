@@ -59,7 +59,7 @@ async function bootUpdates() {
 void bootUpdates();
 ```
 
-Вызывайте `initialize()` один раз при запуске. После этого настройки заблокированы; для смены значений потребуется `reset()` и повторная инициализация. Для размещённого [сервиса Native Update](https://nativeupdate.aoneahsan.com) задайте `serverUrl` как `https://nativeupdatebe.aoneahsan.com/api`: SDK добавит `/v1/updates/check`. Для собственного сервера используйте его HTTPS API URL. `setUpdateUrl()` устарел и ничего не делает.
+Вызывайте `initialize()` один раз при запуске. После этого настройки заблокированы; для смены значений потребуется `reset()` и повторная инициализация. Для размещённого [сервиса Native Update](https://nativeupdate.com) задайте `serverUrl` как `https://api.nativeupdate.com/api`: SDK добавит `/v1/updates/check`. Для собственного сервера используйте его HTTPS API URL. `setUpdateUrl()` устарел и ничего не делает.
 
 ## Шаг 2 — подтвердите успешный запуск
 
@@ -168,5 +168,5 @@ npx native-update deploy ./update-bundles/bundle-1.0.1-*.signed.zip \
 ---
 
 <div className="nu-author-card">
-Страницу поддерживает команда Native Update. Вопросы? <a href="https://nativeupdate.aoneahsan.com/contact">Напишите нам</a>.
+Страницу поддерживает команда Native Update. Вопросы? <a href="https://nativeupdate.com/contact">Напишите нам</a>.
 </div>

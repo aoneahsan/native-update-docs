@@ -74,7 +74,7 @@ appId: '550e8400-e29b-41d4-a716-446655440000'
 URL HTTPS do servidor de atualizações. **HTTP sem TLS é recusado** na inicialização, inclusive em desenvolvimento. A barra final é opcional. O plugin acrescenta `/v1/updates/check`; para o backend hospedado, use:
 
 ```typescript
-serverUrl: 'https://nativeupdatebe.aoneahsan.com/api'
+serverUrl: 'https://api.nativeupdate.com/api'
 ```
 
 ---

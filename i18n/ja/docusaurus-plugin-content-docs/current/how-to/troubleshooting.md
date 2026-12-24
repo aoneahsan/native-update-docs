@@ -30,7 +30,7 @@ last_update:
    ```bash
    curl -H "X-API-Key: nu_app_…" -H "X-Device-ID: test" \
         -H "X-Current-Version: 1.0.0" -H "X-Platform: android" \
-        "https://nativeupdatebe.aoneahsan.com/api/v1/updates/check?channel=production"
+        "https://api.nativeupdate.com/api/v1/updates/check?channel=production"
    ```
 
    ここで`{"available": false}`なら、そのチャネルに新しいバンドルがありません。アプリではなくアップロード内容を確認してください。
@@ -107,7 +107,7 @@ last_update:
 ```typescript
 await NativeUpdate.initialize({
   appId: '550e8400-e29b-41d4-a716-446655440000',
-  serverUrl: 'https://nativeupdatebe.aoneahsan.com/api',
+  serverUrl: 'https://api.nativeupdate.com/api',
   apiKey: 'nu_app_…',
   publicKey: '<your public key PEM>',
   requireSignature: true,
@@ -132,4 +132,4 @@ console.log('security info:', await NativeUpdate.getSecurityInfo());
 
 ## まだ解決しない場合
 
-プラグインのバージョン、プラットフォームとOSのバージョン、`sync()`の結果ステータス、`updateStateChanged`イベントを記録し、[お問い合わせページ](https://nativeupdate.aoneahsan.com/contact)から送ってください。
+プラグインのバージョン、プラットフォームとOSのバージョン、`sync()`の結果ステータス、`updateStateChanged`イベントを記録し、[お問い合わせページ](https://nativeupdate.com/contact)から送ってください。

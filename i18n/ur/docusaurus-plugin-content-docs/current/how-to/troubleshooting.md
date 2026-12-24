@@ -30,7 +30,7 @@ last_update:
    ```bash
    curl -H "X-API-Key: nu_app_…" -H "X-Device-ID: test" \
         -H "X-Current-Version: 1.0.0" -H "X-Platform: android" \
-        "https://nativeupdatebe.aoneahsan.com/api/v1/updates/check?channel=production"
+        "https://api.nativeupdate.com/api/v1/updates/check?channel=production"
    ```
 
    یہاں `{"available": false}` کا مطلب بیک اینڈ کے پاس اس چینل پر نیا بنڈل نہیں؛ ایپ کے بجائے اپ لوڈ درست کریں۔
@@ -107,7 +107,7 @@ last_update:
 ```typescript
 await NativeUpdate.initialize({
   appId: '550e8400-e29b-41d4-a716-446655440000',
-  serverUrl: 'https://nativeupdatebe.aoneahsan.com/api',
+  serverUrl: 'https://api.nativeupdate.com/api',
   apiKey: 'nu_app_…',
   publicKey: '<your public key PEM>',
   requireSignature: true,
@@ -132,4 +132,4 @@ console.log('security info:', await NativeUpdate.getSecurityInfo());
 
 ## پھر بھی مسئلہ ہے؟
 
-پلگ اِن ورژن، پلیٹ فارم اور OS ورژن، `sync()` کا status اور `updateStateChanged` events جمع کرکے [رابطہ صفحے](https://nativeupdate.aoneahsan.com/contact) سے ہمیں بھیجیں۔
+پلگ اِن ورژن، پلیٹ فارم اور OS ورژن، `sync()` کا status اور `updateStateChanged` events جمع کرکے [رابطہ صفحے](https://nativeupdate.com/contact) سے ہمیں بھیجیں۔

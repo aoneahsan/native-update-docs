@@ -74,7 +74,7 @@ appId: '550e8400-e29b-41d4-a716-446655440000'
 更新服务器的 HTTPS 地址。启动时会**拒绝普通 HTTP**，开发环境也应使用 HTTPS。末尾斜杠可省略。插件会自行附加 `/v1/updates/check`，因此托管后端应填写：
 
 ```typescript
-serverUrl: 'https://nativeupdatebe.aoneahsan.com/api'
+serverUrl: 'https://api.nativeupdate.com/api'
 ```
 
 ---

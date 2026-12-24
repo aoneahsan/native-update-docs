@@ -11,7 +11,7 @@ last_update:
 
 # Подключить Claude, ChatGPT, Claude Code или Cursor
 
-**Сервер MCP Native Update находится по адресу `https://nativeupdatebe.aoneahsan.com/mcp`.** Добавьте этот адрес в Claude, ChatGPT, Claude Code или Cursor, войдите в Native Update на открывшейся странице и отметьте разрешённые действия. После этого можно спросить обычными словами: *«На скольких устройствах работает Checkout 4.2.1?»* или *«Приостанови staging-развёртывание 4.2.2»*.
+**Сервер MCP Native Update находится по адресу `https://api.nativeupdate.com/mcp`.** Добавьте этот адрес в Claude, ChatGPT, Claude Code или Cursor, войдите в Native Update на открывшейся странице и отметьте разрешённые действия. После этого можно спросить обычными словами: *«На скольких устройствах работает Checkout 4.2.1?»* или *«Приостанови staging-развёртывание 4.2.2»*.
 
 Речь идёт о ваших собственных приложениях ИИ. Помощник по заметкам к релизу и помощник по документации внутри панели управления — другое средство: [«Помощники ИИ и голосовой ввод»](/dashboard/ai-assistants).
 
@@ -34,7 +34,7 @@ last_update:
 ### Claude Code {#claude-code}
 
 ```bash
-claude mcp add --transport http native-update https://nativeupdatebe.aoneahsan.com/mcp
+claude mcp add --transport http native-update https://api.nativeupdate.com/mcp
 ```
 
 Затем в Claude Code введите `/mcp`, выберите `native-update` и нажмите **Authenticate**. Браузер откроет Native Update.
@@ -46,7 +46,7 @@ claude mcp add --transport http native-update https://nativeupdatebe.aoneahsan.c
 ```json
 {
   "mcpServers": {
-    "native-update": { "url": "https://nativeupdatebe.aoneahsan.com/mcp" }
+    "native-update": { "url": "https://api.nativeupdate.com/mcp" }
   }
 }
 ```
@@ -55,7 +55,7 @@ claude mcp add --transport http native-update https://nativeupdatebe.aoneahsan.c
 
 ## Страница согласия {#consent}
 
-Каждое приложение переходит на одну страницу панели управления: `nativeupdate.aoneahsan.com/oauth/consent`. Там указано, кто запрашивает доступ, куда вас вернут и когда приложение зарегистрировано. Вы отметите разрешённые действия, дадите подключению узнаваемое имя и нажмёте **Подключить**. О каждом новом подключении мы отправим письмо. Запрос действует десять минут; если срок вышел, начните заново в приложении ИИ.
+Каждое приложение переходит на одну страницу панели управления: `nativeupdate.com/oauth/consent`. Там указано, кто запрашивает доступ, куда вас вернут и когда приложение зарегистрировано. Вы отметите разрешённые действия, дадите подключению узнаваемое имя и нажмёте **Подключить**. О каждом новом подключении мы отправим письмо. Запрос действует десять минут; если срок вышел, начните заново в приложении ИИ.
 
 | Разрешение | Что позволяет |
 |---|---|
@@ -96,7 +96,7 @@ claude mcp add --transport http native-update https://nativeupdatebe.aoneahsan.c
 
 ## Удаление ждёт вашего подтверждения {#deletes}
 
-Приложение ИИ не может ничего удалить само. `prepare_delete_app`, `prepare_delete_build` и `prepare_revoke_key` только **подготавливают** действие: возвращают ссылку `nativeupdate.aoneahsan.com/developers/confirm/<ref>` и предварительный список того, что будет удалено. Откройте ссылку, проверьте список и ответьте да или нет. Для удаления приложения нужно точно ввести его имя. Если за десять минут никто не подтвердит действие, оно не выполнится.
+Приложение ИИ не может ничего удалить само. `prepare_delete_app`, `prepare_delete_build` и `prepare_revoke_key` только **подготавливают** действие: возвращают ссылку `nativeupdate.com/developers/confirm/<ref>` и предварительный список того, что будет удалено. Откройте ссылку, проверьте список и ответьте да или нет. Для удаления приложения нужно точно ввести его имя. Если за десять минут никто не подтвердит действие, оно не выполнится.
 
 Приложение узнаёт результат через `get_confirmation`: `waiting`, `done`, `declined`, `expired` или `gone`, если объект уже удалён другим способом. Открытые запросы находятся в разделе **Ожидает вашего подтверждения** на странице **Подключения ИИ**.
 
@@ -108,7 +108,7 @@ claude mcp add --transport http native-update https://nativeupdatebe.aoneahsan.c
 
 - Транспорт: Streamable HTTP, `POST /mcp`.
 - Авторизация: OAuth 2.1, код авторизации с PKCE (только `S256`; `plain` отклоняется), публичные клиенты (`token_endpoint_auth_method: none`).
-- Обнаружение: [`/.well-known/oauth-protected-resource/mcp`](https://nativeupdatebe.aoneahsan.com/.well-known/oauth-protected-resource/mcp) указывает ресурс и сервер авторизации; [`/.well-known/oauth-authorization-server`](https://nativeupdatebe.aoneahsan.com/.well-known/oauth-authorization-server) перечисляет конечные точки. Неавторизованный запрос возвращает `401` со ссылкой на метаданные ресурса.
-- Динамическая регистрация клиента: `POST https://nativeupdatebe.aoneahsan.com/oauth/register`. Сама регистрация не даёт доступа, пока человек не подтвердит его на странице согласия.
+- Обнаружение: [`/.well-known/oauth-protected-resource/mcp`](https://api.nativeupdate.com/.well-known/oauth-protected-resource/mcp) указывает ресурс и сервер авторизации; [`/.well-known/oauth-authorization-server`](https://api.nativeupdate.com/.well-known/oauth-authorization-server) перечисляет конечные точки. Неавторизованный запрос возвращает `401` со ссылкой на метаданные ресурса.
+- Динамическая регистрация клиента: `POST https://api.nativeupdate.com/oauth/register`. Сама регистрация не даёт доступа, пока человек не подтвердит его на странице согласия.
 - Области доступа: девять перечисленных выше и `offline_access`, которая не даёт инструментов, но позволяет приложению оставаться подключённым без повторного входа.
 - Токены: токен доступа действует десять минут, токен обновления — 30 дней. Повторное использование уже сменённого токена обновления отключает всё подключение.

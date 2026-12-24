@@ -368,7 +368,7 @@ ESM の利用側で実行時の動作に変更はありません。
 ## [3.4.0] - 2026-07-23
 
 ### 追加
-- **公開管理 API でアプリのライフサイクル全体を操作可能にしました。** `/api/public/v1` でビルドに加え、**アプリ**の作成・編集・削除、**API キー**の一覧・作成・更新・再表示・制限・失効・廃止・削除（シークレットの表示は作成・更新・再表示時のみ）、**署名鍵**の公開鍵とフィンガープリントの表示・作成・更新（秘密鍵はサーバーから出ません）、非公開の**キーストアバックアップ**の保存を扱います。バックアップは 10 MB 以下の `.zip` をアップロード・ダウンロードでき、API 経由のストリーミングだけで返され、公開 URL はありません。CI やエージェントはダッシュボードなしでアプリを一から運用できます。機械可読仕様は <https://nativeupdate-docs.aoneahsan.com/openapi/public-api.json>（v1.1.0）、フロントマターを除いた Markdown は `/raw/manifest.json` で索引化した `/raw/*.md` にあります。
+- **公開管理 API でアプリのライフサイクル全体を操作可能にしました。** `/api/public/v1` でビルドに加え、**アプリ**の作成・編集・削除、**API キー**の一覧・作成・更新・再表示・制限・失効・廃止・削除（シークレットの表示は作成・更新・再表示時のみ）、**署名鍵**の公開鍵とフィンガープリントの表示・作成・更新（秘密鍵はサーバーから出ません）、非公開の**キーストアバックアップ**の保存を扱います。バックアップは 10 MB 以下の `.zip` をアップロード・ダウンロードでき、API 経由のストリーミングだけで返され、公開 URL はありません。CI やエージェントはダッシュボードなしでアプリを一から運用できます。機械可読仕様は <https://docs.nativeupdate.com/openapi/public-api.json>（v1.1.0）、フロントマターを除いた Markdown は `/raw/manifest.json` で索引化した `/raw/*.md` にあります。
 - **`all_apps` トークンの範囲。** アクセストークンは固定の選択リストだけでなく、現在および将来作成する**所有アプリすべて**を対象にできます。特定アプリに限定されたトークンでアプリを作ると、その新しいアプリが自動で対象に加わります。`GET /token` は `all_apps` を返します。
 - **任意で付ける削除権限を二つ追加。** `builds.delete` に加えて `apps.delete` と `keys.delete` を付与できます。後者二つは既定では無効です。必要な権限なしでアプリやキーを削除すると `403 TOKEN_PERMISSION_DENIED` を返します。アクセストークン自体の管理は**ダッシュボード専用**で、API から作成・更新・削除できません。
 - **ビルド制御:** アップロードと編集時の `mandatory` フラグ、アップロードジョブの完了前に `active` を強制できない `BUILD_NOT_READY` ガード、割合（`0` で新規配信停止）に加えて `enabled` によるロールアウトの一時停止・再開を追加しました。
@@ -388,7 +388,7 @@ ESM の利用側で実行時の動作に変更はありません。
 ## [3.3.0] - 2026-07-16
 
 ### 追加
-- **公開管理 API — HTTP でアプリとリリースを管理。** ダッシュボードのアプリ一覧、バンドルのアップロード、公開、チャネル間の昇格、ロールアウト調整、削除を `https://nativeupdatebe.aoneahsan.com/api/public/v1` から利用できます。CI、スクリプト、エージェント向けです。機械可読仕様: <https://nativeupdate-docs.aoneahsan.com/openapi/public-api.json>。
+- **公開管理 API — HTTP でアプリとリリースを管理。** ダッシュボードのアプリ一覧、バンドルのアップロード、公開、チャネル間の昇格、ロールアウト調整、削除を `https://api.nativeupdate.com/api/public/v1` から利用できます。CI、スクリプト、エージェント向けです。機械可読仕様: <https://docs.nativeupdate.com/openapi/public-api.json>。
 - **アクセストークン** — ダッシュボードの **Access Tokens** で作る新しいユーザー単位の認証情報（`nu_pat_…`）です。
   - **アプリ単位の範囲。** トークンが管理できるアプリを選びます。対象外は 403 ではなく 404 を返し、他人のアプリの存在を API から探れません。
   - **権限の分離。** 全トークンには読み取り、アップロード、公開、昇格、ロールアウトの `manage` が暗黙にあります。**`builds.delete` は任意で、既定では無効**です。漏えいした CI トークンでリリースを配信できても、履歴は消せません。
@@ -424,7 +424,7 @@ ESM の利用側で実行時の動作に変更はありません。
 ## [3.1.5] - 2026-07-14
 
 ### 変更
-- **npm の `repository` リンクを公開ドキュメントサイト** `https://nativeupdate-docs.aoneahsan.com` に変更しました。従来の非公開ソースリポジトリは npm の一般利用者には 404 を返していました。メタデータだけのリリースで、プラグインコード、API、実行時の動作は変わりません。
+- **npm の `repository` リンクを公開ドキュメントサイト** `https://docs.nativeupdate.com` に変更しました。従来の非公開ソースリポジトリは npm の一般利用者には 404 を返していました。メタデータだけのリリースで、プラグインコード、API、実行時の動作は変わりません。
 
 ## [3.1.4] - 2026-07-14
 
@@ -446,9 +446,9 @@ ESM の利用側で実行時の動作に変更はありません。
 - **ダッシュボードでの API キー管理**（バックエンドとアプリ詳細ページ）: 作成（アプリごとに有効なキーは最大 3 個）、更新（シークレットをその場で置換し、旧値は直ちに無効化）、削除、いつでもコピーできる再表示に対応しました。キーは検索用ハッシュとともに保存時に暗号化します。このリリース以前のキーは再表示できず、更新のみ可能です。ライフサイクル操作は DB に記録する監査履歴に基づきアプリ単位で制限され、作成は毎時 1 回、更新はキーごとに毎時 1 回、各操作は 30 日で 10 回・180 日で 20 回の上限があります。429 応答には再試行時刻を示します。ConfigPage にはアプリの**実際の**バンドル ID、API キー、正式なバックエンド URL を含むコピー可能な例を表示します。
 
 ### 変更
-- **正式な `serverUrl` の規則を各所に記載**しました。`https://nativeupdatebe.aoneahsan.com/api` にプラグインが `/v1/updates/check` を追加します。Web サイトの AI 文書にあった誤った `…/api/updates` の例と、MIGRATION.md の古い `api.nativeupdate.aoneahsan.com` ホストを修正しました。
+- **正式な `serverUrl` の規則を各所に記載**しました。`https://api.nativeupdate.com/api` にプラグインが `/v1/updates/check` を追加します。Web サイトの AI 文書にあった誤った `…/api/updates` の例と、MIGRATION.md の古い `api.nativeupdate.com` ホストを修正しました。
 - **node-express の例を実際の契約に合わせました。** X-API-Key 認証、契約上のフィールド名、アップロード時の SHA-256 チェックサム、semver 比較を実装しました。以前は架空の旧形式を返していました。
-- **正式なドキュメントを [nativeupdate-docs.aoneahsan.com](https://nativeupdate-docs.aoneahsan.com) へ移動**しました。GitHub Pages 上の Docusaurus で、push ごとに CI からデプロイしていました。README とパッケージのリンクも更新し、旧 `nativeupdate.aoneahsan.com/docs/*` は対応するページへ 301 リダイレクトするため、既存のリンクも動きます。
+- **正式なドキュメントを [docs.nativeupdate.com](https://docs.nativeupdate.com) へ移動**しました。GitHub Pages 上の Docusaurus で、push ごとに CI からデプロイしていました。README とパッケージのリンクも更新し、旧 `nativeupdate.com/docs/*` は対応するページへ 301 リダイレクトするため、既存のリンクも動きます。
 - **npm tarball を小さくしました。** `files[]` は `docs/` 全体ではなく、`docs/CHANGELOG.md`、`docs/MIGRATION.md`、`docs/server-requirements.md`、`docs/KNOWN_LIMITATIONS.md` を選んで含めます。321 ファイルから 134 ファイルになり、内部計画資料は npm に公開されません。
 - **ドキュメントを統合・修正**しました。重複していたリポジトリ内の利用側ガイド（クイックスタート、機能、api/、getting-started/、guides/、例）は削除してドキュメントサイトへ集めました。残した文書は実際の API、入れ子の `configure` 設定、`SyncResult.status`、`canRequestReview().canRequest`、イベント名、`/v1/updates/check` 契約、正しいバックエンドホストに合わせました。
 
@@ -457,7 +457,7 @@ ESM の利用側で実行時の動作に変更はありません。
 ## [3.1.2] - 2026-07-14
 
 ### 修正
-- **npm README を全面更新し、矛盾を解消**しました。誤った「yarn workspace / workspace:*」「Firebase バックエンドを含む三つの例」という説明を削除しました。実際には例のアプリは二つで、Yarn の `portal:` プロトコルを使います。旧「What You Need to Build」を正確な「What Ships in This Package」に置き換え、`startImmediateUpdate` を `performImmediateUpdate` に修正し、ライブ更新例を実際の `SyncResult.status` と `getLatest()` の流れに、要件を Capacitor 8.x に、バックエンドホストを `nativeupdatebe.aoneahsan.com` に合わせました。
+- **npm README を全面更新し、矛盾を解消**しました。誤った「yarn workspace / workspace:*」「Firebase バックエンドを含む三つの例」という説明を削除しました。実際には例のアプリは二つで、Yarn の `portal:` プロトコルを使います。旧「What You Need to Build」を正確な「What Ships in This Package」に置き換え、`startImmediateUpdate` を `performImmediateUpdate` に修正し、ライブ更新例を実際の `SyncResult.status` と `getLatest()` の流れに、要件を Capacitor 8.x に、バックエンドホストを `api.nativeupdate.com` に合わせました。
 - **AI-INTEGRATION-GUIDE.md を実際の API に合わせました。** `configure()` の入れ子の `UpdateConfig`、`SyncResult.status` 列挙値、`download({url, version, checksum})`、`canRequestReview().canRequest`、実際のイベント名、架空の `GET /api/check` ではなく `/v1/updates/check` の通信契約を反映しました。存在しない `bundle upload` コマンドと古い `play:core` Gradle 指示も削除しました。プラグインには Play App Update と Play Review が既に含まれます。
 - **Web サイトの文書ビューアが SPA のシェルを Markdown として描画しないようにしました。** ホスティングの rewrite はファイルがなくても `200 text/html` を返します。ビューアは HTML 応答を拒否して実ファイルへ切り替えるため、`/docs/AI-INTEGRATION-GUIDE` が正しく表示され、「View Raw Markdown」は存在する `.md` URL を指します。
 
@@ -492,12 +492,12 @@ ESM の利用側で実行時の動作に変更はありません。
 - `website/.env` に残っていた Firebase 時代の使われない環境変数 9 件、`src/web.ts` のコメントアウトされたデバッグ行 10 行、フレームワークのひな形テストファイル 2 件を削除しました。
 
 ### 修正
-- 文書のずれを修正しました。バックエンドは Laravel 11 ではなく 13、テストは Pest ではなく PHPUnit、正式なバックエンドホストは `nativeupdatebe.aoneahsan.com` です。
+- 文書のずれを修正しました。バックエンドは Laravel 11 ではなく 13、テストは Pest ではなく PHPUnit、正式なバックエンドホストは `api.nativeupdate.com` です。
 
 ## [3.0.1] - 2026-05-11
 
 ### 追加
-- **ドキュメントサイト。** マーケティングサイトと並んで、公開の Docusaurus サイトを追加しました。当時は全 58 ページで、SDK リファレンス 23、CLI リファレンス 9、バックエンド設定 5、プラットフォームガイド 3、チュートリアル 2、手順ガイド 6、概念 6、入門 2、About と導入ページで構成され、Diátaxis の全分類を扱いました。隣接する `native-update-docs/` リポジトリに置き、当時は Firebase Hosting の `docs.nativeupdate.aoneahsan.com` にデプロイしていました。発見用ファイルは AI ボット 30 種以上を許可する `robots.txt`、`llms.txt`、`llms-full.txt`、`humans.txt`、`.well-known/security.txt`、`sitemap-index.json`、`sitemap.xml` です。各ページには AI 検索で引用しやすい WebSite、SoftwareApplication、Organization の JSON-LD を三つ置きました。
+- **ドキュメントサイト。** マーケティングサイトと並んで、公開の Docusaurus サイトを追加しました。当時は全 58 ページで、SDK リファレンス 23、CLI リファレンス 9、バックエンド設定 5、プラットフォームガイド 3、チュートリアル 2、手順ガイド 6、概念 6、入門 2、About と導入ページで構成され、Diátaxis の全分類を扱いました。隣接する `native-update-docs/` リポジトリに置き、当時は Firebase Hosting の `docs.nativeupdate.com` にデプロイしていました。発見用ファイルは AI ボット 30 種以上を許可する `robots.txt`、`llms.txt`、`llms-full.txt`、`humans.txt`、`.well-known/security.txt`、`sitemap-index.json`、`sitemap.xml` です。各ページには AI 検索で引用しやすい WebSite、SoftwareApplication、Organization の JSON-LD を三つ置きました。
 - **`docs/security/PRE-LAUNCH-PENTEST-CHECKLIST.md`。** 依存の衛生、認証、認可、CORS/CSRF、バンドルの整合性、ファイルの安全性、データ処理、運用上の安全性、モバイル連携、具体的な攻撃経路 9 件、最終確認を含む 10 節の自己点検表です。
 - **`docs/PERFORMANCE.md` と `tools/bench/`。** SHA-256 チェックサムと RSA-SHA256 署名の頻繁な処理向けに、測定基準と性能低下の調査手順を備えた Vitest マイクロベンチのひな形を追加しました。
 - **CI の例示バンドルワークフロー。** `.github/workflows/example-bundle.yml` は `example-apps/react-capacitor` から OTA バンドルを作成・署名し、各 GitHub Release に添付します。ずれの検出のため毎週も動きました。

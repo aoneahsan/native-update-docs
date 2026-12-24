@@ -149,5 +149,5 @@ Inspect the size of the version you install in your app's production build. The 
 ---
 
 <div className="nu-author-card">
-Maintained by the Native Update team. Found a bug or an unclear step? <a href="https://nativeupdate.aoneahsan.com/contact">Tell us</a>.
+Maintained by the Native Update team. Found a bug or an unclear step? <a href="https://nativeupdate.com/contact">Tell us</a>.
 </div>

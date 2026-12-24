@@ -23,7 +23,7 @@ Native Update 可以用另一家公司的名称运行。您的客户在您域名
 | 版税 | 无 | 其总收入的 7%，有收入期间按季度支付 |
 | 您专属的改动 | 另行报价的定制工作 | 另行报价的定制工作 |
 
-价格、组合折扣和续期方案见[白标价格页面](https://nativeupdate.aoneahsan.com/white-label/pricing)。该页面直接读取许可服务的数据，是当前价格的依据；这里不重复列价。
+价格、组合折扣和续期方案见[白标价格页面](https://nativeupdate.com/white-label/pricing)。该页面直接读取许可服务的数据，是当前价格的依据；这里不重复列价。
 
 ## 本节内容
 
@@ -33,4 +33,4 @@ Native Update 可以用另一家公司的名称运行。您的客户在您域名
 - [验证许可](./verify.md)：每个部署提供的许可文件及验证方式。
 - [常见问题](./faq.md)：源码、托管、独占性与付款。
 
-完整约定见[服务条款](https://nativeupdate.aoneahsan.com/terms#white-label)，简要说明见[许可条款页面](https://nativeupdate.aoneahsan.com/white-label/license-terms)。
+完整约定见[服务条款](https://nativeupdate.com/terms#white-label)，简要说明见[许可条款页面](https://nativeupdate.com/white-label/license-terms)。

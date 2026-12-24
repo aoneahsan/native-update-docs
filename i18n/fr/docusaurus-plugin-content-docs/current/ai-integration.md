@@ -36,7 +36,7 @@ await NativeUpdate.configure({
   liveUpdate: {
     appId: '550e8400-e29b-41d4-a716-446655440000',
     // URL de base du backend ; le plugin ajoute /v1/updates/check.
-    serverUrl: 'https://nativeupdatebe.aoneahsan.com/api',
+    serverUrl: 'https://api.nativeupdate.com/api',
     // Envoyée dans X-API-Key pour chaque contrôle ; créée dans le tableau de bord.
     apiKey: 'nu_app_…',
     publicKey: import.meta.env.VITE_NATIVE_UPDATE_PUBLIC_KEY,
@@ -208,7 +208,7 @@ interface LiveUpdateConfig {
 }
 ```
 
-Consultez tous les champs dans `src/definitions.ts` ou le [guide de configuration](https://nativeupdate-docs.aoneahsan.com/reference/sdk/core/config/).
+Consultez tous les champs dans `src/definitions.ts` ou le [guide de configuration](https://docs.nativeupdate.com/reference/sdk/core/config/).
 
 ## Écouteurs d’événements
 
@@ -251,7 +251,7 @@ Les noms de canal ne déterminent ni cadence automatique de contrôle ni politiq
 
 ## Exigences du backend
 
-Le parcours le plus simple utilise le [backend hébergé](https://nativeupdate.aoneahsan.com) : enregistrez l’application dans le tableau de bord, envoyez les bundles, puis récupérez `serverUrl` et la clé API. Un serveur personnel doit respecter le [contrat serveur](https://nativeupdate-docs.aoneahsan.com/backend/overview/).
+Le parcours le plus simple utilise le [backend hébergé](https://nativeupdate.com) : enregistrez l’application dans le tableau de bord, envoyez les bundles, puis récupérez `serverUrl` et la clé API. Un serveur personnel doit respecter le [contrat serveur](https://docs.nativeupdate.com/backend/overview/).
 
 ### GET {serverUrl}/v1/updates/check?channel={channel}
 
@@ -355,13 +355,13 @@ Un jeton d’accès est un secret lié à un utilisateur et sans restriction d�
 Authorization: Bearer nu_pat_…
 ```
 
-URL de base : `https://nativeupdatebe.aoneahsan.com/api/public/v1`. Vous pouvez aussi utiliser `X-Access-Token: nu_pat_…` si votre transport réserve l’en-tête `Authorization`.
+URL de base : `https://api.nativeupdate.com/api/public/v1`. Vous pouvez aussi utiliser `X-Access-Token: nu_pat_…` si votre transport réserve l’en-tête `Authorization`.
 
 **Commencez par `GET /token`.** Un agent découvre ainsi son identité et ses droits sans deviner un identifiant d’application :
 
 ```bash
 curl -H "Authorization: Bearer $NATIVE_UPDATE_TOKEN" \
-  https://nativeupdatebe.aoneahsan.com/api/public/v1/token
+  https://api.nativeupdate.com/api/public/v1/token
 ```
 
 ```json
@@ -400,9 +400,9 @@ curl -H "Authorization: Bearer $NATIVE_UPDATE_TOKEN" \
 | GET · PUT | `/apps/{app}/update-floor` | La version minimale de chaque plateforme avec ses appareils en retard · régler une plateforme (`platform` et au choix `min_version`, `min_version_code`, `mode`, `first_run_wait_minutes`, `grace_starts`, `extension_grace_days`, `store_url` ; un champ omis est conservé, `null` l’efface). |
 | GET | `/jobs/{jobId}` | État d’une tâche mise en file. |
 
-Spécification OpenAPI 3.1 : <https://nativeupdate-docs.aoneahsan.com/openapi/public-api.json>.
+Spécification OpenAPI 3.1 : <https://docs.nativeupdate.com/openapi/public-api.json>.
 
-**Markdown brut pour les agents.** Les pages d’API publique, d’intégration et d’historique sont disponibles sans frontmatter sous `/raw/<name>.md`. Le [manifeste](https://nativeupdate-docs.aoneahsan.com/raw/manifest.json) les répertorie ; utilisez-les au lieu d’extraire le HTML rendu.
+**Markdown brut pour les agents.** Les pages d’API publique, d’intégration et d’historique sont disponibles sans frontmatter sous `/raw/<name>.md`. Le [manifeste](https://docs.nativeupdate.com/raw/manifest.json) les répertorie ; utilisez-les au lieu d’extraire le HTML rendu.
 
 ### Envoi : 202 immédiatement, publication après traitement
 
@@ -416,13 +416,13 @@ curl -X POST \
   -F "version=1.2.0" \
   -F "channel=production" \
   -F "release_notes=Bug fixes" \
-  https://nativeupdatebe.aoneahsan.com/api/public/v1/apps/550e8400-e29b-41d4-a716-446655440000/builds
+  https://api.nativeupdate.com/api/public/v1/apps/550e8400-e29b-41d4-a716-446655440000/builds
 ```
 
 ```json
 { "data": {
   "job_id": "01hq2xk8...",
-  "status_url": "https://nativeupdatebe.aoneahsan.com/api/public/v1/jobs/01hq2xk8...",
+  "status_url": "https://api.nativeupdate.com/api/public/v1/jobs/01hq2xk8...",
   "build": { "id": 42, "version": "1.2.0", "status": "processing" }
 } }
 ```
@@ -430,7 +430,7 @@ curl -X POST \
 ```bash
 # 2. Lire la tâche : une fois maintenant, puis après chaque signal annoncé par son bloc `live`
 curl -H "Authorization: Bearer $NATIVE_UPDATE_TOKEN" \
-  https://nativeupdatebe.aoneahsan.com/api/public/v1/jobs/01hq2xk8...
+  https://api.nativeupdate.com/api/public/v1/jobs/01hq2xk8...
 ```
 
 ```json
@@ -580,8 +580,8 @@ async function handleTaskComplete() {
 
 ## Liens
 
-- [Documentation complète](https://nativeupdate-docs.aoneahsan.com/)
-- [Référence de l’API](https://nativeupdate-docs.aoneahsan.com/reference/sdk/live-update/methods/)
-- [Premier parcours OTA](https://nativeupdate-docs.aoneahsan.com/tutorials/first-ota-update/)
-- [Référence CLI](https://nativeupdate-docs.aoneahsan.com/reference/cli/overview/)
-- [Guide de sécurité](https://nativeupdate-docs.aoneahsan.com/concepts/security-model/)
+- [Documentation complète](https://docs.nativeupdate.com/)
+- [Référence de l’API](https://docs.nativeupdate.com/reference/sdk/live-update/methods/)
+- [Premier parcours OTA](https://docs.nativeupdate.com/tutorials/first-ota-update/)
+- [Référence CLI](https://docs.nativeupdate.com/reference/cli/overview/)
+- [Guide de sécurité](https://docs.nativeupdate.com/concepts/security-model/)

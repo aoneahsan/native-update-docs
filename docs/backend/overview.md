@@ -35,9 +35,9 @@ You can use the hosted service in production and a separate HTTPS server for dev
 
 ### Option A — The hosted Native Update service
 
-Sign up at [nativeupdate.aoneahsan.com](https://nativeupdate.aoneahsan.com), create an app, paste the resulting API key into your `native-update.config.js`, and upload bundles through the dashboard or the CLI. There are no servers to operate. Plans are listed on the pricing page of that site. This is the shortest path for teams that want OTA updates working in an afternoon without taking on backend operations.
+Sign up at [nativeupdate.com](https://nativeupdate.com), create an app, paste the resulting API key into your `native-update.config.js`, and upload bundles through the dashboard or the CLI. There are no servers to operate. Plans are listed on the pricing page of that site. This is the shortest path for teams that want OTA updates working in an afternoon without taking on backend operations.
 
-What you get: the dashboard, signed downloads, analytics, signing-key rotation, rollout percentage, Google sign-in for the dashboard, role-based access and audit logs. The Native Update team operates the service, its database and the bundle storage. The hosted API is at `https://nativeupdatebe.aoneahsan.com`.
+What you get: the dashboard, signed downloads, analytics, signing-key rotation, rollout percentage, Google sign-in for the dashboard, role-based access and audit logs. The Native Update team operates the service, its database and the bundle storage. The hosted API is at `https://api.nativeupdate.com`.
 
 ### Option B — Your own server that implements the contract
 

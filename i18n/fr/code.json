@@ -1018,7 +1018,7 @@
     "message": "L’identifiant que le tableau de bord a attribué à cette application. Il doit appartenir à la même application que la clé d’API, sinon la vérification ne renvoie rien."
   },
   "home.config.serverUrl": {
-    "message": "L’adresse de votre serveur de mises à jour. Pour le service hébergé, c’est https://nativeupdatebe.aoneahsan.com/api, et le paquet ajoute lui-même /v1/updates/check. Choisissez-la ici : setUpdateUrl() est obsolète et ne fait rien."
+    "message": "L’adresse de votre serveur de mises à jour. Pour le service hébergé, c’est https://api.nativeupdate.com/api, et le paquet ajoute lui-même /v1/updates/check. Choisissez-la ici : setUpdateUrl() est obsolète et ne fait rien."
   },
   "home.config.apiKey": {
     "message": "La clé d’API de l’application, prise dans le tableau de bord. Les appareils l’envoient à chaque vérification. Ce n’est pas le jeton d’accès que la CLI utilise pour publier."

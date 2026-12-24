@@ -12,7 +12,7 @@ last_update:
 
 L’API HTTP couvre les opérations du tableau de bord : créer et configurer des applications, générer et renouveler des clés API, gérer une clé de signature, téléverser et publier un bundle, le promouvoir entre canaux, régler son déploiement progressif et sauvegarder un keystore. Vous pouvez ainsi automatiser le parcours de publication depuis une CI, un script ou un serveur.
 
-**Adresse de base :** `https://nativeupdatebe.aoneahsan.com/api/public/v1`
+**Adresse de base :** `https://api.nativeupdate.com/api/public/v1`
 
 ## Jetons d’accès et clés d’application
 
@@ -54,7 +54,7 @@ Une application hors de portée, qu’elle soit à vous, à quelqu’un d’autr
 
 ```bash
 curl -H "Authorization: Bearer $NATIVE_UPDATE_TOKEN" \
-  https://nativeupdatebe.aoneahsan.com/api/public/v1/token
+  https://api.nativeupdate.com/api/public/v1/token
 ```
 
 Lorsqu’un jeton limité crée une application, celle-ci est ajoutée automatiquement à sa portée. Il peut donc la gérer sans nouvelle action dans le tableau de bord.
@@ -103,6 +103,6 @@ Un dépassement renvoie **429** avec `Retry-After`.
 
 - [Routes](/public-api/endpoints) : chaque opération et ses exemples `curl`.
 - [Tâches en attente](/public-api/async-jobs) : pourquoi un téléversement renvoie 202, et comment savoir quand la tâche se termine.
-- [Spécification OpenAPI](https://nativeupdate-docs.aoneahsan.com/openapi/public-api.json) : version lisible par les outils ; le backend sert aussi son propre [`openapi.json`](https://nativeupdatebe.aoneahsan.com/api/public/v1/openapi.json).
+- [Spécification OpenAPI](https://docs.nativeupdate.com/openapi/public-api.json) : version lisible par les outils ; le backend sert aussi son propre [`openapi.json`](https://api.nativeupdate.com/api/public/v1/openapi.json).
 - [Espace Développeur](/developers) : jetons, MCP, webhooks et connexion en deux étapes.
 - [Guide d’intégration IA](/ai-integration) : repères pour les agents de programmation.

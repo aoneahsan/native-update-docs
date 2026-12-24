@@ -10,14 +10,14 @@ last_update:
 
 # エンドポイント
 
-ベース URL: `https://nativeupdatebe.aoneahsan.com/api/public/v1`
+ベース URL: `https://api.nativeupdate.com/api/public/v1`
 すべてのリクエストに付ける認証ヘッダー: `Authorization: Bearer nu_pat_…`
 
 以下の例では次を前提とします。
 
 ```bash
 export NATIVE_UPDATE_TOKEN=nu_pat_…
-export NU=https://nativeupdatebe.aoneahsan.com/api/public/v1
+export NU=https://api.nativeupdate.com/api/public/v1
 ```
 
 `{app}` には数値 ID、またはアプリ作成時に Native Update が生成する `app_id`（例: `07a6b603-fefc-4d0d-941e-8989a59ca780`）を指定できます。CI ではアプリの存続期間中は変わらない `app_id` を使ってください。新しいアプリには新しい `app_id` が割り当てられます。`com.example.app` 形式の値はアプリの `bundle_id` です。
@@ -205,7 +205,7 @@ CLI の `deploy` はバンドルの隣にある `.sig` を自動で読み込み�
 ```json
 { "data": {
   "job_id": "01hq2xk8vt9r3m4n5p6q7s8t9v",
-  "status_url": "https://nativeupdatebe.aoneahsan.com/api/public/v1/jobs/01hq2xk8…",
+  "status_url": "https://api.nativeupdate.com/api/public/v1/jobs/01hq2xk8…",
   "build": { "id": 42, "version": "1.2.0", "status": "processing" }
 } }
 ```
@@ -519,7 +519,7 @@ curl -H "Authorization: Bearer $NATIVE_UPDATE_TOKEN" $NU/jobs/01hq2xk8…
   "attempts": 1,
   "result": { "build_id": 42, "version": "1.2.0", "channel": "production" },
   "error": null,
-  "status_url": "https://nativeupdatebe.aoneahsan.com/api/public/v1/jobs/01hq2xk8…",
+  "status_url": "https://api.nativeupdate.com/api/public/v1/jobs/01hq2xk8…",
   "queued_at": "2026-07-16T09:00:00+00:00",
   "finished_at": "2026-07-16T09:00:12+00:00"
 } }

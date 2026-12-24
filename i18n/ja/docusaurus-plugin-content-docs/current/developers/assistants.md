@@ -11,7 +11,7 @@ last_update:
 
 # Claude、ChatGPT、Claude Code、Cursorを接続する
 
-**Native UpdateのMCPサーバーは`https://nativeupdatebe.aoneahsan.com/mcp`です。** このアドレスをClaude、ChatGPT、Claude Code、Cursorに追加します。Native Updateのサインイン画面が開いたらサインインし、そのアプリに許す操作を選んでください。接続後は「Checkoutアプリの4.2.1は何%まで配信された？」「4.2.2のstaging配信を一時停止して」のように、自然な言葉で操作できます。
+**Native UpdateのMCPサーバーは`https://api.nativeupdate.com/mcp`です。** このアドレスをClaude、ChatGPT、Claude Code、Cursorに追加します。Native Updateのサインイン画面が開いたらサインインし、そのアプリに許す操作を選んでください。接続後は「Checkoutアプリの4.2.1は何%まで配信された？」「4.2.2のstaging配信を一時停止して」のように、自然な言葉で操作できます。
 
 ここで接続するのは、自分で使っているAIアプリです。ダッシュボード内のリリースノート作成機能やドキュメントアシスタントとは別です。[AIアシスタントと音声入力](/dashboard/ai-assistants)を参照してください。
 
@@ -34,7 +34,7 @@ last_update:
 ### Claude Code {#claude-code}
 
 ```bash
-claude mcp add --transport http native-update https://nativeupdatebe.aoneahsan.com/mcp
+claude mcp add --transport http native-update https://api.nativeupdate.com/mcp
 ```
 
 Claude Codeで`/mcp`を入力し、`native-update`から**Authenticate**を選びます。ブラウザーでNative Updateが開きます。
@@ -46,7 +46,7 @@ Claude Codeで`/mcp`を入力し、`native-update`から**Authenticate**を選�
 ```json
 {
   "mcpServers": {
-    "native-update": { "url": "https://nativeupdatebe.aoneahsan.com/mcp" }
+    "native-update": { "url": "https://api.nativeupdate.com/mcp" }
   }
 }
 ```
@@ -55,7 +55,7 @@ Claude Codeで`/mcp`を入力し、`native-update`から**Authenticate**を選�
 
 ## 許可画面 {#consent}
 
-どのアプリも、ダッシュボードの`nativeupdate.aoneahsan.com/oauth/consent`に進みます。そこには接続を求めるアプリ、接続後の戻り先、アプリの登録日時が表示されます。許す操作にチェックを入れ、後で識別できる接続名を付けて**Connect**を選びます。新しい接続ごとにメールで通知します。要求は10分で期限切れになるため、その場合はAIアプリからやり直してください。
+どのアプリも、ダッシュボードの`nativeupdate.com/oauth/consent`に進みます。そこには接続を求めるアプリ、接続後の戻り先、アプリの登録日時が表示されます。許す操作にチェックを入れ、後で識別できる接続名を付けて**Connect**を選びます。新しい接続ごとにメールで通知します。要求は10分で期限切れになるため、その場合はAIアプリからやり直してください。
 
 | 権限 | 許可されること |
 |---|---|
@@ -96,7 +96,7 @@ Claude Codeで`/mcp`を入力し、`native-update`から**Authenticate**を選�
 
 ## 削除にはあなたの承認が必要 {#deletes}
 
-AIアプリは単独で何も削除できません。`prepare_delete_app`、`prepare_delete_build`、`prepare_revoke_key`は削除の**準備**だけを行い、`nativeupdate.aoneahsan.com/developers/confirm/<ref>`へのリンクと、削除対象のプレビューを返します。リンクを開いて内容を確認し、承認または拒否してください。アプリの削除では、名前を正確に入力する必要があります。10分以内に承認されなければ何も起こりません。
+AIアプリは単独で何も削除できません。`prepare_delete_app`、`prepare_delete_build`、`prepare_revoke_key`は削除の**準備**だけを行い、`nativeupdate.com/developers/confirm/<ref>`へのリンクと、削除対象のプレビューを返します。リンクを開いて内容を確認し、承認または拒否してください。アプリの削除では、名前を正確に入力する必要があります。10分以内に承認されなければ何も起こりません。
 
 アプリは`get_confirmation`で結果を確認できます。状態は`waiting`、`done`、`declined`、`expired`、または別の方法ですでに削除された場合の`gone`です。未決の要求は**AI connections**ページの**Waiting for your yes**にも表示されます。
 
@@ -108,7 +108,7 @@ AIアプリは単独で何も削除できません。`prepare_delete_app`、`pre
 
 - 通信方式：Streamable HTTP、`POST /mcp`。
 - 認可：OAuth 2.1、PKCE付き認可コード方式（`S256`のみ。`plain`は拒否）、公開クライアント（`token_endpoint_auth_method: none`）。
-- 検出：[`/.well-known/oauth-protected-resource/mcp`](https://nativeupdatebe.aoneahsan.com/.well-known/oauth-protected-resource/mcp)がリソースと認可サーバーを示し、[`/.well-known/oauth-authorization-server`](https://nativeupdatebe.aoneahsan.com/.well-known/oauth-authorization-server)がエンドポイントを列挙します。未認証の呼び出しは、リソースメタデータを指す`401`を返します。
-- Dynamic Client Registration：`POST https://nativeupdatebe.aoneahsan.com/oauth/register`。登録だけでは何も許可されません。人が許可画面で承認する必要があります。
+- 検出：[`/.well-known/oauth-protected-resource/mcp`](https://api.nativeupdate.com/.well-known/oauth-protected-resource/mcp)がリソースと認可サーバーを示し、[`/.well-known/oauth-authorization-server`](https://api.nativeupdate.com/.well-known/oauth-authorization-server)がエンドポイントを列挙します。未認証の呼び出しは、リソースメタデータを指す`401`を返します。
+- Dynamic Client Registration：`POST https://api.nativeupdate.com/oauth/register`。登録だけでは何も許可されません。人が許可画面で承認する必要があります。
 - スコープ：上記の九つに加え、ツールの権限を増やさず、再認証なしで接続を維持する`offline_access`があります。
 - トークン：アクセストークンの有効期間は10分、更新トークンは30日です。ローテーション済みの更新トークンを再利用すると、接続全体が切断されます。

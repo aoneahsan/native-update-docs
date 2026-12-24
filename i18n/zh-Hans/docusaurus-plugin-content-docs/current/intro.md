@@ -32,7 +32,7 @@ last_update:
 - **Capacitor 应用团队：**希望在 Capacitor 9 上获得类似 CodePush 的 OTA 更新，而不依赖 Microsoft 已弃用的 App Center。
 - **使用 React、Vue、Angular 或原生 JavaScript 的 Capacitor 应用：**SDK 不绑定前端框架，示例按框架提供。
 - **想自行运行更新服务器的团队：**HTTP 契约已完整记录，CLI 可生成一个实现该契约的小型 Express 服务器。
-- **想使用托管服务的团队：**同一 SDK 只需更改配置即可连接[Native Update 服务](https://nativeupdate.aoneahsan.com)。
+- **想使用托管服务的团队：**同一 SDK 只需更改配置即可连接[Native Update 服务](https://nativeupdate.com)。
 
 ## 它不能做什么？
 
@@ -79,7 +79,7 @@ native-update 4.x（Capacitor 8）仅在 2027 年 2 月 14 日之前获得安全
 
 ### 费用是多少？
 
-在 Native Update License 约束下，您可以免费安装 npm 包，并在自己构建的应用中使用。[托管服务](https://nativeupdate.aoneahsan.com)提供 Free 和付费方案，价格见其价格页面。也可以连接实现了公开契约的自建服务器；切换只需更改配置。
+在 Native Update License 约束下，您可以免费安装 npm 包，并在自己构建的应用中使用。[托管服务](https://nativeupdate.com)提供 Free 和付费方案，价格见其价格页面。也可以连接实现了公开契约的自建服务器；切换只需更改配置。
 
 ### Apple 或 Google 会批准使用它的应用吗？
 
@@ -100,5 +100,5 @@ Native Update 是 SaaS 产品，不是开源软件。已发布软件包（包含
 <div className="nu-author-card">
 <strong>关于 Native Update</strong>
 
-Native Update 及本文档由 Native Update 团队构建和维护。如有问题或发现文档遗漏，请通过<a href="https://nativeupdate.aoneahsan.com/contact">联系页面</a>告知我们。
+Native Update 及本文档由 Native Update 团队构建和维护。如有问题或发现文档遗漏，请通过<a href="https://nativeupdate.com/contact">联系页面</a>告知我们。
 </div>

@@ -10,13 +10,13 @@ last_update:
 
 # Endpoints
 
-بنیادی URL: `https://nativeupdatebe.aoneahsan.com/api/public/v1`۔ ہر درخواست میں توثیقی ہیڈر: `Authorization: Bearer nu_pat_…`۔
+بنیادی URL: `https://api.nativeupdate.com/api/public/v1`۔ ہر درخواست میں توثیقی ہیڈر: `Authorization: Bearer nu_pat_…`۔
 
 مثالوں میں یہ متغیرات فرض ہیں:
 
 ```bash
 export NATIVE_UPDATE_TOKEN=nu_pat_…
-export NU=https://nativeupdatebe.aoneahsan.com/api/public/v1
+export NU=https://api.nativeupdate.com/api/public/v1
 ```
 
 `{app}` عددی ID **یا** ایپ کی `app_id` قبول کرتا ہے۔ Native Update ایپ بناتے وقت یہ ID بناتا ہے، مثلاً `07a6b603-fefc-4d0d-941e-8989a59ca780`۔ CI میں `app_id` استعمال کریں؛ ایپ کی عمر بھر یکساں رہتی ہے۔ نئی ایپ کو نئی `app_id` ملتی ہے۔ `com.example.app` جیسی قدر ایپ کی `bundle_id` ہے۔
@@ -204,7 +204,7 @@ CLI یہ کام آسان کرتی ہے: `deploy` بنڈل کے ساتھ موجو
 ```json
 { "data": {
   "job_id": "01hq2xk8vt9r3m4n5p6q7s8t9v",
-  "status_url": "https://nativeupdatebe.aoneahsan.com/api/public/v1/jobs/01hq2xk8…",
+  "status_url": "https://api.nativeupdate.com/api/public/v1/jobs/01hq2xk8…",
   "build": { "id": 42, "version": "1.2.0", "status": "processing" }
 } }
 ```
@@ -518,7 +518,7 @@ curl -H "Authorization: Bearer $NATIVE_UPDATE_TOKEN" $NU/jobs/01hq2xk8…
   "attempts": 1,
   "result": { "build_id": 42, "version": "1.2.0", "channel": "production" },
   "error": null,
-  "status_url": "https://nativeupdatebe.aoneahsan.com/api/public/v1/jobs/01hq2xk8…",
+  "status_url": "https://api.nativeupdate.com/api/public/v1/jobs/01hq2xk8…",
   "queued_at": "2026-07-16T09:00:00+00:00",
   "finished_at": "2026-07-16T09:00:12+00:00"
 } }

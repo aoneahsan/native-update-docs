@@ -24,7 +24,7 @@ last_update:
 
 ڈیوائس کو اپ ڈیٹ فراہم کرنے والے سرور اور بنڈل ڈاؤن لوڈ کے لیے HTTPS استعمال کریں۔ SDK غیر HTTPS اپ ڈیٹ URL مسترد کرتا ہے۔ CLI کا مقامی inspection server، v5 ڈیوائس بیک اینڈ نہیں ہے۔
 
-بنیادی URL وہ `serverUrl` ہے جو `NativeUpdate.initialize()` کو دیا جاتا ہے۔ نیچے دیے گئے ڈیوائس راستے اسی کے نسبت سے ہیں۔ ہوسٹڈ سروس کے لیے `https://nativeupdatebe.aoneahsan.com/api` استعمال کریں؛ SDK اس کے ساتھ `/v1/updates/check` لگاتا ہے۔ Express مثال کی طرح اپنا ہوسٹ کیا ہوا سرور `/api` کے بغیر بھی origin استعمال کر سکتا ہے۔
+بنیادی URL وہ `serverUrl` ہے جو `NativeUpdate.initialize()` کو دیا جاتا ہے۔ نیچے دیے گئے ڈیوائس راستے اسی کے نسبت سے ہیں۔ ہوسٹڈ سروس کے لیے `https://api.nativeupdate.com/api` استعمال کریں؛ SDK اس کے ساتھ `/v1/updates/check` لگاتا ہے۔ Express مثال کی طرح اپنا ہوسٹ کیا ہوا سرور `/api` کے بغیر بھی origin استعمال کر سکتا ہے۔
 
 اپ ڈیٹ نہ ہونے پر بھی کامیاب جواب `200 OK` ہے۔ SDK، جواب کے `available` فلیگ سے ’’اپ ڈیٹ نہیں‘‘ اور ’’endpoint خراب ہے‘‘ میں فرق کرتا ہے، HTTP اسٹیٹس سے نہیں۔ اصل ناکامی کے لیے `4xx` اور `5xx` محفوظ رکھیں۔
 

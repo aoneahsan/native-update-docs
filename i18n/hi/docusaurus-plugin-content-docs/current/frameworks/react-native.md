@@ -45,7 +45,7 @@ class MainApplication : Application(), ReactApplication {
     NativeUpdateReactNative.init(
       this,
       NativeUpdateConfig.Builder(
-        "https://nativeupdatebe.aoneahsan.com/api",
+        "https://api.nativeupdate.com/api",
         BuildConfig.NU_API_KEY,    // the app's nu_app_ key
         BuildConfig.NU_PUBLIC_KEY, // verifies every bundle
       ).build(),
@@ -65,7 +65,7 @@ import native_update_react_native
 func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: …) -> Bool {
   NativeUpdateReactNative.initialize(
     try! NativeUpdateConfig.Builder(
-      serverUrl: "https://nativeupdatebe.aoneahsan.com/api",
+      serverUrl: "https://api.nativeupdate.com/api",
       apiKey: Secrets.nuApiKey,      // the app's nu_app_ key
       publicKey: Secrets.nuPublicKey // verifies every bundle
     ).build()

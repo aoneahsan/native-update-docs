@@ -10,7 +10,7 @@ last_update:
 
 # Проверка лицензии под своим брендом
 
-Вставьте ключ лицензии или домен на [странице проверки](https://nativeupdate.aoneahsan.com/verify-license). Проверку выполняет наша служба лицензирования.
+Вставьте ключ лицензии или домен на [странице проверки](https://nativeupdate.com/verify-license). Проверку выполняет наша служба лицензирования.
 
 ## Файл лицензии
 
@@ -28,7 +28,7 @@ last_update:
   "publicKey": "NATIVEUPDATE-WL-…",
   "client": "Your company",
   "domain": "updates.your-company.com",
-  "verifyUrl": "https://nativeupdate.aoneahsan.com/verify-license?key=NATIVEUPDATE-WL-…",
+  "verifyUrl": "https://nativeupdate.com/verify-license?key=NATIVEUPDATE-WL-…",
   "issuedAt": "…"
 }
 ```

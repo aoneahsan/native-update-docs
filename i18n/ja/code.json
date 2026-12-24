@@ -1018,7 +1018,7 @@
     "message": "ダッシュボードがこのアプリに発行したアプリ ID。API キーと同じアプリのものでなければ、確認しても何も返ってきません。"
   },
   "home.config.serverUrl": {
-    "message": "更新サーバーのアドレス。ホスト型サービスでは https://nativeupdatebe.aoneahsan.com/api で、/v1/updates/check はパッケージが自分で付け足します。ここで指定してください。setUpdateUrl() は非推奨で、何もしません。"
+    "message": "更新サーバーのアドレス。ホスト型サービスでは https://api.nativeupdate.com/api で、/v1/updates/check はパッケージが自分で付け足します。ここで指定してください。setUpdateUrl() は非推奨で、何もしません。"
   },
   "home.config.apiKey": {
     "message": "ダッシュボードにあるアプリの API キー。端末は確認のたびにこれを送ります。CLI が公開に使うアクセストークンとは別物です。"

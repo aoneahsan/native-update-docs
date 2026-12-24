@@ -12,8 +12,8 @@ import ownerProfile from '../src/data/owner-profile.json';
 const { person, organization } = ownerProfile;
 const PERSON_ID = `${person.url}/#person`;
 const ORGANIZATION_ID = `${organization.url}/#organization`;
-const DOCS_URL = 'https://nativeupdate-docs.aoneahsan.com';
-const PRODUCT_URL = 'https://nativeupdate.aoneahsan.com';
+const DOCS_URL = 'https://docs.nativeupdate.com';
+const PRODUCT_URL = 'https://nativeupdate.com';
 
 /** Each plan with a listed price; Enterprise is priced on request, so it has none to state. */
 function offers(): Record<string, unknown>[] {

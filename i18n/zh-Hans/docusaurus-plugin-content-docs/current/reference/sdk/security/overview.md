@@ -203,5 +203,5 @@ liveUpdate: {
 ---
 
 <div className="nu-author-card">
-参考文档由 Native Update 团队编写。权威来源为插件仓库的 <code>src/definitions.ts</code>。发现不一致？<a href="https://nativeupdate.aoneahsan.com/contact">请告诉我们</a>。
+参考文档由 Native Update 团队编写。权威来源为插件仓库的 <code>src/definitions.ts</code>。发现不一致？<a href="https://nativeupdate.com/contact">请告诉我们</a>。
 </div>

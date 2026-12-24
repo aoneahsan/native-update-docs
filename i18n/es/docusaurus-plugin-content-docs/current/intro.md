@@ -32,7 +32,7 @@ Las cuatro funciones comparten configuración, eventos y registro de errores.
 - **Equipos con aplicaciones Capacitor** que quieren actualizaciones OTA similares a CodePush en Capacitor 9, sin depender de Microsoft AppCenter, que ya está obsoleto.
 - **Aplicaciones Capacitor hechas con React, Vue, Angular o JavaScript sin framework**. El SDK funciona con cualquiera; los ejemplos son específicos de cada framework.
 - **Equipos que quieren operar su propio servidor de actualizaciones**. El contrato HTTP está documentado y la CLI genera un pequeño servidor Express que lo implementa.
-- **Equipos que prefieren un servicio alojado**. El mismo SDK se conecta al [servicio Native Update](https://nativeupdate.aoneahsan.com) con un cambio de configuración.
+- **Equipos que prefieren un servicio alojado**. El mismo SDK se conecta al [servicio Native Update](https://nativeupdate.com) con un cambio de configuración.
 
 ## Qué no es
 
@@ -81,7 +81,7 @@ native-update 4.x (Capacitor 8) recibe solo correcciones de seguridad hasta el 1
 
 ### ¿Cuánto cuesta?
 
-Puede instalar y usar el paquete npm en las aplicaciones que crea bajo la Native Update License. El servicio alojado en [nativeupdate.aoneahsan.com](https://nativeupdate.aoneahsan.com) tiene un plan Free y planes de pago indicados en su página de precios. También puede apuntar el plugin a su servidor si implementa el contrato documentado; solo necesita cambiar la configuración.
+Puede instalar y usar el paquete npm en las aplicaciones que crea bajo la Native Update License. El servicio alojado en [nativeupdate.com](https://nativeupdate.com) tiene un plan Free y planes de pago indicados en su página de precios. También puede apuntar el plugin a su servidor si implementa el contrato documentado; solo necesita cambiar la configuración.
 
 ### ¿Apple y Google aceptan aplicaciones que lo usan?
 
@@ -104,5 +104,5 @@ Native Update es un producto SaaS, no un proyecto de código abierto. El paquete
 <div className="nu-author-card">
 <strong>Acerca de Native Update</strong>
 
-Native Update y esta documentación los crea y mantiene el equipo de Native Update. ¿Tiene una pregunta o falta algo en estas páginas? Escríbanos desde la <a href="https://nativeupdate.aoneahsan.com/contact">página de contacto</a>.
+Native Update y esta documentación los crea y mantiene el equipo de Native Update. ¿Tiene una pregunta o falta algo en estas páginas? Escríbanos desde la <a href="https://nativeupdate.com/contact">página de contacto</a>.
 </div>

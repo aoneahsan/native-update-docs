@@ -11,11 +11,11 @@ last_update:
 
 # API pública de gerenciamento
 
-**A API em `https://nativeupdatebe.aoneahsan.com/api/public/v1` realiza nas suas próprias aplicações as mesmas ações do painel:** criar e editar aplicativos, enviar pacotes, publicar e promover versões, iniciar lançamentos graduais, criar e restringir chaves, gerenciar a chave de assinatura e guardar uma cópia do keystore. Cada chamada usa um [token de acesso](/developers/access-tokens):
+**A API em `https://api.nativeupdate.com/api/public/v1` realiza nas suas próprias aplicações as mesmas ações do painel:** criar e editar aplicativos, enviar pacotes, publicar e promover versões, iniciar lançamentos graduais, criar e restringir chaves, gerenciar a chave de assinatura e guardar uma cópia do keystore. Cada chamada usa um [token de acesso](/developers/access-tokens):
 
 ```bash
 curl -H "Authorization: Bearer $NATIVE_UPDATE_TOKEN" \
-  "https://nativeupdatebe.aoneahsan.com/api/public/v1/apps?per_page=50"
+  "https://api.nativeupdate.com/api/public/v1/apps?per_page=50"
 ```
 
 O guia completo fica na seção API pública:
@@ -28,8 +28,8 @@ O guia completo fica na seção API pública:
 
 O servidor gera um documento OpenAPI 3.1 a partir da própria lista de rotas. Um teste de contrato falha a compilação do backend se uma rota e o documento divergirem. O documento é público e dispensa token:
 
-- [`openapi.json`](https://nativeupdatebe.aoneahsan.com/api/public/v1/openapi.json): para geradores de clientes, Postman ou agentes de programação.
-- [`openapi.md`](https://nativeupdatebe.aoneahsan.com/api/public/v1/openapi.md): as mesmas operações em Markdown, para ler ou incluir em um pedido.
+- [`openapi.json`](https://api.nativeupdate.com/api/public/v1/openapi.json): para geradores de clientes, Postman ou agentes de programação.
+- [`openapi.md`](https://api.nativeupdate.com/api/public/v1/openapi.md): as mesmas operações em Markdown, para ler ou incluir em um pedido.
 
 Cada operação de exclusão indica a permissão necessária. Assim, um programa pode saber antes da chamada se receberá `403 TOKEN_PERMISSION_DENIED`.
 

@@ -149,5 +149,5 @@ TypeScriptサーバーを再起動します。VS CodeではCmd+Shift+Pを押し�
 ---
 
 <div className="nu-author-card">
-Native Updateチームが保守しています。不具合やわかりにくい手順があれば、<a href="https://nativeupdate.aoneahsan.com/contact">お知らせください</a>。
+Native Updateチームが保守しています。不具合やわかりにくい手順があれば、<a href="https://nativeupdate.com/contact">お知らせください</a>。
 </div>

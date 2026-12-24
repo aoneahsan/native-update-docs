@@ -35,9 +35,9 @@ Puede usar el servicio alojado en producción y un servidor propio HTTPS para pr
 
 ### Opción A: servicio alojado de Native Update
 
-Regístrate en [nativeupdate.aoneahsan.com](https://nativeupdate.aoneahsan.com), crea una aplicación, añade su clave de API a `native-update.config.js` y sube los paquetes desde el panel o la CLI. No tendrá que administrar un servidor. Los planes están en la página de precios del sitio.
+Regístrate en [nativeupdate.com](https://nativeupdate.com), crea una aplicación, añade su clave de API a `native-update.config.js` y sube los paquetes desde el panel o la CLI. No tendrá que administrar un servidor. Los planes están en la página de precios del sitio.
 
-El servicio incluye panel, descargas firmadas, métricas, rotación de claves de firma, despliegues graduales, inicio de sesión con Google, acceso por roles y registros de auditoría. El equipo de Native Update administra el servicio, la base de datos y el almacenamiento de paquetes. La API alojada está en `https://nativeupdatebe.aoneahsan.com`.
+El servicio incluye panel, descargas firmadas, métricas, rotación de claves de firma, despliegues graduales, inicio de sesión con Google, acceso por roles y registros de auditoría. El equipo de Native Update administra el servicio, la base de datos y el almacenamiento de paquetes. La API alojada está en `https://api.nativeupdate.com`.
 
 ### Opción B: su propio servidor
 

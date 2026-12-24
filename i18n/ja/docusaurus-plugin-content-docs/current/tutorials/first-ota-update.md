@@ -10,7 +10,7 @@ last_update:
 
 # 最初の OTA 更新
 
-このチュートリアルでは、Web アプリの変更を一つ、テストビルドへ OTA で届けます。動作する Capacitor 9 アプリ、Android または iOS のテスト端末、[Native Update のホスト型サービス](https://nativeupdate.aoneahsan.com)のアカウントが必要です。更新サーバーには HTTPS を使います。利用者への公開前に一連の流れを確認できるよう、最初はテストチャンネルを使ってください。
+このチュートリアルでは、Web アプリの変更を一つ、テストビルドへ OTA で届けます。動作する Capacitor 9 アプリ、Android または iOS のテスト端末、[Native Update のホスト型サービス](https://nativeupdate.com)のアカウントが必要です。更新サーバーには HTTPS を使います。利用者への公開前に一連の流れを確認できるよう、最初はテストチャンネルを使ってください。
 
 ## 1. アプリと署名鍵を準備する
 
@@ -38,7 +38,7 @@ import { NativeUpdate, ChecksumAlgorithm } from 'native-update';
 
 await NativeUpdate.initialize({
   appId: '550e8400-e29b-41d4-a716-446655440000',
-  serverUrl: 'https://nativeupdatebe.aoneahsan.com/api',
+  serverUrl: 'https://api.nativeupdate.com/api',
   apiKey: import.meta.env.VITE_NATIVE_UPDATE_API_KEY,
   channel: 'test',
   publicKey: import.meta.env.VITE_NATIVE_UPDATE_PUBLIC_KEY,

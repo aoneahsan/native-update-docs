@@ -11,11 +11,11 @@ last_update:
 
 # Public Management API
 
-**`https://nativeupdatebe.aoneahsan.com/api/public/v1` پر API آپ کی اپنی ایپس پر وہی کام کرتی ہے جو ڈیش بورڈ کرتا ہے:** ایپس بنانا اور بدلنا، بنڈل اپ لوڈ کرنا، ریلیز شائع اور promote کرنا، مرحلہ وار ترسیل چلانا، ایپ کلیدیں بنانا اور محدود کرنا، دستخطی کلید سنبھالنا اور keystore کا بیک اپ لینا۔ ہر درخواست کے ساتھ [رسائی کا ٹوکن](/developers/access-tokens) بھیجیں:
+**`https://api.nativeupdate.com/api/public/v1` پر API آپ کی اپنی ایپس پر وہی کام کرتی ہے جو ڈیش بورڈ کرتا ہے:** ایپس بنانا اور بدلنا، بنڈل اپ لوڈ کرنا، ریلیز شائع اور promote کرنا، مرحلہ وار ترسیل چلانا، ایپ کلیدیں بنانا اور محدود کرنا، دستخطی کلید سنبھالنا اور keystore کا بیک اپ لینا۔ ہر درخواست کے ساتھ [رسائی کا ٹوکن](/developers/access-tokens) بھیجیں:
 
 ```bash
 curl -H "Authorization: Bearer $NATIVE_UPDATE_TOKEN" \
-  "https://nativeupdatebe.aoneahsan.com/api/public/v1/apps?per_page=50"
+  "https://api.nativeupdate.com/api/public/v1/apps?per_page=50"
 ```
 
 مکمل رہنمائی Public API حصے میں ہے، اس لیے یہاں نہیں دہرائی گئی:
@@ -28,8 +28,8 @@ curl -H "Authorization: Bearer $NATIVE_UPDATE_TOKEN" \
 
 بیک اینڈ اپنی روٹس کی فہرست سے OpenAPI 3.1 دستاویز بناتا ہے۔ روٹ اور دستاویز میں فرق ہو تو بیک اینڈ کا contract test ناکام ہوتا ہے۔ دستاویز عوامی ہے اور اسے دیکھنے کے لیے ٹوکن نہیں چاہیے:
 
-- [`openapi.json`](https://nativeupdatebe.aoneahsan.com/api/public/v1/openapi.json): کلائنٹ جنریٹر، Postman یا AI کوڈنگ ایجنٹ کو دیں۔
-- [`openapi.md`](https://nativeupdatebe.aoneahsan.com/api/public/v1/openapi.md): وہی operations، Markdown میں؛ پڑھنے یا پرامپٹ میں چسپاں کرنے کے لیے۔
+- [`openapi.json`](https://api.nativeupdate.com/api/public/v1/openapi.json): کلائنٹ جنریٹر، Postman یا AI کوڈنگ ایجنٹ کو دیں۔
+- [`openapi.md`](https://api.nativeupdate.com/api/public/v1/openapi.md): وہی operations، Markdown میں؛ پڑھنے یا پرامپٹ میں چسپاں کرنے کے لیے۔
 
 ہر حذف کرنے والا operation اپنی مطلوبہ اختیاری اجازت کا نام بتاتا ہے، تاکہ اسکرپٹ درخواست سے پہلے جان سکے کہ اسے `403 TOKEN_PERMISSION_DENIED` تو نہیں ملے گا۔
 

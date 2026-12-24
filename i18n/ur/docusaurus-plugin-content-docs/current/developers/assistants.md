@@ -11,7 +11,7 @@ last_update:
 
 # Claude، ChatGPT، Claude Code یا Cursor جوڑیں
 
-**Native Update کا MCP سرور `https://nativeupdatebe.aoneahsan.com/mcp` پر ہے۔** یہی پتہ Claude، ChatGPT، Claude Code یا Cursor میں شامل کریں۔ Native Update کھلے تو سائن اِن کرکے ایپ کی اجازتیں منتخب کریں۔ پھر عام زبان میں پوچھ سکتے ہیں: *«Checkout app 4.2.1 کتنی ڈیوائسز تک پہنچی؟»* یا *«4.2.2 کی staging ترسیل روک دیں»*۔
+**Native Update کا MCP سرور `https://api.nativeupdate.com/mcp` پر ہے۔** یہی پتہ Claude، ChatGPT، Claude Code یا Cursor میں شامل کریں۔ Native Update کھلے تو سائن اِن کرکے ایپ کی اجازتیں منتخب کریں۔ پھر عام زبان میں پوچھ سکتے ہیں: *«Checkout app 4.2.1 کتنی ڈیوائسز تک پہنچی؟»* یا *«4.2.2 کی staging ترسیل روک دیں»*۔
 
 یہ آپ کی اپنی لائی ہوئی AI ایپس ہیں۔ ڈیش بورڈ کے اندر ریلیز نوٹس لکھنے والا اور دستاویزات کا اسسٹنٹ الگ سہولتیں ہیں: [AI اسسٹنٹس اور Speak](/dashboard/ai-assistants)۔
 
@@ -34,7 +34,7 @@ last_update:
 ### Claude Code {#claude-code}
 
 ```bash
-claude mcp add --transport http native-update https://nativeupdatebe.aoneahsan.com/mcp
+claude mcp add --transport http native-update https://api.nativeupdate.com/mcp
 ```
 
 پھر Claude Code میں `/mcp` لکھیں، `native-update` چنیں اور **Authenticate** منتخب کریں۔ براؤزر میں Native Update کھلے گا۔
@@ -46,7 +46,7 @@ claude mcp add --transport http native-update https://nativeupdatebe.aoneahsan.c
 ```json
 {
   "mcpServers": {
-    "native-update": { "url": "https://nativeupdatebe.aoneahsan.com/mcp" }
+    "native-update": { "url": "https://api.nativeupdate.com/mcp" }
   }
 }
 ```
@@ -55,7 +55,7 @@ claude mcp add --transport http native-update https://nativeupdatebe.aoneahsan.c
 
 ## اجازت کا صفحہ {#consent}
 
-ہر ایپ ڈیش بورڈ کے ایک ہی صفحے، `nativeupdate.aoneahsan.com/oauth/consent`، پر آتی ہے۔ یہ بتاتا ہے کون اجازت مانگ رہا ہے، آپ کو کس پتے پر واپس بھیجے گا اور ایپ کب رجسٹر ہوئی۔ اسے دی جانے والی اجازتوں پر نشان لگائیں، کنکشن کا پہچانے جانے والا نام رکھیں اور **Connect** چنیں۔ ہر نئے کنکشن کی ای میل آتی ہے۔ درخواست 10 منٹ میں ختم ہوتی ہے؛ وقت گزرے تو AI ایپ سے دوبارہ شروع کریں۔
+ہر ایپ ڈیش بورڈ کے ایک ہی صفحے، `nativeupdate.com/oauth/consent`، پر آتی ہے۔ یہ بتاتا ہے کون اجازت مانگ رہا ہے، آپ کو کس پتے پر واپس بھیجے گا اور ایپ کب رجسٹر ہوئی۔ اسے دی جانے والی اجازتوں پر نشان لگائیں، کنکشن کا پہچانے جانے والا نام رکھیں اور **Connect** چنیں۔ ہر نئے کنکشن کی ای میل آتی ہے۔ درخواست 10 منٹ میں ختم ہوتی ہے؛ وقت گزرے تو AI ایپ سے دوبارہ شروع کریں۔
 
 | اجازت | کیا کرنے دیتی ہے |
 |---|---|
@@ -96,7 +96,7 @@ claude mcp add --transport http native-update https://nativeupdatebe.aoneahsan.c
 
 ## حذف کرنے سے پہلے آپ کی منظوری {#deletes}
 
-AI ایپ خود کچھ حذف نہیں کر سکتی۔ `prepare_delete_app`، `prepare_delete_build` اور `prepare_revoke_key` صرف **تیاری** کرتے ہیں: `nativeupdate.aoneahsan.com/developers/confirm/<ref>` کا لنک اور حذف ہونے والی چیز کا پیش منظر دیتے ہیں۔ اسے کھول کر دیکھیں، پھر ہاں یا نہیں چنیں۔ ایپ حذف کرنے کے لیے اس کا نام بالکل درست لکھنا ہوگا۔ 10 منٹ میں کسی نے منظوری نہ دی تو کچھ نہیں ہوتا۔
+AI ایپ خود کچھ حذف نہیں کر سکتی۔ `prepare_delete_app`، `prepare_delete_build` اور `prepare_revoke_key` صرف **تیاری** کرتے ہیں: `nativeupdate.com/developers/confirm/<ref>` کا لنک اور حذف ہونے والی چیز کا پیش منظر دیتے ہیں۔ اسے کھول کر دیکھیں، پھر ہاں یا نہیں چنیں۔ ایپ حذف کرنے کے لیے اس کا نام بالکل درست لکھنا ہوگا۔ 10 منٹ میں کسی نے منظوری نہ دی تو کچھ نہیں ہوتا۔
 
 ایپ `get_confirmation` سے نتیجہ جانتی ہے: `waiting`، `done`، `declined`، `expired`، یا `gone` اگر چیز دوسرے طریقے سے حذف ہو چکی ہو۔ کھلی درخواستیں **AI کنکشنز** کے صفحے پر **آپ کی منظوری کے منتظر** میں درج ہیں۔
 
@@ -108,7 +108,7 @@ AI ایپ خود کچھ حذف نہیں کر سکتی۔ `prepare_delete_app`، `
 
 - Transport: Streamable HTTP، `POST /mcp`۔
 - Authorization: OAuth 2.1، PKCE کے ساتھ authorization code؛ صرف `S256`، `plain` مسترد؛ public clients (`token_endpoint_auth_method: none`)۔
-- Discovery: [`/.well-known/oauth-protected-resource/mcp`](https://nativeupdatebe.aoneahsan.com/.well-known/oauth-protected-resource/mcp) resource اور authorization server بتاتا ہے؛ [`/.well-known/oauth-authorization-server`](https://nativeupdatebe.aoneahsan.com/.well-known/oauth-authorization-server) endpoints کی فہرست دیتا ہے۔ بغیر توثیق کال کو `401` اور resource metadata کا اشارہ ملتا ہے۔
-- Dynamic Client Registration: `POST https://nativeupdatebe.aoneahsan.com/oauth/register`۔ رجسٹریشن کسی شخص کی اجازت سے پہلے رسائی نہیں دیتی۔
+- Discovery: [`/.well-known/oauth-protected-resource/mcp`](https://api.nativeupdate.com/.well-known/oauth-protected-resource/mcp) resource اور authorization server بتاتا ہے؛ [`/.well-known/oauth-authorization-server`](https://api.nativeupdate.com/.well-known/oauth-authorization-server) endpoints کی فہرست دیتا ہے۔ بغیر توثیق کال کو `401` اور resource metadata کا اشارہ ملتا ہے۔
+- Dynamic Client Registration: `POST https://api.nativeupdate.com/oauth/register`۔ رجسٹریشن کسی شخص کی اجازت سے پہلے رسائی نہیں دیتی۔
 - Scopes: اوپر کی نو اجازتیں اور `offline_access`؛ یہ کوئی tool نہیں دیتا، صرف ایپ کو بار بار پوچھے بغیر منسلک رکھتا ہے۔
 - Tokens: رسائی کا ٹوکن 10 منٹ اور refresh token 30 دن چلتا ہے۔ پہلے سے گھمائے ہوئے refresh token کو دوبارہ استعمال کرنے سے پورا کنکشن ختم ہوتا ہے۔

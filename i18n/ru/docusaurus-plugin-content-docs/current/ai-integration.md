@@ -36,7 +36,7 @@ await NativeUpdate.configure({
   liveUpdate: {
     appId: '550e8400-e29b-41d4-a716-446655440000', // UUID из панели, не нативный ID пакета
     // serverUrl — базовый адрес сервера; плагин добавит /v1/updates/check.
-    serverUrl: 'https://nativeupdatebe.aoneahsan.com/api',
+    serverUrl: 'https://api.nativeupdate.com/api',
     // Передаётся как X-API-Key. Ключ создаётся в панели приложения.
     apiKey: 'nu_app_…',
     publicKey: import.meta.env.VITE_NATIVE_UPDATE_PUBLIC_KEY,
@@ -177,7 +177,7 @@ await NativeUpdate.dismissUpdateFloorNotice();
 
 ## Настройки
 
-`configure()` принимает вложенный `UpdateConfig` с необязательным разделом для каждой возможности: `liveUpdate`, `appUpdate`, `appReview`, `backgroundUpdate`, `security`. Плоский `PluginInitConfig` передаётся в `initialize()`; полный перечень полей приведён в `src/definitions.ts` и [руководстве по конфигурации](https://nativeupdate-docs.aoneahsan.com/reference/sdk/core/config/).
+`configure()` принимает вложенный `UpdateConfig` с необязательным разделом для каждой возможности: `liveUpdate`, `appUpdate`, `appReview`, `backgroundUpdate`, `security`. Плоский `PluginInitConfig` передаётся в `initialize()`; полный перечень полей приведён в `src/definitions.ts` и [руководстве по конфигурации](https://docs.nativeupdate.com/reference/sdk/core/config/).
 
 | Поле `LiveUpdateConfig` | Назначение |
 |---|---|
@@ -261,7 +261,7 @@ const stateListener = await NativeUpdate.addListener('updateStateChanged', (even
 
 ## Требования к серверу
 
-Самый простой путь — [хостируемый Native Update](https://nativeupdate.aoneahsan.com): зарегистрируйте приложение в бесплатной панели, загрузите пакеты и получите `serverUrl` и API-ключ. Собственный сервер должен реализовать [контракт](https://nativeupdate-docs.aoneahsan.com/backend/overview/).
+Самый простой путь — [хостируемый Native Update](https://nativeupdate.com): зарегистрируйте приложение в бесплатной панели, загрузите пакеты и получите `serverUrl` и API-ключ. Собственный сервер должен реализовать [контракт](https://docs.nativeupdate.com/backend/overview/).
 
 ### `GET {serverUrl}/v1/updates/check?channel={channel}`
 
@@ -350,11 +350,11 @@ npx native-update keys generate --type rsa --size 4096
 Authorization: Bearer nu_pat_…
 ```
 
-Передавайте этот заголовок к базовому URL `https://nativeupdatebe.aoneahsan.com/api/public/v1`. Заголовок `X-Access-Token: nu_pat_…` также поддерживается, если `Authorization` занят транспортом. Сначала вызовите `GET /token`: он покажет `all_apps` и список доступных приложений без догадок об ID.
+Передавайте этот заголовок к базовому URL `https://api.nativeupdate.com/api/public/v1`. Заголовок `X-Access-Token: nu_pat_…` также поддерживается, если `Authorization` занят транспортом. Сначала вызовите `GET /token`: он покажет `all_apps` и список доступных приложений без догадок об ID.
 
 ```bash
 curl -H "Authorization: Bearer $NATIVE_UPDATE_TOKEN" \
-  https://nativeupdatebe.aoneahsan.com/api/public/v1/token
+  https://api.nativeupdate.com/api/public/v1/token
 ```
 
 ```json
@@ -367,7 +367,7 @@ curl -H "Authorization: Bearer $NATIVE_UPDATE_TOKEN" \
 
 ### Маршруты
 
-`{app}` принимает числовой ID или строковый `app_id`. Поля и примеры приведены в [справочнике маршрутов](/public-api/endpoints), а машиночитаемая спецификация OpenAPI 3.1 — по <https://nativeupdate-docs.aoneahsan.com/openapi/public-api.json>.
+`{app}` принимает числовой ID или строковый `app_id`. Поля и примеры приведены в [справочнике маршрутов](/public-api/endpoints), а машиночитаемая спецификация OpenAPI 3.1 — по <https://docs.nativeupdate.com/openapi/public-api.json>.
 
 | Метод | Путь | Действие |
 |---|---|---|
@@ -390,7 +390,7 @@ curl -H "Authorization: Bearer $NATIVE_UPDATE_TOKEN" \
 | GET, PUT | `/apps/{app}/update-floor` | Минимальная версия каждой платформы с отстающими устройствами; настройка одной платформы (`platform` и любые из `min_version`, `min_version_code`, `mode`, `first_run_wait_minutes`, `grace_starts`, `extension_grace_days`, `store_url`; пропущенное сохраняется, `null` очищает). |
 | GET | `/jobs/{jobId}` | Состояние задания. |
 
-Страницы публичного API, интеграции с ИИ и истории изменений доступны также как Markdown без frontmatter по `/raw/<name>.md`; индекс: <https://nativeupdate-docs.aoneahsan.com/raw/manifest.json>.
+Страницы публичного API, интеграции с ИИ и истории изменений доступны также как Markdown без frontmatter по `/raw/<name>.md`; индекс: <https://docs.nativeupdate.com/raw/manifest.json>.
 
 ### Загрузка: сначала 202, затем публикация
 
@@ -404,13 +404,13 @@ curl -X POST \
   -F "version=1.2.0" \
   -F "channel=production" \
   -F "release_notes=Bug fixes" \
-  https://nativeupdatebe.aoneahsan.com/api/public/v1/apps/550e8400-e29b-41d4-a716-446655440000/builds
+  https://api.nativeupdate.com/api/public/v1/apps/550e8400-e29b-41d4-a716-446655440000/builds
 ```
 
 ```json
 { "data": {
   "job_id": "01hq2xk8...",
-  "status_url": "https://nativeupdatebe.aoneahsan.com/api/public/v1/jobs/01hq2xk8...",
+  "status_url": "https://api.nativeupdate.com/api/public/v1/jobs/01hq2xk8...",
   "build": { "id": 42, "version": "1.2.0", "status": "processing" }
 } }
 ```
@@ -418,7 +418,7 @@ curl -X POST \
 ```bash
 # 2. Read the job: once now, then again after each signal its `live` block announces
 curl -H "Authorization: Bearer $NATIVE_UPDATE_TOKEN" \
-  https://nativeupdatebe.aoneahsan.com/api/public/v1/jobs/01hq2xk8...
+  https://api.nativeupdate.com/api/public/v1/jobs/01hq2xk8...
 ```
 
 ```json
@@ -512,11 +512,11 @@ npx native-update floor set 550e8400-e29b-41d4-a716-446655440000 --platform andr
 
 ### Android
 
-Gradle-конфигурация плагина включает Google Play App Update и Play Review. Не добавляйте старый `com.google.android.play:core`. Для фоновых проверок сверьте итоговые разрешения и настройку worker с [руководством по Android](https://nativeupdate-docs.aoneahsan.com/platforms/android/).
+Gradle-конфигурация плагина включает Google Play App Update и Play Review. Не добавляйте старый `com.google.android.play:core`. Для фоновых проверок сверьте итоговые разрешения и настройку worker с [руководством по Android](https://docs.nativeupdate.com/platforms/android/).
 
 ### iOS
 
-Переходы в магазин и запросы отзывов используют нативные API. Для фоновых проверок добавьте `BGTaskSchedulerPermittedIdentifiers` и возможность Background fetch в приложение; см. [руководство по iOS](https://nativeupdate-docs.aoneahsan.com/platforms/ios/).
+Переходы в магазин и запросы отзывов используют нативные API. Для фоновых проверок добавьте `BGTaskSchedulerPermittedIdentifiers` и возможность Background fetch в приложение; см. [руководство по iOS](https://docs.nativeupdate.com/platforms/ios/).
 
 ### Веб
 
@@ -571,8 +571,8 @@ async function handleTaskComplete() {
 
 ## Ссылки
 
-- [Полная документация](https://nativeupdate-docs.aoneahsan.com/)
-- [Справочник API](https://nativeupdate-docs.aoneahsan.com/reference/sdk/live-update/methods/)
-- [Пример первого OTA-обновления](https://nativeupdate-docs.aoneahsan.com/tutorials/first-ota-update/)
-- [Справочник CLI](https://nativeupdate-docs.aoneahsan.com/reference/cli/overview/)
-- [Руководство по безопасности](https://nativeupdate-docs.aoneahsan.com/concepts/security-model/)
+- [Полная документация](https://docs.nativeupdate.com/)
+- [Справочник API](https://docs.nativeupdate.com/reference/sdk/live-update/methods/)
+- [Пример первого OTA-обновления](https://docs.nativeupdate.com/tutorials/first-ota-update/)
+- [Справочник CLI](https://docs.nativeupdate.com/reference/cli/overview/)
+- [Руководство по безопасности](https://docs.nativeupdate.com/concepts/security-model/)

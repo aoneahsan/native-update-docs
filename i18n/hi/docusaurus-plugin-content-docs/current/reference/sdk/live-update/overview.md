@@ -85,7 +85,7 @@ Production में ये तीन बातें अनिवार्य �
 
 SDK के लिए कोई शुल्क नहीं: [Native Update License](/about) के तहत आपके बनाए ऐप में npm पैकेज मुफ़्त इस्तेमाल किया जा सकता है। सर्वर के लिए दो विकल्प हैं:
 
-- **होस्ट की गई [Native Update सेवा](https://nativeupdate.aoneahsan.com)** — Free योजना छोटे ऐप के लिए है; paid योजनाएँ pricing पृष्ठ पर हैं।
+- **होस्ट की गई [Native Update सेवा](https://nativeupdate.com)** — Free योजना छोटे ऐप के लिए है; paid योजनाएँ pricing पृष्ठ पर हैं।
 - **अपना सर्वर चलाएँ**, जो [API अनुबंध](/backend/api-contract) लागू करे।
 
 SDK में किसी तीसरे पक्ष को डेटा भेजने वाले telemetry hook नहीं हैं।
@@ -119,5 +119,5 @@ SDK चैनल नामों की निश्चित सूची ल�
 ---
 
 <div className="nu-author-card">
-Native Update टीम के संदर्भ पृष्ठ। मुख्य स्रोत: प्लगइन रिपॉज़िटरी में <code>src/definitions.ts</code>। कोई अंतर दिखे? <a href="https://nativeupdate.aoneahsan.com/contact">हमें बताएँ</a>।
+Native Update टीम के संदर्भ पृष्ठ। मुख्य स्रोत: प्लगइन रिपॉज़िटरी में <code>src/definitions.ts</code>। कोई अंतर दिखे? <a href="https://nativeupdate.com/contact">हमें बताएँ</a>।
 </div>

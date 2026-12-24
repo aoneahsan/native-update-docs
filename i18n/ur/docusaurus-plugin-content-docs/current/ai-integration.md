@@ -37,8 +37,8 @@ await NativeUpdate.configure({
   liveUpdate: {
     appId: '550e8400-e29b-41d4-a716-446655440000', // ڈیش بورڈ کی UUID؛ مقامی پیکیج ID نہیں
     // Canonical rule: serverUrl is the backend base; the plugin appends
-    // /v1/updates/check. Hosted backend: https://nativeupdatebe.aoneahsan.com/api
-    serverUrl: 'https://nativeupdatebe.aoneahsan.com/api',
+    // /v1/updates/check. Hosted backend: https://api.nativeupdate.com/api
+    serverUrl: 'https://api.nativeupdate.com/api',
     // Sent as X-API-Key on every check. Mint/copy in the dashboard
     // (Apps → your app → API Keys). Supported here since v3.1.3.
     apiKey: 'nu_app_…',
@@ -209,7 +209,7 @@ interface LiveUpdateConfig {
 }
 ```
 
-ہر حصے کی مکمل فیلڈز `src/definitions.ts` یا [ترتیب کی رہنمائی](https://nativeupdate-docs.aoneahsan.com/reference/sdk/core/config/) میں دیکھیں۔
+ہر حصے کی مکمل فیلڈز `src/definitions.ts` یا [ترتیب کی رہنمائی](https://docs.nativeupdate.com/reference/sdk/core/config/) میں دیکھیں۔
 
 ## Event listeners
 
@@ -252,7 +252,7 @@ const stateListener = await NativeUpdate.addListener('updateStateChanged', (even
 
 ## بیک اینڈ کی شرائط
 
-آسان راستہ [nativeupdate.aoneahsan.com](https://nativeupdate.aoneahsan.com) پر ہوسٹڈ بیک اینڈ ہے؛ مفت dashboard میں ایپ درج کریں، بنڈل اپ لوڈ کریں، اور `serverUrl` و API key حاصل کریں۔ اپنا سرور ہو تو اسے یہی معاہدہ نافذ کرنا ہوگا؛ مکمل تفصیل [سرور کی شرائط](https://nativeupdate-docs.aoneahsan.com/backend/overview/) میں ہے۔
+آسان راستہ [nativeupdate.com](https://nativeupdate.com) پر ہوسٹڈ بیک اینڈ ہے؛ مفت dashboard میں ایپ درج کریں، بنڈل اپ لوڈ کریں، اور `serverUrl` و API key حاصل کریں۔ اپنا سرور ہو تو اسے یہی معاہدہ نافذ کرنا ہوگا؛ مکمل تفصیل [سرور کی شرائط](https://docs.nativeupdate.com/backend/overview/) میں ہے۔
 
 ### GET {serverUrl}/v1/updates/check?channel={channel}
 
@@ -356,13 +356,13 @@ access token صارف کی سطح کی خفیہ قدر ہے جس پر origin پ�
 Authorization: Bearer nu_pat_…
 ```
 
-بنیادی URL: `https://nativeupdatebe.aoneahsan.com/api/public/v1`۔ transport کا `Authorization` ہیڈر کسی اور کام میں ہو تو `X-Access-Token: nu_pat_…` بھی چلتا ہے۔
+بنیادی URL: `https://api.nativeupdate.com/api/public/v1`۔ transport کا `Authorization` ہیڈر کسی اور کام میں ہو تو `X-Access-Token: nu_pat_…` بھی چلتا ہے۔
 
 **یہاں سے شروع کریں۔** `GET /token` agent کو اس کی شناخت اور مجاز ایپس بتاتا ہے؛ app ID اندازے سے نہیں لینی پڑتی۔
 
 ```bash
 curl -H "Authorization: Bearer $NATIVE_UPDATE_TOKEN" \
-  https://nativeupdatebe.aoneahsan.com/api/public/v1/token
+  https://api.nativeupdate.com/api/public/v1/token
 ```
 
 ```json
@@ -402,9 +402,9 @@ curl -H "Authorization: Bearer $NATIVE_UPDATE_TOKEN" \
 | GET | `/jobs/{jobId}` | queue میں موجود کام کی حالت |
 
 مشین سے پڑھی جانے والی تفصیل (OpenAPI 3.1):
-<https://nativeupdate-docs.aoneahsan.com/openapi/public-api.json>
+<https://docs.nativeupdate.com/openapi/public-api.json>
 
-**Agents کے لیے اصل Markdown۔** public API، AI integration اور changelog صفحات `/raw/<name>.md` پر frontmatter کے بغیر بھی دستیاب ہیں۔ ان کی فہرست <https://nativeupdate-docs.aoneahsan.com/raw/manifest.json> پر ہے؛ rendered HTML کھنگالنے کے بجائے API کے لیے ان فائلوں کو پڑھیں۔
+**Agents کے لیے اصل Markdown۔** public API، AI integration اور changelog صفحات `/raw/<name>.md` پر frontmatter کے بغیر بھی دستیاب ہیں۔ ان کی فہرست <https://docs.nativeupdate.com/raw/manifest.json> پر ہے؛ rendered HTML کھنگالنے کے بجائے API کے لیے ان فائلوں کو پڑھیں۔
 
 ### اپ لوڈ: ابھی 202، پھر ریلیز دستیاب
 
@@ -418,13 +418,13 @@ curl -X POST \
   -F "version=1.2.0" \
   -F "channel=production" \
   -F "release_notes=Bug fixes" \
-  https://nativeupdatebe.aoneahsan.com/api/public/v1/apps/550e8400-e29b-41d4-a716-446655440000/builds
+  https://api.nativeupdate.com/api/public/v1/apps/550e8400-e29b-41d4-a716-446655440000/builds
 ```
 
 ```json
 { "data": {
   "job_id": "01hq2xk8...",
-  "status_url": "https://nativeupdatebe.aoneahsan.com/api/public/v1/jobs/01hq2xk8...",
+  "status_url": "https://api.nativeupdate.com/api/public/v1/jobs/01hq2xk8...",
   "build": { "id": 42, "version": "1.2.0", "status": "processing" }
 } }
 ```
@@ -432,7 +432,7 @@ curl -X POST \
 ```bash
 # 2. Read the job: once now, then again after each signal its `live` block announces
 curl -H "Authorization: Bearer $NATIVE_UPDATE_TOKEN" \
-  https://nativeupdatebe.aoneahsan.com/api/public/v1/jobs/01hq2xk8...
+  https://api.nativeupdate.com/api/public/v1/jobs/01hq2xk8...
 ```
 
 ```json
@@ -526,11 +526,11 @@ npx native-update floor set 550e8400-e29b-41d4-a716-446655440000 --platform andr
 
 ### Android
 
-پلگ اِن کی Gradle ترتیب میں Google Play App Update اور Play Review libraries شامل ہیں؛ پرانا `com.google.android.play:core` شامل نہ کریں۔ پس منظر جانچ کے لیے مشترکہ permissions اور worker ترتیب [Android رہنما](https://nativeupdate-docs.aoneahsan.com/platforms/android/) میں دیکھیں۔
+پلگ اِن کی Gradle ترتیب میں Google Play App Update اور Play Review libraries شامل ہیں؛ پرانا `com.google.android.play:core` شامل نہ کریں۔ پس منظر جانچ کے لیے مشترکہ permissions اور worker ترتیب [Android رہنما](https://docs.nativeupdate.com/platforms/android/) میں دیکھیں۔
 
 ### iOS
 
-اسٹور کھولنے اور review کے لیے مقامی APIs استعمال ہوتی ہیں۔ پس منظر جانچ کے لیے میزبان ایپ میں `BGTaskSchedulerPermittedIdentifiers` اور Background fetch صلاحیت درکار ہے؛ [iOS رہنما](https://nativeupdate-docs.aoneahsan.com/platforms/ios/) دیکھیں۔
+اسٹور کھولنے اور review کے لیے مقامی APIs استعمال ہوتی ہیں۔ پس منظر جانچ کے لیے میزبان ایپ میں `BGTaskSchedulerPermittedIdentifiers` اور Background fetch صلاحیت درکار ہے؛ [iOS رہنما](https://docs.nativeupdate.com/platforms/ios/) دیکھیں۔
 
 ### Web
 
@@ -585,8 +585,8 @@ async function handleTaskComplete() {
 
 ## روابط
 
-- [مکمل دستاویزات](https://nativeupdate-docs.aoneahsan.com/)
-- [API حوالہ](https://nativeupdate-docs.aoneahsan.com/reference/sdk/live-update/methods/)
-- [مثالی ایپس](https://nativeupdate-docs.aoneahsan.com/tutorials/first-ota-update/)
-- [CLI حوالہ](https://nativeupdate-docs.aoneahsan.com/reference/cli/overview/)
-- [سلامتی کی رہنمائی](https://nativeupdate-docs.aoneahsan.com/concepts/security-model/)
+- [مکمل دستاویزات](https://docs.nativeupdate.com/)
+- [API حوالہ](https://docs.nativeupdate.com/reference/sdk/live-update/methods/)
+- [مثالی ایپس](https://docs.nativeupdate.com/tutorials/first-ota-update/)
+- [CLI حوالہ](https://docs.nativeupdate.com/reference/cli/overview/)
+- [سلامتی کی رہنمائی](https://docs.nativeupdate.com/concepts/security-model/)

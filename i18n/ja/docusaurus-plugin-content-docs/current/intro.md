@@ -32,7 +32,7 @@ Capacitor以外を使っていますか？ 同じアカウント、プラン、�
 - **Capacitorアプリのチーム：** Microsoftの非推奨となったApp Centerに依存せず、Capacitor 9でCodePush型のOTA更新を使いたい場合。
 - **React、Vue、Angular、素のJavaScriptを使うCapacitorアプリ：** SDKはフレームワークに依存しません。使用例はフレームワーク別です。
 - **独自の更新サーバーを運用したいチーム：** HTTP契約をすべて公開しており、CLIでこの契約に応える小さなExpressサーバーを生成できます。
-- **ホスト型サービスを使いたいチーム：** 同じSDKを1つの設定変更で[Native Updateサービス](https://nativeupdate.aoneahsan.com)へ接続できます。
+- **ホスト型サービスを使いたいチーム：** 同じSDKを1つの設定変更で[Native Updateサービス](https://nativeupdate.com)へ接続できます。
 
 ## 対象外のこと
 
@@ -81,7 +81,7 @@ native-update 4.x（Capacitor 8）に提供されるのは、2027年2月14日ま
 
 ### 料金は？
 
-npmパッケージはNative Update Licenseの下で、自分で作るアプリへ無料でインストール・利用できます。[nativeupdate.aoneahsan.com](https://nativeupdate.aoneahsan.com)のホスト型サービスにはFreeと有料プランがあり、料金ページに掲載されています。公開契約を実装した独自サーバーを指定することもでき、切り替えは設定1つです。
+npmパッケージはNative Update Licenseの下で、自分で作るアプリへ無料でインストール・利用できます。[nativeupdate.com](https://nativeupdate.com)のホスト型サービスにはFreeと有料プランがあり、料金ページに掲載されています。公開契約を実装した独自サーバーを指定することもでき、切り替えは設定1つです。
 
 ### AppleとGoogleは、これを使うアプリを承認しますか？
 
@@ -104,5 +104,5 @@ Native UpdateはSaaS製品で、オープンソースではありません。コ
 <div className="nu-author-card">
 <strong>Native Updateについて</strong>
 
-Native UpdateとこのドキュメントはNative Updateチームが開発・保守しています。質問や足りない情報があれば、<a href="https://nativeupdate.aoneahsan.com/contact">お問い合わせページ</a>からお知らせください。
+Native UpdateとこのドキュメントはNative Updateチームが開発・保守しています。質問や足りない情報があれば、<a href="https://nativeupdate.com/contact">お問い合わせページ</a>からお知らせください。
 </div>

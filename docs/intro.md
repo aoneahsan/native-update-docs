@@ -32,7 +32,7 @@ The package exposes these areas through one public API. Some settings and behavi
 - **Capacitor app teams** who want CodePush-like OTA on Capacitor 9 — without depending on Microsoft's deprecated AppCenter.
 - **React, Vue, Angular, and vanilla-JS Capacitor apps** — the SDK is framework-agnostic; examples are framework-specific.
 - **Teams that want to run their own update server** — the HTTP contract is fully documented, and the CLI writes a small Express server that answers it.
-- **Teams that want a hosted service** — the same SDK talks to the hosted [Native Update service](https://nativeupdate.aoneahsan.com) with one config change.
+- **Teams that want a hosted service** — the same SDK talks to the hosted [Native Update service](https://nativeupdate.com) with one config change.
 
 ## What it is not
 
@@ -81,7 +81,7 @@ native-update 4.x (Capacitor 8) gets security fixes only until 14 February 2027.
 
 ### What does it cost?
 
-The npm package is free to install and use in the apps you build, under the Native Update License. The hosted service at [nativeupdate.aoneahsan.com](https://nativeupdate.aoneahsan.com) has a Free plan and paid plans listed on its pricing page. You can also point the plugin at your own server that implements the documented contract; switching is one config change.
+The npm package is free to install and use in the apps you build, under the Native Update License. The hosted service at [nativeupdate.com](https://nativeupdate.com) has a Free plan and paid plans listed on its pricing page. You can also point the plugin at your own server that implements the documented contract; switching is one config change.
 
 ### Will Apple / Google approve apps that use this?
 
@@ -104,5 +104,5 @@ Native Update is a SaaS product, not open source. The published package, includi
 <div className="nu-author-card">
 <strong>About Native Update</strong>
 
-Native Update and this documentation are built and maintained by the Native Update team. Questions or a gap in these docs? Reach us through the <a href="https://nativeupdate.aoneahsan.com/contact">contact page</a>.
+Native Update and this documentation are built and maintained by the Native Update team. Questions or a gap in these docs? Reach us through the <a href="https://nativeupdate.com/contact">contact page</a>.
 </div>

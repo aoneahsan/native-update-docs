@@ -30,7 +30,7 @@ and in the process list, where CI logs can pick it up.
 | Setting | Env | Flag | Default |
 |---|---|---|---|
 | Token | `NATIVE_UPDATE_TOKEN` | `-t, --token` | — (required) |
-| Backend | `NATIVE_UPDATE_SERVER` | `-s, --server` | `https://nativeupdatebe.aoneahsan.com` |
+| Backend | `NATIVE_UPDATE_SERVER` | `-s, --server` | `https://api.nativeupdate.com` |
 
 Set `NATIVE_UPDATE_SERVER` only when you run your own server.
 
@@ -112,7 +112,7 @@ npx native-update token info
 
 ```
 E2E CLI token
-  Server:      https://nativeupdatebe.aoneahsan.com
+  Server:      https://api.nativeupdate.com
   Permissions: manage
   Expires:     never
 

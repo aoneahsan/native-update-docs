@@ -35,9 +35,9 @@ Você pode usar o serviço hospedado em produção e um servidor HTTPS separado 
 
 ### Opção A — Serviço hospedado Native Update
 
-Crie uma conta em [nativeupdate.aoneahsan.com](https://nativeupdate.aoneahsan.com), cadastre um aplicativo, coloque a chave API resultante em `native-update.config.js` e envie pacotes pelo painel ou CLI. Você não precisa operar servidores. Os planos estão na página de preços desse site. É o caminho mais curto para uma equipe que quer usar OTA sem assumir a operação do backend.
+Crie uma conta em [nativeupdate.com](https://nativeupdate.com), cadastre um aplicativo, coloque a chave API resultante em `native-update.config.js` e envie pacotes pelo painel ou CLI. Você não precisa operar servidores. Os planos estão na página de preços desse site. É o caminho mais curto para uma equipe que quer usar OTA sem assumir a operação do backend.
 
-Você recebe painel, downloads assinados, métricas, troca de chaves de assinatura, lançamento gradual por percentual, entrada com Google, acesso por função e registros de auditoria. A equipe Native Update opera o serviço, seu banco de dados e o armazenamento dos pacotes. A API hospedada está em `https://nativeupdatebe.aoneahsan.com`.
+Você recebe painel, downloads assinados, métricas, troca de chaves de assinatura, lançamento gradual por percentual, entrada com Google, acesso por função e registros de auditoria. A equipe Native Update opera o serviço, seu banco de dados e o armazenamento dos pacotes. A API hospedada está em `https://api.nativeupdate.com`.
 
 ### Opção B — Servidor próprio que implementa o contrato
 

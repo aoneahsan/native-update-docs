@@ -62,7 +62,7 @@ void bootUpdates();
 آغاز میں `initialize()` ایک بار کال کریں۔ اس کے بعد ترتیب مقفل ہو جاتی ہے؛ نئی قدروں سے دوبارہ آغاز کے لیے پہلے `reset()` کال کریں۔
 
 :::tip ابھی سرور نہیں؟
-[Native Update کی ہوسٹڈ سروس](https://nativeupdate.aoneahsan.com) کے لیے `serverUrl` کو `https://nativeupdatebe.aoneahsan.com/api` رکھیں۔ SDK اس میں `/v1/updates/check` جوڑتا ہے۔ اپنے بیک اینڈ کے لیے اس کا HTTPS API URL استعمال کریں۔ `setUpdateUrl()` فرسودہ ہے اور کچھ نہیں کرتا؛ سرور ابتدا ہی میں منتخب کریں۔
+[Native Update کی ہوسٹڈ سروس](https://nativeupdate.com) کے لیے `serverUrl` کو `https://api.nativeupdate.com/api` رکھیں۔ SDK اس میں `/v1/updates/check` جوڑتا ہے۔ اپنے بیک اینڈ کے لیے اس کا HTTPS API URL استعمال کریں۔ `setUpdateUrl()` فرسودہ ہے اور کچھ نہیں کرتا؛ سرور ابتدا ہی میں منتخب کریں۔
 :::
 
 ## مرحلہ 2 — SDK کو کامیاب آغاز بتائیں (تقریباً 30 سیکنڈ)
@@ -197,5 +197,5 @@ npx native-update deploy ./update-bundles/bundle-1.0.1-*.signed.zip \
 ---
 
 <div className="nu-author-card">
-Native Update ٹیم نے بنایا اور برقرار رکھا ہے۔ سوال ہو تو <a href="https://nativeupdate.aoneahsan.com/contact">رابطہ کریں</a>۔
+Native Update ٹیم نے بنایا اور برقرار رکھا ہے۔ سوال ہو تو <a href="https://nativeupdate.com/contact">رابطہ کریں</a>۔
 </div>

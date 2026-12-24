@@ -81,7 +81,7 @@ production میں تین چیزیں لازمی ہیں:
 
 SDK کی طرف سے کوئی فیس نہیں: npm پیکیج [Native Update License](/about) کے تحت آپ کی بنائی ایپس میں مفت استعمال ہوتا ہے۔ سرور کے لیے دو راستے ہیں:
 
-- **ہوسٹڈ [Native Update سروس](https://nativeupdate.aoneahsan.com)** — چھوٹی ایپس کے لیے Free پلان؛ بامعاوضہ پلان اسی کی pricing پر ہیں۔
+- **ہوسٹڈ [Native Update سروس](https://nativeupdate.com)** — چھوٹی ایپس کے لیے Free پلان؛ بامعاوضہ پلان اسی کی pricing پر ہیں۔
 - **اپنا سرور** جو [API معاہدہ](/backend/api-contract) نافذ کرے۔
 
 SDK میں کسی تیسرے فریق کو telemetry بھیجنے والے hooks نہیں۔
@@ -115,5 +115,5 @@ SDK چینل ناموں کی کوئی لازمی فہرست نہیں رکھتا�
 ---
 
 <div className="nu-author-card">
-Native Update ٹیم کے حوالہ صفحات۔ اصل تعریف پلگ اِن ریپوزٹری کی <code>src/definitions.ts</code> میں ہے۔ کوئی فرق نظر آئے؟ <a href="https://nativeupdate.aoneahsan.com/contact">ہمیں بتائیں</a>۔
+Native Update ٹیم کے حوالہ صفحات۔ اصل تعریف پلگ اِن ریپوزٹری کی <code>src/definitions.ts</code> میں ہے۔ کوئی فرق نظر آئے؟ <a href="https://nativeupdate.com/contact">ہمیں بتائیں</a>۔
 </div>

@@ -72,7 +72,7 @@ appId: '550e8400-e29b-41d4-a716-446655440000'
 Origine HTTPS du serveur de mises à jour. **HTTP est refusé** au démarrage, même en développement. Le slash final est facultatif. Le plugin ajoute lui-même `/v1/updates/check` ; pour le backend hébergé :
 
 ```typescript
-serverUrl: 'https://nativeupdatebe.aoneahsan.com/api'
+serverUrl: 'https://api.nativeupdate.com/api'
 ```
 
 ### `apiKey`

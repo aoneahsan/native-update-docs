@@ -30,7 +30,7 @@ last_update:
    ```bash
    curl -H "X-API-Key: nu_app_…" -H "X-Device-ID: test" \
         -H "X-Current-Version: 1.0.0" -H "X-Platform: android" \
-        "https://nativeupdatebe.aoneahsan.com/api/v1/updates/check?channel=production"
+        "https://api.nativeupdate.com/api/v1/updates/check?channel=production"
    ```
 
    تعني `{"available": false}` أن الخادم لا يملك إصدارًا أحدث لهذه القناة؛ أصلح الرفع لا التطبيق.
@@ -107,7 +107,7 @@ last_update:
 ```typescript
 await NativeUpdate.initialize({
   appId: '550e8400-e29b-41d4-a716-446655440000',
-  serverUrl: 'https://nativeupdatebe.aoneahsan.com/api',
+  serverUrl: 'https://api.nativeupdate.com/api',
   apiKey: 'nu_app_…',
   publicKey: '<your public key PEM>',
   requireSignature: true,
@@ -132,4 +132,4 @@ console.log('security info:', await NativeUpdate.getSecurityInfo());
 
 ## إذا استمرت المشكلة
 
-اجمع إصدار الإضافة والمنصة وإصدار نظام التشغيل وحالة نتيجة `sync()` وأحداث `updateStateChanged`، ثم أرسلها إلينا عبر [صفحة الاتصال](https://nativeupdate.aoneahsan.com/contact).
+اجمع إصدار الإضافة والمنصة وإصدار نظام التشغيل وحالة نتيجة `sync()` وأحداث `updateStateChanged`، ثم أرسلها إلينا عبر [صفحة الاتصال](https://nativeupdate.com/contact).

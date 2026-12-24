@@ -60,7 +60,7 @@ appId: '550e8400-e29b-41d4-a716-446655440000'
 Live Update पर अनिवार्य `string`; डिफ़ॉल्ट नहीं। अपडेट सर्वर का HTTPS मूल URL। शुरू होने पर **साधारण HTTP अस्वीकार** होता है; development में भी HTTPS दें। अंत का slash वैकल्पिक है। प्लगइन `/v1/updates/check` स्वयं जोड़ता है, इसलिए होस्ट किए बैकएंड के लिए:
 
 ```typescript
-serverUrl: 'https://nativeupdatebe.aoneahsan.com/api'
+serverUrl: 'https://api.nativeupdate.com/api'
 ```
 
 ### `apiKey`

@@ -27,7 +27,7 @@ Préférez la variable d’environnement à `--token` : l’option peut appara
 | Paramètre | Variable | Option | Valeur par défaut |
 |---|---|---|---|
 | Jeton | `NATIVE_UPDATE_TOKEN` | `-t, --token` | — (obligatoire) |
-| Backend | `NATIVE_UPDATE_SERVER` | `-s, --server` | `https://nativeupdatebe.aoneahsan.com` |
+| Backend | `NATIVE_UPDATE_SERVER` | `-s, --server` | `https://api.nativeupdate.com` |
 
 Définissez `NATIVE_UPDATE_SERVER` uniquement si vous utilisez votre propre serveur.
 
@@ -101,7 +101,7 @@ npx native-update token info
 
 ```
 E2E CLI token
-  Server:      https://nativeupdatebe.aoneahsan.com
+  Server:      https://api.nativeupdate.com
   Permissions: manage
   Expires:     never
 

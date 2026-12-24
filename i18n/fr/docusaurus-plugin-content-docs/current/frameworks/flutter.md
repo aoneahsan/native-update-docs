@@ -38,7 +38,7 @@ Appelez `init` dans `main()` avant qu’un écran ne lise un fichier mis à jour
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await NativeUpdate.init(const NativeUpdateConfig(
-    serverUrl: 'https://nativeupdatebe.aoneahsan.com/api',
+    serverUrl: 'https://api.nativeupdate.com/api',
     apiKey: String.fromEnvironment('NU_API_KEY'),       // clé nu_app_ de l’application
     publicKey: String.fromEnvironment('NU_PUBLIC_KEY'), // vérifie chaque bundle
   ));
@@ -94,7 +94,7 @@ Google Play ne permet pas aux applications de télécharger du code. Cette fonct
 2. Placez la configuration dans `android/app/src/main/AndroidManifest.xml`, sous `<application>` :
 
    ```xml
-   <meta-data android:name="com.aoneahsan.native_update.SERVER_URL" android:value="https://nativeupdatebe.aoneahsan.com/api" />
+   <meta-data android:name="com.aoneahsan.native_update.SERVER_URL" android:value="https://api.nativeupdate.com/api" />
    <meta-data android:name="com.aoneahsan.native_update.API_KEY" android:value="nu_app_..." />
    <meta-data android:name="com.aoneahsan.native_update.PUBLIC_KEY" android:value="MIIC..." />
    <meta-data android:name="com.aoneahsan.native_update.CODE_UPDATES" android:value="true" />

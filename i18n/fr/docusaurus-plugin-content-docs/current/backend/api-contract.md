@@ -24,7 +24,7 @@ La gestion des versions depuis une CI ou un script utilise une autre partie du s
 
 Le serveur et les téléchargements destinés aux appareils utilisent HTTPS. Le SDK refuse les URL de mise à jour non HTTPS ; le serveur local d’inspection de la CLI n’est pas un backend v5 pour appareils.
 
-`serverUrl` est fourni à `NativeUpdate.initialize()`. Les chemins ci-dessous lui sont relatifs. Pour le service hébergé, utilisez `https://nativeupdatebe.aoneahsan.com/api` ; le SDK ajoute `/v1/updates/check`. Un serveur autohébergé peut utiliser une origine sans `/api`.
+`serverUrl` est fourni à `NativeUpdate.initialize()`. Les chemins ci-dessous lui sont relatifs. Pour le service hébergé, utilisez `https://api.nativeupdate.com/api` ; le SDK ajoute `/v1/updates/check`. Un serveur autohébergé peut utiliser une origine sans `/api`.
 
 Une réponse `200 OK` signifie aussi bien « aucune mise à jour » que « mise à jour disponible ». Le SDK lit `available` dans le corps. Réservez les codes `4xx` et `5xx` aux échecs. Employez des horodatages ISO 8601 avec fuseau pour les champs facultatifs comme `expiresAt`.
 

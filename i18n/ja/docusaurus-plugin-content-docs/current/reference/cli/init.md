@@ -33,7 +33,7 @@ npx native-update init [options]
 | 入力項目 | 種類 | 検証・既定値 | 説明 |
 |---|---|---|---|
 | **App ID** | テキスト | 必須、空欄不可 | ホスト型ダッシュボードが発行した`app_id`のUUID（例：`550e8400-e29b-41d4-a716-446655440000`）を指定します。`config.appId`に保存され、CLIは空欄でないことだけを確認します。 |
-| **Update server URL** | テキスト | 既定値：`https://nativeupdatebe.aoneahsan.com/api` | `config.serverUrl`に入ります。独自運用なら自身のHTTPSバックエンドを指定します。 |
+| **Update server URL** | テキスト | 既定値：`https://api.nativeupdate.com/api` | `config.serverUrl`に入ります。独自運用なら自身のHTTPSバックエンドを指定します。 |
 | **App API key** | テキスト | 必須、空欄不可 | `config.apiKey`に入ります。ダッシュボードからアプリのキーをコピーし、利用するクライアントに制限してください。 |
 | **Default update channel** | 選択 | `production` / `staging` / `development` | `config.channel`に入ります。デバイスが既定で更新確認するチャネルです。 |
 
@@ -70,7 +70,7 @@ npx native-update init --backend express --example
 ```js
 export default {
   appId: '550e8400-e29b-41d4-a716-446655440000',
-  serverUrl: 'https://nativeupdatebe.aoneahsan.com/api',
+  serverUrl: 'https://api.nativeupdate.com/api',
   apiKey: 'nu_app_example',
   channel: 'production',
 

@@ -142,5 +142,5 @@ TypeScript server دوبارہ شروع کریں۔ VS Code میں Cmd+Shift+P �
 ---
 
 <div className="nu-author-card">
-Native Update ٹیم اس صفحے کی دیکھ بھال کرتی ہے۔ خرابی یا غیر واضح مرحلہ ملا؟ <a href="https://nativeupdate.aoneahsan.com/contact">ہمیں بتائیں</a>۔
+Native Update ٹیم اس صفحے کی دیکھ بھال کرتی ہے۔ خرابی یا غیر واضح مرحلہ ملا؟ <a href="https://nativeupdate.com/contact">ہمیں بتائیں</a>۔
 </div>

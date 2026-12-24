@@ -10,11 +10,11 @@ last_update:
 
 # Endpoints
 
-URL base: `https://nativeupdatebe.aoneahsan.com/api/public/v1`. Todas las peticiones llevan `Authorization: Bearer nu_pat_…`.
+URL base: `https://api.nativeupdate.com/api/public/v1`. Todas las peticiones llevan `Authorization: Bearer nu_pat_…`.
 
 ```bash
 export NATIVE_UPDATE_TOKEN=nu_pat_…
-export NU=https://nativeupdatebe.aoneahsan.com/api/public/v1
+export NU=https://api.nativeupdate.com/api/public/v1
 ```
 
 `{app}` acepta el ID numérico o el `app_id` generado al crear la aplicación, por ejemplo `07a6b603-fefc-4d0d-941e-8989a59ca780`. Use `app_id` en CI: permanece estable mientras exista esa aplicación. El valor `com.example.app` es su `bundle_id`; una aplicación nueva recibe otro `app_id`.
@@ -192,7 +192,7 @@ Respuesta:
 ```json
 { "data": {
   "job_id": "01hq2xk8vt9r3m4n5p6q7s8t9v",
-  "status_url": "https://nativeupdatebe.aoneahsan.com/api/public/v1/jobs/01hq2xk8…",
+  "status_url": "https://api.nativeupdate.com/api/public/v1/jobs/01hq2xk8…",
   "build": { "id": 42, "version": "1.2.0", "status": "processing" }
 } }
 ```
@@ -439,7 +439,7 @@ Respuesta:
   "attempts": 1,
   "result": { "build_id": 42, "version": "1.2.0", "channel": "production" },
   "error": null,
-  "status_url": "https://nativeupdatebe.aoneahsan.com/api/public/v1/jobs/01hq2xk8…",
+  "status_url": "https://api.nativeupdate.com/api/public/v1/jobs/01hq2xk8…",
   "queued_at": "2026-07-16T09:00:00+00:00",
   "finished_at": "2026-07-16T09:00:12+00:00"
 } }

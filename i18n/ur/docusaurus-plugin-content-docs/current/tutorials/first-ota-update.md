@@ -10,7 +10,7 @@ last_update:
 
 # آپ کی پہلی OTA اپ ڈیٹ
 
-اس رہنما میں test build تک ایک ویب تبدیلی OTA پہنچائیں گے۔ آپ کو چلتی Capacitor 9 ایپ، Android یا iOS test ڈیوائس، اور [ہوسٹڈ Native Update سروس](https://nativeupdate.aoneahsan.com) کا account چاہیے۔ Update server HTTPS پر ہونا چاہیے۔ پورا سلسلہ صارفین تک پہنچانے سے پہلے test channel پر آزمائیں۔
+اس رہنما میں test build تک ایک ویب تبدیلی OTA پہنچائیں گے۔ آپ کو چلتی Capacitor 9 ایپ، Android یا iOS test ڈیوائس، اور [ہوسٹڈ Native Update سروس](https://nativeupdate.com) کا account چاہیے۔ Update server HTTPS پر ہونا چاہیے۔ پورا سلسلہ صارفین تک پہنچانے سے پہلے test channel پر آزمائیں۔
 
 ## 1. ایپ اور signing key تیار کریں
 
@@ -38,7 +38,7 @@ import { NativeUpdate, ChecksumAlgorithm } from 'native-update';
 
 await NativeUpdate.initialize({
   appId: '550e8400-e29b-41d4-a716-446655440000',
-  serverUrl: 'https://nativeupdatebe.aoneahsan.com/api',
+  serverUrl: 'https://api.nativeupdate.com/api',
   apiKey: import.meta.env.VITE_NATIVE_UPDATE_API_KEY,
   channel: 'test',
   publicKey: import.meta.env.VITE_NATIVE_UPDATE_PUBLIC_KEY,

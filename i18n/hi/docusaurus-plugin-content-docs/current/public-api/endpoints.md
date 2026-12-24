@@ -10,14 +10,14 @@ last_update:
 
 # एंडपॉइंट
 
-मूल URL: `https://nativeupdatebe.aoneahsan.com/api/public/v1`
+मूल URL: `https://api.nativeupdate.com/api/public/v1`
 हर अनुरोध का प्रमाणीकरण हेडर: `Authorization: Bearer nu_pat_…`
 
 उदाहरण मानते हैं:
 
 ```bash
 export NATIVE_UPDATE_TOKEN=nu_pat_…
-export NU=https://nativeupdatebe.aoneahsan.com/api/public/v1
+export NU=https://api.nativeupdate.com/api/public/v1
 ```
 
 `{app}` में संख्यात्मक ID **या** ऐप का `app_id` चलता है। Native Update ऐप बनाते समय यह पहचानकर्ता देता है, जैसे `07a6b603-fefc-4d0d-941e-8989a59ca780`। CI में `app_id` लें: ऐप के जीवनभर स्थिर रहता है। नए ऐप को नया `app_id` मिलता है। `com.example.app` जैसा मान ऐप का `bundle_id` है।
@@ -205,7 +205,7 @@ CLI यह अपने आप करता है: `deploy` बंडल के
 ```json
 { "data": {
   "job_id": "01hq2xk8vt9r3m4n5p6q7s8t9v",
-  "status_url": "https://nativeupdatebe.aoneahsan.com/api/public/v1/jobs/01hq2xk8…",
+  "status_url": "https://api.nativeupdate.com/api/public/v1/jobs/01hq2xk8…",
   "build": { "id": 42, "version": "1.2.0", "status": "processing" }
 } }
 ```
@@ -519,7 +519,7 @@ curl -H "Authorization: Bearer $NATIVE_UPDATE_TOKEN" $NU/jobs/01hq2xk8…
   "attempts": 1,
   "result": { "build_id": 42, "version": "1.2.0", "channel": "production" },
   "error": null,
-  "status_url": "https://nativeupdatebe.aoneahsan.com/api/public/v1/jobs/01hq2xk8…",
+  "status_url": "https://api.nativeupdate.com/api/public/v1/jobs/01hq2xk8…",
   "queued_at": "2026-07-16T09:00:00+00:00",
   "finished_at": "2026-07-16T09:00:12+00:00"
 } }

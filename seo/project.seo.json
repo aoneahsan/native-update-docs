@@ -110,12 +110,12 @@
   "socials": [],
   "sites": {
     "product": {
-      "origin": "https://nativeupdate.aoneahsan.com",
+      "origin": "https://nativeupdate.com",
       "indexNowKey": "a16091f7a6325a05a0b861dd409cc325",
       "touchIcon": "/apple-touch-icon.png"
     },
     "docs": {
-      "origin": "https://nativeupdate-docs.aoneahsan.com",
+      "origin": "https://docs.nativeupdate.com",
       "indexNowKey": "a16091f7a6325a05a0b861dd409cc325",
       "touchIcon": "/img/apple-touch-icon.png",
       "ecosystem": "/ecosystem/"

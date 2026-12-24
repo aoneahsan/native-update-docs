@@ -114,5 +114,5 @@ v5 требует `@capacitor/core ^9.0.0`. При более старом Capac
 ---
 
 <div className="nu-author-card">
-Страницу поддерживает команда Native Update. Нашли ошибку или непонятный шаг? <a href="https://nativeupdate.aoneahsan.com/contact">Сообщите нам</a>.
+Страницу поддерживает команда Native Update. Нашли ошибку или непонятный шаг? <a href="https://nativeupdate.com/contact">Сообщите нам</a>.
 </div>

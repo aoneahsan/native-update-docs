@@ -21,12 +21,12 @@ L’équipe Native Update conçoit et maintient le service, les SDK et cette doc
 
 | Besoin | Adresse |
 |---|---|
-| Question, anomalie ou manque dans la documentation | [Page de contact](https://nativeupdate.aoneahsan.com/contact) |
-| Offres et tarifs | [nativeupdate.aoneahsan.com](https://nativeupdate.aoneahsan.com) |
+| Question, anomalie ou manque dans la documentation | [Page de contact](https://nativeupdate.com/contact) |
+| Offres et tarifs | [nativeupdate.com](https://nativeupdate.com) |
 | Paquet npm | [npmjs.com/package/native-update](https://www.npmjs.com/package/native-update) |
 
 ## Licence
 
-À partir de la version 4.1.2, le paquet `native-update` est publié sous la licence propriétaire Native Update License, incluse dans le paquet sous le nom `LICENSE`. Vous pouvez l’installer et l’utiliser gratuitement dans vos applications pour recevoir des mises à jour du service Native Update ou de votre propre serveur conforme au [contrat de mise à jour documenté](/backend/api-contract). Les versions publiées avant 4.1.2 conservent la licence sous laquelle elles ont été distribuées. L’utilisation du service hébergé, du tableau de bord, de l’API et de la CLI est régie par les [Conditions d’utilisation](https://nativeupdate.aoneahsan.com/terms).
+À partir de la version 4.1.2, le paquet `native-update` est publié sous la licence propriétaire Native Update License, incluse dans le paquet sous le nom `LICENSE`. Vous pouvez l’installer et l’utiliser gratuitement dans vos applications pour recevoir des mises à jour du service Native Update ou de votre propre serveur conforme au [contrat de mise à jour documenté](/backend/api-contract). Les versions publiées avant 4.1.2 conservent la licence sous laquelle elles ont été distribuées. L’utilisation du service hébergé, du tableau de bord, de l’API et de la CLI est régie par les [Conditions d’utilisation](https://nativeupdate.com/terms).
 
 Native Update n’est pas un logiciel open source. Le code source du produit est privé ; ce site documentaire en constitue la référence publique.

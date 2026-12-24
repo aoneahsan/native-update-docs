@@ -10,7 +10,7 @@ last_update:
 
 # White-label लाइसेंस की जाँच
 
-[जाँच पन्ने](https://nativeupdate.aoneahsan.com/verify-license) पर लाइसेंस कुंजी या डोमेन डालें। हमारी लाइसेंस सेवा जाँच करती है।
+[जाँच पन्ने](https://nativeupdate.com/verify-license) पर लाइसेंस कुंजी या डोमेन डालें। हमारी लाइसेंस सेवा जाँच करती है।
 
 ## लाइसेंस फ़ाइल
 
@@ -28,7 +28,7 @@ JSON में लाइसेंस की पहचान रहती है,
   "publicKey": "NATIVEUPDATE-WL-…",
   "client": "Your company",
   "domain": "updates.your-company.com",
-  "verifyUrl": "https://nativeupdate.aoneahsan.com/verify-license?key=NATIVEUPDATE-WL-…",
+  "verifyUrl": "https://nativeupdate.com/verify-license?key=NATIVEUPDATE-WL-…",
   "issuedAt": "…"
 }
 ```

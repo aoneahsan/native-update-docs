@@ -133,5 +133,5 @@ Não. Convites de App Update e App Review são independentes. Veja [App Review �
 ---
 
 <div className="nu-author-card">
-Páginas de referência da equipe Native Update. Fonte de verdade: <code>src/definitions.ts</code> no repositório do plugin. Encontrou uma divergência? <a href="https://nativeupdate.aoneahsan.com/contact">Avise-nos</a>.
+Páginas de referência da equipe Native Update. Fonte de verdade: <code>src/definitions.ts</code> no repositório do plugin. Encontrou uma divergência? <a href="https://nativeupdate.com/contact">Avise-nos</a>.
 </div>

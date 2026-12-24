@@ -24,7 +24,7 @@ last_update:
 
 面向设备的更新服务器和下载都使用 HTTPS。SDK 拒绝非 HTTPS 更新 URL；CLI 的本地检查服务器不是 v5 设备后端。
 
-基础 URL 是传给 `NativeUpdate.initialize()` 的 `serverUrl`，下方设备路径均相对于它。托管服务应使用 `https://nativeupdatebe.aoneahsan.com/api`，SDK 会追加 `/v1/updates/check`。自托管服务也可像 Express 示例那样，不在源站后加 `/api`。
+基础 URL 是传给 `NativeUpdate.initialize()` 的 `serverUrl`，下方设备路径均相对于它。托管服务应使用 `https://api.nativeupdate.com/api`，SDK 会追加 `/v1/updates/check`。自托管服务也可像 Express 示例那样，不在源站后加 `/api`。
 
 没有更新时，成功响应仍使用 `200 OK`。SDK 根据响应体中的 `available` 区分「无更新」和「端点故障」，不靠 HTTP 状态码。只有真正失败时才使用 `4xx` 或 `5xx`。
 

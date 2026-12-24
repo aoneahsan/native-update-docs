@@ -21,12 +21,12 @@ Native Update 团队构建并维护服务、SDK 和本文档。
 
 | 您需要 | 联系方式 |
 |---|---|
-| 提问、报告问题或指出文档遗漏 | [联系页面](https://nativeupdate.aoneahsan.com/contact) |
-| 查看方案与价格 | [nativeupdate.aoneahsan.com](https://nativeupdate.aoneahsan.com) |
+| 提问、报告问题或指出文档遗漏 | [联系页面](https://nativeupdate.com/contact) |
+| 查看方案与价格 | [nativeupdate.com](https://nativeupdate.com) |
 | 查看软件包 | [npmjs.com/package/native-update](https://www.npmjs.com/package/native-update) |
 
 ## 许可
 
-从 4.1.2 版起，`native-update` 包按专有的 Native Update License 发布；许可文件作为 `LICENSE` 包含在软件包中。您可以在自己构建的应用中免费安装和使用该包，以从 Native Update 服务或符合[公开更新契约](/backend/api-contract)的自建服务器接收更新。4.1.2 之前发布的版本保留发布时的许可。托管服务、控制台、API 和 CLI 的使用受[服务条款](https://nativeupdate.aoneahsan.com/terms)约束。
+从 4.1.2 版起，`native-update` 包按专有的 Native Update License 发布；许可文件作为 `LICENSE` 包含在软件包中。您可以在自己构建的应用中免费安装和使用该包，以从 Native Update 服务或符合[公开更新契约](/backend/api-contract)的自建服务器接收更新。4.1.2 之前发布的版本保留发布时的许可。托管服务、控制台、API 和 CLI 的使用受[服务条款](https://nativeupdate.com/terms)约束。
 
 Native Update 不是开源软件，产品源码不公开；本站是公开的参考文档。

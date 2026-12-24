@@ -21,12 +21,12 @@ A equipe Native Update cria e mantém o serviço, os SDKs e esta documentação.
 
 | Necessidade | Canal |
 |---|---|
-| Pergunta, defeito ou lacuna nesta documentação | [Página de contato](https://nativeupdate.aoneahsan.com/contact) |
-| Planos e preços | [nativeupdate.aoneahsan.com](https://nativeupdate.aoneahsan.com) |
+| Pergunta, defeito ou lacuna nesta documentação | [Página de contato](https://nativeupdate.com/contact) |
+| Planos e preços | [nativeupdate.com](https://nativeupdate.com) |
 | Pacote | [npmjs.com/package/native-update](https://www.npmjs.com/package/native-update) |
 
 ## Licença
 
-Desde a versão 4.1.2, o pacote `native-update` usa a licença proprietária Native Update License, incluída no pacote como `LICENSE`. Você pode instalá-lo e usá-lo gratuitamente nos aplicativos que cria, para receber atualizações do serviço Native Update ou de um servidor próprio que implemente o [contrato de atualização documentado](/backend/api-contract). Versões publicadas antes de 4.1.2 conservam suas licenças originais. O uso do serviço hospedado, painel, API e CLI segue os [Termos de Serviço](https://nativeupdate.aoneahsan.com/terms).
+Desde a versão 4.1.2, o pacote `native-update` usa a licença proprietária Native Update License, incluída no pacote como `LICENSE`. Você pode instalá-lo e usá-lo gratuitamente nos aplicativos que cria, para receber atualizações do serviço Native Update ou de um servidor próprio que implemente o [contrato de atualização documentado](/backend/api-contract). Versões publicadas antes de 4.1.2 conservam suas licenças originais. O uso do serviço hospedado, painel, API e CLI segue os [Termos de Serviço](https://nativeupdate.com/terms).
 
 O Native Update não é um projeto de código aberto. O código-fonte do produto é privado; este site é a referência pública.

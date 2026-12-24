@@ -10,7 +10,7 @@ last_update:
 
 # Votre première mise à jour OTA
 
-Ce tutoriel livre un changement web par voie OTA à un binaire de test. Il vous faut une application Capacitor 9 fonctionnelle, un appareil Android ou iOS de test et un compte sur le [service Native Update hébergé](https://nativeupdate.aoneahsan.com). Le serveur de mises à jour doit utiliser HTTPS. Gardez ce premier essai sur un canal de test pour vérifier tout le parcours avant une publication aux utilisateurs.
+Ce tutoriel livre un changement web par voie OTA à un binaire de test. Il vous faut une application Capacitor 9 fonctionnelle, un appareil Android ou iOS de test et un compte sur le [service Native Update hébergé](https://nativeupdate.com). Le serveur de mises à jour doit utiliser HTTPS. Gardez ce premier essai sur un canal de test pour vérifier tout le parcours avant une publication aux utilisateurs.
 
 ## 1. Préparer l’application et la clé de signature
 
@@ -38,7 +38,7 @@ import { NativeUpdate, ChecksumAlgorithm } from 'native-update';
 
 await NativeUpdate.initialize({
   appId: '550e8400-e29b-41d4-a716-446655440000', // app_id du tableau de bord hébergé
-  serverUrl: 'https://nativeupdatebe.aoneahsan.com/api',
+  serverUrl: 'https://api.nativeupdate.com/api',
   apiKey: import.meta.env.VITE_NATIVE_UPDATE_API_KEY,
   channel: 'test',
   publicKey: import.meta.env.VITE_NATIVE_UPDATE_PUBLIC_KEY,

@@ -10,14 +10,14 @@ last_update:
 
 # 端点
 
-基础 URL：`https://nativeupdatebe.aoneahsan.com/api/public/v1`
+基础 URL：`https://api.nativeupdate.com/api/public/v1`
 每个请求都需要认证头：`Authorization: Bearer nu_pat_…`
 
 以下示例假定已设置：
 
 ```bash
 export NATIVE_UPDATE_TOKEN=nu_pat_…
-export NU=https://nativeupdatebe.aoneahsan.com/api/public/v1
+export NU=https://api.nativeupdate.com/api/public/v1
 ```
 
 `{app}` 接受数字 ID，或 Native Update 在创建应用时生成的 `app_id`（例如 `07a6b603-fefc-4d0d-941e-8989a59ca780`）。CI 中建议使用 `app_id`：它在应用生命周期内保持稳定。新应用会获得新的 `app_id`。`com.example.app` 形式的值是应用的 `bundle_id`。
@@ -205,7 +205,7 @@ CLI 的 `deploy` 会自动读取更新包旁边的 `.sig`，并且**拒绝**上�
 ```json
 { "data": {
   "job_id": "01hq2xk8vt9r3m4n5p6q7s8t9v",
-  "status_url": "https://nativeupdatebe.aoneahsan.com/api/public/v1/jobs/01hq2xk8…",
+  "status_url": "https://api.nativeupdate.com/api/public/v1/jobs/01hq2xk8…",
   "build": { "id": 42, "version": "1.2.0", "status": "processing" }
 } }
 ```
@@ -519,7 +519,7 @@ curl -H "Authorization: Bearer $NATIVE_UPDATE_TOKEN" $NU/jobs/01hq2xk8…
   "attempts": 1,
   "result": { "build_id": 42, "version": "1.2.0", "channel": "production" },
   "error": null,
-  "status_url": "https://nativeupdatebe.aoneahsan.com/api/public/v1/jobs/01hq2xk8…",
+  "status_url": "https://api.nativeupdate.com/api/public/v1/jobs/01hq2xk8…",
   "queued_at": "2026-07-16T09:00:00+00:00",
   "finished_at": "2026-07-16T09:00:12+00:00"
 } }

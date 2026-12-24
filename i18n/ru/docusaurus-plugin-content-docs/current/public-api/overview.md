@@ -12,7 +12,7 @@ last_update:
 
 Всё, что делает панель управления — создание и настройка приложений, выдача и смена ключей API, управление ключом подписи, загрузка и публикация пакета, продвижение между каналами, изменение охвата и резервное копирование хранилища ключей — доступно также через HTTP API. Используйте его для полного управления приложением из CI, скрипта или агента ИИ.
 
-**Базовый URL:** `https://nativeupdatebe.aoneahsan.com/api/public/v1`
+**Базовый URL:** `https://api.nativeupdate.com/api/public/v1`
 
 ## Токены доступа и ключи API приложений
 
@@ -54,7 +54,7 @@ last_update:
 
 ```bash
 curl -H "Authorization: Bearer $NATIVE_UPDATE_TOKEN" \
-  https://nativeupdatebe.aoneahsan.com/api/public/v1/token
+  https://api.nativeupdate.com/api/public/v1/token
 ```
 
 Если приложение создаётся токеном с явным списком, новое приложение **автоматически добавляется** в этот список. Токен может сразу управлять тем, что создал; отдельно выдавать доступ через панель управления не нужно.
@@ -105,6 +105,6 @@ curl -H "Authorization: Bearer $NATIVE_UPDATE_TOKEN" \
 
 - [Конечные точки](/public-api/endpoints) — каждый маршрут с примерами curl
 - [Задания в очереди](/public-api/async-jobs) — почему загрузки возвращают 202 и как узнать, что задача завершилась
-- [Спецификация OpenAPI](https://nativeupdate-docs.aoneahsan.com/openapi/public-api.json) — машиночитаемый документ; сервер также публикует документ, который строит по своим маршрутам, по адресу [`openapi.json`](https://nativeupdatebe.aoneahsan.com/api/public/v1/openapi.json)
+- [Спецификация OpenAPI](https://docs.nativeupdate.com/openapi/public-api.json) — машиночитаемый документ; сервер также публикует документ, который строит по своим маршрутам, по адресу [`openapi.json`](https://api.nativeupdate.com/api/public/v1/openapi.json)
 - [Разработчикам](/developers) — токены доступа, приложения ИИ через MCP, вебхуки и двухэтапный вход
 - [Руководство по интеграции ИИ](/ai-integration) — краткий справочник для агентов разработки

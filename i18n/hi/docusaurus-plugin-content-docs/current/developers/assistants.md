@@ -11,7 +11,7 @@ last_update:
 
 # Claude, ChatGPT, Claude Code या Cursor जोड़ें
 
-**Native Update का MCP सर्वर `https://nativeupdatebe.aoneahsan.com/mcp` पर है।** यह पता Claude, ChatGPT, Claude Code या Cursor में जोड़ें। Native Update का साइन-इन पेज खुले तो साइन-इन करें और ऐप की अनुमतियाँ चुनें। फिर सामान्य भाषा में पूछ सकते हैं, जैसे *“Checkout ऐप 4.2.1 का रोलआउट कितना हुआ?”* या *“स्टेजिंग में 4.2.2 का रोलआउट रोक दो।”*
+**Native Update का MCP सर्वर `https://api.nativeupdate.com/mcp` पर है।** यह पता Claude, ChatGPT, Claude Code या Cursor में जोड़ें। Native Update का साइन-इन पेज खुले तो साइन-इन करें और ऐप की अनुमतियाँ चुनें। फिर सामान्य भाषा में पूछ सकते हैं, जैसे *“Checkout ऐप 4.2.1 का रोलआउट कितना हुआ?”* या *“स्टेजिंग में 4.2.2 का रोलआउट रोक दो।”*
 
 ये आपके चुने हुए बाहरी AI ऐप हैं। डैशबोर्ड के भीतर रिलीज़ नोट लिखने वाला और दस्तावेज़ सहायक अलग हैं: [AI सहायक और Speak](/dashboard/ai-assistants)।
 
@@ -34,7 +34,7 @@ last_update:
 ### Claude Code {#claude-code}
 
 ```bash
-claude mcp add --transport http native-update https://nativeupdatebe.aoneahsan.com/mcp
+claude mcp add --transport http native-update https://api.nativeupdate.com/mcp
 ```
 
 फिर Claude Code में `/mcp` लिखें, `native-update` चुनें और **Authenticate** दबाएँ। ब्राउज़र में Native Update खुलेगा।
@@ -46,7 +46,7 @@ claude mcp add --transport http native-update https://nativeupdatebe.aoneahsan.c
 ```json
 {
   "mcpServers": {
-    "native-update": { "url": "https://nativeupdatebe.aoneahsan.com/mcp" }
+    "native-update": { "url": "https://api.nativeupdate.com/mcp" }
   }
 }
 ```
@@ -55,7 +55,7 @@ claude mcp add --transport http native-update https://nativeupdatebe.aoneahsan.c
 
 ## अनुमति पेज {#consent}
 
-हर ऐप डैशबोर्ड के एक ही पेज, `nativeupdate.aoneahsan.com/oauth/consent`, पर आता है। वहाँ अनुरोधकर्ता, वापस भेजने का पता और ऐप के पंजीकरण का समय दिखता है। अनुमतियाँ चुनें, कनेक्शन को पहचानने योग्य नाम दें और **Connect** दबाएँ। हर नए कनेक्शन पर हम ईमेल भेजते हैं। अनुरोध 10 मिनट बाद समाप्त होता है; ऐसा हो तो AI ऐप से फिर शुरू करें।
+हर ऐप डैशबोर्ड के एक ही पेज, `nativeupdate.com/oauth/consent`, पर आता है। वहाँ अनुरोधकर्ता, वापस भेजने का पता और ऐप के पंजीकरण का समय दिखता है। अनुमतियाँ चुनें, कनेक्शन को पहचानने योग्य नाम दें और **Connect** दबाएँ। हर नए कनेक्शन पर हम ईमेल भेजते हैं। अनुरोध 10 मिनट बाद समाप्त होता है; ऐसा हो तो AI ऐप से फिर शुरू करें।
 
 | अनुमति | क्या कर सकती है |
 |---|---|
@@ -96,7 +96,7 @@ claude mcp add --transport http native-update https://nativeupdatebe.aoneahsan.c
 
 ## हटाने से पहले आपकी पुष्टि {#deletes}
 
-AI ऐप अपने आप कुछ नहीं हटा सकता। `prepare_delete_app`, `prepare_delete_build` और `prepare_revoke_key` केवल अनुरोध **तैयार** करते हैं। जवाब में `nativeupdate.aoneahsan.com/developers/confirm/<ref>` लिंक और हटने वाली चीज़ का विवरण मिलता है। लिंक खोलकर विवरण जाँचें और हाँ या नहीं चुनें। ऐप हटाने के लिए उसका नाम ठीक-ठीक लिखना होगा। 10 मिनट में कोई पुष्टि न करे तो कुछ नहीं होता।
+AI ऐप अपने आप कुछ नहीं हटा सकता। `prepare_delete_app`, `prepare_delete_build` और `prepare_revoke_key` केवल अनुरोध **तैयार** करते हैं। जवाब में `nativeupdate.com/developers/confirm/<ref>` लिंक और हटने वाली चीज़ का विवरण मिलता है। लिंक खोलकर विवरण जाँचें और हाँ या नहीं चुनें। ऐप हटाने के लिए उसका नाम ठीक-ठीक लिखना होगा। 10 मिनट में कोई पुष्टि न करे तो कुछ नहीं होता।
 
 ऐप `get_confirmation` से स्थिति जानता है: `waiting`, `done`, `declined`, `expired`, या चीज़ पहले ही दूसरे रास्ते हट चुकी हो तो `gone`। खुले अनुरोध **AI connections** पेज पर **Waiting for your yes** में दिखते हैं।
 
@@ -108,7 +108,7 @@ AI ऐप अपने आप कुछ नहीं हटा सकता। `
 
 - ट्रांसपोर्ट: Streamable HTTP, `POST /mcp`।
 - अनुमति: OAuth 2.1, PKCE के साथ authorization code (`S256` ही; `plain` अस्वीकार), सार्वजनिक क्लाइंट (`token_endpoint_auth_method: none`)।
-- खोज: [`/.well-known/oauth-protected-resource/mcp`](https://nativeupdatebe.aoneahsan.com/.well-known/oauth-protected-resource/mcp) संसाधन और अनुमति सर्वर बताता है; [`/.well-known/oauth-authorization-server`](https://nativeupdatebe.aoneahsan.com/.well-known/oauth-authorization-server) एंडपॉइंट देता है। बिना प्रमाणीकरण कॉल को संसाधन मेटाडेटा की ओर भेजता `401` मिलता है।
-- डायनैमिक क्लाइंट पंजीकरण: `POST https://nativeupdatebe.aoneahsan.com/oauth/register`। पंजीकरण से व्यक्ति द्वारा अनुमति पेज पर स्वीकृति तक कोई पहुँच नहीं मिलती।
+- खोज: [`/.well-known/oauth-protected-resource/mcp`](https://api.nativeupdate.com/.well-known/oauth-protected-resource/mcp) संसाधन और अनुमति सर्वर बताता है; [`/.well-known/oauth-authorization-server`](https://api.nativeupdate.com/.well-known/oauth-authorization-server) एंडपॉइंट देता है। बिना प्रमाणीकरण कॉल को संसाधन मेटाडेटा की ओर भेजता `401` मिलता है।
+- डायनैमिक क्लाइंट पंजीकरण: `POST https://api.nativeupdate.com/oauth/register`। पंजीकरण से व्यक्ति द्वारा अनुमति पेज पर स्वीकृति तक कोई पहुँच नहीं मिलती।
 - स्कोप: ऊपर के नौ, और `offline_access`; इससे कोई टूल नहीं मिलता, पर ऐप बार-बार अनुमति माँगे बिना जुड़ा रह सकता है।
 - टोकन: एक्सेस टोकन 10 मिनट और रिफ़्रेश टोकन 30 दिन चलता है। पहले बदल चुके रिफ़्रेश टोकन को फिर इस्तेमाल करने पर पूरा कनेक्शन कटता है।

@@ -129,5 +129,5 @@ Mesurez la taille de la version installée dans votre propre build de production
 - [Choisir un backend](/backend/overview) : service hébergé ou serveur personnel.
 
 <div className="nu-author-card">
-Page entretenue par l’équipe Native Update. Une étape manque ou échoue ? <a href="https://nativeupdate.aoneahsan.com/contact">Écrivez-nous</a>.
+Page entretenue par l’équipe Native Update. Une étape manque ou échoue ? <a href="https://nativeupdate.com/contact">Écrivez-nous</a>.
 </div>

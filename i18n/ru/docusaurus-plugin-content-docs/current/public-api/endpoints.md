@@ -10,13 +10,13 @@ last_update:
 
 # Маршруты
 
-Базовый URL: `https://nativeupdatebe.aoneahsan.com/api/public/v1`. Каждый запрос передаёт заголовок `Authorization: Bearer nu_pat_…`.
+Базовый URL: `https://api.nativeupdate.com/api/public/v1`. Каждый запрос передаёт заголовок `Authorization: Bearer nu_pat_…`.
 
 В примерах заданы:
 
 ```bash
 export NATIVE_UPDATE_TOKEN=nu_pat_…
-export NU=https://nativeupdatebe.aoneahsan.com/api/public/v1
+export NU=https://api.nativeupdate.com/api/public/v1
 ```
 
 Вместо `{app}` можно указать числовой ID или `app_id`, который Native Update создаёт для приложения (например, `07a6b603-fefc-4d0d-941e-8989a59ca780`). В CI используйте `app_id`: он остаётся постоянным на протяжении жизни приложения. Новое приложение получает новый `app_id`. Значение вида `com.example.app` — это `bundle_id` приложения.

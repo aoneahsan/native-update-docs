@@ -11,7 +11,7 @@ last_update:
 
 # ربط Claude أو ChatGPT أو Claude Code أو Cursor
 
-**يتوفر خادم MCP الخاص بـ Native Update على `https://nativeupdatebe.aoneahsan.com/mcp`.** أضف هذا العنوان إلى Claude أو ChatGPT أو Claude Code أو Cursor، ثم سجّل دخولك إلى Native Update واختر ما تسمح للتطبيق بفعله. بعد ذلك يمكنك السؤال بلغة عادية: «إلى أين وصلت إتاحة الإصدار 4.2.1 لتطبيق Checkout؟» أو «أوقف إتاحة الإصدار 4.2.2 على قناة staging».
+**يتوفر خادم MCP الخاص بـ Native Update على `https://api.nativeupdate.com/mcp`.** أضف هذا العنوان إلى Claude أو ChatGPT أو Claude Code أو Cursor، ثم سجّل دخولك إلى Native Update واختر ما تسمح للتطبيق بفعله. بعد ذلك يمكنك السؤال بلغة عادية: «إلى أين وصلت إتاحة الإصدار 4.2.1 لتطبيق Checkout؟» أو «أوقف إتاحة الإصدار 4.2.2 على قناة staging».
 
 تجلب تطبيقات الذكاء الاصطناعي هذه بنفسك. وهي تختلف عن مساعد كتابة ملاحظات الإصدار ومساعد التوثيق المضمنين في لوحة التحكم: [المساعدون وSpeak](/dashboard/ai-assistants).
 
@@ -34,7 +34,7 @@ last_update:
 ### Claude Code {#claude-code}
 
 ```bash
-claude mcp add --transport http native-update https://nativeupdatebe.aoneahsan.com/mcp
+claude mcp add --transport http native-update https://api.nativeupdate.com/mcp
 ```
 
 اكتب `/mcp` في Claude Code، واختر `native-update` ثم **Authenticate**. ستُفتح Native Update في المتصفح.
@@ -46,7 +46,7 @@ claude mcp add --transport http native-update https://nativeupdatebe.aoneahsan.c
 ```json
 {
   "mcpServers": {
-    "native-update": { "url": "https://nativeupdatebe.aoneahsan.com/mcp" }
+    "native-update": { "url": "https://api.nativeupdate.com/mcp" }
   }
 }
 ```
@@ -55,7 +55,7 @@ claude mcp add --transport http native-update https://nativeupdatebe.aoneahsan.c
 
 ## صفحة الموافقة {#consent}
 
-تصل كل التطبيقات إلى الصفحة نفسها في لوحة التحكم: `nativeupdate.aoneahsan.com/oauth/consent`. تعرض الجهة الطالبة، وعنوان العودة، ووقت تسجيل التطبيق لنفسه. اختر الأذونات، وأعطِ الاتصال اسمًا تعرفه، ثم اضغط **Connect**. نرسل لك رسالة بريد عند إنشاء كل اتصال. تنتهي صلاحية الطلب بعد 10 دقائق؛ ابدأ مجددًا من تطبيق الذكاء الاصطناعي إن حدث ذلك.
+تصل كل التطبيقات إلى الصفحة نفسها في لوحة التحكم: `nativeupdate.com/oauth/consent`. تعرض الجهة الطالبة، وعنوان العودة، ووقت تسجيل التطبيق لنفسه. اختر الأذونات، وأعطِ الاتصال اسمًا تعرفه، ثم اضغط **Connect**. نرسل لك رسالة بريد عند إنشاء كل اتصال. تنتهي صلاحية الطلب بعد 10 دقائق؛ ابدأ مجددًا من تطبيق الذكاء الاصطناعي إن حدث ذلك.
 
 | الإذن | ما يتيحه |
 |---|---|
@@ -96,7 +96,7 @@ claude mcp add --transport http native-update https://nativeupdatebe.aoneahsan.c
 
 ## لا يحدث حذف قبل موافقتك {#deletes}
 
-لا يستطيع تطبيق الذكاء الاصطناعي حذف شيء مباشرةً. تكتفي `prepare_delete_app` و`prepare_delete_build` و`prepare_revoke_key` **بتجهيز** الطلب؛ وتعطي رابطًا بالشكل `nativeupdate.aoneahsan.com/developers/confirm/<ref>` ومعاينة لما سيُحذف. افتح الرابط، وراجع المعاينة، واختر الموافقة أو الرفض. يتطلب حذف التطبيق كتابة اسمه حرفيًا. إذا لم يوافق أحد خلال 10 دقائق، فلا يحدث شيء.
+لا يستطيع تطبيق الذكاء الاصطناعي حذف شيء مباشرةً. تكتفي `prepare_delete_app` و`prepare_delete_build` و`prepare_revoke_key` **بتجهيز** الطلب؛ وتعطي رابطًا بالشكل `nativeupdate.com/developers/confirm/<ref>` ومعاينة لما سيُحذف. افتح الرابط، وراجع المعاينة، واختر الموافقة أو الرفض. يتطلب حذف التطبيق كتابة اسمه حرفيًا. إذا لم يوافق أحد خلال 10 دقائق، فلا يحدث شيء.
 
 يمكن للتطبيق معرفة النتيجة عبر `get_confirmation`: `waiting` أو `done` أو `declined` أو `expired` أو `gone` إذا كان العنصر قد حُذف بطريقة أخرى. تظهر الطلبات المفتوحة ضمن **Waiting for your yes** في صفحة **AI connections**.
 
@@ -108,7 +108,7 @@ claude mcp add --transport http native-update https://nativeupdatebe.aoneahsan.c
 
 - النقل: Streamable HTTP عبر `POST /mcp`.
 - التفويض: OAuth 2.1 برمز تفويض وPKCE (`S256` فقط؛ تُرفض `plain`) وعملاء عموميين (`token_endpoint_auth_method: none`).
-- الاستكشاف: يحدد [`/.well-known/oauth-protected-resource/mcp`](https://nativeupdatebe.aoneahsan.com/.well-known/oauth-protected-resource/mcp) المورد وخادم التفويض، ويسرد [`/.well-known/oauth-authorization-server`](https://nativeupdatebe.aoneahsan.com/.well-known/oauth-authorization-server) نقاط الاتصال. يعيد الطلب غير المصادق عليه `401` مع رابط البيانات الوصفية للمورد.
-- تسجيل العملاء الديناميكي: `POST https://nativeupdatebe.aoneahsan.com/oauth/register`. لا يمنح التسجيل إذنًا قبل موافقة الشخص في صفحة الموافقة.
+- الاستكشاف: يحدد [`/.well-known/oauth-protected-resource/mcp`](https://api.nativeupdate.com/.well-known/oauth-protected-resource/mcp) المورد وخادم التفويض، ويسرد [`/.well-known/oauth-authorization-server`](https://api.nativeupdate.com/.well-known/oauth-authorization-server) نقاط الاتصال. يعيد الطلب غير المصادق عليه `401` مع رابط البيانات الوصفية للمورد.
+- تسجيل العملاء الديناميكي: `POST https://api.nativeupdate.com/oauth/register`. لا يمنح التسجيل إذنًا قبل موافقة الشخص في صفحة الموافقة.
 - النطاقات: الأذونات التسعة أعلاه، إضافةً إلى `offline_access`؛ لا يمنح الأخير أدوات، لكنه يبقي التطبيق متصلًا من دون مطالبة متكررة بتسجيل الدخول.
 - الرموز: يدوم رمز الوصول 10 دقائق، ورمز التحديث 30 يومًا. تؤدي إعادة استخدام رمز تحديث سبق تدويره إلى فصل الاتصال كاملًا.

@@ -21,12 +21,12 @@ last_update:
 
 | الحاجة | المكان |
 |---|---|
-| سؤال أو عطل أو نقص في هذا التوثيق | [صفحة الاتصال](https://nativeupdate.aoneahsan.com/contact) |
-| الخطط والأسعار | [nativeupdate.aoneahsan.com](https://nativeupdate.aoneahsan.com) |
+| سؤال أو عطل أو نقص في هذا التوثيق | [صفحة الاتصال](https://nativeupdate.com/contact) |
+| الخطط والأسعار | [nativeupdate.com](https://nativeupdate.com) |
 | الحزمة | [npmjs.com/package/native-update](https://www.npmjs.com/package/native-update) |
 
 ## الترخيص
 
-منذ الإصدار 4.1.2، تُنشر حزمة `native-update` بموجب ترخيص Native Update الخاص، المضمّن في الحزمة باسم `LICENSE`. يجوز لك تثبيتها واستخدامها دون مقابل داخل التطبيقات التي تبنيها، لتلقي التحديثات من خدمة Native Update أو من خادمك الذي يطبّق [عقد التحديث الموثّق](/backend/api-contract). تحتفظ الإصدارات المنشورة قبل 4.1.2 بالتراخيص التي نُشرت بها. تخضع الخدمة المستضافة ولوحة التحكم وواجهتا API وCLI لـ[شروط الخدمة](https://nativeupdate.aoneahsan.com/terms).
+منذ الإصدار 4.1.2، تُنشر حزمة `native-update` بموجب ترخيص Native Update الخاص، المضمّن في الحزمة باسم `LICENSE`. يجوز لك تثبيتها واستخدامها دون مقابل داخل التطبيقات التي تبنيها، لتلقي التحديثات من خدمة Native Update أو من خادمك الذي يطبّق [عقد التحديث الموثّق](/backend/api-contract). تحتفظ الإصدارات المنشورة قبل 4.1.2 بالتراخيص التي نُشرت بها. تخضع الخدمة المستضافة ولوحة التحكم وواجهتا API وCLI لـ[شروط الخدمة](https://nativeupdate.com/terms).
 
 Native Update ليس مفتوح المصدر. شيفرة المنتج خاصة؛ وهذا الموقع هو مرجعه العام.

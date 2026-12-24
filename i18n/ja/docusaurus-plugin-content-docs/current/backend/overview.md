@@ -35,9 +35,9 @@ HTTP契約の全文は[API契約](./api-contract.md)にあります。最低限�
 
 ### 選択肢A — ホスト型Native Updateサービス
 
-[nativeupdate.aoneahsan.com](https://nativeupdate.aoneahsan.com)で登録し、アプリを作成して、発行されたAPIキーを`native-update.config.js`に設定します。バンドルはダッシュボードかCLIからアップロードします。サーバーの運用は不要です。プランはサイトの料金ページで確認できます。バックエンドの運用を引き受けずにOTA更新を始めたいチームには、最も短い経路です。
+[nativeupdate.com](https://nativeupdate.com)で登録し、アプリを作成して、発行されたAPIキーを`native-update.config.js`に設定します。バンドルはダッシュボードかCLIからアップロードします。サーバーの運用は不要です。プランはサイトの料金ページで確認できます。バックエンドの運用を引き受けずにOTA更新を始めたいチームには、最も短い経路です。
 
-ダッシュボード、署名付きダウンロード、分析、署名鍵のローテーション、段階的な配信率、ダッシュボードへのGoogleログイン、ロール別アクセス制御、監査ログが使えます。サービス、データベース、バンドルの保存領域はNative Updateチームが運用します。ホスト型APIは`https://nativeupdatebe.aoneahsan.com`です。
+ダッシュボード、署名付きダウンロード、分析、署名鍵のローテーション、段階的な配信率、ダッシュボードへのGoogleログイン、ロール別アクセス制御、監査ログが使えます。サービス、データベース、バンドルの保存領域はNative Updateチームが運用します。ホスト型APIは`https://api.nativeupdate.com`です。
 
 ### 選択肢B — 契約に従った独自サーバー
 

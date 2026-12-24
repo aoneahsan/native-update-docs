@@ -10,7 +10,7 @@ last_update:
 
 # ما يشمله ترخيص العلامة التجارية الخاصة
 
-يغطي الترخيص الأجزاء التي تختارها من [صفحة الأسعار](https://nativeupdate.aoneahsan.com/white-label/pricing). يتوفر جزآن حاليًا.
+يغطي الترخيص الأجزاء التي تختارها من [صفحة الأسعار](https://nativeupdate.com/white-label/pricing). يتوفر جزآن حاليًا.
 
 ## لوحة التحكم وخادم التحديثات
 
@@ -52,6 +52,6 @@ last_update:
 
 ## ما لا يشمله
 
-- الشيفرة المصدرية؛ لا تتوفر إلا مع [شرائها](https://nativeupdate.aoneahsan.com/white-label/buyout).
-- التغييرات المصممة لك وحدك؛ وهي [عمل مخصص](https://nativeupdate.aoneahsan.com/white-label/custom-work) يُسعّر على حدة.
+- الشيفرة المصدرية؛ لا تتوفر إلا مع [شرائها](https://nativeupdate.com/white-label/buyout).
+- التغييرات المصممة لك وحدك؛ وهي [عمل مخصص](https://nativeupdate.com/white-label/custom-work) يُسعّر على حدة.
 - التكاليف التي تختارها بنفسك، مثل نطاقك أو الخدمات المدفوعة التي تضيفها.

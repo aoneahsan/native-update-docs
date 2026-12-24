@@ -25,7 +25,7 @@ export NATIVE_UPDATE_TOKEN=nu_pat_…
 | सेटिंग | Environment | फ़्लैग | डिफ़ॉल्ट |
 |---|---|---|---|
 | टोकन | `NATIVE_UPDATE_TOKEN` | `-t, --token` | ज़रूरी |
-| बैकेंड | `NATIVE_UPDATE_SERVER` | `-s, --server` | `https://nativeupdatebe.aoneahsan.com` |
+| बैकेंड | `NATIVE_UPDATE_SERVER` | `-s, --server` | `https://api.nativeupdate.com` |
 
 अपना बैकेंड चलाने पर ही `NATIVE_UPDATE_SERVER` बदलें।
 
@@ -97,7 +97,7 @@ npx native-update token info
 
 ```
 E2E CLI token
-  Server:      https://nativeupdatebe.aoneahsan.com
+  Server:      https://api.nativeupdate.com
   Permissions: manage
   Expires:     never
 

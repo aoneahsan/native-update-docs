@@ -27,10 +27,10 @@ last_update:
 
 - **لا يُكشف السر مرة أخرى إلا بعد تسجيل دخول حديث.** لا يُعرض رمز أو مفتاح تطبيق أو سر توقيع خطاف ويب مجددًا إلا خلال 10 دقائق من تسجيل الدخول عبر Google، ومع رمز من تطبيق المصادقة إذا فعّلت تسجيل الدخول بخطوتين. يشرح [دليل تسجيل الدخول بخطوتين](/developers/two-step-sign-in) الحالتين.
 - **الحذف اختياري.** لا يحذف رمز الوصول شيئًا ما لم تمنحه صلاحية حذف محددة. ولا يستطيع تطبيق AI إلا طلب الحذف؛ وتؤكده أنت داخل Native Update.
-- **لكل منها حد في خطتك.** تعرض منطقة المطورين الاستخدام مقابل حدود الخطة: رموز الوصول، وطلبات API اليومية (تُعاد عند 00:00 UTC)، وعناوين خطافات الويب، واتصالات AI. تجد الأرقام في [صفحة الأسعار](https://nativeupdate.aoneahsan.com/pricing).
+- **لكل منها حد في خطتك.** تعرض منطقة المطورين الاستخدام مقابل حدود الخطة: رموز الوصول، وطلبات API اليومية (تُعاد عند 00:00 UTC)، وعناوين خطافات الويب، واتصالات AI. تجد الأرقام في [صفحة الأسعار](https://nativeupdate.com/pricing).
 
 ## مواصفات مقروءة آليًا {#machine-readable}
 
-- مستند OpenAPI 3.1 يولّده الخادم من مساراته: [`openapi.json`](https://nativeupdatebe.aoneahsan.com/api/public/v1/openapi.json) ونسخته بصيغة Markdown، [`openapi.md`](https://nativeupdatebe.aoneahsan.com/api/public/v1/openapi.md).
-- اكتشاف MCP: [`/.well-known/oauth-protected-resource/mcp`](https://nativeupdatebe.aoneahsan.com/.well-known/oauth-protected-resource/mcp) و[`/.well-known/oauth-authorization-server`](https://nativeupdatebe.aoneahsan.com/.well-known/oauth-authorization-server).
+- مستند OpenAPI 3.1 يولّده الخادم من مساراته: [`openapi.json`](https://api.nativeupdate.com/api/public/v1/openapi.json) ونسخته بصيغة Markdown، [`openapi.md`](https://api.nativeupdate.com/api/public/v1/openapi.md).
+- اكتشاف MCP: [`/.well-known/oauth-protected-resource/mcp`](https://api.nativeupdate.com/.well-known/oauth-protected-resource/mcp) و[`/.well-known/oauth-authorization-server`](https://api.nativeupdate.com/.well-known/oauth-authorization-server).
 - لمعرفة ما تغيّر ومتى: [سجل تغييرات أدوات المطورين](/developers/changelog).

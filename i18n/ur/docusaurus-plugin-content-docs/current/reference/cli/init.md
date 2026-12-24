@@ -33,7 +33,7 @@ npx native-update init [options]
 | سوال | قسم | جانچ / ابتدائی قدر | وضاحت |
 |---|---|---|---|
 | **App ID** | عبارت | لازمی، خالی نہیں | ہوسٹڈ ڈیش بورڈ کا جاری کردہ `app_id` UUID دیں، مثلاً `550e8400-e29b-41d4-a716-446655440000`۔ یہ `config.appId` میں جاتا ہے؛ CLI صرف غیر خالی ہونے کی جانچ کرتا ہے۔ |
-| **Update server URL** | عبارت | `https://nativeupdatebe.aoneahsan.com/api` | `config.serverUrl` میں جاتا ہے۔ خود میزبانی کے لیے اپنا HTTPS بیک اینڈ دیں۔ |
+| **Update server URL** | عبارت | `https://api.nativeupdate.com/api` | `config.serverUrl` میں جاتا ہے۔ خود میزبانی کے لیے اپنا HTTPS بیک اینڈ دیں۔ |
 | **App API key** | عبارت | لازمی، خالی نہیں | `config.apiKey` میں جاتی ہے۔ ڈیش بورڈ سے ایپ کی کلید نقل کرکے اسے اپنے کلائنٹ تک محدود کریں۔ |
 | **Default update channel** | انتخاب | `production` / `staging` / `development` | `config.channel` میں جاتا ہے۔ ڈیوائس پہلے سے اسی چینل سے اپ ڈیٹس چیک کرتی ہے۔ |
 
@@ -70,7 +70,7 @@ npx native-update init --backend express --example
 ```js
 export default {
   appId: '550e8400-e29b-41d4-a716-446655440000',
-  serverUrl: 'https://nativeupdatebe.aoneahsan.com/api',
+  serverUrl: 'https://api.nativeupdate.com/api',
   apiKey: 'nu_app_example',
   channel: 'production',
 

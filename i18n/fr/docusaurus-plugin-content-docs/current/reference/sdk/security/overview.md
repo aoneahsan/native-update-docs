@@ -203,5 +203,5 @@ Vers le journal configuré par `enableLogging`. Le SDK n’envoie pas ces donné
 ---
 
 <div className="nu-author-card">
-Pages de référence rédigées par l’équipe Native Update. Source de référence : <code>src/definitions.ts</code> dans le dépôt du plugin. Une incohérence ? <a href="https://nativeupdate.aoneahsan.com/contact">Signalez-la-nous</a>.
+Pages de référence rédigées par l’équipe Native Update. Source de référence : <code>src/definitions.ts</code> dans le dépôt du plugin. Une incohérence ? <a href="https://nativeupdate.com/contact">Signalez-la-nous</a>.
 </div>

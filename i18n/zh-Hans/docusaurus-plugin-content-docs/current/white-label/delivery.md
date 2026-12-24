@@ -10,7 +10,7 @@ last_update:
 
 # 白标许可交付什么
 
-许可覆盖您在[价格页面](https://nativeupdate.aoneahsan.com/white-label/pricing)选择的部分。目前有两类。
+许可覆盖您在[价格页面](https://nativeupdate.com/white-label/pricing)选择的部分。目前有两类。
 
 ## 控制台与更新服务器
 
@@ -52,6 +52,6 @@ last_update:
 
 ## 不包含的内容
 
-- 源码。源码只随[买断](https://nativeupdate.aoneahsan.com/white-label/buyout)移交。
-- 只为您制作的改动。这类[定制工作](https://nativeupdate.aoneahsan.com/white-label/custom-work)另行报价。
+- 源码。源码只随[买断](https://nativeupdate.com/white-label/buyout)移交。
+- 只为您制作的改动。这类[定制工作](https://nativeupdate.com/white-label/custom-work)另行报价。
 - 您自行选择的费用，例如域名或新增的付费服务。

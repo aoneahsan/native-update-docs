@@ -14,7 +14,7 @@ import styles from './apps.module.css';
 const PERSON_ID = `${ownerProfile.person.url}/#person`;
 const ZAIONS_ID = `${ownerProfile.organization.url}/#organization`;
 const FREE = {'@type': 'Offer', price: '0', priceCurrency: 'USD'} as const;
-const APP_IMAGE = 'https://nativeupdate.aoneahsan.com/og-image.png';
+const APP_IMAGE = 'https://nativeupdate.com/og-image.png';
 
 /**
  * One released surface as the schema type it is. A new platform id fails the typecheck here until it has one. The

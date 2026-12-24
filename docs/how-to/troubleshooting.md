@@ -30,7 +30,7 @@ Work top-down: most "update not working" reports are a channel or app-id mismatc
    ```bash
    curl -H "X-API-Key: nu_app_…" -H "X-Device-ID: test" \
         -H "X-Current-Version: 1.0.0" -H "X-Platform: android" \
-        "https://nativeupdatebe.aoneahsan.com/api/v1/updates/check?channel=production"
+        "https://api.nativeupdate.com/api/v1/updates/check?channel=production"
    ```
 
    `{"available": false}` here means the backend has nothing newer for that channel — fix the upload, not the app.
@@ -107,7 +107,7 @@ Enable verbose SDK logs during development when you initialize the plugin:
 ```typescript
 await NativeUpdate.initialize({
   appId: '550e8400-e29b-41d4-a716-446655440000',
-  serverUrl: 'https://nativeupdatebe.aoneahsan.com/api',
+  serverUrl: 'https://api.nativeupdate.com/api',
   apiKey: 'nu_app_…',
   publicKey: '<your public key PEM>',
   requireSignature: true,
@@ -132,4 +132,4 @@ console.log('security info:', await NativeUpdate.getSecurityInfo());
 
 ## Still stuck?
 
-Gather the plugin version, platform + OS version, the `sync()` result status, and any `updateStateChanged` events, then send them to us through the [contact page](https://nativeupdate.aoneahsan.com/contact).
+Gather the plugin version, platform + OS version, the `sync()` result status, and any `updateStateChanged` events, then send them to us through the [contact page](https://nativeupdate.com/contact).

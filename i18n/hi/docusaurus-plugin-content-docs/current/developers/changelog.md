@@ -21,9 +21,9 @@ last_update:
 
 ## 2026-11-21 {#2026-11-21}
 
-- **MCP सर्वर:** `https://nativeupdatebe.aoneahsan.com/mcp` पर Claude, ChatGPT, Claude Code और Cursor के लिए। OAuth 2.1, PKCE `S256`, Dynamic Client Registration, डैशबोर्ड में Native Update की नौ अनुमतियों वाला सहमति पन्ना और हटाने से पहले आपकी सहमति। [AI ऐप](/developers/assistants) देखें।
+- **MCP सर्वर:** `https://api.nativeupdate.com/mcp` पर Claude, ChatGPT, Claude Code और Cursor के लिए। OAuth 2.1, PKCE `S256`, Dynamic Client Registration, डैशबोर्ड में Native Update की नौ अनुमतियों वाला सहमति पन्ना और हटाने से पहले आपकी सहमति। [AI ऐप](/developers/assistants) देखें।
 - **Webhooks:** Standard Webhooks हस्ताक्षर, बिल्ड, ऐप और ऐप कुंजियों के बारह events, पुनः प्रयास, विराम, delivery log और निजी नेटवर्क से जाँचे गए पते। [Webhooks](/developers/webhooks) देखें।
 - **दो चरणों में साइन इन:** हर खाते के लिए authenticator ऐप, दस recovery codes और वैकल्पिक सात-दिन के लिए याद रखा browser; डैशबोर्ड और Nova में। [दो चरणों में साइन इन](/developers/two-step-sign-in) देखें।
 - **हर गोपनीय मान का 10-मिनट नियम:** Token, ऐप कुंजी या webhook हस्ताक्षर रहस्य साइन इन के 10 मिनट के भीतर ही दोबारा दिखता है। दो चरणों वाला साइन-इन चालू हो तो कोड भी चाहिए। [Access tokens](/developers/access-tokens#ten-minute-rule) देखें।
-- **OpenAPI 3.1:** सर्वर की routes से बना सार्वजनिक प्रबंधन API दस्तावेज़ [`openapi.json`](https://nativeupdatebe.aoneahsan.com/api/public/v1/openapi.json)। [API](/developers/api) देखें।
+- **OpenAPI 3.1:** सर्वर की routes से बना सार्वजनिक प्रबंधन API दस्तावेज़ [`openapi.json`](https://api.nativeupdate.com/api/public/v1/openapi.json)। [API](/developers/api) देखें।
 - **योजना सीमाएँ:** Access tokens, रोज़ के API अनुरोध, webhook पते और AI connections की सीमाएँ Developer क्षेत्र में दिखाई जाती हैं।

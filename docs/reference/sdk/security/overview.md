@@ -204,5 +204,5 @@ To the configured logger (`enableLogging`). The SDK does not phone home — no t
 ---
 
 <div className="nu-author-card">
-Reference pages by the Native Update team. Source of truth: <code>src/definitions.ts</code> in the plugin repo. Spot a discrepancy? <a href="https://nativeupdate.aoneahsan.com/contact">Tell us</a>.
+Reference pages by the Native Update team. Source of truth: <code>src/definitions.ts</code> in the plugin repo. Spot a discrepancy? <a href="https://nativeupdate.com/contact">Tell us</a>.
 </div>

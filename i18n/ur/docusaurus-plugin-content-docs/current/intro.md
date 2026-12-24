@@ -32,7 +32,7 @@ Capacitor استعمال نہیں کرتے؟ یہی اکاؤنٹ، پلان او
 - **Capacitor ایپ ٹیمیں** جو Microsoft کے پرانے AppCenter پر انحصار کے بغیر Capacitor 9 پر CodePush جیسی OTA چاہتی ہیں۔
 - **React، Vue، Angular اور عام JavaScript والی Capacitor ایپس**؛ SDK کسی مخصوص framework کا پابند نہیں، مگر مثالیں مختلف frameworks کے لیے ہیں۔
 - **اپنا اپ ڈیٹ سرور چلانے والی ٹیمیں**؛ HTTP معاہدہ مکمل دستاویزی ہے اور CLI ایک چھوٹا Express سرور لکھتا ہے جو اس معاہدے کا جواب دیتا ہے۔
-- **ہوسٹڈ سروس چاہنے والی ٹیمیں**؛ ایک config تبدیلی سے یہی SDK [Native Update سروس](https://nativeupdate.aoneahsan.com) سے رابطہ کرتا ہے۔
+- **ہوسٹڈ سروس چاہنے والی ٹیمیں**؛ ایک config تبدیلی سے یہی SDK [Native Update سروس](https://nativeupdate.com) سے رابطہ کرتا ہے۔
 
 ## اس کی حدود
 
@@ -81,7 +81,7 @@ native-update 4.x (Capacitor 8) کو صرف 14 فروری 2027 تک سیکیور
 
 ### قیمت کیا ہے؟
 
-npm پیکیج Native Update License کے تحت آپ کی بنائی ایپس میں مفت نصب اور استعمال ہوتا ہے۔ [ہوسٹڈ سروس](https://nativeupdate.aoneahsan.com) کا Free پلان اور قیمتوں کے صفحے پر بامعاوضہ پلان ہیں۔ پلگ اِن کو دستاویزی معاہدے والے اپنے سرور کی طرف بھی بھیجا جا سکتا ہے؛ ایک config تبدیلی کافی ہے۔
+npm پیکیج Native Update License کے تحت آپ کی بنائی ایپس میں مفت نصب اور استعمال ہوتا ہے۔ [ہوسٹڈ سروس](https://nativeupdate.com) کا Free پلان اور قیمتوں کے صفحے پر بامعاوضہ پلان ہیں۔ پلگ اِن کو دستاویزی معاہدے والے اپنے سرور کی طرف بھی بھیجا جا سکتا ہے؛ ایک config تبدیلی کافی ہے۔
 
 ### کیا Apple اور Google ایسی ایپس منظور کرتے ہیں؟
 
@@ -104,5 +104,5 @@ Native Update ایک SaaS پروڈکٹ ہے، اوپن سورس نہیں۔ شا�
 <div className="nu-author-card">
 <strong>Native Update کے بارے میں</strong>
 
-Native Update اور یہ دستاویزات اس کی ٹیم بناتی اور برقرار رکھتی ہے۔ سوال ہو یا دستاویزات میں کوئی کمی نظر آئے؟ <a href="https://nativeupdate.aoneahsan.com/contact">رابطہ کریں</a>۔
+Native Update اور یہ دستاویزات اس کی ٹیم بناتی اور برقرار رکھتی ہے۔ سوال ہو یا دستاویزات میں کوئی کمی نظر آئے؟ <a href="https://nativeupdate.com/contact">رابطہ کریں</a>۔
 </div>

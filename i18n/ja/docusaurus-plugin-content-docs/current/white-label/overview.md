@@ -23,7 +23,7 @@ Native Updateは別の会社の名前でも運用できます。利用者は、�
 | ロイヤルティ | なし | 総収益の7%。収益がある間、四半期ごとに支払い |
 | お客様専用の変更 | 個別開発として別途見積もり | 個別開発として別途見積もり |
 
-料金、組み合わせ割引、更新プランは[ホワイトラベル料金ページ](https://nativeupdate.aoneahsan.com/white-label/pricing)をご覧ください。料金はライセンスサービスから取得するため、このページが最新の情報です。ここでは重複して掲載しません。
+料金、組み合わせ割引、更新プランは[ホワイトラベル料金ページ](https://nativeupdate.com/white-label/pricing)をご覧ください。料金はライセンスサービスから取得するため、このページが最新の情報です。ここでは重複して掲載しません。
 
 ## この節の内容
 
@@ -33,4 +33,4 @@ Native Updateは別の会社の名前でも運用できます。利用者は、�
 - [ライセンスの確認](./verify.md)：各環境のライセンスファイルと確認方法。
 - [よくある質問](./faq.md)：ソースコード、ホスティング、独占性、支払い。
 
-契約の全文は[利用規約](https://nativeupdate.aoneahsan.com/terms#white-label)、要約は[ライセンス条件ページ](https://nativeupdate.aoneahsan.com/white-label/license-terms)をご覧ください。
+契約の全文は[利用規約](https://nativeupdate.com/terms#white-label)、要約は[ライセンス条件ページ](https://nativeupdate.com/white-label/license-terms)をご覧ください。

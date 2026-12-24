@@ -125,5 +125,5 @@ await NativeUpdate.enableBackgroundUpdates({
 ---
 
 <div className="nu-author-card">
-Справочные страницы команды Native Update. Источник: <code>src/definitions.ts</code> в репозитории плагина. Нашли расхождение? <a href="https://nativeupdate.aoneahsan.com/contact">Сообщите нам</a>.
+Справочные страницы команды Native Update. Источник: <code>src/definitions.ts</code> в репозитории плагина. Нашли расхождение? <a href="https://nativeupdate.com/contact">Сообщите нам</a>.
 </div>

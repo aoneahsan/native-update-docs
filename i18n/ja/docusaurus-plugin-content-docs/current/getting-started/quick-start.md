@@ -62,7 +62,7 @@ void bootUpdates();
 起動時に`initialize()`を一度呼び出します。その後は設定が固定されます。異なる値で初期化し直すには、先に`reset()`を呼び出してください。
 
 :::tip サーバーがまだない場合
-ホスト型の[Native Updateサービス](https://nativeupdate.aoneahsan.com)では、`serverUrl`を`https://nativeupdatebe.aoneahsan.com/api`に設定します。SDKが`/v1/updates/check`を追加します。自分で運用するバックエンドには、そのHTTPS API URLを使います。`setUpdateUrl()`は非推奨の何もしない関数です。初期化時にサーバーを選んでください。
+ホスト型の[Native Updateサービス](https://nativeupdate.com)では、`serverUrl`を`https://api.nativeupdate.com/api`に設定します。SDKが`/v1/updates/check`を追加します。自分で運用するバックエンドには、そのHTTPS API URLを使います。`setUpdateUrl()`は非推奨の何もしない関数です。初期化時にサーバーを選んでください。
 :::
 
 ## 手順2 — SDKに起動成功を伝える（約30秒）
@@ -197,5 +197,5 @@ npx native-update deploy ./update-bundles/bundle-1.0.1-*.signed.zip \
 ---
 
 <div className="nu-author-card">
-Native Updateチームが開発・保守しています。質問があれば<a href="https://nativeupdate.aoneahsan.com/contact">お問い合わせください</a>。
+Native Updateチームが開発・保守しています。質問があれば<a href="https://nativeupdate.com/contact">お問い合わせください</a>。
 </div>

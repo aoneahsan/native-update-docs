@@ -368,7 +368,7 @@ ESM صارفین کے runtime رویے میں تبدیلی نہیں ہوئی۔
 ## [3.4.0] - 2026-07-23
 
 ### اضافے
-- **Public Management API پر مکمل ایپ lifecycle۔** `/api/public/v1` اب builds کے علاوہ **ایپس** بناتا، بدلتا اور حذف کرتا ہے؛ ایپ کی **API keys** فہرست، تخلیق، rotate، reveal، restrict، revoke، deprecate اور delete کرتا ہے (خفیہ قدر صرف create/rotate/reveal پر دکھتی ہے)؛ **signing key** کی public key و fingerprint دکھاتا، بناتا یا بدلتا ہے (private key سرور سے نہیں نکلتی)؛ نجی **keystore backup** میں 10 MB تک `.zip` اپ لوڈ و ڈاؤن لوڈ کرتا ہے، جو صرف API سے stream ہوتی ہے، public URL نہیں۔ CI یا agent اب dashboard کے بغیر پوری ایپ چلا سکتا ہے۔ مشین کے لیے spec <https://nativeupdate-docs.aoneahsan.com/openapi/public-api.json> (v1.1.0)، اور frontmatter کے بغیر Markdown `/raw/*.md`، فہرست `/raw/manifest.json`۔
+- **Public Management API پر مکمل ایپ lifecycle۔** `/api/public/v1` اب builds کے علاوہ **ایپس** بناتا، بدلتا اور حذف کرتا ہے؛ ایپ کی **API keys** فہرست، تخلیق، rotate، reveal، restrict، revoke، deprecate اور delete کرتا ہے (خفیہ قدر صرف create/rotate/reveal پر دکھتی ہے)؛ **signing key** کی public key و fingerprint دکھاتا، بناتا یا بدلتا ہے (private key سرور سے نہیں نکلتی)؛ نجی **keystore backup** میں 10 MB تک `.zip` اپ لوڈ و ڈاؤن لوڈ کرتا ہے، جو صرف API سے stream ہوتی ہے، public URL نہیں۔ CI یا agent اب dashboard کے بغیر پوری ایپ چلا سکتا ہے۔ مشین کے لیے spec <https://docs.nativeupdate.com/openapi/public-api.json> (v1.1.0)، اور frontmatter کے بغیر Markdown `/raw/*.md`، فہرست `/raw/manifest.json`۔
 - **`all_apps` ٹوکن دائرہ۔** access token اب موجودہ اور آئندہ **تمام اپنی ایپس** تک پہنچ سکتا ہے۔ مخصوص ایپس والا ٹوکن نئی ایپ بنائے تو وہ خود اس سے منسلک ہوتی ہے۔ `GET /token`، `all_apps` بتاتا ہے۔
 - **حذف کی دو نئی اختیاری permissions۔** `builds.delete` کے ساتھ `apps.delete` اور `keys.delete` دی جا سکتی ہیں؛ دونوں پہلے سے بند۔ اجازت کے بغیر حذف پر `403 TOKEN_PERMISSION_DENIED`۔ access tokens صرف **dashboard** سے سنبھالے جاتے ہیں؛ API انہیں بنا، بدل یا حذف نہیں کرتی۔
 - **Build کنٹرول:** upload/edit میں `mandatory` فلیگ؛ `BUILD_NOT_READY` guard جو job مکمل ہونے سے پہلے build کو `active` نہیں ہونے دیتا؛ فیصد کے ساتھ `enabled` سے rollout روکنا/چلانا (`0` نئی فراہمی بند کرتا ہے)۔
@@ -388,7 +388,7 @@ ESM صارفین کے runtime رویے میں تبدیلی نہیں ہوئی۔
 ## [3.3.0] - 2026-07-16
 
 ### اضافے
-- **Public Management API — HTTP سے ایپس اور ریلیز کا انتظام۔** dashboard کے کام (ایپس کی فہرست، بنڈل اپ لوڈ، اشاعت، چینلز میں promote، rollout بدلنا، حذف) اب CI، scripts اور agents کے لیے `https://nativeupdatebe.aoneahsan.com/api/public/v1` پر API ہیں۔ مشین کے لیے spec: <https://nativeupdate-docs.aoneahsan.com/openapi/public-api.json>۔
+- **Public Management API — HTTP سے ایپس اور ریلیز کا انتظام۔** dashboard کے کام (ایپس کی فہرست، بنڈل اپ لوڈ، اشاعت، چینلز میں promote، rollout بدلنا، حذف) اب CI، scripts اور agents کے لیے `https://api.nativeupdate.com/api/public/v1` پر API ہیں۔ مشین کے لیے spec: <https://docs.nativeupdate.com/openapi/public-api.json>۔
 - **Access tokens** — صارف کی سطح کی نئی شناخت (`nu_pat_…`)، dashboard کے **Access Tokens** میں بنتی ہے:
   - **ایپ تک محدود۔** ٹوکن کی مجاز ایپس منتخب کریں؛ باہر کی ایپ پر 403 کے بجائے 404 آتا ہے، تاکہ دوسروں کی ایپس تلاش نہ ہو سکیں۔
   - **الگ permissions۔** ہر ٹوکن کو `manage` (پڑھنا، اپ لوڈ، شائع، promote، rollout) ملتا ہے۔ **`builds.delete` اختیاری اور پہلے سے بند** ہے؛ افشا شدہ CI ٹوکن ریلیز دے سکتا ہے مگر تاریخ نہیں مٹا سکتا۔
@@ -424,7 +424,7 @@ ESM صارفین کے runtime رویے میں تبدیلی نہیں ہوئی۔
 ## [3.1.5] - 2026-07-14
 
 ### تبدیلیاں
-- **npm کا `repository` رابطہ نجی source repo کے بجائے عوامی دستاویزی سائٹ** (`https://nativeupdate-docs.aoneahsan.com`) کی طرف ہوا، کیونکہ npm سے نجی repo عوام کو 404 دیتی تھی۔ صرف metadata بدلا؛ پلگ اِن کوڈ، API اور runtime نہیں۔
+- **npm کا `repository` رابطہ نجی source repo کے بجائے عوامی دستاویزی سائٹ** (`https://docs.nativeupdate.com`) کی طرف ہوا، کیونکہ npm سے نجی repo عوام کو 404 دیتی تھی۔ صرف metadata بدلا؛ پلگ اِن کوڈ، API اور runtime نہیں۔
 
 ## [3.1.4] - 2026-07-14
 
@@ -446,9 +446,9 @@ ESM صارفین کے runtime رویے میں تبدیلی نہیں ہوئی۔
 - **Dashboard میں API-key انتظام** (backend اور app detail): ہر ایپ کی زیادہ سے زیادہ 3 فعال keys بنانا، rotate (خفیہ قدر وہیں بدلتی اور پرانی فوراً بند)، حذف اور بعد میں دوبارہ نقل۔ keys lookup hash کے ساتھ encrypted محفوظ ہوتی ہیں؛ پہلے کی keys reveal نہیں، صرف rotate ہو سکتی ہیں۔ DB audit trail سے فی ایپ rate limit: create ایک/گھنٹہ، ہر key rotate ایک/گھنٹہ، ہر عمل کی 30 دن میں 10 اور 180 دن میں 20 حد؛ 429 کے ساتھ retry وقت۔ ConfigPage اب ایپ کی حقیقی bundle ID، API key اور اصل backend URL والے قابل نقل snippets دیتا ہے۔
 
 ### تبدیلیاں
-- **اصل `serverUrl` اصول ہر جگہ درج:** `https://nativeupdatebe.aoneahsan.com/api`؛ پلگ اِن `/v1/updates/check` خود لگاتا ہے۔ website کے AI docs میں غلط `…/api/updates` اور MIGRATION.md میں پرانا `api.nativeupdate.aoneahsan.com` درست ہوا۔
+- **اصل `serverUrl` اصول ہر جگہ درج:** `https://api.nativeupdate.com/api`؛ پلگ اِن `/v1/updates/check` خود لگاتا ہے۔ website کے AI docs میں غلط `…/api/updates` اور MIGRATION.md میں پرانا `api.nativeupdate.com` درست ہوا۔
 - **node-express مثال اصل معاہدہ نافذ کرتی ہے:** X-API-Key توثیق، درست فیلڈ نام، اپ لوڈ پر SHA-256 checksums، semver موازنہ؛ پہلے فرضی پرانا جواب دیتی تھی۔
-- **اصل دستاویزات [nativeupdate-docs.aoneahsan.com](https://nativeupdate-docs.aoneahsan.com) منتقل ہوئیں** (GitHub Pages پر Docusaurus، ہر push پر CI deploy)۔ README اور پیکیج روابط اب وہاں جاتے ہیں؛ پرانے `nativeupdate.aoneahsan.com/docs/*` روابط متعلقہ صفحے پر 301 redirect ہیں۔
+- **اصل دستاویزات [docs.nativeupdate.com](https://docs.nativeupdate.com) منتقل ہوئیں** (GitHub Pages پر Docusaurus، ہر push پر CI deploy)۔ README اور پیکیج روابط اب وہاں جاتے ہیں؛ پرانے `nativeupdate.com/docs/*` روابط متعلقہ صفحے پر 301 redirect ہیں۔
 - **npm tarball چھوٹا ہوا:** `files[]` پورے `docs/` کے بجائے `docs/CHANGELOG.md`، `docs/MIGRATION.md`، `docs/server-requirements.md`، `docs/KNOWN_LIMITATIONS.md` دیتا ہے؛ 321 کے بجائے 134 فائلیں، اندرونی planning مواد شائع نہیں۔
 - **دستاویزی مواد یکجا اور درست:** دہرائی گئی repo consumer guides حذف کرکے docs site استعمال ہوئی؛ باقی دستاویزات اصل API، nested `configure`، `SyncResult.status`، `canRequestReview().canRequest`، اصل event نام، `/v1/updates/check` معاہدہ اور درست backend host کے مطابق ہوئیں۔
 - **react-capacitor مثال** کی `capacitor.config.ts` سے بے اثر keys اور پرانا `analytics: { provider: 'firebase' }` ہٹا؛ Firebase، SDK سے v3.0.0 میں ہٹ چکا تھا۔
@@ -456,7 +456,7 @@ ESM صارفین کے runtime رویے میں تبدیلی نہیں ہوئی۔
 ## [3.1.2] - 2026-07-14
 
 ### اصلاحات
-- **npm README مکمل تازہ اور متضاد دعووں سے پاک ہوا۔** غلط "yarn workspace / workspace:*" اور "Firebase بیک اینڈ سمیت 3 مثالیں" ہٹیں (دو مثال ایپس ہیں؛ yarn کا `portal:` استعمال ہوتا ہے)۔ پرانے "What You Need to Build" کے بجائے درست "What Ships in This Package"، `startImmediateUpdate` کے بجائے `performImmediateUpdate`، حقیقی `SyncResult.status` + `getLatest()` والا Live Update عمل، Capacitor 8.x شرط اور `nativeupdatebe.aoneahsan.com` backend host شامل ہوئے۔
+- **npm README مکمل تازہ اور متضاد دعووں سے پاک ہوا۔** غلط "yarn workspace / workspace:*" اور "Firebase بیک اینڈ سمیت 3 مثالیں" ہٹیں (دو مثال ایپس ہیں؛ yarn کا `portal:` استعمال ہوتا ہے)۔ پرانے "What You Need to Build" کے بجائے درست "What Ships in This Package"، `startImmediateUpdate` کے بجائے `performImmediateUpdate`، حقیقی `SyncResult.status` + `getLatest()` والا Live Update عمل، Capacitor 8.x شرط اور `api.nativeupdate.com` backend host شامل ہوئے۔
 - **AI-INTEGRATION-GUIDE.md اصل API کے مطابق ہوا۔** `configure()` کے nested `UpdateConfig`، `SyncResult.status` enum، `download({url, version, checksum})`، `canRequestReview().canRequest`، اصل event نام اور `/v1/updates/check` معاہدہ درست ہوئے؛ فرضی `GET /api/check`، غیر موجود `bundle upload` اور پرانی `play:core` Gradle ہدایت ہٹیں۔ پلگ اِن Play App Update و Play Review پہلے شامل کرتا ہے۔
 - **Website docs viewer اب SPA shell کو Markdown کے طور پر نہیں دکھاتا۔** غائب فائل پر Hosting کا `200 text/html` جواب viewer مسترد کرتا اور اصل فائل تک جاتا ہے؛ `/docs/AI-INTEGRATION-GUIDE` درست کھلتا اور "View Raw Markdown" موجودہ `.md` URL پر جاتا ہے۔
 
@@ -491,12 +491,12 @@ ESM صارفین کے runtime رویے میں تبدیلی نہیں ہوئی۔
 - `website/.env` سے Firebase زمانے کی 9 بے کار keys، `src/web.ts` کی 10 comment شدہ debug سطریں، اور framework کی 2 ابتدائی test فائلیں۔
 
 ### اصلاحات
-- دستاویزات کا فرق درست: backend Laravel 13 ہے، 11 نہیں؛ test suite PHPUnit ہے، Pest نہیں؛ اصل backend host `nativeupdatebe.aoneahsan.com` ہے۔
+- دستاویزات کا فرق درست: backend Laravel 13 ہے، 11 نہیں؛ test suite PHPUnit ہے، Pest نہیں؛ اصل backend host `api.nativeupdate.com` ہے۔
 
 ## [3.0.1] - 2026-05-11
 
 ### اضافے
-- **دستاویزی سائٹ۔** marketing site کے ساتھ عوامی Docusaurus سائٹ، کل 58 صفحات: SDK حوالہ 23، CLI حوالہ 9، backend ترتیب 5، پلیٹ فارم 3، tutorials 2، how-to 6، concepts 6، getting started 2، اور about/intro۔ مکمل Diátaxis تقسیم۔ الگ `native-update-docs/` repo میں، `docs.nativeupdate.aoneahsan.com` پر Firebase Hosting۔ تلاش کے لیے `robots.txt` کی 30+ AI bots اجازت، `llms.txt`، `llms-full.txt`، `humans.txt`، `.well-known/security.txt`، `sitemap-index.json`، `sitemap.xml` اور ہر صفحے پر WebSite، SoftwareApplication، Organization کے 3 JSON-LD blocks۔
+- **دستاویزی سائٹ۔** marketing site کے ساتھ عوامی Docusaurus سائٹ، کل 58 صفحات: SDK حوالہ 23، CLI حوالہ 9، backend ترتیب 5، پلیٹ فارم 3، tutorials 2، how-to 6، concepts 6، getting started 2، اور about/intro۔ مکمل Diátaxis تقسیم۔ الگ `native-update-docs/` repo میں، `docs.nativeupdate.com` پر Firebase Hosting۔ تلاش کے لیے `robots.txt` کی 30+ AI bots اجازت، `llms.txt`، `llms-full.txt`، `humans.txt`، `.well-known/security.txt`، `sitemap-index.json`، `sitemap.xml` اور ہر صفحے پر WebSite، SoftwareApplication، Organization کے 3 JSON-LD blocks۔
 - **`docs/security/PRE-LAUNCH-PENTEST-CHECKLIST.md`۔** 10 حصوں کی خود کرنے والی سلامتی فہرست: dependencies، توثیق و اجازت، CORS/CSRF، بنڈل سالمیت، فائل و ڈیٹا، آپریشن، موبائل انضمام، 9 حملہ راستے اور آخری جانچ۔
 - **`docs/PERFORMANCE.md` اور `tools/bench/`۔** SHA-256 checksum اور RSA-SHA256 دستخط کے اہم راستوں کے Vitest microbench ابتدائی ڈھانچے، ہدف اعداد اور کارکردگی گھٹنے کی تحقیق۔
 - **CI کی example-bundle workflow۔** `.github/workflows/example-bundle.yml` ہر GitHub Release کے لیے `example-apps/react-capacitor` سے OTA بنڈل بناتی، دستخط کرتی اور منسلک کرتی تھی؛ ہفتہ وار فرق پکڑنے کے لیے بھی چلتی تھی۔

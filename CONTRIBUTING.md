@@ -1,6 +1,6 @@
 # Contributing to native-update-docs
 
-Thanks for helping improve the documentation for [native-update](https://www.npmjs.com/package/native-update). The live site is **https://nativeupdate-docs.aoneahsan.com** — every merge to `main` deploys it automatically via GitHub Actions.
+Thanks for helping improve the documentation for [native-update](https://www.npmjs.com/package/native-update). The live site is **https://docs.nativeupdate.com** — every merge to `main` deploys it automatically via GitHub Actions.
 
 ## Governance
 

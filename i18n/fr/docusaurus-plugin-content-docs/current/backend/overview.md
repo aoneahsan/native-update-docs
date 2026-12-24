@@ -35,9 +35,9 @@ Vous pouvez utiliser le service hébergé en production et un serveur HTTPS sép
 
 ### Option A — Service Native Update hébergé
 
-Créez un compte sur [nativeupdate.aoneahsan.com](https://nativeupdate.aoneahsan.com), ajoutez une application, placez la clé API obtenue dans `native-update.config.js`, puis téléversez vos bundles depuis le tableau de bord ou la CLI. Vous n’avez aucun serveur à exploiter. Les offres figurent sur la page des tarifs. C’est le chemin le plus court pour une équipe qui veut utiliser l’OTA sans prendre en charge l’exploitation du serveur.
+Créez un compte sur [nativeupdate.com](https://nativeupdate.com), ajoutez une application, placez la clé API obtenue dans `native-update.config.js`, puis téléversez vos bundles depuis le tableau de bord ou la CLI. Vous n’avez aucun serveur à exploiter. Les offres figurent sur la page des tarifs. C’est le chemin le plus court pour une équipe qui veut utiliser l’OTA sans prendre en charge l’exploitation du serveur.
 
-Le service comprend le tableau de bord, les téléchargements signés, les statistiques, la rotation des clés, la diffusion par pourcentage, la connexion Google au tableau de bord, les accès par rôle et les journaux d’audit. L’équipe Native Update exploite le serveur, sa base de données et le stockage des bundles. L’API hébergée répond à `https://nativeupdatebe.aoneahsan.com`.
+Le service comprend le tableau de bord, les téléchargements signés, les statistiques, la rotation des clés, la diffusion par pourcentage, la connexion Google au tableau de bord, les accès par rôle et les journaux d’audit. L’équipe Native Update exploite le serveur, sa base de données et le stockage des bundles. L’API hébergée répond à `https://api.nativeupdate.com`.
 
 ### Option B — Votre serveur conforme au contrat
 

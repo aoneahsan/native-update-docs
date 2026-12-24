@@ -10,7 +10,7 @@ last_update:
 
 # Что входит в лицензию под своим брендом
 
-Лицензия покрывает компоненты, которые вы выберете на [странице цен](https://nativeupdate.aoneahsan.com/white-label/pricing). Сейчас их два.
+Лицензия покрывает компоненты, которые вы выберете на [странице цен](https://nativeupdate.com/white-label/pricing). Сейчас их два.
 
 ## Панель управления и сервер обновлений
 
@@ -52,6 +52,6 @@ last_update:
 
 ## Что не входит
 
-- Исходный код. Он передаётся только при [выкупе](https://nativeupdate.aoneahsan.com/white-label/buyout).
-- Изменения только для вас. Это [индивидуальная разработка](https://nativeupdate.aoneahsan.com/white-label/custom-work) с отдельной ценой.
+- Исходный код. Он передаётся только при [выкупе](https://nativeupdate.com/white-label/buyout).
+- Изменения только для вас. Это [индивидуальная разработка](https://nativeupdate.com/white-label/custom-work) с отдельной ценой.
 - Расходы, которые вы выбираете сами, например домен или добавленные платные службы.

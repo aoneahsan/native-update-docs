@@ -149,5 +149,5 @@ TypeScript सर्वर फिर शुरू करें। VS Code मे
 ---
 
 <div className="nu-author-card">
-यह गाइड Native Update टीम संभालती है। कोई गलती या अस्पष्ट चरण मिला? <a href="https://nativeupdate.aoneahsan.com/contact">हमें बताएँ</a>।
+यह गाइड Native Update टीम संभालती है। कोई गलती या अस्पष्ट चरण मिला? <a href="https://nativeupdate.com/contact">हमें बताएँ</a>।
 </div>

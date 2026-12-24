@@ -149,5 +149,5 @@ Compruebe el tamaño de la versión que instale en la compilación de producció
 ---
 
 <div className="nu-author-card">
-Documentación mantenida por el equipo de Native Update. ¿Encontró un error o un paso poco claro? <a href="https://nativeupdate.aoneahsan.com/contact">Cuéntenoslo</a>.
+Documentación mantenida por el equipo de Native Update. ¿Encontró un error o un paso poco claro? <a href="https://nativeupdate.com/contact">Cuéntenoslo</a>.
 </div>

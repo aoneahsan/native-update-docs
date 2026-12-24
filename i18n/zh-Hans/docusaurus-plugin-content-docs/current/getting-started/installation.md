@@ -149,5 +149,5 @@ native-update --help
 ---
 
 <div className="nu-author-card">
-由 Native Update 团队维护。发现问题或有步骤不清楚？<a href="https://nativeupdate.aoneahsan.com/contact">请告诉我们</a>。
+由 Native Update 团队维护。发现问题或有步骤不清楚？<a href="https://nativeupdate.com/contact">请告诉我们</a>。
 </div>

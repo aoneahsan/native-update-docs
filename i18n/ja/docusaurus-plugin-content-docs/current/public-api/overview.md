@@ -12,7 +12,7 @@ last_update:
 
 アプリの作成・設定、APIキーの発行・ローテーション、署名鍵の管理、バンドルのアップロード・公開、チャネル間の昇格、配信率の調整、キーストアのバックアップなど、ダッシュボードの操作はHTTP APIからも実行できます。CI、スクリプト、AIエージェントからアプリのライフサイクル全体を管理できます。
 
-**ベースURL：** `https://nativeupdatebe.aoneahsan.com/api/public/v1`
+**ベースURL：** `https://api.nativeupdate.com/api/public/v1`
 
 ## アクセストークンとアプリAPIキーの違い
 
@@ -54,7 +54,7 @@ last_update:
 
 ```bash
 curl -H "Authorization: Bearer $NATIVE_UPDATE_TOKEN" \
-  https://nativeupdatebe.aoneahsan.com/api/public/v1/token
+  https://api.nativeupdate.com/api/public/v1/token
 ```
 
 個別指定のトークンでアプリを作成すると、新しいアプリはそのトークンへ**自動で追加**されます。作成直後から管理でき、ダッシュボードで許可し直す必要はありません。
@@ -105,6 +105,6 @@ curl -H "Authorization: Bearer $NATIVE_UPDATE_TOKEN" \
 
 - [エンドポイント](/public-api/endpoints) — 全ルートとcurlの例
 - [キューで実行するジョブ](/public-api/async-jobs) — アップロードが202を返す理由と、ジョブの完了を知る方法
-- [OpenAPI仕様](https://nativeupdate-docs.aoneahsan.com/openapi/public-api.json) — 機械可読版。バックエンドも自身のルートから生成した仕様を[`openapi.json`](https://nativeupdatebe.aoneahsan.com/api/public/v1/openapi.json)で公開しています。
+- [OpenAPI仕様](https://docs.nativeupdate.com/openapi/public-api.json) — 機械可読版。バックエンドも自身のルートから生成した仕様を[`openapi.json`](https://api.nativeupdate.com/api/public/v1/openapi.json)で公開しています。
 - [開発者向け資料](/developers) — アクセストークン、MCP経由のAIアプリ、Webhook、二段階認証
 - [AI連携ガイド](/ai-integration) — コーディングエージェント向けの要約

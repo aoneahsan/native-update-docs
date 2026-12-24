@@ -25,7 +25,7 @@ export NATIVE_UPDATE_TOKEN=nu_pat_…
 | 设置 | 环境变量 | 参数 | 默认值 |
 |---|---|---|---|
 | 令牌 | `NATIVE_UPDATE_TOKEN` | `-t, --token` | —（必填） |
-| 后端 | `NATIVE_UPDATE_SERVER` | `-s, --server` | `https://nativeupdatebe.aoneahsan.com` |
+| 后端 | `NATIVE_UPDATE_SERVER` | `-s, --server` | `https://api.nativeupdate.com` |
 
 只有运行自有服务器时才设置 `NATIVE_UPDATE_SERVER`。
 
@@ -97,7 +97,7 @@ npx native-update token info
 
 ```
 E2E CLI token
-  Server:      https://nativeupdatebe.aoneahsan.com
+  Server:      https://api.nativeupdate.com
   Permissions: manage
   Expires:     never
 

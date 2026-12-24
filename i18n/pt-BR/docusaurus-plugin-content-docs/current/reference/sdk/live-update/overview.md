@@ -81,7 +81,7 @@ Três pontos são indispensáveis em produção:
 
 O SDK não tem custo: o pacote npm pode ser usado nos apps que você cria, conforme a [licença do Native Update](/about). Para o servidor, você pode:
 
-- **Usar o [serviço hospedado do Native Update](https://nativeupdate.aoneahsan.com)** — o plano Free cobre apps pequenos; os planos pagos estão na página de preços.
+- **Usar o [serviço hospedado do Native Update](https://nativeupdate.com)** — o plano Free cobre apps pequenos; os planos pagos estão na página de preços.
 - **Executar seu próprio servidor**, seguindo o [Contrato da API](/backend/api-contract).
 
 O SDK não tem ganchos de telemetria que enviem dados a terceiros.
@@ -115,5 +115,5 @@ Defina `allowEmulator: true` na [configuração](./config.md) ao testar em um em
 ---
 
 <div className="nu-author-card">
-Páginas de referência da equipe Native Update. Fonte de verdade: <code>src/definitions.ts</code> no repositório do plugin. Encontrou uma divergência? <a href="https://nativeupdate.aoneahsan.com/contact">Avise-nos</a>.
+Páginas de referência da equipe Native Update. Fonte de verdade: <code>src/definitions.ts</code> no repositório do plugin. Encontrou uma divergência? <a href="https://nativeupdate.com/contact">Avise-nos</a>.
 </div>

@@ -10,7 +10,7 @@ last_update:
 
 # Verify a white-label license
 
-Paste a license key or a domain into the [verify page](https://nativeupdate.aoneahsan.com/verify-license).
+Paste a license key or a domain into the [verify page](https://nativeupdate.com/verify-license).
 Verification is run by our licensing service.
 
 ## The license file
@@ -29,7 +29,7 @@ The JSON names the license, so a check by domain can find it:
   "publicKey": "NATIVEUPDATE-WL-…",
   "client": "Your company",
   "domain": "updates.your-company.com",
-  "verifyUrl": "https://nativeupdate.aoneahsan.com/verify-license?key=NATIVEUPDATE-WL-…",
+  "verifyUrl": "https://nativeupdate.com/verify-license?key=NATIVEUPDATE-WL-…",
   "issuedAt": "…"
 }
 ```

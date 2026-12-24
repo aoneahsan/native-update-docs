@@ -10,7 +10,7 @@ last_update:
 
 # O que uma licença white-label entrega
 
-A licença cobre as partes escolhidas na [página de preços](https://nativeupdate.aoneahsan.com/white-label/pricing). Hoje há duas.
+A licença cobre as partes escolhidas na [página de preços](https://nativeupdate.com/white-label/pricing). Hoje há duas.
 
 ## Painel e servidor de atualizações
 
@@ -52,6 +52,6 @@ Atualizações OTA carregam mudanças da camada web; mudanças nativas ainda pas
 
 ## Não incluído
 
-- Código-fonte. Ele só acompanha a [compra exclusiva](https://nativeupdate.aoneahsan.com/white-label/buyout).
-- Mudanças feitas apenas para você. São [trabalho personalizado](https://nativeupdate.aoneahsan.com/white-label/custom-work), com orçamento separado.
+- Código-fonte. Ele só acompanha a [compra exclusiva](https://nativeupdate.com/white-label/buyout).
+- Mudanças feitas apenas para você. São [trabalho personalizado](https://nativeupdate.com/white-label/custom-work), com orçamento separado.
 - Custos escolhidos por você, como o domínio ou serviços pagos que adicionar.

@@ -21,9 +21,9 @@ last_update:
 
 ## 2026-11-21 {#2026-11-21}
 
-- **خادم MCP** على `https://nativeupdatebe.aoneahsan.com/mcp` لتطبيقات Claude وChatGPT وClaude Code وCursor: بروتوكول OAuth 2.1 مع PKCE `S256`، وتسجيل العملاء ديناميكيًا، وصفحة موافقة في لوحة التحكم تضم تسع صلاحيات خاصة بـNative Update، وطلبات حذف تنتظر تأكيدك. راجع [تطبيقات AI](/developers/assistants).
+- **خادم MCP** على `https://api.nativeupdate.com/mcp` لتطبيقات Claude وChatGPT وClaude Code وCursor: بروتوكول OAuth 2.1 مع PKCE `S256`، وتسجيل العملاء ديناميكيًا، وصفحة موافقة في لوحة التحكم تضم تسع صلاحيات خاصة بـNative Update، وطلبات حذف تنتظر تأكيدك. راجع [تطبيقات AI](/developers/assistants).
 - **خطافات ويب** بتوقيع Standard Webhooks، واثني عشر حدثًا للإصدارات والتطبيقات ومفاتيحها، مع إعادة المحاولة والإيقاف وسجل التسليم والتحقق من أن العناوين لا تشير إلى شبكات خاصة. راجع [خطافات الويب](/developers/webhooks).
 - **تسجيل الدخول بخطوتين** لكل حساب: تطبيق مصادقة، وعشرة رموز استرداد، وخيار تذكر المتصفح 7 أيام، في لوحة التحكم وNova. راجع [تسجيل الدخول بخطوتين](/developers/two-step-sign-in).
 - **قاعدة الدقائق العشر** لكشف كل سر: لا يُعرض رمز أو مفتاح تطبيق أو سر خطاف ويب مجددًا إلا خلال 10 دقائق من تسجيل الدخول، ومع رمز إضافي عند تفعيل الدخول بخطوتين. راجع [رموز الوصول](/developers/access-tokens#ten-minute-rule).
-- مستند **OpenAPI 3.1** لواجهة الإدارة العامة، يولّده الخادم من مساراته: [`openapi.json`](https://nativeupdatebe.aoneahsan.com/api/public/v1/openapi.json). راجع [واجهة API](/developers/api).
+- مستند **OpenAPI 3.1** لواجهة الإدارة العامة، يولّده الخادم من مساراته: [`openapi.json`](https://api.nativeupdate.com/api/public/v1/openapi.json). راجع [واجهة API](/developers/api).
 - **حدود الخطط** لرموز الوصول وطلبات API اليومية وعناوين خطافات الويب واتصالات AI، مع عرضها في منطقة المطورين.

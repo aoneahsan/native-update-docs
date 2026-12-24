@@ -25,7 +25,7 @@ export NATIVE_UPDATE_TOKEN=nu_pat_…
 | Настройка | Переменная | Параметр | По умолчанию |
 |---|---|---|---|
 | Токен | `NATIVE_UPDATE_TOKEN` | `-t, --token` | Обязателен |
-| Сервер | `NATIVE_UPDATE_SERVER` | `-s, --server` | `https://nativeupdatebe.aoneahsan.com` |
+| Сервер | `NATIVE_UPDATE_SERVER` | `-s, --server` | `https://api.nativeupdate.com` |
 
 Меняйте `NATIVE_UPDATE_SERVER` только для собственного сервера.
 

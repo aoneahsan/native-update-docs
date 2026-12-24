@@ -34,7 +34,7 @@ Se dirige a aplicaciones Capacitor o Cordova que usan `cordova-plugin-code-push`
 
 ## 1. Prepare el backend
 
-Elija el [servicio alojado](https://nativeupdate.aoneahsan.com), con plan Free y planes de pago, o su propio servidor que implemente el [contrato de API](/backend/api-contract). Use un canal de pruebas separado. El servidor local de inspección de la CLI no implementa el contrato de actualización de dispositivos v5.
+Elija el [servicio alojado](https://nativeupdate.com), con plan Free y planes de pago, o su propio servidor que implemente el [contrato de API](/backend/api-contract). Use un canal de pruebas separado. El servidor local de inspección de la CLI no implementa el contrato de actualización de dispositivos v5.
 
 Cree una aplicación con su `appId` real de Capacitor y guarde la clave API que el dashboard muestra una vez al crearla.
 

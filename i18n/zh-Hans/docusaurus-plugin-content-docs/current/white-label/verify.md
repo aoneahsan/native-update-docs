@@ -10,7 +10,7 @@ last_update:
 
 # 验证白标许可
 
-将许可密钥或域名填入[验证页面](https://nativeupdate.aoneahsan.com/verify-license)。验证由我们的许可服务完成。
+将许可密钥或域名填入[验证页面](https://nativeupdate.com/verify-license)。验证由我们的许可服务完成。
 
 ## 许可文件
 
@@ -28,7 +28,7 @@ JSON 文件包含许可信息，便于按域名查询：
   "publicKey": "NATIVEUPDATE-WL-…",
   "client": "Your company",
   "domain": "updates.your-company.com",
-  "verifyUrl": "https://nativeupdate.aoneahsan.com/verify-license?key=NATIVEUPDATE-WL-…",
+  "verifyUrl": "https://nativeupdate.com/verify-license?key=NATIVEUPDATE-WL-…",
   "issuedAt": "…"
 }
 ```

@@ -3,20 +3,16 @@
 > The ONE place for everything only you (the human) can do. Fixed path: `docs/MANUAL-TASKS.md`.
 > Global spec: `~/.claude/rules/manual-tasks.md`. Excluded from the published site (see
 > `docusaurus.config.ts` → `docs.exclude`) because this repo is public.
-> Last updated: 2026-07-25
+> Last updated: 2026-12-24
 
 ## ⏳ Pending manual tasks
 
-| # | Task | Why only you | Status |
-|---|------|--------------|--------|
-| 1 | **Add DNS.** In Hostinger, add a `CNAME` record `nativeupdate-docs` → `aoneahsan.github.io` on `aoneahsan.com`. | Only you control the `aoneahsan.com` DNS zone. | ☐ Not started |
-| 2 | **Configure GitHub Pages.** Repo **Settings → Pages**: source = **GitHub Actions**, custom domain = `nativeupdate-docs.aoneahsan.com`, then **Enforce HTTPS** once the certificate provisions. | Repo settings are owner-only. | ☐ Not started |
-
-`static/CNAME` already ships `nativeupdate-docs.aoneahsan.com` inside `build/`, and `.github/workflows/deploy-pages.yml` builds and
-publishes on every push to `main` — these steps are all that remain.
+None in this repo. The move to `docs.nativeupdate.com` needs the domain's nameservers first; that step is in the app repo's
+`docs/MANUAL-TASKS.md`, row 52.
 
 ## ✅ Completed manual tasks
 
 | # | Task | Resolution | Date |
 |---|------|-----------|------|
-| — | — | — | — |
+| 1 | DNS record for the first address, `nativeupdate-docs.aoneahsan.com` | The site answers there over HTTPS | checked 2026-12-24 |
+| 2 | GitHub Pages on for this repo | It serves the `gh-pages` branch, published by hand (`DEPLOY.md`); there is no workflow | checked 2026-12-24 |

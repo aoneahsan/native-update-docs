@@ -12,7 +12,7 @@ last_update:
 
 كل ما تفعله لوحة التحكم، من إنشاء التطبيقات وتهيئتها وإصدار مفاتيح API وتدويرها وإدارة مفتاح التوقيع ورفع الحزم ونشرها وترقيتها بين القنوات وضبط نسبة الطرح ونسخ مخزن المفاتيح احتياطيًا، متاح أيضًا عبر HTTP. استخدم الواجهة لإدارة دورة حياة التطبيق من نظام التكامل المستمر أو برنامج نصي أو وكيل AI.
 
-**عنوان الأساس:** `https://nativeupdatebe.aoneahsan.com/api/public/v1`
+**عنوان الأساس:** `https://api.nativeupdate.com/api/public/v1`
 
 ## رموز الوصول ومفاتيح API للتطبيق
 
@@ -54,7 +54,7 @@ last_update:
 
 ```bash
 curl -H "Authorization: Bearer $NATIVE_UPDATE_TOKEN" \
-  https://nativeupdatebe.aoneahsan.com/api/public/v1/token
+  https://api.nativeupdate.com/api/public/v1/token
 ```
 
 إذا أنشأت تطبيقًا برمز محدد النطاق، **يُضاف التطبيق إليه تلقائيًا** كي يتمكن الرمز من إدارته فورًا دون الرجوع إلى لوحة التحكم.
@@ -105,6 +105,6 @@ curl -H "Authorization: Bearer $NATIVE_UPDATE_TOKEN" \
 
 - [نقاط النهاية](/public-api/endpoints): كل المسارات مع أمثلة `curl`.
 - [المهام في قائمة الانتظار](/public-api/async-jobs): سبب استجابة الرفع برمز 202، وكيفية معرفة انتهاء المهمة.
-- [مواصفة OpenAPI](https://nativeupdate-docs.aoneahsan.com/openapi/public-api.json): وصف مقروء آليًا؛ ويقدم الخادم أيضًا المستند الذي يولّده من مساراته في [`openapi.json`](https://nativeupdatebe.aoneahsan.com/api/public/v1/openapi.json).
+- [مواصفة OpenAPI](https://docs.nativeupdate.com/openapi/public-api.json): وصف مقروء آليًا؛ ويقدم الخادم أيضًا المستند الذي يولّده من مساراته في [`openapi.json`](https://api.nativeupdate.com/api/public/v1/openapi.json).
 - [أدوات المطورين](/developers): رموز الوصول وتطبيقات AI عبر MCP وخطافات الويب والدخول بخطوتين.
 - [دليل تكامل AI](/ai-integration): مرجع موجز لوكلاء البرمجة.

@@ -21,9 +21,9 @@ last_update:
 
 ## 2026-11-21 {#2026-11-21}
 
-- **MCP server** at `https://nativeupdatebe.aoneahsan.com/mcp` for Claude, ChatGPT, Claude Code and Cursor: OAuth 2.1 with PKCE `S256`, Dynamic Client Registration, a consent page in the dashboard with nine permissions of Native Update's own, and deletes that wait for your yes. [AI apps](/developers/assistants).
+- **MCP server** at `https://api.nativeupdate.com/mcp` for Claude, ChatGPT, Claude Code and Cursor: OAuth 2.1 with PKCE `S256`, Dynamic Client Registration, a consent page in the dashboard with nine permissions of Native Update's own, and deletes that wait for your yes. [AI apps](/developers/assistants).
 - **Webhooks** with Standard Webhooks signing, twelve events across builds, apps and app keys, retries, pause, a delivery log and addresses checked against private networks. [Webhooks](/developers/webhooks).
 - **Two-step sign-in** for every account: an authenticator app, ten recovery codes and an opt-in 7-day remembered browser, in the dashboard and in Nova. [Two-step sign-in](/developers/two-step-sign-in).
 - **The 10-minute rule** for every secret: a token, an app key or a webhook signing secret is shown again only within 10 minutes of a sign-in, with a code when two-step sign-in is on. [Access tokens](/developers/access-tokens#ten-minute-rule).
-- **OpenAPI 3.1** document for the Public Management API, generated from the backend's routes: [`openapi.json`](https://nativeupdatebe.aoneahsan.com/api/public/v1/openapi.json). [The API](/developers/api).
+- **OpenAPI 3.1** document for the Public Management API, generated from the backend's routes: [`openapi.json`](https://api.nativeupdate.com/api/public/v1/openapi.json). [The API](/developers/api).
 - **Plan limits** for access tokens, API requests a day, webhook addresses and AI connections, shown in the Developer area.

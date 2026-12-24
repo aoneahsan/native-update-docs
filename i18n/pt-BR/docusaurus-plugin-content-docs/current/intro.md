@@ -32,7 +32,7 @@ Essas áreas usam uma API pública. Algumas opções e respostas variam entre An
 - **Equipes com aplicativos Capacitor** que querem OTA semelhante ao CodePush no Capacitor 9, sem depender do App Center descontinuado pela Microsoft.
 - **Aplicativos Capacitor em React, Vue, Angular ou JavaScript puro**: o SDK não depende de um framework, embora os exemplos sejam específicos.
 - **Equipes que querem operar o próprio servidor**: o contrato HTTP é documentado, e a CLI gera um pequeno servidor Express que o implementa.
-- **Equipes que preferem um serviço hospedado**: o mesmo SDK se conecta ao [serviço Native Update](https://nativeupdate.aoneahsan.com) com uma mudança de configuração.
+- **Equipes que preferem um serviço hospedado**: o mesmo SDK se conecta ao [serviço Native Update](https://nativeupdate.com) com uma mudança de configuração.
 
 ## O que ele não faz
 
@@ -77,7 +77,7 @@ O native-update 4.x (Capacitor 8) recebe somente correções de segurança até 
 
 ### Quanto custa?
 
-O pacote npm pode ser instalado e usado gratuitamente nos aplicativos que você cria, conforme a Native Update License. O [serviço hospedado](https://nativeupdate.aoneahsan.com) oferece um plano Free e planos pagos publicados na página de preços. Você também pode usar um servidor próprio que implemente o contrato documentado; a troca exige uma mudança de configuração.
+O pacote npm pode ser instalado e usado gratuitamente nos aplicativos que você cria, conforme a Native Update License. O [serviço hospedado](https://nativeupdate.com) oferece um plano Free e planos pagos publicados na página de preços. Você também pode usar um servidor próprio que implemente o contrato documentado; a troca exige uma mudança de configuração.
 
 ### Apple e Google aprovarão um aplicativo que usa o plugin?
 
@@ -100,5 +100,5 @@ Native Update é um produto SaaS, não um projeto de código aberto. O [pacote p
 <div className="nu-author-card">
 <strong>Sobre o Native Update</strong>
 
-O Native Update e esta documentação são mantidos pela equipe Native Update. Encontrou uma lacuna? Fale conosco pela <a href="https://nativeupdate.aoneahsan.com/contact">página de contato</a>.
+O Native Update e esta documentação são mantidos pela equipe Native Update. Encontrou uma lacuna? Fale conosco pela <a href="https://nativeupdate.com/contact">página de contato</a>.
 </div>

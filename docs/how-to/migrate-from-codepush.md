@@ -38,7 +38,7 @@ This guide does NOT apply if you were running CodePush primarily for its analyti
 
 Pick a `native-update` backend deployment (see [Backend → Overview](/backend/overview) for the contract):
 
-The hosted service at [nativeupdate.aoneahsan.com](https://nativeupdate.aoneahsan.com) is the closest analogue to CodePush-as-a-service. It has a Free plan and paid plans; you do not run the server.
+The hosted service at [nativeupdate.com](https://nativeupdate.com) is the closest analogue to CodePush-as-a-service. It has a Free plan and paid plans; you do not run the server.
 
 Your own server that implements the [API Contract](/backend/api-contract) if you want the data ownership you would have had with on-prem CodePush.
 

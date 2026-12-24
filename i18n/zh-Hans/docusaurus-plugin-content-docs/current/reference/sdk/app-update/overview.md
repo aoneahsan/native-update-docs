@@ -133,5 +133,5 @@ iOS 流程只检查 App Store 版本并打开商店页面供安装，无法启�
 ---
 
 <div className="nu-author-card">
-参考页由 Native Update 团队编写；源码依据是插件仓库中的 <code>src/definitions.ts</code>。发现不一致？<a href="https://nativeupdate.aoneahsan.com/contact">请告诉我们</a>。
+参考页由 Native Update 团队编写；源码依据是插件仓库中的 <code>src/definitions.ts</code>。发现不一致？<a href="https://nativeupdate.com/contact">请告诉我们</a>。
 </div>

@@ -12,7 +12,7 @@ last_update:
 
 控制台的操作也有对应的 HTTP API：创建和配置应用、签发与轮换 API 密钥、管理签名密钥、上传并发布更新包、跨渠道推广、调整灰度比例，以及备份密钥库。您可以通过 CI、脚本或 AI 代理管理应用的整个生命周期。
 
-**基础 URL：**`https://nativeupdatebe.aoneahsan.com/api/public/v1`
+**基础 URL：**`https://api.nativeupdate.com/api/public/v1`
 
 ## 访问令牌与应用 API 密钥
 
@@ -54,7 +54,7 @@ last_update:
 
 ```bash
 curl -H "Authorization: Bearer $NATIVE_UPDATE_TOKEN" \
-  https://nativeupdatebe.aoneahsan.com/api/public/v1/token
+  https://api.nativeupdate.com/api/public/v1/token
 ```
 
 如果使用限定范围的令牌创建应用，新应用会**自动加入**该令牌的范围，创建者无需再到控制台授予访问。
@@ -105,6 +105,6 @@ curl -H "Authorization: Bearer $NATIVE_UPDATE_TOKEN" \
 
 - [端点](/public-api/endpoints)：所有路由及 curl 示例。
 - [队列作业](/public-api/async-jobs)：为何上传返回 202，以及如何得知作业结束。
-- [OpenAPI 规范](https://nativeupdate-docs.aoneahsan.com/openapi/public-api.json)：机器可读版本；后端也在 [`openapi.json`](https://nativeupdatebe.aoneahsan.com/api/public/v1/openapi.json) 提供从自身路由生成的文档。
+- [OpenAPI 规范](https://docs.nativeupdate.com/openapi/public-api.json)：机器可读版本；后端也在 [`openapi.json`](https://api.nativeupdate.com/api/public/v1/openapi.json) 提供从自身路由生成的文档。
 - [开发者](/developers)：访问令牌、MCP AI 应用、Webhook 和两步验证。
 - [AI 集成指南](/ai-integration)：面向编程代理的精简参考。

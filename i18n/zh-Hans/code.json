@@ -1018,7 +1018,7 @@
     "message": "控制台为这个应用分配的应用 ID。它必须和 API 密钥属于同一个应用，否则检查不会返回任何内容。"
   },
   "home.config.serverUrl": {
-    "message": "您的更新服务器地址。托管服务的地址是 https://nativeupdatebe.aoneahsan.com/api，软件包会自己加上 /v1/updates/check。请在这里设置：setUpdateUrl() 已弃用，调用它不会有任何效果。"
+    "message": "您的更新服务器地址。托管服务的地址是 https://api.nativeupdate.com/api，软件包会自己加上 /v1/updates/check。请在这里设置：setUpdateUrl() 已弃用，调用它不会有任何效果。"
   },
   "home.config.apiKey": {
     "message": "控制台中这个应用的 API 密钥。设备每次检查都会发送它。它和 CLI 发布时使用的访问令牌是两回事。"

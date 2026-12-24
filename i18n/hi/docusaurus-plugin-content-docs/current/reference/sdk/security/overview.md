@@ -203,5 +203,5 @@ liveUpdate: {
 ---
 
 <div className="nu-author-card">
-Native Update टीम के संदर्भ पृष्ठ। मुख्य स्रोत: प्लगइन रिपॉज़िटरी में <code>src/definitions.ts</code>। कोई अंतर दिखे? <a href="https://nativeupdate.aoneahsan.com/contact">हमें बताएँ</a>।
+Native Update टीम के संदर्भ पृष्ठ। मुख्य स्रोत: प्लगइन रिपॉज़िटरी में <code>src/definitions.ts</code>। कोई अंतर दिखे? <a href="https://nativeupdate.com/contact">हमें बताएँ</a>।
 </div>

@@ -62,7 +62,7 @@ void bootUpdates();
 استدعِ `initialize()` مرة واحدة عند بدء التطبيق. تُقفل التهيئة بعد ذلك؛ استخدم `reset()` قبل تهيئتها من جديد بقيم مختلفة.
 
 :::tip لا يوجد خادم بعد؟
-لـ[خدمة Native Update المستضافة](https://nativeupdate.aoneahsan.com)، اضبط `serverUrl` على `https://nativeupdatebe.aoneahsan.com/api`. يضيف SDK المسار `/v1/updates/check`. إذا استضفت الخادم بنفسك، فاستخدم عنوان API عبر HTTPS. `setUpdateUrl()` دالة مهملة بلا أثر عمدًا؛ اختر الخادم عند التهيئة.
+لـ[خدمة Native Update المستضافة](https://nativeupdate.com)، اضبط `serverUrl` على `https://api.nativeupdate.com/api`. يضيف SDK المسار `/v1/updates/check`. إذا استضفت الخادم بنفسك، فاستخدم عنوان API عبر HTTPS. `setUpdateUrl()` دالة مهملة بلا أثر عمدًا؛ اختر الخادم عند التهيئة.
 :::
 
 ## الخطوة 2 — إبلاغ SDK بنجاح بدء التطبيق (نحو 30 ثانية)
@@ -197,5 +197,5 @@ npx native-update deploy ./update-bundles/bundle-1.0.1-*.signed.zip \
 ---
 
 <div className="nu-author-card">
-يطوّر فريق Native Update هذه الأدوات ويصونها. لديك سؤال؟ <a href="https://nativeupdate.aoneahsan.com/contact">اتصل بنا</a>.
+يطوّر فريق Native Update هذه الأدوات ويصونها. لديك سؤال؟ <a href="https://nativeupdate.com/contact">اتصل بنا</a>.
 </div>

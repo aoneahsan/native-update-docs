@@ -33,7 +33,7 @@ El comando siempre pide estos cuatro valores; por ahora no tiene modo no interac
 | Pregunta | Tipo | Validación o valor inicial | Detalles |
 |---|---|---|---|
 | **Identificador de la aplicación** | Texto | Obligatorio, no vacío | Use el UUID `app_id` emitido por el panel alojado, por ejemplo `550e8400-e29b-41d4-a716-446655440000`. Se guarda en `config.appId`; el CLI solo comprueba que no esté vacío. |
-| **URL del servidor de actualizaciones** | Texto | `https://nativeupdatebe.aoneahsan.com/api` | Se guarda en `config.serverUrl`. Si usa su propio backend, introduce su URL HTTPS. |
+| **URL del servidor de actualizaciones** | Texto | `https://api.nativeupdate.com/api` | Se guarda en `config.serverUrl`. Si usa su propio backend, introduce su URL HTTPS. |
 | **Clave de API de la aplicación** | Texto | Obligatoria, no vacía | Se guarda en `config.apiKey`. Cópiala del panel y restríngela a su cliente. |
 | **Canal de actualización inicial** | Selección | `production` / `staging` / `development` | Se guarda en `config.channel`; es el canal que el dispositivo consultará por defecto. |
 
@@ -70,7 +70,7 @@ Una ejecución correcta crea `native-update.config.js` con los valores que intro
 ```js
 export default {
   appId: '550e8400-e29b-41d4-a716-446655440000',
-  serverUrl: 'https://nativeupdatebe.aoneahsan.com/api',
+  serverUrl: 'https://api.nativeupdate.com/api',
   apiKey: 'nu_app_example',
   channel: 'production',
 

@@ -38,7 +38,7 @@ last_update:
 
 ```bash
 curl -H "Authorization: Bearer $NATIVE_UPDATE_TOKEN" \
-  https://nativeupdatebe.aoneahsan.com/api/public/v1/token
+  https://api.nativeupdate.com/api/public/v1/token
 ```
 
 हर टोकन ऐप पढ़, बना और बदल सकता है; बिल्ड अपलोड, प्रकाशित, प्रमोट और रोलआउट कर सकता है; ऐप कुंजियाँ बना, बदल और सीमित कर सकता है; हस्ताक्षर कुंजी सँभाल सकता है और कीस्टोर का बैकअप ले सकता है। टोकन बनाना, बदलना और हटाना डैशबोर्ड में ही होता है। कोई टोकन दूसरा टोकन नहीं बना सकता।

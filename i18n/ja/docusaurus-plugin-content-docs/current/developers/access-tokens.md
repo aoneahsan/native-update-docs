@@ -38,7 +38,7 @@ last_update:
 
 ```bash
 curl -H "Authorization: Bearer $NATIVE_UPDATE_TOKEN" \
-  https://nativeupdatebe.aoneahsan.com/api/public/v1/token
+  https://api.nativeupdate.com/api/public/v1/token
 ```
 
 どのトークンもアプリの読み取り・作成・編集、ビルドのアップロード・公開・昇格・段階的配信、アプリキーの発行・ローテーション・制限、署名鍵の管理、キーストアのバックアップを行えます。トークン自体の作成、ローテーション、削除はダッシュボード専用です。あるトークンから別のトークンを発行することはできません。

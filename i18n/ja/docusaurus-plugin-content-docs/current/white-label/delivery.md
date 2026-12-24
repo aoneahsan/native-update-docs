@@ -10,7 +10,7 @@ last_update:
 
 # ホワイトラベルライセンスの提供内容
 
-ライセンスには、[料金ページ](https://nativeupdate.aoneahsan.com/white-label/pricing)で選んだ部分が含まれます。現在は2つあります。
+ライセンスには、[料金ページ](https://nativeupdate.com/white-label/pricing)で選んだ部分が含まれます。現在は2つあります。
 
 ## ダッシュボードと更新サーバー
 
@@ -52,6 +52,6 @@ last_update:
 
 ## 含まれないもの
 
-- ソースコード。[買い取り](https://nativeupdate.aoneahsan.com/white-label/buyout)の場合にのみ提供します。
-- お客様専用の変更。[個別開発](https://nativeupdate.aoneahsan.com/white-label/custom-work)として別途お見積もりします。
+- ソースコード。[買い取り](https://nativeupdate.com/white-label/buyout)の場合にのみ提供します。
+- お客様専用の変更。[個別開発](https://nativeupdate.com/white-label/custom-work)として別途お見積もりします。
 - ドメインや追加した有料サービスなど、お客様自身が選ぶ費用。

@@ -12,7 +12,7 @@ last_update:
 
 ## A licença inclui o código-fonte?
 
-Não. Com a licença, nossa equipe opera o Native Update para você, com a sua marca. O código-fonte só é transferido na [compra exclusiva](https://nativeupdate.aoneahsan.com/white-label/buyout).
+Não. Com a licença, nossa equipe opera o Native Update para você, com a sua marca. O código-fonte só é transferido na [compra exclusiva](https://nativeupdate.com/white-label/buyout).
 
 ## O que é entregue na compra do código?
 
@@ -20,7 +20,7 @@ O código de todos os repositórios que compõem o Native Update: plugin (`src/`
 
 ## Há pagamentos depois da compra?
 
-Sim. A remuneração inclui royalties de 7% da receita bruta obtida com o Native Update, sem os tributos sobre vendas que você recolher. O pagamento e o demonstrativo de receita são trimestrais enquanto houver receita, inclusive se você revender o produto. Os [termos da licença](https://nativeupdate.aoneahsan.com/white-label/license-terms) trazem essa condição.
+Sim. A remuneração inclui royalties de 7% da receita bruta obtida com o Native Update, sem os tributos sobre vendas que você recolher. O pagamento e o demonstrativo de receita são trimestrais enquanto houver receita, inclusive se você revender o produto. Os [termos da licença](https://nativeupdate.com/white-label/license-terms) trazem essa condição.
 
 ## Podemos usar nossos servidores?
 
@@ -40,8 +40,8 @@ Ainda não. O aplicativo Android do painel não está no Google Play e não é o
 
 ## Como é feito o pagamento?
 
-Por transferência bancária via Wise, a partir da nossa página de pagamento, pelo valor exato da [página de preços](https://nativeupdate.aoneahsan.com/white-label/pricing). Confirmamos a transferência e enviamos a chave da licença por email.
+Por transferência bancária via Wise, a partir da nossa página de pagamento, pelo valor exato da [página de preços](https://nativeupdate.com/white-label/pricing). Confirmamos a transferência e enviamos a chave da licença por email.
 
 ## Vocês podem adaptar o produto para nós?
 
-Sim. [Trabalho personalizado](https://nativeupdate.aoneahsan.com/white-label/custom-work) tem orçamento separado.
+Sim. [Trabalho personalizado](https://nativeupdate.com/white-label/custom-work) tem orçamento separado.

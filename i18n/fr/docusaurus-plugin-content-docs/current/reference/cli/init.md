@@ -33,7 +33,7 @@ La commande demande toujours les quatre valeurs suivantes. Elle ne propose pas e
 | Question | Type | Validation ou valeur initiale | Utilisation |
 |---|---|---|---|
 | **ID de l’application** | texte | Obligatoire, non vide | Utilisez l’UUID `app_id` attribué par le tableau de bord hébergé, par exemple `550e8400-e29b-41d4-a716-446655440000`. Il devient `config.appId`. La CLI vérifie seulement qu’il n’est pas vide. |
-| **URL du serveur** | texte | `https://nativeupdatebe.aoneahsan.com/api` | Devient `config.serverUrl` ; utilisez votre propre serveur HTTPS si vous l’hébergez. |
+| **URL du serveur** | texte | `https://api.nativeupdate.com/api` | Devient `config.serverUrl` ; utilisez votre propre serveur HTTPS si vous l’hébergez. |
 | **Clé API de l’application** | texte | Obligatoire, non vide | Devient `config.apiKey` ; copiez-la depuis le tableau de bord et restreignez-la à votre client. |
 | **Canal par défaut** | choix | `production`, `staging`, `development` | Devient `config.channel`. |
 
@@ -70,7 +70,7 @@ Voici la forme de `native-update.config.js`, avec les valeurs fournies lors des 
 ```js
 export default {
   appId: '550e8400-e29b-41d4-a716-446655440000',
-  serverUrl: 'https://nativeupdatebe.aoneahsan.com/api',
+  serverUrl: 'https://api.nativeupdate.com/api',
   apiKey: 'nu_app_example',
   channel: 'production',
 

@@ -38,7 +38,7 @@ Microsoft закрыла App Center 31 марта 2025 года. Если вы �
 
 Выберите вариант из [обзора серверов](/backend/overview):
 
-- Облачная служба [nativeupdate.aoneahsan.com](https://nativeupdate.aoneahsan.com) ближе всего к CodePush как службе: собственный сервер не нужен, доступны бесплатный и платные тарифы.
+- Облачная служба [nativeupdate.com](https://nativeupdate.com) ближе всего к CodePush как службе: собственный сервер не нужен, доступны бесплатный и платные тарифы.
 - Собственный сервер по [контракту API](/backend/api-contract), если важен полный контроль над данными.
 - Пример Express в `example-apps/node-express/`, если нужен минимальный контракт для тестовой среды.
 

@@ -10,7 +10,7 @@ last_update:
 
 # Qué incluye la licencia de marca blanca
 
-La licencia cubre los grupos que elija en la [página de precios](https://nativeupdate.aoneahsan.com/white-label/pricing). Actualmente hay dos.
+La licencia cubre los grupos que elija en la [página de precios](https://nativeupdate.com/white-label/pricing). Actualmente hay dos.
 
 ## Panel y servidor de actualizaciones
 
@@ -52,6 +52,6 @@ Las actualizaciones OTA pueden cambiar la capa web; los cambios de código nativ
 
 ## Qué queda fuera
 
-- El código fuente. Solo se entrega con la [compra del código](https://nativeupdate.aoneahsan.com/white-label/buyout).
-- Los cambios exclusivos para usted. Son [trabajo a medida](https://nativeupdate.aoneahsan.com/white-label/custom-work) y se presupuestan aparte.
+- El código fuente. Solo se entrega con la [compra del código](https://nativeupdate.com/white-label/buyout).
+- Los cambios exclusivos para usted. Son [trabajo a medida](https://nativeupdate.com/white-label/custom-work) y se presupuestan aparte.
 - Los costes que usted elija, como su dominio o los servicios de pago que añada.

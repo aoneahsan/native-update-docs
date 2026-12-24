@@ -10,14 +10,14 @@ last_update:
 
 # نقاط الاتصال
 
-عنوان الأساس: `https://nativeupdatebe.aoneahsan.com/api/public/v1`.
+عنوان الأساس: `https://api.nativeupdate.com/api/public/v1`.
 ترويسة المصادقة لكل طلب: `Authorization: Bearer nu_pat_…`.
 
 تفترض الأمثلة ما يلي:
 
 ```bash
 export NATIVE_UPDATE_TOKEN=nu_pat_…
-export NU=https://nativeupdatebe.aoneahsan.com/api/public/v1
+export NU=https://api.nativeupdate.com/api/public/v1
 ```
 
 تقبل `{app}` المعرّف الرقمي **أو** قيمة `app_id` التي تنشئها Native Update عند إنشاء التطبيق، مثل `07a6b603-fefc-4d0d-941e-8989a59ca780`. استخدم `app_id` في CI؛ فهو ثابت طوال عمر التطبيق. يحصل التطبيق الجديد على قيمة جديدة. أما الصيغة `com.example.app` فهي `bundle_id` الأصلي للتطبيق.
@@ -205,7 +205,7 @@ curl -X POST \
 ```json
 { "data": {
   "job_id": "01hq2xk8vt9r3m4n5p6q7s8t9v",
-  "status_url": "https://nativeupdatebe.aoneahsan.com/api/public/v1/jobs/01hq2xk8…",
+  "status_url": "https://api.nativeupdate.com/api/public/v1/jobs/01hq2xk8…",
   "build": { "id": 42, "version": "1.2.0", "status": "processing" }
 } }
 ```
@@ -519,7 +519,7 @@ curl -H "Authorization: Bearer $NATIVE_UPDATE_TOKEN" $NU/jobs/01hq2xk8…
   "attempts": 1,
   "result": { "build_id": 42, "version": "1.2.0", "channel": "production" },
   "error": null,
-  "status_url": "https://nativeupdatebe.aoneahsan.com/api/public/v1/jobs/01hq2xk8…",
+  "status_url": "https://api.nativeupdate.com/api/public/v1/jobs/01hq2xk8…",
   "queued_at": "2026-07-16T09:00:00+00:00",
   "finished_at": "2026-07-16T09:00:12+00:00"
 } }

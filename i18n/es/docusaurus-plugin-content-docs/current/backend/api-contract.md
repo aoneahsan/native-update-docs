@@ -18,7 +18,7 @@ Su **aplicación** usa estas rutas con una clave API de aplicación (`nu_app_…
 
 ## Convenciones
 
-Use HTTPS para el servidor y las descargas. El SDK rechaza URL HTTP; el servidor local de inspección de la CLI no es un backend v5 para dispositivos. Las rutas de dispositivo se añaden a `serverUrl` de `NativeUpdate.initialize()`. En el servicio alojado use `https://nativeupdatebe.aoneahsan.com/api`; un servidor propio puede usar un origen sin `/api`.
+Use HTTPS para el servidor y las descargas. El SDK rechaza URL HTTP; el servidor local de inspección de la CLI no es un backend v5 para dispositivos. Las rutas de dispositivo se añaden a `serverUrl` de `NativeUpdate.initialize()`. En el servicio alojado use `https://api.nativeupdate.com/api`; un servidor propio puede usar un origen sin `/api`.
 
 Devuelva `200 OK` aunque no haya actualización: `available` distingue ese caso de un fallo. Reserve `4xx` y `5xx` para errores. En campos opcionales de caducidad use ISO 8601 con zona horaria.
 

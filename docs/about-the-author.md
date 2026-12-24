@@ -21,12 +21,12 @@ The Native Update team builds and maintains the service, SDKs and this documenta
 
 | Need | Where |
 |---|---|
-| A question, a bug or a gap in these docs | [Contact page](https://nativeupdate.aoneahsan.com/contact) |
-| Plans and pricing | [nativeupdate.aoneahsan.com](https://nativeupdate.aoneahsan.com) |
+| A question, a bug or a gap in these docs | [Contact page](https://nativeupdate.com/contact) |
+| Plans and pricing | [nativeupdate.com](https://nativeupdate.com) |
 | The package | [npmjs.com/package/native-update](https://www.npmjs.com/package/native-update) |
 
 ## License
 
-From version 4.1.2, the `native-update` package ships under the proprietary Native Update License, included in the package as `LICENSE`. You may install it and use it, without charge, inside the apps you build, to receive updates from the Native Update service or from your own server that implements the [documented update contract](/backend/api-contract). Versions published before 4.1.2 keep the license they were published with. Use of the hosted service, dashboard, API and CLI is governed by the [Terms of Service](https://nativeupdate.aoneahsan.com/terms).
+From version 4.1.2, the `native-update` package ships under the proprietary Native Update License, included in the package as `LICENSE`. You may install it and use it, without charge, inside the apps you build, to receive updates from the Native Update service or from your own server that implements the [documented update contract](/backend/api-contract). Versions published before 4.1.2 keep the license they were published with. Use of the hosted service, dashboard, API and CLI is governed by the [Terms of Service](https://nativeupdate.com/terms).
 
 Native Update is not open source. The product source is private; this documentation site is the public reference.

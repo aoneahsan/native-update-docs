@@ -12,7 +12,7 @@ last_update:
 
 ## ライセンスにソースコードは含まれますか？
 
-含まれません。ライセンスでは、当社がお客様の名前でNative Updateを運用します。コードの所有が移るのは[買い取り](https://nativeupdate.aoneahsan.com/white-label/buyout)の場合だけです。
+含まれません。ライセンスでは、当社がお客様の名前でNative Updateを運用します。コードの所有が移るのは[買い取り](https://nativeupdate.com/white-label/buyout)の場合だけです。
 
 ## 買い取りでは何が引き渡されますか？
 
@@ -20,7 +20,7 @@ Native Updateを構成するすべてのリポジトリのソースコードで�
 
 ## 買い取り後にも支払いはありますか？
 
-はい。Native Updateから得る総収益の7%をロイヤルティとしてお支払いいただきます。徴収した売上税やVATは対象外です。収益がある間は四半期ごとに収益報告書とともに支払い、製品を転売した後も義務は続きます。[ライセンス条件](https://nativeupdate.aoneahsan.com/white-label/license-terms)にも同じ内容を記載しています。
+はい。Native Updateから得る総収益の7%をロイヤルティとしてお支払いいただきます。徴収した売上税やVATは対象外です。収益がある間は四半期ごとに収益報告書とともに支払い、製品を転売した後も義務は続きます。[ライセンス条件](https://nativeupdate.com/white-label/license-terms)にも同じ内容を記載しています。
 
 ## 自社のサーバーで運用できますか？
 
@@ -40,8 +40,8 @@ Native Updateを構成するすべてのリポジトリのソースコードで�
 
 ## 支払い方法は？
 
-[料金ページ](https://nativeupdate.aoneahsan.com/white-label/pricing)で示された正確な合計額を、当社の支払いページからWiseの銀行振込でお支払いください。着金を確認し、ライセンスキーをメールでお送りします。
+[料金ページ](https://nativeupdate.com/white-label/pricing)で示された正確な合計額を、当社の支払いページからWiseの銀行振込でお支払いください。着金を確認し、ライセンスキーをメールでお送りします。
 
 ## 個別の変更を依頼できますか？
 
-はい。[個別開発](https://nativeupdate.aoneahsan.com/white-label/custom-work)として別途お見積もりします。
+はい。[個別開発](https://nativeupdate.com/white-label/custom-work)として別途お見積もりします。

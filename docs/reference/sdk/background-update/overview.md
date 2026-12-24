@@ -125,5 +125,5 @@ Not via this API. The plugin's background task is single-purpose: check for upda
 ---
 
 <div className="nu-author-card">
-Reference pages by the Native Update team. Source of truth: <code>src/definitions.ts</code> in the plugin repo. Spot a discrepancy? <a href="https://nativeupdate.aoneahsan.com/contact">Tell us</a>.
+Reference pages by the Native Update team. Source of truth: <code>src/definitions.ts</code> in the plugin repo. Spot a discrepancy? <a href="https://nativeupdate.com/contact">Tell us</a>.
 </div>

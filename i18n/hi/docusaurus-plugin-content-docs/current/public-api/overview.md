@@ -12,7 +12,7 @@ last_update:
 
 डैशबोर्ड के हर काम का HTTP API भी है: ऐप बनाना और कॉन्फ़िगर करना, API कुंजियाँ बनाना और बदलना, हस्ताक्षर कुंजी सँभालना, बंडल अपलोड और प्रकाशित करना, चैनलों में आगे बढ़ाना, रोलआउट बदलना और कीस्टोर बैकअप लेना। CI, स्क्रिप्ट या AI एजेंट से ऐप का पूरा जीवनचक्र चलाया जा सकता है।
 
-**मूल URL:** `https://nativeupdatebe.aoneahsan.com/api/public/v1`
+**मूल URL:** `https://api.nativeupdate.com/api/public/v1`
 
 ## एक्सेस टोकन और ऐप API कुंजियाँ
 
@@ -54,7 +54,7 @@ last_update:
 
 ```bash
 curl -H "Authorization: Bearer $NATIVE_UPDATE_TOKEN" \
-  https://nativeupdatebe.aoneahsan.com/api/public/v1/token
+  https://api.nativeupdate.com/api/public/v1/token
 ```
 
 स्पष्ट सीमित टोकन से नया ऐप बनाएँ तो वह ऐप उस टोकन से **अपने आप जुड़ता** है। उसे बनाने वाला टोकन डैशबोर्ड में अनुमति देने गए बिना तुरंत सँभाल सकता है।
@@ -105,6 +105,6 @@ curl -H "Authorization: Bearer $NATIVE_UPDATE_TOKEN" \
 
 - [एंडपॉइंट](/public-api/endpoints) — हर रूट और curl उदाहरण।
 - [कतार वाले जॉब](/public-api/async-jobs) — अपलोड 202 क्यों देता है और जॉब पूरा होने की खबर कैसे मिलती है।
-- [OpenAPI विवरण](https://nativeupdate-docs.aoneahsan.com/openapi/public-api.json) — मशीन द्वारा पढ़ा जा सकता है; बैकएंड अपने रूट से बना दस्तावेज़ [`openapi.json`](https://nativeupdatebe.aoneahsan.com/api/public/v1/openapi.json) पर भी देता है।
+- [OpenAPI विवरण](https://docs.nativeupdate.com/openapi/public-api.json) — मशीन द्वारा पढ़ा जा सकता है; बैकएंड अपने रूट से बना दस्तावेज़ [`openapi.json`](https://api.nativeupdate.com/api/public/v1/openapi.json) पर भी देता है।
 - [Developers](/developers) — एक्सेस टोकन, MCP से AI ऐप, वेबहुक और दो-चरण वाला साइन-इन।
 - [AI एकीकरण गाइड](/ai-integration) — कोडिंग एजेंटों के लिए छोटा संदर्भ।

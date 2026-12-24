@@ -7,8 +7,8 @@ import { MAX_TITLE } from '../src/data/seo-title.ts';
  * The SEO contract, read from the pages `docusaurus build` wrote: `yarn build` ends with it and fails on the first run
  * that breaks it. It opens what a crawler would: each language's sitemap, then every page the sitemap lists.
  */
-const HOST = 'https://nativeupdate-docs.aoneahsan.com';
-const PRODUCT = 'https://nativeupdate.aoneahsan.com';
+const HOST = 'https://docs.nativeupdate.com';
+const PRODUCT = 'https://nativeupdate.com';
 const PROJECT_PAGE = 'https://aoneahsan.com/projects/com.aoneahsan.nativeupdate';
 const ENTITIES = ['https://aoneahsan.com/#person', 'https://zaions.com/#organization', `${PRODUCT}/#software`];
 /** The fewest words the home page serves, and the fewest other pages whose served HTML must link a doc. */

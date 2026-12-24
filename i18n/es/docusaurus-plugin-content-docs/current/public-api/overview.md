@@ -12,7 +12,7 @@ last_update:
 
 Todo lo que hace desde el panel —crear y configurar aplicaciones, emitir y renovar claves de API, administrar una clave de firma, subir y publicar paquetes, promoverlos entre canales, ajustar una distribución gradual y guardar copias de un almacén de claves— también está disponible mediante una API HTTP. Así puede gestionar todo el ciclo de vida de una aplicación desde CI, un script o un agente de IA.
 
-**URL base:** `https://nativeupdatebe.aoneahsan.com/api/public/v1`
+**URL base:** `https://api.nativeupdate.com/api/public/v1`
 
 ## Tokens de acceso y claves de API de aplicación
 
@@ -54,7 +54,7 @@ Cualquier recurso fuera de su alcance —una aplicación de otra persona, una ap
 
 ```bash
 curl -H "Authorization: Bearer $NATIVE_UPDATE_TOKEN" \
-  https://nativeupdatebe.aoneahsan.com/api/public/v1/token
+  https://api.nativeupdate.com/api/public/v1/token
 ```
 
 Cuando crea una aplicación con un token de alcance limitado, la aplicación se **añade automáticamente** a ese token. Puede administrarla enseguida sin cambiar permisos en el panel.
@@ -105,6 +105,6 @@ Al superar cualquiera de los límites, la API responde **429** con una cabecera 
 
 - [Endpoints](/public-api/endpoints): todas las rutas, con ejemplos de curl.
 - [Trabajos en cola](/public-api/async-jobs): por qué las cargas responden 202 y cómo saber cuándo termina el trabajo.
-- [Especificación OpenAPI](https://nativeupdate-docs.aoneahsan.com/openapi/public-api.json): versión legible por máquina. El backend también sirve el documento que genera a partir de sus propias rutas en [`openapi.json`](https://nativeupdatebe.aoneahsan.com/api/public/v1/openapi.json).
+- [Especificación OpenAPI](https://docs.nativeupdate.com/openapi/public-api.json): versión legible por máquina. El backend también sirve el documento que genera a partir de sus propias rutas en [`openapi.json`](https://api.nativeupdate.com/api/public/v1/openapi.json).
 - [Área para desarrolladores](/developers): tokens de acceso, aplicaciones de IA mediante MCP, webhooks y verificación en dos pasos.
 - [Guía de integración de IA](/ai-integration): referencia resumida para agentes de programación.

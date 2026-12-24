@@ -10,7 +10,7 @@ last_update:
 
 # White-label लाइसेंस में क्या मिलता है
 
-लाइसेंस में [मूल्य पन्ने](https://nativeupdate.aoneahsan.com/white-label/pricing) पर चुने गए भाग आते हैं। अभी दो भाग हैं।
+लाइसेंस में [मूल्य पन्ने](https://nativeupdate.com/white-label/pricing) पर चुने गए भाग आते हैं। अभी दो भाग हैं।
 
 ## डैशबोर्ड और अपडेट सर्वर {#dashboard-and-update-server}
 
@@ -52,6 +52,6 @@ Live update वेब परत बदलते हैं; मूल कोड �
 
 ## शामिल नहीं {#not-included}
 
-- स्रोत कोड; वह केवल [खरीद](https://nativeupdate.aoneahsan.com/white-label/buyout) में मिलता है।
-- केवल आपके लिए बदलाव; वे [विशेष काम](https://nativeupdate.aoneahsan.com/white-label/custom-work) हैं और उनका मूल्य अलग तय होता है।
+- स्रोत कोड; वह केवल [खरीद](https://nativeupdate.com/white-label/buyout) में मिलता है।
+- केवल आपके लिए बदलाव; वे [विशेष काम](https://nativeupdate.com/white-label/custom-work) हैं और उनका मूल्य अलग तय होता है।
 - आपके अपने चुने खर्च, जैसे डोमेन या जोड़ी गई सशुल्क सेवाएँ।

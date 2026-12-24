@@ -27,7 +27,7 @@ export NATIVE_UPDATE_TOKEN=nu_pat_…
 | الإعداد | متغير البيئة | الخيار | الافتراضي |
 |---|---|---|---|
 | الرمز | `NATIVE_UPDATE_TOKEN` | `-t, --token` | مطلوب |
-| الخادم | `NATIVE_UPDATE_SERVER` | `-s, --server` | `https://nativeupdatebe.aoneahsan.com` |
+| الخادم | `NATIVE_UPDATE_SERVER` | `-s, --server` | `https://api.nativeupdate.com` |
 
 اضبط `NATIVE_UPDATE_SERVER` فقط إذا كنت تشغّل خادمك الخاص.
 
@@ -99,7 +99,7 @@ npx native-update token info
 
 ```
 E2E CLI token
-  Server:      https://nativeupdatebe.aoneahsan.com
+  Server:      https://api.nativeupdate.com
   Permissions: manage
   Expires:     never
 

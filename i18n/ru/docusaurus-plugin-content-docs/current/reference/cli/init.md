@@ -33,7 +33,7 @@ npx native-update init [options]
 | Вопрос | Тип | Проверка и значение по умолчанию | Примечание |
 |---|---|---|---|
 | **ID приложения** | текст | Обязательная непустая строка | Укажите UUID `app_id`, выданный размещённой панелью, например `550e8400-e29b-41d4-a716-446655440000`. Значение записывается в `config.appId`; CLI проверяет только непустую строку. |
-| **URL сервера обновлений** | текст | По умолчанию `https://nativeupdatebe.aoneahsan.com/api` | Записывается в `config.serverUrl`. При собственном размещении используйте HTTPS-сервер. |
+| **URL сервера обновлений** | текст | По умолчанию `https://api.nativeupdate.com/api` | Записывается в `config.serverUrl`. При собственном размещении используйте HTTPS-сервер. |
 | **Ключ API приложения** | текст | Обязательная непустая строка | Записывается в `config.apiKey`. Скопируйте ключ из панели и ограничьте его своим клиентом. |
 | **Канал обновлений по умолчанию** | выбор | `production` / `staging` / `development` | Записывается в `config.channel`; устройство по умолчанию проверяет обновления в этом канале. |
 
@@ -70,7 +70,7 @@ npx native-update init --backend express --example
 ```js
 export default {
   appId: '550e8400-e29b-41d4-a716-446655440000',
-  serverUrl: 'https://nativeupdatebe.aoneahsan.com/api',
+  serverUrl: 'https://api.nativeupdate.com/api',
   apiKey: 'nu_app_example',
   channel: 'production',
 

@@ -81,7 +81,7 @@ stateDiagram-v2
 
 الحزمة npm مجانية للاستخدام في التطبيقات التي تبنيها وفق [ترخيص Native Update](/about). أما الخادم فيمكنك:
 
-- استخدام [خدمة Native Update المستضافة](https://nativeupdate.aoneahsan.com)، حيث تغطي الخطة المجانية التطبيقات الصغيرة وتفصّل صفحة الأسعار الخطط المدفوعة.
+- استخدام [خدمة Native Update المستضافة](https://nativeupdate.com)، حيث تغطي الخطة المجانية التطبيقات الصغيرة وتفصّل صفحة الأسعار الخطط المدفوعة.
 - تشغيل خادمك الخاص الذي يطبق [عقد API](/backend/api-contract).
 
 لا يرسل SDK بيانات قياس استخدام إلى جهة خارجية.
@@ -115,5 +115,5 @@ stateDiagram-v2
 ---
 
 <div className="nu-author-card">
-وثّق فريق Native Update هذه الصفحات اعتمادًا على <code>src/definitions.ts</code> في مستودع الإضافة. هل وجدت اختلافًا؟ <a href="https://nativeupdate.aoneahsan.com/contact">أخبرنا</a>.
+وثّق فريق Native Update هذه الصفحات اعتمادًا على <code>src/definitions.ts</code> في مستودع الإضافة. هل وجدت اختلافًا؟ <a href="https://nativeupdate.com/contact">أخبرنا</a>.
 </div>

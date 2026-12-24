@@ -14,7 +14,7 @@ import pluginVersion from '@site/plugin-version.json';
 import { ChoiceSections, HelpSections, SetupSections } from '@site/src/components/HomeGuide';
 import styles from './index.module.css';
 
-const SITE = 'https://nativeupdate.aoneahsan.com';
+const SITE = 'https://nativeupdate.com';
 
 /** This page's numbers and its date, written for this language at build (plugins/home-figures.ts). */
 function useFigures(): HomeFigures {
@@ -245,7 +245,7 @@ function AuthorStrip(): ReactNode {
         <p>
           <Translate id="home.builtBy">Built and maintained by the Native Update team —</Translate>{' '}
           <Link to="/about"><Translate id="home.about">About Native Update</Translate></Link> ·{' '}
-          <Link href="https://nativeupdate.aoneahsan.com/contact"><Translate id="home.contact">Contact</Translate></Link> ·{' '}
+          <Link href="https://nativeupdate.com/contact"><Translate id="home.contact">Contact</Translate></Link> ·{' '}
           <Link href="https://www.npmjs.com/package/native-update">npm</Link>
         </p>
       </div>

@@ -62,7 +62,7 @@ void bootUpdates();
 Llame a `initialize()` una sola vez al iniciar la aplicación. Después, la configuración queda bloqueada. Si necesita otros valores, llame a `reset()` antes de inicializar de nuevo.
 
 :::tip ¿Aún no tiene servidor?
-Para el [servicio alojado de Native Update](https://nativeupdate.aoneahsan.com), establece `serverUrl` en `https://nativeupdatebe.aoneahsan.com/api`. El SDK añade `/v1/updates/check`. Para un backend propio, usa su URL HTTPS de API. `setUpdateUrl()` está obsoleto y no hace nada: elige el servidor durante la inicialización.
+Para el [servicio alojado de Native Update](https://nativeupdate.com), establece `serverUrl` en `https://api.nativeupdate.com/api`. El SDK añade `/v1/updates/check`. Para un backend propio, usa su URL HTTPS de API. `setUpdateUrl()` está obsoleto y no hace nada: elige el servidor durante la inicialización.
 :::
 
 ## Paso 2: confirme que la aplicación arrancó (unos 30 segundos)
@@ -196,5 +196,5 @@ Para verlo todo en marcha, ejecute los [proyectos de ejemplo](https://github.com
 ---
 
 <div className="nu-author-card">
-Creado y mantenido por el equipo de Native Update. ¿Tiene alguna pregunta? <a href="https://nativeupdate.aoneahsan.com/contact">Escríbenos</a>.
+Creado y mantenido por el equipo de Native Update. ¿Tiene alguna pregunta? <a href="https://nativeupdate.com/contact">Escríbenos</a>.
 </div>

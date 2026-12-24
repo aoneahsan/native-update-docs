@@ -56,7 +56,7 @@ appId: '550e8400-e29b-41d4-a716-446655440000'
 `string`, обязателен для Live Update. HTTPS-адрес сервера; обычный HTTP отклоняется при запуске даже в разработке. Завершающий `/` необязателен. Плагин сам добавляет `/v1/updates/check`.
 
 ```typescript
-serverUrl: 'https://nativeupdatebe.aoneahsan.com/api'
+serverUrl: 'https://api.nativeupdate.com/api'
 ```
 
 ### `apiKey`

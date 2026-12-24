@@ -23,7 +23,7 @@ Deux formules sont proposées :
 | Redevance | Aucune | 7 % de son chiffre d’affaires brut, versés chaque trimestre tant qu’il génère des revenus |
 | Modifications propres à votre activité | Travail sur mesure, facturé sur devis | Travail sur mesure, facturé sur devis |
 
-Les prix, la remise pour plusieurs groupes de plateformes et les renouvellements figurent sur la [page des tarifs de la marque blanche](https://nativeupdate.aoneahsan.com/white-label/pricing). Cette page les lit directement depuis notre service de licences ; elle reste donc la référence à jour. Nous ne les recopions pas ici.
+Les prix, la remise pour plusieurs groupes de plateformes et les renouvellements figurent sur la [page des tarifs de la marque blanche](https://nativeupdate.com/white-label/pricing). Cette page les lit directement depuis notre service de licences ; elle reste donc la référence à jour. Nous ne les recopions pas ici.
 
 ## Dans cette rubrique
 
@@ -33,4 +33,4 @@ Les prix, la remise pour plusieurs groupes de plateformes et les renouvellements
 - [Vérification de la licence](./verify.md) : le fichier servi par chaque déploiement et sa vérification.
 - [Questions fréquentes](./faq.md) : code source, hébergement, exclusivité et paiement.
 
-L’accord complet figure dans les [Conditions d’utilisation](https://nativeupdate.aoneahsan.com/terms#white-label). La [page des conditions de licence](https://nativeupdate.aoneahsan.com/white-label/license-terms) en donne une version courte.
+L’accord complet figure dans les [Conditions d’utilisation](https://nativeupdate.com/terms#white-label). La [page des conditions de licence](https://nativeupdate.com/white-label/license-terms) en donne une version courte.

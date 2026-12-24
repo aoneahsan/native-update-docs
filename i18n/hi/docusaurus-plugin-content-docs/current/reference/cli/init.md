@@ -33,7 +33,7 @@ npx native-update init [options]
 | सवाल | प्रकार | जाँच या डिफ़ॉल्ट | कहाँ जाता है |
 |---|---|---|---|
 | **App ID** | टेक्स्ट | खाली नहीं | डैशबोर्ड का `app_id` UUID दें, जैसे `550e8400-e29b-41d4-a716-446655440000`। यह `config.appId` बनता है। CLI केवल गैर-खाली होना देखता है; गलत ID अपडेट जाँच पर पकड़ी जाएगी। यह Capacitor की नेटिव ऐप ID से अलग है। |
-| **Update server URL** | टेक्स्ट | `https://nativeupdatebe.aoneahsan.com/api` | `config.serverUrl`। अपना सर्वर हो तो उसका HTTPS API URL दें। |
+| **Update server URL** | टेक्स्ट | `https://api.nativeupdate.com/api` | `config.serverUrl`। अपना सर्वर हो तो उसका HTTPS API URL दें। |
 | **App API key** | टेक्स्ट | खाली नहीं | `config.apiKey`। डैशबोर्ड की ऐप कुंजी लें और उसे अपने क्लाइंट तक सीमित करें। |
 | **Default update channel** | चयन | `production`, `staging`, `development` | `config.channel`। डिवाइस डिफ़ॉल्ट रूप से इसी चैनल को जाँचेगा। |
 
@@ -68,7 +68,7 @@ npx native-update init --backend express --example
 ```js
 export default {
   appId: '550e8400-e29b-41d4-a716-446655440000',
-  serverUrl: 'https://nativeupdatebe.aoneahsan.com/api',
+  serverUrl: 'https://api.nativeupdate.com/api',
   apiKey: 'nu_app_example',
   channel: 'production',
 

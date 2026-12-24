@@ -38,7 +38,7 @@ CodePush मुख्यतः एनालिटिक्स या staging dep
 
 `native-update` बैकएंड चुनें; अनुबंध के लिए [बैकएंड परिचय](/backend/overview) देखें।
 
-[nativeupdate.aoneahsan.com](https://nativeupdate.aoneahsan.com) की होस्टेड सेवा CodePush-as-a-service के सबसे करीब है। मुफ़्त और सशुल्क प्लान हैं; आपको सर्वर नहीं चलाना होता।
+[nativeupdate.com](https://nativeupdate.com) की होस्टेड सेवा CodePush-as-a-service के सबसे करीब है। मुफ़्त और सशुल्क प्लान हैं; आपको सर्वर नहीं चलाना होता।
 
 अपने डेटा पर पूरा नियंत्रण चाहिए तो [API अनुबंध](/backend/api-contract) लागू करने वाला अपना सर्वर चलाएँ।
 

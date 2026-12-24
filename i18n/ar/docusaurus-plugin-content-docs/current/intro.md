@@ -32,7 +32,7 @@ last_update:
 - **فرق تطبيقات Capacitor** التي تريد تحديثات OTA شبيهة بـCodePush على Capacitor 9 دون الاعتماد على AppCenter الذي أوقفت Microsoft تطويره.
 - **تطبيقات Capacitor المبنية بـReact أو Vue أو Angular أو JavaScript مباشرةً**؛ لا يرتبط SDK بإطار واجهة محدد، بينما الأمثلة خاصة بأطر معينة.
 - **فرق تريد تشغيل خادم تحديثات خاص**؛ عقد HTTP موثّق بالكامل، ويكتب CLI خادم Express صغيرًا يلبّي هذا العقد.
-- **فرق تفضّل خدمة مستضافة**؛ يتصل SDK نفسه بـ[خدمة Native Update](https://nativeupdate.aoneahsan.com) بعد تغيير تهيئة واحدة.
+- **فرق تفضّل خدمة مستضافة**؛ يتصل SDK نفسه بـ[خدمة Native Update](https://nativeupdate.com) بعد تغيير تهيئة واحدة.
 
 ## ما حدودها؟
 
@@ -79,7 +79,7 @@ flowchart LR
 
 ### ما التكلفة؟
 
-يمكن تثبيت حزمة npm واستخدامها دون مقابل في تطبيقاتك بموجب ترخيص Native Update. تتوفر للخدمة المستضافة على [nativeupdate.aoneahsan.com](https://nativeupdate.aoneahsan.com) خطة Free وخطط مدفوعة مذكورة في صفحة الأسعار. ويمكنك توجيه الإضافة إلى خادمك الذي يطبّق العقد الموثّق؛ فالانتقال تغيير واحد في التهيئة.
+يمكن تثبيت حزمة npm واستخدامها دون مقابل في تطبيقاتك بموجب ترخيص Native Update. تتوفر للخدمة المستضافة على [nativeupdate.com](https://nativeupdate.com) خطة Free وخطط مدفوعة مذكورة في صفحة الأسعار. ويمكنك توجيه الإضافة إلى خادمك الذي يطبّق العقد الموثّق؛ فالانتقال تغيير واحد في التهيئة.
 
 ### هل توافق Apple أو Google على التطبيقات التي تستخدمها؟
 
@@ -102,5 +102,5 @@ Native Update منتج برمجي مستضاف وليس مفتوح المصدر.
 <div className="nu-author-card">
 <strong>عن Native Update</strong>
 
-يطوّر فريق Native Update المنتج وهذا التوثيق ويصونهما. لديك سؤال أو وجدت نقصًا هنا؟ تواصل معنا عبر <a href="https://nativeupdate.aoneahsan.com/contact">صفحة الاتصال</a>.
+يطوّر فريق Native Update المنتج وهذا التوثيق ويصونهما. لديك سؤال أو وجدت نقصًا هنا؟ تواصل معنا عبر <a href="https://nativeupdate.com/contact">صفحة الاتصال</a>.
 </div>

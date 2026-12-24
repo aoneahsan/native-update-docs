@@ -35,9 +35,9 @@ last_update:
 
 ### 方案 A — 托管 Native Update 服务
 
-前往 [nativeupdate.aoneahsan.com](https://nativeupdate.aoneahsan.com)注册并创建应用，将生成的 API 密钥填入 `native-update.config.js`，然后通过控制台或 CLI 上传更新包。您无需运维服务器；方案详见该网站的价格页。对于希望尽快启用 OTA、又不想自行维护后端的团队，这是最直接的路径。
+前往 [nativeupdate.com](https://nativeupdate.com)注册并创建应用，将生成的 API 密钥填入 `native-update.config.js`，然后通过控制台或 CLI 上传更新包。您无需运维服务器；方案详见该网站的价格页。对于希望尽快启用 OTA、又不想自行维护后端的团队，这是最直接的路径。
 
-托管服务提供控制台、签名下载、分析数据、签名密钥轮换、灰度比例、Google 控制台登录、基于角色的访问和审计日志。Native Update 团队运营服务、数据库和更新包存储。托管 API 地址为 `https://nativeupdatebe.aoneahsan.com`。
+托管服务提供控制台、签名下载、分析数据、签名密钥轮换、灰度比例、Google 控制台登录、基于角色的访问和审计日志。Native Update 团队运营服务、数据库和更新包存储。托管 API 地址为 `https://api.nativeupdate.com`。
 
 ### 方案 B — 实现契约的自有服务器
 

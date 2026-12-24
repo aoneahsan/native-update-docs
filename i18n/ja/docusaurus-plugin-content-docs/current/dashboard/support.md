@@ -10,12 +10,12 @@ last_update:
 
 # Native Updateのサポーターライセンス
 
-Native Updateのおかげでストア審査を一度でも省けたなら、[nativeupdate.aoneahsan.com/support](https://nativeupdate.aoneahsan.com/support)でサポーターライセンスを購入できます。
+Native Updateのおかげでストア審査を一度でも省けたなら、[nativeupdate.com/support](https://nativeupdate.com/support)でサポーターライセンスを購入できます。
 
 - **1回限り、または毎月。** どちらかを選べます。
 - **金額を選べます。** 提示された金額を使うか、$1以上で自由に指定できます。
 - **アカウント不要。** ログインの有無にかかわらず購入できます。
-- **ライセンスキー付き。** お支払い後にPolarからメールでキーが届きます。ライセンスを購入してもプランは変わりません。プランは[料金ページ](https://nativeupdate.aoneahsan.com/pricing)で確認できます。
+- **ライセンスキー付き。** お支払い後にPolarからメールでキーが届きます。ライセンスを購入してもプランは変わりません。プランは[料金ページ](https://nativeupdate.com/pricing)で確認できます。
 
 Polarが決済を処理し、ライセンスキーを発行します。選んだ金額でPolarの決済ページが開きます。お支払い前に金額を変えることもできます。
 

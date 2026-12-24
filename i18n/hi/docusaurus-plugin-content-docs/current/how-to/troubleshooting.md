@@ -30,7 +30,7 @@ last_update:
    ```bash
    curl -H "X-API-Key: nu_app_…" -H "X-Device-ID: test" \
         -H "X-Current-Version: 1.0.0" -H "X-Platform: android" \
-        "https://nativeupdatebe.aoneahsan.com/api/v1/updates/check?channel=production"
+        "https://api.nativeupdate.com/api/v1/updates/check?channel=production"
    ```
 
    यहाँ `{"available": false}` मिले तो उस चैनल पर बैकएंड के पास नया बंडल नहीं है। अपलोड ठीक करें, ऐप नहीं।
@@ -107,7 +107,7 @@ last_update:
 ```typescript
 await NativeUpdate.initialize({
   appId: '550e8400-e29b-41d4-a716-446655440000',
-  serverUrl: 'https://nativeupdatebe.aoneahsan.com/api',
+  serverUrl: 'https://api.nativeupdate.com/api',
   apiKey: 'nu_app_…',
   publicKey: '<your public key PEM>',
   requireSignature: true,
@@ -132,4 +132,4 @@ console.log('security info:', await NativeUpdate.getSecurityInfo());
 
 ## अब भी समस्या है?
 
-प्लगइन संस्करण, प्लेटफ़ॉर्म और OS संस्करण, `sync()` परिणाम स्थिति तथा `updateStateChanged` इवेंट इकट्ठे करके [संपर्क पेज](https://nativeupdate.aoneahsan.com/contact) से भेजें।
+प्लगइन संस्करण, प्लेटफ़ॉर्म और OS संस्करण, `sync()` परिणाम स्थिति तथा `updateStateChanged` इवेंट इकट्ठे करके [संपर्क पेज](https://nativeupdate.com/contact) से भेजें।

@@ -367,7 +367,7 @@ Le comportement ESM n’a pas changé.
 
 ### Ajouté
 
-- **Cycle de vie complet des applications par l’API publique de gestion.** `/api/public/v1` crée, modifie et supprime les applications ; gère les clés API (liste, création, rotation, affichage, restrictions, révocation, retrait, suppression), la clé de signature (clé publique et empreinte, création, rotation) et une sauvegarde privée de keystore ZIP de 10 Mo maximum. La clé privée de signature ne quitte pas le serveur et le ZIP n’est renvoyé qu’en flux API. CI ou un agent peut gérer l’application sans tableau de bord. Spécification [OpenAPI](https://nativeupdate-docs.aoneahsan.com/openapi/public-api.json) v1.1.0 ; miroir Markdown brut sous `/raw/*.md` et manifeste `/raw/manifest.json`.
+- **Cycle de vie complet des applications par l’API publique de gestion.** `/api/public/v1` crée, modifie et supprime les applications ; gère les clés API (liste, création, rotation, affichage, restrictions, révocation, retrait, suppression), la clé de signature (clé publique et empreinte, création, rotation) et une sauvegarde privée de keystore ZIP de 10 Mo maximum. La clé privée de signature ne quitte pas le serveur et le ZIP n’est renvoyé qu’en flux API. CI ou un agent peut gérer l’application sans tableau de bord. Spécification [OpenAPI](https://docs.nativeupdate.com/openapi/public-api.json) v1.1.0 ; miroir Markdown brut sous `/raw/*.md` et manifeste `/raw/manifest.json`.
 - **Portée `all_apps`** : un jeton couvre toutes les applications présentes et futures. Une création par jeton limité est automatiquement ajoutée à sa portée. `GET /token` expose `all_apps`.
 - **Deux permissions de suppression facultatives** : `apps.delete` et `keys.delete`, en plus de `builds.delete`, désactivées par défaut. Sans permission correspondante, la réponse est `403 TOKEN_PERMISSION_DENIED`. Les jetons d’accès restent gérés dans le tableau de bord uniquement.
 - **Commandes de version** : `mandatory` à l’envoi ou à l’édition ; protection `BUILD_NOT_READY` contre une activation avant la fin du traitement ; suspension ou reprise par `enabled`, avec pourcentage de diffusion et `0` pour arrêter.
@@ -391,7 +391,7 @@ Le comportement ESM n’a pas changé.
 
 ### Ajouté
 
-- **API publique de gestion.** Applications et versions se gèrent par HTTP sur `https://nativeupdatebe.aoneahsan.com/api/public/v1` : lister, envoyer, publier, promouvoir entre canaux, ajuster un déploiement et supprimer. [Spécification OpenAPI](https://nativeupdate-docs.aoneahsan.com/openapi/public-api.json).
+- **API publique de gestion.** Applications et versions se gèrent par HTTP sur `https://api.nativeupdate.com/api/public/v1` : lister, envoyer, publier, promouvoir entre canaux, ajuster un déploiement et supprimer. [Spécification OpenAPI](https://docs.nativeupdate.com/openapi/public-api.json).
 - **Jetons d’accès `nu_pat_…`**, créés dans **Access Tokens** du tableau de bord. Ils ne donnent accès qu’aux applications choisies ; une application hors portée renvoie 404 afin de ne pas révéler son existence. La permission implicite `manage` couvre lecture, envoi, publication, promotion et diffusion ; `builds.delete` est facultative et désactivée par défaut. Le jeton peut être recopié ou renouvelé depuis le tableau de bord ; l’ancien secret cesse immédiatement de fonctionner. Il est distinct des clés `nu_app_…` du plugin et ne doit pas être utilisé dans un navigateur. L’API publique de gestion n’envoie pas d’en-têtes CORS.
 - **Envois asynchrones** : `POST /apps/{app}/builds` renvoie 202 avec `job_id` et `status_url`. La version n’est visible par les appareils qu’à l’état `active`, après `GET /jobs/{jobId}` terminé. En cas d’échec, la tâche porte `error`, la version ne devient pas publique et le propriétaire reçoit un courriel.
 - **Commandes CLI** : `native-update deploy <webDirOrZip> --app <app> [--wait]` crée éventuellement un ZIP, l’envoie et attend la publication avec `--wait` ; un échec produit un code de sortie non nul. Ajout de `token info`, `apps list`, `builds list|promote|rollout|status|delete` et `jobs status`. `NATIVE_UPDATE_TOKEN` est recommandé ; `--token` peut apparaître dans les journaux. `NATIVE_UPDATE_SERVER` vise les serveurs personnels.
@@ -447,9 +447,9 @@ Le comportement ESM n’a pas changé.
 
 ### Modifié
 
-- La règle `serverUrl` est documentée partout : `https://nativeupdatebe.aoneahsan.com/api`, auquel le plugin ajoute `/v1/updates/check`. Les anciens exemples et hôtes ont été corrigés.
+- La règle `serverUrl` est documentée partout : `https://api.nativeupdate.com/api`, auquel le plugin ajoute `/v1/updates/check`. Les anciens exemples et hôtes ont été corrigés.
 - L’exemple node-express suit le contrat réel : `X-API-Key`, noms de champs, SHA-256 à l’envoi et comparaison semver.
-- La documentation principale a été transférée sur [nativeupdate-docs.aoneahsan.com](https://nativeupdate-docs.aoneahsan.com), alors publiée avec Docusaurus sur GitHub Pages ; les anciennes URL `nativeupdate.aoneahsan.com/docs/*` redirigent vers les pages équivalentes.
+- La documentation principale a été transférée sur [docs.nativeupdate.com](https://docs.nativeupdate.com), alors publiée avec Docusaurus sur GitHub Pages ; les anciennes URL `nativeupdate.com/docs/*` redirigent vers les pages équivalentes.
 - L’archive npm est passée de 321 à 134 fichiers : seules certaines pages publiques y figurent.
 - Les guides en double ont été retirés au profit du site. Les documents conservés utilisent la configuration `configure` imbriquée, `SyncResult.status`, `canRequestReview().canRequest`, les vrais événements et la bonne route de contrôle.
 - L’exemple React Capacitor a retiré des options inactives et le bloc Firebase `analytics` supprimé du SDK en v3.
@@ -500,13 +500,13 @@ Le comportement ESM n’a pas changé.
 
 ### Corrigé
 
-- Documentation alignée sur Laravel 13, PHPUnit et `nativeupdatebe.aoneahsan.com`.
+- Documentation alignée sur Laravel 13, PHPUnit et `api.nativeupdate.com`.
 
 ## [3.0.1] - 2026-05-11
 
 ### Ajouté
 
-- **Site public Docusaurus** initialement composé de 58 pages : références SDK et CLI, backend, plateformes, tutoriels, guides, concepts, démarrage et introduction. Dépôt voisin `native-update-docs/`, alors déployé sur Firebase Hosting à `docs.nativeupdate.aoneahsan.com`. Fichiers de découverte `robots.txt`, `llms.txt`, `llms-full.txt`, `humans.txt`, `.well-known/security.txt` et sitemaps, avec trois blocs JSON-LD par page.
+- **Site public Docusaurus** initialement composé de 58 pages : références SDK et CLI, backend, plateformes, tutoriels, guides, concepts, démarrage et introduction. Dépôt voisin `native-update-docs/`, alors déployé sur Firebase Hosting à `docs.nativeupdate.com`. Fichiers de découverte `robots.txt`, `llms.txt`, `llms-full.txt`, `humans.txt`, `.well-known/security.txt` et sitemaps, avec trois blocs JSON-LD par page.
 - **Liste de vérification de sécurité avant lancement** `docs/security/PRE-LAUNCH-PENTEST-CHECKLIST.md` en dix sections : dépendances, auth, CORS/CSRF, intégrité, fichiers, données, exploitation, plateformes et neuf attaques.
 - **`docs/PERFORMANCE.md` et `tools/bench/`** : microbenchmarks Vitest pour SHA-256 et RSA-SHA256, objectifs et procédure de diagnostic.
 - **Ancien workflow de bundle d’exemple** `.github/workflows/example-bundle.yml`, qui créait et signait un bundle à chaque GitHub Release et chaque semaine.

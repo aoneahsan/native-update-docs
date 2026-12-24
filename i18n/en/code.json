@@ -1018,7 +1018,7 @@
     "message": "The app id the dashboard issued for this app. It must belong to the same app as the API key, or the check returns nothing."
   },
   "home.config.serverUrl": {
-    "message": "The address of your update server. For the hosted service it is https://nativeupdatebe.aoneahsan.com/api, and the package adds /v1/updates/check itself. Choose it here: setUpdateUrl() is deprecated and does nothing."
+    "message": "The address of your update server. For the hosted service it is https://api.nativeupdate.com/api, and the package adds /v1/updates/check itself. Choose it here: setUpdateUrl() is deprecated and does nothing."
   },
   "home.config.apiKey": {
     "message": "The app’s API key from the dashboard. Devices send it with every check. It is a different thing from the access token the CLI uses to publish."

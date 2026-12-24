@@ -10,7 +10,7 @@ last_update:
 
 # وائٹ لیبل لائسنس کی تصدیق
 
-[تصدیق کے صفحے](https://nativeupdate.aoneahsan.com/verify-license) پر لائسنس کلید یا ڈومین درج کریں۔ ہماری لائسنسنگ سروس اس کی جانچ کرتی ہے۔
+[تصدیق کے صفحے](https://nativeupdate.com/verify-license) پر لائسنس کلید یا ڈومین درج کریں۔ ہماری لائسنسنگ سروس اس کی جانچ کرتی ہے۔
 
 ## لائسنس فائل
 
@@ -28,7 +28,7 @@ JSON میں لائسنس کی شناخت درج ہوتی ہے تاکہ ڈومی�
   "publicKey": "NATIVEUPDATE-WL-…",
   "client": "Your company",
   "domain": "updates.your-company.com",
-  "verifyUrl": "https://nativeupdate.aoneahsan.com/verify-license?key=NATIVEUPDATE-WL-…",
+  "verifyUrl": "https://nativeupdate.com/verify-license?key=NATIVEUPDATE-WL-…",
   "issuedAt": "…"
 }
 ```

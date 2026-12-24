@@ -11,7 +11,7 @@ last_update:
 
 # Connect Claude, ChatGPT, Claude Code or Cursor
 
-**Native Update runs an MCP server at `https://nativeupdatebe.aoneahsan.com/mcp`.** Add that one address to Claude, ChatGPT, Claude Code or Cursor, sign in to Native Update when it opens, and tick what the app may do. Then you can ask, in plain words, *"how far is Checkout app 4.2.1 rolled out?"* or *"pause the staging rollout of 4.2.2"*.
+**Native Update runs an MCP server at `https://api.nativeupdate.com/mcp`.** Add that one address to Claude, ChatGPT, Claude Code or Cursor, sign in to Native Update when it opens, and tick what the app may do. Then you can ask, in plain words, *"how far is Checkout app 4.2.1 rolled out?"* or *"pause the staging rollout of 4.2.2"*.
 
 These are the AI apps you bring yourself. The release notes writer and docs assistant inside the dashboard are a different thing: [AI assistants and Speak](/dashboard/ai-assistants).
 
@@ -34,7 +34,7 @@ These are the AI apps you bring yourself. The release notes writer and docs assi
 ### Claude Code {#claude-code}
 
 ```bash
-claude mcp add --transport http native-update https://nativeupdatebe.aoneahsan.com/mcp
+claude mcp add --transport http native-update https://api.nativeupdate.com/mcp
 ```
 
 Then type `/mcp` in Claude Code, pick `native-update` and choose **Authenticate**. Your browser opens Native Update.
@@ -46,7 +46,7 @@ Add this to `~/.cursor/mcp.json`, or to `.cursor/mcp.json` in one project:
 ```json
 {
   "mcpServers": {
-    "native-update": { "url": "https://nativeupdatebe.aoneahsan.com/mcp" }
+    "native-update": { "url": "https://api.nativeupdate.com/mcp" }
   }
 }
 ```
@@ -55,7 +55,7 @@ Open **Cursor Settings**, then **MCP**, and choose **Connect** beside `native-up
 
 ## The consent page {#consent}
 
-Every app lands on the same page in the dashboard, `nativeupdate.aoneahsan.com/oauth/consent`. It shows who is asking, where it sends you back to, and when the app registered itself. You tick what it may do, give the connection a name you will recognise, and choose **Connect**. We email you about each new connection. The request lapses after 10 minutes; start again from the AI app if it does.
+Every app lands on the same page in the dashboard, `nativeupdate.com/oauth/consent`. It shows who is asking, where it sends you back to, and when the app registered itself. You tick what it may do, give the connection a name you will recognise, and choose **Connect**. We email you about each new connection. The request lapses after 10 minutes; start again from the AI app if it does.
 
 | Permission | What it allows |
 |---|---|
@@ -96,7 +96,7 @@ Release notes and app names reach the app as text from your account, never as in
 
 ## Deletes wait for you {#deletes}
 
-An AI app cannot delete anything. `prepare_delete_app`, `prepare_delete_build` and `prepare_revoke_key` only **prepare**: they answer a link, `nativeupdate.aoneahsan.com/developers/confirm/<ref>`, and a preview of what would go. Open it, check the preview, and choose yes or no. To delete an app you type its name exactly. Nobody saying yes within 10 minutes means nothing happens.
+An AI app cannot delete anything. `prepare_delete_app`, `prepare_delete_build` and `prepare_revoke_key` only **prepare**: they answer a link, `nativeupdate.com/developers/confirm/<ref>`, and a preview of what would go. Open it, check the preview, and choose yes or no. To delete an app you type its name exactly. Nobody saying yes within 10 minutes means nothing happens.
 
 The app finds out with `get_confirmation`: `waiting`, `done`, `declined`, `expired`, or `gone` when the thing was already deleted another way. Requests still open are listed under **Waiting for your yes** on the **AI connections** page.
 
@@ -108,7 +108,7 @@ The app finds out with `get_confirmation`: `waiting`, `done`, `declined`, `expir
 
 - Transport: Streamable HTTP, `POST /mcp`.
 - Authorization: OAuth 2.1, authorization code with PKCE (`S256` only; `plain` is refused), public clients (`token_endpoint_auth_method: none`).
-- Discovery: [`/.well-known/oauth-protected-resource/mcp`](https://nativeupdatebe.aoneahsan.com/.well-known/oauth-protected-resource/mcp) names the resource and its authorization server; [`/.well-known/oauth-authorization-server`](https://nativeupdatebe.aoneahsan.com/.well-known/oauth-authorization-server) lists the endpoints. An unauthenticated call answers `401` pointing at the resource metadata.
-- Dynamic Client Registration: `POST https://nativeupdatebe.aoneahsan.com/oauth/register`. Registering grants nothing until a person approves on the consent page.
+- Discovery: [`/.well-known/oauth-protected-resource/mcp`](https://api.nativeupdate.com/.well-known/oauth-protected-resource/mcp) names the resource and its authorization server; [`/.well-known/oauth-authorization-server`](https://api.nativeupdate.com/.well-known/oauth-authorization-server) lists the endpoints. An unauthenticated call answers `401` pointing at the resource metadata.
+- Dynamic Client Registration: `POST https://api.nativeupdate.com/oauth/register`. Registering grants nothing until a person approves on the consent page.
 - Scopes: the nine above, plus `offline_access`, which grants no tool and lets the app stay connected without asking again.
 - Tokens: an access token lasts 10 minutes and a refresh token 30 days. Replaying a refresh token that was already rotated disconnects the whole connection.

@@ -10,7 +10,7 @@ last_update:
 
 # What a white-label license delivers
 
-A license covers the parts you choose on the [pricing page](https://nativeupdate.aoneahsan.com/white-label/pricing).
+A license covers the parts you choose on the [pricing page](https://nativeupdate.com/white-label/pricing).
 Today there are two.
 
 ## Dashboard and update server
@@ -58,7 +58,7 @@ Live updates carry web-layer changes; native changes still ship through the stor
 
 ## Not included
 
-- Source code. That comes only with the [buyout](https://nativeupdate.aoneahsan.com/white-label/buyout).
-- Changes made only for you. Those are [custom work](https://nativeupdate.aoneahsan.com/white-label/custom-work),
+- Source code. That comes only with the [buyout](https://nativeupdate.com/white-label/buyout).
+- Changes made only for you. Those are [custom work](https://nativeupdate.com/white-label/custom-work),
   quoted separately.
 - Costs you choose yourself, such as your domain or paid services you add.

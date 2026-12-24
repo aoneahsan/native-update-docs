@@ -123,5 +123,5 @@ Play से वितरित टेस्ट बिल्ड और उसस�
 नहीं। App Update और App Review स्वतंत्र हैं; [App Review](../app-review/overview.md) की सीमाएँ अलग हैं।
 
 <div className="nu-author-card">
-Native Update team का संदर्भ पेज। स्रोत: प्लगइन रिपॉज़िटरी में <code>src/definitions.ts</code>। अंतर दिखे तो <a href="https://nativeupdate.aoneahsan.com/contact">हमें बताएँ</a>।
+Native Update team का संदर्भ पेज। स्रोत: प्लगइन रिपॉज़िटरी में <code>src/definitions.ts</code>। अंतर दिखे तो <a href="https://nativeupdate.com/contact">हमें बताएँ</a>।
 </div>

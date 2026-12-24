@@ -31,7 +31,7 @@ GET /jobs/{job_id}        →  pending → processing → completed
 
 ```bash
 curl -H "Authorization: Bearer $NATIVE_UPDATE_TOKEN" \
-  https://nativeupdatebe.aoneahsan.com/api/public/v1/jobs/01hq2xk8…
+  https://api.nativeupdate.com/api/public/v1/jobs/01hq2xk8…
 ```
 
 ```json

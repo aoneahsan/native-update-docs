@@ -47,7 +47,7 @@ Comparison facts were last checked on 2026-12-04 and are unchanged.
 ### 2026-12-21 · seo-submit · docs
 
 - IndexNow: 1200 addresses, 200
-- Google sitemap: sc-domain:nativeupdate-docs.aoneahsan.com, 204
+- Google sitemap: sc-domain:docs.nativeupdate.com, 204
 - Bing API: not sent, no key (IndexNow covers Bing)
 - Yandex API: not sent, no token (IndexNow covers Yandex)
 
@@ -89,13 +89,13 @@ Comparison facts were last checked on 2026-12-04 and are unchanged.
 ### 2026-12-24 · seo-submit · docs
 
 - IndexNow: 1210 addresses in groups of 100, 200. A repeat: sent from a copy without the 23 December list; none was new or changed
-- Google sitemap: sc-domain:nativeupdate-docs.aoneahsan.com, 204
+- Google sitemap: sc-domain:docs.nativeupdate.com, 204
 - Bing API: not sent, no key (IndexNow covers Bing)
 - Yandex API: not sent, no token (IndexNow covers Yandex)
 
 ### 2026-12-24 · seo-submit · docs
 
 - IndexNow: 3 new or changed addresses in groups of 100, 200
-- Google sitemap: sc-domain:nativeupdate-docs.aoneahsan.com, 204
+- Google sitemap: sc-domain:docs.nativeupdate.com, 204
 - Bing API: not sent, no key (IndexNow covers Bing)
 - Yandex API: not sent, no token (IndexNow covers Yandex)

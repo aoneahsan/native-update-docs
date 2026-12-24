@@ -36,8 +36,8 @@ await NativeUpdate.configure({
   liveUpdate: {
     appId: '550e8400-e29b-41d4-a716-446655440000', // ダッシュボード発行の UUID。ネイティブのパッケージ ID とは別
     // Canonical rule: serverUrl is the backend base; the plugin appends
-    // /v1/updates/check. Hosted backend: https://nativeupdatebe.aoneahsan.com/api
-    serverUrl: 'https://nativeupdatebe.aoneahsan.com/api',
+    // /v1/updates/check. Hosted backend: https://api.nativeupdate.com/api
+    serverUrl: 'https://api.nativeupdate.com/api',
     // Sent as X-API-Key on every check. Mint/copy in the dashboard
     // (Apps → your app → API Keys). Supported here since v3.1.3.
     apiKey: 'nu_app_…',
@@ -208,7 +208,7 @@ interface LiveUpdateConfig {
 }
 ```
 
-各セクションの全フィールドは `src/definitions.ts` または[設定ガイド](https://nativeupdate-docs.aoneahsan.com/reference/sdk/core/config/)を参照してください。
+各セクションの全フィールドは `src/definitions.ts` または[設定ガイド](https://docs.nativeupdate.com/reference/sdk/core/config/)を参照してください。
 
 ## イベントリスナー
 
@@ -251,7 +251,7 @@ const stateListener = await NativeUpdate.addListener('updateStateChanged', (even
 
 ## バックエンドの要件
 
-簡単に始めるには、[nativeupdate.aoneahsan.com](https://nativeupdate.aoneahsan.com) のホスト型バックエンドを使います。無料のダッシュボードでアプリを登録し、バンドルをアップロードして `serverUrl` と API キーを取得できます。自分でサーバーを運用する場合は、次の契約を実装する必要があります。詳しくは[サーバー要件](https://nativeupdate-docs.aoneahsan.com/backend/overview/)を参照してください。
+簡単に始めるには、[nativeupdate.com](https://nativeupdate.com) のホスト型バックエンドを使います。無料のダッシュボードでアプリを登録し、バンドルをアップロードして `serverUrl` と API キーを取得できます。自分でサーバーを運用する場合は、次の契約を実装する必要があります。詳しくは[サーバー要件](https://docs.nativeupdate.com/backend/overview/)を参照してください。
 
 ### GET {serverUrl}/v1/updates/check?channel={channel}
 
@@ -355,14 +355,14 @@ npx native-update keys generate --type rsa --size 4096
 Authorization: Bearer nu_pat_…
 ```
 
-ベース URL: `https://nativeupdatebe.aoneahsan.com/api/public/v1`
+ベース URL: `https://api.nativeupdate.com/api/public/v1`
 通信層が `Authorization` を使っている場合は `X-Access-Token: nu_pat_…` も利用できます。
 
 **最初に呼び出してください。** `GET /token` でエージェントは自身の対象と権限を確認でき、アプリ ID を推測する必要がなくなります。
 
 ```bash
 curl -H "Authorization: Bearer $NATIVE_UPDATE_TOKEN" \
-  https://nativeupdatebe.aoneahsan.com/api/public/v1/token
+  https://api.nativeupdate.com/api/public/v1/token
 ```
 
 ```json
@@ -402,9 +402,9 @@ curl -H "Authorization: Bearer $NATIVE_UPDATE_TOKEN" \
 | GET | `/jobs/{jobId}` | キューに入った処理の状態 |
 
 機械可読の仕様（OpenAPI 3.1）:
-<https://nativeupdate-docs.aoneahsan.com/openapi/public-api.json>
+<https://docs.nativeupdate.com/openapi/public-api.json>
 
-**エージェント向けの生 Markdown。** 公開 API、AI 統合、変更履歴のページは、フロントマターを除いた `/raw/<name>.md` でも提供され、<https://nativeupdate-docs.aoneahsan.com/raw/manifest.json> から見つけられます。HTML をスクレイピングせずに API 実装へ利用できます。
+**エージェント向けの生 Markdown。** 公開 API、AI 統合、変更履歴のページは、フロントマターを除いた `/raw/<name>.md` でも提供され、<https://docs.nativeupdate.com/raw/manifest.json> から見つけられます。HTML をスクレイピングせずに API 実装へ利用できます。
 
 ### アップロード: まず 202、公開は処理完了後
 
@@ -418,13 +418,13 @@ curl -X POST \
   -F "version=1.2.0" \
   -F "channel=production" \
   -F "release_notes=Bug fixes" \
-  https://nativeupdatebe.aoneahsan.com/api/public/v1/apps/550e8400-e29b-41d4-a716-446655440000/builds
+  https://api.nativeupdate.com/api/public/v1/apps/550e8400-e29b-41d4-a716-446655440000/builds
 ```
 
 ```json
 { "data": {
   "job_id": "01hq2xk8...",
-  "status_url": "https://nativeupdatebe.aoneahsan.com/api/public/v1/jobs/01hq2xk8...",
+  "status_url": "https://api.nativeupdate.com/api/public/v1/jobs/01hq2xk8...",
   "build": { "id": 42, "version": "1.2.0", "status": "processing" }
 } }
 ```
@@ -432,7 +432,7 @@ curl -X POST \
 ```bash
 # 2. Read the job: once now, then again after each signal its `live` block announces
 curl -H "Authorization: Bearer $NATIVE_UPDATE_TOKEN" \
-  https://nativeupdatebe.aoneahsan.com/api/public/v1/jobs/01hq2xk8...
+  https://api.nativeupdate.com/api/public/v1/jobs/01hq2xk8...
 ```
 
 ```json
@@ -526,11 +526,11 @@ npx native-update floor set 550e8400-e29b-41d4-a716-446655440000 --platform andr
 
 ### Android
 
-プラグインの Gradle 設定には Google Play App Update と Play Review が含まれます。古い `com.google.android.play:core` は追加しないでください。バックグラウンド確認には、統合後の権限と worker 設定を [Android ガイド](https://nativeupdate-docs.aoneahsan.com/platforms/android/)で確認してください。
+プラグインの Gradle 設定には Google Play App Update と Play Review が含まれます。古い `com.google.android.play:core` は追加しないでください。バックグラウンド確認には、統合後の権限と worker 設定を [Android ガイド](https://docs.nativeupdate.com/platforms/android/)で確認してください。
 
 ### iOS
 
-ストアへの移動とレビュー依頼にはネイティブ API を使います。バックグラウンド確認にはホストアプリの `BGTaskSchedulerPermittedIdentifiers` と Background fetch 機能が必要です。[iOS ガイド](https://nativeupdate-docs.aoneahsan.com/platforms/ios/)を参照してください。
+ストアへの移動とレビュー依頼にはネイティブ API を使います。バックグラウンド確認にはホストアプリの `BGTaskSchedulerPermittedIdentifiers` と Background fetch 機能が必要です。[iOS ガイド](https://docs.nativeupdate.com/platforms/ios/)を参照してください。
 
 ### Web
 
@@ -585,8 +585,8 @@ async function handleTaskComplete() {
 
 ## 関連リンク
 
-- [ドキュメント全体](https://nativeupdate-docs.aoneahsan.com/)
-- [API リファレンス](https://nativeupdate-docs.aoneahsan.com/reference/sdk/live-update/methods/)
-- [アプリの例](https://nativeupdate-docs.aoneahsan.com/tutorials/first-ota-update/)
-- [CLI リファレンス](https://nativeupdate-docs.aoneahsan.com/reference/cli/overview/)
-- [セキュリティガイド](https://nativeupdate-docs.aoneahsan.com/concepts/security-model/)
+- [ドキュメント全体](https://docs.nativeupdate.com/)
+- [API リファレンス](https://docs.nativeupdate.com/reference/sdk/live-update/methods/)
+- [アプリの例](https://docs.nativeupdate.com/tutorials/first-ota-update/)
+- [CLI リファレンス](https://docs.nativeupdate.com/reference/cli/overview/)
+- [セキュリティガイド](https://docs.nativeupdate.com/concepts/security-model/)

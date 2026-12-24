@@ -23,7 +23,7 @@ Native Update 3.4.0 was published on npm on 2026-07-23. The full release history
   and download a `.zip` up to 10 MB, held with private visibility and only ever
   streamed back through the API, never a public URL). CI or an agent can now
   provision and run an app end to end without the dashboard. Machine-readable
-  spec: <https://nativeupdate-docs.aoneahsan.com/openapi/public-api.json>
+  spec: <https://docs.nativeupdate.com/openapi/public-api.json>
   (now v1.1.0), with a front-matter-stripped Markdown mirror at `/raw/*.md`
   indexed by `/raw/manifest.json`.
 - **`all_apps` token scope.** An access token can now cover **every app you own**

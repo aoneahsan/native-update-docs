@@ -63,7 +63,7 @@ class App : Application() {
         NativeUpdate.init(
             this,
             NativeUpdateConfig.Builder(
-                serverUrl = "https://nativeupdatebe.aoneahsan.com/api",
+                serverUrl = "https://api.nativeupdate.com/api",
                 apiKey = BuildConfig.NATIVE_UPDATE_KEY,          // the app's nu_app_ key
                 publicKey = BuildConfig.NATIVE_UPDATE_PUBLIC_KEY, // verifies every bundle
             ).build(),

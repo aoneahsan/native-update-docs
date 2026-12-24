@@ -38,7 +38,7 @@ CodePushを主に分析機能やstagingへの配信に使っていた場合、�
 
 `native-update`のバックエンドを選びます。詳しい比較は[バックエンドの概要](/backend/overview)にあります。
 
-[nativeupdate.aoneahsan.com](https://nativeupdate.aoneahsan.com)のホスト型サービスは、サービスとしてのCodePushに最も近い選択肢です。Freeプランと有料プランがあり、サーバーの運用は不要です。
+[nativeupdate.com](https://nativeupdate.com)のホスト型サービスは、サービスとしてのCodePushに最も近い選択肢です。Freeプランと有料プランがあり、サーバーの運用は不要です。
 
 データを自分で管理したい場合は、[API契約](/backend/api-contract)を実装する独自サーバーを使えます。
 

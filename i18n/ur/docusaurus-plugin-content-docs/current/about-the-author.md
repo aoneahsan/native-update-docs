@@ -21,12 +21,12 @@ Native Update کی ٹیم سروس، SDK اور ان دستاویزات کو ب�
 
 | ضرورت | کہاں جائیں |
 |---|---|
-| سوال، خرابی یا ان دستاویزات میں کمی | [رابطہ صفحہ](https://nativeupdate.aoneahsan.com/contact) |
-| پلان اور قیمتیں | [nativeupdate.aoneahsan.com](https://nativeupdate.aoneahsan.com) |
+| سوال، خرابی یا ان دستاویزات میں کمی | [رابطہ صفحہ](https://nativeupdate.com/contact) |
+| پلان اور قیمتیں | [nativeupdate.com](https://nativeupdate.com) |
 | پیکیج | [npmjs.com/package/native-update](https://www.npmjs.com/package/native-update) |
 
 ## لائسنس
 
-ورژن 4.1.2 سے `native-update` پیکیج ملکیتی Native Update License کے تحت جاری ہوتا ہے، جو پیکیج میں `LICENSE` کے نام سے شامل ہے۔ اپنی بنائی ہوئی ایپس میں اسے بلا معاوضہ نصب اور استعمال کیا جا سکتا ہے، تاکہ Native Update سروس یا [دستاویزی اپ ڈیٹ معاہدے](/backend/api-contract) پر عمل کرنے والے اپنے سرور سے اپ ڈیٹس وصول ہوں۔ 4.1.2 سے پہلے شائع شدہ ورژن اپنے وقت کے لائسنس کے تحت ہی رہتے ہیں۔ ہوسٹڈ سروس، ڈیش بورڈ، API اور CLI کا استعمال [سروس کی شرائط](https://nativeupdate.aoneahsan.com/terms) کے تحت ہے۔
+ورژن 4.1.2 سے `native-update` پیکیج ملکیتی Native Update License کے تحت جاری ہوتا ہے، جو پیکیج میں `LICENSE` کے نام سے شامل ہے۔ اپنی بنائی ہوئی ایپس میں اسے بلا معاوضہ نصب اور استعمال کیا جا سکتا ہے، تاکہ Native Update سروس یا [دستاویزی اپ ڈیٹ معاہدے](/backend/api-contract) پر عمل کرنے والے اپنے سرور سے اپ ڈیٹس وصول ہوں۔ 4.1.2 سے پہلے شائع شدہ ورژن اپنے وقت کے لائسنس کے تحت ہی رہتے ہیں۔ ہوسٹڈ سروس، ڈیش بورڈ، API اور CLI کا استعمال [سروس کی شرائط](https://nativeupdate.com/terms) کے تحت ہے۔
 
 Native Update اوپن سورس نہیں ہے۔ پروڈکٹ کا سورس کوڈ نجی ہے؛ یہ دستاویزات کی سائٹ عوامی حوالہ ہے۔

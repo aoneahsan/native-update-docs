@@ -36,8 +36,8 @@ await NativeUpdate.configure({
   liveUpdate: {
     appId: '550e8400-e29b-41d4-a716-446655440000', // UUID issued by the dashboard; not the native package ID
     // Canonical rule: serverUrl is the backend base; the plugin appends
-    // /v1/updates/check. Hosted backend: https://nativeupdatebe.aoneahsan.com/api
-    serverUrl: 'https://nativeupdatebe.aoneahsan.com/api',
+    // /v1/updates/check. Hosted backend: https://api.nativeupdate.com/api
+    serverUrl: 'https://api.nativeupdate.com/api',
     // Sent as X-API-Key on every check. Mint/copy in the dashboard
     // (Apps → your app → API Keys). Supported here since v3.1.3.
     apiKey: 'nu_app_…',
@@ -210,7 +210,7 @@ interface LiveUpdateConfig {
 }
 ```
 
-每个配置块的完整字段列表见 `src/definitions.ts` 或[配置指南](https://nativeupdate-docs.aoneahsan.com/reference/sdk/core/config/)。
+每个配置块的完整字段列表见 `src/definitions.ts` 或[配置指南](https://docs.nativeupdate.com/reference/sdk/core/config/)。
 
 ## 事件监听
 
@@ -253,7 +253,7 @@ const stateListener = await NativeUpdate.addListener('updateStateChanged', (even
 
 ## 后端要求
 
-最简单的接入方式是使用 [nativeupdate.aoneahsan.com](https://nativeupdate.aoneahsan.com) 托管后端：在免费控制台注册应用、上传更新包，并获取 `serverUrl` 和 API 密钥。如果运行自建服务器，则必须实现以下契约；完整说明见[服务器要求](https://nativeupdate-docs.aoneahsan.com/backend/overview/)。
+最简单的接入方式是使用 [nativeupdate.com](https://nativeupdate.com) 托管后端：在免费控制台注册应用、上传更新包，并获取 `serverUrl` 和 API 密钥。如果运行自建服务器，则必须实现以下契约；完整说明见[服务器要求](https://docs.nativeupdate.com/backend/overview/)。
 
 ### GET {serverUrl}/v1/updates/check?channel={channel}
 
@@ -357,13 +357,13 @@ npx native-update keys generate --type rsa --size 4096
 Authorization: Bearer nu_pat_…
 ```
 
-基础 URL：`https://nativeupdatebe.aoneahsan.com/api/public/v1`。如果传输层占用了 `Authorization`，也可使用 `X-Access-Token: nu_pat_…`。
+基础 URL：`https://api.nativeupdate.com/api/public/v1`。如果传输层占用了 `Authorization`，也可使用 `X-Access-Token: nu_pat_…`。
 
 **先从这里开始。**`GET /token` 告知代理自身身份和可管理的应用，无须猜测应用 ID：
 
 ```bash
 curl -H "Authorization: Bearer $NATIVE_UPDATE_TOKEN" \
-  https://nativeupdatebe.aoneahsan.com/api/public/v1/token
+  https://api.nativeupdate.com/api/public/v1/token
 ```
 
 ```json
@@ -402,9 +402,9 @@ curl -H "Authorization: Bearer $NATIVE_UPDATE_TOKEN" \
 | GET · PUT | `/apps/{app}/update-floor` | 每个平台的最低版本及其未达标设备 · 设置一个平台（`platform` 加上 `min_version`、`min_version_code`、`mode`、`first_run_wait_minutes`、`grace_starts`、`extension_grace_days`、`store_url` 中的任意项；省略则保留，`null` 则清除） |
 | GET | `/jobs/{jobId}` | 查询队列任务状态 |
 
-机器可读的 OpenAPI 3.1 规范：<https://nativeupdate-docs.aoneahsan.com/openapi/public-api.json>
+机器可读的 OpenAPI 3.1 规范：<https://docs.nativeupdate.com/openapi/public-api.json>
 
-**供代理读取的原始 Markdown。**公共 API、AI 集成及更新日志页面也以去掉 frontmatter 的形式提供于 `/raw/<name>.md`，索引位于 <https://nativeupdate-docs.aoneahsan.com/raw/manifest.json>。实现 API 时可读取这些文件，无须抓取渲染后的 HTML。
+**供代理读取的原始 Markdown。**公共 API、AI 集成及更新日志页面也以去掉 frontmatter 的形式提供于 `/raw/<name>.md`，索引位于 <https://docs.nativeupdate.com/raw/manifest.json>。实现 API 时可读取这些文件，无须抓取渲染后的 HTML。
 
 ### 上传：立即返回 202，随后上线
 
@@ -418,13 +418,13 @@ curl -X POST \
   -F "version=1.2.0" \
   -F "channel=production" \
   -F "release_notes=Bug fixes" \
-  https://nativeupdatebe.aoneahsan.com/api/public/v1/apps/550e8400-e29b-41d4-a716-446655440000/builds
+  https://api.nativeupdate.com/api/public/v1/apps/550e8400-e29b-41d4-a716-446655440000/builds
 ```
 
 ```json
 { "data": {
   "job_id": "01hq2xk8...",
-  "status_url": "https://nativeupdatebe.aoneahsan.com/api/public/v1/jobs/01hq2xk8...",
+  "status_url": "https://api.nativeupdate.com/api/public/v1/jobs/01hq2xk8...",
   "build": { "id": 42, "version": "1.2.0", "status": "processing" }
 } }
 ```
@@ -432,7 +432,7 @@ curl -X POST \
 ```bash
 # 2. Read the job: once now, then again after each signal its `live` block announces
 curl -H "Authorization: Bearer $NATIVE_UPDATE_TOKEN" \
-  https://nativeupdatebe.aoneahsan.com/api/public/v1/jobs/01hq2xk8...
+  https://api.nativeupdate.com/api/public/v1/jobs/01hq2xk8...
 ```
 
 ```json
@@ -526,11 +526,11 @@ npx native-update floor set 550e8400-e29b-41d4-a716-446655440000 --platform andr
 
 ### Android
 
-插件的 Gradle 配置已包含 Google Play App Update 和 Play Review 库；不要再加入旧版 `com.google.android.play:core` 组件。后台检查所需的合并权限和工作任务设置见 [Android 指南](https://nativeupdate-docs.aoneahsan.com/platforms/android/)。
+插件的 Gradle 配置已包含 Google Play App Update 和 Play Review 库；不要再加入旧版 `com.google.android.play:core` 组件。后台检查所需的合并权限和工作任务设置见 [Android 指南](https://docs.nativeupdate.com/platforms/android/)。
 
 ### iOS
 
-商店跳转和评价提示使用原生 API。后台检查要求宿主应用设置 `BGTaskSchedulerPermittedIdentifiers` 并启用后台获取能力；见 [iOS 指南](https://nativeupdate-docs.aoneahsan.com/platforms/ios/)。
+商店跳转和评价提示使用原生 API。后台检查要求宿主应用设置 `BGTaskSchedulerPermittedIdentifiers` 并启用后台获取能力；见 [iOS 指南](https://docs.nativeupdate.com/platforms/ios/)。
 
 ### Web
 
@@ -585,8 +585,8 @@ async function handleTaskComplete() {
 
 ## 链接
 
-- [完整文档](https://nativeupdate-docs.aoneahsan.com/)
-- [API 参考](https://nativeupdate-docs.aoneahsan.com/reference/sdk/live-update/methods/)
-- [示例应用](https://nativeupdate-docs.aoneahsan.com/tutorials/first-ota-update/)
-- [CLI 参考](https://nativeupdate-docs.aoneahsan.com/reference/cli/overview/)
-- [安全指南](https://nativeupdate-docs.aoneahsan.com/concepts/security-model/)
+- [完整文档](https://docs.nativeupdate.com/)
+- [API 参考](https://docs.nativeupdate.com/reference/sdk/live-update/methods/)
+- [示例应用](https://docs.nativeupdate.com/tutorials/first-ota-update/)
+- [CLI 参考](https://docs.nativeupdate.com/reference/cli/overview/)
+- [安全指南](https://docs.nativeupdate.com/concepts/security-model/)

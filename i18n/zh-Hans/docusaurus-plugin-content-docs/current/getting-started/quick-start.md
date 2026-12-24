@@ -62,7 +62,7 @@ void bootUpdates();
 启动时调用一次 `initialize()`。之后配置会锁定；如需用不同参数重新初始化，请先调用 `reset()`。
 
 :::tip 还没有服务器？
-使用托管的 [Native Update 服务](https://nativeupdate.aoneahsan.com)时，将 `serverUrl` 设为 `https://nativeupdatebe.aoneahsan.com/api`。SDK 会追加 `/v1/updates/check`。自行部署后端时，请使用其 HTTPS API 地址。`setUpdateUrl()` 已弃用且不执行操作；应在初始化时选择服务器。
+使用托管的 [Native Update 服务](https://nativeupdate.com)时，将 `serverUrl` 设为 `https://api.nativeupdate.com/api`。SDK 会追加 `/v1/updates/check`。自行部署后端时，请使用其 HTTPS API 地址。`setUpdateUrl()` 已弃用且不执行操作；应在初始化时选择服务器。
 :::
 
 ## 第 2 步 — 告知 SDK 启动成功（约 30 秒）
@@ -197,5 +197,5 @@ npx native-update deploy ./update-bundles/bundle-1.0.1-*.signed.zip \
 ---
 
 <div className="nu-author-card">
-由 Native Update 团队构建和维护。如有疑问，请<a href="https://nativeupdate.aoneahsan.com/contact">联系我们</a>。
+由 Native Update 团队构建和维护。如有疑问，请<a href="https://nativeupdate.com/contact">联系我们</a>。
 </div>
