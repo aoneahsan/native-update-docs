@@ -189,7 +189,7 @@ Side-by-side phase: keep `cordova-plugin-code-push` installed while you wire `na
 | Fact | Value |
 |---|---|
 | npm package | `native-update` |
-| Current version | 5.2.4 |
+| Current version | 5.2.5 |
 | License | Native Update License (proprietary) from 4.1.2 |
 | Capacitor compatibility | 8+ |
 | Android min SDK | 22 (Android 5.1) |
@@ -403,7 +403,7 @@ How to choose · The API contract · The Express example
 
 ## Versions and the update floor
 
-These docs describe native-update 5.2.4, in version 5, the one major we maintain. New features and fixes land in 5 only. Version 4, for Capacitor 8, takes security fixes until 14 February 2027 and nothing after that, so plan the move to Capacitor 9 before then.
+These docs describe native-update 5.2.5, in version 5, the one major we maintain. New features and fixes land in 5 only. Version 4, for Capacitor 8, takes security fixes until 14 February 2027 and nothing after that, so plan the move to Capacitor 9 before then.
 From 5.1.0 you can set an update floor: the oldest version each platform of your app still accepts. A device below it first tries to update itself, then shows the notice your app draws, and in block mode a full-screen prompt to update. Set it in the dashboard, or with native-update floor set from CI.
 Set an update floor · Changelog
 
@@ -2726,6 +2726,20 @@ The format is based on Keep a Changelog ,
 and this project adheres to Semantic Versioning .
 
 Entries labelled “development draft” were never published to npm. Published release dates below follow the npm registry, including the corrected 1.0.6, 1.0.7 and 1.4.0 dates.
+
+## [Unreleased]
+
+## [5.2.5] - 2026-12-25
+
+### Changed
+
+- Native Update has its own domain. The dashboard is at nativeupdate.com , the docs at docs.nativeupdate.com and the
+API at https://api.nativeupdate.com/api . The CLI uses the new API address by default.
+
+- Apps already in people's hands need nothing: the old API address, nativeupdatebe.aoneahsan.com , still answers every call.
+Set serverUrl to the new one in your next release.
+
+- When you point the CLI at the old address it prints one line on stderr naming the new one. Its output on stdout is the same.
 
 ## [5.2.4] - 2026-12-22
 
