@@ -27,8 +27,8 @@ await NativeUpdate.configure({
   liveUpdate: {
     appId: '550e8400-e29b-41d4-a716-446655440000', // UUID issued by the dashboard; not the native package ID
     // Canonical rule: serverUrl is the backend base; the plugin appends
-    // /v1/updates/check. Hosted backend: https://nativeupdatebe.aoneahsan.com/api
-    serverUrl: 'https://nativeupdatebe.aoneahsan.com/api',
+    // /v1/updates/check. Hosted backend: https://api.nativeupdate.com/api
+    serverUrl: 'https://api.nativeupdate.com/api',
     // Sent as X-API-Key on every check. Mint/copy in the dashboard
     // (Apps → your app → API Keys). Supported here since v3.1.3.
     apiKey: 'nu_app_…',
@@ -200,7 +200,7 @@ interface LiveUpdateConfig {
 ```
 
 See the full field list for every section in `src/definitions.ts` or the
-[Configuration Guide](https://nativeupdate-docs.aoneahsan.com/reference/sdk/core/config/).
+[Configuration Guide](https://docs.nativeupdate.com/reference/sdk/core/config/).
 
 ## Event Listeners
 
@@ -243,10 +243,10 @@ Channel names do not set an automatic check interval or install policy. The nati
 
 ## Backend Requirements
 
-Easiest path: use the hosted backend at [nativeupdate.aoneahsan.com](https://nativeupdate.aoneahsan.com)
+Easiest path: use the hosted backend at [nativeupdate.com](https://nativeupdate.com)
 (free dashboard — register the app, upload bundles, get the `serverUrl` + API key).
 Running your own server instead? It must implement this contract
-(full spec: [server requirements](https://nativeupdate-docs.aoneahsan.com/backend/overview/)):
+(full spec: [server requirements](https://docs.nativeupdate.com/backend/overview/)):
 
 ### GET {serverUrl}/v1/updates/check?channel={channel}
 
@@ -383,7 +383,7 @@ delete a token — a leaked token can never mint another token or widen its reac
 Authorization: Bearer nu_pat_…
 ```
 
-Base URL: `https://nativeupdatebe.aoneahsan.com/api/public/v1`
+Base URL: `https://api.nativeupdate.com/api/public/v1`
 (`X-Access-Token: nu_pat_…` also works if your transport owns `Authorization`.)
 
 **Start here.** `GET /token` tells an agent who it is and what it may touch, so
@@ -391,7 +391,7 @@ it never has to guess an app id:
 
 ```bash
 curl -H "Authorization: Bearer $NATIVE_UPDATE_TOKEN" \
-  https://nativeupdatebe.aoneahsan.com/api/public/v1/token
+  https://api.nativeupdate.com/api/public/v1/token
 ```
 
 ```json
@@ -431,11 +431,11 @@ curl -H "Authorization: Bearer $NATIVE_UPDATE_TOKEN" \
 | GET | `/jobs/{jobId}` | Status of queued work |
 
 Machine-readable spec (OpenAPI 3.1):
-<https://nativeupdate-docs.aoneahsan.com/openapi/public-api.json>
+<https://docs.nativeupdate.com/openapi/public-api.json>
 
 **Raw Markdown for agents.** The public-API, AI-integration, and changelog pages
 are also served front-matter-stripped at `/raw/<name>.md`, indexed by
-<https://nativeupdate-docs.aoneahsan.com/raw/manifest.json> — fetch those to
+<https://docs.nativeupdate.com/raw/manifest.json> — fetch those to
 implement against the API without scraping rendered HTML.
 
 ### Upload: 202 now, live in a moment
@@ -453,13 +453,13 @@ curl -X POST \
   -F "version=1.2.0" \
   -F "channel=production" \
   -F "release_notes=Bug fixes" \
-  https://nativeupdatebe.aoneahsan.com/api/public/v1/apps/550e8400-e29b-41d4-a716-446655440000/builds
+  https://api.nativeupdate.com/api/public/v1/apps/550e8400-e29b-41d4-a716-446655440000/builds
 ```
 
 ```json
 { "data": {
   "job_id": "01hq2xk8...",
-  "status_url": "https://nativeupdatebe.aoneahsan.com/api/public/v1/jobs/01hq2xk8...",
+  "status_url": "https://api.nativeupdate.com/api/public/v1/jobs/01hq2xk8...",
   "build": { "id": 42, "version": "1.2.0", "status": "processing" }
 } }
 ```
@@ -467,7 +467,7 @@ curl -X POST \
 ```bash
 # 2. Read the job: once now, then again after each signal its `live` block announces
 curl -H "Authorization: Bearer $NATIVE_UPDATE_TOKEN" \
-  https://nativeupdatebe.aoneahsan.com/api/public/v1/jobs/01hq2xk8...
+  https://api.nativeupdate.com/api/public/v1/jobs/01hq2xk8...
 ```
 
 ```json
@@ -575,13 +575,13 @@ app is missing.
 The plugin's Gradle config includes the Google Play App Update and Play Review
 libraries (do not add the legacy `com.google.android.play:core` artifact). For
 background checks, review the merged permissions and worker setup in the
-[Android guide](https://nativeupdate-docs.aoneahsan.com/platforms/android/).
+[Android guide](https://docs.nativeupdate.com/platforms/android/).
 
 ### iOS
 
 Store redirects and review prompts use native APIs. Background checks require
 the host app's `BGTaskSchedulerPermittedIdentifiers` entry and Background fetch
-capability; see the [iOS guide](https://nativeupdate-docs.aoneahsan.com/platforms/ios/).
+capability; see the [iOS guide](https://docs.nativeupdate.com/platforms/ios/).
 
 ### Web
 
@@ -640,8 +640,8 @@ async function handleTaskComplete() {
 
 ## Links
 
-- [Full Documentation](https://nativeupdate-docs.aoneahsan.com/)
-- [API Reference](https://nativeupdate-docs.aoneahsan.com/reference/sdk/live-update/methods/)
-- [Example Apps](https://nativeupdate-docs.aoneahsan.com/tutorials/first-ota-update/)
-- [CLI Reference](https://nativeupdate-docs.aoneahsan.com/reference/cli/overview/)
-- [Security Guide](https://nativeupdate-docs.aoneahsan.com/concepts/security-model/)
+- [Full Documentation](https://docs.nativeupdate.com/)
+- [API Reference](https://docs.nativeupdate.com/reference/sdk/live-update/methods/)
+- [Example Apps](https://docs.nativeupdate.com/tutorials/first-ota-update/)
+- [CLI Reference](https://docs.nativeupdate.com/reference/cli/overview/)
+- [Security Guide](https://docs.nativeupdate.com/concepts/security-model/)

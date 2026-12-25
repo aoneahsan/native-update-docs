@@ -5,7 +5,7 @@ keys, manage a signing key, upload a bundle, publish it, promote it between
 channels, adjust a rollout, back up a keystore — is also an HTTP API. Use it to
 run an app's whole lifecycle from CI, a script, or an AI agent.
 
-**Base URL:** `https://nativeupdatebe.aoneahsan.com/api/public/v1`
+**Base URL:** `https://api.nativeupdate.com/api/public/v1`
 
 ## Access tokens vs app API keys
 
@@ -68,7 +68,7 @@ own list first:
 
 ```bash
 curl -H "Authorization: Bearer $NATIVE_UPDATE_TOKEN" \
-  https://nativeupdatebe.aoneahsan.com/api/public/v1/token
+  https://api.nativeupdate.com/api/public/v1/token
 ```
 
 Create an app with an explicitly-scoped token and the new app is
@@ -127,8 +127,8 @@ Exceeding either returns **429** with a `Retry-After` header.
 
 - [Endpoints](/public-api/endpoints) — every route, with curl examples
 - [Queued jobs](/public-api/async-jobs) — why uploads return 202, and how to hear a job finish
-- [OpenAPI spec](https://nativeupdate-docs.aoneahsan.com/openapi/public-api.json) — machine-readable; the backend also
+- [OpenAPI spec](https://docs.nativeupdate.com/openapi/public-api.json) — machine-readable; the backend also
   serves the document it generates from its own routes at
-  [`openapi.json`](https://nativeupdatebe.aoneahsan.com/api/public/v1/openapi.json)
+  [`openapi.json`](https://api.nativeupdate.com/api/public/v1/openapi.json)
 - [Developers](/developers) — access tokens, AI apps over MCP, webhooks and two-step sign-in
 - [AI integration guide](/ai-integration) — condensed reference for coding agents

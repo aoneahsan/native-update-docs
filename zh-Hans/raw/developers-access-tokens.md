@@ -27,7 +27,7 @@ A token reaches the apps **you own**. Apps you work on through a team stay out o
 
 ```bash
 curl -H "Authorization: Bearer $NATIVE_UPDATE_TOKEN" \
-  https://nativeupdatebe.aoneahsan.com/api/public/v1/token
+  https://api.nativeupdate.com/api/public/v1/token
 ```
 
 Every token may read, create and edit apps, upload, publish, promote and roll out builds, make, rotate and restrict app keys, manage the signing key and back up a keystore. Making, rotating and deleting tokens themselves stays in the dashboard: no token can make another token.

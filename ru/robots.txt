@@ -1,8 +1,8 @@
 # Native Update Docs — robots.txt
-# Maintained by the Native Update team (https://nativeupdate.aoneahsan.com)
+# Maintained by the Native Update team (https://nativeupdate.com)
 # Last updated: 2026-12-08
 #
-# This file is the public crawl policy for https://nativeupdate-docs.aoneahsan.com.
+# This file is the public crawl policy for https://docs.nativeupdate.com.
 # We allow every reputable search-engine and AI bot we know about. We block
 # SEO-tool scrapers that don't drive traffic we care about. The Sitemap lines
 # at the bottom list one sitemap per language; each entry names its page in
@@ -141,13 +141,13 @@ Allow: /
 
 # --- Sitemap discovery ------------------------------------------------------
 
-Sitemap: https://nativeupdate-docs.aoneahsan.com/sitemap.xml
-Sitemap: https://nativeupdate-docs.aoneahsan.com/zh-Hans/sitemap.xml
-Sitemap: https://nativeupdate-docs.aoneahsan.com/hi/sitemap.xml
-Sitemap: https://nativeupdate-docs.aoneahsan.com/es/sitemap.xml
-Sitemap: https://nativeupdate-docs.aoneahsan.com/ar/sitemap.xml
-Sitemap: https://nativeupdate-docs.aoneahsan.com/fr/sitemap.xml
-Sitemap: https://nativeupdate-docs.aoneahsan.com/pt-BR/sitemap.xml
-Sitemap: https://nativeupdate-docs.aoneahsan.com/ru/sitemap.xml
-Sitemap: https://nativeupdate-docs.aoneahsan.com/ja/sitemap.xml
-Sitemap: https://nativeupdate-docs.aoneahsan.com/ur/sitemap.xml
+Sitemap: https://docs.nativeupdate.com/sitemap.xml
+Sitemap: https://docs.nativeupdate.com/zh-Hans/sitemap.xml
+Sitemap: https://docs.nativeupdate.com/hi/sitemap.xml
+Sitemap: https://docs.nativeupdate.com/es/sitemap.xml
+Sitemap: https://docs.nativeupdate.com/ar/sitemap.xml
+Sitemap: https://docs.nativeupdate.com/fr/sitemap.xml
+Sitemap: https://docs.nativeupdate.com/pt-BR/sitemap.xml
+Sitemap: https://docs.nativeupdate.com/ru/sitemap.xml
+Sitemap: https://docs.nativeupdate.com/ja/sitemap.xml
+Sitemap: https://docs.nativeupdate.com/ur/sitemap.xml

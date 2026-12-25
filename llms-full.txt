@@ -1,8 +1,8 @@
 # Native Update — Full Documentation for LLMs
 
-> This file is a long-form, single-document summary of the `native-update` project for large language models that prefer concatenated context over crawling individual pages. It is updated whenever the main documentation changes substantially. Companion index: https://nativeupdate-docs.aoneahsan.com/llms.txt
+> This file is a long-form, single-document summary of the `native-update` project for large language models that prefer concatenated context over crawling individual pages. It is updated whenever the main documentation changes substantially. Companion index: https://docs.nativeupdate.com/llms.txt
 >
-> Maintained by the Native Update team (https://nativeupdate.aoneahsan.com). Last refresh: 2026-10-26. License: Native Update License (proprietary) from 4.1.2.
+> Maintained by the Native Update team (https://nativeupdate.com). Last refresh: 2026-10-26. License: Native Update License (proprietary) from 4.1.2.
 
 ## What native-update is
 
@@ -10,7 +10,7 @@
 
 The plugin is the recommended successor to Microsoft CodePush, which Microsoft retired alongside App Center on March 31, 2025. The wire contract and operational model are similar enough that most CodePush integrations migrate with a find-and-replace of method names plus a backend choice.
 
-The plugin and the hosted service at https://nativeupdate.aoneahsan.com are built and maintained by the Native Update team.
+The plugin and the hosted service at https://nativeupdate.com are built and maintained by the Native Update team.
 
 ## The four feature areas
 
@@ -86,7 +86,7 @@ Custom backends must match field names exactly — `version`, `bundleId`, `downl
 
 ## The public management API (access tokens)
 
-Added in 3.3.0, extended to the full app lifecycle in 3.4.0. Everything the dashboard does — create and configure apps, mint and rotate API keys, manage a signing key, back up a keystore, upload a bundle, publish, promote between channels, adjust a rollout, delete — is an HTTP API at `https://nativeupdatebe.aoneahsan.com/api/public/v1`, for CI, scripts, and agents. Machine-readable spec: https://nativeupdate-docs.aoneahsan.com/openapi/public-api.json (v1.3.0); a front-matter-stripped Markdown mirror of the public-API pages lives at https://nativeupdate-docs.aoneahsan.com/raw/manifest.json.
+Added in 3.3.0, extended to the full app lifecycle in 3.4.0. Everything the dashboard does — create and configure apps, mint and rotate API keys, manage a signing key, back up a keystore, upload a bundle, publish, promote between channels, adjust a rollout, delete — is an HTTP API at `https://api.nativeupdate.com/api/public/v1`, for CI, scripts, and agents. Machine-readable spec: https://docs.nativeupdate.com/openapi/public-api.json (v1.3.0); a front-matter-stripped Markdown mirror of the public-API pages lives at https://docs.nativeupdate.com/raw/manifest.json.
 
 **Two token families, not interchangeable.** `nu_app_…` app API keys authenticate the plugin inside your app against the device plane (`/api/v1/updates/check`) and may ship in the app once client-restricted. `nu_pat_…` access tokens are user-level secrets for the management plane; they carry no origin restrictions, so they belong in a CI secret or server env var and never in a browser or a repo. The public plane deliberately sends no CORS headers. Sending an `nu_app_` key to the management plane is rejected by format.
 
@@ -104,9 +104,9 @@ Added in 3.3.0, extended to the full app lifecycle in 3.4.0. Everything the dash
 
 ## The two backend options
 
-**Hosted service.** Sign up at https://nativeupdate.aoneahsan.com. No servers to run; a Free plan and paid plans.
+**Hosted service.** Sign up at https://nativeupdate.com. No servers to run; a Free plan and paid plans.
 
-**Your own server (your choice of stack).** The HTTP contract is small enough that an Express / Hono / Fastify / FastAPI / Go-net/http implementation is a same-day exercise. The docs walk through a Node + Express reference server (https://nativeupdate-docs.aoneahsan.com/backend/node-express-minimal/), and `native-update backend create express` writes the same server into your project. Switching between the two is a `serverUrl` config change.
+**Your own server (your choice of stack).** The HTTP contract is small enough that an Express / Hono / Fastify / FastAPI / Go-net/http implementation is a same-day exercise. The docs walk through a Node + Express reference server (https://docs.nativeupdate.com/backend/node-express-minimal/), and `native-update backend create express` writes the same server into your project. Switching between the two is a `serverUrl` config change.
 
 ## Platform requirements
 
@@ -200,23 +200,23 @@ Side-by-side phase: keep `cordova-plugin-code-push` installed while you wire `na
 | Failed boots before automatic rollback | 2 (no timer) |
 | Default signed-URL TTL | 30 minutes |
 | Default API-key rate limit | 600 req / 15 min |
-| Hosted service | https://nativeupdate.aoneahsan.com |
-| Docs site | https://nativeupdate-docs.aoneahsan.com |
+| Hosted service | https://nativeupdate.com |
+| Docs site | https://docs.nativeupdate.com |
 | Maintainer | the Native Update team |
 
 ## Who maintains it
 
-The Native Update team builds and maintains the plugin, the hosted service and this documentation. Contact: https://nativeupdate.aoneahsan.com/contact
+The Native Update team builds and maintains the plugin, the hosted service and this documentation. Contact: https://nativeupdate.com/contact
 
 ## License
 
-From 4.1.2, the `native-update` package ships under the proprietary Native Update License (included in the package as `LICENSE`). You may install it and use it, without charge, inside the apps you build, to receive updates from the Native Update service or from your own server that implements the documented update contract. You may not redistribute it on its own, publish a modified copy, or offer it as part of an OTA update service to others. Versions before 4.1.2 keep the license they were published with. The hosted service, dashboard, API and CLI are governed by the Terms of Service at https://nativeupdate.aoneahsan.com/terms. Native Update is not open source.
+From 4.1.2, the `native-update` package ships under the proprietary Native Update License (included in the package as `LICENSE`). You may install it and use it, without charge, inside the apps you build, to receive updates from the Native Update service or from your own server that implements the documented update contract. You may not redistribute it on its own, publish a modified copy, or offer it as part of an OTA update service to others. Versions before 4.1.2 keep the license they were published with. The hosted service, dashboard, API and CLI are governed by the Terms of Service at https://nativeupdate.com/terms. Native Update is not open source.
 
 ---
 
 # Native Update Docs
 
-Source: https://nativeupdate-docs.aoneahsan.com/
+Source: https://docs.nativeupdate.com/
 
 ## What Native Update does
 
@@ -335,7 +335,7 @@ appId
 The app id the dashboard issued for this app. It must belong to the same app as the API key, or the check returns nothing.
 
 serverUrl
-The address of your update server. For the hosted service it is https://nativeupdatebe.aoneahsan.com/api, and the package adds /v1/updates/check itself. Choose it here: setUpdateUrl() is deprecated and does nothing.
+The address of your update server. For the hosted service it is https://api.nativeupdate.com/api, and the package adds /v1/updates/check itself. Choose it here: setUpdateUrl() is deprecated and does nothing.
 
 apiKey
 The app’s API key from the dashboard. Devices send it with every check. It is a different thing from the access token the CLI uses to publish.
@@ -570,7 +570,7 @@ Built and maintained by the Native Update team — About Native Update · Contac
 
 # About Native Update
 
-Source: https://nativeupdate-docs.aoneahsan.com/about/
+Source: https://docs.nativeupdate.com/about/
 
 Native Update delivers signed live updates to supported apps without waiting for store review for every change. The hosted service provides a dashboard, API and CLI for uploading bundles and releasing them by channel and percentage. Apps receive them through the Capacitor plugin , the React Native SDK , the Flutter SDK or the native Android SDK. The Capacitor plugin supports Android and iOS; the other three SDKs support Android today.
 
@@ -582,7 +582,7 @@ The Native Update team builds and maintains the service, SDKs and this documenta
 
 Need | Where |
 A question, a bug or a gap in these docs | Contact page |
-Plans and pricing | nativeupdate.aoneahsan.com |
+Plans and pricing | nativeupdate.com |
 The package | npmjs.com/package/native-update |
 
 ## License
@@ -598,7 +598,7 @@ Last updated on Oct 26, 2026
 
 # Built by Ahsan Mahmood
 
-Source: https://nativeupdate-docs.aoneahsan.com/about-developer/
+Source: https://docs.nativeupdate.com/about-developer/
 
 aoneahsan · Founder and developer, Zaions
 Ahsan built Native Update so one plan covers live updates, store-update prompts and in-app reviews, whichever mobile stack your app is written in.
@@ -695,7 +695,7 @@ Contact the team (opens in a new tab)
 
 # AI Integration Guide
 
-Source: https://nativeupdate-docs.aoneahsan.com/ai-integration/
+Source: https://docs.nativeupdate.com/ai-integration/
 
 Quick reference for AI development agents (Claude Code, Cursor, Copilot, etc.) to integrate native-update into Capacitor projects.
 
@@ -736,9 +736,9 @@ appId: '550e8400-e29b-41d4-a716-446655440000', // UUID issued by the dashboard; 
 
 // Canonical rule: serverUrl is the backend base; the plugin appends
 
-// /v1/updates/check. Hosted backend: https://nativeupdatebe.aoneahsan.com/api
+// /v1/updates/check. Hosted backend: https://api.nativeupdate.com/api
 
-serverUrl: 'https://nativeupdatebe.aoneahsan.com/api',
+serverUrl: 'https://api.nativeupdate.com/api',
 
 // Sent as X-API-Key on every check. Mint/copy in the dashboard
 
@@ -1023,7 +1023,7 @@ Channel names do not set an automatic check interval or install policy. The nati
 
 ## Backend Requirements
 
-Easiest path: use the hosted backend at nativeupdate.aoneahsan.com
+Easiest path: use the hosted backend at nativeupdate.com
 (free dashboard — register the app, upload bundles, get the serverUrl + API key).
 Running your own server instead? It must implement this contract
 (full spec: server requirements ):
@@ -1194,7 +1194,7 @@ GET /token reports all_apps and the token's app list.
 Authorization: Bearer nu_pat_…
 ```
 
-Base URL: https://nativeupdatebe.aoneahsan.com/api/public/v1
+Base URL: https://api.nativeupdate.com/api/public/v1
 ( X-Access-Token: nu_pat_… also works if your transport owns Authorization .)
 
 Start here. GET /token tells an agent who it is and what it may touch, so
@@ -1203,7 +1203,7 @@ it never has to guess an app id:
 ```
 curl -H "Authorization: Bearer $NATIVE_UPDATE_TOKEN" \
 
-https://nativeupdatebe.aoneahsan.com/api/public/v1/token
+https://api.nativeupdate.com/api/public/v1/token
 ```
 
 ```
@@ -1246,11 +1246,11 @@ GET · PUT | /apps/{app}/update-floor | Every platform's floor with its stuck de
 GET | /jobs/{jobId} | Status of queued work |
 
 Machine-readable spec (OpenAPI 3.1):
-https://nativeupdate-docs.aoneahsan.com/openapi/public-api.json
+https://docs.nativeupdate.com/openapi/public-api.json
 
 Raw Markdown for agents. The public-API, AI-integration, and changelog pages
 are also served front-matter-stripped at /raw/<name>.md , indexed by
-https://nativeupdate-docs.aoneahsan.com/raw/manifest.json — fetch those to
+https://docs.nativeupdate.com/raw/manifest.json — fetch those to
 implement against the API without scraping rendered HTML.
 
 ### Upload: 202 now, live in a moment
@@ -1275,7 +1275,7 @@ curl -X POST \
 
 -F "release_notes=Bug fixes" \
 
-https://nativeupdatebe.aoneahsan.com/api/public/v1/apps/550e8400-e29b-41d4-a716-446655440000/builds
+https://api.nativeupdate.com/api/public/v1/apps/550e8400-e29b-41d4-a716-446655440000/builds
 ```
 
 ```
@@ -1283,7 +1283,7 @@ https://nativeupdatebe.aoneahsan.com/api/public/v1/apps/550e8400-e29b-41d4-a716-
 
 "job_id": "01hq2xk8...",
 
-"status_url": "https://nativeupdatebe.aoneahsan.com/api/public/v1/jobs/01hq2xk8...",
+"status_url": "https://api.nativeupdate.com/api/public/v1/jobs/01hq2xk8...",
 
 "build": { "id": 42, "version": "1.2.0", "status": "processing" }
 
@@ -1295,7 +1295,7 @@ https://nativeupdatebe.aoneahsan.com/api/public/v1/apps/550e8400-e29b-41d4-a716-
 
 curl -H "Authorization: Bearer $NATIVE_UPDATE_TOKEN" \
 
-https://nativeupdatebe.aoneahsan.com/api/public/v1/jobs/01hq2xk8...
+https://api.nativeupdate.com/api/public/v1/jobs/01hq2xk8...
 ```
 
 ```
@@ -1533,13 +1533,13 @@ Signature invalid | Regenerate keys, re-sign bundle |
 - Security Guide
 
 Edit this page
-Last updated on Dec 21, 2026
+Last updated on Dec 24, 2026
 
 ---
 
 # Get Native Update
 
-Source: https://nativeupdate-docs.aoneahsan.com/apps/
+Source: https://docs.nativeupdate.com/apps/
 
 Capacitor plugin
 
@@ -1552,7 +1552,7 @@ View on npm
 
 # API Contract
 
-Source: https://nativeupdate-docs.aoneahsan.com/backend/api-contract/
+Source: https://docs.nativeupdate.com/backend/api-contract/
 
 This page describes the v5 device update check and the hosted service's companion routes. A self-hosted backend can implement the same device contract, but the small Express example omits hosted-service controls and its upload route is different from the hosted Management API.
 
@@ -1566,7 +1566,7 @@ Managing releases — uploading a bundle, publishing, promoting, adjusting a rol
 
 Use HTTPS for the device-facing update server and bundle downloads. The SDK rejects non-HTTPS update URLs; the CLI's local inspection server is not a v5 device backend.
 
-The base URL is the serverUrl passed to NativeUpdate.initialize() . Device paths below are relative to it. For the hosted service, use https://nativeupdatebe.aoneahsan.com/api ; the SDK appends /v1/updates/check . A self-hosted server may use an origin without /api , as the Express example does.
+The base URL is the serverUrl passed to NativeUpdate.initialize() . Device paths below are relative to it. For the hosted service, use https://api.nativeupdate.com/api ; the SDK appends /v1/updates/check . A self-hosted server may use an origin without /api , as the Express example does.
 
 Successful responses use 200 OK even when there is no update — the SDK distinguishes "no update" from "endpoint broken" by the response body's available flag, not by HTTP status. Reserve 4xx and 5xx for actual failures.
 
@@ -1908,7 +1908,7 @@ Last updated on May 11, 2026
 
 # Node and Express reference backend
 
-Source: https://nativeupdate-docs.aoneahsan.com/backend/node-express-minimal/
+Source: https://docs.nativeupdate.com/backend/node-express-minimal/
 
 The package repository contains example-apps/node-express/index.js , a small server that answers the v5 device check for one app. Since 5.0.4, backend create express writes the same file into your project as server.js , with a package.json , .env.example and README. It keeps metadata in a local JSON file and serves bundle files by ID. It does not provide the hosted service's app isolation, rollout controls, signed download URLs, or operational safeguards.
 
@@ -1954,7 +1954,7 @@ Last updated on Dec 8, 2026
 
 # Backend — Overview
 
-Source: https://nativeupdate-docs.aoneahsan.com/backend/overview/
+Source: https://docs.nativeupdate.com/backend/overview/
 
 native-update needs a backend that the device-side SDK can call. The contract is small — one update-check endpoint, one bundle-download endpoint, and a handful of analytics writes — but you still have to pick where it runs and who owns the data. This page lays out the two options and the trade-offs between them so you can pick before you read the rest of this section.
 
@@ -1980,9 +1980,9 @@ You can use the hosted service in production and a separate HTTPS server for dev
 
 ### Option A — The hosted Native Update service
 
-Sign up at nativeupdate.aoneahsan.com , create an app, paste the resulting API key into your native-update.config.js , and upload bundles through the dashboard or the CLI. There are no servers to operate. Plans are listed on the pricing page of that site. This is the shortest path for teams that want OTA updates working in an afternoon without taking on backend operations.
+Sign up at nativeupdate.com , create an app, paste the resulting API key into your native-update.config.js , and upload bundles through the dashboard or the CLI. There are no servers to operate. Plans are listed on the pricing page of that site. This is the shortest path for teams that want OTA updates working in an afternoon without taking on backend operations.
 
-What you get: the dashboard, signed downloads, analytics, signing-key rotation, rollout percentage, Google sign-in for the dashboard, role-based access and audit logs. The Native Update team operates the service, its database and the bundle storage. The hosted API is at https://nativeupdatebe.aoneahsan.com .
+What you get: the dashboard, signed downloads, analytics, signing-key rotation, rollout percentage, Google sign-in for the dashboard, role-based access and audit logs. The Native Update team operates the service, its database and the bundle storage. The hosted API is at https://api.nativeupdate.com .
 
 ### Option B — Your own server that implements the contract
 
@@ -2030,7 +2030,7 @@ Last updated on Dec 8, 2026
 
 # Plans, limits and update delivery
 
-Source: https://nativeupdate-docs.aoneahsan.com/backend/plans-and-limits/
+Source: https://docs.nativeupdate.com/backend/plans-and-limits/
 
 The hosted Native Update service has three plans. Free includes every feature with 30 apps and 5,000 monthly
 active users; Pro and Team raise the limits. Current prices and limits are on the
@@ -2086,7 +2086,7 @@ Last updated on Oct 26, 2026
 
 # Native Update releases
 
-Source: https://nativeupdate-docs.aoneahsan.com/blog/
+Source: https://docs.nativeupdate.com/blog/
 
 ## Native Update 5.2.3
 
@@ -2099,7 +2099,7 @@ Read more
 
 # Archive
 
-Source: https://nativeupdate-docs.aoneahsan.com/blog/archive/
+Source: https://docs.nativeupdate.com/blog/archive/
 
 ### 2026
 
@@ -2118,7 +2118,7 @@ Source: https://nativeupdate-docs.aoneahsan.com/blog/archive/
 
 # Native Update 3.4.0
 
-Source: https://nativeupdate-docs.aoneahsan.com/blog/native-update-3-4-0/
+Source: https://docs.nativeupdate.com/blog/native-update-3-4-0/
 
 July 23, 2026
 Native Update 3.4.0 was published on npm on 2026-07-23. The full release history is in the changelog .
@@ -2136,7 +2136,7 @@ key never leaves the server); and stores a private keystore backup (upload
 and download a .zip up to 10 MB, held with private visibility and only ever
 streamed back through the API, never a public URL). CI or an agent can now
 provision and run an app end to end without the dashboard. Machine-readable
-spec: https://nativeupdate-docs.aoneahsan.com/openapi/public-api.json
+spec: https://docs.nativeupdate.com/openapi/public-api.json
 (now v1.1.0), with a front-matter-stripped Markdown mirror at /raw/*.md
 indexed by /raw/manifest.json .
 
@@ -2172,7 +2172,7 @@ for the new apps.delete and keys.delete permissions. 423 PHPUnit tests pass.
 
 # Native Update 4.0.0
 
-Source: https://nativeupdate-docs.aoneahsan.com/blog/native-update-4-0-0/
+Source: https://docs.nativeupdate.com/blog/native-update-4-0-0/
 
 August 5, 2026
 Native Update 4.0.0 was published on npm on 2026-08-05. The full release history is in the changelog .
@@ -2231,7 +2231,7 @@ when needed for OPcache, and verify /api/version returns 2026.08.05.1 .
 
 # Native Update 4.1.0
 
-Source: https://nativeupdate-docs.aoneahsan.com/blog/native-update-4-1-0/
+Source: https://docs.nativeupdate.com/blog/native-update-4-1-0/
 
 September 5, 2026
 Native Update 4.1.0 was published on npm on 2026-09-05. The full release history is in the changelog .
@@ -2270,7 +2270,7 @@ Verification happens on the device, against the key compiled into the binary, wh
 
 # Native Update 4.1.1
 
-Source: https://nativeupdate-docs.aoneahsan.com/blog/native-update-4-1-1/
+Source: https://docs.nativeupdate.com/blog/native-update-4-1-1/
 
 October 21, 2026
 Native Update 4.1.1 was published on npm on 2026-10-21. The full release history is in the changelog .
@@ -2289,7 +2289,7 @@ entry points plus the installed CLI help path from the candidate tarball.
 
 # Native Update 4.2.0
 
-Source: https://nativeupdate-docs.aoneahsan.com/blog/native-update-4-2-0/
+Source: https://docs.nativeupdate.com/blog/native-update-4-2-0/
 
 October 26, 2026
 Native Update 4.2.0 was published on npm on 2026-10-26. Its patch releases, up to 4.2.4, are below. The full release history is in the changelog .
@@ -2367,7 +2367,7 @@ users. Web, Android and iOS. Servers that do not send the field are unaffected.
 
 # Native Update 4.3.0
 
-Source: https://nativeupdate-docs.aoneahsan.com/blog/native-update-4-3-0/
+Source: https://docs.nativeupdate.com/blog/native-update-4-3-0/
 
 November 19, 2026
 Native Update 4.3.0 was published on npm on 2026-11-19. The full release history is in the changelog .
@@ -2399,7 +2399,7 @@ header is treated as Capacitor, so every existing app keeps receiving its web bu
 
 # Native Update 4.4.0
 
-Source: https://nativeupdate-docs.aoneahsan.com/blog/native-update-4-4-0/
+Source: https://docs.nativeupdate.com/blog/native-update-4-4-0/
 
 November 20, 2026
 Native Update 4.4.0 was published on npm on 2026-11-20. Its patch releases, up to 4.4.7, are below. The full release history is in the changelog .
@@ -2523,7 +2523,7 @@ APK, even one that keeps its version fields, sets the patch aside.
 
 # Native Update 5.0.0
 
-Source: https://nativeupdate-docs.aoneahsan.com/blog/native-update-5-0-0/
+Source: https://docs.nativeupdate.com/blog/native-update-5-0-0/
 
 December 1, 2026
 Native Update 5.0.0 was published on npm on 2026-12-01. Its patch releases, up to 5.0.4, are below. The full release history is in the changelog .
@@ -2590,7 +2590,7 @@ dist/esm/web.js and its type file: an unused copy of the web implementation that
 
 # Native Update 5.1.0
 
-Source: https://nativeupdate-docs.aoneahsan.com/blog/native-update-5-1-0/
+Source: https://docs.nativeupdate.com/blog/native-update-5-1-0/
 
 December 14, 2026
 Native Update 5.1.0 was published on npm on 2026-12-14. The full release history is in the changelog .
@@ -2619,7 +2619,7 @@ Native Update 5.1.0 was published on npm on 2026-12-14. The full release history
 
 # Native Update 5.2.3
 
-Source: https://nativeupdate-docs.aoneahsan.com/blog/native-update-5-2-3/
+Source: https://docs.nativeupdate.com/blog/native-update-5-2-3/
 
 December 22, 2026
 Native Update 5.2.0 was published on npm on 2026-12-18, and 5.2.3 followed on 2026-12-22. If you're on an earlier 5.2, install 5.2.3: it holds every fix below. The full release history is in the changelog .
@@ -2718,7 +2718,7 @@ update calls.
 
 # Changelog
 
-Source: https://nativeupdate-docs.aoneahsan.com/changelog/
+Source: https://docs.nativeupdate.com/changelog/
 
 All notable changes to this project will be documented in this file.
 
@@ -4241,7 +4241,7 @@ Last updated on Dec 22, 2026
 
 # Moving to Native Update
 
-Source: https://nativeupdate-docs.aoneahsan.com/compare/
+Source: https://docs.nativeupdate.com/compare/
 
 Native Update has an SDK for Capacitor, React Native, Flutter and native Android and iOS apps. Capacitor and React Native apps replace their bundle on both platforms. Flutter and native apps replace the files they read, and Dart code updates are for Android only. So whether you can move depends on your stack and on what you need to change, and each page below says which.
 
@@ -4292,7 +4292,7 @@ Last updated on Dec 22, 2026
 
 # Appcircle CodePush and Native Update
 
-Source: https://nativeupdate-docs.aoneahsan.com/compare/appcircle-codepush/
+Source: https://docs.nativeupdate.com/compare/appcircle-codepush/
 
 Last checked Dec 20, 2026 · Appcircle CodePush
 
@@ -4343,7 +4343,7 @@ Last updated on Dec 20, 2026
 
 # AppsOnAir and Native Update
 
-Source: https://nativeupdate-docs.aoneahsan.com/compare/appsonair/
+Source: https://docs.nativeupdate.com/compare/appsonair/
 
 Last checked Dec 20, 2026 · AppsOnAir
 
@@ -4399,7 +4399,7 @@ Last updated on Dec 22, 2026
 
 # From Capawesome's update and review plugins
 
-Source: https://nativeupdate-docs.aoneahsan.com/compare/capawesome-app-update-review/
+Source: https://docs.nativeupdate.com/compare/capawesome-app-update-review/
 
 Last checked Dec 20, 2026 · Capawesome App Update and App Review plugins
 
@@ -4478,7 +4478,7 @@ Last updated on Dec 20, 2026
 
 # Moving from Capawesome Cloud
 
-Source: https://nativeupdate-docs.aoneahsan.com/compare/capawesome-cloud/
+Source: https://docs.nativeupdate.com/compare/capawesome-cloud/
 
 Last checked Dec 20, 2026 · Capawesome Cloud Live Updates
 
@@ -4586,7 +4586,7 @@ Last updated on Dec 20, 2026
 
 # Moving from Capgo
 
-Source: https://nativeupdate-docs.aoneahsan.com/compare/capgo/
+Source: https://docs.nativeupdate.com/compare/capgo/
 
 Last checked Dec 20, 2026 · Capgo
 
@@ -4710,7 +4710,7 @@ Last updated on Dec 20, 2026
 
 # Microsoft code-push-server and Native Update
 
-Source: https://nativeupdate-docs.aoneahsan.com/compare/code-push-server/
+Source: https://docs.nativeupdate.com/compare/code-push-server/
 
 Last checked Dec 20, 2026 · Microsoft code-push-server
 
@@ -4759,7 +4759,7 @@ Last updated on Dec 20, 2026
 
 # Codemagic Patch and Native Update
 
-Source: https://nativeupdate-docs.aoneahsan.com/compare/codemagic-patch/
+Source: https://docs.nativeupdate.com/compare/codemagic-patch/
 
 Last checked Dec 20, 2026 · Codemagic Patch
 
@@ -4813,7 +4813,7 @@ Last updated on Dec 20, 2026
 
 # CodePushGo and Native Update
 
-Source: https://nativeupdate-docs.aoneahsan.com/compare/codepushgo/
+Source: https://docs.nativeupdate.com/compare/codepushgo/
 
 Last checked Dec 20, 2026 · CodePushGo
 
@@ -4868,7 +4868,7 @@ Last updated on Dec 20, 2026
 
 # Cresc and Native Update
 
-Source: https://nativeupdate-docs.aoneahsan.com/compare/cresc/
+Source: https://docs.nativeupdate.com/compare/cresc/
 
 Last checked Dec 20, 2026 · Cresc
 
@@ -4922,7 +4922,7 @@ Last updated on Dec 20, 2026
 
 # EAS Update and Native Update
 
-Source: https://nativeupdate-docs.aoneahsan.com/compare/expo-eas-update/
+Source: https://docs.nativeupdate.com/compare/expo-eas-update/
 
 Last checked Dec 20, 2026 · Expo EAS Update
 
@@ -4979,7 +4979,7 @@ Last updated on Dec 20, 2026
 
 # Hot Updater and Native Update
 
-Source: https://nativeupdate-docs.aoneahsan.com/compare/hot-updater/
+Source: https://docs.nativeupdate.com/compare/hot-updater/
 
 Last checked Dec 20, 2026 · Hot Updater
 
@@ -5027,7 +5027,7 @@ Last updated on Dec 20, 2026
 
 # Moving from Ionic Appflow
 
-Source: https://nativeupdate-docs.aoneahsan.com/compare/ionic-appflow/
+Source: https://docs.nativeupdate.com/compare/ionic-appflow/
 
 Last checked Dec 20, 2026 · Ionic Appflow
 
@@ -5116,7 +5116,7 @@ Last updated on Dec 20, 2026
 
 # Revopush and Native Update
 
-Source: https://nativeupdate-docs.aoneahsan.com/compare/revopush/
+Source: https://docs.nativeupdate.com/compare/revopush/
 
 Last checked Dec 20, 2026 · Revopush
 
@@ -5174,7 +5174,7 @@ Last updated on Dec 20, 2026
 
 # Shorebird and Native Update
 
-Source: https://nativeupdate-docs.aoneahsan.com/compare/shorebird/
+Source: https://docs.nativeupdate.com/compare/shorebird/
 
 Last checked Dec 20, 2026 · Shorebird
 
@@ -5241,7 +5241,7 @@ Last updated on Dec 22, 2026
 
 # Stallion and Native Update
 
-Source: https://nativeupdate-docs.aoneahsan.com/compare/stallion/
+Source: https://docs.nativeupdate.com/compare/stallion/
 
 Last checked Dec 20, 2026 · Stallion
 
@@ -5296,7 +5296,7 @@ Last updated on Dec 20, 2026
 
 # Architecture
 
-Source: https://nativeupdate-docs.aoneahsan.com/concepts/architecture/
+Source: https://docs.nativeupdate.com/concepts/architecture/
 
 native-update is small as systems go — a CLI, an SDK, a backend, an object store — but the data flows cross a few trust boundaries and the timing of who-talks-to-whom matters for reasoning about failures. This page lays out the system in four diagrams: the build-time flow, the deploy-time flow, the runtime flow, and the trust boundaries that span all three.
 
@@ -5373,7 +5373,7 @@ Last updated on May 11, 2026
 
 # Bundle integrity and signing
 
-Source: https://nativeupdate-docs.aoneahsan.com/concepts/bundle-integrity-and-signing/
+Source: https://docs.nativeupdate.com/concepts/bundle-integrity-and-signing/
 
 In a release build configured with a trusted public key and required signatures, the SDK checks both the bundle checksum and its RSA-SHA256 signature before installation. Development builds can explicitly allow unsigned updates. This page explains what each check proves and where the trust boundary sits.
 
@@ -5488,7 +5488,7 @@ Last updated on Dec 1, 2026
 
 # Error handling philosophy
 
-Source: https://nativeupdate-docs.aoneahsan.com/concepts/error-handling-philosophy/
+Source: https://docs.nativeupdate.com/concepts/error-handling-philosophy/
 
 An update check can fail without making the installed app unusable. Treat OTA as an optional path during ordinary launch: keep the current bundle running, show a useful message if the user requested a check, and record enough detail to investigate.
 
@@ -5553,7 +5553,7 @@ Last updated on Dec 2, 2026
 
 # How OTA updates work
 
-Source: https://nativeupdate-docs.aoneahsan.com/concepts/how-ota-updates-work/
+Source: https://docs.nativeupdate.com/concepts/how-ota-updates-work/
 
 An over-the-air update is the trick of replacing the web assets that ship inside a Capacitor app — HTML, CSS, JavaScript, fonts, images — without going through the App Store or Play Store. The native shell stays put; only the JavaScript layer changes. This page explains how native-update does that, end to end, so you can reason about edge cases and failure modes without grepping the SDK source.
 
@@ -5650,7 +5650,7 @@ Last updated on May 11, 2026
 
 # Security model
 
-Source: https://nativeupdate-docs.aoneahsan.com/concepts/security-model/
+Source: https://docs.nativeupdate.com/concepts/security-model/
 
 OTA updates are an unusually high-value target. The path delivers code that runs with your app's permissions on user devices — compromise it and the attacker compromises every device that accepts a single bad bundle. native-update treats this seriously: every default is conservative, every check is layered, and every shortcut you might want to take is documented as a thing that should not exist in production.
 
@@ -5779,7 +5779,7 @@ Last updated on May 11, 2026
 
 # Choosing when to apply an update
 
-Source: https://nativeupdate-docs.aoneahsan.com/concepts/update-strategies-compared/
+Source: https://docs.nativeupdate.com/concepts/update-strategies-compared/
 
 Native Update separates checking, downloading, and applying a bundle. On Android and iOS, sync() checks for an available release; it does not download or apply it. Your app chooses the moment to install after checkForUpdate() returns an available update.
 
@@ -5840,7 +5840,7 @@ Last updated on Dec 2, 2026
 
 # AI assistants and Speak
 
-Source: https://nativeupdate-docs.aoneahsan.com/dashboard/ai-assistants/
+Source: https://docs.nativeupdate.com/dashboard/ai-assistants/
 
 The dashboard has two assistants under Assistants in the sidebar. Both take typed text or your voice. To work
 with Native Update from Claude, ChatGPT, Claude Code or Cursor instead, see AI apps (MCP) .
@@ -5894,7 +5894,7 @@ Last updated on Oct 27, 2026
 
 # Jobs page
 
-Source: https://nativeupdate-docs.aoneahsan.com/dashboard/jobs/
+Source: https://docs.nativeupdate.com/dashboard/jobs/
 
 Dashboard → Jobs. Work that takes longer than a request runs as a job, so the page never hangs while it
 happens. Three kinds show here:
@@ -5920,7 +5920,7 @@ Last updated on Oct 27, 2026
 
 # Referrals
 
-Source: https://nativeupdate-docs.aoneahsan.com/dashboard/referrals/
+Source: https://docs.nativeupdate.com/dashboard/referrals/
 
 Dashboard → Referrals holds your referral link, with Copy link and Share .
 
@@ -5951,10 +5951,10 @@ Last updated on Oct 27, 2026
 
 # Native Update supporter licence
 
-Source: https://nativeupdate-docs.aoneahsan.com/dashboard/support/
+Source: https://docs.nativeupdate.com/dashboard/support/
 
 If Native Update has saved you a store review or two, you can buy a supporter licence at
-nativeupdate.aoneahsan.com/support .
+nativeupdate.com/support .
 
 - Once or monthly. Choose either.
 
@@ -5977,7 +5977,7 @@ Last updated on Oct 27, 2026
 
 # Native Update for developers
 
-Source: https://nativeupdate-docs.aoneahsan.com/developers/
+Source: https://docs.nativeupdate.com/developers/
 
 Everything you do to a release in the dashboard can also be done from a script, from an AI app, or answered by your own server the moment it happens. Upload a bundle from CI, ask Claude how far 4.2.1 has rolled out, or post to your team chat when a build fails its checks. All three are set up in the dashboard's Developer area : Access tokens , AI connections and Webhooks .
 
@@ -6013,7 +6013,7 @@ Last updated on Nov 22, 2026
 
 # Access tokens and app keys
 
-Source: https://nativeupdate-docs.aoneahsan.com/developers/access-tokens/
+Source: https://docs.nativeupdate.com/developers/access-tokens/
 
 Native Update has two credentials and they never stand in for each other. An app key ( nu_app_… ) belongs to one app and ships inside it, so the plugin can ask for updates. An access token ( nu_pat_… ) belongs to you and manages your apps through the Public Management API from CI, a script or a server.
 
@@ -6046,7 +6046,7 @@ A token reaches the apps you own . Apps you work on through a team stay out of i
 ```
 curl -H "Authorization: Bearer $NATIVE_UPDATE_TOKEN" \
 
-https://nativeupdatebe.aoneahsan.com/api/public/v1/token
+https://api.nativeupdate.com/api/public/v1/token
 ```
 
 Every token may read, create and edit apps, upload, publish, promote and roll out builds, make, rotate and restrict app keys, manage the signing key and back up a keystore. Making, rotating and deleting tokens themselves stays in the dashboard: no token can make another token.
@@ -6091,14 +6091,14 @@ Last updated on Nov 22, 2026
 
 # The Public Management API
 
-Source: https://nativeupdate-docs.aoneahsan.com/developers/api/
+Source: https://docs.nativeupdate.com/developers/api/
 
-The API at https://nativeupdatebe.aoneahsan.com/api/public/v1 does what the dashboard does to your own apps: create and edit apps, upload a bundle, publish, promote and roll out builds, make and restrict app keys, manage the signing key and back up a keystore. Every call sends an access token :
+The API at https://api.nativeupdate.com/api/public/v1 does what the dashboard does to your own apps: create and edit apps, upload a bundle, publish, promote and roll out builds, make and restrict app keys, manage the signing key and back up a keystore. Every call sends an access token :
 
 ```
 curl -H "Authorization: Bearer $NATIVE_UPDATE_TOKEN" \
 
-"https://nativeupdatebe.aoneahsan.com/api/public/v1/apps?per_page=50"
+"https://api.nativeupdate.com/api/public/v1/apps?per_page=50"
 ```
 
 The full guide already lives in the Public API section, so it is not repeated here:
@@ -6142,9 +6142,9 @@ Last updated on Nov 22, 2026
 
 # Connect Claude, ChatGPT, Claude Code or Cursor
 
-Source: https://nativeupdate-docs.aoneahsan.com/developers/assistants/
+Source: https://docs.nativeupdate.com/developers/assistants/
 
-Native Update runs an MCP server at https://nativeupdatebe.aoneahsan.com/mcp . Add that one address to Claude, ChatGPT, Claude Code or Cursor, sign in to Native Update when it opens, and tick what the app may do. Then you can ask, in plain words, "how far is Checkout app 4.2.1 rolled out?" or "pause the staging rollout of 4.2.2" .
+Native Update runs an MCP server at https://api.nativeupdate.com/mcp . Add that one address to Claude, ChatGPT, Claude Code or Cursor, sign in to Native Update when it opens, and tick what the app may do. Then you can ask, in plain words, "how far is Checkout app 4.2.1 rolled out?" or "pause the staging rollout of 4.2.2" .
 
 These are the AI apps you bring yourself. The release notes writer and docs assistant inside the dashboard are a different thing: AI assistants and Speak .
 
@@ -6173,7 +6173,7 @@ These are the AI apps you bring yourself. The release notes writer and docs assi
 ### Claude Code
 
 ```
-claude mcp add --transport http native-update https://nativeupdatebe.aoneahsan.com/mcp
+claude mcp add --transport http native-update https://api.nativeupdate.com/mcp
 ```
 
 Then type /mcp in Claude Code, pick native-update and choose Authenticate . Your browser opens Native Update.
@@ -6187,7 +6187,7 @@ Add this to ~/.cursor/mcp.json , or to .cursor/mcp.json in one project:
 
 "mcpServers": {
 
-"native-update": { "url": "https://nativeupdatebe.aoneahsan.com/mcp" }
+"native-update": { "url": "https://api.nativeupdate.com/mcp" }
 
 }
 
@@ -6198,7 +6198,7 @@ Open Cursor Settings , then MCP , and choose Connect beside native-update .
 
 ## The consent page
 
-Every app lands on the same page in the dashboard, nativeupdate.aoneahsan.com/oauth/consent . It shows who is asking, where it sends you back to, and when the app registered itself. You tick what it may do, give the connection a name you will recognise, and choose Connect . We email you about each new connection. The request lapses after 10 minutes; start again from the AI app if it does.
+Every app lands on the same page in the dashboard, nativeupdate.com/oauth/consent . It shows who is asking, where it sends you back to, and when the app registered itself. You tick what it may do, give the connection a name you will recognise, and choose Connect . We email you about each new connection. The request lapses after 10 minutes; start again from the AI app if it does.
 
 Permission | What it allows |
 account:read | Your name, plan and usage |
@@ -6240,7 +6240,7 @@ Release notes and app names reach the app as text from your account, never as in
 
 ## Deletes wait for you
 
-An AI app cannot delete anything. prepare_delete_app , prepare_delete_build and prepare_revoke_key only prepare : they answer a link, nativeupdate.aoneahsan.com/developers/confirm/<ref> , and a preview of what would go. Open it, check the preview, and choose yes or no. To delete an app you type its name exactly. Nobody saying yes within 10 minutes means nothing happens.
+An AI app cannot delete anything. prepare_delete_app , prepare_delete_build and prepare_revoke_key only prepare : they answer a link, nativeupdate.com/developers/confirm/<ref> , and a preview of what would go. Open it, check the preview, and choose yes or no. To delete an app you type its name exactly. Nobody saying yes within 10 minutes means nothing happens.
 
 The app finds out with get_confirmation : waiting , done , declined , expired , or gone when the thing was already deleted another way. Requests still open are listed under Waiting for your yes on the AI connections page.
 
@@ -6256,7 +6256,7 @@ AI connections lists every app you connected, with what it can see, change and a
 
 - Discovery: /.well-known/oauth-protected-resource/mcp names the resource and its authorization server; /.well-known/oauth-authorization-server lists the endpoints. An unauthenticated call answers 401 pointing at the resource metadata.
 
-- Dynamic Client Registration: POST https://nativeupdatebe.aoneahsan.com/oauth/register . Registering grants nothing until a person approves on the consent page.
+- Dynamic Client Registration: POST https://api.nativeupdate.com/oauth/register . Registering grants nothing until a person approves on the consent page.
 
 - Scopes: the nine above, plus offline_access , which grants no tool and lets the app stay connected without asking again.
 
@@ -6269,7 +6269,7 @@ Last updated on Nov 22, 2026
 
 # Developer changelog
 
-Source: https://nativeupdate-docs.aoneahsan.com/developers/changelog/
+Source: https://docs.nativeupdate.com/developers/changelog/
 
 Changes to the developer surfaces, newest first. Plugin and SDK releases have their own changelog .
 
@@ -6283,7 +6283,7 @@ Changes to the developer surfaces, newest first. Plugin and SDK releases have th
 
 ## 2026-11-21
 
-- MCP server at https://nativeupdatebe.aoneahsan.com/mcp for Claude, ChatGPT, Claude Code and Cursor: OAuth 2.1 with PKCE S256 , Dynamic Client Registration, a consent page in the dashboard with nine permissions of Native Update's own, and deletes that wait for your yes. AI apps .
+- MCP server at https://api.nativeupdate.com/mcp for Claude, ChatGPT, Claude Code and Cursor: OAuth 2.1 with PKCE S256 , Dynamic Client Registration, a consent page in the dashboard with nine permissions of Native Update's own, and deletes that wait for your yes. AI apps .
 
 - Webhooks with Standard Webhooks signing, twelve events across builds, apps and app keys, retries, pause, a delivery log and addresses checked against private networks. Webhooks .
 
@@ -6302,7 +6302,7 @@ Last updated on Nov 22, 2026
 
 # Two-step sign-in
 
-Source: https://nativeupdate-docs.aoneahsan.com/developers/two-step-sign-in/
+Source: https://docs.nativeupdate.com/developers/two-step-sign-in/
 
 Two-step sign-in adds a 6-digit code from an app on your phone after Google. Someone who gets into your Google account still cannot ship a release, change a rollout or read a key. Every account can turn it on, on every plan, in the dashboard under Settings → Security .
 
@@ -6363,7 +6363,7 @@ Last updated on Dec 12, 2026
 
 # Webhooks
 
-Source: https://nativeupdate-docs.aoneahsan.com/developers/webhooks/
+Source: https://docs.nativeupdate.com/developers/webhooks/
 
 A webhook is a signed POST Native Update sends to your server each time something you picked happens: a bundle arrives, a rollout widens or pauses, an app key is revoked. Your server checks the signature, answers 2xx , and does whatever comes next: a message in #releases , a ticket, a dashboard of your own.
 
@@ -7025,7 +7025,7 @@ Last updated on Nov 22, 2026
 
 # Products from Zaions
 
-Source: https://nativeupdate-docs.aoneahsan.com/ecosystem/
+Source: https://docs.nativeupdate.com/ecosystem/
 
 ## Rent Party
 
@@ -7038,7 +7038,7 @@ Visit Rent Party (opens in a new tab) Details
 
 # Flutter
 
-Source: https://nativeupdate-docs.aoneahsan.com/frameworks/flutter/
+Source: https://docs.nativeupdate.com/frameworks/flutter/
 
 native_update brings Native Update to Flutter apps, on the same
 account, licence and dashboard as the Capacitor plugin.
@@ -7073,7 +7073,7 @@ WidgetsFlutterBinding.ensureInitialized();
 
 await NativeUpdate.init(const NativeUpdateConfig(
 
-serverUrl: 'https://nativeupdatebe.aoneahsan.com/api',
+serverUrl: 'https://api.nativeupdate.com/api',
 
 apiKey: String.fromEnvironment('NU_API_KEY'), // the app's nu_app_ key
 
@@ -7276,7 +7276,7 @@ Last updated on Dec 22, 2026
 
 # Native Android (Kotlin and Java)
 
-Source: https://nativeupdate-docs.aoneahsan.com/frameworks/native-android/
+Source: https://docs.nativeupdate.com/frameworks/native-android/
 
 com.aoneahsan:native-update-android brings Native Update to an Android app written in Kotlin or Java. It uses
 the same account, licence and dashboard as the Capacitor plugin.
@@ -7352,7 +7352,7 @@ this,
 
 NativeUpdateConfig.Builder(
 
-serverUrl = "https://nativeupdatebe.aoneahsan.com/api",
+serverUrl = "https://api.nativeupdate.com/api",
 
 apiKey = BuildConfig.NATIVE_UPDATE_KEY, // the app's nu_app_ key
 
@@ -7527,7 +7527,7 @@ Last updated on Dec 20, 2026
 
 # Native iOS (Swift)
 
-Source: https://nativeupdate-docs.aoneahsan.com/frameworks/native-ios/
+Source: https://docs.nativeupdate.com/frameworks/native-ios/
 
 NativeUpdateSDK brings Native Update to an iOS app written in Swift or SwiftUI. It uses the same account,
 licence and dashboard as the Capacitor plugin.
@@ -7579,7 +7579,7 @@ init() {
 
 let config = try! NativeUpdateConfig.Builder(
 
-serverUrl: "https://nativeupdatebe.aoneahsan.com/api",
+serverUrl: "https://api.nativeupdate.com/api",
 
 apiKey: Secrets.nativeUpdateKey, // the app's nu_app_ key
 
@@ -7705,7 +7705,7 @@ Last updated on Dec 18, 2026
 
 # React Native
 
-Source: https://nativeupdate-docs.aoneahsan.com/frameworks/react-native/
+Source: https://docs.nativeupdate.com/frameworks/react-native/
 
 native-update-react-native updates a React Native app's JavaScript bundle over the air, on the same account,
 licence and dashboard as the Capacitor plugin.
@@ -7756,7 +7756,7 @@ this,
 
 NativeUpdateConfig.Builder(
 
-"https://nativeupdatebe.aoneahsan.com/api",
+"https://api.nativeupdate.com/api",
 
 BuildConfig.NU_API_KEY, // the app's nu_app_ key
 
@@ -7788,7 +7788,7 @@ NativeUpdateReactNative.initialize(
 
 try! NativeUpdateConfig.Builder(
 
-serverUrl: "https://nativeupdatebe.aoneahsan.com/api",
+serverUrl: "https://api.nativeupdate.com/api",
 
 apiKey: Secrets.nuApiKey, // the app's nu_app_ key
 
@@ -7961,7 +7961,7 @@ Last updated on Dec 20, 2026
 
 # Installation
 
-Source: https://nativeupdate-docs.aoneahsan.com/getting-started/installation/
+Source: https://docs.nativeupdate.com/getting-started/installation/
 
 This guide installs native-update into an existing Capacitor 9 project. If you do not yet have a Capacitor project, create one first with the official Capacitor docs . The v5 baseline is Node.js 24.16+, Capacitor 9, iOS 16+, and Android API 26+.
 
@@ -8121,7 +8121,7 @@ Last updated on Dec 1, 2026
 
 # Quick Start
 
-Source: https://nativeupdate-docs.aoneahsan.com/getting-started/quick-start/
+Source: https://docs.nativeupdate.com/getting-started/quick-start/
 
 This walkthrough wires the SDK end-to-end against the hosted service or another HTTPS backend that implements the current update contract. By the end, your Capacitor app will check for updates, download a bundle, verify its signature, and apply it.
 
@@ -8171,7 +8171,7 @@ void bootUpdates();
 Call initialize() once at boot. Configuration is locked afterward; call reset() before initializing again with different values.
 
 No server yet?
-For the hosted Native Update service , set serverUrl to https://nativeupdatebe.aoneahsan.com/api . The SDK appends /v1/updates/check . For a self-hosted backend, use its HTTPS API URL. setUpdateUrl() is intentionally a deprecated no-op; choose the server during initialization.
+For the hosted Native Update service , set serverUrl to https://api.nativeupdate.com/api . The SDK appends /v1/updates/check . For a self-hosted backend, use its HTTPS API URL. setUpdateUrl() is intentionally a deprecated no-op; choose the server during initialization.
 
 ## Step 2 — Notify the SDK that boot succeeded (~30 sec)
 
@@ -8349,7 +8349,7 @@ Last updated on Dec 1, 2026
 
 # Prepare OTA bundles in CI
 
-Source: https://nativeupdate-docs.aoneahsan.com/how-to/ci-cd-github-actions/
+Source: https://docs.nativeupdate.com/how-to/ci-cd-github-actions/
 
 A CI job can build, sign, and verify a web bundle without publishing it on every commit. Keep the release step explicit: a passing build does not prove the bundle works on a device, and a production OTA release should follow a test-channel check.
 
@@ -8424,7 +8424,7 @@ Last updated on Dec 2, 2026
 
 # How-to: Manage release channels
 
-Source: https://nativeupdate-docs.aoneahsan.com/how-to/manage-channels/
+Source: https://docs.nativeupdate.com/how-to/manage-channels/
 
 You want to route different bundles to different cohorts of users — engineers on a beta channel, your QA team on staging , real customers on production — without rebuilding the app. Channels are the mechanism. This how-to assumes you have completed Your first OTA update at least once.
 
@@ -8553,7 +8553,7 @@ Last updated on May 11, 2026
 
 # How-to: Migrate from CodePush
 
-Source: https://nativeupdate-docs.aoneahsan.com/how-to/migrate-from-codepush/
+Source: https://docs.nativeupdate.com/how-to/migrate-from-codepush/
 
 Microsoft retired App Center on March 31, 2025. If you were running CodePush in production, you have already needed to switch — this how-to walks through replacing it with native-update . The migration is mostly mechanical (rename API calls, point at a new backend) plus one structural difference around bundle signing that you should understand before starting.
 
@@ -8582,7 +8582,7 @@ Signing (optional in CodePush) | Supported through a caller signature or a serve
 
 Pick a native-update backend deployment (see Backend → Overview for the contract):
 
-The hosted service at nativeupdate.aoneahsan.com is the closest analogue to CodePush-as-a-service. It has a Free plan and paid plans; you do not run the server.
+The hosted service at nativeupdate.com is the closest analogue to CodePush-as-a-service. It has a Free plan and paid plans; you do not run the server.
 
 Your own server that implements the API Contract if you want the data ownership you would have had with on-prem CodePush.
 
@@ -8736,9 +8736,67 @@ Last updated on May 11, 2026
 
 ---
 
+# Move to the new API address
+
+Source: https://docs.nativeupdate.com/how-to/move-to-the-new-api-address/
+
+On 24 December 2026 our server moved to https://api.nativeupdate.com . The one before it, https://nativeupdatebe.aoneahsan.com , still answers every request, so an app you shipped last year keeps getting its updates today.
+
+We do want to switch the old one off one day. That happens only after a full month in which nobody has called it, and your dashboard tells you if something of yours still does.
+
+## What changes, and what doesn't
+
+Where you set it | Old | New |
+serverUrl in your app | https://nativeupdatebe.aoneahsan.com/api | https://api.nativeupdate.com/api |
+allowedHosts , if you use it | nativeupdatebe.aoneahsan.com | api.nativeupdate.com |
+NATIVE_UPDATE_SERVER or --server | https://nativeupdatebe.aoneahsan.com | https://api.nativeupdate.com |
+Management API | https://nativeupdatebe.aoneahsan.com/api/public/v1 | https://api.nativeupdate.com/api/public/v1 |
+AI apps (MCP) | https://nativeupdatebe.aoneahsan.com/mcp | https://api.nativeupdate.com/mcp |
+
+App IDs, API keys, access tokens and signing keys stay as they are. So do your webhooks: we call you, and the signature is made the same way.
+
+## Your app
+
+Change serverUrl . If you set allowedHosts , change it in the same release, because bundles download from the address your app calls.
+
+```
+await NativeUpdate.initialize({
+
+appId: 'your-app-uuid',
+
+serverUrl: 'https://api.nativeupdate.com/api',
+
+allowedHosts: ['api.nativeupdate.com'],
+
+apiKey: import.meta.env.VITE_NATIVE_UPDATE_API_KEY,
+
+});
+```
+
+Ship it with your next store release, or send it as a live update. For a live update, let it apply on the next start rather than mid-session: the configuration is locked once initialize() has run.
+
+People who don't update stay on the old address, and it keeps working for them.
+
+## Scripts and the CLI
+
+If you never set a server, update native-update and you're done: the CLI's default is the new address. If you did set one, change NATIVE_UPDATE_SERVER or --server . The CLI prints one line to stderr while it still points at the old address, so output you parse doesn't change.
+
+## AI apps
+
+Remove Native Update from Claude, ChatGPT or Cursor, then add it again with the new address. Connect an AI app has the steps for each.
+
+## How can I tell it worked?
+
+Every answer from the old address carries a Deprecation header and a Link to the same path on the new one. The new address sends neither.
+
+Edit this page
+Last updated on Dec 24, 2026
+
+---
+
 # How-to: Restrict an API key to your app
 
-Source: https://nativeupdate-docs.aoneahsan.com/how-to/restrict-api-keys/
+Source: https://docs.nativeupdate.com/how-to/restrict-api-keys/
 
 Your nu_app_… API key is meant to ship inside your app — a Capacitor
 binary or a web build. You do not need to stand up your own backend just to
@@ -8908,7 +8966,7 @@ Last updated on Dec 22, 2026
 
 # How-to: Roll back a bad bundle
 
-Source: https://nativeupdate-docs.aoneahsan.com/how-to/roll-back-bundle/
+Source: https://docs.nativeupdate.com/how-to/roll-back-bundle/
 
 You shipped 1.4.0 and devices are reporting failed starts. First stop new offers, then choose how to restore affected devices. These actions have different effects: changing the rollout on the server does not replace a bundle already running on a device.
 
@@ -9043,7 +9101,7 @@ Last updated on Dec 20, 2026
 
 # Rotate bundle signing keys
 
-Source: https://nativeupdate-docs.aoneahsan.com/how-to/rotate-signing-keys/
+Source: https://docs.nativeupdate.com/how-to/rotate-signing-keys/
 
 Each installed app binary trusts the single RSA public key passed as publicKey during NativeUpdate.initialize() . The SDK does not accept a public-key array or fetch a new trust key from the update server. A bundle has one signature. Changing the signing key requires a new app binary.
 
@@ -9096,7 +9154,7 @@ Last updated on Dec 2, 2026
 
 # How-to: Set an update floor
 
-Source: https://nativeupdate-docs.aoneahsan.com/how-to/set-an-update-floor/
+Source: https://docs.nativeupdate.com/how-to/set-an-update-floor/
 
 Some devices never update. The store update waits for Wi-Fi, a live update keeps failing, or nobody opens the store. An update floor is for those devices: the lowest version each platform of your app still accepts.
 
@@ -9202,7 +9260,7 @@ Last updated on Dec 20, 2026
 
 # Test OTA bundles before release
 
-Source: https://nativeupdate-docs.aoneahsan.com/how-to/test-bundles-locally/
+Source: https://docs.nativeupdate.com/how-to/test-bundles-locally/
 
 Use the CLI for a local signature check, then use a hosted test channel and an installed app to exercise the device flow. native-update server start is an inspection server: its /api/latest response is not the SDK's /v1/updates/check contract, so pointing serverUrl at it does not test OTA installation.
 
@@ -9273,7 +9331,7 @@ Last updated on Dec 2, 2026
 
 # How-to: Troubleshoot updates
 
-Source: https://nativeupdate-docs.aoneahsan.com/how-to/troubleshooting/
+Source: https://docs.nativeupdate.com/how-to/troubleshooting/
 
 Work top-down: most "update not working" reports are a channel or app-id mismatch, not a bug.
 
@@ -9307,7 +9365,7 @@ curl -H "X-API-Key: nu_app_…" -H "X-Device-ID: test" \
 
 -H "X-Current-Version: 1.0.0" -H "X-Platform: android" \
 
-"https://nativeupdatebe.aoneahsan.com/api/v1/updates/check?channel=production"
+"https://api.nativeupdate.com/api/v1/updates/check?channel=production"
 ```
 
 {"available": false} here means the backend has nothing newer for that channel — fix the upload, not the app.
@@ -9413,7 +9471,7 @@ await NativeUpdate.initialize({
 
 appId: '550e8400-e29b-41d4-a716-446655440000',
 
-serverUrl: 'https://nativeupdatebe.aoneahsan.com/api',
+serverUrl: 'https://api.nativeupdate.com/api',
 
 apiKey: 'nu_app_…',
 
@@ -9457,7 +9515,7 @@ Last updated on Jul 14, 2026
 
 # Introduction
 
-Source: https://nativeupdate-docs.aoneahsan.com/intro/
+Source: https://docs.nativeupdate.com/intro/
 
 native-update is a Capacitor plugin for over-the-air (OTA) web bundle updates, store update checks, native review prompts and background checks. OTA can deliver compatible web assets without rebuilding the native binary. Native code changes still require a new store release. The SDK can use the hosted Native Update service or your own server implementing the documented HTTP contract.
 
@@ -9527,7 +9585,7 @@ native-update 4.x (Capacitor 8) gets security fixes only until 14 February 2027.
 
 ### What does it cost?
 
-The npm package is free to install and use in the apps you build, under the Native Update License. The hosted service at nativeupdate.aoneahsan.com has a Free plan and paid plans listed on its pricing page. You can also point the plugin at your own server that implements the documented contract; switching is one config change.
+The npm package is free to install and use in the apps you build, under the Native Update License. The hosted service at nativeupdate.com has a Free plan and paid plans listed on its pricing page. You can also point the plugin at your own server that implements the documented contract; switching is one config change.
 
 ### Will Apple / Google approve apps that use this?
 
@@ -9554,7 +9612,7 @@ Last updated on Dec 20, 2026
 
 # Android Platform Guide
 
-Source: https://nativeupdate-docs.aoneahsan.com/platforms/android/
+Source: https://docs.nativeupdate.com/platforms/android/
 
 native-update runs on Android as a Capacitor plugin written in Kotlin. The runtime SDK reaches Android through the standard Capacitor bridge, but several features — background updates, in-app store updates, in-app reviews — require host-app integration that the plugin can't perform on your behalf. This page is the exhaustive list of what you have to add to your Android project. Plan ~30 minutes for first-time integration on a fresh Capacitor app; less for an existing one.
 
@@ -9716,7 +9774,7 @@ Last updated on Dec 3, 2026
 
 # iOS Platform Guide
 
-Source: https://nativeupdate-docs.aoneahsan.com/platforms/ios/
+Source: https://docs.nativeupdate.com/platforms/ios/
 
 native-update runs on iOS as a Capacitor plugin written in Swift. The runtime SDK reaches iOS through the Capacitor bridge. Background tasks need host-app capabilities; App Store redirects and review prompts use platform APIs. This page covers the required host configuration and device checks.
 
@@ -9947,7 +10005,7 @@ Last updated on Dec 18, 2026
 
 # Web Platform Guide
 
-Source: https://nativeupdate-docs.aoneahsan.com/platforms/web/
+Source: https://docs.nativeupdate.com/platforms/web/
 
 A browser uses the plugin's web implementation instead of the Android or iOS bridge. This keeps shared application code callable during web development and deployment, but the update path differs from native OTA.
 
@@ -9994,7 +10052,7 @@ Last updated on Dec 2, 2026
 
 # Queued jobs
 
-Source: https://nativeupdate-docs.aoneahsan.com/public-api/async-jobs/
+Source: https://docs.nativeupdate.com/public-api/async-jobs/
 
 Uploading a bundle is slow work: the server hashes it, signs it with your app's
 key, and stores it. Holding an HTTP request open for that would time out on a
@@ -10029,7 +10087,7 @@ So never treat a 202 as a successful release. Wait for the job.
 ```
 curl -H "Authorization: Bearer $NATIVE_UPDATE_TOKEN" \
 
-https://nativeupdatebe.aoneahsan.com/api/public/v1/jobs/01hq2xk8…
+https://api.nativeupdate.com/api/public/v1/jobs/01hq2xk8…
 ```
 
 ```
@@ -10168,9 +10226,9 @@ Last updated on Dec 8, 2026
 
 # Endpoints
 
-Source: https://nativeupdate-docs.aoneahsan.com/public-api/endpoints/
+Source: https://docs.nativeupdate.com/public-api/endpoints/
 
-Base URL: https://nativeupdatebe.aoneahsan.com/api/public/v1
+Base URL: https://api.nativeupdate.com/api/public/v1
 Auth header on every request: Authorization: Bearer nu_pat_…
 
 The examples assume:
@@ -10178,7 +10236,7 @@ The examples assume:
 ```
 export NATIVE_UPDATE_TOKEN=nu_pat_…
 
-export NU=https://nativeupdatebe.aoneahsan.com/api/public/v1
+export NU=https://api.nativeupdate.com/api/public/v1
 ```
 
 {app} accepts the numeric id or the app's app_id , an id Native Update generates when the app is made
@@ -10426,7 +10484,7 @@ local model.
 
 "job_id": "01hq2xk8vt9r3m4n5p6q7s8t9v",
 
-"status_url": "https://nativeupdatebe.aoneahsan.com/api/public/v1/jobs/01hq2xk8…",
+"status_url": "https://api.nativeupdate.com/api/public/v1/jobs/01hq2xk8…",
 
 "build": { "id": 42, "version": "1.2.0", "status": "processing" }
 
@@ -10832,7 +10890,7 @@ curl -H "Authorization: Bearer $NATIVE_UPDATE_TOKEN" $NU/jobs/01hq2xk8…
 
 "error": null,
 
-"status_url": "https://nativeupdatebe.aoneahsan.com/api/public/v1/jobs/01hq2xk8…",
+"status_url": "https://api.nativeupdate.com/api/public/v1/jobs/01hq2xk8…",
 
 "queued_at": "2026-07-16T09:00:00+00:00",
 
@@ -10867,14 +10925,14 @@ Last updated on Dec 8, 2026
 
 # Public Management API
 
-Source: https://nativeupdate-docs.aoneahsan.com/public-api/overview/
+Source: https://docs.nativeupdate.com/public-api/overview/
 
 Everything the dashboard does — create and configure apps, mint and rotate API
 keys, manage a signing key, upload a bundle, publish it, promote it between
 channels, adjust a rollout, back up a keystore — is also an HTTP API. Use it to
 run an app's whole lifecycle from CI, a script, or an AI agent.
 
-Base URL: https://nativeupdatebe.aoneahsan.com/api/public/v1
+Base URL: https://api.nativeupdate.com/api/public/v1
 
 ## Access tokens vs app API keys
 
@@ -10938,7 +10996,7 @@ own list first:
 ```
 curl -H "Authorization: Bearer $NATIVE_UPDATE_TOKEN" \
 
-https://nativeupdatebe.aoneahsan.com/api/public/v1/token
+https://api.nativeupdate.com/api/public/v1/token
 ```
 
 Create an app with an explicitly-scoped token and the new app is
@@ -11013,7 +11071,7 @@ Last updated on Dec 8, 2026
 
 # SDK and CLI reference
 
-Source: https://nativeupdate-docs.aoneahsan.com/reference/
+Source: https://docs.nativeupdate.com/reference/
 
 Look up a method, a type, an event, a setting or a command. The sections follow the parts of the SDK: live updates, store updates, reviews, background checks, security and the core calls, then the CLI. New here? The quick start puts the main calls in order first.
 
@@ -11140,7 +11198,7 @@ Last updated on Dec 20, 2026
 
 # backend create — Write a self-hosted Express update server
 
-Source: https://nativeupdate-docs.aoneahsan.com/reference/cli/backend-create/
+Source: https://docs.nativeupdate.com/reference/cli/backend-create/
 
 native-update backend create express writes a small Node.js server that answers the update check the plugin makes ( GET /v1/updates/check ), signs every bundle you upload with your private key, and sends the ZIP to devices. It serves one app with one device key, keeps bundles on disk with a JSON index, and runs behind your own HTTPS reverse proxy. Since 5.0.4 it is the same code as example-apps/node-express in the package repository; a test fails the package build if the two ever differ.
 
@@ -11351,7 +11409,7 @@ Last updated on Dec 8, 2026
 
 # bundle create — Package a web build into an OTA bundle
 
-Source: https://nativeupdate-docs.aoneahsan.com/reference/cli/bundle-create/
+Source: https://docs.nativeupdate.com/reference/cli/bundle-create/
 
 native-update bundle create <webDir> ZIPs a built web directory (your ./dist or ./www folder) into a versioned .zip and writes a sibling .json metadata file with a SHA-256 checksum. This is the first step of every release: build, bundle, sign, then upload.
 
@@ -11519,7 +11577,7 @@ Last updated on May 11, 2026
 
 # bundle flutter-patch — Turn a Flutter APK into a code update
 
-Source: https://nativeupdate-docs.aoneahsan.com/reference/cli/bundle-flutter-patch/
+Source: https://docs.nativeupdate.com/reference/cli/bundle-flutter-patch/
 
 native-update bundle flutter-patch <apk> reads a Flutter release APK and writes a patch ZIP holding its compiled
 Dart code ( lib/<abi>/libapp.so for every architecture in the APK), plus a .runtime-keys file naming the Flutter
@@ -11566,7 +11624,7 @@ Last updated on Nov 20, 2026
 
 # bundle sign — Sign a bundle with your private key
 
-Source: https://nativeupdate-docs.aoneahsan.com/reference/cli/bundle-sign/
+Source: https://docs.nativeupdate.com/reference/cli/bundle-sign/
 
 native-update bundle sign <bundlePath> --key <private-key> produces an RSA-SHA256 signature over a bundle ZIP and writes it to a local .sig JSON sidecar. On deployment, the CLI reads that file and uploads its signature value with the ZIP. The backend records the signature in build metadata; the device verifies the signature supplied by the update-check response against its trusted public key.
 
@@ -11726,7 +11784,7 @@ Last updated on Dec 8, 2026
 
 # bundle verify — Verify a signed bundle with your public key
 
-Source: https://nativeupdate-docs.aoneahsan.com/reference/cli/bundle-verify/
+Source: https://docs.nativeupdate.com/reference/cli/bundle-verify/
 
 native-update bundle verify <bundlePath> --key <public-key> re-verifies the RSA-SHA256 signature on a bundle the same way the device-side SDK does. Use it as a CI safety net before uploading: if the signature is invalid, the device-side SDK will reject the bundle, so catching the failure on the build machine saves you a debugging round-trip.
 
@@ -11871,7 +11929,7 @@ Last updated on May 11, 2026
 
 # deploy and the remote commands
 
-Source: https://nativeupdate-docs.aoneahsan.com/reference/cli/deploy/
+Source: https://docs.nativeupdate.com/reference/cli/deploy/
 
 These commands talk to the public management API with an
 access token, so you can ship a release from CI or your terminal.
@@ -11892,7 +11950,7 @@ and in the process list, where CI logs can pick it up.
 
 Setting | Env | Flag | Default |
 Token | NATIVE_UPDATE_TOKEN | -t, --token | — (required) |
-Backend | NATIVE_UPDATE_SERVER | -s, --server | https://nativeupdatebe.aoneahsan.com |
+Backend | NATIVE_UPDATE_SERVER | -s, --server | https://api.nativeupdate.com |
 
 Set NATIVE_UPDATE_SERVER only when you run your own server.
 
@@ -11984,7 +12042,7 @@ npx native-update token info
 ```
 E2E CLI token
 
-Server: https://nativeupdatebe.aoneahsan.com
+Server: https://api.nativeupdate.com
 
 Permissions: manage
 
@@ -12068,7 +12126,7 @@ Last updated on Dec 8, 2026
 
 # init — Scaffold native-update config
 
-Source: https://nativeupdate-docs.aoneahsan.com/reference/cli/init/
+Source: https://docs.nativeupdate.com/reference/cli/init/
 
 native-update init is an interactive bootstrap command. It asks four questions, writes a native-update.config.js file, and (with --example ) drops a ready-to-import integration snippet next to it. Run it once per project, right after installing the plugin.
 
@@ -12091,7 +12149,7 @@ The command always prompts for these four values — there is no non-interactive
 
 Prompt | Type | Validation / default | Notes |
 App ID | text | Required, non-empty | Use the hosted app's app_id UUID from the dashboard, such as 550e8400-e29b-41d4-a716-446655440000 . Lands in config.appId . The CLI checks only that it is non-empty; an incorrect ID fails when the app checks for updates. |
-Update server URL | text | Defaults to https://nativeupdatebe.aoneahsan.com/api | Lands in config.serverUrl . Use your own HTTPS backend if self-hosting. |
+Update server URL | text | Defaults to https://api.nativeupdate.com/api | Lands in config.serverUrl . Use your own HTTPS backend if self-hosting. |
 App API key | text | Required, non-empty | Lands in config.apiKey . Copy the app's key from the dashboard and restrict it to your client. |
 Default update channel | select | production / staging / development | Lands in config.channel . The channel the device will sync against by default. |
 
@@ -12130,7 +12188,7 @@ export default {
 
 appId: '550e8400-e29b-41d4-a716-446655440000',
 
-serverUrl: 'https://nativeupdatebe.aoneahsan.com/api',
+serverUrl: 'https://api.nativeupdate.com/api',
 
 apiKey: 'nu_app_example',
 
@@ -12190,7 +12248,7 @@ Last updated on Dec 8, 2026
 
 # keys generate — Generate a bundle-signing key pair
 
-Source: https://nativeupdate-docs.aoneahsan.com/reference/cli/keys-generate/
+Source: https://docs.nativeupdate.com/reference/cli/keys-generate/
 
 native-update keys generate writes a fresh RSA key pair to disk for OTA bundle signing. The private key is used by your build pipeline (via bundle sign ) to sign every release. The public key is shipped inside your app — the SDK uses it to verify every downloaded bundle before applying it.
 
@@ -12320,7 +12378,7 @@ Last updated on Aug 5, 2026
 
 # monitor — Read deployment stats from your own backend
 
-Source: https://nativeupdate-docs.aoneahsan.com/reference/cli/monitor/
+Source: https://docs.nativeupdate.com/reference/cli/monitor/
 
 native-update monitor reads the /api/stats route of a backend you run, prints the current version, channel, total and today's downloads, active installs and recent activity, and exits. Run it again for fresh numbers.
 
@@ -12455,7 +12513,7 @@ Last updated on Dec 8, 2026
 
 # CLI — Overview
 
-Source: https://nativeupdate-docs.aoneahsan.com/reference/cli/overview/
+Source: https://docs.nativeupdate.com/reference/cli/overview/
 
 The native-update CLI is a Node.js command-line tool bundled with the plugin's npm package. It scaffolds configuration, generates signing keys, packages web output, signs and verifies bundles, deploys releases to the hosted backend, serves bundles locally for inspection, reads a backend's deployment stats, and writes a self-hosted update server. The SDK runs on the device; the CLI runs on your machine and in CI.
 
@@ -12615,7 +12673,7 @@ Last updated on Dec 8, 2026
 
 # server start — Run a local dev update server
 
-Source: https://nativeupdate-docs.aoneahsan.com/reference/cli/server-start/
+Source: https://docs.nativeupdate.com/reference/cli/server-start/
 
 native-update server start runs a small Express server for inspecting generated bundles and metadata. Its /api/latest and /bundles/<filename> endpoints are CLI inspection endpoints. The v5 SDK calls /v1/updates/check , requires an app API key, and enforces HTTPS for native downloads, so this server cannot be used as serverUrl for a device update flow.
 
@@ -12769,7 +12827,7 @@ Last updated on Dec 8, 2026
 
 # App Review — Config
 
-Source: https://nativeupdate-docs.aoneahsan.com/reference/sdk/app-review/config/
+Source: https://docs.nativeupdate.com/reference/sdk/app-review/config/
 
 AppReviewConfig controls the plugin-side throttles that sit on top of the platform's own caps. Pass it under appReview when calling NativeUpdate.initialize() .
 
@@ -12935,7 +12993,7 @@ Last updated on May 10, 2026
 
 # App Review — Methods
 
-Source: https://nativeupdate-docs.aoneahsan.com/reference/sdk/app-review/methods/
+Source: https://docs.nativeupdate.com/reference/sdk/app-review/methods/
 
 Two methods, two return types. Signatures verbatim from src/definitions.ts .
 
@@ -13072,7 +13130,7 @@ Last updated on May 10, 2026
 
 # App Review — Overview
 
-Source: https://nativeupdate-docs.aoneahsan.com/reference/sdk/app-review/overview/
+Source: https://docs.nativeupdate.com/reference/sdk/app-review/overview/
 
 The App Review API of native-update requests Google Play's In-App Review on Android or SKStoreReviewController on iOS. The plugin checks its local request limits first; each store then decides whether a prompt actually appears. Choose a suitable point in your app flow without conditioning the request on the user's rating or sentiment.
 
@@ -13174,7 +13232,7 @@ Last updated on May 10, 2026
 
 # App Update — Config
 
-Source: https://nativeupdate-docs.aoneahsan.com/reference/sdk/app-update/config/
+Source: https://docs.nativeupdate.com/reference/sdk/app-update/config/
 
 AppUpdateConfig is the appUpdate section of UpdateConfig . Pass that shape to NativeUpdate.configure() before calling another SDK method. The native Android and iOS bridges receive the nested section. The web implementation converts it to a flat initialization object and keeps only appStoreId and packageName .
 
@@ -13227,7 +13285,7 @@ Last updated on Dec 2, 2026
 
 # App Update — Events
 
-Source: https://nativeupdate-docs.aoneahsan.com/reference/sdk/app-update/events/
+Source: https://docs.nativeupdate.com/reference/sdk/app-update/events/
 
 The App Update interface declares seven event names. Android emits availability and install events during Play flows. iOS emits appUpdateAvailable when its App Store lookup finds a newer version. Web behavior depends on its update implementation; do not use these events as proof that a browser deployment or native binary has installed.
 
@@ -13430,7 +13488,7 @@ Last updated on May 10, 2026
 
 # App Update — Methods
 
-Source: https://nativeupdate-docs.aoneahsan.com/reference/sdk/app-update/methods/
+Source: https://docs.nativeupdate.com/reference/sdk/app-update/methods/
 
 Every public method on the App Update interface. Signatures are copied verbatim from src/definitions.ts in the plugin repo.
 
@@ -13586,7 +13644,7 @@ Last updated on Dec 3, 2026
 
 # App Update — Overview
 
-Source: https://nativeupdate-docs.aoneahsan.com/reference/sdk/app-update/overview/
+Source: https://docs.nativeupdate.com/reference/sdk/app-update/overview/
 
 The App Update API of native-update wraps Google Play In-App Updates and an iOS App Store version check behind one interface. Android can start an in-app Play update. iOS opens the App Store for installation. A fix that changes native code needs a new store binary; Live Update cannot deliver it.
 
@@ -13698,7 +13756,7 @@ Last updated on May 10, 2026
 
 # App Update — Types
 
-Source: https://nativeupdate-docs.aoneahsan.com/reference/sdk/app-update/types/
+Source: https://docs.nativeupdate.com/reference/sdk/app-update/types/
 
 Two TypeScript interfaces define the App Update API surface. Both are exported from the package root:
 
@@ -13798,7 +13856,7 @@ Last updated on May 10, 2026
 
 # Background Update — Config
 
-Source: https://nativeupdate-docs.aoneahsan.com/reference/sdk/background-update/config/
+Source: https://docs.nativeupdate.com/reference/sdk/background-update/config/
 
 BackgroundUpdateConfig is the configuration object passed to enableBackgroundUpdates() . NotificationPreferences controls notifications when a background check finds an available update.
 
@@ -14091,7 +14149,7 @@ Last updated on May 11, 2026
 
 # Background Update — Events
 
-Source: https://nativeupdate-docs.aoneahsan.com/reference/sdk/background-update/events/
+Source: https://docs.nativeupdate.com/reference/sdk/background-update/events/
 
 The native background workers check availability. They do not download, stage, or apply a Live Update bundle. These events are observations from the native code; a JavaScript listener is only available while the app's WebView and bridge are running. A worker can run while the app is closed, so do not use an event listener as the only record of a background result . Check again when the app opens.
 
@@ -14198,7 +14256,7 @@ Last updated on Dec 2, 2026
 
 # Background Update — Methods
 
-Source: https://nativeupdate-docs.aoneahsan.com/reference/sdk/background-update/methods/
+Source: https://docs.nativeupdate.com/reference/sdk/background-update/methods/
 
 Every public method on the Background Update interface. Signatures are copied verbatim from src/definitions.ts in the plugin repo.
 
@@ -14438,7 +14496,7 @@ Last updated on May 11, 2026
 
 # Background Update — Overview
 
-Source: https://nativeupdate-docs.aoneahsan.com/reference/sdk/background-update/overview/
+Source: https://docs.nativeupdate.com/reference/sdk/background-update/overview/
 
 The Background Update API of native-update runs availability checks while your Capacitor app is in the background or closed, using Android WorkManager and iOS BGTaskScheduler , with optional notifications when an update is found. It composes Live Update and App Update into a scheduled job subject to network, battery, and OS constraints.
 
@@ -14568,7 +14626,7 @@ Last updated on May 11, 2026
 
 # Core — Config (PluginInitConfig)
 
-Source: https://nativeupdate-docs.aoneahsan.com/reference/sdk/core/config/
+Source: https://docs.nativeupdate.com/reference/sdk/core/config/
 
 PluginInitConfig is the flat configuration object passed to NativeUpdate.initialize() . Its fields span server connectivity, security, live updates, app updates, and review fallback. The TypeScript fields are optional, but a working hosted update flow needs appId , serverUrl , apiKey , and a signing publicKey .
 
@@ -14959,7 +15017,7 @@ Last updated on Dec 3, 2026
 
 # Core — Lifecycle
 
-Source: https://nativeupdate-docs.aoneahsan.com/reference/sdk/core/lifecycle/
+Source: https://docs.nativeupdate.com/reference/sdk/core/lifecycle/
 
 Five methods on NativeUpdatePlugin manage the lifecycle of the plugin itself. Every other method on every other feature area depends on initialize() having resolved.
 
@@ -15140,7 +15198,7 @@ Last updated on Aug 5, 2026
 
 # Live Update — Config
 
-Source: https://nativeupdate-docs.aoneahsan.com/reference/sdk/live-update/config/
+Source: https://docs.nativeupdate.com/reference/sdk/live-update/config/
 
 LiveUpdateConfig is the Live Update section of the UpdateConfig shape accepted by NativeUpdate.configure({ liveUpdate: ... }) before initialization. NativeUpdate.initialize() accepts flat PluginInitConfig fields instead. A hosted production update flow needs an app ID, HTTPS server URL, app API key, and signing public key.
 
@@ -15217,7 +15275,7 @@ Default | — |
 HTTPS origin of your update server. Plain HTTP is rejected at startup — use HTTPS even in development. Trailing slash is optional. The plugin appends /v1/updates/check itself, so for the hosted backend the value is:
 
 ```
-serverUrl: 'https://nativeupdatebe.aoneahsan.com/api'
+serverUrl: 'https://api.nativeupdate.com/api'
 ```
 
 ### apiKey
@@ -15443,7 +15501,7 @@ Last updated on Aug 5, 2026
 
 # Live Update — Enums
 
-Source: https://nativeupdate-docs.aoneahsan.com/reference/sdk/live-update/enums/
+Source: https://docs.nativeupdate.com/reference/sdk/live-update/enums/
 
 Every enum the Live Update API uses, with the wire value (the string the SDK actually sends and stores) for each member. Enums survive TypeScript's compile step and are exported as runtime values:
 
@@ -15562,7 +15620,7 @@ Last updated on May 10, 2026
 
 # Live Update — Events
 
-Source: https://nativeupdate-docs.aoneahsan.com/reference/sdk/live-update/events/
+Source: https://docs.nativeupdate.com/reference/sdk/live-update/events/
 
 Two events fire during the Live Update lifecycle. Subscribe with addListener() ; the returned handle has a remove() method you call when you no longer need the listener (typically in your component unmount or app shutdown hook).
 
@@ -15739,7 +15797,7 @@ Last updated on May 10, 2026
 
 # Live Update — Methods
 
-Source: https://nativeupdate-docs.aoneahsan.com/reference/sdk/live-update/methods/
+Source: https://docs.nativeupdate.com/reference/sdk/live-update/methods/
 
 Every public method on the Live Update interface, grouped by concern. Signatures are copied verbatim from src/definitions.ts in the plugin repo and stay in sync with the published native-update npm package.
 
@@ -16074,7 +16132,7 @@ Last updated on Dec 1, 2026
 
 # Live Update — Overview
 
-Source: https://nativeupdate-docs.aoneahsan.com/reference/sdk/live-update/overview/
+Source: https://docs.nativeupdate.com/reference/sdk/live-update/overview/
 
 The Live Update API of native-update ships JavaScript bundles to installed Capacitor apps over the air, replacing the bundled web assets at runtime without rebuilding or resubmitting the app. It is one of four feature areas exposed by the plugin (alongside App Update, App Review, and Background Updates) and is the largest by surface area: 20 methods, 11 types, 5 enums, 2 events, and one config object.
 
@@ -16189,7 +16247,7 @@ Last updated on Dec 1, 2026
 
 # Live Update — Types
 
-Source: https://nativeupdate-docs.aoneahsan.com/reference/sdk/live-update/types/
+Source: https://docs.nativeupdate.com/reference/sdk/live-update/types/
 
 Every TypeScript interface used by Live Update methods. Field tables list every property, the type, whether it is required, and what it means. Examples show realistic shapes — not invented values.
 
@@ -16404,7 +16462,7 @@ Last updated on Aug 5, 2026
 
 # Security — Certificate Pinning
 
-Source: https://nativeupdate-docs.aoneahsan.com/reference/sdk/security/certificate-pinning/
+Source: https://docs.nativeupdate.com/reference/sdk/security/certificate-pinning/
 
 Certificate pinning binds your app to one or more public keys in the server's TLS certificate chain. Configure it under SecurityConfig.certificatePinning in your PluginInitConfig . The native SDK compares sha256/<base64> SPKI hashes, rather than fingerprints of the complete certificate.
 
@@ -16569,7 +16627,7 @@ Last updated on May 11, 2026
 
 # Security — Error Codes
 
-Source: https://nativeupdate-docs.aoneahsan.com/reference/sdk/security/error-codes/
+Source: https://docs.nativeupdate.com/reference/sdk/security/error-codes/
 
 UpdateErrorCode lists the SDK's named error categories. Six values remain for compatibility but are not emitted by the 5.x SDK; they are marked below. Some methods return an UpdateError object inside a result; others reject. Native bridge rejections and web errors do not always have the same JavaScript shape, so inspect an unknown rejection before reading its code .
 
@@ -16738,7 +16796,7 @@ Last updated on Dec 3, 2026
 
 # Security — Overview
 
-Source: https://nativeupdate-docs.aoneahsan.com/reference/sdk/security/overview/
+Source: https://docs.nativeupdate.com/reference/sdk/security/overview/
 
 The Security API of native-update exposes the active security posture of the plugin ( getSecurityInfo() ), lets you tighten transport security with certificate pinning ( CertificatePinning ), and surfaces a typed catalogue of error codes ( UpdateErrorCode ) so you can branch on specific failure modes. Bundle signing and checksum verification are also part of the security story but are configured under LiveUpdateConfig — not the security block — because they are bundle-lifecycle concerns.
 
@@ -16958,7 +17016,7 @@ Last updated on May 11, 2026
 
 # Your first OTA update
 
-Source: https://nativeupdate-docs.aoneahsan.com/tutorials/first-ota-update/
+Source: https://docs.nativeupdate.com/tutorials/first-ota-update/
 
 This tutorial publishes one web change over the air to a test build. You need a working Capacitor 9 app, an Android or iOS test device, and an account on the hosted Native Update service . The update server must use HTTPS. Keep this first run on a test channel so you can verify the entire path before releasing to users.
 
@@ -16991,7 +17049,7 @@ await NativeUpdate.initialize({
 
 appId: '550e8400-e29b-41d4-a716-446655440000', // hosted dashboard app_id
 
-serverUrl: 'https://nativeupdatebe.aoneahsan.com/api',
+serverUrl: 'https://api.nativeupdate.com/api',
 
 apiKey: import.meta.env.VITE_NATIVE_UPDATE_API_KEY,
 
@@ -17073,7 +17131,7 @@ Last updated on Dec 2, 2026
 
 # What a white-label license delivers
 
-Source: https://nativeupdate-docs.aoneahsan.com/white-label/delivery/
+Source: https://docs.nativeupdate.com/white-label/delivery/
 
 A license covers the parts you choose on the pricing page .
 Today there are two.
@@ -17152,7 +17210,7 @@ Last updated on Nov 13, 2026
 
 # White-label questions
 
-Source: https://nativeupdate-docs.aoneahsan.com/white-label/faq/
+Source: https://docs.nativeupdate.com/white-label/faq/
 
 ## Do I get the source code with a license?
 
@@ -17205,7 +17263,7 @@ Last updated on Nov 13, 2026
 
 # White-label and licensing
 
-Source: https://nativeupdate-docs.aoneahsan.com/white-label/overview/
+Source: https://docs.nativeupdate.com/white-label/overview/
 
 Native Update can run under another company's name. Your customers sign in to a dashboard with your logo on it, on
 your domain, and their Capacitor apps check your update server for releases. The Native Update team hosts it,
@@ -17247,7 +17305,7 @@ Last updated on Nov 13, 2026
 
 # Setting up a white-label deployment
 
-Source: https://nativeupdate-docs.aoneahsan.com/white-label/setup/
+Source: https://docs.nativeupdate.com/white-label/setup/
 
 - Pay on the pricing page. You pay by Wise bank transfer for the exact total and send us the transfer reference.
 Once we've confirmed the transfer, the license email arrives with your license key and its certificate. The
@@ -17287,7 +17345,7 @@ Last updated on Dec 20, 2026
 
 # Updates and renewals
 
-Source: https://nativeupdate-docs.aoneahsan.com/white-label/updates/
+Source: https://docs.nativeupdate.com/white-label/updates/
 
 An update is every Native Update release after yours: new plugin versions, server releases and dashboard changes.
 We apply them to your deployment; your customers pick up a new plugin version when they upgrade the package.
@@ -17319,7 +17377,7 @@ Last updated on Dec 20, 2026
 
 # Verify a white-label license
 
-Source: https://nativeupdate-docs.aoneahsan.com/white-label/verify/
+Source: https://docs.nativeupdate.com/white-label/verify/
 
 Paste a license key or a domain into the verify page .
 Verification is run by our licensing service.
@@ -17347,7 +17405,7 @@ The JSON names the license, so a check by domain can find it:
 
 "domain": "updates.your-company.com",
 
-"verifyUrl": "https://nativeupdate.aoneahsan.com/verify-license?key=NATIVEUPDATE-WL-…",
+"verifyUrl": "https://nativeupdate.com/verify-license?key=NATIVEUPDATE-WL-…",
 
 "issuedAt": "…"
 

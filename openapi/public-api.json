@@ -7,16 +7,16 @@
     "description": "Everything the Native Update dashboard does — create and configure apps, mint and rotate API keys, manage a signing key, back up a keystore, upload a bundle, publish it, promote it between channels, adjust a rollout — over HTTP. Intended for CI, scripts, and agents.\n\n**Authentication:** `Authorization: Bearer nu_pat_…`. An access token is a user-level secret with no origin restrictions: keep it in a CI secret or server environment variable, never in a browser or a repository. This plane sends no CORS headers on purpose.\n\n**Not the same as an app API key.** `nu_app_…` keys authenticate the plugin inside your app against `/api/v1/updates/check`; they are rejected here.\n\n**Scoping:** a token reaches the apps selected for it in the dashboard, or — when created with `all_apps` — every app you own, including apps created later. Creating an app with an explicitly-scoped token auto-attaches it. Anything out of scope answers 404 — never 403 — so the API cannot be used to discover other people's apps.\n\n**Permissions:** every valid token may `manage` (read; create and edit apps; mint, rotate and restrict API keys; create and rotate a signing key; upload, publish, promote and roll out builds; upload and download a keystore). The three delete permissions — `builds.delete`, `apps.delete`, `keys.delete` — are opt-in and off by default.\n\n**Access tokens are dashboard-only.** There is no endpoint to create, rotate, or delete a token here; a leaked token can never mint another token or widen its own reach.\n\n**Uploads are queued:** POSTing a bundle returns 202 with a job id. Read `GET /jobs/{jobId}`, then again on each signal from the job's `live` topic, until `completed` or `failed`. A 202 means accepted, not live.",
     "contact": {
       "name": "Native Update team",
-      "url": "https://nativeupdate.aoneahsan.com/contact"
+      "url": "https://nativeupdate.com/contact"
     },
     "license": {
       "name": "Native Update License (proprietary)",
-      "url": "https://nativeupdate.aoneahsan.com/terms"
+      "url": "https://nativeupdate.com/terms"
     }
   },
   "servers": [
     {
-      "url": "https://nativeupdatebe.aoneahsan.com/api/public/v1",
+      "url": "https://api.nativeupdate.com/api/public/v1",
       "description": "Hosted Native Update service"
     }
   ],
@@ -569,7 +569,7 @@
                 "example": {
                   "data": {
                     "job_id": "01hq2xk8vt9r3m4n5p6q7s8t9v",
-                    "status_url": "https://nativeupdatebe.aoneahsan.com/api/public/v1/jobs/01hq2xk8vt9r3m4n5p6q7s8t9v",
+                    "status_url": "https://api.nativeupdate.com/api/public/v1/jobs/01hq2xk8vt9r3m4n5p6q7s8t9v",
                     "build": {
                       "id": 42,
                       "version": "1.2.0",
@@ -1809,7 +1809,7 @@
                       "channel": "production"
                     },
                     "error": null,
-                    "status_url": "https://nativeupdatebe.aoneahsan.com/api/public/v1/jobs/01hq2xk8vt9r3m4n5p6q7s8t9v",
+                    "status_url": "https://api.nativeupdate.com/api/public/v1/jobs/01hq2xk8vt9r3m4n5p6q7s8t9v",
                     "queued_at": "2026-07-16T09:00:00+00:00",
                     "started_at": "2026-07-16T09:00:03+00:00",
                     "finished_at": "2026-07-16T09:00:12+00:00",

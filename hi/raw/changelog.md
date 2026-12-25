@@ -516,7 +516,7 @@ No runtime behaviour changed for ESM consumers.
   and download a `.zip` up to 10 MB, held with private visibility and only ever
   streamed back through the API, never a public URL). CI or an agent can now
   provision and run an app end to end without the dashboard. Machine-readable
-  spec: <https://nativeupdate-docs.aoneahsan.com/openapi/public-api.json>
+  spec: <https://docs.nativeupdate.com/openapi/public-api.json>
   (now v1.1.0), with a front-matter-stripped Markdown mirror at `/raw/*.md`
   indexed by `/raw/manifest.json`.
 - **`all_apps` token scope.** An access token can now cover **every app you own**
@@ -561,9 +561,9 @@ No runtime behaviour changed for ESM consumers.
 - **Public Management API — manage your apps and releases over HTTP.** Everything
   the dashboard does (list apps, upload a bundle, publish, promote between
   channels, adjust a rollout, delete) is now an API at
-  `https://nativeupdatebe.aoneahsan.com/api/public/v1`, for CI, scripts, and
+  `https://api.nativeupdate.com/api/public/v1`, for CI, scripts, and
   agents. Machine-readable spec:
-  <https://nativeupdate-docs.aoneahsan.com/openapi/public-api.json>
+  <https://docs.nativeupdate.com/openapi/public-api.json>
 - **Access tokens** — a new user-level credential (`nu_pat_…`), created in the
   dashboard under **Access Tokens**:
   - **App-scoped.** Tick the apps a token may manage; it reaches nothing else.
@@ -639,7 +639,7 @@ No runtime behaviour changed for ESM consumers.
 
 ### Changed
 - **npm `repository` link now points to the public documentation site**
-  (`https://nativeupdate-docs.aoneahsan.com`) instead of the private source
+  (`https://docs.nativeupdate.com`) instead of the private source
   repository (which returned 404 for the public on the npm package page).
   Metadata-only release — no plugin code, API, or runtime changes.
 
@@ -705,17 +705,17 @@ No runtime behaviour changed for ESM consumers.
 
 ### Changed
 - **Canonical `serverUrl` rule documented everywhere:**
-  `https://nativeupdatebe.aoneahsan.com/api` — the plugin appends
+  `https://api.nativeupdate.com/api` — the plugin appends
   `/v1/updates/check`. Fixed the wrong `…/api/updates` examples in the
-  website's AI docs dump and the stale `api.nativeupdate.aoneahsan.com`
+  website's AI docs dump and the stale `api.nativeupdate.com`
   host in MIGRATION.md.
 - **node-express example implements the real contract** (X-API-Key auth,
   contract field names, SHA-256 checksums at upload, semver comparison) —
   it previously served the legacy fictional shape.
 - **Canonical documentation moved to
-  [nativeupdate-docs.aoneahsan.com](https://nativeupdate-docs.aoneahsan.com)**
+  [docs.nativeupdate.com](https://docs.nativeupdate.com)**
   (Docusaurus on GitHub Pages, CI-deployed on every push). README and all
-  package links now point there; `nativeupdate.aoneahsan.com/docs/*` URLs
+  package links now point there; `nativeupdate.com/docs/*` URLs
   301-redirect to the matching page, so previously published links keep
   working.
 - **npm tarball slimmed.** `files[]` now ships a curated doc set
@@ -743,7 +743,7 @@ No runtime behaviour changed for ESM consumers.
   accurate "What Ships in This Package", corrected `startImmediateUpdate`
   → `performImmediateUpdate`, fixed the live-update example to the real
   `SyncResult.status` + `getLatest()` flow, corrected the requirement to
-  Capacitor 8.x and the backend host to `nativeupdatebe.aoneahsan.com`.
+  Capacitor 8.x and the backend host to `api.nativeupdate.com`.
 - **AI-INTEGRATION-GUIDE.md now matches the real API.** Nested
   `UpdateConfig` for `configure()`, `SyncResult.status` enum,
   `download({url, version, checksum})`, `canRequestReview().canRequest`,
@@ -822,7 +822,7 @@ No runtime behaviour changed for ESM consumers.
 
 ### Fixed
 - Doc drift: backend is Laravel 13 (not 11); the test suite is PHPUnit
-  (not Pest); canonical backend host is `nativeupdatebe.aoneahsan.com`.
+  (not Pest); canonical backend host is `api.nativeupdate.com`.
 
 ## [3.0.1] - 2026-05-11
 
@@ -833,7 +833,7 @@ No runtime behaviour changed for ESM consumers.
   Tutorials (2), How-to guides (6), Concepts (6), Getting Started (2),
   About + intro pages. Full Diátaxis coverage. Lives in the sibling
   `native-update-docs/` repository; deployed to Firebase Hosting at
-  `docs.nativeupdate.aoneahsan.com`. Discovery files (`robots.txt`
+  `docs.nativeupdate.com`. Discovery files (`robots.txt`
   with 30+ AI-bot allowlist, `llms.txt`, `llms-full.txt`, `humans.txt`,
   `.well-known/security.txt`, `sitemap-index.json`, `sitemap.xml`)
   and 3 JSON-LD blocks per page (WebSite, SoftwareApplication,
