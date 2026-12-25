@@ -7,14 +7,14 @@
       "id": "rentparty",
       "name": "Rent Party",
       "category": "web-app",
-      "url": "https://rentparty.aoneahsan.com",
+      "url": "https://playrentparty.com",
       "mainOrder": 1,
-      "docs": "https://rentparty-docs.aoneahsan.com",
+      "docs": "https://docs.playrentparty.com",
       "logo": "/ecosystem/rentparty.svg",
       "places": [
         {
           "id": "website",
-          "href": "https://rentparty.aoneahsan.com"
+          "href": "https://playrentparty.com"
         },
         {
           "id": "play",
@@ -22,7 +22,7 @@
         },
         {
           "id": "docs",
-          "href": "https://rentparty-docs.aoneahsan.com"
+          "href": "https://docs.playrentparty.com"
         }
       ],
       "facts": [
@@ -64,14 +64,14 @@
       "id": "lifewell",
       "name": "LifeWell",
       "category": "web-app",
-      "url": "https://lifewell.aoneahsan.com",
+      "url": "https://lifewellapp.com",
       "mainOrder": 2,
-      "docs": "https://lifewell-docs.aoneahsan.com",
+      "docs": "https://docs.lifewellapp.com",
       "logo": "/ecosystem/lifewell.svg",
       "places": [
         {
           "id": "website",
-          "href": "https://lifewell.aoneahsan.com"
+          "href": "https://lifewellapp.com"
         },
         {
           "id": "play",
@@ -79,7 +79,7 @@
         },
         {
           "id": "docs",
-          "href": "https://lifewell-docs.aoneahsan.com"
+          "href": "https://docs.lifewellapp.com"
         }
       ],
       "facts": [
@@ -695,18 +695,18 @@
       "id": "empora",
       "name": "Empora",
       "category": "wordpress-plugin",
-      "url": "https://empora.aoneahsan.com",
+      "url": "https://emporacommerce.com",
       "mainOrder": 13,
-      "docs": "https://empora-docs.aoneahsan.com",
+      "docs": "https://docs.emporacommerce.com",
       "logo": "/ecosystem/empora.svg",
       "places": [
         {
           "id": "website",
-          "href": "https://empora.aoneahsan.com"
+          "href": "https://emporacommerce.com"
         },
         {
           "id": "docs",
-          "href": "https://empora-docs.aoneahsan.com"
+          "href": "https://docs.emporacommerce.com"
         }
       ],
       "facts": [
