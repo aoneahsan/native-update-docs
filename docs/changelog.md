@@ -14,6 +14,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 Entries labelled “development draft” were never published to npm. Published release dates below follow the npm registry, including the corrected 1.0.6, 1.0.7 and 1.4.0 dates.
 
+## [Unreleased]
+
+## [5.2.5] - 2026-12-25
+
+### Changed
+
+- **Native Update has its own domain.** The dashboard is at `nativeupdate.com`, the docs at `docs.nativeupdate.com` and the
+  API at `https://api.nativeupdate.com/api`. The CLI uses the new API address by default.
+- Apps already in people's hands need nothing: the old API address, `nativeupdatebe.aoneahsan.com`, still answers every call.
+  Set `serverUrl` to the new one in your next release.
+- When you point the CLI at the old address it prints one line on stderr naming the new one. Its output on stdout is the same.
+
 ## [5.2.4] - 2026-12-22
 
 ### Changed
