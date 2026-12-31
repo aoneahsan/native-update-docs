@@ -41,12 +41,12 @@
     "@docusaurus/theme-common": "patch:@docusaurus/theme-common@npm%3A3.10.2#~/.yarn/patches/@docusaurus-theme-common-npm-3.10.2-85e78ac998.patch",
     "@docusaurus/theme-mermaid": "^3.10.2",
     "@easyops-cn/docusaurus-search-local": "^0.55.3",
-    "@fontsource/noto-nastaliq-urdu": "^5.3.1",
-    "@fontsource/noto-sans-arabic": "^5.3.1",
-    "@fontsource/noto-sans-devanagari": "^5.3.2",
-    "@fontsource/noto-sans-jp": "^5.3.2",
-    "@fontsource/noto-sans-sc": "^5.3.2",
-    "@mdx-js/react": "^3.1.1",
+    "@fontsource/noto-nastaliq-urdu": "^6.0.1",
+    "@fontsource/noto-sans-arabic": "^6.0.1",
+    "@fontsource/noto-sans-devanagari": "^6.0.1",
+    "@fontsource/noto-sans-jp": "^6.0.2",
+    "@fontsource/noto-sans-sc": "^6.0.2",
+    "@mdx-js/react": "^3.2.0",
     "clsx": "^2.1.1",
     "mermaid": "^13.0.0",
     "prism-react-renderer": "^2.4.1",
@@ -73,8 +73,14 @@
       "last 5 safari version"
     ]
   },
-  "packageManager": "yarn@4.18.1",
+  "packageManager": "yarn@4.19.0",
   "resolutions": {
-    "@docusaurus/theme-common@npm:3.10.2": "patch:@docusaurus/theme-common@npm%3A3.10.2#~/.yarn/patches/@docusaurus-theme-common-npm-3.10.2-85e78ac998.patch"
+    "@docusaurus/theme-common@npm:3.10.2": "patch:@docusaurus/theme-common@npm%3A3.10.2#~/.yarn/patches/@docusaurus-theme-common-npm-3.10.2-85e78ac998.patch",
+    "@docusaurus/core/tinypool": "^2.2.0",
+    "copy-webpack-plugin/serialize-javascript": "^7.1.3",
+    "css-minimizer-webpack-plugin/serialize-javascript": "^7.1.3",
+    "sockjs/uuid": "^11.1.1",
+    "sockjs/websocket-driver": "^0.8.3",
+    "rtlcss": "~4.5.0"
   }
 }

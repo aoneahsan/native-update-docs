@@ -21,7 +21,7 @@ Public Docusaurus documentation for the `native-update` Capacitor plugin. This i
 - Verify API descriptions against the sibling product's source. Never invent a capability, method, version, or statistic.
 - This repository uses Yarn 4.18.1, Node 26.13.1 LTS (`.nvmrc`, `engines >=26.13.1`), and `yarn.lock`. `package.json` pins the package manager. Packages: `docs/PACKAGES.md` (excluded from the site).
 
-<!-- fleet:node-26-13-1 v1 --> Node 26.13.1 LTS (.nvmrc), packages latest — 2026-11-16
+<!-- fleet:node-26-15-1 v1 --> Node 26.15.1 LTS (.nvmrc), packages latest — 2026-12-31
 
 ## Release and deploy
 

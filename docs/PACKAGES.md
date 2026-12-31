@@ -1,6 +1,6 @@
 # Packages — native-update-docs
 
-**Last Updated:** 2026-12-23 (patch on `@docusaurus/theme-common`); 2026-12-22 (TypeScript 7.1.2); 2026-12-20 (type packages, lockfile refresh, advisories listed below); 2026-12-11 (the five Noto script faces, finding F40); 2026-12-01 (plugin 5.0.0 docs sync and latest compatible type packages; Node 26.13.1). Internal record: excluded from the site by `exclude` in `docusaurus.config.ts`. Vulnerable transitive pins that
+**Last Updated:** 2026-12-31 (patch on `@docusaurus/theme-common`); 2026-12-22 (TypeScript 7.1.2); 2026-12-20 (type packages, lockfile refresh, advisories listed below); 2026-12-11 (the five Noto script faces, finding F40); 2026-12-01 (plugin 5.0.0 docs sync and latest compatible type packages; Node 26.13.1). Internal record: excluded from the site by `exclude` in `docusaurus.config.ts`. Vulnerable transitive pins that
 Docusaurus still carries are tracked in `../native-update/docs/PACKAGES.md`.
 
 | Package | Range | Kind |
@@ -41,6 +41,13 @@ protects. `yarn typecheck` passes on it.
 The five `@fontsource` packages (OFL-1.1, self-hosted) give the zh-Hans, ja, hi, ar and ur builds their script face:
 `src/css/script-faces/<locale>.css` imports it, and `docusaurus.config.ts` adds that file to its own locale's CSS only.
 Chinese and Japanese come in Google's unicode-range slices, so a page downloads only the slices its text uses.
+
+## 2026-12-31: every package at its latest
+
+- **`package.json`:** 7 updated; majors: `@fontsource/noto-nastaliq-urdu` ^5.3.1 → ^6.0.1, `@fontsource/noto-sans-arabic` ^5.3.1 → ^6.0.1, `@fontsource/noto-sans-devanagari` ^5.3.2 → ^6.0.1, `@fontsource/noto-sans-jp` ^5.3.2 → ^6.0.2, `@fontsource/noto-sans-sc` ^5.3.2 → ^6.0.2.
+- Node 26.15.1; indirect packages refreshed inside their ranges.
+- `rtlcss` stays at 4.5: 4.6 silently drops the right-to-left layout in Docusaurus 3.10.
+- This section replaces older notes below that say otherwise.
 
 ## `WEBPACK_URL_LOADER_LIMIT=0` in `build`
 
