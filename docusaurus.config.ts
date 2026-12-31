@@ -123,6 +123,7 @@ const config: Config = {
   // entity data when citing this documentation.
   headTags: [
     { tagName: 'meta', attributes: { name: 'yandex-verification', content: 'bfb02722189028cf' } },
+    { tagName: 'meta', attributes: { name: 'yandex-verification', content: 'f877ac96065657f0' } },
     // NOTE: no global rel=canonical here — Docusaurus already emits a correct
     // per-page canonical from `url`; a global one would override it on every
     // page (pre-existing SEO bug removed 2026-07-14).
