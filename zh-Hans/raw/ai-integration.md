@@ -105,7 +105,7 @@ import { NativeUpdate } from 'native-update';
 await NativeUpdate.addListener('updateFloorChanged', (status) => {
   // status.verdict: 'allow' | 'wait' | 'notice' | 'block'
   if (status.verdict === 'block') showUpdateRequired(status); // full screen, role="alertdialog", no close, no back
-  else if (status.verdict === 'notice' && !status.noticeDismissed) showNotice(status.startsLeft);
+  else if (status.verdict === 'notice' && !status.noticeDismissed) showNotice(status.opensLeft); // null: name no limit
 });
 
 // After the first paint of each cold start, and on resume. Never on a timer; a resume never counts as a start.
@@ -120,7 +120,13 @@ await NativeUpdate.updateFloorNow();
 await NativeUpdate.dismissUpdateFloorNotice();
 ```
 
-The floor is set per app and platform on the server (`npx native-update floor set <app> --platform android --min-version 1.16.0`). Web always gets `allow`. Below the floor the plugin runs Play's immediate update and an OTA check by itself, waits up to `firstRunWaitMinutes` (10) on the first run, then reports `notice` with `startsLeft`; at `graceStarts` (3) counted starts `mode: 'block'` reports `block`. For a Tauri window or a browser extension, import `createUpdateFloor` from `native-update/update-floor` (no Capacitor import) with `tauriUpdateStep` / `extensionUpdateStep`; extensions count `extensionGraceDays` (7) instead of starts. Wire format: `docs/protocol/CLIENT-PROTOCOL.md` section 6.
+The floor is set per app and platform on the server (`npx native-update floor set <app> --platform android --min-version 1.16.0`). Web always gets `allow`. Below the floor the plugin runs Play's immediate update and an OTA check by itself, waits up to `firstRunWaitMinutes` (10) on the first run, then reports `notice`; at `graceStarts` (3) counted starts `mode: 'block'` reports `block`. For a Tauri window or a browser extension, import `createUpdateFloor` from `native-update/update-floor` (no Capacitor import) with `tauriUpdateStep` / `extensionUpdateStep`; extensions count `extensionGraceDays` (7) instead of starts. Wire format: `docs/protocol/CLIENT-PROTOCOL.md` section 6.
+
+**What to print.** `opensLeft` is how many more times the app opens before it blocks. It is `null` in observe mode, which never blocks: say that an update is due and name no limit. `startsLeft` also counts in observe mode, and its last start is the one that blocks. For an extension, name `daysLeft` only when `mode` is `block`.
+
+**Extensions and Tauri windows.** Pass your own page as the third argument, `extensionUpdateNow(browser.runtime, openUrl, listingUrl)` or `tauriUpdateNow(updater, openUrl, downloadUrl)`. It opens when the server has no store link; without either, Update Now has nothing to open.
+
+**Content-Security-Policy.** A `Content-Security-Policy` tag inside your built `index.html` applies in the installed app too. When its `connect-src` leaves out your `serverUrl` host, the floor can't be read and nobody sees a notice, while OTA updates keep working because they go through native code. Check the build with `npx native-update floor check-policy dist` (add `--server-url` when you host the server yourself).
 
 ## API Reference
 
@@ -215,7 +221,7 @@ Available events (see `src/definitions.ts` for payload types):
 | `appUpdateStateChanged` / `appUpdateProgress` | Native app-store update state/progress changes |
 | `appUpdateAvailable` / `appUpdateReady` / `appUpdateFailed` | App-store update lifecycle |
 | `appUpdateNotificationClicked` / `appUpdateInstallClicked` | User interacted with an app-update notification |
-| `updateFloorChanged` | The update floor decided again (`UpdateFloorStatus`: `verdict`, `startsLeft`, `daysLeft`, `noticeDismissed`, …) |
+| `updateFloorChanged` | The update floor decided again (`UpdateFloorStatus`: `verdict`, `opensLeft`, `startsLeft`, `daysLeft`, `noticeDismissed`, …) |
 
 ```typescript
 import { NativeUpdate } from 'native-update';

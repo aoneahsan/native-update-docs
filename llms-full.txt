@@ -189,7 +189,7 @@ Side-by-side phase: keep `cordova-plugin-code-push` installed while you wire `na
 | Fact | Value |
 |---|---|
 | npm package | `native-update` |
-| Current version | 5.2.5 |
+| Current version | 5.3.0 |
 | License | Native Update License (proprietary) from 4.1.2 |
 | Capacitor compatibility | 8+ |
 | Android min SDK | 22 (Android 5.1) |
@@ -403,7 +403,7 @@ How to choose · The API contract · The Express example
 
 ## Versions and the update floor
 
-These docs describe native-update 5.2.5, in version 5, the one major we maintain. New features and fixes land in 5 only. Version 4, for Capacitor 8, takes security fixes until 14 February 2027 and nothing after that, so plan the move to Capacitor 9 before then.
+These docs describe native-update 5.3.0, in version 5, the one major we maintain. New features and fixes land in 5 only. Version 4, for Capacitor 8, takes security fixes until 14 February 2027 and nothing after that, so plan the move to Capacitor 9 before then.
 From 5.1.0 you can set an update floor: the oldest version each platform of your app still accepts. A device below it first tries to update itself, then shows the notice your app draws, and in block mode a full-screen prompt to update. Set it in the dashboard, or with native-update floor set from CI.
 Set an update floor · Changelog
 
@@ -858,7 +858,7 @@ await NativeUpdate.addListener('updateFloorChanged', (status) => {
 
 if (status.verdict === 'block') showUpdateRequired(status); // full screen, role="alertdialog", no close, no back
 
-else if (status.verdict === 'notice' && !status.noticeDismissed) showNotice(status.startsLeft);
+else if (status.verdict === 'notice' && !status.noticeDismissed) showNotice(status.opensLeft); // null: name no limit
 
 });
 
@@ -881,7 +881,13 @@ await NativeUpdate.updateFloorNow();
 await NativeUpdate.dismissUpdateFloorNotice();
 ```
 
-The floor is set per app and platform on the server ( npx native-update floor set <app> --platform android --min-version 1.16.0 ). Web always gets allow . Below the floor the plugin runs Play's immediate update and an OTA check by itself, waits up to firstRunWaitMinutes (10) on the first run, then reports notice with startsLeft ; at graceStarts (3) counted starts mode: 'block' reports block . For a Tauri window or a browser extension, import createUpdateFloor from native-update/update-floor (no Capacitor import) with tauriUpdateStep / extensionUpdateStep ; extensions count extensionGraceDays (7) instead of starts. Wire format: docs/protocol/CLIENT-PROTOCOL.md section 6.
+The floor is set per app and platform on the server ( npx native-update floor set <app> --platform android --min-version 1.16.0 ). Web always gets allow . Below the floor the plugin runs Play's immediate update and an OTA check by itself, waits up to firstRunWaitMinutes (10) on the first run, then reports notice ; at graceStarts (3) counted starts mode: 'block' reports block . For a Tauri window or a browser extension, import createUpdateFloor from native-update/update-floor (no Capacitor import) with tauriUpdateStep / extensionUpdateStep ; extensions count extensionGraceDays (7) instead of starts. Wire format: docs/protocol/CLIENT-PROTOCOL.md section 6.
+
+What to print. opensLeft is how many more times the app opens before it blocks. It is null in observe mode, which never blocks: say that an update is due and name no limit. startsLeft also counts in observe mode, and its last start is the one that blocks. For an extension, name daysLeft only when mode is block .
+
+Extensions and Tauri windows. Pass your own page as the third argument, extensionUpdateNow(browser.runtime, openUrl, listingUrl) or tauriUpdateNow(updater, openUrl, downloadUrl) . It opens when the server has no store link; without either, Update Now has nothing to open.
+
+Content-Security-Policy. A Content-Security-Policy tag inside your built index.html applies in the installed app too. When its connect-src leaves out your serverUrl host, the floor can't be read and nobody sees a notice, while OTA updates keep working because they go through native code. Check the build with npx native-update floor check-policy dist (add --server-url when you host the server yourself).
 
 ## API Reference
 
@@ -992,7 +998,7 @@ backgroundUpdateNotification | A background-update notification is shown/tapped 
 appUpdateStateChanged / appUpdateProgress | Native app-store update state/progress changes |
 appUpdateAvailable / appUpdateReady / appUpdateFailed | App-store update lifecycle |
 appUpdateNotificationClicked / appUpdateInstallClicked | User interacted with an app-update notification |
-updateFloorChanged | The update floor decided again ( UpdateFloorStatus : verdict , startsLeft , daysLeft , noticeDismissed , …) |
+updateFloorChanged | The update floor decided again ( UpdateFloorStatus : verdict , opensLeft , startsLeft , daysLeft , noticeDismissed , …) |
 
 ```
 import { NativeUpdate } from 'native-update';
@@ -2729,6 +2735,25 @@ Entries labelled “development draft” were never published to npm. Published 
 
 ## [Unreleased]
 
+## [5.3.0] - 2026-12-31
+
+### Added
+
+- opensLeft on the update floor's status : how many more times the app opens before it blocks, ready to print. It is
+null in observe mode, which never blocks, and for extensions. startsLeft is unchanged; its last start is the one that
+blocks, so apps that printed it promised one opening too many.
+
+- extensionUpdateNow and tauriUpdateNow take your own store or download page as a third argument. It opens when the
+server has no store link.
+
+- native-update floor check-policy [folder] checks that a Content-Security-Policy tag in the built app lets the update
+floor reach the server.
+
+### Fixed
+
+- An extension's Update Now did nothing when the server had no store link, so block mode could leave people with no way
+out. Pass your listing as the third argument.
+
 ## [5.2.5] - 2026-12-25
 
 ### Changed
@@ -4249,7 +4274,7 @@ warning and the call is a no-op. Pass serverUrl to initialize() .
 - Delta updates require server-side implementation
 
 Edit this page
-Last updated on Dec 22, 2026
+Last updated on Dec 25, 2026
 
 ---
 

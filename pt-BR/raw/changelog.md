@@ -7,6 +7,23 @@ Entries labelled “development draft” were never published to npm. Published 
 
 ## [Unreleased]
 
+## [5.3.0] - 2026-12-31
+
+### Added
+
+- **`opensLeft` on the update floor's status**: how many more times the app opens before it blocks, ready to print. It is
+  `null` in observe mode, which never blocks, and for extensions. `startsLeft` is unchanged; its last start is the one that
+  blocks, so apps that printed it promised one opening too many.
+- **`extensionUpdateNow` and `tauriUpdateNow` take your own store or download page** as a third argument. It opens when the
+  server has no store link.
+- **`native-update floor check-policy [folder]`** checks that a Content-Security-Policy tag in the built app lets the update
+  floor reach the server.
+
+### Fixed
+
+- An extension's Update Now did nothing when the server had no store link, so block mode could leave people with no way
+  out. Pass your listing as the third argument.
+
 ## [5.2.5] - 2026-12-25
 
 ### Changed
