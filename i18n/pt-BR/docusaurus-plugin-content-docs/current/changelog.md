@@ -13,6 +13,30 @@ O formato segue o [Keep a Changelog](https://keepachangelog.com/en/1.0.0/), e o 
 
 As entradas marcadas como “rascunho de desenvolvimento” nunca foram publicadas no npm. As datas dos lançamentos publicados seguem o registro do npm, inclusive as datas corrigidas das versões 1.0.6, 1.0.7 e 1.4.0.
 
+## [Não publicado]
+
+- Aplicativos de desktop e extensões de navegador têm o próprio pacote, [`native-update-client`](https://www.npmjs.com/package/native-update-client) (primeira versão: 1.0.0, 2026-12-31). `native-update/update-floor` continua igual.
+
+## [5.3.0] - 2026-12-31
+
+### Adicionado
+
+- **`opensLeft` no estado da versão mínima:** quantas vezes o aplicativo ainda abre antes de ser bloqueado, pronto para exibir. É `null` no modo observe, que nunca bloqueia, e nas extensões. `startsLeft` não mudou; a última inicialização dele é a que bloqueia, por isso os aplicativos que o exibiam prometiam uma abertura a mais.
+- **`extensionUpdateNow` e `tauriUpdateNow` aceitam a sua própria página da loja ou de download** como terceiro argumento. Ela abre quando o servidor não tem um link da loja.
+- **`native-update floor check-policy [folder]`** verifica se a tag Content-Security-Policy do aplicativo compilado deixa a consulta da versão mínima chegar ao servidor.
+
+### Corrigido
+
+- Em uma extensão, Update Now não fazia nada quando o servidor não tinha um link da loja, e o modo block podia deixar as pessoas sem saída. Passe a página da sua extensão como terceiro argumento.
+
+## [5.2.5] - 2026-12-25
+
+### Alterado
+
+- **O Native Update tem domínio próprio.** O painel fica em `nativeupdate.com`, a documentação em `docs.nativeupdate.com` e a API em `https://api.nativeupdate.com/api`. A CLI usa o novo endereço da API por padrão.
+- Os aplicativos que as pessoas já têm não precisam de nada: o endereço antigo da API, `nativeupdatebe.aoneahsan.com`, ainda responde a todas as chamadas. Coloque o novo em `serverUrl` na sua próxima versão.
+- Quando a CLI aponta para o endereço antigo, ela escreve no stderr uma linha com o novo. A saída no stdout é a mesma.
+
 ## [5.2.4] - 2026-12-22
 
 ### Alterado

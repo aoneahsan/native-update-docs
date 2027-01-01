@@ -4,7 +4,7 @@ title: "تعيين حد أدنى للإصدار"
 description: "تعيين أقدم إصدار لا تزال كل منصة من منصات تطبيقك تقبله. دونه يحدّث التطبيق نفسه أولًا، ثم يعرض إشعارًا، وفي وضع الحظر يتوقف إلى أن يُحدَّث."
 keywords: [الحد الأدنى لإصدار التطبيق, فرض التحديث capacitor, الحد الأدنى للإصدار, شاشة التحديث الإلزامي, native-update floor]
 last_update:
-  date: 2026-12-20
+  date: 2027-01-01
   author: Native Update team
 ---
 
@@ -51,6 +51,29 @@ await NativeUpdate.updateFloorNow();
 await NativeUpdate.dismissUpdateFloorNotice();
 ```
 
+### تطبيقات سطح المكتب وإضافات المتصفح {#desktop-and-extensions}
+
+لتطبيقات Tauri وإضافات المتصفح حزمة خاصة بها، [`native-update-client`](https://www.npmjs.com/package/native-update-client). لا تحتاج إلى Capacitor، وتقرأ الحد الأدنى في الوقت المناسب، وتخبرك بما ينبغي عرضه.
+
+```ts
+import { createExtensionFloor } from 'native-update-client/extension'; // Tauri: createTauriFloor, 'native-update-client/tauri'
+
+const floor = createExtensionFloor({
+  serverUrl: 'https://api.nativeupdate.com/api',
+  apiKey: 'nu_app_…',
+  browser: chrome,
+  storePage: 'https://chromewebstore.google.com/detail/your-extension-id',
+});
+
+floor.watch((view) => {
+  if (view.kind === 'block') showUpdateRequired(view, () => floor.updateNow());
+  else if (view.kind === 'notice') showNotice(view, () => floor.dismissNotice());
+  else hideBoth();
+});
+```
+
+تجد إعداد Tauri وجميع الخيارات في [ملف README للحزمة](https://www.npmjs.com/package/native-update-client).
+
 ## 2. تعيين الحد الأدنى
 
 من لوحة التحكم يُفتح التطبيق، ثم **الحد الأدنى للإصدار** ← **تعيين حد أدنى**، ويُكتب الحد الأدنى للإصدار. يُقترح رمز الإصدار من الرقم الثاني في الإصدار، فيحصل `1.16.0` على `16`، ويمكنك تغييره إذا كانت رموزك تُحسب بطريقة أخرى.
@@ -77,7 +100,7 @@ npx native-update floor set 550e8400-e29b-41d4-a716-446655440000 --platform andr
 | التطبيق | المتطلبات |
 |---|---|
 | Capacitor 9 | `native-update` 5.1.0 أو أحدث |
-| Tauri وإضافات المتصفح | `native-update/update-floor` من الحزمة نفسها |
+| Tauri وإضافات المتصفح | `native-update-client` 1.0.0 أو أحدث |
 | Flutter وReact Native وiOS الأصلي | SDK 1.4.0 أو أحدث |
 | Android الأصلي | SDK 1.3.0 أو أحدث |
 | الويب | لا شيء: تطبيق الويب يحدّث نفسه |

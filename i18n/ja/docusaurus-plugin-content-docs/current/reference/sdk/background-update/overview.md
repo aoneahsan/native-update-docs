@@ -66,7 +66,7 @@ flowchart TD
 
 ## 導入時に必要なこと
 
-1. 起動時に**`enableBackgroundUpdates()`を呼ぶこと。** SDKは設定を保存するため、`appId`ごとに一度呼べば足ります。
+1. 起動時に **`enableBackgroundUpdates()`を呼ぶこと。** SDKは設定を保存するため、`appId`ごとに一度呼べば足ります。
 2. **実際の実行間隔を見込むこと。** `checkInterval` の単位はミリ秒です。`checkInterval: 900_000`（15分）でも、Androidはそれより遅く、iOSは数時間後に実行される場合があります。
 3. **フォアグラウンドでの補完。** 起動時や復帰時に[`checkForUpdate()`](../live-update/methods.md#checkforupdate)を呼び、適切なタイミングで明示的にダウンロードと適用を行います。バックグラウンド確認が最近動いていない利用者にも対応できます。
 4. **通知の許可を扱うこと。** ネイティブ通知を使うなら[`requestNotificationPermissions()`](./methods.md#requestnotificationpermissions)を呼び、拒否された場合も処理を続けられるようにします。
@@ -116,7 +116,7 @@ await NativeUpdate.enableBackgroundUpdates({
 
 ### 利用者がアプリを強制終了したら？
 
-iOS では、アプリを再び開くまでバックグラウンドの予約が一時停止します。Android の**「強制停止」**も、アプリを開くまで WorkManager の予約済みジョブを止めます。最近使ったアプリの一覧から通常の方法で取り除く操作は別で、必ずしも WorkManager を止めません。
+iOS では、アプリを再び開くまでバックグラウンドの予約が一時停止します。Android の **「強制停止」** も、アプリを開くまで WorkManager の予約済みジョブを止めます。最近使ったアプリの一覧から通常の方法で取り除く操作は別で、必ずしも WorkManager を止めません。
 
 ### この作業で更新確認以外も実行できますか？
 

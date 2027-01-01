@@ -10,7 +10,7 @@ last_update:
 
 # App Update — 概览
 
-**`native-update` 的 App Update API 用统一接口封装 Google Play 应用内更新和 iOS App Store 版本检查。**Android 可启动 Play 的应用内更新；iOS 则打开 App Store 供用户安装。修改原生代码的修复需要新的商店二进制文件，Live Update 无法交付。
+**`native-update` 的 App Update API 用统一接口封装 Google Play 应用内更新和 iOS App Store 版本检查**。Android 可启动 Play 的应用内更新；iOS 则打开 App Store 供用户安装。修改原生代码的修复需要新的商店二进制文件，Live Update 无法交付。
 
 本页介绍整体方式；完整参考见：
 
@@ -37,7 +37,7 @@ last_update:
 |---|---|---|---|
 | `getAppUpdateInfo()` | 返回可用版本、优先级和允许的 Play 流程。 | 按包标识符查询 App Store 版本。 | 报告没有商店二进制更新。 |
 | `performImmediateUpdate()` | 请求 Play 立即更新。 | 打开 App Store；iOS 没有同类应用内安装流程。 | 不执行原生商店安装。 |
-| `startFlexibleUpdate()` | 启动 Play 灵活更新：后台下载并在前台提示。 | **不支持，**抛出 `PLATFORM_NOT_SUPPORTED`。 | **不支持。** |
+| `startFlexibleUpdate()` | 启动 Play 灵活更新：后台下载并在前台提示。 | **不支持**，抛出 `PLATFORM_NOT_SUPPORTED`。 | **不支持。** |
 | `completeFlexibleUpdate()` | 请求 Play 安装已下载的灵活更新。 | **不支持。** | **不支持。** |
 | `openAppStore()` | 打开配置 `packageName` 对应的 Play 链接。 | 打开配置 `appStoreId` 对应的 App Store 链接。 | 在新标签页打开商店网页。 |
 
@@ -100,9 +100,9 @@ sequenceDiagram
 
 ## 每个 App Update 流程都需要
 
-1. **可用的商店目标。**Android 可使用已安装应用的包名。iOS 需要从方法参数、`storeUrl.ios` 或应用的 `AppStoreId` 设置取得 App Store ID；见[配置](./config.md)。
-2. **需要时自行制定最低版本策略。**Play 优先级和 iOS 的 `minimumVersion` 只提供信号；访问阻断须由宿主应用实现。
-3. **回退到 `openAppStore()`。**立即和灵活更新仅适用于 Android。iOS 最终都要将用户引导到 App Store，应先设计好该路径。
+1. **可用的商店目标**。Android 可使用已安装应用的包名。iOS 需要从方法参数、`storeUrl.ios` 或应用的 `AppStoreId` 设置取得 App Store ID；见[配置](./config.md)。
+2. **需要时自行制定最低版本策略**。Play 优先级和 iOS 的 `minimumVersion` 只提供信号；访问阻断须由宿主应用实现。
+3. **回退到 `openAppStore()`**。立即和灵活更新仅适用于 Android。iOS 最终都要将用户引导到 App Store，应先设计好该路径。
 
 ## 常见问题
 

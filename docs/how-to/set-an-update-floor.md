@@ -4,7 +4,7 @@ title: Set an update floor
 description: "Set the lowest version each platform of your app still accepts. Below it the app updates itself first, then shows a notice; block mode stops the app."
 keywords: [minimum app version, force update capacitor, update floor, required update screen, native-update floor]
 last_update:
-  date: 2026-12-20
+  date: 2027-01-01
   author: Native Update team
 ---
 
@@ -51,6 +51,29 @@ await NativeUpdate.updateFloorNow();
 await NativeUpdate.dismissUpdateFloorNotice();
 ```
 
+### Desktop apps and browser extensions {#desktop-and-extensions}
+
+Tauri apps and browser extensions have their own package, [`native-update-client`](https://www.npmjs.com/package/native-update-client). It needs no Capacitor, reads the floor at the right moments, and hands you what to draw.
+
+```ts
+import { createExtensionFloor } from 'native-update-client/extension'; // Tauri: createTauriFloor, 'native-update-client/tauri'
+
+const floor = createExtensionFloor({
+  serverUrl: 'https://api.nativeupdate.com/api',
+  apiKey: 'nu_app_…',
+  browser: chrome,
+  storePage: 'https://chromewebstore.google.com/detail/your-extension-id',
+});
+
+floor.watch((view) => {
+  if (view.kind === 'block') showUpdateRequired(view, () => floor.updateNow());
+  else if (view.kind === 'notice') showNotice(view, () => floor.dismissNotice());
+  else hideBoth();
+});
+```
+
+The Tauri setup and every option are in the [package's README](https://www.npmjs.com/package/native-update-client).
+
 ## 2. Set the floor
 
 In the dashboard, open the app, then **Update floor** → **Set a floor**. Enter the minimum version. The version code is suggested from the version's second number, so `1.16.0` gets `16`; change it if your codes count differently.
@@ -77,7 +100,7 @@ npx native-update floor set 550e8400-e29b-41d4-a716-446655440000 --platform andr
 | App | What you need |
 |---|---|
 | Capacitor 9 | `native-update` 5.1.0 or newer |
-| Tauri and browser extensions | `native-update/update-floor`, from the same package |
+| Tauri and browser extensions | `native-update-client` 1.0.0 or newer |
 | Flutter, React Native and native iOS | SDK 1.4.0 or newer |
 | Native Android | SDK 1.3.0 or newer |
 | Web | Nothing: a web app updates itself |

@@ -11,7 +11,7 @@ last_update:
 
 # 公共管理 API
 
-**`https://api.nativeupdate.com/api/public/v1` 下的 API 可管理您自己应用在控制台中的操作：**创建和编辑应用、上传更新包、发布和提升版本、调整分批比例、建立及限制应用密钥、管理签名密钥，以及备份密钥库。每次调用都要发送[访问令牌](/developers/access-tokens)：
+**`https://api.nativeupdate.com/api/public/v1` 下的 API 可管理您自己应用在控制台中的操作**：创建和编辑应用、上传更新包、发布和提升版本、调整分批比例、建立及限制应用密钥、管理签名密钥，以及备份密钥库。每次调用都要发送[访问令牌](/developers/access-tokens)：
 
 ```bash
 curl -H "Authorization: Bearer $NATIVE_UPDATE_TOKEN" \
@@ -35,8 +35,8 @@ curl -H "Authorization: Bearer $NATIVE_UPDATE_TOKEN" \
 
 ## 限制 {#limits}
 
-- **每分钟：**各端点 120 次请求，每小时最多上传 30 次。超出时返回 `429` 和 `Retry-After`。
-- **每天：**按账户和方案计算 API 请求次数，UTC 00:00 重置。开发者区域显示当天用量；达到上限后返回 `429`，直到重置。
+- **每分钟**：各端点 120 次请求，每小时最多上传 30 次。超出时返回 `429` 和 `Retry-After`。
+- **每天**：按账户和方案计算 API 请求次数，UTC 00:00 重置。开发者区域显示当天用量；达到上限后返回 `429`，直到重置。
 
 ## 错误 {#errors}
 

@@ -12,7 +12,7 @@ last_update:
 
 [`native_update`](https://pub.dev/packages/native_update) 将 Native Update 带入 Flutter 应用，与 Capacitor 插件共用账户、许可和控制台。
 
-**更新内容：**所有安装渠道都能接收应用读取的*资源包*，即图片、JSON 配置、文案等文件的 ZIP。从 1.1.0 起，在 Google Play 之外分发的应用还可接收 Dart 代码更新（[见下文](#dart-code-updates-sideloaded-android-builds)）。通过 Google Play 安装的构建绝不会请求代码补丁。
+**更新内容**：所有安装渠道都能接收应用读取的*资源包*，即图片、JSON 配置、文案等文件的 ZIP。从 1.1.0 起，在 Google Play 之外分发的应用还可接收 Dart 代码更新（[见下文](#dart-code-updates-sideloaded-android-builds)）。通过 Google Play 安装的构建绝不会请求代码补丁。
 
 | 项目 | 要求 |
 |---|---|
@@ -112,8 +112,8 @@ npx native-update deploy patch.zip --app 550e8400-e29b-41d4-a716-446655440000 --
 其行为如下：
 
 - **每个补丁对应一个引擎。**[`bundle flutter-patch`](../reference/cli/bundle-flutter-patch.md) 会在 `patch.zip.runtime-keys` 中记录 APK 内 `libflutter.so` 的 SHA-256。服务器只向运行该引擎的设备提供补丁，其余设备收到 `RUNTIME_MISMATCH`。Flutter 升级后应先发布新 APK。
-- **完整程序，而非差异包。**补丁包含全部已编译 Dart 代码。安装任何 APK 都会停用它，即使 `versionCode` 和 `versionName` 未变；补丁不会超出其目标 APK 的生命周期。
-- **与资源包相同的检查。**引擎启动前验证 SHA-256 和 RSA-SHA256；连续两次启动未调用 `notifyAppReady()` 后回滚；回滚版本不会再次提供给该设备。
+- **完整程序，而非差异包**。补丁包含全部已编译 Dart 代码。安装任何 APK 都会停用它，即使 `versionCode` 和 `versionName` 未变；补丁不会超出其目标 APK 的生命周期。
+- **与资源包相同的检查**。引擎启动前验证 SHA-256 和 RSA-SHA256；连续两次启动未调用 `notifyAppReady()` 后回滚；回滚版本不会再次提供给该设备。
 - `NativeUpdate.codeUpdatesActive()` 可判断当前 Dart 代码是否来自补丁。
 
 ## 最低版本 {#update-floor}
@@ -151,11 +151,11 @@ await NativeUpdate.updateFloorNow();           // Update Now
 
 ## 提供的保障
 
-- **完整性：**只有 SHA-256 校验和及 RSA-SHA256 签名均验证成功，才会使用更新包；每次冷启动重新检查。
-- **安全：**解压时拒绝逃出目标目录的条目（Zip-Slip），以及超出体积限制的内容。
-- **回滚：**新包连续两次冷启动未达到 `notifyAppReady()` 时回滚，且不再提供给该设备。
-- **新二进制文件：**商店或侧载更新会停用旧构建的包；启用代码更新时，安装任何 APK 都会停用旧包。
-- **差量下载（1.2.0+）：**设备当前版本仍保存在服务器时，会下载较小的 `NUDELTA/1` 补丁，用当前包重建新包，再按完整下载的方式验证；出现问题时回退到完整下载。
+- **完整性**：只有 SHA-256 校验和及 RSA-SHA256 签名均验证成功，才会使用更新包；每次冷启动重新检查。
+- **安全**：解压时拒绝逃出目标目录的条目（Zip-Slip），以及超出体积限制的内容。
+- **回滚**：新包连续两次冷启动未达到 `notifyAppReady()` 时回滚，且不再提供给该设备。
+- **新二进制文件**：商店或侧载更新会停用旧构建的包；启用代码更新时，安装任何 APK 都会停用旧包。
+- **差量下载（1.2.0+）**：设备当前版本仍保存在服务器时，会下载较小的 `NUDELTA/1` 补丁，用当前包重建新包，再按完整下载的方式验证；出现问题时回退到完整下载。
 
 ## Play 应用内更新和评价
 

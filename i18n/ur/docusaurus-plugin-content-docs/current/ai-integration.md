@@ -115,7 +115,7 @@ import { NativeUpdate } from 'native-update';
 await NativeUpdate.addListener('updateFloorChanged', (status) => {
   // status.verdict: 'allow' | 'wait' | 'notice' | 'block'
   if (status.verdict === 'block') showUpdateRequired(status); // full screen, role="alertdialog", no close, no back
-  else if (status.verdict === 'notice' && !status.noticeDismissed) showNotice(status.startsLeft);
+  else if (status.verdict === 'notice' && !status.noticeDismissed) showNotice(status.opensLeft); // null: observe
 });
 
 // After the first paint of each cold start, and on resume. Never on a timer; a resume never counts as a start.
@@ -131,6 +131,10 @@ await NativeUpdate.dismissUpdateFloorNotice();
 ```
 
 کم از کم ورژن سرور پر ہر ایپ اور پلیٹ فارم کے لیے مقرر ہوتا ہے (`npx native-update floor set <app> --platform android --min-version 1.16.0`)۔ ویب کو ہمیشہ `allow` ملتا ہے۔ اس سے نیچے پلگ اِن خود Play کی فوری اپ ڈیٹ اور OTA جانچ چلاتا ہے، پہلی بار `firstRunWaitMinutes` (10) تک انتظار کرتا ہے، پھر `startsLeft` کے ساتھ `notice` بتاتا ہے؛ گنے گئے اسٹارٹس `graceStarts` (3) ہونے پر `mode: 'block'` میں `block` بتاتا ہے۔ Tauri ونڈو یا براؤزر ایکسٹینشن کے لیے `native-update/update-floor` سے `createUpdateFloor` import کریں (Capacitor import نہیں ہوتا)، ساتھ میں `tauriUpdateStep` / `extensionUpdateStep`؛ ایکسٹینشنز اسٹارٹس کے بجائے `extensionGraceDays` (7) گنتی ہیں۔ رابطے کی ساخت: `docs/protocol/CLIENT-PROTOCOL.md`، حصہ 6۔
+
+**کیا دکھائیں۔** `opensLeft` بتاتا ہے کہ بند ہونے سے پہلے ایپ مزید کتنی بار کھلے گی۔ observe موڈ میں، جو کبھی نہیں روکتا، یہ `null` ہے: بس بتائیں کہ اپ ڈیٹ باقی ہے، کوئی حد نہ بتائیں۔ `startsLeft` observe موڈ میں بھی گنتا ہے، اور اس کا آخری اسٹارٹ ہی وہ ہے جو روکتا ہے۔ ایکسٹینشن میں `daysLeft` صرف تب بتائیں جب `mode` کی قدر `block` ہو۔
+
+**ایکسٹینشنز اور Tauri ونڈوز۔** [`native-update-client`](https://www.npmjs.com/package/native-update-client) (`/tauri` یا `/extension`) انسٹال کریں: یہ صحیح وقت پر جانچتا ہے اور بتاتا ہے کہ کیا دکھانا ہے۔ اسی پیکیج سے خود چلانا ہو تو اپنا صفحہ تیسرے argument میں دیں: `extensionUpdateNow(browser.runtime, openUrl, listingUrl)` یا `tauriUpdateNow(updater, openUrl, downloadUrl)`۔ سرور پر اسٹور کا لنک نہ ہو تو یہی کھلتا ہے؛ دونوں نہ ہوں تو Update Now کے پاس کھولنے کو کچھ نہیں ہوتا۔
 
 ## API حوالہ
 
@@ -224,7 +228,7 @@ interface LiveUpdateConfig {
 | `appUpdateStateChanged` / `appUpdateProgress` | مقامی ایپ اسٹور اپ ڈیٹ کی حالت یا پیش رفت بدلے |
 | `appUpdateAvailable` / `appUpdateReady` / `appUpdateFailed` | ایپ اسٹور اپ ڈیٹ کے مراحل |
 | `appUpdateNotificationClicked` / `appUpdateInstallClicked` | صارف اپ ڈیٹ اطلاع استعمال کرے |
-| `updateFloorChanged` | کم از کم ورژن پر نیا فیصلہ ہو (`UpdateFloorStatus`: `verdict`، `startsLeft`، `daysLeft`، `noticeDismissed` وغیرہ) |
+| `updateFloorChanged` | کم از کم ورژن پر نیا فیصلہ ہو (`UpdateFloorStatus`: `verdict`، `opensLeft`، `startsLeft`، `daysLeft`، `noticeDismissed` وغیرہ) |
 
 ```typescript
 import { NativeUpdate } from 'native-update';

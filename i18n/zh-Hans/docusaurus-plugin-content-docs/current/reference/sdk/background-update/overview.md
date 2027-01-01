@@ -10,7 +10,7 @@ last_update:
 
 # Background Update — 概览
 
-**`native-update` 的 Background Update API 可在 Capacitor 应用处于后台或已关闭时检查更新：Android 使用 `WorkManager`，iOS 使用 `BGTaskScheduler`；发现更新后还可以选择通知用户。**它将 [Live Update](../live-update/overview.md) 和 [App Update](../app-update/overview.md) 纳入定时任务，但执行仍受网络、电池及操作系统限制。
+**`native-update` 的 Background Update API 可在 Capacitor 应用处于后台或已关闭时检查更新：Android 使用 `WorkManager`，iOS 使用 `BGTaskScheduler`；发现更新后还可以选择通知用户**。它将 [Live Update](../live-update/overview.md) 和 [App Update](../app-update/overview.md) 纳入定时任务，但执行仍受网络、电池及操作系统限制。
 
 本页介绍工作方式。完整接口见：
 
@@ -66,10 +66,10 @@ flowchart TD
 
 ## 每个 Background Update 流程都需要什么
 
-1. **应用启动时调用 `enableBackgroundUpdates()`。**SDK 会持久保存配置；每个 `appId` 只需调用一次。
+1. **应用启动时调用 `enableBackgroundUpdates()`**。SDK 会持久保存配置；每个 `appId` 只需调用一次。
 2. **合理预期检查间隔。**`checkInterval` 的单位是毫秒。即使设置为 `900_000`（15 分钟），Android 也可能延后执行；iOS 可能几小时后才执行。
-3. **前台补查。**应用启动或恢复前台时调用 [`checkForUpdate()`](../live-update/methods.md#checkforupdate)，再按需明确下载和应用更新。这能覆盖后台检查长期没有运行的设备。
-4. **处理通知权限。**依赖原生通知前，先调用 [`requestNotificationPermissions()`](./methods.md#requestnotificationpermissions)；用户拒绝时，检查更新的功能仍应正常使用。
+3. **前台补查**。应用启动或恢复前台时调用 [`checkForUpdate()`](../live-update/methods.md#checkforupdate)，再按需明确下载和应用更新。这能覆盖后台检查长期没有运行的设备。
+4. **处理通知权限**。依赖原生通知前，先调用 [`requestNotificationPermissions()`](./methods.md#requestnotificationpermissions)；用户拒绝时，检查更新的功能仍应正常使用。
 
 ## 接入示例
 

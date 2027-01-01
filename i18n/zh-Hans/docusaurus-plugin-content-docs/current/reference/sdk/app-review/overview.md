@@ -10,7 +10,7 @@ last_update:
 
 # App Review — 概览
 
-**`native-update` 的 App Review API 在 Android 上请求 Google Play 应用内评价，在 iOS 上请求 `SKStoreReviewController`。**插件先检查本地请求限制，再由商店决定提示是否真正出现。应在应用流程的合适时机请求，不要根据用户的评分或情绪筛选。
+**`native-update` 的 App Review API 在 Android 上请求 Google Play 应用内评价，在 iOS 上请求 `SKStoreReviewController`**。插件先检查本地请求限制，再由商店决定提示是否真正出现。应在应用流程的合适时机请求，不要根据用户的评分或情绪筛选。
 
 本页介绍工作方式；完整参考见：
 
@@ -79,15 +79,15 @@ sequenceDiagram
 
 ## 每个评价流程都需要
 
-1. **中性触发点。**不要在每次启动、路由变化或定时器触发时请求。应在完成任务后请求，不按情绪或评分筛选用户。
-2. **先调用 `canRequestReview()`。**检查 `allowed`（或兼容别名 `canRequest`），为 `false` 时跳过原生调用。
-3. **Web 后备链接 `webReviewUrl`。**供 Web、自助终端、没有 Play 服务等原生提示不可用的场景使用。
+1. **中性触发点**。不要在每次启动、路由变化或定时器触发时请求。应在完成任务后请求，不按情绪或评分筛选用户。
+2. **先调用 `canRequestReview()`**。检查 `allowed`（或兼容别名 `canRequest`），为 `false` 时跳过原生调用。
+3. **Web 后备链接 `webReviewUrl`**。供 Web、自助终端、没有 Play 服务等原生提示不可用的场景使用。
 
 ## 常见问题
 
 ### 开发时如何测试？
 
-**Android：**在真实设备上使用通过 Play 分发的测试构建。**iOS：**在真实设备上使用开发构建；请求成功仍不代表界面已显示。[配置](./config.md)中的 `debugMode: true` 只跳过开发时插件自身的节流，不会绕过平台规则。
+**Android**：在真实设备上使用通过 Play 分发的测试构建。**iOS**：在真实设备上使用开发构建；请求成功仍不代表界面已显示。[配置](./config.md)中的 `debugMode: true` 只跳过开发时插件自身的节流，不会绕过平台规则。
 
 ### 为什么设备没有出现提示？
 

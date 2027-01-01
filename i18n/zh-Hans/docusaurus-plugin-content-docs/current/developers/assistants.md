@@ -11,7 +11,7 @@ last_update:
 
 # 连接 Claude、ChatGPT、Claude Code 或 Cursor
 
-**Native Update 的 MCP 服务器地址是 `https://api.nativeupdate.com/mcp`。**将它添加到 Claude、ChatGPT、Claude Code 或 Cursor，在打开的页面中登录 Native Update，并勾选该应用可以执行的操作。之后，您可以用自然语言询问「Checkout 应用 4.2.1 的灰度发布进度是多少？」或「暂停 4.2.2 的 staging 渠道灰度发布」。
+**Native Update 的 MCP 服务器地址是 `https://api.nativeupdate.com/mcp`**。将它添加到 Claude、ChatGPT、Claude Code 或 Cursor，在打开的页面中登录 Native Update，并勾选该应用可以执行的操作。之后，您可以用自然语言询问「Checkout 应用 4.2.1 的灰度发布进度是多少？」或「暂停 4.2.2 的 staging 渠道灰度发布」。
 
 这些是您自行选择和使用的 AI 应用。控制台内的发布说明撰写器和文档助手是另一项功能；参见 [AI 助手与语音输入](/dashboard/ai-assistants)。
 

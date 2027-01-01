@@ -116,7 +116,7 @@ import { NativeUpdate } from 'native-update';
 await NativeUpdate.addListener('updateFloorChanged', (status) => {
   // status.verdict: 'allow' | 'wait' | 'notice' | 'block'
   if (status.verdict === 'block') showUpdateRequired(status); // full screen, role="alertdialog", no close, no back
-  else if (status.verdict === 'notice' && !status.noticeDismissed) showNotice(status.startsLeft);
+  else if (status.verdict === 'notice' && !status.noticeDismissed) showNotice(status.opensLeft); // null: observe
 });
 
 // After the first paint of each cold start, and on resume. Never on a timer; a resume never counts as a start.
@@ -132,6 +132,10 @@ await NativeUpdate.dismissUpdateFloorNotice();
 ```
 
 يُعيَّن الحد الأدنى على الخادم لكل تطبيق ومنصة (`npx native-update floor set <app> --platform android --min-version 1.16.0`). ويحصل الويب دائمًا على `allow`. ودون الحد الأدنى تُجري الإضافة بنفسها تحديث Play الفوري وفحص OTA، وتنتظر حتى `firstRunWaitMinutes` (10) في التشغيل الأول، ثم تبلّغ `notice` مع `startsLeft`؛ وعند بلوغ `graceStarts` (3) من مرات التشغيل المحسوبة يبلّغ `mode: 'block'` القيمة `block`. ولنافذة Tauri أو إضافة متصفح تُستورد `createUpdateFloor` من `native-update/update-floor` (من دون استيراد Capacitor) مع `tauriUpdateStep` / `extensionUpdateStep`؛ وتحسب الإضافات `extensionGraceDays` (7) بدلًا من مرات التشغيل. صيغة الاتصال: `docs/protocol/CLIENT-PROTOCOL.md`، القسم 6.
+
+**ما الذي تعرضه.** `opensLeft` هو عدد المرات التي سيُفتح فيها التطبيق قبل أن يُحظر. قيمته `null` في وضع observe الذي لا يحظر أبدًا: قل إن هناك تحديثًا مستحقًا ولا تذكر حدًا. ويعدّ `startsLeft` في وضع observe أيضًا، وآخر تشغيل فيه هو الذي يحظر. وفي الإضافات، لا تذكر `daysLeft` إلا عندما تكون قيمة `mode` هي `block`.
+
+**الإضافات ونوافذ Tauri.** ثبّت [`native-update-client`](https://www.npmjs.com/package/native-update-client) (`/tauri` أو `/extension`): تقرأ في الأوقات المناسبة وتخبرك بما تعرضه. ولتتحكم بنفسك من هذه الحزمة، مرّر صفحتك وسيطًا ثالثًا: `extensionUpdateNow(browser.runtime, openUrl, listingUrl)` أو `tauriUpdateNow(updater, openUrl, downloadUrl)`. تُفتح عندما لا يكون لدى الخادم رابط للمتجر؛ ومن دون أي منهما لا يجد Update Now ما يفتحه.
 
 ## مرجع API
 
@@ -225,7 +229,7 @@ interface LiveUpdateConfig {
 | `appUpdateStateChanged` / `appUpdateProgress` | تتغير حالة تحديث نسخة المتجر الأصلية أو تقدمه |
 | `appUpdateAvailable` / `appUpdateReady` / `appUpdateFailed` | تمر دورة تحديث المتجر بمراحلها |
 | `appUpdateNotificationClicked` / `appUpdateInstallClicked` | يتفاعل المستخدم مع إشعار تحديث التطبيق |
-| `updateFloorChanged` | صدور قرار جديد بشأن الحد الأدنى (`UpdateFloorStatus`: ‏`verdict` و`startsLeft` و`daysLeft` و`noticeDismissed` وغيرها) |
+| `updateFloorChanged` | صدور قرار جديد بشأن الحد الأدنى (`UpdateFloorStatus`: ‏`verdict` و`opensLeft` و`startsLeft` و`daysLeft` و`noticeDismissed` وغيرها) |
 
 ```typescript
 import { NativeUpdate } from 'native-update';

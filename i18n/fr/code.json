@@ -44,6 +44,15 @@
   "apps.swift.cta": {
     "message": "Voir sur GitHub"
   },
+  "apps.client.name": {
+    "message": "Client pour ordinateur et extensions"
+  },
+  "apps.client.text": {
+    "message": "Pour les applications de bureau Tauri et les extensions de navigateur : la version minimale que vous acceptez encore. Une copie plus ancienne affiche un avis et réessaie de se mettre à jour ; en cas d’échec, vous recevez un rapport."
+  },
+  "apps.client.cta": {
+    "message": "Voir sur npm"
+  },
   "apps.web.name": {
     "message": "Tableau de bord"
   },

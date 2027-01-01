@@ -10,6 +10,30 @@ Los cambios importantes de este proyecto se documentan aquí. El formato sigue [
 
 Las entradas marcadas como «borrador de desarrollo» nunca se publicaron en npm. Las fechas de las versiones publicadas siguen el registro de npm; se corrigieron las de 1.0.6, 1.0.7 y 1.4.0.
 
+## [Sin publicar]
+
+- Las aplicaciones de escritorio y las extensiones de navegador tienen su propio paquete, [`native-update-client`](https://www.npmjs.com/package/native-update-client) (primera versión: 1.0.0, 2026-12-31). `native-update/update-floor` sigue igual.
+
+## [5.3.0] - 2026-12-31
+
+### Añadido
+
+- **`opensLeft` en el estado de la versión mínima:** cuántas veces más se abre la aplicación antes de bloquearse, listo para mostrar. Es `null` en el modo observe, que nunca bloquea, y en las extensiones. `startsLeft` no cambia; su último inicio es el que bloquea, así que las aplicaciones que lo mostraban prometían una apertura de más.
+- **`extensionUpdateNow` y `tauriUpdateNow` aceptan su propia página de la tienda o de descarga** como tercer argumento. Se abre cuando el servidor no tiene un enlace a la tienda.
+- **`native-update floor check-policy [folder]`** comprueba que la etiqueta Content-Security-Policy de la aplicación compilada permita consultar la versión mínima en el servidor.
+
+### Corregido
+
+- Update Now no hacía nada en una extensión si el servidor no tenía un enlace a la tienda, y el modo block podía dejar a la gente sin salida. Pase la página de su extensión como tercer argumento.
+
+## [5.2.5] - 2026-12-25
+
+### Cambios
+
+- **Native Update tiene su propio dominio.** El panel está en `nativeupdate.com`, la documentación en `docs.nativeupdate.com` y la API en `https://api.nativeupdate.com/api`. La CLI usa la nueva dirección de la API de forma predeterminada.
+- Las aplicaciones que la gente ya tiene no necesitan nada: la dirección anterior de la API, `nativeupdatebe.aoneahsan.com`, sigue respondiendo a todas las llamadas. Ponga la nueva en `serverUrl` en su próxima versión.
+- Si la CLI apunta a la dirección anterior, escribe una línea en stderr con la nueva. Su salida en stdout es la misma.
+
 ## [5.2.4] - 2026-12-22
 
 ### Cambiado

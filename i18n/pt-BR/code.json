@@ -44,6 +44,15 @@
   "apps.swift.cta": {
     "message": "Ver no GitHub"
   },
+  "apps.client.name": {
+    "message": "Cliente para desktop e extensões"
+  },
+  "apps.client.text": {
+    "message": "Para aplicativos de desktop Tauri e extensões de navegador: a versão mínima que você ainda aceita. Uma cópia mais antiga mostra um aviso e tenta se atualizar de novo, e você recebe um relatório quando isso falha."
+  },
+  "apps.client.cta": {
+    "message": "Ver no npm"
+  },
   "apps.web.name": {
     "message": "Painel"
   },

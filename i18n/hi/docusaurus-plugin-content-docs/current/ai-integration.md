@@ -116,7 +116,7 @@ import { NativeUpdate } from 'native-update';
 await NativeUpdate.addListener('updateFloorChanged', (status) => {
   // status.verdict: 'allow' | 'wait' | 'notice' | 'block'
   if (status.verdict === 'block') showUpdateRequired(status); // full screen, role="alertdialog", no close, no back
-  else if (status.verdict === 'notice' && !status.noticeDismissed) showNotice(status.startsLeft);
+  else if (status.verdict === 'notice' && !status.noticeDismissed) showNotice(status.opensLeft); // null: observe
 });
 
 // After the first paint of each cold start, and on resume. Never on a timer; a resume never counts as a start.
@@ -132,6 +132,10 @@ await NativeUpdate.dismissUpdateFloorNotice();
 ```
 
 न्यूनतम वर्शन सर्वर पर हर ऐप और प्लेटफ़ॉर्म के लिए तय होता है (`npx native-update floor set <app> --platform android --min-version 1.16.0`)। वेब को हमेशा `allow` मिलता है। उससे नीचे प्लगइन ख़ुद Play का तुरंत अपडेट और OTA जाँच चलाता है, पहली बार में `firstRunWaitMinutes` (10) तक इंतज़ार करता है, फिर `startsLeft` के साथ `notice` बताता है; गिनी गई शुरुआतें `graceStarts` (3) होने पर `mode: 'block'` में `block` बताता है। Tauri विंडो या ब्राउज़र एक्सटेंशन के लिए `native-update/update-floor` से `createUpdateFloor` इंपोर्ट करें (Capacitor इंपोर्ट नहीं होता), साथ में `tauriUpdateStep` / `extensionUpdateStep`; एक्सटेंशन शुरुआतों के बजाय `extensionGraceDays` (7) गिनते हैं। संचार का प्रारूप: `docs/protocol/CLIENT-PROTOCOL.md`, भाग 6।
+
+**क्या दिखाएँ।** `opensLeft` बताता है कि रुकने से पहले ऐप और कितनी बार खुलेगा। observe मोड में, जो कभी नहीं रोकता, यह `null` है: बस कहें कि अपडेट बाकी है, कोई सीमा न बताएँ। `startsLeft` observe मोड में भी गिनता है, और उसकी आख़िरी शुरुआत पर ही ऐप रुकता है। एक्सटेंशन में `daysLeft` तभी बताएँ जब `mode` `block` हो।
+
+**एक्सटेंशन और Tauri विंडो।** [`native-update-client`](https://www.npmjs.com/package/native-update-client) (`/tauri` या `/extension`) इंस्टॉल करें: यह सही समय पर जाँचता है और बताता है कि क्या दिखाना है। इसी पैकेज से ख़ुद चलाना हो तो अपना पेज तीसरे आर्ग्युमेंट में दें: `extensionUpdateNow(browser.runtime, openUrl, listingUrl)` या `tauriUpdateNow(updater, openUrl, downloadUrl)`। सर्वर पर स्टोर लिंक न हो तो यही खुलता है; दोनों न हों तो Update Now के पास खोलने को कुछ नहीं होता।
 
 ## API संदर्भ {#api-reference}
 
@@ -225,7 +229,7 @@ interface LiveUpdateConfig {
 | `appUpdateStateChanged` / `appUpdateProgress` | नेटिव ऐप स्टोर अपडेट की स्थिति या प्रगति बदलने पर |
 | `appUpdateAvailable` / `appUpdateReady` / `appUpdateFailed` | ऐप स्टोर अपडेट के चरणों पर |
 | `appUpdateNotificationClicked` / `appUpdateInstallClicked` | उपयोगकर्ता के ऐप अपडेट सूचना से इंटरैक्ट करने पर |
-| `updateFloorChanged` | न्यूनतम वर्शन पर नया फ़ैसला होने पर (`UpdateFloorStatus`: `verdict`, `startsLeft`, `daysLeft`, `noticeDismissed`, …) |
+| `updateFloorChanged` | न्यूनतम वर्शन पर नया फ़ैसला होने पर (`UpdateFloorStatus`: `verdict`, `opensLeft`, `startsLeft`, `daysLeft`, `noticeDismissed`, …) |
 
 ```typescript
 import { NativeUpdate } from 'native-update';

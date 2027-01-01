@@ -14,7 +14,7 @@ yarn sync:from-plugin        # after any plugin release: refresh plugin-version.
 yarn typecheck && yarn build # onBrokenLinks throws on dead links
 git add <paths> && git commit -m "docs: <what changed>" && git fetch o && git merge o/main && git push o main
 # publish build/ to gh-pages from a worktree in the workspace temp folder
-T=/home/ahsan/Documents/01-code/temp/native-update-docs
+T=/home/ahsan/Documents/01-code/production-projects/temp/native-update-docs
 git fetch o +refs/heads/gh-pages:refs/remotes/o/gh-pages  # remote o fetches only main: refresh gh-pages first
 git worktree add --detach "$T" o/gh-pages
 (cd "$T" && git rm -rq --cached . && find . -mindepth 1 -maxdepth 1 ! -name .git -exec rm -rf {} + \

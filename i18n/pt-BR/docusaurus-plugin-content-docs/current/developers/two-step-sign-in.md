@@ -1,10 +1,10 @@
 ---
 title: Entrada em duas etapas
-description: Ative a entrada em duas etapas na sua conta Native Update, guarde dez códigos de recuperação e, se quiser, lembre um navegador por sete dias. Conheça as ações que ainda pedem um código no painel e no Nova.
+description: Ative a entrada em duas etapas na sua conta Native Update, guarde dez códigos de recuperação e, se quiser, lembre um navegador por trinta dias. Conheça as ações que ainda pedem um código no painel e no Nova.
 topics: [desenvolvedores, segurança, entrada em duas etapas, 2fa]
 keywords: [native-update entrada em duas etapas, native-update 2fa, aplicativo autenticador native update, códigos de recuperação, lembrar navegador]
 last_update:
-  date: 2026-12-12
+  date: 2027-01-01
   author: Equipe Native Update
 ---
 
@@ -29,7 +29,7 @@ Um código de recuperação autoriza somente aquele acesso. Ele abre o painel e 
 
 ## Lembrar este navegador {#remember}
 
-Ao digitar um código, você pode marcar **Lembrar este navegador por 7 dias**. A opção começa desmarcada. Depois disso, esse navegador dispensa o código apenas para a sua conta até os sete dias terminarem; o prazo não se renova no meio. Em **Configurações → Segurança → Navegadores lembrados**, use **Esquecer** para um navegador ou **Esquecer todos os navegadores**.
+Ao digitar um código, você pode marcar **Lembrar este navegador por 30 dias**. A opção começa desmarcada. Depois disso, esse navegador dispensa o código apenas para a sua conta até os trinta dias terminarem; o prazo não se renova no meio. Em **Configurações → Segurança → Navegadores lembrados**, use **Esquecer** para um navegador ou **Esquecer todos os navegadores**.
 
 Um navegador lembrado não substitui um código. Ações que exibem segredos ainda pedem um.
 
@@ -46,9 +46,9 @@ Para mudar para outro telefone, vale um código do autenticador ou de recuperaç
 
 ## Administradores da plataforma {#admins}
 
-Administradores da plataforma sempre usam a entrada em duas etapas e não podem desativá-la. No painel, a área administrativa abre com um código do autenticador, e administradores também podem [lembrar um navegador por 7 dias](#remember). Um código de recuperação abre a conta, mas não a área administrativa.
+Administradores da plataforma sempre usam a entrada em duas etapas e não podem desativá-la. No painel, a área administrativa abre com um código do autenticador, e administradores também podem [lembrar um navegador por 30 dias](#remember). Um código de recuperação abre a conta, mas não a área administrativa.
 
-O painel Nova também pede. Depois do Google, solicita um código do autenticador ou de recuperação e oferece a mesma opção desmarcada **Lembrar este navegador por 7 dias**. Exibir um segredo ou redefinir a entrada em duas etapas de outra pessoa ainda pede um código. Um administrador que ainda não configurou o recurso deve ativá-lo primeiro no painel.
+O painel Nova também pede. Depois do Google, solicita um código do autenticador ou de recuperação e oferece a mesma opção desmarcada **Lembrar este navegador por 30 dias**. Exibir um segredo ou redefinir a entrada em duas etapas de outra pessoa ainda pede um código. Um administrador que ainda não configurou o recurso deve ativá-lo primeiro no painel.
 
 ## Sessões e acessos {#sessions}
 

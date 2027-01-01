@@ -44,6 +44,15 @@
   "apps.swift.cta": {
     "message": "عرض على GitHub"
   },
+  "apps.client.name": {
+    "message": "عميل سطح المكتب والإضافات"
+  },
+  "apps.client.text": {
+    "message": "لتطبيقات سطح المكتب المبنية بـ Tauri وإضافات المتصفح: أدنى إصدار ما زلت تقبله. تعرض النسخة الأقدم إشعارًا وتحاول التحديث من جديد، ويصلك تقرير إذا فشل ذلك."
+  },
+  "apps.client.cta": {
+    "message": "عرض على npm"
+  },
   "apps.web.name": {
     "message": "لوحة التحكم"
   },

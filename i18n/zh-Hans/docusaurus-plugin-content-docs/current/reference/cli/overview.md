@@ -10,7 +10,7 @@ last_update:
 
 # CLI 概览
 
-**`native-update` CLI 是随插件 npm 软件包提供的 Node.js 命令行工具。它可以生成配置和签名密钥、打包 Web 产物、签署并验证更新包、向托管后端部署版本、在本地提供更新包以供检查、读取后端的部署统计，以及生成自托管更新服务器。**SDK 在设备上运行；CLI 在您的机器和 CI 中运行。
+**`native-update` CLI 是随插件 npm 软件包提供的 Node.js 命令行工具。它可以生成配置和签名密钥、打包 Web 产物、签署并验证更新包、向托管后端部署版本、在本地提供更新包以供检查、读取后端的部署统计，以及生成自托管更新服务器**。SDK 在设备上运行；CLI 在您的机器和 CI 中运行。
 
 无需全局安装。CLI 通过 `native-update` 软件包的 `bin` 暴露，因此项目 `package.json` 中加入依赖后，即可运行 `npx native-update <command>`。
 
@@ -111,10 +111,10 @@ npx native-update bundle verify ./update-bundles/bundle-1.4.0-*.signed.zip --key
 
 ## CLI 不会做什么
 
-- **`deploy` 会上传到托管后端。**它接收更新包和可选签名，然后创建发布。`bundle create`、`sign` 和 `verify` 则只在本地运行。
+- **`deploy` 会上传到托管后端**。它接收更新包和可选签名，然后创建发布。`bundle create`、`sign` 和 `verify` 则只在本地运行。
 - **不会调用设备端 SDK。**`NativeUpdate.checkForUpdate()` 等方法只在真实设备或浏览器中运行；CLI 运行于 Node。
-- **不会修改 `AndroidManifest.xml` 或 `Info.plist`。**平台设置见[平台指南](/platforms/android)；`init` 只写入 JavaScript 配置。
-- **`backend create` 不会构建多应用服务。**它生成的服务器在一个进程中，用一个设备密钥为一个应用响应更新检测；账户、灰度比例和增量补丁属于托管服务。详见 [`backend create`](./backend-create.md) 页面。
+- **不会修改 `AndroidManifest.xml` 或 `Info.plist`**。平台设置见[平台指南](/platforms/android)；`init` 只写入 JavaScript 配置。
+- **`backend create` 不会构建多应用服务**。它生成的服务器在一个进程中，用一个设备密钥为一个应用响应更新检测；账户、灰度比例和增量补丁属于托管服务。详见 [`backend create`](./backend-create.md) 页面。
 
 ## 常见问题
 

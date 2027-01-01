@@ -56,7 +56,7 @@ Android 上，如果 Play 允许，会请求立即更新流程。iOS 原生桥�
 
 Web 上这不是商店二进制更新路径。Android 应检查 `immediateUpdateAllowed`；流程不可用时应处理平台错误。
 
-**适用于：**安全修复、服务器契约的破坏性变更和数据完整性修复（优先级 5）。
+**适用于**：安全修复、服务器契约的破坏性变更和数据完整性修复（优先级 5）。
 
 ```typescript
 const info = await NativeUpdate.getAppUpdateInfo();
@@ -83,7 +83,7 @@ startFlexibleUpdate(): Promise<void>
 
 iOS 原生桥接会拒绝此方法，因为 App Store 下载不使用 Play 灵活更新流程。Web 行为与原生商店流程不同，不应使用此方法更新浏览器部署。
 
-**适用于：**非关键改进和一般缺陷修复（优先级 1–4）。
+**适用于**：非关键改进和一般缺陷修复（优先级 1–4）。
 
 ```typescript
 const handle = await NativeUpdate.addListener('appUpdateProgress', ({ percent }) => {
@@ -109,7 +109,7 @@ completeFlexibleUpdate(): Promise<void>
 
 完成灵活更新：安装已下载 APK 并重新启动应用。只应在收到 [`appUpdateReady`](./events.md#appupdateready) 事件后调用。
 
-**可能抛出：**在 iOS 或 Web 上调用时返回 `PLATFORM_NOT_SUPPORTED`；Play 尚未完成下载时返回 `UPDATE_NOT_AVAILABLE`；Play 无法完成安装时返回 `UPDATE_FAILED`。
+**可能抛出**：在 iOS 或 Web 上调用时返回 `PLATFORM_NOT_SUPPORTED`；Play 尚未完成下载时返回 `UPDATE_NOT_AVAILABLE`；Play 无法完成安装时返回 `UPDATE_FAILED`。
 
 ```typescript
 // In response to a user tapping "Restart now":

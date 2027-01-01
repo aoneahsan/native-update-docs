@@ -10,7 +10,7 @@ last_update:
 
 # `monitor` — 读取您自己后端的统计
 
-**`native-update monitor` 读取您自己运行的后端的 `/api/stats` 路由，显示当前版本、渠道、总下载量、今日下载量、活跃安装数和近期活动，然后退出。**如需最新数字，请再次运行。
+**`native-update monitor` 读取您自己运行的后端的 `/api/stats` 路由，显示当前版本、渠道、总下载量、今日下载量、活跃安装数和近期活动，然后退出**。如需最新数字，请再次运行。
 
 该路由需要由您的后端按下文格式提供。托管服务、`native-update server start` 和 `backend create` 生成的服务器都没有 `/api/stats` 路由；在托管服务中，控制台会显示这些数字，并随着构建和作业的推进自动更新。
 
@@ -106,9 +106,9 @@ Recent activity:
 
 ## 说明与限制
 
-- **只有一个路由。**CLI 只读取 `/api/stats`，没有选项可以修改路径。
-- **不支持筛选。**如需按渠道统计，您的后端必须接受类似 `/api/stats?channel=staging` 的筛选参数；CLI 没有 `--channel` 选项。
-- **颜色。**设置 `NO_COLOR=1` 可输出无颜色的文本。
+- **只有一个路由**。CLI 只读取 `/api/stats`，没有选项可以修改路径。
+- **不支持筛选**。如需按渠道统计，您的后端必须接受类似 `/api/stats?channel=staging` 的筛选参数；CLI 没有 `--channel` 选项。
+- **颜色**。设置 `NO_COLOR=1` 可输出无颜色的文本。
 
 ## 维护者
 

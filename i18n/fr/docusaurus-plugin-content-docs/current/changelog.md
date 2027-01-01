@@ -10,6 +10,30 @@ Ce fichier retrace les changements notables du projet. Il suit le format [Keep a
 
 Les entrées marquées « brouillon de développement » n’ont jamais été publiées sur npm. Les dates des versions publiées suivent le registre npm ; celles de 1.0.6, 1.0.7 et 1.4.0 ont été corrigées.
 
+## [Non publié]
+
+- Les applications de bureau et les extensions de navigateur ont leur propre paquet, [`native-update-client`](https://www.npmjs.com/package/native-update-client) (première version : 1.0.0, 2026-12-31). `native-update/update-floor` reste tel quel.
+
+## [5.3.0] - 2026-12-31
+
+### Ajouté
+
+- **`opensLeft` dans l’état de la version minimale :** combien de fois l’application s’ouvrira encore avant d’être bloquée, prêt à afficher. Il vaut `null` en mode observe, qui ne bloque jamais, et pour les extensions. `startsLeft` ne change pas ; son dernier démarrage est celui qui bloque, si bien que les applications qui l’affichaient promettaient une ouverture de trop.
+- **`extensionUpdateNow` et `tauriUpdateNow` acceptent votre propre page de boutique ou de téléchargement** en troisième argument. Elle s’ouvre quand le serveur n’a pas de lien vers la boutique.
+- **`native-update floor check-policy [folder]`** vérifie que la balise Content-Security-Policy de l’application compilée laisse la vérification de la version minimale joindre le serveur.
+
+### Corrigé
+
+- Dans une extension, Update Now ne faisait rien si le serveur n’avait pas de lien vers la boutique, et le mode block pouvait laisser les gens sans issue. Passez la page de votre extension en troisième argument.
+
+## [5.2.5] - 2026-12-25
+
+### Modifié
+
+- **Native Update a son propre domaine.** Le tableau de bord est sur `nativeupdate.com`, la documentation sur `docs.nativeupdate.com` et l’API sur `https://api.nativeupdate.com/api`. La CLI utilise la nouvelle adresse de l’API par défaut.
+- Les applications déjà installées n’ont besoin de rien : l’ancienne adresse de l’API, `nativeupdatebe.aoneahsan.com`, répond toujours à chaque appel. Mettez la nouvelle dans `serverUrl` lors de votre prochaine version.
+- Si la CLI pointe vers l’ancienne adresse, elle écrit sur stderr une ligne qui donne la nouvelle. Sa sortie sur stdout est la même.
+
 ## [5.2.4] - 2026-12-22
 
 ### Modifié

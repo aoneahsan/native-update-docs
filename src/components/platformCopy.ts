@@ -36,6 +36,11 @@ export function platformCopy(): Readonly<Record<PlatformId, PlatformCopy>> {
       text: translate({ id: 'apps.swift.text', message: 'For Swift and SwiftUI apps on iOS 16 or later: images, config and the other files your app reads update over the air, never code. Add it in Xcode with Swift Package Manager.' }),
       cta: translate({ id: 'apps.swift.cta', message: 'View on GitHub' }),
     },
+    client: {
+      name: translate({ id: 'apps.client.name', message: 'Desktop and extension client' }),
+      text: translate({ id: 'apps.client.text', message: 'For Tauri desktop apps and browser extensions: the lowest version you still accept. An older copy gets a notice and tries to update again, and you get a report when that fails.' }),
+      cta: translate({ id: 'apps.client.cta', message: 'View on npm' }),
+    },
     web: {
       name: translate({ id: 'apps.web.name', message: 'Dashboard' }),
       title: translate({ id: 'apps.web.title', message: 'The dashboard' }),

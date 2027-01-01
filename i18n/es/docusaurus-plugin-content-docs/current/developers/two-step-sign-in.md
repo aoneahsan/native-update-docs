@@ -1,10 +1,10 @@
 ---
 title: Inicio de sesión en dos pasos
-description: Protege su cuenta de Native Update con códigos de un autenticador, códigos de recuperación y la opción de recordar un navegador durante siete días.
+description: Protege su cuenta de Native Update con códigos de un autenticador, códigos de recuperación y la opción de recordar un navegador durante treinta días.
 topics: [desarrolladores, seguridad, inicio de sesión en dos pasos, 2fa]
 keywords: [inicio de sesión en dos pasos native update, autenticador native update, códigos de recuperación, recordar navegador]
 last_update:
-  date: 2026-12-12
+  date: 2027-01-01
   author: Equipo de Native Update
 ---
 
@@ -29,7 +29,7 @@ Un código de recuperación autoriza solo ese inicio de sesión. Abre el panel y
 
 ## Recordar este navegador {#remember}
 
-Al introducir un código puede marcar **Recordar este navegador durante 7 días**. La opción está desmarcada de forma predeterminada. Durante esos siete días, ese navegador omite el código solo para su cuenta; el plazo no se renueva automáticamente. En **Ajustes → Seguridad → Navegadores recordados** puede usar **Olvidar** en cada navegador o **Olvidar todos los navegadores**.
+Al introducir un código puede marcar **Recordar este navegador durante 30 días**. La opción está desmarcada de forma predeterminada. Durante esos treinta días, ese navegador omite el código solo para su cuenta; el plazo no se renueva automáticamente. En **Ajustes → Seguridad → Navegadores recordados** puede usar **Olvidar** en cada navegador o **Olvidar todos los navegadores**.
 
 Un navegador recordado no sustituye al código cuando necesita ver un secreto.
 
@@ -46,9 +46,9 @@ Para cambiar de teléfono puede usar el código del autenticador o un código de
 
 ## Administradores de la plataforma {#admins}
 
-Los administradores deben usar el segundo paso y no pueden desactivarlo. En el panel, el área de administración se abre con un código del autenticador, y los administradores también pueden [recordar un navegador durante 7 días](#remember). Un código de recuperación abre la cuenta, pero no el área de administración.
+Los administradores deben usar el segundo paso y no pueden desactivarlo. En el panel, el área de administración se abre con un código del autenticador, y los administradores también pueden [recordar un navegador durante 30 días](#remember). Un código de recuperación abre la cuenta, pero no el área de administración.
 
-El panel Nova también lo solicita. Después de Google, pide un código del autenticador o uno de recuperación y ofrece la misma opción, desmarcada, de **Recordar este navegador durante 7 días**. Para mostrar un secreto o restablecer el segundo paso de otra persona vuelve a pedir un código. Si un administrador todavía no lo ha configurado, primero debe activarlo en el panel principal.
+El panel Nova también lo solicita. Después de Google, pide un código del autenticador o uno de recuperación y ofrece la misma opción, desmarcada, de **Recordar este navegador durante 30 días**. Para mostrar un secreto o restablecer el segundo paso de otra persona vuelve a pedir un código. Si un administrador todavía no lo ha configurado, primero debe activarlo en el panel principal.
 
 ## Sesiones e inicios de sesión {#sessions}
 

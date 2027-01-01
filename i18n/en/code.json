@@ -768,6 +768,15 @@
   "apps.swift.cta": {
     "message": "View on GitHub"
   },
+  "apps.client.name": {
+    "message": "Desktop and extension client"
+  },
+  "apps.client.text": {
+    "message": "For Tauri desktop apps and browser extensions: the lowest version you still accept. An older copy gets a notice and tries to update again, and you get a report when that fails."
+  },
+  "apps.client.cta": {
+    "message": "View on npm"
+  },
   "apps.web.name": {
     "message": "Dashboard"
   },

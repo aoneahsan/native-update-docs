@@ -47,7 +47,7 @@ Native Update 4.4.0 于 2026 年 11 月 20 日发布到 npm。截至 4.4.7 的�
 
 ### 变更
 
-- **`deploy --ota-tag` 和 `ota-tag` 会自行选择标签版本。**若 `package.json` 版本不高于原生 `versionName`（来自 `android/app/build.gradle` 或 `--native-version`），标签会从原生版本的下一个补丁版本开始。例如网页版本为 1.1.11、原生版本为 1.3.0 的应用将发布 `1.3.1-nu1`，也就是下次商店版本需要携带的版本。4.4.1 会拒绝这种情况。明确传入的 `--version` 若不高于原生版本，仍会被拒绝。
+- **`deploy --ota-tag` 和 `ota-tag` 会自行选择标签版本**。若 `package.json` 版本不高于原生 `versionName`（来自 `android/app/build.gradle` 或 `--native-version`），标签会从原生版本的下一个补丁版本开始。例如网页版本为 1.1.11、原生版本为 1.3.0 的应用将发布 `1.3.1-nu1`，也就是下次商店版本需要携带的版本。4.4.1 会拒绝这种情况。明确传入的 `--version` 若不高于原生版本，仍会被拒绝。
 
 ### 服务器（标记 `2026.11.20.3`）
 

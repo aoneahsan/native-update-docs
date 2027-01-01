@@ -58,7 +58,7 @@ API 密钥是 SDK 通过 `X-API-Key` 发送的不透明字符串。托管服务�
 
 低成本健康检查，无需认证，供外部监控和部署后检查使用。
 
-**请求：**除了 URL 无其他要求。**响应：**`200 OK`。
+**请求**：除了 URL 无其他要求。**响应：**`200 OK`。
 
 ```json
 {
@@ -185,7 +185,7 @@ SDK 不依赖 `message` 的具体文案，只检查 `available`。后端在以�
 
 以流式方式提供 ZIP。认证通过签名查询参数 `signature=`、`expires=`，以及生成 URL 时纳入签名载荷的 `app_id`、`checksum`、`device`。
 
-**请求标头：**除操作系统 HTTP 客户端通常发送的标头外无其他要求。响应包含 `X-Bundle-Checksum` 和 `Content-Length`，SDK 用于断点续传。
+**请求标头**：除操作系统 HTTP 客户端通常发送的标头外无其他要求。响应包含 `X-Bundle-Checksum` 和 `Content-Length`，SDK 用于断点续传。
 
 **响应：**
 
@@ -201,7 +201,7 @@ SDK 不依赖 `message` 的具体文案，只检查 `available`。后端在以�
 
 **标头：**`X-API-Key`、`X-Device-ID`、`X-Platform`、`X-App-Version`、`X-Bundle-Version`。
 
-**请求体：**无需提供；参考实现只读取标头。**响应：**`200 OK`。
+**请求体**：无需提供；参考实现只读取标头。**响应：**`200 OK`。
 
 ```json
 { "success": true, "recorded_at": "2026-05-11T12:34:56.000Z" }
@@ -237,7 +237,7 @@ SDK 不依赖 `message` 的具体文案，只检查 `available`。后端在以�
 
 SDK 尝试应用更新包后，记录安装成功、失败或回滚。
 
-**标头：**与 `/analytics/download` 相同。**请求体：**
+**标头**：与 `/analytics/download` 相同。**请求体：**
 
 ```json
 {
@@ -271,7 +271,7 @@ SDK 尝试应用更新包后，记录安装成功、失败或回滚。
 
 ## 字段命名提醒
 
-自定义后端可能想把 `version` 改成 `latestVersion`，把 `downloadUrl` 改成 `url`，或把 `checksum` 改成 `sha256`。**不要改。**SDK 精确匹配托管服务字段名；改名会让解析失败，而且不一定产生容易搜索的错误。
+自定义后端可能想把 `version` 改成 `latestVersion`，把 `downloadUrl` 改成 `url`，或把 `checksum` 改成 `sha256`。**不要改**。SDK 精确匹配托管服务字段名；改名会让解析失败，而且不一定产生容易搜索的错误。
 
 请使用以下规范名称：
 

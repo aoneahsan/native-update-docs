@@ -10,7 +10,7 @@ last_update:
 
 # Live Update — 概览
 
-**`native-update` 的 Live Update API 可通过无线更新向已安装的 Capacitor 应用交付 JavaScript 更新包，在运行时替换随应用打包的网页资源，无须重新构建或提交应用。**它是插件的四项功能之一（另外三项为 App Update、App Review 和 Background Updates），也是接口最多的一项：20 个方法、11 种类型、5 个枚举、2 个事件和一个配置对象。
+**`native-update` 的 Live Update API 可通过无线更新向已安装的 Capacitor 应用交付 JavaScript 更新包，在运行时替换随应用打包的网页资源，无须重新构建或提交应用**。它是插件的四项功能之一（另外三项为 App Update、App Review 和 Background Updates），也是接口最多的一项：20 个方法、11 种类型、5 个枚举、2 个事件和一个配置对象。
 
 本页介绍整体工作方式。完整接口说明见：
 
@@ -73,9 +73,9 @@ stateDiagram-v2
 
 生产环境中，以下三点不可省略：
 
-1. **签名更新包。**在[配置](./config.md)中设置 `requireSignature: true` 并配置 `publicKey`。未签名更新包只适用于开发环境。
-2. **首次有意义的渲染完成后调用 `notifyAppReady()`。**否则，新更新包可能被视为启动失败，并在连续冷启动失败后回滚。
-3. **`serverUrl` 使用 HTTPS。**启动时会拒绝普通 HTTP；iOS App Transport Security 也会阻止该请求。插件在所有平台上提供一致的错误。
+1. **签名更新包**。在[配置](./config.md)中设置 `requireSignature: true` 并配置 `publicKey`。未签名更新包只适用于开发环境。
+2. **首次有意义的渲染完成后调用 `notifyAppReady()`**。否则，新更新包可能被视为启动失败，并在连续冷启动失败后回滚。
+3. **`serverUrl` 使用 HTTPS**。启动时会拒绝普通 HTTP；iOS App Transport Security 也会阻止该请求。插件在所有平台上提供一致的错误。
 
 ## 使用费用
 

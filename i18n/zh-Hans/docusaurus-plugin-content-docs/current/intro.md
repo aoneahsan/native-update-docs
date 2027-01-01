@@ -29,10 +29,10 @@ last_update:
 
 ## 适合谁？
 
-- **Capacitor 应用团队：**希望在 Capacitor 9 上获得类似 CodePush 的 OTA 更新，而不依赖 Microsoft 已弃用的 App Center。
-- **使用 React、Vue、Angular 或原生 JavaScript 的 Capacitor 应用：**SDK 不绑定前端框架，示例按框架提供。
-- **想自行运行更新服务器的团队：**HTTP 契约已完整记录，CLI 可生成一个实现该契约的小型 Express 服务器。
-- **想使用托管服务的团队：**同一 SDK 只需更改配置即可连接[Native Update 服务](https://nativeupdate.com)。
+- **Capacitor 应用团队**：希望在 Capacitor 9 上获得类似 CodePush 的 OTA 更新，而不依赖 Microsoft 已弃用的 App Center。
+- **使用 React、Vue、Angular 或原生 JavaScript 的 Capacitor 应用**：SDK 不绑定前端框架，示例按框架提供。
+- **想自行运行更新服务器的团队**：HTTP 契约已完整记录，CLI 可生成一个实现该契约的小型 Express 服务器。
+- **想使用托管服务的团队**：同一 SDK 只需更改配置即可连接[Native Update 服务](https://nativeupdate.com)。
 
 ## 它不能做什么？
 
@@ -61,9 +61,9 @@ flowchart LR
 
 ## 接下来读什么？
 
-- **第一次使用：**先看[安装](/getting-started/installation)，再看[快速开始](/getting-started/quick-start)。
-- **已经安装：**查阅[在线更新](/reference/sdk/live-update/overview)、[应用更新](/reference/sdk/app-update/overview)、[应用评价](/reference/sdk/app-review/overview)和[后台更新](/reference/sdk/background-update/overview)参考。
-- **正在选择后端：**阅读[后端概览](/backend/overview)。
+- **第一次使用**：先看[安装](/getting-started/installation)，再看[快速开始](/getting-started/quick-start)。
+- **已经安装**：查阅[在线更新](/reference/sdk/live-update/overview)、[应用更新](/reference/sdk/app-update/overview)、[应用评价](/reference/sdk/app-review/overview)和[后台更新](/reference/sdk/background-update/overview)参考。
+- **正在选择后端**：阅读[后端概览](/backend/overview)。
 
 ## 常见问题
 

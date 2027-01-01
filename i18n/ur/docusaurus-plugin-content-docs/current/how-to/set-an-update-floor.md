@@ -4,7 +4,7 @@ title: "کم از کم ورژن مقرر کریں"
 description: "وہ سب سے پرانا ورژن مقرر کریں جسے آپ کی ایپ کا ہر پلیٹ فارم اب بھی قبول کرتا ہے۔ اس سے نیچے ایپ پہلے خود کو اپ ڈیٹ کرتی ہے، پھر اطلاع دکھاتی ہے، اور بلاک موڈ میں اپ ڈیٹ ہونے تک رک جاتی ہے۔"
 keywords: [minimum app version, force update capacitor, کم از کم ورژن, لازمی اپ ڈیٹ اسکرین, native-update floor]
 last_update:
-  date: 2026-12-20
+  date: 2027-01-01
   author: Native Update team
 ---
 
@@ -51,6 +51,29 @@ await NativeUpdate.updateFloorNow();
 await NativeUpdate.dismissUpdateFloorNotice();
 ```
 
+### ڈیسک ٹاپ ایپس اور براؤزر ایکسٹینشنز {#desktop-and-extensions}
+
+Tauri ایپس اور براؤزر ایکسٹینشنز کا اپنا پیکیج ہے، [`native-update-client`](https://www.npmjs.com/package/native-update-client)۔ اسے Capacitor کی ضرورت نہیں، یہ کم از کم ورژن صحیح وقت پر پڑھتا ہے اور بتاتا ہے کہ کیا دکھانا ہے۔
+
+```ts
+import { createExtensionFloor } from 'native-update-client/extension'; // Tauri: createTauriFloor, 'native-update-client/tauri'
+
+const floor = createExtensionFloor({
+  serverUrl: 'https://api.nativeupdate.com/api',
+  apiKey: 'nu_app_…',
+  browser: chrome,
+  storePage: 'https://chromewebstore.google.com/detail/your-extension-id',
+});
+
+floor.watch((view) => {
+  if (view.kind === 'block') showUpdateRequired(view, () => floor.updateNow());
+  else if (view.kind === 'notice') showNotice(view, () => floor.dismissNotice());
+  else hideBoth();
+});
+```
+
+Tauri کا سیٹ اپ اور تمام اختیارات [پیکیج کے README](https://www.npmjs.com/package/native-update-client) میں ہیں۔
+
 ## 2. کم از کم ورژن مقرر کریں
 
 ڈیش بورڈ میں ایپ کھولیں، پھر **کم از کم ورژن** ← **کم از کم ورژن مقرر کریں** پر جائیں۔ کم از کم ورژن لکھیں۔ ورژن کوڈ ورژن کے دوسرے عدد سے تجویز ہوتا ہے، اس لیے `1.16.0` کے لیے `16` آتا ہے؛ آپ کے کوڈ کسی اور طرح گنے جاتے ہوں تو اسے بدل دیں۔
@@ -77,7 +100,7 @@ npx native-update floor set 550e8400-e29b-41d4-a716-446655440000 --platform andr
 | ایپ | کیا چاہیے |
 |---|---|
 | Capacitor 9 | `native-update` 5.1.0 یا نیا |
-| Tauri اور براؤزر ایکسٹینشنز | اسی پیکیج کا `native-update/update-floor` |
+| Tauri اور براؤزر ایکسٹینشنز | `native-update-client` 1.0.0 یا نیا |
 | Flutter، React Native اور نیٹو iOS | SDK 1.4.0 یا نیا |
 | نیٹو Android | SDK 1.3.0 یا نیا |
 | ویب | کچھ نہیں: ویب ایپ خود اپ ڈیٹ ہوتی ہے |

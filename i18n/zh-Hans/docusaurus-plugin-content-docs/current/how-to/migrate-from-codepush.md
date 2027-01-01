@@ -135,15 +135,15 @@ CI 示例见[集成 CI/CD（GitHub Actions）](./ci-cd-github-actions.md)，其�
 
 ## 常见陷阱
 
-**App Center / CodePush 部署密钥不能直接迁移。**CodePush 为每个部署环境签发不同密钥，例如 `Staging` 和 `Production`。`native-update` 默认每个应用一个密钥，可用于所有渠道。如果需要渠道专属密钥，请提交问题；数据结构支持，但控制台界面尚未接入。
+**App Center / CodePush 部署密钥不能直接迁移**。CodePush 为每个部署环境签发不同密钥，例如 `Staging` 和 `Production`。`native-update` 默认每个应用一个密钥，可用于所有渠道。如果需要渠道专属密钥，请提交问题；数据结构支持，但控制台界面尚未接入。
 
-**两个 `sync()` 方法执行的操作不同。**CodePush 可在一次调用中下载并应用；在 Android 和 iOS 上，`native-update.sync()` 只检查。请先调用 `checkForUpdate()`，再调用 `downloadUpdate()` 和 `set({ ...bundle, applyOn: 'next-start' })`；需要立即重新加载时可调用 `applyUpdate()`。切换期间检查每个旧 CodePush 调用位置。
+**两个 `sync()` 方法执行的操作不同**。CodePush 可在一次调用中下载并应用；在 Android 和 iOS 上，`native-update.sync()` 只检查。请先调用 `checkForUpdate()`，再调用 `downloadUpdate()` 和 `set({ ...bundle, applyOn: 'next-start' })`；需要立即重新加载时可调用 `applyUpdate()`。切换期间检查每个旧 CodePush 调用位置。
 
-**差量交付会回退到完整包。**如果服务器仍保存设备当前版本，并提供兼容的 `NUDELTA/1` 补丁，Native Update 会下载并验证补丁，再验证重建的更新包。否则下载完整 ZIP。实际节省的流量取决于版本间变化。
+**差量交付会回退到完整包**。如果服务器仍保存设备当前版本，并提供兼容的 `NUDELTA/1` 补丁，Native Update 会下载并验证补丁，再验证重建的更新包。否则下载完整 ZIP。实际节省的流量取决于版本间变化。
 
-**强制更新需要应用界面。**CodePush 可通过 `sync({mandatoryInstallMode: IMMEDIATE})` 强制更新。Native Update 在检查结果中返回 `mandatory` 标志，由应用决定何时下载、应用，以及如何解释必须重新启动。原生 `sync()` 没有“一次调用即安装”的对应方式。
+**强制更新需要应用界面**。CodePush 可通过 `sync({mandatoryInstallMode: IMMEDIATE})` 强制更新。Native Update 在检查结果中返回 `mandatory` 标志，由应用决定何时下载、应用，以及如何解释必须重新启动。原生 `sync()` 没有“一次调用即安装”的对应方式。
 
-**浏览器部署有独立的发布路径。**Native Update 的 Web 目标不会安装原生应用，也不会管理网站的 Service Worker。在浏览器构建中使用前，请阅读 [Web 平台指南](/platforms/web)。
+**浏览器部署有独立的发布路径**。Native Update 的 Web 目标不会安装原生应用，也不会管理网站的 Service Worker。在浏览器构建中使用前，请阅读 [Web 平台指南](/platforms/web)。
 
 ## 验证
 

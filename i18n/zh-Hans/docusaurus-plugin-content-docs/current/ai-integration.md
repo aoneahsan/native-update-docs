@@ -116,7 +116,7 @@ import { NativeUpdate } from 'native-update';
 await NativeUpdate.addListener('updateFloorChanged', (status) => {
   // status.verdict: 'allow' | 'wait' | 'notice' | 'block'
   if (status.verdict === 'block') showUpdateRequired(status); // full screen, role="alertdialog", no close, no back
-  else if (status.verdict === 'notice' && !status.noticeDismissed) showNotice(status.startsLeft);
+  else if (status.verdict === 'notice' && !status.noticeDismissed) showNotice(status.opensLeft); // null: observe
 });
 
 // After the first paint of each cold start, and on resume. Never on a timer; a resume never counts as a start.
@@ -132,6 +132,10 @@ await NativeUpdate.dismissUpdateFloorNotice();
 ```
 
 最低版本在服务器上按应用和平台设置（`npx native-update floor set <app> --platform android --min-version 1.16.0`）。Web 始终得到 `allow`。低于最低版本时，插件会自行运行 Play 的即时更新和 OTA 检查，首次运行时最多等待 `firstRunWaitMinutes`（10）分钟，然后报告 `notice` 和 `startsLeft`；计入的启动达到 `graceStarts`（3）次时，`mode: 'block'` 会报告 `block`。对于 Tauri 窗口或浏览器扩展，请从 `native-update/update-floor` 导入 `createUpdateFloor`（不导入 Capacitor），并搭配 `tauriUpdateStep` / `extensionUpdateStep`；扩展按 `extensionGraceDays`（7）天计算，而不是启动次数。通信格式：`docs/protocol/CLIENT-PROTOCOL.md` 第 6 节。
+
+**显示什么**。`opensLeft` 是应用在被阻止之前还能打开的次数。在从不阻止的观察模式下它是 `null`：只说需要更新，不要给出次数。`startsLeft` 在观察模式下也会计数，它的最后一次启动就是被阻止的那一次。对于扩展，只有 `mode` 为 `block` 时才显示 `daysLeft`。
+
+**扩展和 Tauri 窗口**。安装 [`native-update-client`](https://www.npmjs.com/package/native-update-client)（`/tauri` 或 `/extension`）：它会在合适的时刻读取，并告诉您该显示什么。如果想用本包自己控制，请把您自己的页面作为第三个参数传入：`extensionUpdateNow(browser.runtime, openUrl, listingUrl)` 或 `tauriUpdateNow(updater, openUrl, downloadUrl)`。服务器没有商店链接时会打开它；两者都没有时，Update Now 就没有可打开的页面。
 
 ## API 参考
 
@@ -225,7 +229,7 @@ interface LiveUpdateConfig {
 | `appUpdateStateChanged` / `appUpdateProgress` | 原生应用商店更新状态或进度变化 |
 | `appUpdateAvailable` / `appUpdateReady` / `appUpdateFailed` | 应用商店更新生命周期事件 |
 | `appUpdateNotificationClicked` / `appUpdateInstallClicked` | 用户操作应用更新通知 |
-| `updateFloorChanged` | 最低版本重新作出判断（`UpdateFloorStatus`：`verdict`、`startsLeft`、`daysLeft`、`noticeDismissed` 等） |
+| `updateFloorChanged` | 最低版本重新作出判断（`UpdateFloorStatus`：`verdict`、`opensLeft`、`startsLeft`、`daysLeft`、`noticeDismissed` 等） |
 
 ```typescript
 import { NativeUpdate } from 'native-update';
@@ -314,7 +318,7 @@ if (id.platform === 'android') {
 }
 ```
 
-**适用条件与边界：**Android/iOS 限制只对使用 **native-update 3.2.0 或更新版本**构建的应用生效。旧版应用不发送身份信息，因此会被 Android/iOS 限制拒绝；Web 限制适用于任意版本。原生身份请求头由**客户端自行声明**，类似 Google Maps API 密钥的应用限制：它们可以阻止跨站或随意复用密钥及滥用额度，但不能抵挡手工重放请求头的攻击者。浏览器中的 Web `Origin` 由浏览器控制，浏览器外则可以伪造。
+**适用条件与边界**：Android/iOS 限制只对使用 **native-update 3.2.0 或更新版本**构建的应用生效。旧版应用不发送身份信息，因此会被 Android/iOS 限制拒绝；Web 限制适用于任意版本。原生身份请求头由**客户端自行声明**，类似 Google Maps API 密钥的应用限制：它们可以阻止跨站或随意复用密钥及滥用额度，但不能抵挡手工重放请求头的攻击者。浏览器中的 Web `Origin` 由浏览器控制，浏览器外则可以伪造。
 
 ## CLI 工具
 
@@ -347,9 +351,9 @@ npx native-update keys generate --type rsa --size 4096
 
 访问令牌是用户级密钥，不受来源限制。持有者可管理该令牌所绑定的应用，因此应像密码一样保管。
 
-**创建方式：**控制台 → **访问令牌** → *新建令牌*。选择允许管理的应用，或启用**全部应用**，覆盖现有及未来创建的所有应用。仅在确有需要时授予构建、应用或密钥删除权限。创建后可随时从该页面复制令牌。
+**创建方式**：控制台 → **访问令牌** → *新建令牌*。选择允许管理的应用，或启用**全部应用**，覆盖现有及未来创建的所有应用。仅在确有需要时授予构建、应用或密钥删除权限。创建后可随时从该页面复制令牌。
 
-**访问令牌只能在控制台管理。**没有创建、轮换或删除令牌的 API；泄露的令牌无法再创建其他令牌或扩大权限。`GET /token` 会报告 `all_apps` 和令牌的应用列表。
+**访问令牌只能在控制台管理**。没有创建、轮换或删除令牌的 API；泄露的令牌无法再创建其他令牌或扩大权限。`GET /token` 会报告 `all_apps` 和令牌的应用列表。
 
 ### 认证
 
@@ -404,7 +408,7 @@ curl -H "Authorization: Bearer $NATIVE_UPDATE_TOKEN" \
 
 机器可读的 OpenAPI 3.1 规范：<https://docs.nativeupdate.com/openapi/public-api.json>
 
-**供代理读取的原始 Markdown。**公共 API、AI 集成及更新日志页面也以去掉 frontmatter 的形式提供于 `/raw/<name>.md`，索引位于 <https://docs.nativeupdate.com/raw/manifest.json>。实现 API 时可读取这些文件，无须抓取渲染后的 HTML。
+**供代理读取的原始 Markdown**。公共 API、AI 集成及更新日志页面也以去掉 frontmatter 的形式提供于 `/raw/<name>.md`，索引位于 <https://docs.nativeupdate.com/raw/manifest.json>。实现 API 时可读取这些文件，无须抓取渲染后的 HTML。
 
 ### 上传：立即返回 202，随后上线
 
@@ -450,7 +454,7 @@ curl -H "Authorization: Bearer $NATIVE_UPDATE_TOKEN" \
 } }
 ```
 
-**代理必须等待 `completed`，不能直接假定上线。**202 只表示*已接受*，不是*已上线*。任务报告 `completed` 前，构建会保持 `processing`，设备看不到它。若任务 `failed`，应读取 `error`；构建不会上线，所有者也会收到邮件。`live` 是一个 Supabase Realtime Broadcast 频道：用可发布密钥 `key` 加入 `realtime:<topic>`，加入后读取一次任务，之后每收到一条 `kind` 为 `jobs` 的 `signal` 就再读取一次。消息只是提醒，真正的答案是读取到的任务。若令牌属于其他账户，或服务器不发送信号，`live` 为 `null`：这时请以逐渐加大的间隔读取（2 秒、4 秒……30 秒）。正常处理通常不到一分钟，`npx native-update jobs status <id> --wait` 会替您完成这一切。
+**代理必须等待 `completed`，不能直接假定上线**。202 只表示*已接受*，不是*已上线*。任务报告 `completed` 前，构建会保持 `processing`，设备看不到它。若任务 `failed`，应读取 `error`；构建不会上线，所有者也会收到邮件。`live` 是一个 Supabase Realtime Broadcast 频道：用可发布密钥 `key` 加入 `realtime:<topic>`，加入后读取一次任务，之后每收到一条 `kind` 为 `jobs` 的 `signal` 就再读取一次。消息只是提醒，真正的答案是读取到的任务。若令牌属于其他账户，或服务器不发送信号，`live` 为 `null`：这时请以逐渐加大的间隔读取（2 秒、4 秒……30 秒）。正常处理通常不到一分钟，`npx native-update jobs status <id> --wait` 会替您完成这一切。
 
 ### 对应的 CLI 命令
 
@@ -520,7 +524,7 @@ npx native-update floor set 550e8400-e29b-41d4-a716-446655440000 --platform andr
 | 422 | `VERSION_NOT_NEWER`、`ALREADY_IN_CHANNEL`、`APP_LIMIT_REACHED`、`MAX_KEYS_REACHED`、`BUILD_NOT_READY`、`KEYSTORE_MUST_BE_ZIP` | 业务语义上被拒绝；可能需要提高版本、释放额度或压缩密钥库 |
 | 429 | `KEY_ACTION_RATE_LIMITED` 等 | 超出频率限制：每分钟 120 个请求、每小时 30 次上传，或单个密钥操作限制；见 `Retry-After` |
 
-**404 不一定表示资源已删除。**应用范围不匹配时也刻意返回 404，防止外部探测有哪些应用。如果您认为某应用 ID 正确却得到 404，请先调用 `GET /token` 核对令牌的应用列表。
+**404 不一定表示资源已删除**。应用范围不匹配时也刻意返回 404，防止外部探测有哪些应用。如果您认为某应用 ID 正确却得到 404，请先调用 `GET /token` 核对令牌的应用列表。
 
 ## 平台专用设置
 

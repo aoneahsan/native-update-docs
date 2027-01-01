@@ -114,7 +114,7 @@ import { NativeUpdate } from 'native-update';
 await NativeUpdate.addListener('updateFloorChanged', (status) => {
   // status.verdict: 'allow' | 'wait' | 'notice' | 'block'
   if (status.verdict === 'block') showUpdateRequired(status); // full screen, role="alertdialog", no close, no back
-  else if (status.verdict === 'notice' && !status.noticeDismissed) showNotice(status.startsLeft);
+  else if (status.verdict === 'notice' && !status.noticeDismissed) showNotice(status.opensLeft); // null: observe
 });
 
 // After the first paint of each cold start, and on resume. Never on a timer; a resume never counts as a start.
@@ -130,6 +130,10 @@ await NativeUpdate.dismissUpdateFloorNotice();
 ```
 
 最低バージョンは、サーバー上でアプリとプラットフォームごとに設定します（`npx native-update floor set <app> --platform android --min-version 1.16.0`）。Web には常に `allow` が返ります。下回った場合、プラグインは Play の即時更新と OTA の確認を自ら実行し、初回は最大 `firstRunWaitMinutes`（10）分待ってから、`startsLeft` とともに `notice` を報告します。数えた起動が `graceStarts`（3）回に達すると、`mode: 'block'` では `block` を報告します。Tauri のウィンドウやブラウザー拡張機能では、`native-update/update-floor` から `createUpdateFloor` を読み込み（Capacitor は読み込みません）、`tauriUpdateStep` / `extensionUpdateStep` と組み合わせます。拡張機能は起動回数の代わりに `extensionGraceDays`（7）日を数えます。通信形式は `docs/protocol/CLIENT-PROTOCOL.md` の第 6 節にあります。
+
+**表示する内容**。`opensLeft` は、ブロックされるまでにアプリをあと何回開けるかです。ブロックしない observe モードでは `null` なので、更新が必要なことだけを伝え、回数は示しません。`startsLeft` は observe モードでも数えられ、最後の 1 回がブロックされる起動です。拡張機能では、`mode` が `block` のときだけ `daysLeft` を示します。
+
+**拡張機能と Tauri のウィンドウ**。[`native-update-client`](https://www.npmjs.com/package/native-update-client)（`/tauri` または `/extension`）をインストールします。適切なタイミングで確認し、表示する内容を渡します。このパッケージから自分で制御する場合は、自分のページを 3 番目の引数に渡します：`extensionUpdateNow(browser.runtime, openUrl, listingUrl)` または `tauriUpdateNow(updater, openUrl, downloadUrl)`。サーバーにストアのリンクがないときに開きます。どちらもなければ、Update Now で開くものがありません。
 
 ## API リファレンス
 
@@ -223,7 +227,7 @@ interface LiveUpdateConfig {
 | `appUpdateStateChanged` / `appUpdateProgress` | ネイティブアプリのストア更新状態・進捗が変わるとき |
 | `appUpdateAvailable` / `appUpdateReady` / `appUpdateFailed` | ストア更新の各段階で |
 | `appUpdateNotificationClicked` / `appUpdateInstallClicked` | ユーザーがアプリ更新通知を操作したとき |
-| `updateFloorChanged` | 最低バージョンの判定が更新されたとき（`UpdateFloorStatus`：`verdict`、`startsLeft`、`daysLeft`、`noticeDismissed` など） |
+| `updateFloorChanged` | 最低バージョンの判定が更新されたとき（`UpdateFloorStatus`：`verdict`、`opensLeft`、`startsLeft`、`daysLeft`、`noticeDismissed` など） |
 
 ```typescript
 import { NativeUpdate } from 'native-update';

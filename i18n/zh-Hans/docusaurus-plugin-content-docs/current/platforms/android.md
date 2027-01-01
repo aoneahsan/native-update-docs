@@ -125,9 +125,9 @@ OTA 更新包签名验证与 Android APK 签名彼此独立。启用 `requireSig
 
 使用本插件发布 Capacitor 应用时，以下两类问题容易导致 Play Console 拒绝：
 
-**未声明的敏感权限。**插件合并到 Manifest 中的权限均为非敏感权限，例如 `INTERNET`、`WAKE_LOCK`。但其他 Capacitor 插件可能注入 `CAMERA`、`RECORD_AUDIO` 或 `ACCESS_FINE_LOCATION`，即使应用代码没有使用它们。每次上传前，请检查 `android/app/build/intermediates/merged_manifests/release/AndroidManifest.xml`。合并后的 Manifest 若有敏感权限，就需要在隐私政策和 Data Safety 表单中说明，并在应用中提供合理的运行时权限提示。
+**未声明的敏感权限**。插件合并到 Manifest 中的权限均为非敏感权限，例如 `INTERNET`、`WAKE_LOCK`。但其他 Capacitor 插件可能注入 `CAMERA`、`RECORD_AUDIO` 或 `ACCESS_FINE_LOCATION`，即使应用代码没有使用它们。每次上传前，请检查 `android/app/build/intermediates/merged_manifests/release/AndroidManifest.xml`。合并后的 Manifest 若有敏感权限，就需要在隐私政策和 Data Safety 表单中说明，并在应用中提供合理的运行时权限提示。
 
-**通知声明。**后台工作任务只检查可用性，不会开始下载更新包，也不会显示持续存在的“正在下载更新”前台服务通知。如果您配置了“有可用更新”通知，请按目标 Android 版本声明并请求通知权限。提交前检查合并后的 Manifest 和应用实际通知行为。
+**通知声明**。后台工作任务只检查可用性，不会开始下载更新包，也不会显示持续存在的“正在下载更新”前台服务通知。如果您配置了“有可用更新”通知，请按目标 Android 版本声明并请求通知权限。提交前检查合并后的 Manifest 和应用实际通知行为。
 
 ## 全屏边缘布局与手势安全区
 

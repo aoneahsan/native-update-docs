@@ -4,7 +4,7 @@ title: "Минимальная версия приложения"
 description: "Задайте самую старую версию, которую ещё принимает каждая платформа приложения. Если версия ниже, приложение сначала обновляется само, затем показывает уведомление, а в режиме блокировки останавливается до обновления."
 keywords: [минимальная версия приложения, принудительное обновление capacitor, минимальная версия, экран обязательного обновления, native-update floor]
 last_update:
-  date: 2026-12-20
+  date: 2027-01-01
   author: Native Update team
 ---
 
@@ -51,6 +51,29 @@ await NativeUpdate.updateFloorNow();
 await NativeUpdate.dismissUpdateFloorNotice();
 ```
 
+### Настольные приложения и браузерные расширения {#desktop-and-extensions}
+
+Для приложений на Tauri и браузерных расширений есть отдельный пакет, [`native-update-client`](https://www.npmjs.com/package/native-update-client). Ему не нужен Capacitor: он читает минимальную версию в нужный момент и сообщает, что показать.
+
+```ts
+import { createExtensionFloor } from 'native-update-client/extension'; // Tauri: createTauriFloor, 'native-update-client/tauri'
+
+const floor = createExtensionFloor({
+  serverUrl: 'https://api.nativeupdate.com/api',
+  apiKey: 'nu_app_…',
+  browser: chrome,
+  storePage: 'https://chromewebstore.google.com/detail/your-extension-id',
+});
+
+floor.watch((view) => {
+  if (view.kind === 'block') showUpdateRequired(view, () => floor.updateNow());
+  else if (view.kind === 'notice') showNotice(view, () => floor.dismissNotice());
+  else hideBoth();
+});
+```
+
+Настройка для Tauri и все параметры описаны в [README пакета](https://www.npmjs.com/package/native-update-client).
+
 ## 2. Задайте минимальную версию
 
 В панели откройте приложение, затем **Минимальная версия** → **Задать минимальную версию**. Введите минимальную версию. Код версии предлагается по второму числу версии: для `1.16.0` это `16`. Измените его, если ваши коды считаются иначе.
@@ -77,7 +100,7 @@ npx native-update floor set 550e8400-e29b-41d4-a716-446655440000 --platform andr
 | Приложение | Что нужно |
 |---|---|
 | Capacitor 9 | `native-update` 5.1.0 или новее |
-| Tauri и браузерные расширения | `native-update/update-floor` из того же пакета |
+| Tauri и браузерные расширения | `native-update-client` 1.0.0 или новее |
 | Flutter, React Native и нативный iOS | SDK 1.4.0 или новее |
 | Нативный Android | SDK 1.3.0 или новее |
 | Веб | Ничего: веб-приложение обновляется само |

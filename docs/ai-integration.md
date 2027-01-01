@@ -133,7 +133,7 @@ The floor is set per app and platform on the server (`npx native-update floor se
 
 **What to print.** `opensLeft` is how many more times the app opens before it blocks. It is `null` in observe mode, which never blocks: say that an update is due and name no limit. `startsLeft` also counts in observe mode, and its last start is the one that blocks. For an extension, name `daysLeft` only when `mode` is `block`.
 
-**Extensions and Tauri windows.** Pass your own page as the third argument, `extensionUpdateNow(browser.runtime, openUrl, listingUrl)` or `tauriUpdateNow(updater, openUrl, downloadUrl)`. It opens when the server has no store link; without either, Update Now has nothing to open.
+**Extensions and Tauri windows.** Install [`native-update-client`](https://www.npmjs.com/package/native-update-client) (`/tauri` or `/extension`): it reads at the right moments and hands you what to draw. To drive the client yourself from this package, pass your own page as the third argument, `extensionUpdateNow(browser.runtime, openUrl, listingUrl)` or `tauriUpdateNow(updater, openUrl, downloadUrl)`. It opens when the server has no store link; without either, Update Now has nothing to open.
 
 **Content-Security-Policy.** A `Content-Security-Policy` tag inside your built `index.html` applies in the installed app too. When its `connect-src` leaves out your `serverUrl` host, the floor can't be read and nobody sees a notice, while OTA updates keep working because they go through native code. Check the build with `npx native-update floor check-policy dist` (add `--server-url` when you host the server yourself).
 

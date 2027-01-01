@@ -10,7 +10,7 @@ last_update:
 
 # `bundle verify` — 使用公钥验证签名更新包
 
-**`native-update bundle verify <bundlePath> --key <public-key>` 会用与设备端 SDK 相同的方式，重新验证更新包的 RSA-SHA256 签名。**上传前可将其作为 CI 检查。设备会拒绝无效签名，因此在构建机器上提前发现问题能省去设备调试。
+**`native-update bundle verify <bundlePath> --key <public-key>` 会用与设备端 SDK 相同的方式，重新验证更新包的 RSA-SHA256 签名**。上传前可将其作为 CI 检查。设备会拒绝无效签名，因此在构建机器上提前发现问题能省去设备调试。
 
 此命令完全处理本地文件，**不会发出网络请求**。
 
@@ -123,9 +123,9 @@ npx native-update bundle verify ./update-bundles/bundle-*-*.signed.zip --key ./k
 
 ## 说明与限制
 
-- **公钥必须与签名私钥匹配。**密钥不匹配是最常见的 `INVALID` 原因，请核对文件名时间戳（`private-X.pem` 与 `public-X.pem`）。
-- **不支持部分或流式验证。**命令将完整更新包读入内存。对于超过 100 MB 的包，构建机器通常能处理，但仍需留意。
-- **不支持对分块内容的分离式签名。**签名覆盖整个 ZIP。如果超大更新包需要分块验证，请提交问题报告。
+- **公钥必须与签名私钥匹配**。密钥不匹配是最常见的 `INVALID` 原因，请核对文件名时间戳（`private-X.pem` 与 `public-X.pem`）。
+- **不支持部分或流式验证**。命令将完整更新包读入内存。对于超过 100 MB 的包，构建机器通常能处理，但仍需留意。
+- **不支持对分块内容的分离式签名**。签名覆盖整个 ZIP。如果超大更新包需要分块验证，请提交问题报告。
 
 ## 维护者
 

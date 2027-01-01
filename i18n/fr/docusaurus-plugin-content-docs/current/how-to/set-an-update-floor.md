@@ -4,7 +4,7 @@ title: "Définir une version minimale"
 description: "Définissez la version la plus ancienne que chaque plateforme de votre application accepte encore. En dessous, l’application se met d’abord à jour seule, affiche ensuite un avis et, en mode blocage, s’arrête jusqu’à la mise à jour."
 keywords: [version minimale application, forcer mise à jour capacitor, version minimale, écran de mise à jour obligatoire, native-update floor]
 last_update:
-  date: 2026-12-20
+  date: 2027-01-01
   author: Native Update team
 ---
 
@@ -51,6 +51,29 @@ await NativeUpdate.updateFloorNow();
 await NativeUpdate.dismissUpdateFloorNotice();
 ```
 
+### Applications de bureau et extensions de navigateur {#desktop-and-extensions}
+
+Les applications Tauri et les extensions de navigateur ont leur propre paquet, [`native-update-client`](https://www.npmjs.com/package/native-update-client). Il se passe de Capacitor, lit la version minimale au bon moment et vous indique quoi afficher.
+
+```ts
+import { createExtensionFloor } from 'native-update-client/extension'; // Tauri: createTauriFloor, 'native-update-client/tauri'
+
+const floor = createExtensionFloor({
+  serverUrl: 'https://api.nativeupdate.com/api',
+  apiKey: 'nu_app_…',
+  browser: chrome,
+  storePage: 'https://chromewebstore.google.com/detail/your-extension-id',
+});
+
+floor.watch((view) => {
+  if (view.kind === 'block') showUpdateRequired(view, () => floor.updateNow());
+  else if (view.kind === 'notice') showNotice(view, () => floor.dismissNotice());
+  else hideBoth();
+});
+```
+
+La configuration pour Tauri et toutes les options se trouvent dans le [README du paquet](https://www.npmjs.com/package/native-update-client).
+
 ## 2. Définissez la version minimale
 
 Dans le tableau de bord, ouvrez l’application, puis **Version minimale** → **Définir une version minimale**. Saisissez la version minimale. Le code de version est suggéré d’après le deuxième nombre de la version : `1.16.0` donne `16` ; modifiez-le si vos codes suivent une autre règle.
@@ -77,7 +100,7 @@ npx native-update floor set 550e8400-e29b-41d4-a716-446655440000 --platform andr
 | Application | Ce qu’il vous faut |
 |---|---|
 | Capacitor 9 | `native-update` 5.1.0 ou plus récent |
-| Tauri et extensions de navigateur | `native-update/update-floor`, du même paquet |
+| Tauri et extensions de navigateur | `native-update-client` 1.0.0 ou plus récent |
 | Flutter, React Native et iOS natif | SDK 1.4.0 ou plus récent |
 | Android natif | SDK 1.3.0 ou plus récent |
 | Web | Rien : une application web se met à jour seule |

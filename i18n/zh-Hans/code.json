@@ -44,6 +44,15 @@
   "apps.swift.cta": {
     "message": "在 GitHub 查看"
   },
+  "apps.client.name": {
+    "message": "桌面应用与扩展客户端"
+  },
+  "apps.client.text": {
+    "message": "适用于 Tauri 桌面应用和浏览器扩展：设置您仍接受的最低版本。较旧的副本会显示提示并再次尝试更新；如果更新失败，您会收到报告。"
+  },
+  "apps.client.cta": {
+    "message": "在 npm 查看"
+  },
   "apps.web.name": {
     "message": "控制台"
   },

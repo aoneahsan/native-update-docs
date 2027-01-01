@@ -4,7 +4,7 @@ title: "设置最低版本"
 description: "设置应用的每个平台仍接受的最低版本。低于该版本时，应用会先自行更新，再显示提示；在拦截模式下，应用会停止使用，直到完成更新。"
 keywords: [应用最低版本, capacitor 强制更新, 最低版本, 必需更新界面, native-update floor]
 last_update:
-  date: 2026-12-20
+  date: 2027-01-01
   author: Native Update team
 ---
 
@@ -51,6 +51,29 @@ await NativeUpdate.updateFloorNow();
 await NativeUpdate.dismissUpdateFloorNotice();
 ```
 
+### 桌面应用和浏览器扩展 {#desktop-and-extensions}
+
+Tauri 应用和浏览器扩展有单独的包：[`native-update-client`](https://www.npmjs.com/package/native-update-client)。它不需要 Capacitor，会在合适的时机读取最低版本，并告诉你该显示什么。
+
+```ts
+import { createExtensionFloor } from 'native-update-client/extension'; // Tauri: createTauriFloor, 'native-update-client/tauri'
+
+const floor = createExtensionFloor({
+  serverUrl: 'https://api.nativeupdate.com/api',
+  apiKey: 'nu_app_…',
+  browser: chrome,
+  storePage: 'https://chromewebstore.google.com/detail/your-extension-id',
+});
+
+floor.watch((view) => {
+  if (view.kind === 'block') showUpdateRequired(view, () => floor.updateNow());
+  else if (view.kind === 'notice') showNotice(view, () => floor.dismissNotice());
+  else hideBoth();
+});
+```
+
+Tauri 的设置方法和全部选项见[该包的 README](https://www.npmjs.com/package/native-update-client)。
+
 ## 2. 设置最低版本
 
 在控制台中打开应用，然后选择**最低版本** → **设置最低版本**。输入最低版本。版本代码会根据版本号的第二个数字给出建议，因此 `1.16.0` 对应 `16`；如果您的代码采用其他计数方式，请修改它。
@@ -77,7 +100,7 @@ npx native-update floor set 550e8400-e29b-41d4-a716-446655440000 --platform andr
 | 应用 | 所需条件 |
 |---|---|
 | Capacitor 9 | `native-update` 5.1.0 或更高版本 |
-| Tauri 和浏览器扩展 | 同一个包中的 `native-update/update-floor` |
+| Tauri 和浏览器扩展 | `native-update-client` 1.0.0 或更高版本 |
 | Flutter、React Native 和原生 iOS | SDK 1.4.0 或更高版本 |
 | 原生 Android | SDK 1.3.0 或更高版本 |
 | Web | 无需任何条件：Web 应用会自行更新 |

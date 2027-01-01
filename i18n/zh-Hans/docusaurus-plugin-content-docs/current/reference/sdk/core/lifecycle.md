@@ -39,7 +39,7 @@ initialize(config: PluginInitConfig): Promise<void>
 
 **可能抛出：**`INVALID_CONFIG`（必填字段缺失或超出范围）、`STORAGE_ERROR`（无法访问应用沙盒）。
 
-**重复调用：**初始化完成后的调用会被忽略，即使参数不同。要修改锁定配置，请先调用 `reset()`，再重新 `initialize()`。
+**重复调用**：初始化完成后的调用会被忽略，即使参数不同。要修改锁定配置，请先调用 `reset()`，再重新 `initialize()`。
 
 ```typescript
 import { NativeUpdate, ChecksumAlgorithm } from 'native-update';

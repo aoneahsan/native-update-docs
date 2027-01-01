@@ -10,6 +10,30 @@ mdx:
 
 标为“开发草稿”的条目从未发布到 npm。已发布版本的日期以 npm 注册表为准；1.0.6、1.0.7 和 1.4.0 的日期已修正。
 
+## [未发布]
+
+- 桌面应用和浏览器扩展现在有自己的包：[`native-update-client`](https://www.npmjs.com/package/native-update-client)（首个版本 1.0.0，2026-12-31）。`native-update/update-floor` 保持不变。
+
+## [5.3.0] - 2026-12-31
+
+### 新增
+
+- **最低版本状态新增 `opensLeft`**：应用在被阻止之前还能打开几次，可以直接显示。在从不阻止的观察模式下，以及对于扩展，它是 `null`。`startsLeft` 没有变化；它的最后一次启动就是被阻止的那一次，所以直接显示它的应用会多承诺一次。
+- **`extensionUpdateNow` 和 `tauriUpdateNow` 可以接收您自己的商店页或下载页**，作为第三个参数。服务器没有商店链接时会打开它。
+- **`native-update floor check-policy [folder]`** 检查构建后应用里的 Content-Security-Policy 标签是否允许最低版本检查访问服务器。
+
+### 修复
+
+- 服务器没有商店链接时，扩展的 Update Now 没有任何反应，阻止模式下用户可能无路可走。请把您的商店页作为第三个参数传入。
+
+## [5.2.5] - 2026-12-25
+
+### 变更
+
+- **Native Update 有了自己的域名**。控制台在 `nativeupdate.com`，文档在 `docs.nativeupdate.com`，API 在 `https://api.nativeupdate.com/api`。CLI 默认使用新的 API 地址。
+- 用户手里的应用不需要任何改动：旧的 API 地址 `nativeupdatebe.aoneahsan.com` 仍会响应所有调用。请在下一个版本中把 `serverUrl` 改为新地址。
+- 让 CLI 使用旧地址时，它会在 stderr 输出一行，写明新地址；stdout 的输出不变。
+
 ## [5.2.4] - 2026-12-22
 
 ### 变更
@@ -172,7 +196,7 @@ mdx:
 
 ### 变更
 
-- **`deploy --ota-tag` 和 `ota-tag` 会自行选择标签版本。**若 `package.json` 版本不高于原生 `versionName`（来自 `android/app/build.gradle` 或 `--native-version`），标签会从原生版本的下一个补丁版本开始。例如网页版本为 1.1.11、原生版本为 1.3.0 的应用将发布 `1.3.1-nu1`，也就是下次商店版本需要携带的版本。4.4.1 会拒绝这种情况。明确传入的 `--version` 若不高于原生版本，仍会被拒绝。
+- **`deploy --ota-tag` 和 `ota-tag` 会自行选择标签版本**。若 `package.json` 版本不高于原生 `versionName`（来自 `android/app/build.gradle` 或 `--native-version`），标签会从原生版本的下一个补丁版本开始。例如网页版本为 1.1.11、原生版本为 1.3.0 的应用将发布 `1.3.1-nu1`，也就是下次商店版本需要携带的版本。4.4.1 会拒绝这种情况。明确传入的 `--version` 若不高于原生版本，仍会被拒绝。
 
 ### 服务器（标记 `2026.11.20.3`）
 
@@ -231,12 +255,12 @@ mdx:
 
 ### 修复
 
-- **未填写 `maxBundleSize` 时，扁平 `configure({ config })` 无法启动 Android OTA。**可选字段原先通过缺键即抛异常的 org.json getter 读取，导致配置失败。现已对所有可选字段安全处理 null（ISSUE-14）。
-- **更新检查失败被当作“无更新”。**原生检查现在记录失败原因，`checkForUpdate()` 与 Web 一样拒绝并返回 `NETWORK_ERROR`。
+- **未填写 `maxBundleSize` 时，扁平 `configure({ config })` 无法启动 Android OTA**。可选字段原先通过缺键即抛异常的 org.json getter 读取，导致配置失败。现已对所有可选字段安全处理 null（ISSUE-14）。
+- **更新检查失败被当作“无更新”**。原生检查现在记录失败原因，`checkForUpdate()` 与 Web 一样拒绝并返回 `NETWORK_ERROR`。
 - **Android 的 `applyUpdate()` 找不到已下载更新包。**`list()` 原来将更新包作为字符串返回；现已恢复数组，避免无法应用及重复下载（ISSUE-15）。
-- **已应用更新包再次调用自身的 `configure()` 时被锁定拒绝。**重复且相同的配置现在可以成功；更改配置仍须先 `reset()`（ISSUE-16）。
-- **每次冷启动都会丢失已应用更新包。**更新包路径现在保存在 Capacitor 会恢复的位置；商店升级后，绑定旧原生安装包的更新包会退役（ISSUE-17）。
-- **旧更新包一直留在设备。**健康启动后只保留当前包、回滚目标及较新的暂存下载；`delete({ keepVersions })` 不会移除当前包或回滚目标（ISSUE-18）。
+- **已应用更新包再次调用自身的 `configure()` 时被锁定拒绝**。重复且相同的配置现在可以成功；更改配置仍须先 `reset()`（ISSUE-16）。
+- **每次冷启动都会丢失已应用更新包**。更新包路径现在保存在 Capacitor 会恢复的位置；商店升级后，绑定旧原生安装包的更新包会退役（ISSUE-17）。
+- **旧更新包一直留在设备**。健康启动后只保留当前包、回滚目标及较新的暂存下载；`delete({ keepVersions })` 不会移除当前包或回滚目标（ISSUE-18）。
 - **应用内评价结果增加类型化字段**：Android 和 iOS 使用 `displayed` 与 `canRequest`；`shown` 和 `allowed` 作为兼容字段再保留一个次版本（ISSUE-11）。
 
 ## [4.2.3] - 2026-11-16
@@ -250,7 +274,7 @@ mdx:
 
 ### 修复
 
-- **每个应用中出现“Capacitor plugin App already registered”。**构建产物曾内联 `@capacitor/app` 和 `@capacitor/device`，使插件在宿主应用已有副本之外再次注册。现在将所有 `@capacitor/*` 包设为外部依赖，并把 `@capacitor/app`、`@capacitor/device` 声明为可选同级依赖。API 不变。
+- **每个应用中出现“Capacitor plugin App already registered”**。构建产物曾内联 `@capacitor/app` 和 `@capacitor/device`，使插件在宿主应用已有副本之外再次注册。现在将所有 `@capacitor/*` 包设为外部依赖，并把 `@capacitor/app`、`@capacitor/device` 声明为可选同级依赖。API 不变。
 
 ### 变更
 
@@ -260,19 +284,19 @@ mdx:
 
 ### 修复
 
-- **启用 R8 的 Android 正式版构建。**插件通过 `consumerProguardFiles` 向使用它的应用提供 R8 规则，因此启用 `minifyEnabled true` 的正式版无须自行添加规则。此前缺少 Google Play services 类路径的应用会因 Play Core 评价库引用 `com.google.android.gms.common.annotation.NoNullnessRewrite` 而构建失败。可移除宿主应用为此添加的 `-dontwarn`。API 不变。
+- **启用 R8 的 Android 正式版构建**。插件通过 `consumerProguardFiles` 向使用它的应用提供 R8 规则，因此启用 `minifyEnabled true` 的正式版无须自行添加规则。此前缺少 Google Play services 类路径的应用会因 Play Core 评价库引用 `com.google.android.gms.common.annotation.NoNullnessRewrite` 而构建失败。可移除宿主应用为此添加的 `-dontwarn`。API 不变。
 
 ## [4.2.0] - 2026-10-26
 
 ### 新增
 
-- **更新检查中的账单暂停标志。**托管服务在开发者账户超出套餐额度且超过宽限期时，即使应用有较新版本，也会暂停交付。`checkForUpdate()` 和 `getLatest()` 会返回 `held: true`、被暂停的 `version` / `latestVersion` 及 `heldMessage`。`available` 保持 `false`，因此不会下载；应用可向用户显示 `heldMessage`。适用于 Web、Android 和 iOS；不发送这些字段的服务器不受影响。
+- **更新检查中的账单暂停标志**。托管服务在开发者账户超出套餐额度且超过宽限期时，即使应用有较新版本，也会暂停交付。`checkForUpdate()` 和 `getLatest()` 会返回 `held: true`、被暂停的 `version` / `latestVersion` 及 `heldMessage`。`available` 保持 `false`，因此不会下载；应用可向用户显示 `heldMessage`。适用于 Web、Android 和 iOS；不发送这些字段的服务器不受影响。
 
 ## [4.1.2] - 2026-10-26
 
 ### 变更
 
-- **许可证。**从此版本起，包以 Native Update License 发布（见 `LICENSE`）：可在您开发的应用中免费安装使用，可连接 Native Update 账户或实现文档契约的自建服务器，但不可单独再分发。4.1.2 之前版本仍遵循其发布时的 MIT 许可证。Native Update 是托管服务，不是开源项目。
+- **许可证**。从此版本起，包以 Native Update License 发布（见 `LICENSE`）：可在您开发的应用中免费安装使用，可连接 Native Update 账户或实现文档契约的自建服务器，但不可单独再分发。4.1.2 之前版本仍遵循其发布时的 MIT 许可证。Native Update 是托管服务，不是开源项目。
 - README 和 AI 集成指南不再描述可自行部署的 Laravel 后端。支持的后端是托管服务，或实现契约的自建服务器。无代码或 API 变更。
 
 ## [4.1.1] - 2026-10-21
@@ -286,7 +310,7 @@ mdx:
 
 ### 修复
 
-- **本地签名的更新包终于可以上传（ISSUE-08）。**虽然数据库中已有 `builds.signature`、模型会暴露它、`/v1/updates/check` 也会返回它，但上传验证不接受签名，存储路径也不会从输入写入签名。因此 `native-update bundle sign` 生成的分离式 `.sig` 无法送到服务器，每个构建都以 `signature: null` 保存，配置了 `requireSignature: true` 的应用会在**设备端**拒绝下载，表面上像没有更新。现在控制台和公共端的 `POST /apps/{app}/builds` 都接受可选 `signature`，保存后通过更新检查返回。
+- **本地签名的更新包终于可以上传（ISSUE-08）**。虽然数据库中已有 `builds.signature`、模型会暴露它、`/v1/updates/check` 也会返回它，但上传验证不接受签名，存储路径也不会从输入写入签名。因此 `native-update bundle sign` 生成的分离式 `.sig` 无法送到服务器，每个构建都以 `signature: null` 保存，配置了 `requireSignature: true` 的应用会在**设备端**拒绝下载，表面上像没有更新。现在控制台和公共端的 `POST /apps/{app}/builds` 都接受可选 `signature`，保存后通过更新检查返回。
 
 ### 新增
 
@@ -319,7 +343,7 @@ mdx:
 
 ### 新增
 
-- **真实差量交付。**标准后端从最近三个兼容的有效构建生成确定性的 `NUDELTA/1` 复制/字面量补丁；只存储小于完整目标压缩包 85% 的补丁，并在现有更新检查响应中提供。Web、Android 和 iOS 都验证补丁校验和、来源包校验和、操作边界、目标大小及最终目标校验和；任何失败都会回退到已签名的完整更新包。
+- **真实差量交付**。标准后端从最近三个兼容的有效构建生成确定性的 `NUDELTA/1` 复制/字面量补丁；只存储小于完整目标压缩包 85% 的补丁，并在现有更新检查响应中提供。Web、Android 和 iOS 都验证补丁校验和、来源包校验和、操作边界、目标大小及最终目标校验和；任何失败都会回退到已签名的完整更新包。
 - 为插件、网站、Laravel 后端、Android、iOS、CLI、示例、依赖审计、发布包检查及无 source map 策略启用 GitHub Actions 门禁。
 - 增加有针对性的 TypeScript 差量测试及 Laravel 重建/签名下载测试；后端测试现有 426 项通过、1,253 次断言，Android 插件测试 83 项。
 
@@ -357,9 +381,9 @@ mdx:
 
 ### 修复
 
-- 🔴 **`require('native-update')` 曾返回空对象。**所有 CommonJS 使用方都得到 `{}`，没有报错；ESM 则得到全部 28 个导出。`package.json` 声明 `"type": "module"`，使 Node 将**所有 `.js` 文件视为 ESM**，但 CommonJS 产物名为 `dist/plugin.cjs.js`，导致真正的 CommonJS 输出（`exports.X = …`）被当作 ES 模块加载，没有具名导出。产物现改为 `dist/plugin.cjs`，扩展名可强制 CommonJS；`main` 和 `exports["."].require` 同步修改。已对同一目录中仅扩展名不同、字节完全相同的文件验证：`.cjs` 导出 28 项，`.cjs.js` 导出 0 项。`dist/plugin.esm.js` 不受影响。
+- 🔴 **`require('native-update')` 曾返回空对象**。所有 CommonJS 使用方都得到 `{}`，没有报错；ESM 则得到全部 28 个导出。`package.json` 声明 `"type": "module"`，使 Node 将**所有 `.js` 文件视为 ESM**，但 CommonJS 产物名为 `dist/plugin.cjs.js`，导致真正的 CommonJS 输出（`exports.X = …`）被当作 ES 模块加载，没有具名导出。产物现改为 `dist/plugin.cjs`，扩展名可强制 CommonJS；`main` 和 `exports["."].require` 同步修改。已对同一目录中仅扩展名不同、字节完全相同的文件验证：`.cjs` 导出 28 项，`.cjs.js` 导出 0 项。`dist/plugin.esm.js` 不受影响。
 - **`repository` 错指向文档站，而非 Git 远程地址**，导致 `npm repo` 和 npm 仓库的 Repository 链接无法打开源码。现设为 `git+https://github.com/aoneahsan/native-update.git`，并明确 `"type": "git"`。
-- **`cli/CLAUDE.md` 和 `cli/AGENTS.md` 被打进 tarball。**它们是内部代理指导文件，不应随公开包发布。`files` 中的 `"cli/"` 曾将其一并收录；现通过 `!**/CLAUDE.md` 与 `!**/AGENTS.md` 排除。tarball 从 138 个文件降为 136 个，真正的产物均保留。
+- **`cli/CLAUDE.md` 和 `cli/AGENTS.md` 被打进 tarball**。它们是内部代理指导文件，不应随公开包发布。`files` 中的 `"cli/"` 曾将其一并收录；现通过 `!**/CLAUDE.md` 与 `!**/AGENTS.md` 排除。tarball 从 138 个文件降为 136 个，真正的产物均保留。
 
 ESM 使用方的运行时行为没有变化。
 
@@ -367,10 +391,10 @@ ESM 使用方的运行时行为没有变化。
 
 ### 新增
 
-- **公共管理 API 覆盖完整应用生命周期。**除了构建，`/api/public/v1` 现在还可创建、编辑和删除**应用**；管理应用的 **API 密钥**（列出、创建、轮换、查看、限制、撤销、标记退役、删除；密钥明文仅在创建、轮换和查看时显示）；管理**签名密钥**（查看公钥与指纹、创建、轮换；私钥不离开服务器）；保存私有**密钥库备份**（上传和下载最大 10 MB 的 `.zip`，仅通过 API 流式返回，没有公开 URL）。CI 或代理不经控制台即可从头配置并管理应用。机器可读规范：<https://docs.nativeupdate.com/openapi/public-api.json>（现为 v1.1.0）；`/raw/manifest.json` 索引去除 frontmatter 的 `/raw/*.md` 镜像。
-- **`all_apps` 令牌范围。**访问令牌可以覆盖您拥有的**全部应用**，包括现有及未来创建的应用，而不再限于固定选择列表。用仅限定部分应用的令牌创建新应用时，新应用会自动附加到该令牌。`GET /token` 报告 `all_apps`。
-- **新增两项可选删除权限。**除 `builds.delete` 外，令牌可获授 `apps.delete` 和 `keys.delete`，默认均关闭。没有对应权限就删除应用或密钥，会返回 `403 TOKEN_PERMISSION_DENIED`。访问令牌仍**只能在控制台管理**，API 不能创建、轮换或删除令牌。
-- **构建控制：**上传和编辑支持 `mandatory` 标志；`BUILD_NOT_READY` 阻止上传任务完成前强制设为 `active`；发布比例之外还可用 `enabled` 暂停或恢复，百分比 `0` 会停止下发。
+- **公共管理 API 覆盖完整应用生命周期**。除了构建，`/api/public/v1` 现在还可创建、编辑和删除**应用**；管理应用的 **API 密钥**（列出、创建、轮换、查看、限制、撤销、标记退役、删除；密钥明文仅在创建、轮换和查看时显示）；管理**签名密钥**（查看公钥与指纹、创建、轮换；私钥不离开服务器）；保存私有**密钥库备份**（上传和下载最大 10 MB 的 `.zip`，仅通过 API 流式返回，没有公开 URL）。CI 或代理不经控制台即可从头配置并管理应用。机器可读规范：<https://docs.nativeupdate.com/openapi/public-api.json>（现为 v1.1.0）；`/raw/manifest.json` 索引去除 frontmatter 的 `/raw/*.md` 镜像。
+- **`all_apps` 令牌范围**。访问令牌可以覆盖您拥有的**全部应用**，包括现有及未来创建的应用，而不再限于固定选择列表。用仅限定部分应用的令牌创建新应用时，新应用会自动附加到该令牌。`GET /token` 报告 `all_apps`。
+- **新增两项可选删除权限**。除 `builds.delete` 外，令牌可获授 `apps.delete` 和 `keys.delete`，默认均关闭。没有对应权限就删除应用或密钥，会返回 `403 TOKEN_PERMISSION_DENIED`。访问令牌仍**只能在控制台管理**，API 不能创建、轮换或删除令牌。
+- **构建控制**：上传和编辑支持 `mandatory` 标志；`BUILD_NOT_READY` 阻止上传任务完成前强制设为 `active`；发布比例之外还可用 `enabled` 暂停或恢复，百分比 `0` 会停止下发。
 - **新增 CLI 命令**覆盖上述功能：`apps create|show|update|delete`、`apps keys list|create|show|rotate|reveal|revoke|deprecate|restrict|delete`、`apps signing show|create|rotate` 和 `apps keystore upload|info|download|delete`。与 `deploy` 一样使用 `NATIVE_UPDATE_TOKEN` 认证。
 
 ### 后端
@@ -391,11 +415,11 @@ ESM 使用方的运行时行为没有变化。
 
 ### 新增
 
-- **公共管理 API 可通过 HTTP 管理应用和发布。**控制台操作（列出应用、上传更新包、发布、跨渠道推广、调整发布比例、删除）现可通过 `https://api.nativeupdate.com/api/public/v1` 供 CI、脚本和代理使用。机器可读规范：<https://docs.nativeupdate.com/openapi/public-api.json>。
+- **公共管理 API 可通过 HTTP 管理应用和发布**。控制台操作（列出应用、上传更新包、发布、跨渠道推广、调整发布比例、删除）现可通过 `https://api.nativeupdate.com/api/public/v1` 供 CI、脚本和代理使用。机器可读规范：<https://docs.nativeupdate.com/openapi/public-api.json>。
 - **访问令牌**是用户级凭据（`nu_pat_…`），在控制台**访问令牌**页面创建：
-  - **限定应用范围。**选择令牌可管理的应用；其他资源不可访问。范围外返回 404 而非 403，防止探测他人应用。
-  - **权限分离。**每个令牌默认拥有 `manage`（读取、上传、发布、推广、调整发布比例）。**`builds.delete` 是默认关闭的可选权限**，因此泄露的 CI 令牌可以发布，但无法抹除历史。
-  - **可恢复。**可随时从控制台复制或轮换令牌；旧密钥立即失效。策略与应用 API 密钥一致。
+  - **限定应用范围**。选择令牌可管理的应用；其他资源不可访问。范围外返回 404 而非 403，防止探测他人应用。
+  - **权限分离**。每个令牌默认拥有 `manage`（读取、上传、发布、推广、调整发布比例）。**`builds.delete` 是默认关闭的可选权限**，因此泄露的 CI 令牌可以发布，但无法抹除历史。
+  - **可恢复**。可随时从控制台复制或轮换令牌；旧密钥立即失效。策略与应用 API 密钥一致。
   - 与认证应用内插件的 `nu_app_…` 密钥不同，两者不能互换。公共端特意不发送 CORS 响应头：访问令牌不受来源限制，只能放在 CI 密钥管理器，不能放入浏览器。
 - **上传排队并返回可查询任务。**`POST /apps/{app}/builds` 返回 **202** 和 `{job_id, status_url}`。202 表示已接受，尚未上线。设备只会接收 `active` 构建；`GET /jobs/{jobId}` 报告 `completed` 之前，该版本不可见。失败时任务返回 `error`，构建不会上线，并通知所有者。
 - **新增 CLI 命令**，没有新增依赖：
@@ -415,7 +439,7 @@ ESM 使用方的运行时行为没有变化。
 
 ### 新增
 
-- **API 密钥客户端限制：`nu_app_…` 可直接随应用发布，无须自建代理。**控制台“应用 → API 密钥 → 限制”现在可以按客户端锁定密钥：
+- **API 密钥客户端限制：`nu_app_…` 可直接随应用发布，无须自建代理**。控制台“应用 → API 密钥 → 限制”现在可以按客户端锁定密钥：
   - **Web**：允许精确来源 `https://app.example.com` 或 `https://*.example.com` 通配符，并检查浏览器 `Origin` 请求头。公开更新 API（`/v1/updates/check`、分析、签名下载）现在可从浏览器直接调用；该端允许 CORS，真正的门禁是每个密钥的检查，而非 CORS。
   - **Android**：按包名及签名证书 SHA-256/SHA-1 允许指定应用。
   - **iOS**：按 Bundle ID 允许指定应用。
@@ -438,18 +462,18 @@ ESM 使用方的运行时行为没有变化。
 
 ### 修复
 
-- **CLI `bundle create --version <v>` 现在可用。**长参数 `--version` 过去被根命令的 `-V, --version` 吞掉，因为 commander 默认可在命令行任意位置解析根选项。因此 `native-update bundle create ./dist --version 1.2.0` 会输出 CLI 版本并退出，而不创建更新包。程序和各级父命令现在启用 `enablePositionalOptions()`，使子命令后的参数进入对应末级命令。短参数 `-v` 和根命令 `native-update --version` 不变。
+- **CLI `bundle create --version <v>` 现在可用**。长参数 `--version` 过去被根命令的 `-V, --version` 吞掉，因为 commander 默认可在命令行任意位置解析根选项。因此 `native-update bundle create ./dist --version 1.2.0` 会输出 CLI 版本并退出，而不创建更新包。程序和各级父命令现在启用 `enablePositionalOptions()`，使子命令后的参数进入对应末级命令。短参数 `-v` 和根命令 `native-update --version` 不变。
 - **CLI `bundle create` 不再因导入 `archiver` 崩溃。**`archiver` v8 是仅有具名导出、没有默认导出的 ESM；旧代码 `import archiver from 'archiver'` 加载时就会抛错。现迁移到 v8 API（`import { ZipArchive }` 和 `new ZipArchive({ zlib: { level: 9 } })`），`.pipe()`、`.directory()` 和 `.finalize()` 流程不变。
 
 ## [3.1.3] - 2026-07-14
 
 ### 修复
 
-- **【严重】原生 Android/iOS 更新检查现使用真实传输契约。**此前两个原生层都访问无效的 `{serverUrl}/check`，且不发送认证请求头，因此面对托管后端时，设备上的 `sync()`、`getLatest()` 和后台检查会永远静默报告“已是最新”。现在请求 `GET {serverUrl}/v1/updates/check?channel=…`，携带 `X-API-Key`、`X-Device-ID`（每次安装稳定、现会创建并保存的 UUID）、`X-Current-Version`（当前更新包版本；Android 曾硬编码为 1.0.0）、`X-Platform` 和 `X-App-Version`（原生安装包版本），并解析 v3 响应的 `version`、`downloadUrl`、`checksum`、`signature`、`size`、`mandatory`、`releaseNotes`。
-- **扁平的 `initialize(PluginInitConfig)` 现在也会配置原生层。**此前原生 `configure` / `initialize` 只接受 `{ config: {...} }` 包装结构，直接拒绝扁平结构，导致 `serverUrl` 和 `apiKey` 到不了 Android/iOS。现在两种结构及嵌套 `UpdateConfig` 都可接受，并会规范化。
-- **`configure({ liveUpdate })` 终于可传 API 密钥。**新增 `LiveUpdateConfig.apiKey`，并映射到配置管理器及原生层。
-- **Web `getLatest()` 已实现。**原先固定返回 `{available:false}` 的占位实现，现委托给共享 `/v1/updates/check` 实现。
-- **将 `@capacitor/filesystem` 和 `@capacitor/preferences` 声明为同级依赖。**Web 路径会静态导入两者，但它们此前只是开发依赖，使使用方在运行时遇到模块解析错误，安装时却没有提示。
+- **【严重】原生 Android/iOS 更新检查现使用真实传输契约**。此前两个原生层都访问无效的 `{serverUrl}/check`，且不发送认证请求头，因此面对托管后端时，设备上的 `sync()`、`getLatest()` 和后台检查会永远静默报告“已是最新”。现在请求 `GET {serverUrl}/v1/updates/check?channel=…`，携带 `X-API-Key`、`X-Device-ID`（每次安装稳定、现会创建并保存的 UUID）、`X-Current-Version`（当前更新包版本；Android 曾硬编码为 1.0.0）、`X-Platform` 和 `X-App-Version`（原生安装包版本），并解析 v3 响应的 `version`、`downloadUrl`、`checksum`、`signature`、`size`、`mandatory`、`releaseNotes`。
+- **扁平的 `initialize(PluginInitConfig)` 现在也会配置原生层**。此前原生 `configure` / `initialize` 只接受 `{ config: {...} }` 包装结构，直接拒绝扁平结构，导致 `serverUrl` 和 `apiKey` 到不了 Android/iOS。现在两种结构及嵌套 `UpdateConfig` 都可接受，并会规范化。
+- **`configure({ liveUpdate })` 终于可传 API 密钥**。新增 `LiveUpdateConfig.apiKey`，并映射到配置管理器及原生层。
+- **Web `getLatest()` 已实现**。原先固定返回 `{available:false}` 的占位实现，现委托给共享 `/v1/updates/check` 实现。
+- **将 `@capacitor/filesystem` 和 `@capacitor/preferences` 声明为同级依赖**。Web 路径会静态导入两者，但它们此前只是开发依赖，使使用方在运行时遇到模块解析错误，安装时却没有提示。
 - **旧式密钥报错提供可执行建议。**`INVALID_API_KEY_FORMAT` 现提示在控制台创建 `nu_app_…` 密钥。
 
 ### 新增
@@ -462,45 +486,45 @@ ESM 使用方的运行时行为没有变化。
 - **node-express 示例改用真实契约**：`X-API-Key` 认证、实际字段名、上传时 SHA-256 校验和及 SemVer 比较；此前使用虚构的旧结构。
 - **标准文档迁移至 [docs.nativeupdate.com](https://docs.nativeupdate.com)**：使用 GitHub Pages 托管的 Docusaurus，每次推送由 CI 部署。README 和包内链接均指向新站；旧 `nativeupdate.com/docs/*` 会 301 跳转到对应页面，保留已发布链接。
 - **缩小 npm tarball。**`files[]` 现在只发布选定文档（`docs/CHANGELOG.md`、`docs/MIGRATION.md`、`docs/server-requirements.md`、`docs/KNOWN_LIMITATIONS.md`），不再包含整棵 `docs/`；文件数从 321 降至 134，内部计划材料不再随 npm 包发布。
-- **文档整合并纠错。**删除仓库中重复的用户指南（快速开始、功能指南、api/、getting-started/、guides/、examples），以文档站为准。保留的文档已修正为真实 API：嵌套 `configure` 配置、`SyncResult.status`、`canRequestReview().canRequest`、真实事件名、真实 `/v1/updates/check` 契约及正确后端主机。
+- **文档整合并纠错**。删除仓库中重复的用户指南（快速开始、功能指南、api/、getting-started/、guides/、examples），以文档站为准。保留的文档已修正为真实 API：嵌套 `configure` 配置、`SyncResult.status`、`canRequestReview().canRequest`、真实事件名、真实 `/v1/updates/check` 契约及正确后端主机。
 - React Capacitor 示例的 `capacitor.config.ts` 删除不起作用的配置键和过期的 `analytics: { provider: 'firebase' }` 块；Firebase 已在 v3.0.0 从 SDK 移除。
 
 ## [3.1.2] - 2026-07-14
 
 ### 修复
 
-- **npm README 全面更新并消除矛盾。**删除错误的“yarn workspace / workspace:*”及“含 Firebase 后端的 3 个示例”说法（实际是两个示例应用，示例使用 Yarn `portal:` 协议）；将旧的“What You Need to Build”脚手架章节改为准确的“What Ships in This Package”；将 `startImmediateUpdate` 改为 `performImmediateUpdate`；Live Update 示例改为真实的 `SyncResult.status` 加 `getLatest()` 流程；将要求修正为 Capacitor 8.x、后端主机为 `api.nativeupdate.com`。
+- **npm README 全面更新并消除矛盾**。删除错误的“yarn workspace / workspace:*”及“含 Firebase 后端的 3 个示例”说法（实际是两个示例应用，示例使用 Yarn `portal:` 协议）；将旧的“What You Need to Build”脚手架章节改为准确的“What Ships in This Package”；将 `startImmediateUpdate` 改为 `performImmediateUpdate`；Live Update 示例改为真实的 `SyncResult.status` 加 `getLatest()` 流程；将要求修正为 Capacitor 8.x、后端主机为 `api.nativeupdate.com`。
 - **AI-INTEGRATION-GUIDE.md 与真实 API 对齐。**`configure()` 使用嵌套 `UpdateConfig`，`SyncResult.status` 是枚举，`download({url, version, checksum})`、`canRequestReview().canRequest`、事件名和 `/v1/updates/check` 契约均已修正；删除虚构的 `GET /api/check`、不存在的 `bundle upload` 命令，以及旧的 `play:core` Gradle 指令（插件已捆绑 Play App Update 和 Play Review）。
-- **网站文档查看器不再把 SPA 外壳渲染成 Markdown。**托管重写会对不存在的文件返回 `200 text/html`；查看器现在拒绝 HTML 响应，继续查找真实文件。因此 `/docs/AI-INTEGRATION-GUIDE` 能正确显示，“查看原始 Markdown”始终指向存在的 `.md` URL。
+- **网站文档查看器不再把 SPA 外壳渲染成 Markdown**。托管重写会对不存在的文件返回 `200 text/html`；查看器现在拒绝 HTML 响应，继续查找真实文件。因此 `/docs/AI-INTEGRATION-GUIDE` 能正确显示，“查看原始 Markdown”始终指向存在的 `.md` URL。
 
 ### 变更
 
-- **版本号唯一来源为根目录 `package.json`。**CLI 已读取该文件；网站现在在构建时将版本填入 `__APP_VERSION__`、JSON-LD `softwareVersion`、`humans.txt` 和 `llms-full.txt`（使用 `{{PKG_VERSION}}` 占位符）。`cli/package.json` 不再单独记录版本；文件中不再硬编码版本号。
+- **版本号唯一来源为根目录 `package.json`**。CLI 已读取该文件；网站现在在构建时将版本填入 `__APP_VERSION__`、JSON-LD `softwareVersion`、`humans.txt` 和 `llms-full.txt`（使用 `{{PKG_VERSION}}` 占位符）。`cli/package.json` 不再单独记录版本；文件中不再硬编码版本号。
 - **网站 `package-docs` 副本每次构建都从仓库根目录同步**（`yarn sync:package-docs`，只刷新已有文件，不新发布内部文档），解决公开副本长期停留在 v2.0.0 内容的问题。
 
 ## [3.1.1] - 2026-07-13
 
 ### 修复
 
-- **更新检查统一到一份传输契约实现。**新文件 `src/core/update-check.ts` 实现 `/v1/updates/check`；`plugin.ts`、版本管理器和后台调度器的 Live Update 回退路径均使用它。后两者此前访问后端不存在的 `/check` 和 `/updates/latest`，无法连接托管后端成功检查。
+- **更新检查统一到一份传输契约实现**。新文件 `src/core/update-check.ts` 实现 `/v1/updates/check`；`plugin.ts`、版本管理器和后台调度器的 Live Update 回退路径均使用它。后两者此前访问后端不存在的 `/check` 和 `/updates/latest`，无法连接托管后端成功检查。
 
 ### 变更
 
-- **原生应用商店版本端点明确标为扩展点。**原生 App Update 模块使用的 `/app-version` 端点现在于 JSDoc 和文档中标明是自建后端扩展点，不是托管后端路由。公开 API 不变。
+- **原生应用商店版本端点明确标为扩展点**。原生 App Update 模块使用的 `/app-version` 端点现在于 JSDoc 和文档中标明是自建后端扩展点，不是托管后端路由。公开 API 不变。
 
 ## [3.1.0] - 2026-07-02
 
 ### 新增
 
-- **`package.json` 导出映射。**提供现代条件导出 `types` / `import` / `require`，同时透传 `./dist/*` 和 `./cli/*` 通配路径，确保已有深层导入仍可解析。保留旧的 `main`、`module`、`types`、`unpkg` 字段。
-- **`website/.env.production`。**生产构建现在始终内嵌生产后端 URL；开发 `.env` 可以安全指向 localhost。
-- **复合索引 `builds(app_id, channel, status, created_at)`。**覆盖更新检查查询的排序，避免最繁忙查询使用 filesort。
+- **`package.json` 导出映射**。提供现代条件导出 `types` / `import` / `require`，同时透传 `./dist/*` 和 `./cli/*` 通配路径，确保已有深层导入仍可解析。保留旧的 `main`、`module`、`types`、`unpkg` 字段。
+- **`website/.env.production`**。生产构建现在始终内嵌生产后端 URL；开发 `.env` 可以安全指向 localhost。
+- **复合索引 `builds(app_id, channel, status, created_at)`**。覆盖更新检查查询的排序，避免最繁忙查询使用 filesort。
 
 ### 变更
 
-- **后端更新检查关键路径。**每次请求的两项数据库写入（设备活动与分析事件）改为响应发送后执行（`dispatch(...)->afterResponse()`）；最新构建查询缓存 45 秒，并通过模型事件失效。发布比例按设备分桶，仍不缓存。
+- **后端更新检查关键路径**。每次请求的两项数据库写入（设备活动与分析事件）改为响应发送后执行（`dispatch(...)->afterResponse()`）；最新构建查询缓存 45 秒，并通过模型事件失效。发布比例按设备分桶，仍不缓存。
 - **`analytics:cleanup` 也会清理 `analytics_events`**，每批 5,000 行；此前只清理设备活动，事件表会无限增长。
-- **Web `validateUpdate()` 复用已下载字节。**紧接 `download()` 验证时不再重新下载并计算哈希。
+- **Web `validateUpdate()` 复用已下载字节**。紧接 `download()` 验证时不再重新下载并计算哈希。
 - **首页动画引擎延迟加载**（LazyMotion），将约 44 KB framer-motion 从首屏关键路径移走。
 - **Firebase Hosting 配置整合到仓库根目录**，对带哈希资源使用长期不可变缓存，对 HTML 使用重新验证。
 - 关闭 CORS `supports_credentials`；Bearer 令牌认证不需要带凭据的 CORS。
@@ -517,15 +541,15 @@ ESM 使用方的运行时行为没有变化。
 
 ### 新增
 
-- **文档站。**与营销站同时发布新的 Docusaurus 公开文档站，共 58 页：SDK 参考 23 页、CLI 参考 9 页、后端设置 5 页、平台指南 3 页、教程 2 页、操作指南 6 页、概念 6 页、入门 2 页及关于/简介页，覆盖 Diátaxis 全部类型。位于相邻 `native-update-docs/` 仓库，部署到 `docs.nativeupdate.com` 的 Firebase Hosting。还提供发现文件：`robots.txt`（允许 30 余种 AI 爬虫）、`llms.txt`、`llms-full.txt`、`humans.txt`、`.well-known/security.txt`、`sitemap-index.json`、`sitemap.xml`，并为每页添加 WebSite、SoftwareApplication、Organization 三个 JSON-LD 区块，便于 AI 搜索引用。
-- **`docs/security/PRE-LAUNCH-PENTEST-CHECKLIST.md`。**十部分自检安全清单，涵盖依赖管理、认证、授权、CORS/CSRF、更新包完整性、文件安全、数据处理、运维安全、移动平台接入、9 条具体攻击路径及最终检查。
-- **`docs/PERFORMANCE.md` 和 `tools/bench/`。**为 SHA-256 校验和及 RSA-SHA256 签名热点路径提供 Vitest 微基准脚手架、校准目标与性能回归调查流程。
+- **文档站**。与营销站同时发布新的 Docusaurus 公开文档站，共 58 页：SDK 参考 23 页、CLI 参考 9 页、后端设置 5 页、平台指南 3 页、教程 2 页、操作指南 6 页、概念 6 页、入门 2 页及关于/简介页，覆盖 Diátaxis 全部类型。位于相邻 `native-update-docs/` 仓库，部署到 `docs.nativeupdate.com` 的 Firebase Hosting。还提供发现文件：`robots.txt`（允许 30 余种 AI 爬虫）、`llms.txt`、`llms-full.txt`、`humans.txt`、`.well-known/security.txt`、`sitemap-index.json`、`sitemap.xml`，并为每页添加 WebSite、SoftwareApplication、Organization 三个 JSON-LD 区块，便于 AI 搜索引用。
+- **`docs/security/PRE-LAUNCH-PENTEST-CHECKLIST.md`**。十部分自检安全清单，涵盖依赖管理、认证、授权、CORS/CSRF、更新包完整性、文件安全、数据处理、运维安全、移动平台接入、9 条具体攻击路径及最终检查。
+- **`docs/PERFORMANCE.md` 和 `tools/bench/`**。为 SHA-256 校验和及 RSA-SHA256 签名热点路径提供 Vitest 微基准脚手架、校准目标与性能回归调查流程。
 - **CI 示例更新包工作流。**`.github/workflows/example-bundle.yml` 从 `example-apps/react-capacitor` 构建、签名 OTA 更新包，并附加到每个 GitHub Release；每周还运行一次，以发现漂移。
 - **示例应用功能卡片。**`example-apps/react-capacitor/src/App.tsx` 除已有 Live Update 外，还演示 App Update（`getAppUpdateInfo` + `openAppStore`）、App Review（`canRequestReview` + `requestReview`）和 Background Update（使用 `allowMeteredConnection` 与 `nextCheckTime` 的开关），每项功能一个分区。
 
 ### 修复
 
-- **`website/src/pages/ExamplesPage.tsx`。**删除过期的第三张示例卡片；它曾宣传 v3.0.0 已删除的 `example-apps/firebase-backend`，源码链接返回 404，“Firestore manifests”说明也与网站的 v3 架构规则矛盾。
+- **`website/src/pages/ExamplesPage.tsx`**。删除过期的第三张示例卡片；它曾宣传 v3.0.0 已删除的 `example-apps/firebase-backend`，源码链接返回 404，“Firestore manifests”说明也与网站的 v3 架构规则矛盾。
 
 ### 文档
 
@@ -535,15 +559,15 @@ ESM 使用方的运行时行为没有变化。
 
 ### 已完成
 
-- 2026-05-08 启动的**生产就绪审计（10 批）**于 2026-05-11 完成。权威跟踪文件为 `docs/tracking/production-readiness-audit-tracker.json`。接下来进入 7 天冷却期，最早可于 2026-05-18 重跑。
+- 2026-05-08 启动的**生产就绪审计（10 批）** 于 2026-05-11 完成。权威跟踪文件为 `docs/tracking/production-readiness-audit-tracker.json`。接下来进入 7 天冷却期，最早可于 2026-05-18 重跑。
 
 ## 3.0.0 开发草稿（未发布）— 2026-05-04
 
 ### 移除（破坏性变更）
 
-- **Firestore 后端。**移除 `backendType: 'firestore'` 和 `firestore: { … }` 配置。插件现在通过 HTTP 与单一后端通信，即 Native Update 托管 SaaS 或 `backend/` 中的 Laravel 参考实现。使用 Firestore 路径的应用必须改用 `serverUrl` 加 `apiKey`；见 [MIGRATION.md](https://unpkg.com/native-update/docs/MIGRATION.md)。
-- **`src/firestore/` 模块。**移除 `FirestoreClient`、`ManifestReader`、`firestore.rules`、`firestore.indexes.json`、模式类型及公开导出 `FirestoreConfig`。
-- **`example-apps/firebase-backend/`。**移除独立的 Firebase Cloud Functions 示例；`example-apps/node-express/` 作为 `/v1/updates/check` 契约的 HTTP 参考实现。
+- **Firestore 后端**。移除 `backendType: 'firestore'` 和 `firestore: { … }` 配置。插件现在通过 HTTP 与单一后端通信，即 Native Update 托管 SaaS 或 `backend/` 中的 Laravel 参考实现。使用 Firestore 路径的应用必须改用 `serverUrl` 加 `apiKey`；见 [MIGRATION.md](https://unpkg.com/native-update/docs/MIGRATION.md)。
+- **`src/firestore/` 模块**。移除 `FirestoreClient`、`ManifestReader`、`firestore.rules`、`firestore.indexes.json`、模式类型及公开导出 `FirestoreConfig`。
+- **`example-apps/firebase-backend/`**。移除独立的 Firebase Cloud Functions 示例；`example-apps/node-express/` 作为 `/v1/updates/check` 契约的 HTTP 参考实现。
 
 ### 变更
 
@@ -554,22 +578,22 @@ ESM 使用方的运行时行为没有变化。
 
 ### 原生端（Android 与 iOS）
 
-- **启动时重新验证更新包。**每次冷启动，插件重新计算当前 OTA 包哈希并与安装时保存的校验和比较。若宿主应用配置公钥且更新包带有签名，还会重新验证签名。发现不匹配会立即回滚到上一已知正常的更新包，并发出 `status: 'ROLLBACK'` 的 `updateStateChanged`。此举修复 Root/越狱设备上的磁盘篡改风险。
-- **崩溃循环自动回滚。**激活更新包时标记待验证；每次在 `notifyAppReady()` 前冷启动都会增加失败计数。两次启动失败后自动回滚至先前更新包，以捕获应用来不及报告成功就崩溃的更新包。
+- **启动时重新验证更新包**。每次冷启动，插件重新计算当前 OTA 包哈希并与安装时保存的校验和比较。若宿主应用配置公钥且更新包带有签名，还会重新验证签名。发现不匹配会立即回滚到上一已知正常的更新包，并发出 `status: 'ROLLBACK'` 的 `updateStateChanged`。此举修复 Root/越狱设备上的磁盘篡改风险。
+- **崩溃循环自动回滚**。激活更新包时标记待验证；每次在 `notifyAppReady()` 前冷启动都会增加失败计数。两次启动失败后自动回滚至先前更新包，以捕获应用来不及报告成功就崩溃的更新包。
 - 更新包元数据现在与校验和一起保存签名，因此启动时重新验证无须读取清单或重新下载。
-- **iOS ZIP 路径穿越与 ZIP 炸弹防护。**解压前逐项检查压缩包条目，拒绝符号链接、绝对路径、解析后超出目标目录的路径，并将解压后总大小限制为 500 MB。恶意更新包不再能覆盖沙盒外文件或耗尽设备空间。当时 Android 尚未在插件内解压更新包；将来加入时须使用相同验证。
-- **安全存储始终开启。**Android 只通过基于 Keystore 的 `EncryptedSharedPreferences` 保存密钥；iOS 只通过 Keychain 保存。移除 `secureStorage: false` 关闭选项，传入也会被忽略。Web 端的 `initialize()` 配置在写入 `localStorage` 前会剔除 `apiKey`、顶层及 `liveUpdate.publicKey`、`security.publicKey`，减少脚本遭攻破或缓存过期时暴露凭据的风险。宿主应用每次 `initialize()` 都须重新提供 apiKey/publicKey。
-- **Android 后台重试有上限且使用退避。**周期性、一次性和通知操作三个入队路径都传入 `setBackoffCriteria(EXPONENTIAL, 30s)`。工作任务每次运行最多重试 5 次，持续故障的服务器不再引发紧密重试耗电；失败运行的总时间预算约为 15 分钟，之后等待下次计划任务。
-- **iOS 后台任务诊断。**现在将 `BGTaskScheduler.submit` 错误分类为 `.notPermitted`、`.tooManyPendingTaskRequests`、`.unavailable`，并记录可执行的说明。`.notPermitted` 通常表示宿主应用 `Info.plist` 缺少调度标识符，此前只会静默失败。重新提交前会取消以前的待处理请求，避开部分 iOS 版本的“已调度”边界情况。宿主应用自己的 Info.plist 必须声明 `BGTaskSchedulerPermittedIdentifiers`，包含 `com.aoneahsan.nativeupdate.background`；框架 plist 不会传递给应用安装包。
+- **iOS ZIP 路径穿越与 ZIP 炸弹防护**。解压前逐项检查压缩包条目，拒绝符号链接、绝对路径、解析后超出目标目录的路径，并将解压后总大小限制为 500 MB。恶意更新包不再能覆盖沙盒外文件或耗尽设备空间。当时 Android 尚未在插件内解压更新包；将来加入时须使用相同验证。
+- **安全存储始终开启**。Android 只通过基于 Keystore 的 `EncryptedSharedPreferences` 保存密钥；iOS 只通过 Keychain 保存。移除 `secureStorage: false` 关闭选项，传入也会被忽略。Web 端的 `initialize()` 配置在写入 `localStorage` 前会剔除 `apiKey`、顶层及 `liveUpdate.publicKey`、`security.publicKey`，减少脚本遭攻破或缓存过期时暴露凭据的风险。宿主应用每次 `initialize()` 都须重新提供 apiKey/publicKey。
+- **Android 后台重试有上限且使用退避**。周期性、一次性和通知操作三个入队路径都传入 `setBackoffCriteria(EXPONENTIAL, 30s)`。工作任务每次运行最多重试 5 次，持续故障的服务器不再引发紧密重试耗电；失败运行的总时间预算约为 15 分钟，之后等待下次计划任务。
+- **iOS 后台任务诊断**。现在将 `BGTaskScheduler.submit` 错误分类为 `.notPermitted`、`.tooManyPendingTaskRequests`、`.unavailable`，并记录可执行的说明。`.notPermitted` 通常表示宿主应用 `Info.plist` 缺少调度标识符，此前只会静默失败。重新提交前会取消以前的待处理请求，避开部分 iOS 版本的“已调度”边界情况。宿主应用自己的 Info.plist 必须声明 `BGTaskSchedulerPermittedIdentifiers`，包含 `com.aoneahsan.nativeupdate.background`；框架 plist 不会传递给应用安装包。
 
 ### 安全性（破坏性变更）
 
-- **签名验证失败即拒绝。**宿主应用只要配置 `publicKey`、`requireSignature` 或 `enableSignatureValidation`，缺少签名就会抛错，而非静默通过。此前剥离清单签名字段可能绕过全部完整性检查。
+- **签名验证失败即拒绝**。宿主应用只要配置 `publicKey`、`requireSignature` 或 `enableSignatureValidation`，缺少签名就会抛错，而非静默通过。此前剥离清单签名字段可能绕过全部完整性检查。
 - **校验和验证失败即拒绝。**`verifyChecksum(data, '')` 现在抛错。每个 OTA 更新包清单都必须包含 SHA-256 校验和；缺失时按篡改处理。
-- **跨重新安装保留版本单调递增约束。**插件按渠道在 Preferences 中记录已应用的最高版本，即使当前更新包状态被清空，也拒绝应用更旧的更新包，以封堵降级攻击路径。
-- **`setUpdateUrl()` 已弃用，运行时调用不起作用。**更新服务器 URL 在 `initialize()` 时固定；运行时修改曾是 XSS 攻击路径，受攻击的 WebView 可以将更新指向恶意主机。切换服务器须重新调用 `initialize()`。
-- **从 `UpdateOptions` 移除 `allowDowngrade`。**降级属于调试或恢复操作，不应作为生产选项标志。
-- **从公开 API 移除 `enableEncryption`、`encryptionKey`、`encryptionSalt`。**更新包加密只接入了 Web 路径，从未在 Android 或 iOS 实现；该选项提供了错误的安全保证。历史版本当时建议使用签名（RSA-PSS/ECDSA）与 HTTPS；当前签名算法以较新版本说明为准。
+- **跨重新安装保留版本单调递增约束**。插件按渠道在 Preferences 中记录已应用的最高版本，即使当前更新包状态被清空，也拒绝应用更旧的更新包，以封堵降级攻击路径。
+- **`setUpdateUrl()` 已弃用，运行时调用不起作用**。更新服务器 URL 在 `initialize()` 时固定；运行时修改曾是 XSS 攻击路径，受攻击的 WebView 可以将更新指向恶意主机。切换服务器须重新调用 `initialize()`。
+- **从 `UpdateOptions` 移除 `allowDowngrade`**。降级属于调试或恢复操作，不应作为生产选项标志。
+- **从公开 API 移除 `enableEncryption`、`encryptionKey`、`encryptionSalt`**。更新包加密只接入了 Web 路径，从未在 Android 或 iOS 实现；该选项提供了错误的安全保证。历史版本当时建议使用签名（RSA-PSS/ECDSA）与 HTTPS；当前签名算法以较新版本说明为准。
 
 ### 后端（native-update/backend）
 
@@ -588,11 +612,11 @@ ESM 使用方的运行时行为没有变化。
 
 - **断点续传正确性。**`resumeDownload()` 记录服务器是否真的返回 HTTP 206 Partial Content，并据此决定拼接已有前缀或丢弃此前数据。过去 CDN 不支持 Range、退回 HTTP 200 完整响应时，会重复写入前缀并静默损坏更新包。
 - **下载重试加入随机抖动的指数退避。**`downloadWithRetry` 每次间隔增加 ±25% 随机变化，避免 CDN 故障或服务器重启后大量客户端同步重试、压垮正在恢复的服务器。
-- **默认自动清理。**成功应用更新包后，插件保留最近 3 个包（当前包与最近两个），删除其余包。若宿主应用需要旧版“永久保留所有包”行为，可明确设置 `cleanupOldBundles: false`。
+- **默认自动清理**。成功应用更新包后，插件保留最近 3 个包（当前包与最近两个），删除其余包。若宿主应用需要旧版“永久保留所有包”行为，可明确设置 `cleanupOldBundles: false`。
 
 ### 付款（破坏性变更）
 
-- **移除 Stripe 与 Cashier，改用 PayPal（`srmklive/paypal`）。**新 `SubscriptionController` 提供 `subscribe → activate → cancel / resume / changePlan` 流程及 PayPal 审批 URL。Webhook 端点从 `/api/webhooks/stripe` 移到 `/api/webhooks/paypal`；新 `PayPalWebhookController` 使用 PayPal 的 `verifyWebHook` API 验证传输。
+- **移除 Stripe 与 Cashier，改用 PayPal（`srmklive/paypal`）**。新 `SubscriptionController` 提供 `subscribe → activate → cancel / resume / changePlan` 流程及 PayPal 审批 URL。Webhook 端点从 `/api/webhooks/stripe` 移到 `/api/webhooks/paypal`；新 `PayPalWebhookController` 使用 PayPal 的 `verifyWebHook` API 验证传输。
 - 新迁移 `2026_04_18_000001_add_paypal_provider_to_subscriptions` 在 `subscriptions`、`subscription_items` 和 `users` 中引入不依赖特定供应商的字段（`provider`、`provider_subscription_id`、`provider_status`、`provider_plan_id`）。旧 `stripe_*` 字段在一个版本内保持可空，以便回滚。
 - `.env.example` 用 `PAYPAL_MODE`、`PAYPAL_LIVE_CLIENT_ID / SECRET / APP_ID`、`PAYPAL_PLAN_PRO`、`PAYPAL_PLAN_ENTERPRISE`、`PAYPAL_WEBHOOK_ID` 替换 `STRIPE_*`。
 - `User` 模型移除 Cashier 的 `Billable` trait，并增加适配新模式的 `activeSubscription()` 辅助方法。
@@ -641,7 +665,7 @@ ESM 使用方的运行时行为没有变化。
 
 ### 修复
 
-- **严重 Android 构建问题：**将 Google Play 应用更新库依赖固定为明确的 2.1.0，而非变量；通过在 Gradle 插件中固定版本解决 `kotlinVersion` 解析问题；为所有 Google Play Services 依赖指定版本，防止解析错误；增加 `variables.gradle` 改善变量管理；使用方无须手动干预。
+- **严重 Android 构建问题**：将 Google Play 应用更新库依赖固定为明确的 2.1.0，而非变量；通过在 Gradle 插件中固定版本解决 `kotlinVersion` 解析问题；为所有 Google Play Services 依赖指定版本，防止解析错误；增加 `variables.gradle` 改善变量管理；使用方无须手动干预。
 
 ### 变更
 
@@ -651,7 +675,7 @@ ESM 使用方的运行时行为没有变化。
 
 ### 修复
 
-- **Android 构建问题：**将 Google Play 应用更新库版本从不存在的 18.2.0 改为正确的 2.1.0；在 buildscript 的 ext 块中正确声明 `kotlinVersion`，修复 MissingPropertyException；补充缺失的 Kotlin 标准库依赖；调整 `build.gradle` 结构，确保变量作用域正确。
+- **Android 构建问题**：将 Google Play 应用更新库版本从不存在的 18.2.0 改为正确的 2.1.0；在 buildscript 的 ext 块中正确声明 `kotlinVersion`，修复 MissingPropertyException；补充缺失的 Kotlin 标准库依赖；调整 `build.gradle` 结构，确保变量作用域正确。
 
 ### 文档修复
 
@@ -700,11 +724,11 @@ ESM 使用方的运行时行为没有变化。
 ### 新增
 
 - 首次发布 Capacitor Native Update 插件。
-- **Live Update / OTA：**更新包下载与管理；立即、后台、手动等更新策略；差量更新；失败后自动回滚；生产、预发布和开发渠道；端到端加密与签名验证；通过 SHA-256/512 校验和检查完整性。
-- **原生应用更新：**检查应用商店版本；Android 立即与灵活更新流程；直接跳转应用商店；版本比较与更新优先级。
-- **应用评价：**通过原生 API 请求应用内评价；按可配置条件智能触发；遵守平台额度的频率限制。
-- **安全功能：**默认强制 HTTPS；证书固定；公钥签名验证；输入验证与清理；通过平台密钥库安全存储。
-- **平台支持：**Swift 实现的 iOS、Kotlin 实现的 Android，以及 Web 回退实现。
+- **Live Update / OTA**：更新包下载与管理；立即、后台、手动等更新策略；差量更新；失败后自动回滚；生产、预发布和开发渠道；端到端加密与签名验证；通过 SHA-256/512 校验和检查完整性。
+- **原生应用更新**：检查应用商店版本；Android 立即与灵活更新流程；直接跳转应用商店；版本比较与更新优先级。
+- **应用评价**：通过原生 API 请求应用内评价；按可配置条件智能触发；遵守平台额度的频率限制。
+- **安全功能**：默认强制 HTTPS；证书固定；公钥签名验证；输入验证与清理；通过平台密钥库安全存储。
+- **平台支持**：Swift 实现的 iOS、Kotlin 实现的 Android，以及 Web 回退实现。
 - 完整 TypeScript 定义、演示全部功能的示例应用及广泛文档（API 参考、安全指南、迁移指南、功能概览）。
 
 ### 安全性

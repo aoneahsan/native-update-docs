@@ -10,7 +10,7 @@ last_update:
 
 # `init` — 生成 native-update 配置
 
-**`native-update init` 是交互式初始化命令。它询问四个配置项，写入 `native-update.config.js`；加上 `--example` 还会在旁边生成可导入的集成示例。**每个项目安装插件后运行一次即可。
+**`native-update init` 是交互式初始化命令。它询问四个配置项，写入 `native-update.config.js`；加上 `--example` 还会在旁边生成可导入的集成示例**。每个项目安装插件后运行一次即可。
 
 ## 用法
 

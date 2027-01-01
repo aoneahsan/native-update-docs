@@ -10,7 +10,7 @@ last_update:
 
 # `bundle sign` — 使用私钥签署更新包
 
-**`native-update bundle sign <bundlePath> --key <private-key>` 对 ZIP 更新包计算 RSA-SHA256 签名，并写入本地 `.sig` JSON 附属文件。**部署时，CLI 读取该文件，把签名值与 ZIP 一起上传。后端将签名记录在构建元数据中；设备使用更新检测响应中的签名和自身可信公钥验证。
+**`native-update bundle sign <bundlePath> --key <private-key>` 对 ZIP 更新包计算 RSA-SHA256 签名，并写入本地 `.sig` JSON 附属文件**。部署时，CLI 读取该文件，把签名值与 ZIP 一起上传。后端将签名记录在构建元数据中；设备使用更新检测响应中的签名和自身可信公钥验证。
 
 此命令只处理本地文件，**不会发出网络请求**。
 
@@ -130,9 +130,9 @@ npx native-update bundle verify ./bundle.signed.zip --key ./keys/public.pem
 
 ## 说明与限制
 
-- **算法固定。**v5.x 仅支持 `RSA-SHA256`。支持 RSA 2048 和 4096 位密钥；CLI、后端、Web、Android 和 iOS 验证器都会拒绝 EC 密钥。
-- **更新包内容不变。**签名 ZIP 是输入文件的逐字节副本；若未传 `--output` 且名称相同，也可能是输入文件本身。新产物只有签名。
-- **可复现性。**同一密钥对同一更新包签名两次会得到同一结果，因为 Node `crypto` 的 RSA-SHA256 签名是确定性的。
+- **算法固定**。v5.x 仅支持 `RSA-SHA256`。支持 RSA 2048 和 4096 位密钥；CLI、后端、Web、Android 和 iOS 验证器都会拒绝 EC 密钥。
+- **更新包内容不变**。签名 ZIP 是输入文件的逐字节副本；若未传 `--output` 且名称相同，也可能是输入文件本身。新产物只有签名。
+- **可复现性**。同一密钥对同一更新包签名两次会得到同一结果，因为 Node `crypto` 的 RSA-SHA256 签名是确定性的。
 
 ## 维护者
 

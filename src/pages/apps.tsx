@@ -51,6 +51,8 @@ function surfaceSchema(platform: Platform, description: string): Record<string, 
       return sdk('native-update-react-native');
     case 'swift':
       return sdk('NativeUpdateSDK', 'iOS');
+    case 'client':
+      return sdk('native-update-client', 'Windows, macOS, Linux, Chrome, Edge, Firefox');
     case 'web':
       return {'@type': 'WebApplication', name: 'Native Update', url: `${platform.href}/`, description, applicationCategory: 'DeveloperApplication', ...credit};
     case 'docs':

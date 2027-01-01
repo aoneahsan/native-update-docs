@@ -4,7 +4,7 @@ title: "最低バージョンを設定する"
 description: "アプリの各プラットフォームが受け入れる最も古いバージョンを設定します。それを下回ると、アプリはまず自身を更新し、次にお知らせを表示します。ブロックモードでは、更新されるまで停止します。"
 keywords: [アプリ 最低バージョン, capacitor 強制アップデート, 最低バージョン, 必須更新画面, native-update floor]
 last_update:
-  date: 2026-12-20
+  date: 2027-01-01
   author: Native Update team
 ---
 
@@ -51,6 +51,29 @@ await NativeUpdate.updateFloorNow();
 await NativeUpdate.dismissUpdateFloorNotice();
 ```
 
+### デスクトップアプリとブラウザー拡張機能 {#desktop-and-extensions}
+
+Tauri アプリとブラウザー拡張機能には、専用のパッケージ [`native-update-client`](https://www.npmjs.com/package/native-update-client) があります。Capacitor は不要です。適切なタイミングで最低バージョンを読み取り、何を表示すればよいかを返します。
+
+```ts
+import { createExtensionFloor } from 'native-update-client/extension'; // Tauri: createTauriFloor, 'native-update-client/tauri'
+
+const floor = createExtensionFloor({
+  serverUrl: 'https://api.nativeupdate.com/api',
+  apiKey: 'nu_app_…',
+  browser: chrome,
+  storePage: 'https://chromewebstore.google.com/detail/your-extension-id',
+});
+
+floor.watch((view) => {
+  if (view.kind === 'block') showUpdateRequired(view, () => floor.updateNow());
+  else if (view.kind === 'notice') showNotice(view, () => floor.dismissNotice());
+  else hideBoth();
+});
+```
+
+Tauri での設定方法とすべてのオプションは、[パッケージの README](https://www.npmjs.com/package/native-update-client) にあります。
+
 ## 2. 最低バージョンを設定する
 
 ダッシュボードでアプリを開き、**最低バージョン** → **最低バージョンを設定**の順に進みます。最低バージョンを入力してください。バージョンコードはバージョンの 2 番目の数字から提案され、`1.16.0` なら `16` になります。別の数え方をしている場合は変更してください。
@@ -77,7 +100,7 @@ npx native-update floor set 550e8400-e29b-41d4-a716-446655440000 --platform andr
 | アプリ | 必要なもの |
 |---|---|
 | Capacitor 9 | `native-update` 5.1.0 以降 |
-| Tauri とブラウザー拡張機能 | 同じパッケージの `native-update/update-floor` |
+| Tauri とブラウザー拡張機能 | `native-update-client` 1.0.0 以降 |
 | Flutter、React Native、ネイティブ iOS | SDK 1.4.0 以降 |
 | ネイティブ Android | SDK 1.3.0 以降 |
 | Web | 不要：Web アプリは自動的に更新されます |

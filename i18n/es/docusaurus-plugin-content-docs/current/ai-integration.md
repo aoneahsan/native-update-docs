@@ -116,7 +116,7 @@ import { NativeUpdate } from 'native-update';
 await NativeUpdate.addListener('updateFloorChanged', (status) => {
   // status.verdict: 'allow' | 'wait' | 'notice' | 'block'
   if (status.verdict === 'block') showUpdateRequired(status); // full screen, role="alertdialog", no close, no back
-  else if (status.verdict === 'notice' && !status.noticeDismissed) showNotice(status.startsLeft);
+  else if (status.verdict === 'notice' && !status.noticeDismissed) showNotice(status.opensLeft); // null: observe
 });
 
 // After the first paint of each cold start, and on resume. Never on a timer; a resume never counts as a start.
@@ -132,6 +132,10 @@ await NativeUpdate.dismissUpdateFloorNotice();
 ```
 
 La versión mínima se define en el servidor por aplicación y plataforma (`npx native-update floor set <app> --platform android --min-version 1.16.0`). La web siempre recibe `allow`. Por debajo de ella, el plugin ejecuta por sí mismo la actualización inmediata de Play y una consulta OTA, espera hasta `firstRunWaitMinutes` (10) en la primera ejecución y después informa `notice` con `startsLeft`; a los `graceStarts` (3) inicios contados, `mode: 'block'` informa `block`. Para una ventana de Tauri o una extensión de navegador, importe `createUpdateFloor` desde `native-update/update-floor` (sin importar Capacitor) con `tauriUpdateStep` / `extensionUpdateStep`; las extensiones cuentan `extensionGraceDays` (7) en lugar de inicios. Formato de la comunicación: `docs/protocol/CLIENT-PROTOCOL.md`, sección 6.
+
+**Qué mostrar.** `opensLeft` indica cuántas veces más se abre la aplicación antes de bloquearse. Es `null` en el modo observe, que nunca bloquea: diga que hay una actualización pendiente y no mencione ningún límite. `startsLeft` también cuenta en el modo observe, y su último inicio es el que bloquea. En una extensión, indique `daysLeft` solo cuando `mode` sea `block`.
+
+**Extensiones y ventanas de Tauri.** Instale [`native-update-client`](https://www.npmjs.com/package/native-update-client) (`/tauri` o `/extension`): consulta en los momentos adecuados y le indica qué mostrar. Para controlarlo usted desde este paquete, pase su propia página como tercer argumento: `extensionUpdateNow(browser.runtime, openUrl, listingUrl)` o `tauriUpdateNow(updater, openUrl, downloadUrl)`. Se abre cuando el servidor no tiene un enlace a la tienda; sin ninguno de los dos, Update Now no tiene nada que abrir.
 
 ## Referencia de API
 
@@ -223,7 +227,7 @@ interface LiveUpdateConfig {
 | `appUpdateStateChanged` / `appUpdateProgress` | Cambia el estado o progreso de una actualización de tienda. |
 | `appUpdateAvailable` / `appUpdateReady` / `appUpdateFailed` | Ciclo de actualización de tienda. |
 | `appUpdateNotificationClicked` / `appUpdateInstallClicked` | La persona interactúa con el aviso de actualización. |
-| `updateFloorChanged` | La versión mínima se evaluó de nuevo (`UpdateFloorStatus`: `verdict`, `startsLeft`, `daysLeft`, `noticeDismissed`, …). |
+| `updateFloorChanged` | La versión mínima se evaluó de nuevo (`UpdateFloorStatus`: `verdict`, `opensLeft`, `startsLeft`, `daysLeft`, `noticeDismissed`, …). |
 
 ```typescript
 import { NativeUpdate } from 'native-update';

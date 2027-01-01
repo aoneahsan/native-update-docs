@@ -10,7 +10,7 @@ last_update:
 
 # 安全性 — 概览
 
-**`native-update` 的安全 API 可通过 `getSecurityInfo()` 查看插件报告的安全设置，通过 `CertificatePinning` 收紧传输安全要求，并提供 `UpdateErrorCode` 错误代码目录，方便针对具体失败原因采取措施。**更新包签名和校验和验证也是安全机制的一部分，但它们配置在 [`LiveUpdateConfig`](../live-update/config.md) 中，而不是安全配置块中，因为它们属于更新包生命周期。
+**`native-update` 的安全 API 可通过 `getSecurityInfo()` 查看插件报告的安全设置，通过 `CertificatePinning` 收紧传输安全要求，并提供 `UpdateErrorCode` 错误代码目录，方便针对具体失败原因采取措施**。更新包签名和校验和验证也是安全机制的一部分，但它们配置在 [`LiveUpdateConfig`](../live-update/config.md) 中，而不是安全配置块中，因为它们属于更新包生命周期。
 
 本页介绍整体模型。完整参考见：
 

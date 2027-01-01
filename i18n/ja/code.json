@@ -44,6 +44,15 @@
   "apps.swift.cta": {
     "message": "GitHub で見る"
   },
+  "apps.client.name": {
+    "message": "デスクトップ・拡張機能クライアント"
+  },
+  "apps.client.text": {
+    "message": "Tauri デスクトップアプリとブラウザー拡張機能向けに、受け入れる最低バージョンを設定できます。それより古いものにはお知らせが表示され、更新をもう一度試みます。更新できなかったときはレポートが届きます。"
+  },
+  "apps.client.cta": {
+    "message": "npm で見る"
+  },
   "apps.web.name": {
     "message": "ダッシュボード"
   },

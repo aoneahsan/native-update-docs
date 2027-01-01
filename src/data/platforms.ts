@@ -3,9 +3,9 @@
  * (standard aoneahsan-cccs-platform-links). Each surface passed its release proof on `verified`:
  * npm answers `npm view native-update version` (4.4.x), the dashboard and this site answered 200; on 2026-12-22 the pub.dev
  * API answered native_update 1.4.0; on 2026-12-11 the npm registry native-update-react-native 1.2.0; on 2026-12-22 the public Swift
- * repository answered with its tag 1.4.0.
+ * repository answered with its tag 1.4.0; on 2027-01-01 the npm registry native-update-client 1.0.0.
  */
-export type PlatformId = 'npm' | 'flutter' | 'react-native' | 'swift' | 'web' | 'docs';
+export type PlatformId = 'npm' | 'flutter' | 'react-native' | 'swift' | 'client' | 'web' | 'docs';
 
 export interface Platform {
   id: PlatformId;
@@ -25,6 +25,7 @@ export const PLATFORMS: readonly Platform[] = [
   {id: 'flutter', name: 'Flutter SDK', href: 'https://pub.dev/packages/native_update', title: 'flutter pub add native_update', text: 'For Flutter apps: assets such as images and config update over the air. Dart code in a Google Play app still ships through the store.', cta: 'View on pub.dev', verified: '2026-12-11'},
   {id: 'react-native', name: 'React Native SDK', href: 'https://www.npmjs.com/package/native-update-react-native', title: 'npm install native-update-react-native', text: 'For React Native apps: the JavaScript bundle updates over the air, signed and checked like every release.', cta: 'View on npm', verified: '2026-12-11'},
   {id: 'swift', name: 'Swift SDK', href: 'https://github.com/aoneahsan/native-update-ios', title: 'github.com/aoneahsan/native-update-ios', text: 'For Swift and SwiftUI apps on iOS 16 or later: images, config and the other files your app reads update over the air, never code. Add it in Xcode with Swift Package Manager.', cta: 'View on GitHub', verified: '2026-12-22'},
+  {id: 'client', name: 'Desktop and extension client', href: 'https://www.npmjs.com/package/native-update-client', title: 'npm install native-update-client', text: 'For Tauri desktop apps and browser extensions: the lowest version you still accept. An older copy gets a notice and tries to update again, and you get a report when that fails.', cta: 'View on npm', verified: '2027-01-01'},
   {id: 'web', name: 'Dashboard', href: 'https://nativeupdate.com', title: 'The dashboard', text: 'Your apps, channels, bundles and releases, the plans, and your keys.', cta: 'Open the dashboard', verified: '2026-11-20'},
   {id: 'docs', name: 'Documentation', href: 'https://docs.nativeupdate.com', title: 'These docs', text: 'A quick start, the SDK reference, and the CLI.', cta: 'Read the docs', verified: '2026-11-20'},
 ];

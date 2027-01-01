@@ -1,10 +1,10 @@
 ---
 title: Connexion en deux étapes
-description: "Activez la connexion en deux étapes, conservez dix codes de récupération, mémorisez un navigateur pendant 7 jours si vous le souhaitez et voyez les actions qui exigent toujours un code."
+description: "Activez la connexion en deux étapes, conservez dix codes de récupération, mémorisez un navigateur pendant 30 jours si vous le souhaitez et voyez les actions qui exigent toujours un code."
 topics: [developers, security, two-step sign-in, 2fa]
 keywords: [Native Update connexion deux étapes, 2FA, application authentification, codes récupération]
 last_update:
-  date: 2026-12-12
+  date: 2027-01-01
   author: Native Update team
 ---
 
@@ -29,7 +29,7 @@ Un code de récupération ne valide que la connexion au cours de laquelle il est
 
 ## Mémoriser ce navigateur {#remember}
 
-Lors de la saisie d’un code, vous pouvez cocher **Mémoriser ce navigateur pendant 7 jours**. La case est décochée par défaut. Pour votre compte seulement, ce navigateur évite ensuite la demande de code pendant 7 jours, sans prolongation automatique. **Paramètres → Sécurité → Navigateurs mémorisés** liste chacun d’eux avec **Oublier** ; **Oublier tous les navigateurs** efface la liste entière.
+Lors de la saisie d’un code, vous pouvez cocher **Mémoriser ce navigateur pendant 30 jours**. La case est décochée par défaut. Pour votre compte seulement, ce navigateur évite ensuite la demande de code pendant 30 jours, sans prolongation automatique. **Paramètres → Sécurité → Navigateurs mémorisés** liste chacun d’eux avec **Oublier** ; **Oublier tous les navigateurs** efface la liste entière.
 
 Un navigateur mémorisé n’équivaut pas à un code. L’affichage d’un secret exige toujours un code.
 
@@ -46,9 +46,9 @@ Pour passer sur un nouveau téléphone, le code de cette connexion peut provenir
 
 ## Administrateurs de la plateforme {#admins}
 
-Les administrateurs doivent toujours utiliser la connexion en deux étapes et ne peuvent pas la désactiver. Dans le tableau de bord, l’administration s’ouvre avec un code de l’application d’authentification, et les administrateurs peuvent eux aussi [mémoriser un navigateur pendant 7 jours](#remember). Un code de récupération ouvre le compte, mais pas l’administration.
+Les administrateurs doivent toujours utiliser la connexion en deux étapes et ne peuvent pas la désactiver. Dans le tableau de bord, l’administration s’ouvre avec un code de l’application d’authentification, et les administrateurs peuvent eux aussi [mémoriser un navigateur pendant 30 jours](#remember). Un code de récupération ouvre le compte, mais pas l’administration.
 
-Le panneau Nova demande également un code après Google : celui de l’application d’authentification ou un code de récupération. Il propose la même case, décochée par défaut, **Mémoriser ce navigateur pendant 7 jours**. Afficher un secret ou réinitialiser la connexion en deux étapes d’une autre personne exige encore un code. Un administrateur qui n’a pas activé cette protection doit d’abord le faire dans le tableau de bord.
+Le panneau Nova demande également un code après Google : celui de l’application d’authentification ou un code de récupération. Il propose la même case, décochée par défaut, **Mémoriser ce navigateur pendant 30 jours**. Afficher un secret ou réinitialiser la connexion en deux étapes d’une autre personne exige encore un code. Un administrateur qui n’a pas activé cette protection doit d’abord le faire dans le tableau de bord.
 
 ## Sessions et connexions {#sessions}
 

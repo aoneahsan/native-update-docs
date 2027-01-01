@@ -4,7 +4,7 @@ title: "न्यूनतम वर्शन तय करें"
 description: "वह सबसे पुराना वर्शन तय करें जिसे ऐप का हर प्लेटफ़ॉर्म अब भी स्वीकार करता है। उससे नीचे ऐप पहले ख़ुद को अपडेट करता है, फिर सूचना दिखाता है, और ब्लॉक मोड में अपडेट होने तक रुक जाता है।"
 keywords: [minimum app version, force update capacitor, न्यूनतम वर्शन, अनिवार्य अपडेट स्क्रीन, native-update floor]
 last_update:
-  date: 2026-12-20
+  date: 2027-01-01
   author: Native Update team
 ---
 
@@ -51,6 +51,29 @@ await NativeUpdate.updateFloorNow();
 await NativeUpdate.dismissUpdateFloorNotice();
 ```
 
+### डेस्कटॉप ऐप और ब्राउज़र एक्सटेंशन {#desktop-and-extensions}
+
+Tauri ऐप और ब्राउज़र एक्सटेंशन का अपना पैकेज है, [`native-update-client`](https://www.npmjs.com/package/native-update-client)। इसे Capacitor की ज़रूरत नहीं, यह न्यूनतम वर्शन सही समय पर पढ़ता है और बताता है कि क्या दिखाना है।
+
+```ts
+import { createExtensionFloor } from 'native-update-client/extension'; // Tauri: createTauriFloor, 'native-update-client/tauri'
+
+const floor = createExtensionFloor({
+  serverUrl: 'https://api.nativeupdate.com/api',
+  apiKey: 'nu_app_…',
+  browser: chrome,
+  storePage: 'https://chromewebstore.google.com/detail/your-extension-id',
+});
+
+floor.watch((view) => {
+  if (view.kind === 'block') showUpdateRequired(view, () => floor.updateNow());
+  else if (view.kind === 'notice') showNotice(view, () => floor.dismissNotice());
+  else hideBoth();
+});
+```
+
+Tauri का सेटअप और सभी विकल्प [पैकेज के README](https://www.npmjs.com/package/native-update-client) में हैं।
+
 ## 2. न्यूनतम वर्शन तय करें
 
 डैशबोर्ड में ऐप खोलें, फिर **न्यूनतम वर्शन** → **न्यूनतम वर्शन तय करें** पर जाएँ। न्यूनतम वर्शन लिखें। वर्शन कोड का सुझाव वर्शन के दूसरे अंक से मिलता है, इसलिए `1.16.0` के लिए `16` आता है; आपके कोड अलग तरह से गिने जाते हों तो इसे बदल दें।
@@ -77,7 +100,7 @@ npx native-update floor set 550e8400-e29b-41d4-a716-446655440000 --platform andr
 | ऐप | क्या चाहिए |
 |---|---|
 | Capacitor 9 | `native-update` 5.1.0 या नया |
-| Tauri और ब्राउज़र एक्सटेंशन | इसी पैकेज का `native-update/update-floor` |
+| Tauri और ब्राउज़र एक्सटेंशन | `native-update-client` 1.0.0 या नया |
 | Flutter, React Native और नेटिव iOS | SDK 1.4.0 या नया |
 | नेटिव Android | SDK 1.3.0 या नया |
 | वेब | कुछ नहीं: वेब ऐप ख़ुद अपडेट होता है |
