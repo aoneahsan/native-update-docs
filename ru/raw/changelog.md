@@ -7,6 +7,9 @@ Entries labelled “development draft” were never published to npm. Published 
 
 ## [Unreleased]
 
+- Desktop apps and browser extensions have their own package, [`native-update-client`](https://www.npmjs.com/package/native-update-client)
+  (first release 1.0.0, 2026-12-31). `native-update/update-floor` stays as it is.
+
 ## [5.3.0] - 2026-12-31
 
 ### Added

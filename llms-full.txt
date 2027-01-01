@@ -885,7 +885,7 @@ The floor is set per app and platform on the server ( npx native-update floor se
 
 What to print. opensLeft is how many more times the app opens before it blocks. It is null in observe mode, which never blocks: say that an update is due and name no limit. startsLeft also counts in observe mode, and its last start is the one that blocks. For an extension, name daysLeft only when mode is block .
 
-Extensions and Tauri windows. Pass your own page as the third argument, extensionUpdateNow(browser.runtime, openUrl, listingUrl) or tauriUpdateNow(updater, openUrl, downloadUrl) . It opens when the server has no store link; without either, Update Now has nothing to open.
+Extensions and Tauri windows. Install native-update-client ( /tauri or /extension ): it reads at the right moments and hands you what to draw. To drive the client yourself from this package, pass your own page as the third argument, extensionUpdateNow(browser.runtime, openUrl, listingUrl) or tauriUpdateNow(updater, openUrl, downloadUrl) . It opens when the server has no store link; without either, Update Now has nothing to open.
 
 Content-Security-Policy. A Content-Security-Policy tag inside your built index.html applies in the installed app too. When its connect-src leaves out your serverUrl host, the floor can't be read and nobody sees a notice, while OTA updates keep working because they go through native code. Check the build with npx native-update floor check-policy dist (add --server-url when you host the server yourself).
 
@@ -1539,7 +1539,7 @@ Signature invalid | Regenerate keys, re-sign bundle |
 - Security Guide
 
 Edit this page
-Last updated on Dec 24, 2026
+Last updated on Dec 31, 2026
 
 ---
 
@@ -2734,6 +2734,9 @@ and this project adheres to Semantic Versioning .
 Entries labelled “development draft” were never published to npm. Published release dates below follow the npm registry, including the corrected 1.0.6, 1.0.7 and 1.4.0 dates.
 
 ## [Unreleased]
+
+- Desktop apps and browser extensions have their own package, native-update-client
+(first release 1.0.0, 2026-12-31). native-update/update-floor stays as it is.
 
 ## [5.3.0] - 2026-12-31
 
@@ -4274,7 +4277,7 @@ warning and the call is a no-op. Pass serverUrl to initialize() .
 - Delta updates require server-side implementation
 
 Edit this page
-Last updated on Dec 25, 2026
+Last updated on Dec 31, 2026
 
 ---
 
@@ -6365,7 +6368,7 @@ A recovery code trusts that one sign-in only. It opens the dashboard and Move to
 
 ## Remember this browser
 
-When you enter a code you can tick Remember this browser for 7 days . It is unticked unless you tick it. That browser then skips the code for your account, and only yours, until the 7 days are up; it is never renewed in between. Settings → Security → Remembered browsers lists each one with Forget , and Forget every browser clears them all.
+When you enter a code you can tick Remember this browser for 30 days . It is unticked unless you tick it. That browser then skips the code for your account, and only yours, until the 30 days are up; it is never renewed in between. Settings → Security → Remembered browsers lists each one with Forget , and Forget every browser clears them all.
 
 A remembered browser is not a code. Anything that shows a secret still asks for one.
 
@@ -6385,9 +6388,9 @@ Moving to a new phone accepts a code or a recovery code from that sign-in. Five 
 
 ## Platform admins
 
-Platform admins always use two-step sign-in and cannot turn it off. In the dashboard, the admin area opens with a code from the authenticator app, and admins can remember a browser for 7 days like everyone else. A recovery code opens the account but not the admin area.
+Platform admins always use two-step sign-in and cannot turn it off. In the dashboard, the admin area opens with a code from the authenticator app, and admins can remember a browser for 30 days like everyone else. A recovery code opens the account but not the admin area.
 
-The Nova admin panel asks too. After Google, it asks for a code from the authenticator app or a recovery code, and offers the same unticked Remember this browser for 7 days . Showing a secret or resetting someone's two-step sign-in still asks for a code. An admin who has not set up two-step sign-in turns it on in the dashboard first.
+The Nova admin panel asks too. After Google, it asks for a code from the authenticator app or a recovery code, and offers the same unticked Remember this browser for 30 days . Showing a secret or resetting someone's two-step sign-in still asks for a code. An admin who has not set up two-step sign-in turns it on in the dashboard first.
 
 ## Sessions and sign-ins
 
@@ -6396,7 +6399,7 @@ Settings → Security also lists where you are signed in now, with Sign out ever
 Turning two-step sign-in off removes your recovery codes and remembered browsers, and showing a key again then needs only a recent sign-in.
 
 Edit this page
-Last updated on Dec 12, 2026
+Last updated on Jan 1, 2027
 
 ---
 
@@ -9247,6 +9250,38 @@ await NativeUpdate.updateFloorNow();
 await NativeUpdate.dismissUpdateFloorNotice();
 ```
 
+### Desktop apps and browser extensions
+
+Tauri apps and browser extensions have their own package, native-update-client . It needs no Capacitor, reads the floor at the right moments, and hands you what to draw.
+
+```
+import { createExtensionFloor } from 'native-update-client/extension'; // Tauri: createTauriFloor, 'native-update-client/tauri'
+
+const floor = createExtensionFloor({
+
+serverUrl: 'https://api.nativeupdate.com/api',
+
+apiKey: 'nu_app_…',
+
+browser: chrome,
+
+storePage: 'https://chromewebstore.google.com/detail/your-extension-id',
+
+});
+
+floor.watch((view) => {
+
+if (view.kind === 'block') showUpdateRequired(view, () => floor.updateNow());
+
+else if (view.kind === 'notice') showNotice(view, () => floor.dismissNotice());
+
+else hideBoth();
+
+});
+```
+
+The Tauri setup and every option are in the package's README .
+
 ## 2. Set the floor
 
 In the dashboard, open the app, then Update floor → Set a floor . Enter the minimum version. The version code is suggested from the version's second number, so 1.16.0 gets 16 ; change it if your codes count differently.
@@ -9275,7 +9310,7 @@ Stuck devices lists the devices that are still below the floor after their start
 
 App | What you need |
 Capacitor 9 | native-update 5.1.0 or newer |
-Tauri and browser extensions | native-update/update-floor , from the same package |
+Tauri and browser extensions | native-update-client 1.0.0 or newer |
 Flutter, React Native and native iOS | SDK 1.4.0 or newer |
 Native Android | SDK 1.3.0 or newer |
 Web | Nothing: a web app updates itself |
@@ -9293,7 +9328,7 @@ A Capacitor 8 app gets it by moving to native-update 5 with Capacitor 9.
 The Native Update team maintains native-update and this page.
 
 Edit this page
-Last updated on Dec 20, 2026
+Last updated on Jan 1, 2027
 
 ---
 

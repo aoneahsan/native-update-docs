@@ -10,6 +10,7 @@
 - [Flutter SDK](https://pub.dev/packages/native_update): `flutter pub add native_update`. Assets such as images and config update over the air on Android and iOS; Dart code in a Google Play app still ships through the store.
 - [React Native SDK](https://www.npmjs.com/package/native-update-react-native): `npm install native-update-react-native`. The JavaScript bundle updates over the air on Android and iOS, signed and checked like every release.
 - [Swift SDK](https://github.com/aoneahsan/native-update-ios): add it in Xcode with Swift Package Manager. Images, config and other files update over the air in Swift apps on iOS 16 or later, never code.
+- [Desktop and extension client](https://www.npmjs.com/package/native-update-client): `npm install native-update-client`. Tauri apps and browser extensions: the update floor, with a notice, a report and an optional block. It doesn't deliver updates.
 - [Dashboard](https://nativeupdate.com): apps, channels, bundles, releases and keys.
 
 ## About
@@ -106,7 +107,7 @@ Reach your own Native Update apps from outside the dashboard: an access token an
 - [The API](https://docs.nativeupdate.com/developers/api/): base URL, limits, the error envelope, and the backend-generated OpenAPI 3.1 document at https://api.nativeupdate.com/api/public/v1/openapi.json (Markdown: `openapi.md`).
 - [AI apps (MCP)](https://docs.nativeupdate.com/developers/assistants/): MCP server at https://api.nativeupdate.com/mcp for Claude, ChatGPT, Claude Code and Cursor; OAuth 2.1 + PKCE S256 + Dynamic Client Registration at `/oauth/register`; nine permissions; tools per permission; deletes are only prepared and wait for the person's yes at `/developers/confirm/<ref>`; disconnecting ends access at once (401).
 - [Webhooks](https://docs.nativeupdate.com/developers/webhooks/): Standard Webhooks signing (`webhook-id`, `webhook-timestamp`, `webhook-signature`), twelve events (`build.*`, `app.*`, `api_key.*`, `webhook.test`) with sample bodies, Node and PHP verification with a test vector, retries, pause, refused addresses.
-- [Two-step sign-in](https://docs.nativeupdate.com/developers/two-step-sign-in/): authenticator app, ten recovery codes, opt-in 7-day remembered browser, admins always asked for a code, Nova included.
+- [Two-step sign-in](https://docs.nativeupdate.com/developers/two-step-sign-in/): authenticator app, ten recovery codes, opt-in 30-day remembered browser, required for admins, Nova included.
 - [Developer changelog](https://docs.nativeupdate.com/developers/changelog/): changes to these surfaces, newest first.
 
 ## Public API (access tokens)

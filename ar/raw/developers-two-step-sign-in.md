@@ -19,7 +19,7 @@ A recovery code trusts that one sign-in only. It opens the dashboard and **Move 
 
 ## Remember this browser {#remember}
 
-When you enter a code you can tick **Remember this browser for 7 days**. It is unticked unless you tick it. That browser then skips the code for your account, and only yours, until the 7 days are up; it is never renewed in between. **Settings → Security → Remembered browsers** lists each one with **Forget**, and **Forget every browser** clears them all.
+When you enter a code you can tick **Remember this browser for 30 days**. It is unticked unless you tick it. That browser then skips the code for your account, and only yours, until the 30 days are up; it is never renewed in between. **Settings → Security → Remembered browsers** lists each one with **Forget**, and **Forget every browser** clears them all.
 
 A remembered browser is not a code. Anything that shows a secret still asks for one.
 
@@ -36,9 +36,9 @@ Moving to a new phone accepts a code or a recovery code from that sign-in. Five 
 
 ## Platform admins {#admins}
 
-Platform admins always use two-step sign-in and cannot turn it off. In the dashboard, the admin area opens with a code from the authenticator app, and admins can [remember a browser for 7 days](#remember) like everyone else. A recovery code opens the account but not the admin area.
+Platform admins always use two-step sign-in and cannot turn it off. In the dashboard, the admin area opens with a code from the authenticator app, and admins can [remember a browser for 30 days](#remember) like everyone else. A recovery code opens the account but not the admin area.
 
-The Nova admin panel asks too. After Google, it asks for a code from the authenticator app or a recovery code, and offers the same unticked **Remember this browser for 7 days**. Showing a secret or resetting someone's two-step sign-in still asks for a code. An admin who has not set up two-step sign-in turns it on in the dashboard first.
+The Nova admin panel asks too. After Google, it asks for a code from the authenticator app or a recovery code, and offers the same unticked **Remember this browser for 30 days**. Showing a secret or resetting someone's two-step sign-in still asks for a code. An admin who has not set up two-step sign-in turns it on in the dashboard first.
 
 ## Sessions and sign-ins {#sessions}
 

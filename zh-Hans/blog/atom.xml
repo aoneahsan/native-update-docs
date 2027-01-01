@@ -7,7 +7,7 @@
     <link rel="alternate" href="https://docs.nativeupdate.com/zh-Hans/blog/"/>
     <subtitle>Release notes for each published version of native-update, newest first: what each one added, changed, fixed or deprecated, and when it reached npm.</subtitle>
     <icon>https://docs.nativeupdate.com/zh-Hans/img/favicon.svg</icon>
-    <rights>Copyright © 2026 Native Update.</rights>
+    <rights>Copyright © 2027 Native Update.</rights>
     <entry>
         <title type="html"><![CDATA[Native Update 5.2.3]]></title>
         <id>https://nativeupdate-docs.aoneahsan.com/zh-Hans/blog/native-update-5-2-3/</id>
@@ -181,7 +181,7 @@
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="442---2026-11-20">[4.4.2] - 2026-11-20<a href="https://docs.nativeupdate.com/zh-Hans/blog/native-update-4-4-0/#442---2026-11-20" class="hash-link" aria-label="[4.4.2] - 2026-11-20的直接链接" title="[4.4.2] - 2026-11-20的直接链接" translate="no">​</a></h2>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="变更-2">变更<a href="https://docs.nativeupdate.com/zh-Hans/blog/native-update-4-4-0/#%E5%8F%98%E6%9B%B4-2" class="hash-link" aria-label="变更的直接链接" title="变更的直接链接" translate="no">​</a></h3>
 <ul>
-<li class="">**<code>deploy --ota-tag</code> 和 <code>ota-tag</code> 会自行选择标签版本。**若 <code>package.json</code> 版本不高于原生 <code>versionName</code>（来自 <code>android/app/build.gradle</code> 或 <code>--native-version</code>），标签会从原生版本的下一个补丁版本开始。例如网页版本为 1.1.11、原生版本为 1.3.0 的应用将发布 <code>1.3.1-nu1</code>，也就是下次商店版本需要携带的版本。4.4.1 会拒绝这种情况。明确传入的 <code>--version</code> 若不高于原生版本，仍会被拒绝。</li>
+<li class=""><strong><code>deploy --ota-tag</code> 和 <code>ota-tag</code> 会自行选择标签版本</strong>。若 <code>package.json</code> 版本不高于原生 <code>versionName</code>（来自 <code>android/app/build.gradle</code> 或 <code>--native-version</code>），标签会从原生版本的下一个补丁版本开始。例如网页版本为 1.1.11、原生版本为 1.3.0 的应用将发布 <code>1.3.1-nu1</code>，也就是下次商店版本需要携带的版本。4.4.1 会拒绝这种情况。明确传入的 <code>--version</code> 若不高于原生版本，仍会被拒绝。</li>
 </ul>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="服务器标记-202611203">服务器（标记 <code>2026.11.20.3</code>）<a href="https://docs.nativeupdate.com/zh-Hans/blog/native-update-4-4-0/#%E6%9C%8D%E5%8A%A1%E5%99%A8%E6%A0%87%E8%AE%B0-202611203" class="hash-link" aria-label="服务器标记-202611203的直接链接" title="服务器标记-202611203的直接链接" translate="no">​</a></h3>
 <ul>
@@ -248,12 +248,12 @@
 <p>在真机发现并验证的 Android 原生修复。由于修改位于原生代码，使用方需要发布新的商店或侧载安装包；OTA 更新包无法携带这些修复。</p>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="修复">修复<a href="https://docs.nativeupdate.com/zh-Hans/blog/native-update-4-2-0/#%E4%BF%AE%E5%A4%8D" class="hash-link" aria-label="修复的直接链接" title="修复的直接链接" translate="no">​</a></h3>
 <ul>
-<li class="">**未填写 <code>maxBundleSize</code> 时，扁平 <code>configure({ config })</code> 无法启动 Android OTA。**可选字段原先通过缺键即抛异常的 org.json getter 读取，导致配置失败。现已对所有可选字段安全处理 null（ISSUE-14）。</li>
-<li class="">**更新检查失败被当作“无更新”。**原生检查现在记录失败原因，<code>checkForUpdate()</code> 与 Web 一样拒绝并返回 <code>NETWORK_ERROR</code>。</li>
+<li class=""><strong>未填写 <code>maxBundleSize</code> 时，扁平 <code>configure({ config })</code> 无法启动 Android OTA</strong>。可选字段原先通过缺键即抛异常的 org.json getter 读取，导致配置失败。现已对所有可选字段安全处理 null（ISSUE-14）。</li>
+<li class=""><strong>更新检查失败被当作“无更新”</strong>。原生检查现在记录失败原因，<code>checkForUpdate()</code> 与 Web 一样拒绝并返回 <code>NETWORK_ERROR</code>。</li>
 <li class=""><strong>Android 的 <code>applyUpdate()</code> 找不到已下载更新包。</strong><code>list()</code> 原来将更新包作为字符串返回；现已恢复数组，避免无法应用及重复下载（ISSUE-15）。</li>
-<li class="">**已应用更新包再次调用自身的 <code>configure()</code> 时被锁定拒绝。**重复且相同的配置现在可以成功；更改配置仍须先 <code>reset()</code>（ISSUE-16）。</li>
-<li class="">**每次冷启动都会丢失已应用更新包。**更新包路径现在保存在 Capacitor 会恢复的位置；商店升级后，绑定旧原生安装包的更新包会退役（ISSUE-17）。</li>
-<li class="">**旧更新包一直留在设备。**健康启动后只保留当前包、回滚目标及较新的暂存下载；<code>delete({ keepVersions })</code> 不会移除当前包或回滚目标（ISSUE-18）。</li>
+<li class=""><strong>已应用更新包再次调用自身的 <code>configure()</code> 时被锁定拒绝</strong>。重复且相同的配置现在可以成功；更改配置仍须先 <code>reset()</code>（ISSUE-16）。</li>
+<li class=""><strong>每次冷启动都会丢失已应用更新包</strong>。更新包路径现在保存在 Capacitor 会恢复的位置；商店升级后，绑定旧原生安装包的更新包会退役（ISSUE-17）。</li>
+<li class=""><strong>旧更新包一直留在设备</strong>。健康启动后只保留当前包、回滚目标及较新的暂存下载；<code>delete({ keepVersions })</code> 不会移除当前包或回滚目标（ISSUE-18）。</li>
 <li class=""><strong>应用内评价结果增加类型化字段</strong>：Android 和 iOS 使用 <code>displayed</code> 与 <code>canRequest</code>；<code>shown</code> 和 <code>allowed</code> 作为兼容字段再保留一个次版本（ISSUE-11）。</li>
 </ul>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="423---2026-11-16">[4.2.3] - 2026-11-16<a href="https://docs.nativeupdate.com/zh-Hans/blog/native-update-4-2-0/#423---2026-11-16" class="hash-link" aria-label="[4.2.3] - 2026-11-16的直接链接" title="[4.2.3] - 2026-11-16的直接链接" translate="no">​</a></h2>
@@ -265,7 +265,7 @@
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="422---2026-11-04">[4.2.2] - 2026-11-04<a href="https://docs.nativeupdate.com/zh-Hans/blog/native-update-4-2-0/#422---2026-11-04" class="hash-link" aria-label="[4.2.2] - 2026-11-04的直接链接" title="[4.2.2] - 2026-11-04的直接链接" translate="no">​</a></h2>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="修复-1">修复<a href="https://docs.nativeupdate.com/zh-Hans/blog/native-update-4-2-0/#%E4%BF%AE%E5%A4%8D-1" class="hash-link" aria-label="修复的直接链接" title="修复的直接链接" translate="no">​</a></h3>
 <ul>
-<li class="">**每个应用中出现“Capacitor plugin App already registered”。**构建产物曾内联 <code>@capacitor/app</code> 和 <code>@capacitor/device</code>，使插件在宿主应用已有副本之外再次注册。现在将所有 <code>@capacitor/*</code> 包设为外部依赖，并把 <code>@capacitor/app</code>、<code>@capacitor/device</code> 声明为可选同级依赖。API 不变。</li>
+<li class=""><strong>每个应用中出现“Capacitor plugin App already registered”</strong>。构建产物曾内联 <code>@capacitor/app</code> 和 <code>@capacitor/device</code>，使插件在宿主应用已有副本之外再次注册。现在将所有 <code>@capacitor/*</code> 包设为外部依赖，并把 <code>@capacitor/app</code>、<code>@capacitor/device</code> 声明为可选同级依赖。API 不变。</li>
 </ul>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="变更-1">变更<a href="https://docs.nativeupdate.com/zh-Hans/blog/native-update-4-2-0/#%E5%8F%98%E6%9B%B4-1" class="hash-link" aria-label="变更的直接链接" title="变更的直接链接" translate="no">​</a></h3>
 <ul>
@@ -274,12 +274,12 @@
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="421---2026-10-30">[4.2.1] - 2026-10-30<a href="https://docs.nativeupdate.com/zh-Hans/blog/native-update-4-2-0/#421---2026-10-30" class="hash-link" aria-label="[4.2.1] - 2026-10-30的直接链接" title="[4.2.1] - 2026-10-30的直接链接" translate="no">​</a></h2>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="修复-2">修复<a href="https://docs.nativeupdate.com/zh-Hans/blog/native-update-4-2-0/#%E4%BF%AE%E5%A4%8D-2" class="hash-link" aria-label="修复的直接链接" title="修复的直接链接" translate="no">​</a></h3>
 <ul>
-<li class="">**启用 R8 的 Android 正式版构建。**插件通过 <code>consumerProguardFiles</code> 向使用它的应用提供 R8 规则，因此启用 <code>minifyEnabled true</code> 的正式版无须自行添加规则。此前缺少 Google Play services 类路径的应用会因 Play Core 评价库引用 <code>com.google.android.gms.common.annotation.NoNullnessRewrite</code> 而构建失败。可移除宿主应用为此添加的 <code>-dontwarn</code>。API 不变。</li>
+<li class=""><strong>启用 R8 的 Android 正式版构建</strong>。插件通过 <code>consumerProguardFiles</code> 向使用它的应用提供 R8 规则，因此启用 <code>minifyEnabled true</code> 的正式版无须自行添加规则。此前缺少 Google Play services 类路径的应用会因 Play Core 评价库引用 <code>com.google.android.gms.common.annotation.NoNullnessRewrite</code> 而构建失败。可移除宿主应用为此添加的 <code>-dontwarn</code>。API 不变。</li>
 </ul>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="420---2026-10-26">[4.2.0] - 2026-10-26<a href="https://docs.nativeupdate.com/zh-Hans/blog/native-update-4-2-0/#420---2026-10-26" class="hash-link" aria-label="[4.2.0] - 2026-10-26的直接链接" title="[4.2.0] - 2026-10-26的直接链接" translate="no">​</a></h2>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="新增">新增<a href="https://docs.nativeupdate.com/zh-Hans/blog/native-update-4-2-0/#%E6%96%B0%E5%A2%9E" class="hash-link" aria-label="新增的直接链接" title="新增的直接链接" translate="no">​</a></h3>
 <ul>
-<li class="">**更新检查中的账单暂停标志。**托管服务在开发者账户超出套餐额度且超过宽限期时，即使应用有较新版本，也会暂停交付。<code>checkForUpdate()</code> 和 <code>getLatest()</code> 会返回 <code>held: true</code>、被暂停的 <code>version</code> / <code>latestVersion</code> 及 <code>heldMessage</code>。<code>available</code> 保持 <code>false</code>，因此不会下载；应用可向用户显示 <code>heldMessage</code>。适用于 Web、Android 和 iOS；不发送这些字段的服务器不受影响。</li>
+<li class=""><strong>更新检查中的账单暂停标志</strong>。托管服务在开发者账户超出套餐额度且超过宽限期时，即使应用有较新版本，也会暂停交付。<code>checkForUpdate()</code> 和 <code>getLatest()</code> 会返回 <code>held: true</code>、被暂停的 <code>version</code> / <code>latestVersion</code> 及 <code>heldMessage</code>。<code>available</code> 保持 <code>false</code>，因此不会下载；应用可向用户显示 <code>heldMessage</code>。适用于 Web、Android 和 iOS；不发送这些字段的服务器不受影响。</li>
 </ul>]]></content>
     </entry>
     <entry>
